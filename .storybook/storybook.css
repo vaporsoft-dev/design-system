@@ -9,3 +9,17 @@ html, body { background: var(--bg); color: var(--ink); }
 .vs-frame { background: var(--bg); color: var(--ink); padding: 24px; border: 1px solid var(--line); }
 /* Keep the component CSS's table rules off the written guides on Docs pages. */
 .sbdocs-content .sbdocs table:not(.vs-story table) tr, .sbdocs-content .sbdocs table:not(.vs-story table) td, .sbdocs-content .sbdocs table:not(.vs-story table) th { background: transparent; color: inherit; }
+
+/* Docs pages use the width of a desktop screen, so previews show at full
+   size; running text keeps a readable line length. */
+.sbdocs.sbdocs-wrapper { padding: 2.5rem 32px 4rem; }
+.sbdocs.sbdocs-content { max-width: min(1480px, 100%); }
+.sbdocs-content :is(p, li, h2, h3):not(.docs-story *, .vil *) { max-width: 80ch; }
+.sbdocs-content .docs-story > div:first-child { min-height: 240px; }
+
+/* The code highlighter marks each tag as span.token.tag, which the
+   design system's .tag (a pill with a "#" before it) would otherwise style:
+   thousands of boxed "#" tokens that freeze the page and hide the code. */
+.docblock-source .token.tag { display: inline; height: auto; padding: 0; gap: 0; border: 0; border-radius: 0; background: none; font: inherit; box-sizing: content-box; cursor: text; text-decoration: none; }
+.docblock-source .token.tag::before { content: none; }
+.docblock-source pre { white-space: pre; }

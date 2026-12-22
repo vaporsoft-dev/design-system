@@ -2,7 +2,6 @@
  "Start here",
  [
   "Overview",
-  "Cover",
   "Using the system",
   "Design",
   "Icons",
@@ -42,13 +41,14 @@
   "Motion",
   [
    "Motion",
-   "Motion Kit",
-   "Motion Sets"
+   "Kit",
+   "Sets"
   ]
  ],
  "02 Icons and glyphs",
  [
   "Overview",
+  "Icon library",
   "Rules",
   [
    "Icon Rules",
@@ -56,34 +56,34 @@
   ],
   "Glyphs",
   [
-   "Glyphs Interface",
-   "Glyphs Navigation",
-   "Glyphs Editing",
-   "Glyphs Files",
-   "Glyphs Communication",
-   "Glyphs Media",
-   "Glyphs Devices",
-   "Glyphs Charts",
-   "Glyphs Development",
-   "Glyphs Status",
-   "Glyphs Security",
-   "Glyphs Commerce",
-   "Glyphs People",
-   "Glyphs Time",
-   "Glyphs Layout",
-   "Glyphs Vaporsoft"
+   "Interface",
+   "Navigation",
+   "Editing",
+   "Files",
+   "Communication",
+   "Media",
+   "Devices",
+   "Charts",
+   "Development",
+   "Status",
+   "Security",
+   "Commerce",
+   "People",
+   "Time",
+   "Layout",
+   "Vaporsoft"
   ],
   "File icons",
   [
-   "File Icons Code",
-   "File Icons Executables",
-   "File Icons Data",
-   "File Icons Documents",
-   "File Icons Images",
-   "File Icons Media",
-   "File Icons Archives",
-   "File Icons System",
-   "File Icons Security"
+   "Code",
+   "Executables",
+   "Data",
+   "Documents",
+   "Images",
+   "Media",
+   "Archives",
+   "System",
+   "Security"
   ],
   "Folders, places and apps",
   [

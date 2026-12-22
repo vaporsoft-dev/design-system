@@ -1,0 +1,17 @@
+import { useEffect, useRef } from 'react';
+import { Meta, Title } from '@storybook/addon-docs/blocks';
+import { mountIconLibrary } from '../stories/icon-library.js';
+
+<Meta title="02 Icons and glyphs/Icon library" parameters={{ vaporsoft: { wide: true } }} />
+
+export const IconLibrary = () => {
+  const ref = useRef(null);
+  useEffect(() => { mountIconLibrary(ref.current); }, []);
+  return <div ref={ref} className="vs-wide" />;
+};
+
+<Title>Icon library</Title>
+
+Every Vaporsoft icon in one place. Search by name, filter by set, switch the theme, then pick an icon to see it large in both themes, with its files and its SVG. **Copy SVG** gives the code version (glyphs use `currentColor`, so they take the text colour). The drawing rules are on [Start here / Icons](?path=/docs/start-here-icons--docs).
+
+<IconLibrary />

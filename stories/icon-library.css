@@ -1,0 +1,48 @@
+/* Icon library page. Square corners, 1px lines, one carmine accent. */
+.vil { background: var(--bg); color: var(--ink); border: 1px solid var(--line); font: 400 14px/1.4 var(--font-body); }
+.vil-bar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 12px 16px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.vil-search { flex: 1 1 260px; min-width: 200px; height: 36px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 0; background: var(--panel); color: var(--ink); font: inherit; }
+.vil-search:focus { outline: 2px solid var(--carmine); outline-offset: -1px; }
+.vil-seg { display: inline-flex; border: 1px solid var(--line-strong); }
+.vil-seg button { height: 34px; padding: 0 12px; border: 0; border-radius: 0; background: var(--panel); color: var(--soft); font: 500 11px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+.vil-seg button + button { border-left: 1px solid var(--line-strong); }
+.vil-seg button:hover { color: var(--ink); background: var(--alt); }
+.vil-seg button[aria-pressed="true"] { color: var(--carmine); background: var(--carmine-tint); box-shadow: inset 0 -2px 0 var(--carmine); }
+.vil-count { margin-left: auto; font: 500 11px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+
+.vil-body { display: grid; grid-template-columns: minmax(0, 1fr) 360px; align-items: start; }
+.vil-grid { padding: 8px 16px 24px; min-width: 0; }
+.vil-sec { content-visibility: auto; contain-intrinsic-size: auto 400px; }
+.vil-h { display: flex; gap: 8px; align-items: baseline; margin: 16px 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font: 500 11px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+.vil-h b { color: var(--carmine); font-weight: 500; }
+.vil-cells { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 4px; }
+.vil-cell { display: grid; justify-items: center; align-content: center; gap: 8px; height: 88px; padding: 8px 4px; border: 1px solid transparent; border-radius: 0; background: none; color: var(--soft); cursor: pointer; font: 400 11px/1.2 var(--font-mono); }
+.vil-cell span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vil-cell:hover { border-color: var(--line-strong); background: var(--alt); color: var(--ink); }
+.vil-cell:focus-visible { outline: 2px solid var(--carmine); outline-offset: -2px; }
+.vil-cell[aria-current] { border-color: var(--carmine); background: var(--carmine-tint); color: var(--carmine); }
+.vil-cell[hidden], .vil-sec[hidden] { display: none; }
+
+.vil-detail { position: sticky; top: 61px; max-height: calc(100vh - 61px); overflow: auto; display: grid; gap: 16px; padding: 16px; border-left: 1px solid var(--line); background: var(--alt); }
+.vil-empty { margin: 0; color: var(--mute); }
+.vil-dhead h3 { margin: 0 0 4px; font: 600 18px/1.2 var(--font-heading); }
+.vil-key { font: 500 10px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+.vil-tiles { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line-strong); }
+.vil-tile { display: grid; justify-items: center; gap: 8px; padding: 20px 8px 12px; background: var(--bg); }
+.vil-tile + .vil-tile { border-left: 1px solid var(--line-strong); }
+.vil-tile img { image-rendering: auto; }
+.vil-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.vil-btn { position: relative; display: grid; place-items: center; height: 34px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 0; background: var(--panel); color: var(--ink); font: 600 11px/1 var(--font-heading); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; cursor: pointer; }
+.vil-btn:hover { border-color: var(--ink); }
+.vil-btn.p { background: var(--carmine-fill); border-color: var(--carmine-fill); color: var(--on-carmine); }
+.vil-btn[data-done]::after { content: attr(data-done); position: absolute; inset: -1px; display: grid; place-items: center; background: var(--ink); color: var(--bg); }
+.vil-files { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 0; font: 400 11px/1.4 var(--font-mono); }
+.vil-files dt { color: var(--mute); text-transform: uppercase; letter-spacing: .08em; font-size: 10px; }
+.vil-files dd { margin: 0; word-break: break-all; user-select: all; }
+.vil-code { margin: 0; max-height: 240px; overflow: auto; padding: 12px; border: 1px solid var(--line-strong); background: var(--well); color: var(--ink); font: 400 11px/1.5 var(--font-mono); white-space: pre-wrap; word-break: break-all; }
+
+@media (max-width: 900px) {
+  .vil-body { grid-template-columns: 1fr; }
+  .vil-detail { position: static; max-height: none; border-left: 0; border-top: 1px solid var(--line); }
+  .vil-count { margin-left: 0; }
+}

@@ -6,7 +6,7 @@ const order = JSON.parse(readFileSync(new URL('./order.json', import.meta.url), 
 /** @type { import('@storybook/html-vite').StorybookConfig } */
 export default {
   framework: '@storybook/html-vite',
-  stories: ['../docs/**/*.mdx', '../stories/**/*.stories.js'],
+  stories: ['../docs/**/*.mdx', '../stories/**/*.mdx', '../stories/**/*.stories.js'],
   addons: ['@storybook/addon-docs'],
   storySorts: [{ order }],
   staticDirs: [

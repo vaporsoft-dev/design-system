@@ -184,7 +184,7 @@
   },
   {
    "name": "MotionKit",
-   "title": "01 Foundations/Motion/Motion Kit",
+   "title": "01 Foundations/Motion/Kit",
    "subtitle": "Sixteen more moves, each with its timing, all looping live",
    "section": "FD",
    "kanji": "基",
@@ -195,7 +195,7 @@
   },
   {
    "name": "MotionSets",
-   "title": "01 Foundations/Motion/Motion Sets",
+   "title": "01 Foundations/Motion/Sets",
    "subtitle": "Four motion sets for busy, done, error and enter: pick one per product",
    "section": "FD",
    "kanji": "基",
@@ -238,7 +238,7 @@
   },
   {
    "name": "GlyphsInterface",
-   "title": "02 Icons and glyphs/Glyphs/Glyphs Interface",
+   "title": "02 Icons and glyphs/Glyphs/Interface",
    "subtitle": "Interface: 68 glyphs",
    "section": "IC",
    "kanji": "印",
@@ -249,7 +249,7 @@
   },
   {
    "name": "GlyphsNavigation",
-   "title": "02 Icons and glyphs/Glyphs/Glyphs Navigation",
+   "title": "02 Icons and glyphs/Glyphs/Navigation",
    "subtitle": "Navigation: 16 glyphs",
    "section": "IC",
    "kanji": "印",
@@ -260,7 +260,7 @@
   },
   {
    "name": "GlyphsEditing",
-   "title": "02 Icons and glyphs/Glyphs/Glyphs Editing",
+   "title": "02 Icons and glyphs/Glyphs/Editing",
    "subtitle": "Editing: 22 glyphs",
    "section": "IC",
    "kanji": "印",
@@ -271,7 +271,7 @@
   },
   {
    "name": "GlyphsFiles",
-   "title": "02 Icons and glyphs/Glyphs/Glyphs Files",
+   "title": "02 Icons and glyphs/Glyphs/Files",
    "subtitle": "Files and storage: 22 glyphs",
    "section": "IC",
    "kanji": "印",
@@ -282,7 +282,7 @@
   },
   {
    "name": "GlyphsCommunication",
-   "title": "02 Icons and glyphs/Glyphs/Glyphs Communication",
+   "title": "02 Icons and glyphs/Glyphs/Communication",
    "subtitle": "Communication: 14 glyphs",
    "section": "IC",
    "kanji": "印",
@@ -293,7 +293,7 @@
   },
   {
    "name": "GlyphsMedia",
-   "title": "02 Icons and glyphs/Glyphs/Glyphs Media",
+   "title": "02 Icons and glyphs/Glyphs/Media",
    "subtitle": "Media: 17 glyphs",
    "section": "IC",
    "kanji": "印",
@@ -304,7 +304,7 @@
   },
   {
    "name": "GlyphsDevices",
-   "title": "02 Icons and glyphs/Glyphs/Glyphs Devices",
+   "title": "02 Icons and glyphs/Glyphs/Devices",
    "subtitle": "Devices and hardware: 19 glyphs",
    "section": "IC",
    "kanji": "印",
@@ -315,7 +315,7 @@
   },
   {
    "name": "GlyphsCharts",
-   "title": "02 Icons and glyphs/Glyphs/Glyphs Charts",
+   "title": "02 Icons and glyphs/Glyphs/Charts",
    "subtitle": "Data and charts: 14 glyphs",
    "section": "IC",
    "kanji": "印",
@@ -326,7 +326,7 @@
   },
   {
    "name": "GlyphsDevelopment",
-   "title": "02 Icons and glyphs/Glyphs/Glyphs Development",
+   "title": "02 Icons and glyphs/Glyphs/Development",
    "subtitle": "Development: 15 glyphs",
    "section": "IC",
    "kanji": "印",
@@ -337,7 +337,7 @@
   },
   {
    "name": "GlyphsStatus",
-   "title": "02 Icons and glyphs/Glyphs/Glyphs Status",
+   "title": "02 Icons and glyphs/Glyphs/Status",
    "subtitle": "Status: 13 glyphs",
    "section": "IC",
    "kanji": "印",
@@ -348,7 +348,7 @@
   },
   {
    "name": "GlyphsSecurity",
-   "title": "02 Icons and glyphs/Glyphs/Glyphs Security",
+   "title": "02 Icons and glyphs/Glyphs/Security",
    "subtitle": "Security: 12 glyphs",
    "section": "IC",
    "kanji": "印",
@@ -359,7 +359,7 @@
   },
   {
    "name": "GlyphsCommerce",
-   "title": "02 Icons and glyphs/Glyphs/Glyphs Commerce",
+   "title": "02 Icons and glyphs/Glyphs/Commerce",
    "subtitle": "Commerce: 12 glyphs",
    "section": "IC",
    "kanji": "印",
@@ -370,7 +370,7 @@
   },
   {
    "name": "GlyphsPeople",
-   "title": "02 Icons and glyphs/Glyphs/Glyphs People",
+   "title": "02 Icons and glyphs/Glyphs/People",
    "subtitle": "People: 10 glyphs",
    "section": "IC",
    "kanji": "印",
@@ -381,7 +381,7 @@
   },
   {
    "name": "GlyphsTime",
-   "title": "02 Icons and glyphs/Glyphs/Glyphs Time",
+   "title": "02 Icons and glyphs/Glyphs/Time",
    "subtitle": "Time and weather: 13 glyphs",
    "section": "IC",
    "kanji": "印",
@@ -392,7 +392,7 @@
   },
   {
    "name": "GlyphsLayout",
-   "title": "02 Icons and glyphs/Glyphs/Glyphs Layout",
+   "title": "02 Icons and glyphs/Glyphs/Layout",
    "subtitle": "Layout and windows: 16 glyphs",
    "section": "IC",
    "kanji": "印",
@@ -403,7 +403,7 @@
   },
   {
    "name": "GlyphsVaporsoft",
-   "title": "02 Icons and glyphs/Glyphs/Glyphs Vaporsoft",
+   "title": "02 Icons and glyphs/Glyphs/Vaporsoft",
    "subtitle": "Vaporsoft: 10 glyphs",
    "section": "IC",
    "kanji": "印",
@@ -414,7 +414,7 @@
   },
   {
    "name": "FileIconsCode",
-   "title": "02 Icons and glyphs/File icons/File Icons Code",
+   "title": "02 Icons and glyphs/File icons/Code",
    "subtitle": "Code: 39 file types · 符 cobalt",
    "section": "IC",
    "kanji": "印",
@@ -425,7 +425,7 @@
   },
   {
    "name": "FileIconsExecutables",
-   "title": "02 Icons and glyphs/File icons/File Icons Executables",
+   "title": "02 Icons and glyphs/File icons/Executables",
    "subtitle": "Executables: 15 file types · 実 carmine",
    "section": "IC",
    "kanji": "印",
@@ -436,7 +436,7 @@
   },
   {
    "name": "FileIconsData",
-   "title": "02 Icons and glyphs/File icons/File Icons Data",
+   "title": "02 Icons and glyphs/File icons/Data",
    "subtitle": "Data and config: 16 file types · 数 jade",
    "section": "IC",
    "kanji": "印",
@@ -447,7 +447,7 @@
   },
   {
    "name": "FileIconsDocuments",
-   "title": "02 Icons and glyphs/File icons/File Icons Documents",
+   "title": "02 Icons and glyphs/File icons/Documents",
    "subtitle": "Documents: 16 file types · 文 slate",
    "section": "IC",
    "kanji": "印",
@@ -458,7 +458,7 @@
   },
   {
    "name": "FileIconsImages",
-   "title": "02 Icons and glyphs/File icons/File Icons Images",
+   "title": "02 Icons and glyphs/File icons/Images",
    "subtitle": "Images and design: 14 file types · 画 violet",
    "section": "IC",
    "kanji": "印",
@@ -469,7 +469,7 @@
   },
   {
    "name": "FileIconsMedia",
-   "title": "02 Icons and glyphs/File icons/File Icons Media",
+   "title": "02 Icons and glyphs/File icons/Media",
    "subtitle": "Media: 11 file types · 映 teal",
    "section": "IC",
    "kanji": "印",
@@ -480,7 +480,7 @@
   },
   {
    "name": "FileIconsArchives",
-   "title": "02 Icons and glyphs/File icons/File Icons Archives",
+   "title": "02 Icons and glyphs/File icons/Archives",
    "subtitle": "Packages and archives: 11 file types · 包 amber",
    "section": "IC",
    "kanji": "印",
@@ -491,7 +491,7 @@
   },
   {
    "name": "FileIconsSystem",
-   "title": "02 Icons and glyphs/File icons/File Icons System",
+   "title": "02 Icons and glyphs/File icons/System",
    "subtitle": "System: 6 file types · 系 graphite",
    "section": "IC",
    "kanji": "印",
@@ -502,7 +502,7 @@
   },
   {
    "name": "FileIconsSecurity",
-   "title": "02 Icons and glyphs/File icons/File Icons Security",
+   "title": "02 Icons and glyphs/File icons/Security",
    "subtitle": "Security: 7 file types · 鍵 ink",
    "section": "IC",
    "kanji": "印",
