@@ -220,6 +220,7 @@
     e.preventDefault();
     var thumb = null;
     if (s) {
+      if (s.hasAttribute('tabindex')) s.focus(); // the click is kept from focusing it, so arrows still work after a drag
       var p0 = pct(s, e.clientX);
       var near = Array.prototype.reduce.call(s.querySelectorAll('.th'), function (best, t) { var d = Math.abs(thumbAt(s, t) - p0); return !best || d < best.d ? { t: t, d: d } : best; }, null);
       if (!near) return; thumb = near.t;
