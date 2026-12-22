@@ -1,5 +1,5 @@
 // Checks the repo before a build ships: every component folder sits in
-// scripts/sections.json exactly once, and everything that
+// scripts/sections.json exactly once, icons carry no metadata, and everything that
 // scripts/generate-stories.mjs writes is committed as generated.
 // Run after `npm run generate` (CI does).
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
@@ -25,6 +25,18 @@ for (const name of folders) {
   if (!seen.has(name) && !placedByGenerator.has(name)) problems.push(`components/${name}/ is missing from scripts/sections.json`);
 }
 
+// Icons ship as plain SVG: no embedded metadata blocks, such as the c2pa
+// provenance manifests that once made up most of each file's size.
+const svgs = [];
+(function walk(dir) {
+  for (const e of readdirSync(dir, { withFileTypes: true })) {
+    const p = join(dir, e.name);
+    if (e.isDirectory()) walk(p); else if (e.name.endsWith('.svg')) svgs.push(p);
+  }
+})(join(root, 'icons'));
+const heavy = svgs.filter((p) => /<metadata|xmlns:c2pa/.test(readFileSync(p, 'utf8')));
+if (heavy.length) problems.push(`${heavy.length} icons carry a <metadata> block; remove it (first: ${heavy[0].slice(root.length + 1)})`);
+
 // Generated files must match what the generator writes from the sources.
 const drift = execFileSync('git', ['status', '--porcelain', '--', 'stories/generated', 'css/vaporsoft.css', 'css/vaporsoft.min.css', 'css/parts',
   'components/index.json', '.storybook/order.json', 'icons/manifest.json'], { cwd: root, encoding: 'utf8' }).trim();
@@ -34,4 +46,4 @@ if (problems.length) {
   console.error(problems.map((p) => `- ${p}`).join('\n'));
   process.exit(1);
 }
-console.log(`Checks passed: ${folders.length} components, generated files up to date.`);
+console.log(`Checks passed: ${folders.length} components, ${svgs.length} clean icons, generated files up to date.`);
