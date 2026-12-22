@@ -1,16 +1,17 @@
 name: CI
 
-# Every push to main builds and checks the design system and redeploys
-# Storybook to GitHub Pages. Packing and publishing happen only when someone
-# runs this workflow by hand with "release" ticked. No git tags before 1.0:
-# scripts/version.mjs numbers each commit 0.<minor>.<commit count>.
+# Every push to main builds and checks the design system, test-packs the npm
+# and NuGet packages and redeploys Storybook to GitHub Pages. Packages are kept
+# and published only when someone runs this workflow by hand with "release"
+# ticked. No git tags before 1.0: scripts/version.mjs numbers each commit
+# 0.<minor>.<commit count>.
 on:
   push:
     branches: [main]
   workflow_dispatch:
     inputs:
       release:
-        description: Pack this commit and publish it to the registries that are set up
+        description: Pack this commit and publish it to npm and NuGet where they are set up
         type: boolean
         default: false
 
@@ -52,6 +53,26 @@ jobs:
         run: |
           npm version "${{ steps.version.outputs.version }}" --no-git-tag-version
           mkdir -p dist && npm pack --pack-destination dist
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      # Avalonia and the WPF reference packs, restored once per project change.
+      - uses: actions/cache@v5
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('platforms/xaml/**/*.csproj', 'platforms/xaml/Directory.Build.props') }}
+          restore-keys: nuget-${{ runner.os }}-
+      # Same rule as the web package: a push packs into a temp folder that is
+      # thrown away, a release run packs into dist/ and keeps it.
+      - name: Pack the XAML packages
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          OUT: ${{ inputs.release && 'dist' || format('{0}/nupkg', runner.temp) }}
+        run: |
+          for proj in platforms/xaml/*/*.csproj; do
+            dotnet pack "$proj" -c Release -o "$OUT" -p:Version="$VERSION" -p:ContinuousIntegrationBuild=true -nologo
+          done
+          ls "$OUT"/*.nupkg
       - uses: actions/upload-pages-artifact@v5
         with:
           path: storybook-static
@@ -113,10 +134,41 @@ jobs:
           if [ -n "$NPM_TOKEN" ]; then npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"; fi
           npm publish "$tarball" --access public --provenance
 
+  # Release runs only. Publishes with nuget.org trusted publishing, so no API
+  # key is stored: set the NUGET_USER variable to the nuget.org account (Vaporsoft)
+  # once its trusted publishing policy for this repo and ci.yml exists.
+  # Until then it skips with a notice.
+  nuget:
+    needs: build
+    if: ${{ inputs.release && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # trusted publishing
+    env:
+      VERSION: ${{ needs.build.outputs.version }}
+    steps:
+      - name: Skip until nuget.org is set up
+        if: ${{ vars.NUGET_USER == '' }}
+        run: echo "::notice title=NuGet publish skipped::Set the NUGET_USER variable after adding the nuget.org trusted publishing policy, to publish $VERSION."
+      - uses: actions/download-artifact@v7
+        if: ${{ vars.NUGET_USER != '' }}
+        with:
+          name: vaporsoft-design-system-${{ needs.build.outputs.version }}
+          path: dist
+      # Asked for right before the push: the key it returns lasts one hour.
+      - id: login
+        if: ${{ vars.NUGET_USER != '' }}
+        uses: NuGet/login@v1
+        with:
+          user: ${{ vars.NUGET_USER }}
+      - name: Push to nuget.org
+        if: ${{ vars.NUGET_USER != '' }}
+        run: dotnet nuget push "dist/*.nupkg" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
+
   # Off until 1.0: tags and GitHub releases start when package.json says 1.0.0.
   # From then on each release run gets a v<version> tag and a release with its packages.
   release:
-    needs: [build, npm]
+    needs: [build, npm, nuget]
     if: ${{ inputs.release && github.ref == 'refs/heads/main' && !startsWith(needs.build.outputs.version, '0.') }}
     runs-on: ubuntu-latest
     permissions:

@@ -42,7 +42,7 @@ Edit a component in `components/<Name>/`. The stories regenerate on every run, o
 
 ## Releases
 
-Every push to `main` runs `.github/workflows/ci.yml`: it builds and checks the system and redeploys Storybook. Nothing is packed or published on a push. To release, open Actions > CI > Run workflow on `main` and tick **release**: that run packs this commit and publishes it to every registry that is set up, and keeps the packages as one download on the run's page. There are no git tags before 1.0, so the version is `0.<minor>.<commit count>` from `scripts/version.mjs` (major and minor come from `package.json`).
+Every push to `main` runs `.github/workflows/ci.yml`: it builds and checks the system, redeploys Storybook and test-packs the npm and NuGet packages without keeping them. Nothing is published on a push. To release, open Actions > CI > Run workflow on `main` and tick **release**: that run packs this commit and publishes it to every registry that is set up, and keeps the packages as one download on the run's page. There are no git tags before 1.0, so the version is `0.<minor>.<commit count>` from `scripts/version.mjs` (major and minor come from `package.json`).
 
 Tags and GitHub releases are switched off until 1.0. When `package.json` says `1.0.0`, every release run also gives its version a `v<version>` tag and a release with its packages.
 
@@ -51,3 +51,4 @@ Publishing turns on per registry once it is set up in the repository's Actions s
 | Registry | Set up |
 | --- | --- |
 | npm (`@vaporsoft/design-system`) | Secret `NPM_TOKEN`, or trusted publishing on npmjs.com for `ci.yml` plus variable `NPM_TRUSTED_PUBLISHING` = `true` |
+| NuGet (`Vaporsoft.DesignSystem.Wpf`, `Vaporsoft.DesignSystem.Avalonia`) | Trusted publishing policy on nuget.org for `vaporsoft-dev/design-system`, workflow `ci.yml`, plus variable `NUGET_USER` = the nuget.org account name. No API key is stored |
