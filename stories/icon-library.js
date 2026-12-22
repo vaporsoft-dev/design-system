@@ -44,7 +44,7 @@ export function mountIconLibrary(host, base = 'icons/') {
   for (const t of ['light', 'dark']) {
     const b = el('button', null, t === 'light' ? 'Light' : 'Dark');
     b.type = 'button';
-    b.dataset.theme = t;
+    b.dataset.mode = t;
     b.setAttribute('aria-pressed', String(t === state.theme));
     segTheme.append(b);
   }
@@ -120,10 +120,17 @@ export function mountIconLibrary(host, base = 'icons/') {
     }
     setTimeout(() => delete button.dataset.done, 1400);
   };
+  // The files carry an XML declaration and a large provenance <metadata>
+  // block; the copied code is the drawing alone.
+  const tidy = (svg) => svg
+    .replace(/<\?xml[^>]*>\s*/, '')
+    .replace(/<metadata>[\s\S]*?<\/metadata>/g, '')
+    .replace(/\s+xmlns:c2pa="[^"]*"/, '')
+    .trim();
   const fetchText = (url) => fetch(url).then((r) => {
     if (!r.ok) throw new Error(r.status);
     return r.text();
-  });
+  }).then(tidy);
 
   const showDetail = () => {
     const icon = icons[state.pick];
@@ -206,7 +213,7 @@ export function mountIconLibrary(host, base = 'icons/') {
   segTheme.addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;
-    state.theme = b.dataset.theme;
+    state.theme = b.dataset.mode;
     root.dataset.theme = state.theme;
     for (const x of segTheme.children) x.setAttribute('aria-pressed', String(x === b));
     setImages();
