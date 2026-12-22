@@ -1,4 +1,4 @@
-/* Vaporsoft design system · behaviour layer (v11, 22 Dec 2026)
+/* Vaporsoft design system · behaviour layer (v12, 22 Dec 2026)
  * One small script that makes the static component markup respond:
  * segmented groups, tabs, checkboxes, radios, switches, chips, options,
  * accordions, steppers, removable chips, dismissable messages, copy
@@ -133,9 +133,15 @@
       node.textContent = String(v); return;
     }
     // Copy buttons.
-    if ((el = closest(t, '.copy,.cw-btn,.dc-copy,.mk-copy'))) {
+    // A .cw-btn copies only when it says Copy; Pause, Clear and the like are the page's own.
+    if ((el = closest(t, '.copy,.cw-btn,.dc-copy,.mk-copy')) && (!el.classList.contains('cw-btn') || /copy/i.test(el.getAttribute('aria-label') || el.textContent))) {
       if (el.classList.contains('done') || el.classList.contains('fail')) return;
-      var txt = '', code = closest(el, '.cw,.dc-code,.cmd,.ex,.rw'); if (code) { var pre = code.querySelector('pre,code'); txt = pre ? pre.textContent : ''; }
+      var txt = '', code = closest(el, '.cw,.dc-code,.cmd,.ex,.rw');
+      if (code) {
+        var pre = code.querySelector('pre,code');
+        // The prompt ($) is never copied.
+        if (pre) { pre = pre.cloneNode(true); if (code.classList.contains('cmd')) pre.querySelectorAll('.p').forEach(function (n) { n.remove(); }); txt = pre.textContent.trim(); }
+      }
       if (navigator.clipboard && txt) navigator.clipboard.writeText(txt).catch(function () {});
       flash(el, 'done', 'Copied', 1600); return;
     }
@@ -168,9 +174,26 @@
     var c = pg.querySelector('.pgr2-n'); if (c) c.innerHTML = '<b>' + String(n).padStart(2, '0') + '</b> / ' + String(items.length).padStart(2, '0');
   }
 
-  // Arrow keys move through tabs and segmented groups.
+  // Space and Enter press controls drawn as spans (checkboxes, radios,
+  // switches, accordion heads and other role=button elements), as they
+  // would a real button.
+  doc.addEventListener('keydown', function (e) {
+    if (e.key !== ' ' && e.key !== 'Enter') return;
+    var el = e.target;
+    if (!el.matches || el.matches('button,a,input,textarea,select,[contenteditable]')) return;
+    if (!el.matches('[role=checkbox],[role=radio],[role=switch],[role=button],[role=tab],[role=option],.acc-s')) return;
+    e.preventDefault(); el.click();
+  });
+
+  // Arrow keys move through tabs and segmented groups, and step sliders.
   doc.addEventListener('keydown', function (e) {
     if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].indexOf(e.key) < 0) return;
+    var sl = closest(e.target, '.sld');
+    if (sl && e.target === sl) {
+      var th = sl.querySelector('.th'); if (!th) return;
+      var d = e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -1 : 1, ticks = sl.querySelectorAll('.tc');
+      setSlider(sl, thumbAt(sl, th) + d * (ticks.length > 1 ? 100 / (ticks.length - 1) : 1), th); e.preventDefault(); return;
+    }
     var el = closest(e.target, '[role=tab],.tabs>button,.seg>button,.tgl>button,.seg2>button,.amt>button'); if (!el) return;
     var all = siblings(el, 'button'), i = all.indexOf(el);
     var n = all[(i + (e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 1) + all.length) % all.length];
@@ -179,11 +202,16 @@
 
   // Sliders, the compare slider and scroll rails: drag.
   function pct(el, x) { var r = el.getBoundingClientRect(); return Math.max(0, Math.min(100, (x - r.left) / r.width * 100)); }
+  // Where a thumb sits, in percent, whether set inline or through --v.
+  function thumbAt(s, t) { var r = t.getBoundingClientRect(); return pct(s, r.left + r.width / 2); }
   function setSlider(s, p, thumb) {
     var ths = s.querySelectorAll('.th'), fl = s.querySelector('.fl'), ticks = s.querySelectorAll('.tc');
-    if (ticks.length) { var stepw = 100 / (ticks.length - 1); p = Math.round(p / stepw) * stepw; }
+    p = Math.max(0, Math.min(100, p));
+    if (ticks.length > 1) { var stepw = 100 / (ticks.length - 1); p = Math.round(p / stepw) * stepw; }
+    var ps = Array.prototype.map.call(ths, function (t) { return t === thumb ? p : thumbAt(s, t); });
     thumb.style.left = p + '%';
-    var ps = Array.prototype.map.call(ths, function (t) { return parseFloat(t.style.left) || 0; }).sort(function (a, b) { return a - b; });
+    ps.sort(function (a, b) { return a - b; });
+    if (s.hasAttribute('aria-valuenow')) s.setAttribute('aria-valuenow', Math.round(p));
     if (fl) { if (ps.length > 1) { fl.style.left = ps[0] + '%'; fl.style.width = (ps[ps.length - 1] - ps[0]) + '%'; } else { fl.style.left = '0'; fl.style.width = p + '%'; } }
   }
   doc.addEventListener('pointerdown', function (e) {
@@ -193,7 +221,8 @@
     var thumb = null;
     if (s) {
       var p0 = pct(s, e.clientX);
-      thumb = Array.prototype.reduce.call(s.querySelectorAll('.th'), function (best, t) { var d = Math.abs((parseFloat(t.style.left) || 0) - p0); return !best || d < best.d ? { t: t, d: d } : best; }, null).t;
+      var near = Array.prototype.reduce.call(s.querySelectorAll('.th'), function (best, t) { var d = Math.abs(thumbAt(s, t) - p0); return !best || d < best.d ? { t: t, d: d } : best; }, null);
+      if (!near) return; thumb = near.t;
     }
     function move(ev) {
       if (s) setSlider(s, pct(s, ev.clientX), thumb);

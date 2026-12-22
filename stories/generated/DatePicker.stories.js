@@ -2,6 +2,7 @@
 import html from '../../components/DatePicker/preview.html?raw';
 import code from './DatePicker.code.html?raw';
 import notes from './DatePicker.notes.html?raw';
+import snippet from './DatePicker.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Date Picker",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Date Picker","subtitle":"Calendar, time list and date range","id":"VS-FM-04"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Date Picker","subtitle":"Calendar, time list and date range","id":"VS-FM-04"} }, context),
 };

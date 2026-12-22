@@ -2,6 +2,7 @@
 import html from '../../components/Tag/preview.html?raw';
 import code from './Tag.code.html?raw';
 import notes from './Tag.notes.html?raw';
+import snippet from './Tag.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Tag",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Tag","subtitle":"Topics and filters you can pick or remove","id":"VS-BG-02"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Tag","subtitle":"Topics and filters you can pick or remove","id":"VS-BG-02"} }, context),
 };

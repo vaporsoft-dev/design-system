@@ -2,6 +2,7 @@
 import html from '../../components/MediaCard/preview.html?raw';
 import code from './MediaCard.code.html?raw';
 import notes from './MediaCard.notes.html?raw';
+import snippet from './MediaCard.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Media Card",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Media Card","subtitle":"An image or render with its title and actions","id":"VS-CD-02"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Media Card","subtitle":"An image or render with its title and actions","id":"VS-CD-02"} }, context),
 };

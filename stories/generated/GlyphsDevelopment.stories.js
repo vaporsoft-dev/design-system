@@ -2,6 +2,7 @@
 import html from '../../components/GlyphsDevelopment/preview.html?raw';
 import code from './GlyphsDevelopment.code.html?raw';
 import notes from './GlyphsDevelopment.notes.html?raw';
+import snippet from './GlyphsDevelopment.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Development",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Development","subtitle":"Development: 15 glyphs","id":"VS-IC-09"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Development","subtitle":"Development: 15 glyphs","id":"VS-IC-09"} }, context),
 };

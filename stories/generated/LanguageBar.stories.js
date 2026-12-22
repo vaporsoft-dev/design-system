@@ -2,6 +2,7 @@
 import html from '../../components/LanguageBar/preview.html?raw';
 import code from './LanguageBar.code.html?raw';
 import notes from './LanguageBar.notes.html?raw';
+import snippet from './LanguageBar.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Language Bar",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Language Bar","subtitle":"GitHub language breakdown","id":"VS-DT-04"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Language Bar","subtitle":"GitHub language breakdown","id":"VS-DT-04"} }, context),
 };

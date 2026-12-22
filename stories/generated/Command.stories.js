@@ -2,6 +2,7 @@
 import html from '../../components/Command/preview.html?raw';
 import code from './Command.code.html?raw';
 import notes from './Command.notes.html?raw';
+import snippet from './Command.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Command",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Command","subtitle":"One-line command with a carmine prompt and Copy","id":"VS-CO-01"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Command","subtitle":"One-line command with a carmine prompt and Copy","id":"VS-CO-01"} }, context),
 };

@@ -1,0 +1,785 @@
+{
+ "load": "Load core.min.css first, then the parts a page uses in the order listed here.",
+ "core": "core.min.css",
+ "parts": {
+  "Logo": {
+   "file": "logo.min.css",
+   "needs": []
+  },
+  "ProductMark": {
+   "file": "product-mark.min.css",
+   "needs": []
+  },
+  "Seal": {
+   "file": "seal.min.css",
+   "needs": []
+  },
+  "Motifs": {
+   "file": "motifs.min.css",
+   "needs": []
+  },
+  "Swatch": {
+   "file": "swatch.min.css",
+   "needs": [
+    "CodeWindow"
+   ]
+  },
+  "KanjiSet": {
+   "file": "kanji-set.min.css",
+   "needs": []
+  },
+  "Divider": {
+   "file": "divider.min.css",
+   "needs": []
+  },
+  "Motion": {
+   "file": "motion.min.css",
+   "needs": [
+    "Seal"
+   ]
+  },
+  "MotionSets": {
+   "file": "motion-sets.min.css",
+   "needs": []
+  },
+  "GlyphsInterface": {
+   "file": "glyphs-interface.min.css",
+   "needs": []
+  },
+  "GlyphsNavigation": {
+   "file": "glyphs-navigation.min.css",
+   "needs": [
+    "GlyphsInterface"
+   ]
+  },
+  "GlyphsEditing": {
+   "file": "glyphs-editing.min.css",
+   "needs": [
+    "GlyphsInterface"
+   ]
+  },
+  "GlyphsFiles": {
+   "file": "glyphs-files.min.css",
+   "needs": [
+    "GlyphsInterface"
+   ]
+  },
+  "GlyphsCommunication": {
+   "file": "glyphs-communication.min.css",
+   "needs": [
+    "GlyphsInterface"
+   ]
+  },
+  "GlyphsMedia": {
+   "file": "glyphs-media.min.css",
+   "needs": [
+    "GlyphsInterface"
+   ]
+  },
+  "GlyphsDevices": {
+   "file": "glyphs-devices.min.css",
+   "needs": [
+    "GlyphsInterface"
+   ]
+  },
+  "GlyphsCharts": {
+   "file": "glyphs-charts.min.css",
+   "needs": [
+    "GlyphsInterface"
+   ]
+  },
+  "GlyphsDevelopment": {
+   "file": "glyphs-development.min.css",
+   "needs": [
+    "GlyphsInterface"
+   ]
+  },
+  "GlyphsStatus": {
+   "file": "glyphs-status.min.css",
+   "needs": [
+    "GlyphsInterface"
+   ]
+  },
+  "GlyphsSecurity": {
+   "file": "glyphs-security.min.css",
+   "needs": [
+    "GlyphsInterface"
+   ]
+  },
+  "GlyphsCommerce": {
+   "file": "glyphs-commerce.min.css",
+   "needs": [
+    "GlyphsInterface"
+   ]
+  },
+  "GlyphsPeople": {
+   "file": "glyphs-people.min.css",
+   "needs": [
+    "GlyphsInterface"
+   ]
+  },
+  "GlyphsTime": {
+   "file": "glyphs-time.min.css",
+   "needs": [
+    "GlyphsInterface"
+   ]
+  },
+  "GlyphsLayout": {
+   "file": "glyphs-layout.min.css",
+   "needs": [
+    "GlyphsInterface"
+   ]
+  },
+  "GlyphsVaporsoft": {
+   "file": "glyphs-vaporsoft.min.css",
+   "needs": [
+    "GlyphsInterface"
+   ]
+  },
+  "FileIconsCode": {
+   "file": "file-icons-code.min.css",
+   "needs": []
+  },
+  "FileIconsExecutables": {
+   "file": "file-icons-executables.min.css",
+   "needs": [
+    "FileIconsCode"
+   ]
+  },
+  "FileIconsData": {
+   "file": "file-icons-data.min.css",
+   "needs": [
+    "FileIconsCode"
+   ]
+  },
+  "FileIconsDocuments": {
+   "file": "file-icons-documents.min.css",
+   "needs": [
+    "FileIconsCode"
+   ]
+  },
+  "FileIconsImages": {
+   "file": "file-icons-images.min.css",
+   "needs": [
+    "FileIconsCode"
+   ]
+  },
+  "FileIconsMedia": {
+   "file": "file-icons-media.min.css",
+   "needs": [
+    "FileIconsCode"
+   ]
+  },
+  "FileIconsArchives": {
+   "file": "file-icons-archives.min.css",
+   "needs": [
+    "FileIconsCode"
+   ]
+  },
+  "FileIconsSystem": {
+   "file": "file-icons-system.min.css",
+   "needs": [
+    "FileIconsCode"
+   ]
+  },
+  "FileIconsSecurity": {
+   "file": "file-icons-security.min.css",
+   "needs": [
+    "FileIconsCode"
+   ]
+  },
+  "FolderIcons": {
+   "file": "folder-icons.min.css",
+   "needs": []
+  },
+  "PlaceIcons": {
+   "file": "place-icons.min.css",
+   "needs": []
+  },
+  "AppIcons": {
+   "file": "app-icons.min.css",
+   "needs": []
+  },
+  "Button": {
+   "file": "button.min.css",
+   "needs": [
+    "MotionSets"
+   ]
+  },
+  "ButtonGroup": {
+   "file": "button-group.min.css",
+   "needs": [
+    "MotionSets"
+   ]
+  },
+  "CopyButton": {
+   "file": "copy-button.min.css",
+   "needs": [
+    "GlyphsInterface"
+   ]
+  },
+  "Link": {
+   "file": "link.min.css",
+   "needs": []
+  },
+  "Kbd": {
+   "file": "kbd.min.css",
+   "needs": []
+  },
+  "ThemeToggle": {
+   "file": "theme-toggle.min.css",
+   "needs": [
+    "GlyphsInterface"
+   ]
+  },
+  "TextField": {
+   "file": "text-field.min.css",
+   "needs": [
+    "SearchField"
+   ]
+  },
+  "TextArea": {
+   "file": "text-area.min.css",
+   "needs": [
+    "TextField",
+    "SearchField"
+   ]
+  },
+  "SearchField": {
+   "file": "search-field.min.css",
+   "needs": [
+    "GlyphsInterface",
+    "Kbd"
+   ]
+  },
+  "CodeInput": {
+   "file": "code-input.min.css",
+   "needs": []
+  },
+  "NumberStepper": {
+   "file": "number-stepper.min.css",
+   "needs": [
+    "GlyphsInterface"
+   ]
+  },
+  "Choice": {
+   "file": "choice.min.css",
+   "needs": [
+    "Notice"
+   ]
+  },
+  "Select": {
+   "file": "select.min.css",
+   "needs": [
+    "GlyphsInterface",
+    "TextField",
+    "SearchField"
+   ]
+  },
+  "Slider": {
+   "file": "slider.min.css",
+   "needs": []
+  },
+  "DatePicker": {
+   "file": "date-picker.min.css",
+   "needs": [
+    "GlyphsInterface"
+   ]
+  },
+  "ColorPicker": {
+   "file": "color-picker.min.css",
+   "needs": [
+    "SearchField",
+    "Notice"
+   ]
+  },
+  "TagInput": {
+   "file": "tag-input.min.css",
+   "needs": [
+    "GlyphsInterface",
+    "TextField",
+    "SearchField"
+   ]
+  },
+  "FormSection": {
+   "file": "form-section.min.css",
+   "needs": [
+    "KanjiSet",
+    "MotionSets",
+    "TextField",
+    "SearchField"
+   ]
+  },
+  "FileDrop": {
+   "file": "file-drop.min.css",
+   "needs": [
+    "GlyphsInterface",
+    "Link"
+   ]
+  },
+  "Header": {
+   "file": "header.min.css",
+   "needs": [
+    "Logo",
+    "MotionSets",
+    "CodeWindow"
+   ]
+  },
+  "Footer": {
+   "file": "footer.min.css",
+   "needs": []
+  },
+  "TableOfContents": {
+   "file": "table-of-contents.min.css",
+   "needs": [
+    "KanjiSet"
+   ]
+  },
+  "Tabs": {
+   "file": "tabs.min.css",
+   "needs": []
+  },
+  "Accordion": {
+   "file": "accordion.min.css",
+   "needs": [
+    "GlyphsInterface"
+   ]
+  },
+  "Breadcrumb": {
+   "file": "breadcrumb.min.css",
+   "needs": []
+  },
+  "Stepper": {
+   "file": "stepper.min.css",
+   "needs": []
+  },
+  "Pager": {
+   "file": "pager.min.css",
+   "needs": [
+    "Notice"
+   ]
+  },
+  "Pagination": {
+   "file": "pagination.min.css",
+   "needs": [
+    "GlyphsInterface"
+   ]
+  },
+  "FilterBar": {
+   "file": "filter-bar.min.css",
+   "needs": [
+    "GlyphsInterface",
+    "SearchField",
+    "Select",
+    "TagInput",
+    "Notice"
+   ]
+  },
+  "Table": {
+   "file": "table.min.css",
+   "needs": [
+    "GlyphsInterface"
+   ]
+  },
+  "List": {
+   "file": "list.min.css",
+   "needs": []
+  },
+  "DetailList": {
+   "file": "detail-list.min.css",
+   "needs": [
+    "Table"
+   ]
+  },
+  "TreeView": {
+   "file": "tree-view.min.css",
+   "needs": [
+    "GlyphsInterface",
+    "Accordion"
+   ]
+  },
+  "ViewTypes": {
+   "file": "view-types.min.css",
+   "needs": [
+    "GlyphsInterface",
+    "ThemeToggle"
+   ]
+  },
+  "Chart": {
+   "file": "chart.min.css",
+   "needs": []
+  },
+  "ChartKit": {
+   "file": "chart-kit.min.css",
+   "needs": []
+  },
+  "StatBlock": {
+   "file": "stat-block.min.css",
+   "needs": []
+  },
+  "LanguageBar": {
+   "file": "language-bar.min.css",
+   "needs": []
+  },
+  "SpecChip": {
+   "file": "spec-chip.min.css",
+   "needs": [
+    "Notice"
+   ]
+  },
+  "FlowDiagram": {
+   "file": "flow-diagram.min.css",
+   "needs": [
+    "MotionSets",
+    "Chart",
+    "CodeWindow"
+   ]
+  },
+  "StatusIndicator": {
+   "file": "status-indicator.min.css",
+   "needs": [
+    "SpecChip",
+    "Notice"
+   ]
+  },
+  "Progress": {
+   "file": "progress.min.css",
+   "needs": []
+  },
+  "Loader": {
+   "file": "loader.min.css",
+   "needs": []
+  },
+  "Skeleton": {
+   "file": "skeleton.min.css",
+   "needs": []
+  },
+  "EmptyState": {
+   "file": "empty-state.min.css",
+   "needs": [
+    "MotionSets"
+   ]
+  },
+  "ActivityList": {
+   "file": "activity-list.min.css",
+   "needs": [
+    "GlyphsInterface",
+    "Avatar"
+   ]
+  },
+  "Timeline": {
+   "file": "timeline.min.css",
+   "needs": [
+    "Notice"
+   ]
+  },
+  "Avatar": {
+   "file": "avatar.min.css",
+   "needs": []
+  },
+  "Tooltip": {
+   "file": "tooltip.min.css",
+   "needs": []
+  },
+  "CompareSlider": {
+   "file": "compare-slider.min.css",
+   "needs": [
+    "CodeWindow"
+   ]
+  },
+  "Badge": {
+   "file": "badge.min.css",
+   "needs": []
+  },
+  "Tag": {
+   "file": "tag.min.css",
+   "needs": []
+  },
+  "LanguageChip": {
+   "file": "language-chip.min.css",
+   "needs": []
+  },
+  "PlatformBadge": {
+   "file": "platform-badge.min.css",
+   "needs": [
+    "GlyphsInterface"
+   ]
+  },
+  "RepoBadge": {
+   "file": "repo-badge.min.css",
+   "needs": [
+    "CodeWindow"
+   ]
+  },
+  "FeatureCard": {
+   "file": "feature-card.min.css",
+   "needs": [
+    "KanjiSet"
+   ]
+  },
+  "MediaCard": {
+   "file": "media-card.min.css",
+   "needs": [
+    "GlyphsInterface",
+    "FileDrop",
+    "FeatureCard"
+   ]
+  },
+  "AssetCard": {
+   "file": "asset-card.min.css",
+   "needs": [
+    "MotionSets",
+    "GlyphsInterface",
+    "FileIconsCode"
+   ]
+  },
+  "ProfileCard": {
+   "file": "profile-card.min.css",
+   "needs": [
+    "MotionSets",
+    "GlyphsInterface",
+    "FeatureCard"
+   ]
+  },
+  "Callout": {
+   "file": "callout.min.css",
+   "needs": [
+    "GlyphsInterface"
+   ]
+  },
+  "HoverCard": {
+   "file": "hover-card.min.css",
+   "needs": [
+    "FeatureCard",
+    "ProfileCard"
+   ]
+  },
+  "ProductCard": {
+   "file": "product-card.min.css",
+   "needs": [
+    "ProductMark",
+    "SpecChip"
+   ]
+  },
+  "ProductLoom": {
+   "file": "product-loom.min.css",
+   "needs": [
+    "ProductMark",
+    "ProductCard"
+   ]
+  },
+  "ReleaseCard": {
+   "file": "release-card.min.css",
+   "needs": [
+    "MotionSets",
+    "GlyphsInterface",
+    "FileIconsCode",
+    "Badge",
+    "FeatureCard",
+    "AssetCard",
+    "DownloadRow",
+    "Notice"
+   ]
+  },
+  "TierCard": {
+   "file": "tier-card.min.css",
+   "needs": [
+    "MotionSets",
+    "GlyphsInterface",
+    "FeatureCard"
+   ]
+  },
+  "DownloadRow": {
+   "file": "download-row.min.css",
+   "needs": [
+    "MotionSets",
+    "GlyphsInterface",
+    "FileIconsCode",
+    "ReleaseCard"
+   ]
+  },
+  "AppWindow": {
+   "file": "app-window.min.css",
+   "needs": [
+    "Notice"
+   ]
+  },
+  "Panel": {
+   "file": "panel.min.css",
+   "needs": [
+    "MotionSets",
+    "GlyphsInterface"
+   ]
+  },
+  "SplitPane": {
+   "file": "split-pane.min.css",
+   "needs": []
+  },
+  "Sidebar": {
+   "file": "sidebar.min.css",
+   "needs": [
+    "GlyphsInterface",
+    "Notice"
+   ]
+  },
+  "Inspector": {
+   "file": "inspector.min.css",
+   "needs": [
+    "GlyphsInterface",
+    "Choice",
+    "Notice"
+   ]
+  },
+  "Scrollbar": {
+   "file": "scrollbar.min.css",
+   "needs": [
+    "Slider",
+    "CodeWindow"
+   ]
+  },
+  "Toolbar": {
+   "file": "toolbar.min.css",
+   "needs": [
+    "MotionSets",
+    "GlyphsInterface",
+    "Notice"
+   ]
+  },
+  "StatusBar": {
+   "file": "status-bar.min.css",
+   "needs": [
+    "SpecChip",
+    "Notice"
+   ]
+  },
+  "Dialog": {
+   "file": "dialog.min.css",
+   "needs": [
+    "MotionSets",
+    "GlyphsInterface"
+   ]
+  },
+  "Drawer": {
+   "file": "drawer.min.css",
+   "needs": [
+    "MotionSets",
+    "GlyphsInterface",
+    "Panel"
+   ]
+  },
+  "Popover": {
+   "file": "popover.min.css",
+   "needs": []
+  },
+  "Menu": {
+   "file": "menu.min.css",
+   "needs": [
+    "GlyphsInterface",
+    "Kbd"
+   ]
+  },
+  "CommandPalette": {
+   "file": "command-palette.min.css",
+   "needs": [
+    "GlyphsInterface",
+    "Kbd",
+    "Notice"
+   ]
+  },
+  "ShortcutSheet": {
+   "file": "shortcut-sheet.min.css",
+   "needs": [
+    "Kbd",
+    "Menu"
+   ]
+  },
+  "Banner": {
+   "file": "banner.min.css",
+   "needs": [
+    "GlyphsInterface"
+   ]
+  },
+  "Notice": {
+   "file": "notice.min.css",
+   "needs": [
+    "GlyphsInterface"
+   ]
+  },
+  "Toast": {
+   "file": "toast.min.css",
+   "needs": [
+    "Notice"
+   ]
+  },
+  "NotificationCentre": {
+   "file": "notification-centre.min.css",
+   "needs": [
+    "GlyphsInterface",
+    "Header",
+    "FeatureCard"
+   ]
+  },
+  "UpdatePrompt": {
+   "file": "update-prompt.min.css",
+   "needs": [
+    "MotionSets",
+    "FeatureCard",
+    "ProfileCard",
+    "HoverCard"
+   ]
+  },
+  "CodeWindow": {
+   "file": "code-window.min.css",
+   "needs": []
+  },
+  "InlineCode": {
+   "file": "inline-code.min.css",
+   "needs": []
+  },
+  "DiffView": {
+   "file": "diff-view.min.css",
+   "needs": [
+    "CodeWindow"
+   ]
+  },
+  "Command": {
+   "file": "command.min.css",
+   "needs": [
+    "MotionSets"
+   ]
+  },
+  "Terminal": {
+   "file": "terminal.min.css",
+   "needs": [
+    "MotionSets",
+    "GlyphsInterface",
+    "CodeWindow"
+   ]
+  },
+  "ReadmeView": {
+   "file": "readme-view.min.css",
+   "needs": []
+  },
+  "DataInspector": {
+   "file": "data-inspector.min.css",
+   "needs": [
+    "GlyphsInterface",
+    "ChartKit"
+   ]
+  },
+  "SectionHead": {
+   "file": "section-head.min.css",
+   "needs": [
+    "KanjiSet"
+   ]
+  },
+  "SnapSection": {
+   "file": "snap-section.min.css",
+   "needs": [
+    "KanjiSet",
+    "Header",
+    "SectionHead"
+   ]
+  }
+ }
+}

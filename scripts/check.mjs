@@ -26,7 +26,7 @@ for (const name of folders) {
 }
 
 // Generated files must match what the generator writes from the sources.
-const drift = execFileSync('git', ['status', '--porcelain', '--', 'stories/generated', 'css/vaporsoft.css',
+const drift = execFileSync('git', ['status', '--porcelain', '--', 'stories/generated', 'css/vaporsoft.css', 'css/vaporsoft.min.css', 'css/parts',
   'components/index.json', '.storybook/order.json', 'icons/manifest.json'], { cwd: root, encoding: 'utf8' }).trim();
 if (drift) problems.push(`generated files are out of date; run npm run generate and commit:\n${drift}`);
 

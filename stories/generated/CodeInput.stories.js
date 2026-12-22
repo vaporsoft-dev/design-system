@@ -2,6 +2,7 @@
 import html from '../../components/CodeInput/preview.html?raw';
 import code from './CodeInput.code.html?raw';
 import notes from './CodeInput.notes.html?raw';
+import snippet from './CodeInput.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Code Input",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Code Input","subtitle":"One-time code boxes, centred and split three and three","id":"VS-FM-04"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Code Input","subtitle":"One-time code boxes, centred and split three and three","id":"VS-FM-04"} }, context),
 };

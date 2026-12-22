@@ -1,0 +1,1 @@
+.tip{position:relative;display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);font-size:12px;padding:8px 12px;border-radius:var(--radius-sm)}.tip:after{content:"";position:absolute;left:50%;bottom:-4px;width:8px;height:8px;margin-left:-4px;background:var(--ink);transform:rotate(45deg)}

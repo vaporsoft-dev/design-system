@@ -2,6 +2,7 @@
 import html from '../../components/Stepper/preview.html?raw';
 import code from './Stepper.code.html?raw';
 import notes from './Stepper.notes.html?raw';
+import snippet from './Stepper.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Stepper",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Stepper","subtitle":"Numbered steps: done, current and to come","id":"VS-NV-04"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Stepper","subtitle":"Numbered steps: done, current and to come","id":"VS-NV-04"} }, context),
 };

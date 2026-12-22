@@ -2,6 +2,7 @@
 import html from '../../components/InlineCode/preview.html?raw';
 import code from './InlineCode.code.html?raw';
 import notes from './InlineCode.notes.html?raw';
+import snippet from './InlineCode.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Inline Code",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Inline Code","subtitle":"Code inside running text and tables","id":"VS-CO-02"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Inline Code","subtitle":"Code inside running text and tables","id":"VS-CO-02"} }, context),
 };

@@ -2,6 +2,7 @@
 import html from '../../components/Motifs/preview.html?raw';
 import code from './Motifs.code.html?raw';
 import notes from './Motifs.notes.html?raw';
+import snippet from './Motifs.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Motifs",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Motifs","subtitle":"Crop marks, rulers, leaders, indices and the dot field","id":"VS-FD-04"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Motifs","subtitle":"Crop marks, rulers, leaders, indices and the dot field","id":"VS-FD-04"} }, context),
 };

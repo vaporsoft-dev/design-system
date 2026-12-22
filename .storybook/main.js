@@ -14,6 +14,7 @@ export default {
     { from: '../css', to: '/css' },
     { from: '../tokens', to: '/tokens' },
     { from: '../js', to: '/js' },
+    { from: '../build/site', to: '/' },
   ],
   core: { disableTelemetry: true },
   // The component CSS uses var() in places Lightning CSS's minifier rejects;

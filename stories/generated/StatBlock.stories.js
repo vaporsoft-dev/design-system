@@ -2,6 +2,7 @@
 import html from '../../components/StatBlock/preview.html?raw';
 import code from './StatBlock.code.html?raw';
 import notes from './StatBlock.notes.html?raw';
+import snippet from './StatBlock.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Stat Block",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Stat Block","subtitle":"Three counted figures with keys and a dated source","id":"VS-DT-03"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Stat Block","subtitle":"Three counted figures with keys and a dated source","id":"VS-DT-03"} }, context),
 };

@@ -2,6 +2,7 @@
 import html from '../../components/Chart/preview.html?raw';
 import code from './Chart.code.html?raw';
 import notes from './Chart.notes.html?raw';
+import snippet from './Chart.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Chart",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Chart","subtitle":"Line, bar, sparkline and share bar in the chart colours","id":"VS-DT-01"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Chart","subtitle":"Line, bar, sparkline and share bar in the chart colours","id":"VS-DT-01"} }, context),
 };

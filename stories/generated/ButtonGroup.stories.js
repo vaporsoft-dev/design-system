@@ -2,6 +2,7 @@
 import html from '../../components/ButtonGroup/preview.html?raw';
 import code from './ButtonGroup.code.html?raw';
 import notes from './ButtonGroup.notes.html?raw';
+import snippet from './ButtonGroup.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Button Group",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Button Group","subtitle":"Joined buttons, segmented control and split button","id":"VS-AC-04"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Button Group","subtitle":"Joined buttons, segmented control and split button","id":"VS-AC-04"} }, context),
 };

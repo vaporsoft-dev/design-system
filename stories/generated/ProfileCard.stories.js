@@ -2,6 +2,7 @@
 import html from '../../components/ProfileCard/preview.html?raw';
 import code from './ProfileCard.code.html?raw';
 import notes from './ProfileCard.notes.html?raw';
+import snippet from './ProfileCard.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Profile Card",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Profile Card","subtitle":"A creator with stats, follow and tip, for Sen","id":"VS-CD-04"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Profile Card","subtitle":"A creator with stats, follow and tip, for Sen","id":"VS-CD-04"} }, context),
 };

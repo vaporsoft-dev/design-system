@@ -2,6 +2,7 @@
 import html from '../../components/GlyphsCharts/preview.html?raw';
 import code from './GlyphsCharts.code.html?raw';
 import notes from './GlyphsCharts.notes.html?raw';
+import snippet from './GlyphsCharts.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Charts",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Charts","subtitle":"Data and charts: 14 glyphs","id":"VS-IC-08"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Charts","subtitle":"Data and charts: 14 glyphs","id":"VS-IC-08"} }, context),
 };

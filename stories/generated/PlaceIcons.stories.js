@@ -2,6 +2,7 @@
 import html from '../../components/PlaceIcons/preview.html?raw';
 import code from './PlaceIcons.code.html?raw';
 import notes from './PlaceIcons.notes.html?raw';
+import snippet from './PlaceIcons.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Place Icons",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Place Icons","subtitle":"14 places and drives in ink, flat and front on","id":"VS-IC-02"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Place Icons","subtitle":"14 places and drives in ink, flat and front on","id":"VS-IC-02"} }, context),
 };

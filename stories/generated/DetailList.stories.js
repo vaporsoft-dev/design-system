@@ -2,6 +2,7 @@
 import html from '../../components/DetailList/preview.html?raw';
 import code from './DetailList.code.html?raw';
 import notes from './DetailList.notes.html?raw';
+import snippet from './DetailList.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Detail List",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Detail List","subtitle":"Six ways to show facts about one thing","id":"VS-DT-03"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Detail List","subtitle":"Six ways to show facts about one thing","id":"VS-DT-03"} }, context),
 };

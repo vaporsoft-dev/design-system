@@ -2,6 +2,7 @@
 import html from '../../components/RepoBadge/preview.html?raw';
 import code from './RepoBadge.code.html?raw';
 import notes from './RepoBadge.notes.html?raw';
+import snippet from './RepoBadge.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Repo Badge",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Repo Badge","subtitle":"GitHub and shields-style badges in five styles, with a README header","id":"VS-BG-05"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Repo Badge","subtitle":"GitHub and shields-style badges in five styles, with a README header","id":"VS-BG-05"} }, context),
 };

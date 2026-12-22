@@ -2,6 +2,7 @@
 import html from '../../components/TreeView/preview.html?raw';
 import code from './TreeView.code.html?raw';
 import notes from './TreeView.notes.html?raw';
+import snippet from './TreeView.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Tree View",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Tree View","subtitle":"Folders and files with expand and selection","id":"VS-DT-04"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Tree View","subtitle":"Folders and files with expand and selection","id":"VS-DT-04"} }, context),
 };

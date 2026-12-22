@@ -2,6 +2,7 @@
 import html from '../../components/ShortcutSheet/preview.html?raw';
 import code from './ShortcutSheet.code.html?raw';
 import notes from './ShortcutSheet.notes.html?raw';
+import snippet from './ShortcutSheet.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Shortcut Sheet",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Shortcut Sheet","subtitle":"Every keyboard shortcut, grouped","id":"VS-WS-06"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Shortcut Sheet","subtitle":"Every keyboard shortcut, grouped","id":"VS-WS-06"} }, context),
 };

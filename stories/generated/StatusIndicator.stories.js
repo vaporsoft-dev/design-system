@@ -2,6 +2,7 @@
 import html from '../../components/StatusIndicator/preview.html?raw';
 import code from './StatusIndicator.code.html?raw';
 import notes from './StatusIndicator.notes.html?raw';
+import snippet from './StatusIndicator.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Status Indicator",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Status Indicator","subtitle":"A dot with a word, and a live pulse","id":"VS-DT-01"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Status Indicator","subtitle":"A dot with a word, and a live pulse","id":"VS-DT-01"} }, context),
 };

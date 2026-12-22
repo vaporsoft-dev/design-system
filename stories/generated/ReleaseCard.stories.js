@@ -2,6 +2,7 @@
 import html from '../../components/ReleaseCard/preview.html?raw';
 import code from './ReleaseCard.code.html?raw';
 import notes from './ReleaseCard.notes.html?raw';
+import snippet from './ReleaseCard.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Release Card",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Release Card","subtitle":"Version, channel, date, notes and files","id":"VS-CD-03"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Release Card","subtitle":"Version, channel, date, notes and files","id":"VS-CD-03"} }, context),
 };

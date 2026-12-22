@@ -2,6 +2,7 @@
 import html from '../../components/TierCard/preview.html?raw';
 import code from './TierCard.code.html?raw';
 import notes from './TierCard.notes.html?raw';
+import snippet from './TierCard.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Tier Card",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Tier Card","subtitle":"A plan with price, perks and a choose button, for Sen","id":"VS-CD-04"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Tier Card","subtitle":"A plan with price, perks and a choose button, for Sen","id":"VS-CD-04"} }, context),
 };

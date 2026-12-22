@@ -2,6 +2,7 @@
 import html from '../../components/Pagination/preview.html?raw';
 import code from './Pagination.code.html?raw';
 import notes from './Pagination.notes.html?raw';
+import snippet from './Pagination.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Pagination",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Pagination","subtitle":"Pages, gaps, previous and next","id":"VS-NV-02"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Pagination","subtitle":"Pages, gaps, previous and next","id":"VS-NV-02"} }, context),
 };

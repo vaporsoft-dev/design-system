@@ -2,6 +2,7 @@
 import html from '../../components/SplitPane/preview.html?raw';
 import code from './SplitPane.code.html?raw';
 import notes from './SplitPane.notes.html?raw';
+import snippet from './SplitPane.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Split Pane",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Split Pane","subtitle":"Two or three panes with a resize handle","id":"VS-WS-03"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Split Pane","subtitle":"Two or three panes with a resize handle","id":"VS-WS-03"} }, context),
 };

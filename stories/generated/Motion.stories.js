@@ -2,6 +2,7 @@
 import html from '../../components/Motion/preview.html?raw';
 import code from './Motion.code.html?raw';
 import notes from './Motion.notes.html?raw';
+import snippet from './Motion.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Motion",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Motion","subtitle":"Five durations, two curves, eight moves you can watch","id":"VS-FD-01"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Motion","subtitle":"Five durations, two curves, eight moves you can watch","id":"VS-FD-01"} }, context),
 };

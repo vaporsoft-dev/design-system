@@ -2,6 +2,7 @@
 import html from '../../components/Tabs/preview.html?raw';
 import code from './Tabs.code.html?raw';
 import notes from './Tabs.notes.html?raw';
+import snippet from './Tabs.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Tabs",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Tabs","subtitle":"Underline, boxed, vertical and overflow","id":"VS-NV-01"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Tabs","subtitle":"Underline, boxed, vertical and overflow","id":"VS-NV-01"} }, context),
 };

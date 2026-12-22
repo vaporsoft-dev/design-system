@@ -13,19 +13,24 @@
   ],
   "exports": {
     "./css": "./css/vaporsoft.css",
+    "./css/min": "./css/vaporsoft.min.css",
+    "./css/parts/*": "./css/parts/*",
     "./tokens.css": "./tokens/tokens.css",
     "./tokens.json": "./tokens/tokens.json",
     "./js": "./js/vaporsoft.js"
   },
   "scripts": {
     "generate": "node scripts/generate-stories.mjs",
+    "build:css": "node scripts/build-css.mjs",
     "storybook": "node scripts/generate-stories.mjs && storybook dev -p 6006",
     "build-storybook": "node scripts/generate-stories.mjs && storybook build -o storybook-static",
-    "check": "node scripts/check.mjs"
+    "check": "node scripts/check.mjs && node scripts/check-snippets.mjs"
   },
   "devDependencies": {
     "@storybook/addon-docs": "^11.1.0",
     "@storybook/html-vite": "^11.1.0",
+    "esbuild": "^0.28.2",
+    "postcss": "^8.5.35",
     "storybook": "^11.1.0",
     "vite": "^8.4.5"
   },

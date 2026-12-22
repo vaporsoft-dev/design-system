@@ -2,6 +2,7 @@
 import html from '../../components/Divider/preview.html?raw';
 import code from './Divider.code.html?raw';
 import notes from './Divider.notes.html?raw';
+import snippet from './Divider.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Divider",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Divider","subtitle":"Hairline, labelled and with kanji","id":"VS-FD-03"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Divider","subtitle":"Hairline, labelled and with kanji","id":"VS-FD-03"} }, context),
 };

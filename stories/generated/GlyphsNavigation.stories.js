@@ -2,6 +2,7 @@
 import html from '../../components/GlyphsNavigation/preview.html?raw';
 import code from './GlyphsNavigation.code.html?raw';
 import notes from './GlyphsNavigation.notes.html?raw';
+import snippet from './GlyphsNavigation.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Navigation",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Navigation","subtitle":"Navigation: 16 glyphs","id":"VS-IC-02"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Navigation","subtitle":"Navigation: 16 glyphs","id":"VS-IC-02"} }, context),
 };

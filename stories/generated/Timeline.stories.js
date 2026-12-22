@@ -2,6 +2,7 @@
 import html from '../../components/Timeline/preview.html?raw';
 import code from './Timeline.code.html?raw';
 import notes from './Timeline.notes.html?raw';
+import snippet from './Timeline.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Timeline",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Timeline","subtitle":"Releases and versions over time","id":"VS-DT-02"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Timeline","subtitle":"Releases and versions over time","id":"VS-DT-02"} }, context),
 };

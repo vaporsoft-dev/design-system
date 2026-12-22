@@ -2,6 +2,7 @@
 import html from '../../components/Accordion/preview.html?raw';
 import code from './Accordion.code.html?raw';
 import notes from './Accordion.notes.html?raw';
+import snippet from './Accordion.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Accordion",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Accordion","subtitle":"Expandable sections, one or many open","id":"VS-NV-02"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Accordion","subtitle":"Expandable sections, one or many open","id":"VS-NV-02"} }, context),
 };

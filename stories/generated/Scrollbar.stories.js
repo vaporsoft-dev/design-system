@@ -2,6 +2,7 @@
 import html from '../../components/Scrollbar/preview.html?raw';
 import code from './Scrollbar.code.html?raw';
 import notes from './Scrollbar.notes.html?raw';
+import snippet from './Scrollbar.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Scrollbar",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Scrollbar","subtitle":"A thin bar that fits both themes","id":"VS-WS-06"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Scrollbar","subtitle":"A thin bar that fits both themes","id":"VS-WS-06"} }, context),
 };

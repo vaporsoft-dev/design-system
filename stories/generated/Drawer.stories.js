@@ -2,6 +2,7 @@
 import html from '../../components/Drawer/preview.html?raw';
 import code from './Drawer.code.html?raw';
 import notes from './Drawer.notes.html?raw';
+import snippet from './Drawer.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Drawer",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Drawer","subtitle":"A side sheet with a header and actions","id":"VS-WS-02"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Drawer","subtitle":"A side sheet with a header and actions","id":"VS-WS-02"} }, context),
 };

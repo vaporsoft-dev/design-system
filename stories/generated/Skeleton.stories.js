@@ -2,6 +2,7 @@
 import html from '../../components/Skeleton/preview.html?raw';
 import code from './Skeleton.code.html?raw';
 import notes from './Skeleton.notes.html?raw';
+import snippet from './Skeleton.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Skeleton",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Skeleton","subtitle":"Loading shapes that match the content","id":"VS-DT-05"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Skeleton","subtitle":"Loading shapes that match the content","id":"VS-DT-05"} }, context),
 };

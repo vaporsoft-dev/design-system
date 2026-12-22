@@ -2,6 +2,7 @@
 import html from '../../components/Toolbar/preview.html?raw';
 import code from './Toolbar.code.html?raw';
 import notes from './Toolbar.notes.html?raw';
+import snippet from './Toolbar.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Toolbar",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Toolbar","subtitle":"Tool groups, toggles and an overflow menu","id":"VS-WS-01"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Toolbar","subtitle":"Tool groups, toggles and an overflow menu","id":"VS-WS-01"} }, context),
 };

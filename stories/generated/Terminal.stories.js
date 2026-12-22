@@ -2,6 +2,7 @@
 import html from '../../components/Terminal/preview.html?raw';
 import code from './Terminal.code.html?raw';
 import notes from './Terminal.notes.html?raw';
+import snippet from './Terminal.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Terminal",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Terminal","subtitle":"Streaming output with levels, time and controls","id":"VS-CO-02"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Terminal","subtitle":"Streaming output with levels, time and controls","id":"VS-CO-02"} }, context),
 };

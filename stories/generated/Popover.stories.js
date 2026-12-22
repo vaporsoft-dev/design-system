@@ -2,6 +2,7 @@
 import html from '../../components/Popover/preview.html?raw';
 import code from './Popover.code.html?raw';
 import notes from './Popover.notes.html?raw';
+import snippet from './Popover.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Popover",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Popover","subtitle":"An anchored panel with a pointer","id":"VS-WS-03"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Popover","subtitle":"An anchored panel with a pointer","id":"VS-WS-03"} }, context),
 };

@@ -2,6 +2,7 @@
 import html from '../../components/Kbd/preview.html?raw';
 import code from './Kbd.code.html?raw';
 import notes from './Kbd.notes.html?raw';
+import snippet from './Kbd.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Kbd",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Kbd","subtitle":"Single keys and shortcut combinations","id":"VS-AC-02"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Kbd","subtitle":"Single keys and shortcut combinations","id":"VS-AC-02"} }, context),
 };

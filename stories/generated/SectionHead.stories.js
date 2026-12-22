@@ -2,6 +2,7 @@
 import html from '../../components/SectionHead/preview.html?raw';
 import code from './SectionHead.code.html?raw';
 import notes from './SectionHead.notes.html?raw';
+import snippet from './SectionHead.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Section Head",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Section Head","subtitle":"Kanji, mono label, title and lead","id":"VS-LY-01"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Section Head","subtitle":"Kanji, mono label, title and lead","id":"VS-LY-01"} }, context),
 };

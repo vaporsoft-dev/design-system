@@ -2,6 +2,7 @@
 import html from '../../components/FormSection/preview.html?raw';
 import code from './FormSection.code.html?raw';
 import notes from './FormSection.notes.html?raw';
+import snippet from './FormSection.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Form Section",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Form Section","subtitle":"Fieldset with kanji, layouts and an error summary","id":"VS-FM-01"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Form Section","subtitle":"Fieldset with kanji, layouts and an error summary","id":"VS-FM-01"} }, context),
 };

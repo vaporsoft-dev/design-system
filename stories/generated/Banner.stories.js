@@ -2,6 +2,7 @@
 import html from '../../components/Banner/preview.html?raw';
 import code from './Banner.code.html?raw';
 import notes from './Banner.notes.html?raw';
+import snippet from './Banner.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Banner",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Banner","subtitle":"A page-wide notice in four states","id":"VS-WS-01"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Banner","subtitle":"A page-wide notice in four states","id":"VS-WS-01"} }, context),
 };

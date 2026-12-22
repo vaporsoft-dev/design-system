@@ -2,6 +2,7 @@
 import html from '../../components/Pager/preview.html?raw';
 import code from './Pager.code.html?raw';
 import notes from './Pager.notes.html?raw';
+import snippet from './Pager.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Pager",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Pager","subtitle":"Snap-section position, vertical and horizontal","id":"VS-NV-01"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Pager","subtitle":"Snap-section position, vertical and horizontal","id":"VS-NV-01"} }, context),
 };

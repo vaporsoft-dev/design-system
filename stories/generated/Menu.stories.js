@@ -2,6 +2,7 @@
 import html from '../../components/Menu/preview.html?raw';
 import code from './Menu.code.html?raw';
 import notes from './Menu.notes.html?raw';
+import snippet from './Menu.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Menu",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Menu","subtitle":"Items, glyphs, shortcuts, checks, submenus and danger","id":"VS-WS-04"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Menu","subtitle":"Items, glyphs, shortcuts, checks, submenus and danger","id":"VS-WS-04"} }, context),
 };

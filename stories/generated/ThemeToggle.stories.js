@@ -2,6 +2,7 @@
 import html from '../../components/ThemeToggle/preview.html?raw';
 import code from './ThemeToggle.code.html?raw';
 import notes from './ThemeToggle.notes.html?raw';
+import snippet from './ThemeToggle.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Theme Toggle",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Theme Toggle","subtitle":"Light, dark and follow the system","id":"VS-AC-03"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Theme Toggle","subtitle":"Light, dark and follow the system","id":"VS-AC-03"} }, context),
 };

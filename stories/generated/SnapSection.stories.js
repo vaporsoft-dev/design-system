@@ -2,6 +2,7 @@
 import html from '../../components/SnapSection/preview.html?raw';
 import code from './SnapSection.code.html?raw';
 import notes from './SnapSection.notes.html?raw';
+import snippet from './SnapSection.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Snap Section",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Snap Section","subtitle":"A full-screen section with id row and pager","id":"VS-LY-02"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Snap Section","subtitle":"A full-screen section with id row and pager","id":"VS-LY-02"} }, context),
 };

@@ -2,6 +2,7 @@
 import html from '../../components/FlowDiagram/preview.html?raw';
 import code from './FlowDiagram.code.html?raw';
 import notes from './FlowDiagram.notes.html?raw';
+import snippet from './FlowDiagram.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Flow Diagram",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Flow Diagram","subtitle":"Providers, fabric and surfaces as a schematic","id":"VS-DT-06"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Flow Diagram","subtitle":"Providers, fabric and surfaces as a schematic","id":"VS-DT-06"} }, context),
 };

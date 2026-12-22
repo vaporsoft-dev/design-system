@@ -2,6 +2,7 @@
 import html from '../../components/FolderIcons/preview.html?raw';
 import code from './FolderIcons.code.html?raw';
 import notes from './FolderIcons.notes.html?raw';
+import snippet from './FolderIcons.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Folder Icons",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Folder Icons","subtitle":"18 folders and special folders, flat, with one emblem","id":"VS-IC-01"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Folder Icons","subtitle":"18 folders and special folders, flat, with one emblem","id":"VS-IC-01"} }, context),
 };

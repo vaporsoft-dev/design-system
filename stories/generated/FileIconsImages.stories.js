@@ -2,6 +2,7 @@
 import html from '../../components/FileIconsImages/preview.html?raw';
 import code from './FileIconsImages.code.html?raw';
 import notes from './FileIconsImages.notes.html?raw';
+import snippet from './FileIconsImages.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Images",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Images","subtitle":"Images and design: 14 file types · 画 violet","id":"VS-IC-05"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Images","subtitle":"Images and design: 14 file types · 画 violet","id":"VS-IC-05"} }, context),
 };

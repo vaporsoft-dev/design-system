@@ -2,6 +2,7 @@
 import html from '../../components/FileIconsDocuments/preview.html?raw';
 import code from './FileIconsDocuments.code.html?raw';
 import notes from './FileIconsDocuments.notes.html?raw';
+import snippet from './FileIconsDocuments.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Documents",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Documents","subtitle":"Documents: 16 file types · 文 slate","id":"VS-IC-04"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Documents","subtitle":"Documents: 16 file types · 文 slate","id":"VS-IC-04"} }, context),
 };

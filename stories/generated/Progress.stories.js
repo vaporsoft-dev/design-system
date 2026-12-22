@@ -2,6 +2,7 @@
 import html from '../../components/Progress/preview.html?raw';
 import code from './Progress.code.html?raw';
 import notes from './Progress.notes.html?raw';
+import snippet from './Progress.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Progress",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Progress","subtitle":"Bar, indeterminate, loom meter and step count","id":"VS-DT-02"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Progress","subtitle":"Bar, indeterminate, loom meter and step count","id":"VS-DT-02"} }, context),
 };

@@ -2,6 +2,7 @@
 import html from '../../components/AppIcons/preview.html?raw';
 import code from './AppIcons.code.html?raw';
 import notes from './AppIcons.notes.html?raw';
+import snippet from './AppIcons.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "App Icons",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"App Icons","subtitle":"One master per product, on three platform plates","id":"VS-IC-03"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"App Icons","subtitle":"One master per product, on three platform plates","id":"VS-IC-03"} }, context),
 };

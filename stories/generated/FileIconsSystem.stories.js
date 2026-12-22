@@ -2,6 +2,7 @@
 import html from '../../components/FileIconsSystem/preview.html?raw';
 import code from './FileIconsSystem.code.html?raw';
 import notes from './FileIconsSystem.notes.html?raw';
+import snippet from './FileIconsSystem.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "System",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"System","subtitle":"System: 6 file types · 系 graphite","id":"VS-IC-08"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"System","subtitle":"System: 6 file types · 系 graphite","id":"VS-IC-08"} }, context),
 };

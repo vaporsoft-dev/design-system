@@ -69,3 +69,14 @@
   .vsv[data-view="split"] .vsv-edge { display: none; }
   .vsv-notes { padding: 20px 16px 48px; }
 }
+
+/* Code source switch, the live snippet and the version chip. */
+.vsv-codehead .vsv-src { border-color: color-mix(in srgb, var(--code-ink, var(--ink)) 30%, transparent); background: transparent; }
+.vsv-codehead .vsv-src button { height: 28px; color: var(--code-comment, var(--mute)); }
+.vsv-codehead .vsv-src button + button { border-left-color: color-mix(in srgb, var(--code-ink, var(--ink)) 30%, transparent); }
+.vsv-codehead .vsv-src button:hover { background: transparent; color: var(--code-ink, var(--ink)); }
+.vsv-codehead .vsv-src button[aria-selected="true"] { background: transparent; color: var(--code-ink, var(--ink)); box-shadow: inset 0 -2px 0 var(--carmine); }
+.vsv-codehead .vsv-count { padding-left: 4px; }
+.vsv-live { flex: none; max-height: 45%; overflow: auto; padding: 24px; background: var(--bg); color: var(--ink); border-bottom: 1px solid var(--line-strong); transform: translateZ(0); }
+.vsv-live[hidden] { display: none; }
+.vsv-pin { font-family: var(--font-mono); font-weight: 500; letter-spacing: .04em; text-transform: none; }

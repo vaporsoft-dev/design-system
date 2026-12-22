@@ -2,6 +2,7 @@
 import html from '../../components/UpdatePrompt/preview.html?raw';
 import code from './UpdatePrompt.code.html?raw';
 import notes from './UpdatePrompt.notes.html?raw';
+import snippet from './UpdatePrompt.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Update Prompt",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Update Prompt","subtitle":"A new version is ready, with notes and actions","id":"VS-WS-05"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Update Prompt","subtitle":"A new version is ready, with notes and actions","id":"VS-WS-05"} }, context),
 };

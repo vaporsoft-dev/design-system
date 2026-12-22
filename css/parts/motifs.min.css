@@ -1,0 +1,1 @@
+.leader{display:flex;align-items:baseline;gap:8px;font:500 11px var(--font-mono);color:var(--mute);width:100%}.leader:after{content:"";order:1;flex:1;border-bottom:1px dotted var(--line-strong);transform:translateY(-3px)}.leader b{order:2;color:var(--ink);font-weight:500}

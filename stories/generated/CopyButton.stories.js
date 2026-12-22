@@ -2,6 +2,7 @@
 import html from '../../components/CopyButton/preview.html?raw';
 import code from './CopyButton.code.html?raw';
 import notes from './CopyButton.notes.html?raw';
+import snippet from './CopyButton.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Copy Button",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Copy Button","subtitle":"Idle, copied and failed","id":"VS-AC-05"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Copy Button","subtitle":"Idle, copied and failed","id":"VS-AC-05"} }, context),
 };

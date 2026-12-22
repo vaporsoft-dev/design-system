@@ -2,6 +2,7 @@
 import html from '../../components/GlyphsTime/preview.html?raw';
 import code from './GlyphsTime.code.html?raw';
 import notes from './GlyphsTime.notes.html?raw';
+import snippet from './GlyphsTime.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Time",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Time","subtitle":"Time and weather: 13 glyphs","id":"VS-IC-14"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Time","subtitle":"Time and weather: 13 glyphs","id":"VS-IC-14"} }, context),
 };

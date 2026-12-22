@@ -2,6 +2,7 @@
 import html from '../../components/Inspector/preview.html?raw';
 import code from './Inspector.code.html?raw';
 import notes from './Inspector.notes.html?raw';
+import snippet from './Inspector.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Inspector",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Inspector","subtitle":"Grouped properties for the selected thing","id":"VS-WS-05"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Inspector","subtitle":"Grouped properties for the selected thing","id":"VS-WS-05"} }, context),
 };

@@ -2,6 +2,7 @@
 import html from '../../components/FileIconsArchives/preview.html?raw';
 import code from './FileIconsArchives.code.html?raw';
 import notes from './FileIconsArchives.notes.html?raw';
+import snippet from './FileIconsArchives.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Archives",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Archives","subtitle":"Packages and archives: 11 file types · 包 amber","id":"VS-IC-07"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Archives","subtitle":"Packages and archives: 11 file types · 包 amber","id":"VS-IC-07"} }, context),
 };

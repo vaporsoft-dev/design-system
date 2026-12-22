@@ -2,6 +2,7 @@
 import html from '../../components/TextField/preview.html?raw';
 import code from './TextField.code.html?raw';
 import notes from './TextField.notes.html?raw';
+import snippet from './TextField.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Text Field",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Text Field","subtitle":"Label, hint, prefix and suffix, count, error and success","id":"VS-FM-01"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Text Field","subtitle":"Label, hint, prefix and suffix, count, error and success","id":"VS-FM-01"} }, context),
 };

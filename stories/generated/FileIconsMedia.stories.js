@@ -2,6 +2,7 @@
 import html from '../../components/FileIconsMedia/preview.html?raw';
 import code from './FileIconsMedia.code.html?raw';
 import notes from './FileIconsMedia.notes.html?raw';
+import snippet from './FileIconsMedia.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Media",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Media","subtitle":"Media: 11 file types · 映 teal","id":"VS-IC-06"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Media","subtitle":"Media: 11 file types · 映 teal","id":"VS-IC-06"} }, context),
 };

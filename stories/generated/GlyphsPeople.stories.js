@@ -2,6 +2,7 @@
 import html from '../../components/GlyphsPeople/preview.html?raw';
 import code from './GlyphsPeople.code.html?raw';
 import notes from './GlyphsPeople.notes.html?raw';
+import snippet from './GlyphsPeople.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "People",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"People","subtitle":"People: 10 glyphs","id":"VS-IC-13"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"People","subtitle":"People: 10 glyphs","id":"VS-IC-13"} }, context),
 };

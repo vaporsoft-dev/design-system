@@ -2,6 +2,7 @@
 import html from '../../components/DownloadRow/preview.html?raw';
 import code from './DownloadRow.code.html?raw';
 import notes from './DownloadRow.notes.html?raw';
+import snippet from './DownloadRow.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Download Row",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Download Row","subtitle":"One build per row: file type, size, platform and action","id":"VS-CD-05"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Download Row","subtitle":"One build per row: file type, size, platform and action","id":"VS-CD-05"} }, context),
 };

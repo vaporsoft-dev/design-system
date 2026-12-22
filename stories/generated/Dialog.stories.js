@@ -2,6 +2,7 @@
 import html from '../../components/Dialog/preview.html?raw';
 import code from './Dialog.code.html?raw';
 import notes from './Dialog.notes.html?raw';
+import snippet from './Dialog.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Dialog",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Dialog","subtitle":"Confirm, destructive and with a form","id":"VS-WS-01"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Dialog","subtitle":"Confirm, destructive and with a form","id":"VS-WS-01"} }, context),
 };

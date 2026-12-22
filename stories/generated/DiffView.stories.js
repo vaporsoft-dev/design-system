@@ -2,6 +2,7 @@
 import html from '../../components/DiffView/preview.html?raw';
 import code from './DiffView.code.html?raw';
 import notes from './DiffView.notes.html?raw';
+import snippet from './DiffView.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Diff View",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Diff View","subtitle":"Unified and side-by-side, added and removed lines","id":"VS-CO-03"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Diff View","subtitle":"Unified and side-by-side, added and removed lines","id":"VS-CO-03"} }, context),
 };

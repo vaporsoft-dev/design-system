@@ -2,6 +2,7 @@
 import html from '../../components/Link/preview.html?raw';
 import code from './Link.code.html?raw';
 import notes from './Link.notes.html?raw';
+import snippet from './Link.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Link",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Link","subtitle":"Inline, external, navigation and back links","id":"VS-AC-01"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Link","subtitle":"Inline, external, navigation and back links","id":"VS-AC-01"} }, context),
 };

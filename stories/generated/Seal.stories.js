@@ -2,6 +2,7 @@
 import html from '../../components/Seal/preview.html?raw';
 import code from './Seal.code.html?raw';
 import notes from './Seal.notes.html?raw';
+import snippet from './Seal.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Seal",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Seal","subtitle":"Hanko seals for final states: done, released, verified","id":"VS-FD-03"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Seal","subtitle":"Hanko seals for final states: done, released, verified","id":"VS-FD-03"} }, context),
 };

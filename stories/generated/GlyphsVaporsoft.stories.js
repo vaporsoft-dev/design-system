@@ -2,6 +2,7 @@
 import html from '../../components/GlyphsVaporsoft/preview.html?raw';
 import code from './GlyphsVaporsoft.code.html?raw';
 import notes from './GlyphsVaporsoft.notes.html?raw';
+import snippet from './GlyphsVaporsoft.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Vaporsoft",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Vaporsoft","subtitle":"Vaporsoft: 10 glyphs","id":"VS-IC-16"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Vaporsoft","subtitle":"Vaporsoft: 10 glyphs","id":"VS-IC-16"} }, context),
 };

@@ -2,6 +2,7 @@
 import html from '../../components/Select/preview.html?raw';
 import code from './Select.code.html?raw';
 import notes from './Select.notes.html?raw';
+import snippet from './Select.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Select",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Select","subtitle":"Single, multi and searchable, with grouped options","id":"VS-FM-02"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Select","subtitle":"Single, multi and searchable, with grouped options","id":"VS-FM-02"} }, context),
 };

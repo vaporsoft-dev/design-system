@@ -2,6 +2,7 @@
 import html from '../../components/GlyphsCommerce/preview.html?raw';
 import code from './GlyphsCommerce.code.html?raw';
 import notes from './GlyphsCommerce.notes.html?raw';
+import snippet from './GlyphsCommerce.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Commerce",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Commerce","subtitle":"Commerce: 12 glyphs","id":"VS-IC-12"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Commerce","subtitle":"Commerce: 12 glyphs","id":"VS-IC-12"} }, context),
 };

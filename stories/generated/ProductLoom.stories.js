@@ -2,6 +2,7 @@
 import html from '../../components/ProductLoom/preview.html?raw';
 import code from './ProductLoom.code.html?raw';
 import notes from './ProductLoom.notes.html?raw';
+import snippet from './ProductLoom.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Product Loom",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Product Loom","subtitle":"Family tabs over a fabric-and-surface loom","id":"VS-CD-02"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Product Loom","subtitle":"Family tabs over a fabric-and-surface loom","id":"VS-CD-02"} }, context),
 };

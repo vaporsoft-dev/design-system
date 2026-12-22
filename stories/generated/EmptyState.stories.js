@@ -2,6 +2,7 @@
 import html from '../../components/EmptyState/preview.html?raw';
 import code from './EmptyState.code.html?raw';
 import notes from './EmptyState.notes.html?raw';
+import snippet from './EmptyState.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Empty State",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Empty State","subtitle":"Nothing here yet, with a kanji, words and one action","id":"VS-DT-06"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Empty State","subtitle":"Nothing here yet, with a kanji, words and one action","id":"VS-DT-06"} }, context),
 };

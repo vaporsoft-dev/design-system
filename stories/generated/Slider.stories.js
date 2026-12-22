@@ -2,6 +2,7 @@
 import html from '../../components/Slider/preview.html?raw';
 import code from './Slider.code.html?raw';
 import notes from './Slider.notes.html?raw';
+import snippet from './Slider.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Slider",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Slider","subtitle":"Single, range and stepped with ticks","id":"VS-FM-03"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Slider","subtitle":"Single, range and stepped with ticks","id":"VS-FM-03"} }, context),
 };

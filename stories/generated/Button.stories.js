@@ -2,6 +2,7 @@
 import html from '../../components/Button/preview.html?raw';
 import code from './Button.code.html?raw';
 import notes from './Button.notes.html?raw';
+import snippet from './Button.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Button",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Button","subtitle":"Six roles, four sizes on one scale, every state and four busy styles","id":"VS-AC-01"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Button","subtitle":"Six roles, four sizes on one scale, every state and four busy styles","id":"VS-AC-01"} }, context),
 };

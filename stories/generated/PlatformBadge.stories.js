@@ -2,6 +2,7 @@
 import html from '../../components/PlatformBadge/preview.html?raw';
 import code from './PlatformBadge.code.html?raw';
 import notes from './PlatformBadge.notes.html?raw';
+import snippet from './PlatformBadge.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Platform Badge",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Platform Badge","subtitle":"Windows, Linux, macOS, web and runtimes","id":"VS-BG-04"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Platform Badge","subtitle":"Windows, Linux, macOS, web and runtimes","id":"VS-BG-04"} }, context),
 };

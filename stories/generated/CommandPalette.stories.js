@@ -2,6 +2,7 @@
 import html from '../../components/CommandPalette/preview.html?raw';
 import code from './CommandPalette.code.html?raw';
 import notes from './CommandPalette.notes.html?raw';
+import snippet from './CommandPalette.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Command Palette",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Command Palette","subtitle":"Search everything: grouped results, one clear selection and its shortcuts","id":"VS-WS-05"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Command Palette","subtitle":"Search everything: grouped results, one clear selection and its shortcuts","id":"VS-WS-05"} }, context),
 };

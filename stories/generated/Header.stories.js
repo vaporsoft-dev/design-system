@@ -2,6 +2,7 @@
 import html from '../../components/Header/preview.html?raw';
 import code from './Header.code.html?raw';
 import notes from './Header.notes.html?raw';
+import snippet from './Header.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Header",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Header","subtitle":"Lockup, nav with current section, primary action, theme toggle","id":"VS-NV-01"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Header","subtitle":"Lockup, nav with current section, primary action, theme toggle","id":"VS-NV-01"} }, context),
 };

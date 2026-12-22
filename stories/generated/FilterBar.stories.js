@@ -2,6 +2,7 @@
 import html from '../../components/FilterBar/preview.html?raw';
 import code from './FilterBar.code.html?raw';
 import notes from './FilterBar.notes.html?raw';
+import snippet from './FilterBar.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Filter Bar",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Filter Bar","subtitle":"Search, filters as chips, sort and clear","id":"VS-NV-03"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Filter Bar","subtitle":"Search, filters as chips, sort and clear","id":"VS-NV-03"} }, context),
 };

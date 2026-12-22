@@ -2,6 +2,7 @@
 import html from '../../components/Swatch/preview.html?raw';
 import code from './Swatch.code.html?raw';
 import notes from './Swatch.notes.html?raw';
+import snippet from './Swatch.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Swatch",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Swatch","subtitle":"Colour chip with name, token and value","id":"VS-FD-05"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Swatch","subtitle":"Colour chip with name, token and value","id":"VS-FD-05"} }, context),
 };

@@ -2,6 +2,7 @@
 import html from '../../components/HoverCard/preview.html?raw';
 import code from './HoverCard.code.html?raw';
 import notes from './HoverCard.notes.html?raw';
+import snippet from './HoverCard.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Hover Card",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Hover Card","subtitle":"A floating preview of a person or a repository","id":"VS-CD-06"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Hover Card","subtitle":"A floating preview of a person or a repository","id":"VS-CD-06"} }, context),
 };

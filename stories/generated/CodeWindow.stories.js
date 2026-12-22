@@ -2,6 +2,7 @@
 import html from '../../components/CodeWindow/preview.html?raw';
 import code from './CodeWindow.code.html?raw';
 import notes from './CodeWindow.notes.html?raw';
+import snippet from './CodeWindow.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Code Window",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Code Window","subtitle":"Title bar, tabs, line numbers, highlight and copy","id":"VS-CO-01"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Code Window","subtitle":"Title bar, tabs, line numbers, highlight and copy","id":"VS-CO-01"} }, context),
 };

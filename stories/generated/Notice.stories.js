@@ -2,6 +2,7 @@
 import html from '../../components/Notice/preview.html?raw';
 import code from './Notice.code.html?raw';
 import notes from './Notice.notes.html?raw';
+import snippet from './Notice.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Notice",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Notice","subtitle":"Toasts for success and errors, with an action","id":"VS-WS-02"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Notice","subtitle":"Toasts for success and errors, with an action","id":"VS-WS-02"} }, context),
 };

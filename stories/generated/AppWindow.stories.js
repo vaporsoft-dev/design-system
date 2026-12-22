@@ -2,6 +2,7 @@
 import html from '../../components/AppWindow/preview.html?raw';
 import code from './AppWindow.code.html?raw';
 import notes from './AppWindow.notes.html?raw';
+import snippet from './AppWindow.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "App Window",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"App Window","subtitle":"Eight window designs, each shown as a working app: Windows, macOS, Linux, Studio, Tool, Terminal, Dialog and Browser","id":"VS-WS-01"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"App Window","subtitle":"Eight window designs, each shown as a working app: Windows, macOS, Linux, Studio, Tool, Terminal, Dialog and Browser","id":"VS-WS-01"} }, context),
 };

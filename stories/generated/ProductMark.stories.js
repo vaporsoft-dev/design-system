@@ -2,6 +2,7 @@
 import html from '../../components/ProductMark/preview.html?raw';
 import code from './ProductMark.code.html?raw';
 import notes from './ProductMark.notes.html?raw';
+import snippet from './ProductMark.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Product Mark",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Product Mark","subtitle":"Product and section marks in the logo grammar","id":"VS-FD-02"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Product Mark","subtitle":"Product and section marks in the logo grammar","id":"VS-FD-02"} }, context),
 };

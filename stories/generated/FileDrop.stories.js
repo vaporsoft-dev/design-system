@@ -2,6 +2,7 @@
 import html from '../../components/FileDrop/preview.html?raw';
 import code from './FileDrop.code.html?raw';
 import notes from './FileDrop.notes.html?raw';
+import snippet from './FileDrop.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "File Drop",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"File Drop","subtitle":"Drop zone, dragging over, uploading, done and failed","id":"VS-FM-02"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"File Drop","subtitle":"Drop zone, dragging over, uploading, done and failed","id":"VS-FM-02"} }, context),
 };

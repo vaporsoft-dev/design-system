@@ -2,6 +2,7 @@
 import html from '../../components/SearchField/preview.html?raw';
 import code from './SearchField.code.html?raw';
 import notes from './SearchField.notes.html?raw';
+import snippet from './SearchField.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Search Field",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Search Field","subtitle":"Shortcut hint, clear button and a results list","id":"VS-FM-03"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Search Field","subtitle":"Shortcut hint, clear button and a results list","id":"VS-FM-03"} }, context),
 };

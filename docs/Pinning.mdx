@@ -1,0 +1,24 @@
+import { Meta, Markdown, Source } from '@storybook/addon-docs/blocks';
+import v from '../build/version.json';
+import starter from '../build/starter.html?raw';
+import doc from './PINNING.md?raw';
+
+<Meta title="Start here/Pin a version" />
+
+# Pin a version
+
+A site loads one fixed version of the system, so a change here never reaches it by itself. This Storybook was built from commit <code>{v.short}</code>{v.date ? ` (${v.date.slice(0, 10)})` : ''}.
+
+## Load this version
+
+Put these three tags in the page's `<head>`.
+
+<Source code={v.head} language="html" dark />
+
+## Starter page
+
+The bare minimum: an empty page that loads this version and sets the theme. Everything in `<body>` is yours. Change `data-theme` to `dark` for the dark theme.
+
+<Source code={starter} language="html" dark />
+
+<Markdown>{doc}</Markdown>

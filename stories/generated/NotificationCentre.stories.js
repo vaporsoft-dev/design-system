@@ -2,6 +2,7 @@
 import html from '../../components/NotificationCentre/preview.html?raw';
 import code from './NotificationCentre.code.html?raw';
 import notes from './NotificationCentre.notes.html?raw';
+import snippet from './NotificationCentre.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Notification Centre",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Notification Centre","subtitle":"A list of what happened, read and unread","id":"VS-WS-04"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Notification Centre","subtitle":"A list of what happened, read and unread","id":"VS-WS-04"} }, context),
 };

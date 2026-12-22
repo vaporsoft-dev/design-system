@@ -9,23 +9,24 @@ The clean-room design system behind [vaporsoft.dev](https://vaporsoft.dev): toke
 | Folder | What it holds |
 | --- | --- |
 | `tokens/` | Colour, type, space and radius tokens as CSS variables and JSON |
-| `css/` | `vaporsoft.css`, the component styles, built from `css/src/`. Load it after the tokens |
+| `css/` | `vaporsoft.css`, the component styles built from `css/src/`; `vaporsoft.min.css`, the same minified; `parts/`, core plus one file per component. Load after the tokens |
 | `js/` | `vaporsoft.js`, the behaviour layer that makes the controls respond |
-| `components/` | One folder per component: `preview.html` (the markup) and `README.md` (how to use it). `index.json` lists them all |
+| `components/` | One folder per component: `snippet.html` (the markup to copy), `preview.html` (the showcase) and `README.md` (how to use it). `index.json` lists them all |
 | `icons/` | 484 icons as SVG in light and dark sets, with a browser page |
 | `docs/` | The design, icon, layout and code window guides |
 | `stories/`, `.storybook/` | The Storybook setup. Stories are generated from `components/` |
 
 ## Use it
 
+Pin a page to one version: every link names a commit, so changes here reach a site only when its links change. **Start here / Pin a version** in Storybook has the links and a bare starter page for the latest commit.
+
 ```html
-<link rel="stylesheet" href="https://vaporsoft-dev.github.io/design-system/tokens/tokens.css">
-<link rel="stylesheet" href="https://vaporsoft-dev.github.io/design-system/css/vaporsoft.css">
-<script src="https://vaporsoft-dev.github.io/design-system/js/vaporsoft.js" defer></script>
-<html data-theme="dark">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vaporsoft-dev/design-system@<commit>/tokens/tokens.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vaporsoft-dev/design-system@<commit>/css/vaporsoft.min.css">
+<script src="https://cdn.jsdelivr.net/gh/vaporsoft-dev/design-system@<commit>/js/vaporsoft.js" defer></script>
 ```
 
-Then copy any component's HTML from Storybook or from `components/<Name>/preview.html`. More in `docs/USING.md`.
+Then copy each component's snippet from Storybook (Code view) or from `components/<Name>/snippet.html`. More in `docs/USING.md`.
 
 ## Work on it
 
@@ -33,7 +34,7 @@ Then copy any component's HTML from Storybook or from `components/<Name>/preview
 npm install
 npm run storybook        # http://localhost:6006
 npm run build-storybook  # static site in storybook-static/
-npm run check            # sections.json and generated files are in order
+npm run check            # sections.json, generated files and snippets are in order
 ```
 
 Edit a component in `components/<Name>/`. The stories regenerate on every run, ordered by `scripts/sections.json`.

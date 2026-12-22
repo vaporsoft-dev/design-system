@@ -2,6 +2,7 @@
 import html from '../../components/FileIconsExecutables/preview.html?raw';
 import code from './FileIconsExecutables.code.html?raw';
 import notes from './FileIconsExecutables.notes.html?raw';
+import snippet from './FileIconsExecutables.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Executables",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Executables","subtitle":"Executables: 15 file types · 実 carmine","id":"VS-IC-02"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Executables","subtitle":"Executables: 15 file types · 実 carmine","id":"VS-IC-02"} }, context),
 };

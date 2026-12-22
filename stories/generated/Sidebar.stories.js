@@ -2,6 +2,7 @@
 import html from '../../components/Sidebar/preview.html?raw';
 import code from './Sidebar.code.html?raw';
 import notes from './Sidebar.notes.html?raw';
+import snippet from './Sidebar.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Sidebar",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Sidebar","subtitle":"Sections, items, counts and a collapsed rail","id":"VS-WS-04"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Sidebar","subtitle":"Sections, items, counts and a collapsed rail","id":"VS-WS-04"} }, context),
 };

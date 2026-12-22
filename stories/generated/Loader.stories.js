@@ -2,6 +2,7 @@
 import html from '../../components/Loader/preview.html?raw';
 import code from './Loader.code.html?raw';
 import notes from './Loader.notes.html?raw';
+import snippet from './Loader.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Loader",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Loader","subtitle":"Loom loader, scan line, spinner and caret","id":"VS-DT-03"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Loader","subtitle":"Loom loader, scan line, spinner and caret","id":"VS-DT-03"} }, context),
 };

@@ -2,6 +2,7 @@
 import html from '../../components/ProductCard/preview.html?raw';
 import code from './ProductCard.code.html?raw';
 import notes from './ProductCard.notes.html?raw';
+import snippet from './ProductCard.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Product Card",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Product Card","subtitle":"Product unit: mark, type, name, line, spec chip","id":"VS-CD-01"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Product Card","subtitle":"Product unit: mark, type, name, line, spec chip","id":"VS-CD-01"} }, context),
 };

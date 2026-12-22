@@ -2,6 +2,7 @@
 import html from '../../components/Table/preview.html?raw';
 import code from './Table.code.html?raw';
 import notes from './Table.notes.html?raw';
+import snippet from './Table.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Table",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Table","subtitle":"Header, sorting, selection, row actions, dense rows","id":"VS-DT-01"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Table","subtitle":"Header, sorting, selection, row actions, dense rows","id":"VS-DT-01"} }, context),
 };

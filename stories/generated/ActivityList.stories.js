@@ -2,6 +2,7 @@
 import html from '../../components/ActivityList/preview.html?raw';
 import code from './ActivityList.code.html?raw';
 import notes from './ActivityList.notes.html?raw';
+import snippet from './ActivityList.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Activity List",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Activity List","subtitle":"What happened, grouped by day, easy to scan","id":"VS-DT-01"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Activity List","subtitle":"What happened, grouped by day, easy to scan","id":"VS-DT-01"} }, context),
 };

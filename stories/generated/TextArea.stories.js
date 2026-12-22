@@ -2,6 +2,7 @@
 import html from '../../components/TextArea/preview.html?raw';
 import code from './TextArea.code.html?raw';
 import notes from './TextArea.notes.html?raw';
+import snippet from './TextArea.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Text Area",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Text Area","subtitle":"Multi-line input that grows, with a count","id":"VS-FM-02"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Text Area","subtitle":"Multi-line input that grows, with a count","id":"VS-FM-02"} }, context),
 };

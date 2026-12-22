@@ -2,6 +2,7 @@
 import html from '../../components/Breadcrumb/preview.html?raw';
 import code from './Breadcrumb.code.html?raw';
 import notes from './Breadcrumb.notes.html?raw';
+import snippet from './Breadcrumb.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Breadcrumb",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Breadcrumb","subtitle":"Path with kanji root and current page","id":"VS-NV-03"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Breadcrumb","subtitle":"Path with kanji root and current page","id":"VS-NV-03"} }, context),
 };

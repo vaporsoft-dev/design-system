@@ -2,6 +2,7 @@
 import html from '../../components/Logo/preview.html?raw';
 import code from './Logo.code.html?raw';
 import notes from './Logo.notes.html?raw';
+import snippet from './Logo.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Logo",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Logo","subtitle":"Mark, icon, lockup and wordmark that follow the theme","id":"VS-FD-01"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Logo","subtitle":"Mark, icon, lockup and wordmark that follow the theme","id":"VS-FD-01"} }, context),
 };

@@ -2,6 +2,7 @@
 import html from '../../components/Avatar/preview.html?raw';
 import code from './Avatar.code.html?raw';
 import notes from './Avatar.notes.html?raw';
+import snippet from './Avatar.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Avatar",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Avatar","subtitle":"Square avatars: initials, loom marks, tints, presence, groups and people rows","id":"VS-DT-03"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Avatar","subtitle":"Square avatars: initials, loom marks, tints, presence, groups and people rows","id":"VS-DT-03"} }, context),
 };

@@ -2,6 +2,7 @@
 import html from '../../components/TagInput/preview.html?raw';
 import code from './TagInput.code.html?raw';
 import notes from './TagInput.notes.html?raw';
+import snippet from './TagInput.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Tag Input",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Tag Input","subtitle":"Chips you add and remove","id":"VS-FM-06"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Tag Input","subtitle":"Chips you add and remove","id":"VS-FM-06"} }, context),
 };

@@ -1,0 +1,13 @@
+/* Custom property hooks: components that need a value (a share, a fill,
+ * a size, a colour) read it from a custom property, so markup can set it
+ * with style="--v:40%" instead of inline layout styles. Unset, each
+ * property falls back to what the component did before. */
+.lbar i{flex:var(--w)}
+.pg i{width:var(--v)}
+.sld .fl{left:var(--from,0%);width:var(--v)}
+.sld .th{left:calc(var(--from,0%) + var(--v))}
+.sk{display:block;width:var(--w);height:var(--h)}
+.cp-sw i{background:var(--c)}
+/* Fixes: sidebar links carry no underline; the tree's spacer is not the spacing specimen. */
+.sb-i{text-decoration:none}
+.tr .sp{display:block;border:0;border-radius:0;margin:0;overflow:visible}

@@ -2,6 +2,7 @@
 import html from '../../components/SpecChip/preview.html?raw';
 import code from './SpecChip.code.html?raw';
 import notes from './SpecChip.notes.html?raw';
+import snippet from './SpecChip.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Spec Chip",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Spec Chip","subtitle":"Labelled key and value strips: strip, card fill, spec sheet","id":"VS-DT-05"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Spec Chip","subtitle":"Labelled key and value strips: strip, card fill, spec sheet","id":"VS-DT-05"} }, context),
 };

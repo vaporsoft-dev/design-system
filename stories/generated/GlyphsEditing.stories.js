@@ -2,6 +2,7 @@
 import html from '../../components/GlyphsEditing/preview.html?raw';
 import code from './GlyphsEditing.code.html?raw';
 import notes from './GlyphsEditing.notes.html?raw';
+import snippet from './GlyphsEditing.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Editing",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Editing","subtitle":"Editing: 22 glyphs","id":"VS-IC-03"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Editing","subtitle":"Editing: 22 glyphs","id":"VS-IC-03"} }, context),
 };

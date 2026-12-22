@@ -2,6 +2,7 @@
 import html from '../../components/ChartKit/preview.html?raw';
 import code from './ChartKit.code.html?raw';
 import notes from './ChartKit.notes.html?raw';
+import snippet from './ChartKit.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Chart Kit",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Chart Kit","subtitle":"Thirteen chart kinds drawn in the clean-room hand","id":"VS-DT-02"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Chart Kit","subtitle":"Thirteen chart kinds drawn in the clean-room hand","id":"VS-DT-02"} }, context),
 };

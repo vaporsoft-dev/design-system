@@ -2,6 +2,7 @@
 import html from '../../components/Tooltip/preview.html?raw';
 import code from './Tooltip.code.html?raw';
 import notes from './Tooltip.notes.html?raw';
+import snippet from './Tooltip.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Tooltip",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Tooltip","subtitle":"A short label, with or without a shortcut","id":"VS-DT-04"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Tooltip","subtitle":"A short label, with or without a shortcut","id":"VS-DT-04"} }, context),
 };

@@ -2,6 +2,7 @@
 import html from '../../components/FileIconsCode/preview.html?raw';
 import code from './FileIconsCode.code.html?raw';
 import notes from './FileIconsCode.notes.html?raw';
+import snippet from './FileIconsCode.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Code",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Code","subtitle":"Code: 39 file types · 符 cobalt","id":"VS-IC-01"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Code","subtitle":"Code: 39 file types · 符 cobalt","id":"VS-IC-01"} }, context),
 };

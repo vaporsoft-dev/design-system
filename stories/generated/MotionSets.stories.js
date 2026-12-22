@@ -2,6 +2,7 @@
 import html from '../../components/MotionSets/preview.html?raw';
 import code from './MotionSets.code.html?raw';
 import notes from './MotionSets.notes.html?raw';
+import snippet from './MotionSets.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Sets",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Sets","subtitle":"Four motion sets for busy, done, error and enter: pick one per product","id":"VS-FD-03"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Sets","subtitle":"Four motion sets for busy, done, error and enter: pick one per product","id":"VS-FD-03"} }, context),
 };

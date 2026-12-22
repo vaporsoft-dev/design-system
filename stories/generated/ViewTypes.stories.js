@@ -2,6 +2,7 @@
 import html from '../../components/ViewTypes/preview.html?raw';
 import code from './ViewTypes.code.html?raw';
 import notes from './ViewTypes.notes.html?raw';
+import snippet from './ViewTypes.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "View Types",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"View Types","subtitle":"One set of products shown six ways, with the view switch","id":"VS-DT-05"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"View Types","subtitle":"One set of products shown six ways, with the view switch","id":"VS-DT-05"} }, context),
 };

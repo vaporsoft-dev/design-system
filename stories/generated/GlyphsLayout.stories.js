@@ -2,6 +2,7 @@
 import html from '../../components/GlyphsLayout/preview.html?raw';
 import code from './GlyphsLayout.code.html?raw';
 import notes from './GlyphsLayout.notes.html?raw';
+import snippet from './GlyphsLayout.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Layout",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Layout","subtitle":"Layout and windows: 16 glyphs","id":"VS-IC-15"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Layout","subtitle":"Layout and windows: 16 glyphs","id":"VS-IC-15"} }, context),
 };

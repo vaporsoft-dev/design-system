@@ -2,6 +2,7 @@
 import html from '../../components/KanjiSet/preview.html?raw';
 import code from './KanjiSet.code.html?raw';
 import notes from './KanjiSet.notes.html?raw';
+import snippet from './KanjiSet.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Kanji Set",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Kanji Set","subtitle":"The 23 kanji from vaporsoft.dev and what each one marks","id":"VS-FD-02"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Kanji Set","subtitle":"The 23 kanji from vaporsoft.dev and what each one marks","id":"VS-FD-02"} }, context),
 };

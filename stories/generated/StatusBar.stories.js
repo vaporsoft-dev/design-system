@@ -2,6 +2,7 @@
 import html from '../../components/StatusBar/preview.html?raw';
 import code from './StatusBar.code.html?raw';
 import notes from './StatusBar.notes.html?raw';
+import snippet from './StatusBar.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Status Bar",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Status Bar","subtitle":"Left and right items, progress and sync","id":"VS-WS-02"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Status Bar","subtitle":"Left and right items, progress and sync","id":"VS-WS-02"} }, context),
 };

@@ -2,6 +2,7 @@
 import html from '../../components/List/preview.html?raw';
 import code from './List.code.html?raw';
 import notes from './List.notes.html?raw';
+import snippet from './List.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "List",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"List","subtitle":"Plain rows, rows with icons, commits and activity","id":"VS-DT-02"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"List","subtitle":"Plain rows, rows with icons, commits and activity","id":"VS-DT-02"} }, context),
 };

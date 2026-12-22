@@ -4,9 +4,13 @@
 //   Split:  the component with its code beside it (drag the edge to resize);
 //   Code:   the code alone;
 //   Notes:  how to use it.
+// The code is the component's clean snippet, shown live above it, with the
+// full showcase source one click away. The version chip copies the <head>
+// tags that pin a page to the commit this build comes from.
 // Zoom sits in the bar too, starts a little in on wide screens, and is also
 // remembered. Plain DOM, no dependencies.
 import { card, runScripts } from './card.js';
+import version from '../build/version.json';
 import './viewer.css';
 
 const VIEWS = [['design', 'Design'], ['split', 'Split'], ['code', 'Code'], ['notes', 'Notes']];
@@ -39,7 +43,7 @@ function highlight(code) {
   });
 }
 
-export function viewer({ html, code, notes, meta }, context) {
+export function viewer({ html, code: showcase, snippet, notes, meta }, context) {
   const theme = context?.globals?.theme || 'light';
   document.documentElement.setAttribute('data-theme', theme === 'both' ? 'light' : theme);
 
@@ -84,6 +88,9 @@ export function viewer({ html, code, notes, meta }, context) {
 
   const copy = el('button', 'vsv-btn p', 'Copy code');
   copy.type = 'button';
+  const pin = el('button', 'vsv-btn vsv-pin', version.short);
+  pin.type = 'button';
+  pin.title = `Copy the <head> tags that pin a page to this version (commit ${version.short})`;
   const open = el('a', 'vsv-btn', 'Open alone');
   open.href = `iframe.html?id=${encodeURIComponent(context.id)}&viewMode=story`;
   open.target = '_blank';
@@ -91,7 +98,7 @@ export function viewer({ html, code, notes, meta }, context) {
   open.title = 'Open this component on its own in a new tab';
 
   const tools = el('div', 'vsv-tools');
-  tools.append(zoomBox, copy, open);
+  tools.append(zoomBox, copy, pin, open);
   bar.append(name, tabs, tools);
 
   // Body: stage, split edge, code, notes.
@@ -125,8 +132,21 @@ export function viewer({ html, code, notes, meta }, context) {
   const codePane = el('section', 'vsv-code');
   codePane.setAttribute('aria-label', 'Code');
   const codeHead = el('div', 'vsv-codehead');
-  const lines = code.split('\n').length;
-  codeHead.append(el('span', null, `HTML · ${lines.toLocaleString()} lines`));
+  // Source: the clean snippet (default) or the full showcase.
+  const sources = snippet ? [['snippet', 'Snippet'], ['showcase', 'Showcase']] : [['showcase', 'Showcase']];
+  let source = snippet && store.get('vs-src', 'snippet') === 'snippet' ? 'snippet' : 'showcase';
+  const srcTabs = el('div', 'vsv-seg vsv-src');
+  srcTabs.setAttribute('role', 'tablist');
+  srcTabs.setAttribute('aria-label', 'Source');
+  for (const [v, label] of sources) {
+    const b = el('button', null, label);
+    b.type = 'button';
+    b.setAttribute('role', 'tab');
+    b.dataset.v = v;
+    srcTabs.append(b);
+  }
+  const count = el('span', 'vsv-count');
+  codeHead.append(srcTabs, count);
   const wrap = el('button', 'vsv-btn', 'Wrap');
   wrap.type = 'button';
   wrap.setAttribute('aria-pressed', store.get('vs-wrap', 'false'));
@@ -136,14 +156,33 @@ export function viewer({ html, code, notes, meta }, context) {
   const pre = el('pre');
   const codeEl = el('code');
   pre.append(codeEl);
-  let filled = false;
+  // The snippet, rendered, so what you copy is what you see. A transform
+  // keeps fixed-position parts (a header, a scrim) inside the box.
+  const live = el('div', 'vsv-live');
+  live.setAttribute('data-theme', theme === 'both' ? 'light' : theme);
+  live.setAttribute('aria-label', 'Snippet preview');
+  const current = () => (source === 'snippet' ? snippet : showcase);
+  let filled = '';
   const fillCode = () => {
-    if (filled) return;
-    filled = true;
+    if (filled === source) return;
+    filled = source;
+    const code = current();
     if (code.length < COLOUR_UNDER) codeEl.innerHTML = highlight(code);
     else codeEl.textContent = code;
+    count.textContent = `HTML · ${code.split('\n').length.toLocaleString()} lines`;
+    for (const b of srcTabs.children) b.setAttribute('aria-selected', String(b.dataset.v === source));
+    live.hidden = source !== 'snippet';
+    if (source === 'snippet' && !live.childElementCount) { live.innerHTML = snippet; }
   };
-  codePane.append(codeHead, pre);
+  srcTabs.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b || b.dataset.v === source) return;
+    source = b.dataset.v;
+    store.set('vs-src', source);
+    fillCode();
+  });
+  live.hidden = true;
+  codePane.append(codeHead, live, pre);
   codePane.dataset.wrap = wrap.getAttribute('aria-pressed');
 
   const notesPane = el('section', 'vsv-notes');
@@ -193,9 +232,9 @@ export function viewer({ html, code, notes, meta }, context) {
   });
 
   // Copy.
-  const doCopy = async (b) => {
+  const doCopy = async (b, text = current()) => {
     try {
-      await navigator.clipboard.writeText(code);
+      await navigator.clipboard.writeText(text);
       b.dataset.done = 'Copied';
     } catch {
       b.dataset.done = 'Copy failed';
@@ -204,6 +243,7 @@ export function viewer({ html, code, notes, meta }, context) {
   };
   copy.addEventListener('click', () => doCopy(copy));
   copy2.addEventListener('click', () => doCopy(copy2));
+  pin.addEventListener('click', () => doCopy(pin, version.head));
   wrap.addEventListener('click', () => {
     const on = wrap.getAttribute('aria-pressed') !== 'true';
     wrap.setAttribute('aria-pressed', String(on));

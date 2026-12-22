@@ -2,6 +2,7 @@
 import html from '../../components/TableOfContents/preview.html?raw';
 import code from './TableOfContents.code.html?raw';
 import notes from './TableOfContents.notes.html?raw';
+import snippet from './TableOfContents.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Table Of Contents",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Table Of Contents","subtitle":"On this page, two levels, current section","id":"VS-NV-03"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Table Of Contents","subtitle":"On this page, two levels, current section","id":"VS-NV-03"} }, context),
 };

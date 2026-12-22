@@ -2,6 +2,7 @@
 import html from '../../components/FileIconsData/preview.html?raw';
 import code from './FileIconsData.code.html?raw';
 import notes from './FileIconsData.notes.html?raw';
+import snippet from './FileIconsData.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Data",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Data","subtitle":"Data and config: 16 file types · 数 jade","id":"VS-IC-03"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Data","subtitle":"Data and config: 16 file types · 数 jade","id":"VS-IC-03"} }, context),
 };

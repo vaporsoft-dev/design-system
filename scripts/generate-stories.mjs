@@ -1,5 +1,6 @@
 // Generates one Storybook story file per component, ordered by section and
-// subsection, plus the sidebar order in .storybook/order.json.
+// subsection, plus the sidebar order in .storybook/order.json, the build's
+// version files and the stylesheets (scripts/build-css.mjs).
 // Source of truth: components/<Name>/preview.html and README.md,
 // section map: scripts/sections.json.
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
@@ -8,18 +9,12 @@ import { formatHtml } from './format-html.mjs';
 import { clean } from '../stories/card.js';
 import { writeIconManifest } from './icon-manifest.mjs';
 import { mdToHtml } from './md.mjs';
+import { version, starter, headTags } from './pin.mjs';
+import { buildCss } from './build-css.mjs';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const sections = JSON.parse(readFileSync(join(root, 'scripts/sections.json'), 'utf8'));
-// Build css/vaporsoft.css from css/src/*.css in name order.
-import { readdirSync } from 'node:fs';
-const srcDir = join(root, 'css/src');
-const cssParts = readdirSync(srcDir).filter((f) => f.endsWith('.css')).sort();
-writeFileSync(join(root, 'css/vaporsoft.css'),
-  '/* Vaporsoft design system. Built from css/src by scripts/generate-stories.mjs. Load after tokens.css. */\n' +
-  cssParts.map((f) => `/* ===== ${f} ===== */\n` + readFileSync(join(srcDir, f), 'utf8')).join('\n'));
-
 const out = join(root, 'stories/generated');
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
@@ -35,7 +30,7 @@ const leafName = (name, sub) => {
 };
 const sectionTitle = (i, title) => `${pad(i + 1)} ${title}`;
 
-const order = ['Start here', ['Overview', 'Using the system', 'Design', 'Icons', 'Layout', 'Code windows', 'Spec chips', 'Exports']];
+const order = ['Start here', ['Overview', 'Using the system', 'Pin a version', 'Design', 'Icons', 'Layout', 'Code windows', 'Spec chips', 'Exports']];
 let count = 0;
 const index = [];
 
@@ -52,6 +47,9 @@ function writeStory(name, title, storyName, extra = {}) {
   const sub = subtitleOf(html);
   const leaf = title.split('/').pop();
   writeFileSync(join(out, `${name}.code.html`), formatHtml(clean(html)) + '\n');
+  // The clean snippet is the default code; components without one show the showcase.
+  const hasSnippet = existsSync(join(dir, 'snippet.html'));
+  if (hasSnippet) writeFileSync(join(out, `${name}.snippet.html`), formatHtml(readFileSync(join(dir, 'snippet.html'), 'utf8').trim()) + '\n');
   const readme = hasReadme ? readFileSync(join(dir, 'README.md'), 'utf8').replace(/^# .*\n+/, '') : '';
   writeFileSync(join(out, `${name}.notes.html`), mdToHtml(readme) + '\n');
   const meta = { title: leaf, subtitle: sub, id: extra.id || null };
@@ -59,7 +57,7 @@ function writeStory(name, title, storyName, extra = {}) {
 import html from '../../components/${name}/preview.html?raw';
 import code from './${name}.code.html?raw';
 import notes from './${name}.notes.html?raw';
-import { viewer } from '../viewer.js';
+${hasSnippet ? `import snippet from './${name}.snippet.html?raw';\n` : ''}import { viewer } from '../viewer.js';
 
 export default {
   title: ${JSON.stringify(title)},
@@ -69,10 +67,10 @@ export default {
 
 export const ${storyName} = {
   name: ${JSON.stringify(leaf)},
-  render: (args, context) => viewer({ html, code, notes, meta: ${JSON.stringify(meta)} }, context),
+  render: (args, context) => viewer({ html, code, ${hasSnippet ? 'snippet, ' : ''}notes, meta: ${JSON.stringify(meta)} }, context),
 };
 `);
-  index.push({ name, title, subtitle: sub, ...extra, preview: `components/${name}/preview.html`, readme: hasReadme ? `components/${name}/README.md` : null });
+  index.push({ name, title, subtitle: sub, ...extra, snippet: hasSnippet ? `components/${name}/snippet.html` : null, preview: `components/${name}/preview.html`, readme: hasReadme ? `components/${name}/README.md` : null });
   count++;
 }
 
@@ -107,7 +105,37 @@ sections.forEach(([divider, code, kanji, title, subs], i) => {
 });
 
 writeFileSync(join(root, '.storybook/order.json'), JSON.stringify(order, null, 1) + '\n');
-writeFileSync(join(root, 'components/index.json'), JSON.stringify({ name: 'Vaporsoft design system', css: ['tokens/tokens.css', 'css/vaporsoft.css'], themes: ['light', 'dark'], themeAttribute: 'html[data-theme]', components: index }, null, 1) + '\n');
+writeFileSync(join(root, 'components/index.json'), JSON.stringify({
+  name: 'Vaporsoft design system',
+  css: ['tokens/tokens.css', 'css/vaporsoft.css'],
+  js: 'js/vaporsoft.js',
+  themes: ['light', 'dark'],
+  themeAttribute: 'html[data-theme]',
+  // The commit to pin, the pinned links and the starter page for the live build.
+  version: 'https://vaporsoft-dev.github.io/design-system/version.json',
+  starter: 'https://vaporsoft-dev.github.io/design-system/starter.html',
+  components: index,
+}, null, 1) + '\n');
+
+// Build-only files (not committed): the version this build pins to and the
+// starter page with that version filled in. Storybook serves build/site at
+// the site root and the docs read build/version.json.
+const v = version(root);
+mkdirSync(join(root, 'build/site'), { recursive: true });
+const vjson = JSON.stringify({ ...v, head: headTags(v) }, null, 1) + '\n';
+writeFileSync(join(root, 'build/version.json'), vjson);
+writeFileSync(join(root, 'build/site/version.json'), vjson);
+writeFileSync(join(root, 'build/starter.html'), starter(v));
+writeFileSync(join(root, 'build/site/starter.html'), starter(v));
+// The checks page and the snippets it renders.
+const snippets = Object.fromEntries(index.filter((c) => c.snippet).map((c) => [c.name, readFileSync(join(root, c.snippet), 'utf8')]));
+writeFileSync(join(root, 'build/site/check-snippets.json'), JSON.stringify(snippets) + '\n');
+writeFileSync(join(root, 'build/site/checks.html'), readFileSync(join(root, 'scripts/checks.html'), 'utf8'));
+console.log(`Version: ${v.short}.`);
+
+// Stylesheets: full, minified and one part per component with a snippet.
+const css = buildCss({ order: index.map((c) => c.name) });
+console.log(`CSS: core plus ${css.comps.length} parts.`);
 // Start here/Design shows the guide part of DESIGN.md (1.1 MB in full);
 // the component catalogue after "## Components" lives on the component pages.
 writeFileSync(join(out, 'design-guide.md'), readFileSync(join(root, 'docs/DESIGN.md'), 'utf8').split(/\n## Components\n/)[0]);

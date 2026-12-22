@@ -2,6 +2,7 @@
 import html from '../../components/DataInspector/preview.html?raw';
 import code from './DataInspector.code.html?raw';
 import notes from './DataInspector.notes.html?raw';
+import snippet from './DataInspector.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Data Inspector",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Data Inspector","subtitle":"A JSON tree with expand and copy","id":"VS-CO-02"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Data Inspector","subtitle":"A JSON tree with expand and copy","id":"VS-CO-02"} }, context),
 };

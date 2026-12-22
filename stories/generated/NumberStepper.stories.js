@@ -2,6 +2,7 @@
 import html from '../../components/NumberStepper/preview.html?raw';
 import code from './NumberStepper.code.html?raw';
 import notes from './NumberStepper.notes.html?raw';
+import snippet from './NumberStepper.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Number Stepper",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Number Stepper","subtitle":"A number with minus and plus, and its unit","id":"VS-FM-05"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Number Stepper","subtitle":"A number with minus and plus, and its unit","id":"VS-FM-05"} }, context),
 };

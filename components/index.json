@@ -4,11 +4,14 @@
   "tokens/tokens.css",
   "css/vaporsoft.css"
  ],
+ "js": "js/vaporsoft.js",
  "themes": [
   "light",
   "dark"
  ],
  "themeAttribute": "html[data-theme]",
+ "version": "https://vaporsoft-dev.github.io/design-system/version.json",
+ "starter": "https://vaporsoft-dev.github.io/design-system/starter.html",
  "components": [
   {
    "name": "Cover",
@@ -24,6 +27,7 @@
    "section": "FD",
    "kanji": "基",
    "overview": true,
+   "snippet": null,
    "preview": "components/Foundations/preview.html",
    "readme": "components/Foundations/README.md"
   },
@@ -35,6 +39,7 @@
    "kanji": "基",
    "id": "VS-FD-01",
    "subsection": "01.1",
+   "snippet": "components/Logo/snippet.html",
    "preview": "components/Logo/preview.html",
    "readme": "components/Logo/README.md"
   },
@@ -46,6 +51,7 @@
    "kanji": "基",
    "id": "VS-FD-02",
    "subsection": "01.1",
+   "snippet": "components/ProductMark/snippet.html",
    "preview": "components/ProductMark/preview.html",
    "readme": "components/ProductMark/README.md"
   },
@@ -57,6 +63,7 @@
    "kanji": "基",
    "id": "VS-FD-03",
    "subsection": "01.1",
+   "snippet": "components/Seal/snippet.html",
    "preview": "components/Seal/preview.html",
    "readme": "components/Seal/README.md"
   },
@@ -68,6 +75,7 @@
    "kanji": "基",
    "id": "VS-FD-04",
    "subsection": "01.1",
+   "snippet": "components/Motifs/snippet.html",
    "preview": "components/Motifs/preview.html",
    "readme": "components/Motifs/README.md"
   },
@@ -79,6 +87,7 @@
    "kanji": "基",
    "id": "VS-FD-05",
    "subsection": "01.1",
+   "snippet": "components/Swatch/snippet.html",
    "preview": "components/Swatch/preview.html",
    "readme": "components/Swatch/README.md"
   },
@@ -90,6 +99,7 @@
    "kanji": "基",
    "id": "VS-FD-01",
    "subsection": "01.2",
+   "snippet": null,
    "preview": "components/Palette/preview.html",
    "readme": "components/Palette/README.md"
   },
@@ -101,6 +111,7 @@
    "kanji": "基",
    "id": "VS-FD-02",
    "subsection": "01.2",
+   "snippet": null,
    "preview": "components/Contrast/preview.html",
    "readme": "components/Contrast/README.md"
   },
@@ -112,6 +123,7 @@
    "kanji": "基",
    "id": "VS-FD-01",
    "subsection": "01.3",
+   "snippet": null,
    "preview": "components/TypeScale/preview.html",
    "readme": "components/TypeScale/README.md"
   },
@@ -123,6 +135,7 @@
    "kanji": "基",
    "id": "VS-FD-02",
    "subsection": "01.3",
+   "snippet": "components/KanjiSet/snippet.html",
    "preview": "components/KanjiSet/preview.html",
    "readme": "components/KanjiSet/README.md"
   },
@@ -134,6 +147,7 @@
    "kanji": "基",
    "id": "VS-FD-01",
    "subsection": "01.4",
+   "snippet": null,
    "preview": "components/Spacing/preview.html",
    "readme": "components/Spacing/README.md"
   },
@@ -145,6 +159,7 @@
    "kanji": "基",
    "id": "VS-FD-02",
    "subsection": "01.4",
+   "snippet": null,
    "preview": "components/Grid/preview.html",
    "readme": "components/Grid/README.md"
   },
@@ -156,6 +171,7 @@
    "kanji": "基",
    "id": "VS-FD-03",
    "subsection": "01.4",
+   "snippet": "components/Divider/snippet.html",
    "preview": "components/Divider/preview.html",
    "readme": "components/Divider/README.md"
   },
@@ -167,6 +183,7 @@
    "kanji": "基",
    "id": "VS-FD-04",
    "subsection": "01.4",
+   "snippet": null,
    "preview": "components/CornersDepth/preview.html",
    "readme": "components/CornersDepth/README.md"
   },
@@ -178,6 +195,7 @@
    "kanji": "基",
    "id": "VS-FD-01",
    "subsection": "01.5",
+   "snippet": "components/Motion/snippet.html",
    "preview": "components/Motion/preview.html",
    "readme": "components/Motion/README.md"
   },
@@ -189,6 +207,7 @@
    "kanji": "基",
    "id": "VS-FD-02",
    "subsection": "01.5",
+   "snippet": null,
    "preview": "components/MotionKit/preview.html",
    "readme": "components/MotionKit/README.md"
   },
@@ -200,6 +219,7 @@
    "kanji": "基",
    "id": "VS-FD-03",
    "subsection": "01.5",
+   "snippet": "components/MotionSets/snippet.html",
    "preview": "components/MotionSets/preview.html",
    "readme": "components/MotionSets/README.md"
   },
@@ -210,6 +230,7 @@
    "section": "IC",
    "kanji": "印",
    "overview": true,
+   "snippet": null,
    "preview": "components/Iconography/preview.html",
    "readme": "components/Iconography/README.md"
   },
@@ -221,6 +242,7 @@
    "kanji": "印",
    "id": "VS-IC-01",
    "subsection": "02.1",
+   "snippet": null,
    "preview": "components/IconRules/preview.html",
    "readme": "components/IconRules/README.md"
   },
@@ -232,6 +254,7 @@
    "kanji": "印",
    "id": "VS-IC-02",
    "subsection": "02.1",
+   "snippet": null,
    "preview": "components/GlyphRules/preview.html",
    "readme": "components/GlyphRules/README.md"
   },
@@ -243,6 +266,7 @@
    "kanji": "印",
    "id": "VS-IC-01",
    "subsection": "02.2",
+   "snippet": "components/GlyphsInterface/snippet.html",
    "preview": "components/GlyphsInterface/preview.html",
    "readme": "components/GlyphsInterface/README.md"
   },
@@ -254,6 +278,7 @@
    "kanji": "印",
    "id": "VS-IC-02",
    "subsection": "02.2",
+   "snippet": "components/GlyphsNavigation/snippet.html",
    "preview": "components/GlyphsNavigation/preview.html",
    "readme": "components/GlyphsNavigation/README.md"
   },
@@ -265,6 +290,7 @@
    "kanji": "印",
    "id": "VS-IC-03",
    "subsection": "02.2",
+   "snippet": "components/GlyphsEditing/snippet.html",
    "preview": "components/GlyphsEditing/preview.html",
    "readme": "components/GlyphsEditing/README.md"
   },
@@ -276,6 +302,7 @@
    "kanji": "印",
    "id": "VS-IC-04",
    "subsection": "02.2",
+   "snippet": "components/GlyphsFiles/snippet.html",
    "preview": "components/GlyphsFiles/preview.html",
    "readme": "components/GlyphsFiles/README.md"
   },
@@ -287,6 +314,7 @@
    "kanji": "印",
    "id": "VS-IC-05",
    "subsection": "02.2",
+   "snippet": "components/GlyphsCommunication/snippet.html",
    "preview": "components/GlyphsCommunication/preview.html",
    "readme": "components/GlyphsCommunication/README.md"
   },
@@ -298,6 +326,7 @@
    "kanji": "印",
    "id": "VS-IC-06",
    "subsection": "02.2",
+   "snippet": "components/GlyphsMedia/snippet.html",
    "preview": "components/GlyphsMedia/preview.html",
    "readme": "components/GlyphsMedia/README.md"
   },
@@ -309,6 +338,7 @@
    "kanji": "印",
    "id": "VS-IC-07",
    "subsection": "02.2",
+   "snippet": "components/GlyphsDevices/snippet.html",
    "preview": "components/GlyphsDevices/preview.html",
    "readme": "components/GlyphsDevices/README.md"
   },
@@ -320,6 +350,7 @@
    "kanji": "印",
    "id": "VS-IC-08",
    "subsection": "02.2",
+   "snippet": "components/GlyphsCharts/snippet.html",
    "preview": "components/GlyphsCharts/preview.html",
    "readme": "components/GlyphsCharts/README.md"
   },
@@ -331,6 +362,7 @@
    "kanji": "印",
    "id": "VS-IC-09",
    "subsection": "02.2",
+   "snippet": "components/GlyphsDevelopment/snippet.html",
    "preview": "components/GlyphsDevelopment/preview.html",
    "readme": "components/GlyphsDevelopment/README.md"
   },
@@ -342,6 +374,7 @@
    "kanji": "印",
    "id": "VS-IC-10",
    "subsection": "02.2",
+   "snippet": "components/GlyphsStatus/snippet.html",
    "preview": "components/GlyphsStatus/preview.html",
    "readme": "components/GlyphsStatus/README.md"
   },
@@ -353,6 +386,7 @@
    "kanji": "印",
    "id": "VS-IC-11",
    "subsection": "02.2",
+   "snippet": "components/GlyphsSecurity/snippet.html",
    "preview": "components/GlyphsSecurity/preview.html",
    "readme": "components/GlyphsSecurity/README.md"
   },
@@ -364,6 +398,7 @@
    "kanji": "印",
    "id": "VS-IC-12",
    "subsection": "02.2",
+   "snippet": "components/GlyphsCommerce/snippet.html",
    "preview": "components/GlyphsCommerce/preview.html",
    "readme": "components/GlyphsCommerce/README.md"
   },
@@ -375,6 +410,7 @@
    "kanji": "印",
    "id": "VS-IC-13",
    "subsection": "02.2",
+   "snippet": "components/GlyphsPeople/snippet.html",
    "preview": "components/GlyphsPeople/preview.html",
    "readme": "components/GlyphsPeople/README.md"
   },
@@ -386,6 +422,7 @@
    "kanji": "印",
    "id": "VS-IC-14",
    "subsection": "02.2",
+   "snippet": "components/GlyphsTime/snippet.html",
    "preview": "components/GlyphsTime/preview.html",
    "readme": "components/GlyphsTime/README.md"
   },
@@ -397,6 +434,7 @@
    "kanji": "印",
    "id": "VS-IC-15",
    "subsection": "02.2",
+   "snippet": "components/GlyphsLayout/snippet.html",
    "preview": "components/GlyphsLayout/preview.html",
    "readme": "components/GlyphsLayout/README.md"
   },
@@ -408,6 +446,7 @@
    "kanji": "印",
    "id": "VS-IC-16",
    "subsection": "02.2",
+   "snippet": "components/GlyphsVaporsoft/snippet.html",
    "preview": "components/GlyphsVaporsoft/preview.html",
    "readme": "components/GlyphsVaporsoft/README.md"
   },
@@ -419,6 +458,7 @@
    "kanji": "印",
    "id": "VS-IC-01",
    "subsection": "02.3",
+   "snippet": "components/FileIconsCode/snippet.html",
    "preview": "components/FileIconsCode/preview.html",
    "readme": "components/FileIconsCode/README.md"
   },
@@ -430,6 +470,7 @@
    "kanji": "印",
    "id": "VS-IC-02",
    "subsection": "02.3",
+   "snippet": "components/FileIconsExecutables/snippet.html",
    "preview": "components/FileIconsExecutables/preview.html",
    "readme": "components/FileIconsExecutables/README.md"
   },
@@ -441,6 +482,7 @@
    "kanji": "印",
    "id": "VS-IC-03",
    "subsection": "02.3",
+   "snippet": "components/FileIconsData/snippet.html",
    "preview": "components/FileIconsData/preview.html",
    "readme": "components/FileIconsData/README.md"
   },
@@ -452,6 +494,7 @@
    "kanji": "印",
    "id": "VS-IC-04",
    "subsection": "02.3",
+   "snippet": "components/FileIconsDocuments/snippet.html",
    "preview": "components/FileIconsDocuments/preview.html",
    "readme": "components/FileIconsDocuments/README.md"
   },
@@ -463,6 +506,7 @@
    "kanji": "印",
    "id": "VS-IC-05",
    "subsection": "02.3",
+   "snippet": "components/FileIconsImages/snippet.html",
    "preview": "components/FileIconsImages/preview.html",
    "readme": "components/FileIconsImages/README.md"
   },
@@ -474,6 +518,7 @@
    "kanji": "印",
    "id": "VS-IC-06",
    "subsection": "02.3",
+   "snippet": "components/FileIconsMedia/snippet.html",
    "preview": "components/FileIconsMedia/preview.html",
    "readme": "components/FileIconsMedia/README.md"
   },
@@ -485,6 +530,7 @@
    "kanji": "印",
    "id": "VS-IC-07",
    "subsection": "02.3",
+   "snippet": "components/FileIconsArchives/snippet.html",
    "preview": "components/FileIconsArchives/preview.html",
    "readme": "components/FileIconsArchives/README.md"
   },
@@ -496,6 +542,7 @@
    "kanji": "印",
    "id": "VS-IC-08",
    "subsection": "02.3",
+   "snippet": "components/FileIconsSystem/snippet.html",
    "preview": "components/FileIconsSystem/preview.html",
    "readme": "components/FileIconsSystem/README.md"
   },
@@ -507,6 +554,7 @@
    "kanji": "印",
    "id": "VS-IC-09",
    "subsection": "02.3",
+   "snippet": "components/FileIconsSecurity/snippet.html",
    "preview": "components/FileIconsSecurity/preview.html",
    "readme": "components/FileIconsSecurity/README.md"
   },
@@ -518,6 +566,7 @@
    "kanji": "印",
    "id": "VS-IC-01",
    "subsection": "02.4",
+   "snippet": "components/FolderIcons/snippet.html",
    "preview": "components/FolderIcons/preview.html",
    "readme": "components/FolderIcons/README.md"
   },
@@ -529,6 +578,7 @@
    "kanji": "印",
    "id": "VS-IC-02",
    "subsection": "02.4",
+   "snippet": "components/PlaceIcons/snippet.html",
    "preview": "components/PlaceIcons/preview.html",
    "readme": "components/PlaceIcons/README.md"
   },
@@ -540,6 +590,7 @@
    "kanji": "印",
    "id": "VS-IC-03",
    "subsection": "02.4",
+   "snippet": "components/AppIcons/snippet.html",
    "preview": "components/AppIcons/preview.html",
    "readme": "components/AppIcons/README.md"
   },
@@ -551,6 +602,7 @@
    "kanji": "印",
    "id": "VS-IC-01",
    "subsection": "02.5",
+   "snippet": null,
    "preview": "components/BrandBanners/preview.html",
    "readme": "components/BrandBanners/README.md"
   },
@@ -561,6 +613,7 @@
    "section": "AC",
    "kanji": "動",
    "overview": true,
+   "snippet": null,
    "preview": "components/Actions/preview.html",
    "readme": "components/Actions/README.md"
   },
@@ -572,6 +625,7 @@
    "kanji": "動",
    "id": "VS-AC-01",
    "subsection": "03.1",
+   "snippet": "components/Button/snippet.html",
    "preview": "components/Button/preview.html",
    "readme": "components/Button/README.md"
   },
@@ -583,6 +637,7 @@
    "kanji": "動",
    "id": "VS-AC-02",
    "subsection": "03.1",
+   "snippet": null,
    "preview": "components/ButtonKit/preview.html",
    "readme": "components/ButtonKit/README.md"
   },
@@ -594,6 +649,7 @@
    "kanji": "動",
    "id": "VS-AC-03",
    "subsection": "03.1",
+   "snippet": null,
    "preview": "components/ButtonGallery/preview.html",
    "readme": "components/ButtonGallery/README.md"
   },
@@ -605,6 +661,7 @@
    "kanji": "動",
    "id": "VS-AC-04",
    "subsection": "03.1",
+   "snippet": "components/ButtonGroup/snippet.html",
    "preview": "components/ButtonGroup/preview.html",
    "readme": "components/ButtonGroup/README.md"
   },
@@ -616,6 +673,7 @@
    "kanji": "動",
    "id": "VS-AC-05",
    "subsection": "03.1",
+   "snippet": "components/CopyButton/snippet.html",
    "preview": "components/CopyButton/preview.html",
    "readme": "components/CopyButton/README.md"
   },
@@ -627,6 +685,7 @@
    "kanji": "動",
    "id": "VS-AC-01",
    "subsection": "03.2",
+   "snippet": "components/Link/snippet.html",
    "preview": "components/Link/preview.html",
    "readme": "components/Link/README.md"
   },
@@ -638,6 +697,7 @@
    "kanji": "動",
    "id": "VS-AC-02",
    "subsection": "03.2",
+   "snippet": "components/Kbd/snippet.html",
    "preview": "components/Kbd/preview.html",
    "readme": "components/Kbd/README.md"
   },
@@ -649,6 +709,7 @@
    "kanji": "動",
    "id": "VS-AC-03",
    "subsection": "03.2",
+   "snippet": "components/ThemeToggle/snippet.html",
    "preview": "components/ThemeToggle/preview.html",
    "readme": "components/ThemeToggle/README.md"
   },
@@ -659,6 +720,7 @@
    "section": "CT",
    "kanji": "器",
    "overview": true,
+   "snippet": null,
    "preview": "components/Controls/preview.html",
    "readme": "components/Controls/README.md"
   },
@@ -670,6 +732,7 @@
    "kanji": "器",
    "id": "VS-CT-01",
    "subsection": "04.1",
+   "snippet": null,
    "preview": "components/ControlKit/preview.html",
    "readme": "components/ControlKit/README.md"
   },
@@ -681,6 +744,7 @@
    "kanji": "器",
    "id": "VS-CT-02",
    "subsection": "04.1",
+   "snippet": null,
    "preview": "components/ControlSizes/preview.html",
    "readme": "components/ControlSizes/README.md"
   },
@@ -692,6 +756,7 @@
    "kanji": "器",
    "id": "VS-CT-03",
    "subsection": "04.1",
+   "snippet": null,
    "preview": "components/ControlStates/preview.html",
    "readme": "components/ControlStates/README.md"
   },
@@ -702,6 +767,7 @@
    "section": "FM",
    "kanji": "書",
    "overview": true,
+   "snippet": null,
    "preview": "components/Forms/preview.html",
    "readme": "components/Forms/README.md"
   },
@@ -713,6 +779,7 @@
    "kanji": "書",
    "id": "VS-FM-01",
    "subsection": "05.1",
+   "snippet": "components/TextField/snippet.html",
    "preview": "components/TextField/preview.html",
    "readme": "components/TextField/README.md"
   },
@@ -724,6 +791,7 @@
    "kanji": "書",
    "id": "VS-FM-02",
    "subsection": "05.1",
+   "snippet": "components/TextArea/snippet.html",
    "preview": "components/TextArea/preview.html",
    "readme": "components/TextArea/README.md"
   },
@@ -735,6 +803,7 @@
    "kanji": "書",
    "id": "VS-FM-03",
    "subsection": "05.1",
+   "snippet": "components/SearchField/snippet.html",
    "preview": "components/SearchField/preview.html",
    "readme": "components/SearchField/README.md"
   },
@@ -746,6 +815,7 @@
    "kanji": "書",
    "id": "VS-FM-04",
    "subsection": "05.1",
+   "snippet": "components/CodeInput/snippet.html",
    "preview": "components/CodeInput/preview.html",
    "readme": "components/CodeInput/README.md"
   },
@@ -757,6 +827,7 @@
    "kanji": "書",
    "id": "VS-FM-05",
    "subsection": "05.1",
+   "snippet": "components/NumberStepper/snippet.html",
    "preview": "components/NumberStepper/preview.html",
    "readme": "components/NumberStepper/README.md"
   },
@@ -768,6 +839,7 @@
    "kanji": "書",
    "id": "VS-FM-01",
    "subsection": "05.2",
+   "snippet": "components/Choice/snippet.html",
    "preview": "components/Choice/preview.html",
    "readme": "components/Choice/README.md"
   },
@@ -779,6 +851,7 @@
    "kanji": "書",
    "id": "VS-FM-02",
    "subsection": "05.2",
+   "snippet": "components/Select/snippet.html",
    "preview": "components/Select/preview.html",
    "readme": "components/Select/README.md"
   },
@@ -790,6 +863,7 @@
    "kanji": "書",
    "id": "VS-FM-03",
    "subsection": "05.2",
+   "snippet": "components/Slider/snippet.html",
    "preview": "components/Slider/preview.html",
    "readme": "components/Slider/README.md"
   },
@@ -801,6 +875,7 @@
    "kanji": "書",
    "id": "VS-FM-04",
    "subsection": "05.2",
+   "snippet": "components/DatePicker/snippet.html",
    "preview": "components/DatePicker/preview.html",
    "readme": "components/DatePicker/README.md"
   },
@@ -812,6 +887,7 @@
    "kanji": "書",
    "id": "VS-FM-05",
    "subsection": "05.2",
+   "snippet": "components/ColorPicker/snippet.html",
    "preview": "components/ColorPicker/preview.html",
    "readme": "components/ColorPicker/README.md"
   },
@@ -823,6 +899,7 @@
    "kanji": "書",
    "id": "VS-FM-06",
    "subsection": "05.2",
+   "snippet": "components/TagInput/snippet.html",
    "preview": "components/TagInput/preview.html",
    "readme": "components/TagInput/README.md"
   },
@@ -834,6 +911,7 @@
    "kanji": "書",
    "id": "VS-FM-01",
    "subsection": "05.3",
+   "snippet": "components/FormSection/snippet.html",
    "preview": "components/FormSection/preview.html",
    "readme": "components/FormSection/README.md"
   },
@@ -845,6 +923,7 @@
    "kanji": "書",
    "id": "VS-FM-02",
    "subsection": "05.3",
+   "snippet": "components/FileDrop/snippet.html",
    "preview": "components/FileDrop/preview.html",
    "readme": "components/FileDrop/README.md"
   },
@@ -855,6 +934,7 @@
    "section": "NV",
    "kanji": "道",
    "overview": true,
+   "snippet": null,
    "preview": "components/Navigation/preview.html",
    "readme": "components/Navigation/README.md"
   },
@@ -866,6 +946,7 @@
    "kanji": "道",
    "id": "VS-NV-01",
    "subsection": "06.1",
+   "snippet": "components/Header/snippet.html",
    "preview": "components/Header/preview.html",
    "readme": "components/Header/README.md"
   },
@@ -877,6 +958,7 @@
    "kanji": "道",
    "id": "VS-NV-02",
    "subsection": "06.1",
+   "snippet": "components/Footer/snippet.html",
    "preview": "components/Footer/preview.html",
    "readme": "components/Footer/README.md"
   },
@@ -888,6 +970,7 @@
    "kanji": "道",
    "id": "VS-NV-03",
    "subsection": "06.1",
+   "snippet": "components/TableOfContents/snippet.html",
    "preview": "components/TableOfContents/preview.html",
    "readme": "components/TableOfContents/README.md"
   },
@@ -899,6 +982,7 @@
    "kanji": "道",
    "id": "VS-NV-01",
    "subsection": "06.2",
+   "snippet": "components/Tabs/snippet.html",
    "preview": "components/Tabs/preview.html",
    "readme": "components/Tabs/README.md"
   },
@@ -910,6 +994,7 @@
    "kanji": "道",
    "id": "VS-NV-02",
    "subsection": "06.2",
+   "snippet": "components/Accordion/snippet.html",
    "preview": "components/Accordion/preview.html",
    "readme": "components/Accordion/README.md"
   },
@@ -921,6 +1006,7 @@
    "kanji": "道",
    "id": "VS-NV-03",
    "subsection": "06.2",
+   "snippet": "components/Breadcrumb/snippet.html",
    "preview": "components/Breadcrumb/preview.html",
    "readme": "components/Breadcrumb/README.md"
   },
@@ -932,6 +1018,7 @@
    "kanji": "道",
    "id": "VS-NV-04",
    "subsection": "06.2",
+   "snippet": "components/Stepper/snippet.html",
    "preview": "components/Stepper/preview.html",
    "readme": "components/Stepper/README.md"
   },
@@ -943,6 +1030,7 @@
    "kanji": "道",
    "id": "VS-NV-01",
    "subsection": "06.3",
+   "snippet": "components/Pager/snippet.html",
    "preview": "components/Pager/preview.html",
    "readme": "components/Pager/README.md"
   },
@@ -954,6 +1042,7 @@
    "kanji": "道",
    "id": "VS-NV-02",
    "subsection": "06.3",
+   "snippet": "components/Pagination/snippet.html",
    "preview": "components/Pagination/preview.html",
    "readme": "components/Pagination/README.md"
   },
@@ -965,6 +1054,7 @@
    "kanji": "道",
    "id": "VS-NV-03",
    "subsection": "06.3",
+   "snippet": "components/FilterBar/snippet.html",
    "preview": "components/FilterBar/preview.html",
    "readme": "components/FilterBar/README.md"
   },
@@ -975,6 +1065,7 @@
    "section": "DT",
    "kanji": "数",
    "overview": true,
+   "snippet": null,
    "preview": "components/Data/preview.html",
    "readme": "components/Data/README.md"
   },
@@ -986,6 +1077,7 @@
    "kanji": "数",
    "id": "VS-DT-01",
    "subsection": "07.1",
+   "snippet": "components/Table/snippet.html",
    "preview": "components/Table/preview.html",
    "readme": "components/Table/README.md"
   },
@@ -997,6 +1089,7 @@
    "kanji": "数",
    "id": "VS-DT-02",
    "subsection": "07.1",
+   "snippet": "components/List/snippet.html",
    "preview": "components/List/preview.html",
    "readme": "components/List/README.md"
   },
@@ -1008,6 +1101,7 @@
    "kanji": "数",
    "id": "VS-DT-03",
    "subsection": "07.1",
+   "snippet": "components/DetailList/snippet.html",
    "preview": "components/DetailList/preview.html",
    "readme": "components/DetailList/README.md"
   },
@@ -1019,6 +1113,7 @@
    "kanji": "数",
    "id": "VS-DT-04",
    "subsection": "07.1",
+   "snippet": "components/TreeView/snippet.html",
    "preview": "components/TreeView/preview.html",
    "readme": "components/TreeView/README.md"
   },
@@ -1030,6 +1125,7 @@
    "kanji": "数",
    "id": "VS-DT-05",
    "subsection": "07.1",
+   "snippet": "components/ViewTypes/snippet.html",
    "preview": "components/ViewTypes/preview.html",
    "readme": "components/ViewTypes/README.md"
   },
@@ -1041,6 +1137,7 @@
    "kanji": "数",
    "id": "VS-DT-01",
    "subsection": "07.2",
+   "snippet": "components/Chart/snippet.html",
    "preview": "components/Chart/preview.html",
    "readme": "components/Chart/README.md"
   },
@@ -1052,6 +1149,7 @@
    "kanji": "数",
    "id": "VS-DT-02",
    "subsection": "07.2",
+   "snippet": "components/ChartKit/snippet.html",
    "preview": "components/ChartKit/preview.html",
    "readme": "components/ChartKit/README.md"
   },
@@ -1063,6 +1161,7 @@
    "kanji": "数",
    "id": "VS-DT-03",
    "subsection": "07.2",
+   "snippet": "components/StatBlock/snippet.html",
    "preview": "components/StatBlock/preview.html",
    "readme": "components/StatBlock/README.md"
   },
@@ -1074,6 +1173,7 @@
    "kanji": "数",
    "id": "VS-DT-04",
    "subsection": "07.2",
+   "snippet": "components/LanguageBar/snippet.html",
    "preview": "components/LanguageBar/preview.html",
    "readme": "components/LanguageBar/README.md"
   },
@@ -1085,6 +1185,7 @@
    "kanji": "数",
    "id": "VS-DT-05",
    "subsection": "07.2",
+   "snippet": "components/SpecChip/snippet.html",
    "preview": "components/SpecChip/preview.html",
    "readme": "components/SpecChip/README.md"
   },
@@ -1096,6 +1197,7 @@
    "kanji": "数",
    "id": "VS-DT-06",
    "subsection": "07.2",
+   "snippet": "components/FlowDiagram/snippet.html",
    "preview": "components/FlowDiagram/preview.html",
    "readme": "components/FlowDiagram/README.md"
   },
@@ -1107,6 +1209,7 @@
    "kanji": "数",
    "id": "VS-DT-01",
    "subsection": "07.3",
+   "snippet": "components/StatusIndicator/snippet.html",
    "preview": "components/StatusIndicator/preview.html",
    "readme": "components/StatusIndicator/README.md"
   },
@@ -1118,6 +1221,7 @@
    "kanji": "数",
    "id": "VS-DT-02",
    "subsection": "07.3",
+   "snippet": "components/Progress/snippet.html",
    "preview": "components/Progress/preview.html",
    "readme": "components/Progress/README.md"
   },
@@ -1129,6 +1233,7 @@
    "kanji": "数",
    "id": "VS-DT-03",
    "subsection": "07.3",
+   "snippet": "components/Loader/snippet.html",
    "preview": "components/Loader/preview.html",
    "readme": "components/Loader/README.md"
   },
@@ -1140,6 +1245,7 @@
    "kanji": "数",
    "id": "VS-DT-04",
    "subsection": "07.3",
+   "snippet": null,
    "preview": "components/LoaderKit/preview.html",
    "readme": "components/LoaderKit/README.md"
   },
@@ -1151,6 +1257,7 @@
    "kanji": "数",
    "id": "VS-DT-05",
    "subsection": "07.3",
+   "snippet": "components/Skeleton/snippet.html",
    "preview": "components/Skeleton/preview.html",
    "readme": "components/Skeleton/README.md"
   },
@@ -1162,6 +1269,7 @@
    "kanji": "数",
    "id": "VS-DT-06",
    "subsection": "07.3",
+   "snippet": "components/EmptyState/snippet.html",
    "preview": "components/EmptyState/preview.html",
    "readme": "components/EmptyState/README.md"
   },
@@ -1173,6 +1281,7 @@
    "kanji": "数",
    "id": "VS-DT-01",
    "subsection": "07.4",
+   "snippet": "components/ActivityList/snippet.html",
    "preview": "components/ActivityList/preview.html",
    "readme": "components/ActivityList/README.md"
   },
@@ -1184,6 +1293,7 @@
    "kanji": "数",
    "id": "VS-DT-02",
    "subsection": "07.4",
+   "snippet": "components/Timeline/snippet.html",
    "preview": "components/Timeline/preview.html",
    "readme": "components/Timeline/README.md"
   },
@@ -1195,6 +1305,7 @@
    "kanji": "数",
    "id": "VS-DT-03",
    "subsection": "07.4",
+   "snippet": "components/Avatar/snippet.html",
    "preview": "components/Avatar/preview.html",
    "readme": "components/Avatar/README.md"
   },
@@ -1206,6 +1317,7 @@
    "kanji": "数",
    "id": "VS-DT-04",
    "subsection": "07.4",
+   "snippet": "components/Tooltip/snippet.html",
    "preview": "components/Tooltip/preview.html",
    "readme": "components/Tooltip/README.md"
   },
@@ -1217,6 +1329,7 @@
    "kanji": "数",
    "id": "VS-DT-05",
    "subsection": "07.4",
+   "snippet": "components/CompareSlider/snippet.html",
    "preview": "components/CompareSlider/preview.html",
    "readme": "components/CompareSlider/README.md"
   },
@@ -1227,6 +1340,7 @@
    "section": "BG",
    "kanji": "標",
    "overview": true,
+   "snippet": null,
    "preview": "components/Badges/preview.html",
    "readme": "components/Badges/README.md"
   },
@@ -1238,6 +1352,7 @@
    "kanji": "標",
    "id": "VS-BG-01",
    "subsection": "08.1",
+   "snippet": "components/Badge/snippet.html",
    "preview": "components/Badge/preview.html",
    "readme": "components/Badge/README.md"
   },
@@ -1249,6 +1364,7 @@
    "kanji": "標",
    "id": "VS-BG-02",
    "subsection": "08.1",
+   "snippet": "components/Tag/snippet.html",
    "preview": "components/Tag/preview.html",
    "readme": "components/Tag/README.md"
   },
@@ -1260,6 +1376,7 @@
    "kanji": "標",
    "id": "VS-BG-03",
    "subsection": "08.1",
+   "snippet": "components/LanguageChip/snippet.html",
    "preview": "components/LanguageChip/preview.html",
    "readme": "components/LanguageChip/README.md"
   },
@@ -1271,6 +1388,7 @@
    "kanji": "標",
    "id": "VS-BG-04",
    "subsection": "08.1",
+   "snippet": "components/PlatformBadge/snippet.html",
    "preview": "components/PlatformBadge/preview.html",
    "readme": "components/PlatformBadge/README.md"
   },
@@ -1282,6 +1400,7 @@
    "kanji": "標",
    "id": "VS-BG-05",
    "subsection": "08.1",
+   "snippet": "components/RepoBadge/snippet.html",
    "preview": "components/RepoBadge/preview.html",
    "readme": "components/RepoBadge/README.md"
   },
@@ -1292,6 +1411,7 @@
    "section": "CD",
    "kanji": "札",
    "overview": true,
+   "snippet": null,
    "preview": "components/Cards/preview.html",
    "readme": "components/Cards/README.md"
   },
@@ -1303,6 +1423,7 @@
    "kanji": "札",
    "id": "VS-CD-01",
    "subsection": "09.1",
+   "snippet": "components/FeatureCard/snippet.html",
    "preview": "components/FeatureCard/preview.html",
    "readme": "components/FeatureCard/README.md"
   },
@@ -1314,6 +1435,7 @@
    "kanji": "札",
    "id": "VS-CD-02",
    "subsection": "09.1",
+   "snippet": "components/MediaCard/snippet.html",
    "preview": "components/MediaCard/preview.html",
    "readme": "components/MediaCard/README.md"
   },
@@ -1325,6 +1447,7 @@
    "kanji": "札",
    "id": "VS-CD-03",
    "subsection": "09.1",
+   "snippet": "components/AssetCard/snippet.html",
    "preview": "components/AssetCard/preview.html",
    "readme": "components/AssetCard/README.md"
   },
@@ -1336,6 +1459,7 @@
    "kanji": "札",
    "id": "VS-CD-04",
    "subsection": "09.1",
+   "snippet": "components/ProfileCard/snippet.html",
    "preview": "components/ProfileCard/preview.html",
    "readme": "components/ProfileCard/README.md"
   },
@@ -1347,6 +1471,7 @@
    "kanji": "札",
    "id": "VS-CD-05",
    "subsection": "09.1",
+   "snippet": "components/Callout/snippet.html",
    "preview": "components/Callout/preview.html",
    "readme": "components/Callout/README.md"
   },
@@ -1358,6 +1483,7 @@
    "kanji": "札",
    "id": "VS-CD-06",
    "subsection": "09.1",
+   "snippet": "components/HoverCard/snippet.html",
    "preview": "components/HoverCard/preview.html",
    "readme": "components/HoverCard/README.md"
   },
@@ -1369,6 +1495,7 @@
    "kanji": "札",
    "id": "VS-CD-01",
    "subsection": "09.2",
+   "snippet": "components/ProductCard/snippet.html",
    "preview": "components/ProductCard/preview.html",
    "readme": "components/ProductCard/README.md"
   },
@@ -1380,6 +1507,7 @@
    "kanji": "札",
    "id": "VS-CD-02",
    "subsection": "09.2",
+   "snippet": "components/ProductLoom/snippet.html",
    "preview": "components/ProductLoom/preview.html",
    "readme": "components/ProductLoom/README.md"
   },
@@ -1391,6 +1519,7 @@
    "kanji": "札",
    "id": "VS-CD-03",
    "subsection": "09.2",
+   "snippet": "components/ReleaseCard/snippet.html",
    "preview": "components/ReleaseCard/preview.html",
    "readme": "components/ReleaseCard/README.md"
   },
@@ -1402,6 +1531,7 @@
    "kanji": "札",
    "id": "VS-CD-04",
    "subsection": "09.2",
+   "snippet": "components/TierCard/snippet.html",
    "preview": "components/TierCard/preview.html",
    "readme": "components/TierCard/README.md"
   },
@@ -1413,6 +1543,7 @@
    "kanji": "札",
    "id": "VS-CD-05",
    "subsection": "09.2",
+   "snippet": "components/DownloadRow/snippet.html",
    "preview": "components/DownloadRow/preview.html",
    "readme": "components/DownloadRow/README.md"
   },
@@ -1423,6 +1554,7 @@
    "section": "WS",
    "kanji": "窓",
    "overview": true,
+   "snippet": null,
    "preview": "components/Surfaces/preview.html",
    "readme": "components/Surfaces/README.md"
   },
@@ -1434,6 +1566,7 @@
    "kanji": "窓",
    "id": "VS-WS-01",
    "subsection": "10.1",
+   "snippet": "components/AppWindow/snippet.html",
    "preview": "components/AppWindow/preview.html",
    "readme": "components/AppWindow/README.md"
   },
@@ -1445,6 +1578,7 @@
    "kanji": "窓",
    "id": "VS-WS-02",
    "subsection": "10.1",
+   "snippet": "components/Panel/snippet.html",
    "preview": "components/Panel/preview.html",
    "readme": "components/Panel/README.md"
   },
@@ -1456,6 +1590,7 @@
    "kanji": "窓",
    "id": "VS-WS-03",
    "subsection": "10.1",
+   "snippet": "components/SplitPane/snippet.html",
    "preview": "components/SplitPane/preview.html",
    "readme": "components/SplitPane/README.md"
   },
@@ -1467,6 +1602,7 @@
    "kanji": "窓",
    "id": "VS-WS-04",
    "subsection": "10.1",
+   "snippet": "components/Sidebar/snippet.html",
    "preview": "components/Sidebar/preview.html",
    "readme": "components/Sidebar/README.md"
   },
@@ -1478,6 +1614,7 @@
    "kanji": "窓",
    "id": "VS-WS-05",
    "subsection": "10.1",
+   "snippet": "components/Inspector/snippet.html",
    "preview": "components/Inspector/preview.html",
    "readme": "components/Inspector/README.md"
   },
@@ -1489,6 +1626,7 @@
    "kanji": "窓",
    "id": "VS-WS-06",
    "subsection": "10.1",
+   "snippet": "components/Scrollbar/snippet.html",
    "preview": "components/Scrollbar/preview.html",
    "readme": "components/Scrollbar/README.md"
   },
@@ -1500,6 +1638,7 @@
    "kanji": "窓",
    "id": "VS-WS-01",
    "subsection": "10.2",
+   "snippet": "components/Toolbar/snippet.html",
    "preview": "components/Toolbar/preview.html",
    "readme": "components/Toolbar/README.md"
   },
@@ -1511,6 +1650,7 @@
    "kanji": "窓",
    "id": "VS-WS-02",
    "subsection": "10.2",
+   "snippet": "components/StatusBar/snippet.html",
    "preview": "components/StatusBar/preview.html",
    "readme": "components/StatusBar/README.md"
   },
@@ -1522,6 +1662,7 @@
    "kanji": "窓",
    "id": "VS-WS-01",
    "subsection": "10.3",
+   "snippet": "components/Dialog/snippet.html",
    "preview": "components/Dialog/preview.html",
    "readme": "components/Dialog/README.md"
   },
@@ -1533,6 +1674,7 @@
    "kanji": "窓",
    "id": "VS-WS-02",
    "subsection": "10.3",
+   "snippet": "components/Drawer/snippet.html",
    "preview": "components/Drawer/preview.html",
    "readme": "components/Drawer/README.md"
   },
@@ -1544,6 +1686,7 @@
    "kanji": "窓",
    "id": "VS-WS-03",
    "subsection": "10.3",
+   "snippet": "components/Popover/snippet.html",
    "preview": "components/Popover/preview.html",
    "readme": "components/Popover/README.md"
   },
@@ -1555,6 +1698,7 @@
    "kanji": "窓",
    "id": "VS-WS-04",
    "subsection": "10.3",
+   "snippet": "components/Menu/snippet.html",
    "preview": "components/Menu/preview.html",
    "readme": "components/Menu/README.md"
   },
@@ -1566,6 +1710,7 @@
    "kanji": "窓",
    "id": "VS-WS-05",
    "subsection": "10.3",
+   "snippet": "components/CommandPalette/snippet.html",
    "preview": "components/CommandPalette/preview.html",
    "readme": "components/CommandPalette/README.md"
   },
@@ -1577,6 +1722,7 @@
    "kanji": "窓",
    "id": "VS-WS-06",
    "subsection": "10.3",
+   "snippet": "components/ShortcutSheet/snippet.html",
    "preview": "components/ShortcutSheet/preview.html",
    "readme": "components/ShortcutSheet/README.md"
   },
@@ -1588,6 +1734,7 @@
    "kanji": "窓",
    "id": "VS-WS-01",
    "subsection": "10.4",
+   "snippet": "components/Banner/snippet.html",
    "preview": "components/Banner/preview.html",
    "readme": "components/Banner/README.md"
   },
@@ -1599,6 +1746,7 @@
    "kanji": "窓",
    "id": "VS-WS-02",
    "subsection": "10.4",
+   "snippet": "components/Notice/snippet.html",
    "preview": "components/Notice/preview.html",
    "readme": "components/Notice/README.md"
   },
@@ -1610,6 +1758,7 @@
    "kanji": "窓",
    "id": "VS-WS-03",
    "subsection": "10.4",
+   "snippet": "components/Toast/snippet.html",
    "preview": "components/Toast/preview.html",
    "readme": "components/Toast/README.md"
   },
@@ -1621,6 +1770,7 @@
    "kanji": "窓",
    "id": "VS-WS-04",
    "subsection": "10.4",
+   "snippet": "components/NotificationCentre/snippet.html",
    "preview": "components/NotificationCentre/preview.html",
    "readme": "components/NotificationCentre/README.md"
   },
@@ -1632,6 +1782,7 @@
    "kanji": "窓",
    "id": "VS-WS-05",
    "subsection": "10.4",
+   "snippet": "components/UpdatePrompt/snippet.html",
    "preview": "components/UpdatePrompt/preview.html",
    "readme": "components/UpdatePrompt/README.md"
   },
@@ -1642,6 +1793,7 @@
    "section": "CO",
    "kanji": "符",
    "overview": true,
+   "snippet": null,
    "preview": "components/Code/preview.html",
    "readme": "components/Code/README.md"
   },
@@ -1653,6 +1805,7 @@
    "kanji": "符",
    "id": "VS-CO-01",
    "subsection": "11.1",
+   "snippet": "components/CodeWindow/snippet.html",
    "preview": "components/CodeWindow/preview.html",
    "readme": "components/CodeWindow/README.md"
   },
@@ -1664,6 +1817,7 @@
    "kanji": "符",
    "id": "VS-CO-02",
    "subsection": "11.1",
+   "snippet": "components/InlineCode/snippet.html",
    "preview": "components/InlineCode/preview.html",
    "readme": "components/InlineCode/README.md"
   },
@@ -1675,6 +1829,7 @@
    "kanji": "符",
    "id": "VS-CO-03",
    "subsection": "11.1",
+   "snippet": "components/DiffView/snippet.html",
    "preview": "components/DiffView/preview.html",
    "readme": "components/DiffView/README.md"
   },
@@ -1686,6 +1841,7 @@
    "kanji": "符",
    "id": "VS-CO-01",
    "subsection": "11.2",
+   "snippet": "components/Command/snippet.html",
    "preview": "components/Command/preview.html",
    "readme": "components/Command/README.md"
   },
@@ -1697,6 +1853,7 @@
    "kanji": "符",
    "id": "VS-CO-02",
    "subsection": "11.2",
+   "snippet": "components/Terminal/snippet.html",
    "preview": "components/Terminal/preview.html",
    "readme": "components/Terminal/README.md"
   },
@@ -1708,6 +1865,7 @@
    "kanji": "符",
    "id": "VS-CO-01",
    "subsection": "11.3",
+   "snippet": "components/ReadmeView/snippet.html",
    "preview": "components/ReadmeView/preview.html",
    "readme": "components/ReadmeView/README.md"
   },
@@ -1719,6 +1877,7 @@
    "kanji": "符",
    "id": "VS-CO-02",
    "subsection": "11.3",
+   "snippet": "components/DataInspector/snippet.html",
    "preview": "components/DataInspector/preview.html",
    "readme": "components/DataInspector/README.md"
   },
@@ -1729,6 +1888,7 @@
    "section": "LY",
    "kanji": "構",
    "overview": true,
+   "snippet": null,
    "preview": "components/Layouts/preview.html",
    "readme": "components/Layouts/README.md"
   },
@@ -1740,6 +1900,7 @@
    "kanji": "構",
    "id": "VS-LY-01",
    "subsection": "12.1",
+   "snippet": "components/SectionHead/snippet.html",
    "preview": "components/SectionHead/preview.html",
    "readme": "components/SectionHead/README.md"
   },
@@ -1751,6 +1912,7 @@
    "kanji": "構",
    "id": "VS-LY-02",
    "subsection": "12.1",
+   "snippet": "components/SnapSection/snippet.html",
    "preview": "components/SnapSection/preview.html",
    "readme": "components/SnapSection/README.md"
   },
@@ -1762,6 +1924,7 @@
    "kanji": "構",
    "id": "VS-LY-01",
    "subsection": "12.2",
+   "snippet": null,
    "preview": "components/AppShell/preview.html",
    "readme": "components/AppShell/README.md"
   },
@@ -1773,6 +1936,7 @@
    "kanji": "構",
    "id": "VS-LY-02",
    "subsection": "12.2",
+   "snippet": null,
    "preview": "components/DocsPage/preview.html",
    "readme": "components/DocsPage/README.md"
   },
@@ -1784,6 +1948,7 @@
    "kanji": "構",
    "id": "VS-LY-03",
    "subsection": "12.2",
+   "snippet": null,
    "preview": "components/SettingsScreen/preview.html",
    "readme": "components/SettingsScreen/README.md"
   },
@@ -1795,6 +1960,7 @@
    "kanji": "構",
    "id": "VS-LY-04",
    "subsection": "12.2",
+   "snippet": null,
    "preview": "components/ErrorScreen/preview.html",
    "readme": "components/ErrorScreen/README.md"
   },
@@ -1806,6 +1972,7 @@
    "kanji": "構",
    "id": "VS-LY-05",
    "subsection": "12.2",
+   "snippet": null,
    "preview": "components/FirstRun/preview.html",
    "readme": "components/FirstRun/README.md"
   },
@@ -1817,6 +1984,7 @@
    "kanji": "構",
    "id": "VS-LY-01",
    "subsection": "12.3",
+   "snippet": null,
    "preview": "components/ProductIndex/preview.html",
    "readme": "components/ProductIndex/README.md"
   },
@@ -1828,6 +1996,7 @@
    "kanji": "構",
    "id": "VS-LY-02",
    "subsection": "12.3",
+   "snippet": null,
    "preview": "components/ReleasePage/preview.html",
    "readme": "components/ReleasePage/README.md"
   },
@@ -1839,6 +2008,7 @@
    "kanji": "構",
    "id": "VS-LY-03",
    "subsection": "12.3",
+   "snippet": null,
    "preview": "components/KataConsole/preview.html",
    "readme": "components/KataConsole/README.md"
   },
@@ -1850,6 +2020,7 @@
    "kanji": "構",
    "id": "VS-LY-04",
    "subsection": "12.3",
+   "snippet": null,
    "preview": "components/NftyExport/preview.html",
    "readme": "components/NftyExport/README.md"
   },
@@ -1861,6 +2032,7 @@
    "kanji": "構",
    "id": "VS-LY-05",
    "subsection": "12.3",
+   "snippet": null,
    "preview": "components/SenCreator/preview.html",
    "readme": "components/SenCreator/README.md"
   },
@@ -1872,6 +2044,7 @@
    "kanji": "構",
    "id": "VS-LY-06",
    "subsection": "12.3",
+   "snippet": null,
    "preview": "components/SignInFlow/preview.html",
    "readme": "components/SignInFlow/README.md"
   }

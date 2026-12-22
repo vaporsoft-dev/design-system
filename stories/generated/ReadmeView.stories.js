@@ -2,6 +2,7 @@
 import html from '../../components/ReadmeView/preview.html?raw';
 import code from './ReadmeView.code.html?raw';
 import notes from './ReadmeView.notes.html?raw';
+import snippet from './ReadmeView.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Readme View",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Readme View","subtitle":"Headings, lists, quotes, tables, code and callouts","id":"VS-CO-01"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Readme View","subtitle":"Headings, lists, quotes, tables, code and callouts","id":"VS-CO-01"} }, context),
 };

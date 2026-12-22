@@ -2,6 +2,7 @@
 import html from '../../components/FeatureCard/preview.html?raw';
 import code from './FeatureCard.code.html?raw';
 import notes from './FeatureCard.notes.html?raw';
+import snippet from './FeatureCard.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Feature Card",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Feature Card","subtitle":"A kanji, a title and one short paragraph","id":"VS-CD-01"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Feature Card","subtitle":"A kanji, a title and one short paragraph","id":"VS-CD-01"} }, context),
 };

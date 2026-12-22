@@ -2,6 +2,7 @@
 import html from '../../components/Toast/preview.html?raw';
 import code from './Toast.code.html?raw';
 import notes from './Toast.notes.html?raw';
+import snippet from './Toast.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Toast",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Toast","subtitle":"A short status line that confirms an action","id":"VS-WS-03"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Toast","subtitle":"A short status line that confirms an action","id":"VS-WS-03"} }, context),
 };

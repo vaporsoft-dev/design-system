@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Checks</title>
+<link rel="stylesheet" href="tokens/tokens.css">
+<style>
+body{margin:0;padding:24px;font:14px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+h1{font-size:18px;margin:0 0 8px}h2{font-size:15px;margin:24px 0 8px}
+#summary{font:600 14px monospace;padding:8px 12px;border:1px solid var(--line-strong);display:inline-block}
+table{border-collapse:collapse;font:12px monospace;margin-top:8px}td,th{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+.bad{color:var(--danger)}.ok{color:var(--ok)}
+iframe{position:absolute;left:-10000px;top:0;width:1280px;height:800px;border:0}
+</style>
+</head>
+<body>
+<h1>Build checks</h1>
+<p>Each component's snippet is rendered three times, in light and dark: with the full stylesheet, with the minified one, and with core plus only the parts it needs. Every element's computed style, and its ::before and ::after, must match the full stylesheet. The pinned files on jsDelivr must match the files this site serves.</p>
+<div id="summary">Running…</div>
+<h2>Pinned files</h2><table id="pins"><tr><th>File</th><th>Result</th></tr></table>
+<h2>Differences</h2><table id="diffs"><tr><th>Component</th><th>Theme</th><th>Build</th><th>Element</th><th>Property</th><th>Full</th><th>Other</th></tr></table>
+<script type="module">
+const base = new URL('.', location.href).href;
+const [snippets, parts, version] = await Promise.all(
+  ['check-snippets.json', 'css/parts/index.json', 'version.json'].map((f) => fetch(base + f).then((r) => r.json())));
+const order = Object.keys(parts.parts);
+const need = (name, acc = new Set()) => { for (const n of parts.parts[name].needs) if (!acc.has(n)) { acc.add(n); need(n, acc); } acc.add(name); return acc; };
+const links = (files) => files.map((f) => `<link rel="stylesheet" href="${base}${f}">`).join('');
+const FREEZE = '<style>*,*::before,*::after{transition:none!important;caret-color:transparent!important}</style>';
+
+function frame(html, theme, files) {
+  return new Promise((resolve) => {
+    const f = document.createElement('iframe');
+    f.srcdoc = `<!doctype html><html data-theme="${theme}"><head>${links(['tokens/tokens.css', ...files])}${FREEZE}</head><body>${html}</body></html>`;
+    f.onload = async () => {
+      const d = f.contentDocument;
+      await d.fonts.ready;
+      d.getAnimations().forEach((a) => { a.pause(); a.currentTime = 0; });
+      resolve(f);
+    };
+    document.body.append(f);
+  });
+}
+function styles(f) {
+  const w = f.contentWindow, out = [];
+  f.contentDocument.body.querySelectorAll('*').forEach((el, i) => {
+    for (const pseudo of [null, '::before', '::after']) {
+      const cs = w.getComputedStyle(el, pseudo), o = {};
+      for (let k = 0; k < cs.length; k++) o[cs[k]] = cs.getPropertyValue(cs[k]);
+      out.push({ el: `${i}:${el.tagName.toLowerCase()}${el.className && typeof el.className === 'string' ? '.' + el.className.trim().replace(/\s+/g, '.') : ''}${pseudo || ''}`, o });
+    }
+  });
+  return out;
+}
+const diffs = document.getElementById('diffs');
+let bad = 0, runs = 0;
+function report(name, theme, build, a, b) {
+  runs++;
+  let n = 0;
+  if (a.length !== b.length) { add(name, theme, build, '', 'element count', a.length, b.length); bad++; return; }
+  a.forEach((x, i) => {
+    const y = b[i].o;
+    for (const p of new Set([...Object.keys(x.o), ...Object.keys(y)])) {
+      if (x.o[p] !== y[p] && n < 8) { add(name, theme, build, x.el, p, x.o[p], y[p]); n++; }
+    }
+  });
+  if (n) bad++;
+}
+function add(...cells) { const tr = diffs.insertRow(); for (const c of cells) tr.insertCell().textContent = String(c ?? '').slice(0, 120); }
+
+const names = order.filter((n) => snippets[n]);
+for (const name of names) {
+  for (const theme of ['light', 'dark']) {
+    const files = [...need(name)].sort((x, y) => order.indexOf(x) - order.indexOf(y)).map((n) => 'css/parts/' + parts.parts[n].file);
+    const [full, min, split] = await Promise.all([
+      frame(snippets[name], theme, ['css/vaporsoft.css']),
+      frame(snippets[name], theme, ['css/vaporsoft.min.css']),
+      frame(snippets[name], theme, ['css/parts/core.min.css', ...files]),
+    ]);
+    const s = styles(full);
+    report(name, theme, 'min', s, styles(min));
+    report(name, theme, 'parts', s, styles(split));
+    full.remove(); min.remove(); split.remove();
+  }
+  document.getElementById('summary').textContent = `Running… ${names.indexOf(name) + 1}/${names.length}`;
+}
+
+const pins = document.getElementById('pins');
+let pinBad = 0;
+for (const key of ['tokens', 'css', 'full', 'js']) {
+  const url = version[key]; if (!url) continue;
+  const local = base + url.slice(version.base.length + 1);
+  let res;
+  try {
+    const [a, b] = await Promise.all([fetch(url).then((r) => (r.ok ? r.text() : Promise.reject(r.status))), fetch(local).then((r) => r.text())]);
+    res = a === b ? 'same bytes' : `differs (${a.length} vs ${b.length})`;
+  } catch (e) { res = `failed: ${e}`; }
+  if (res !== 'same bytes') pinBad++;
+  const tr = pins.insertRow(); tr.insertCell().textContent = url; const c = tr.insertCell(); c.textContent = res; c.className = res === 'same bytes' ? 'ok' : 'bad';
+}
+const sum = document.getElementById('summary');
+sum.textContent = `${bad ? 'FAIL' : 'PASS'}: ${runs - bad}/${runs} style comparisons match · pinned files ${pinBad ? 'FAIL' : 'PASS'} · commit ${version.short}`;
+sum.className = bad || pinBad ? 'bad' : 'ok';
+</script>
+</body>
+</html>

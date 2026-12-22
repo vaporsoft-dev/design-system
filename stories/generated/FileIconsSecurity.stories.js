@@ -2,6 +2,7 @@
 import html from '../../components/FileIconsSecurity/preview.html?raw';
 import code from './FileIconsSecurity.code.html?raw';
 import notes from './FileIconsSecurity.notes.html?raw';
+import snippet from './FileIconsSecurity.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Security",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Security","subtitle":"Security: 7 file types · 鍵 ink","id":"VS-IC-09"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Security","subtitle":"Security: 7 file types · 鍵 ink","id":"VS-IC-09"} }, context),
 };

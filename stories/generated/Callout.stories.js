@@ -2,6 +2,7 @@
 import html from '../../components/Callout/preview.html?raw';
 import code from './Callout.code.html?raw';
 import notes from './Callout.notes.html?raw';
+import snippet from './Callout.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Callout",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Callout","subtitle":"Note, tip, warning and danger","id":"VS-CD-05"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Callout","subtitle":"Note, tip, warning and danger","id":"VS-CD-05"} }, context),
 };

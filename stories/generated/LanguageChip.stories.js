@@ -2,6 +2,7 @@
 import html from '../../components/LanguageChip/preview.html?raw';
 import code from './LanguageChip.code.html?raw';
 import notes from './LanguageChip.notes.html?raw';
+import snippet from './LanguageChip.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Language Chip",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Language Chip","subtitle":"Programming languages with their GitHub colours","id":"VS-BG-03"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Language Chip","subtitle":"Programming languages with their GitHub colours","id":"VS-BG-03"} }, context),
 };

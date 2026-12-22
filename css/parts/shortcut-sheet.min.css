@@ -1,0 +1,1 @@
+.shs{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:4px 32px}.shs h5{grid-column:1/-1;margin:12px 0 2px;font:500 10px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}.shs div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink)}

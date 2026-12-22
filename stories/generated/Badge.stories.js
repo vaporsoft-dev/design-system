@@ -2,6 +2,7 @@
 import html from '../../components/Badge/preview.html?raw';
 import code from './Badge.code.html?raw';
 import notes from './Badge.notes.html?raw';
+import snippet from './Badge.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Badge",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Badge","subtitle":"Six meanings, each with its own kanji, in seven badge forms","id":"VS-BG-01"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Badge","subtitle":"Six meanings, each with its own kanji, in seven badge forms","id":"VS-BG-01"} }, context),
 };

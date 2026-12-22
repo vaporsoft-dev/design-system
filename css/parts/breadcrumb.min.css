@@ -1,0 +1,1 @@
+.bc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:500 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}.bc a{color:var(--soft);text-decoration:none}.bc a:hover{color:var(--carmine)}.bc [aria-current]{color:var(--ink)}.bc .sp2{color:var(--line-strong)}

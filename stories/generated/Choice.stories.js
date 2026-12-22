@@ -2,6 +2,7 @@
 import html from '../../components/Choice/preview.html?raw';
 import code from './Choice.code.html?raw';
 import notes from './Choice.notes.html?raw';
+import snippet from './Choice.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Choice",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Choice","subtitle":"Checkbox, radio and switch","id":"VS-FM-01"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Choice","subtitle":"Checkbox, radio and switch","id":"VS-FM-01"} }, context),
 };

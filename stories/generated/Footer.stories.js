@@ -2,6 +2,7 @@
 import html from '../../components/Footer/preview.html?raw';
 import code from './Footer.code.html?raw';
 import notes from './Footer.notes.html?raw';
+import snippet from './Footer.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Footer",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Footer","subtitle":"Mark, link columns and the legal line","id":"VS-NV-02"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Footer","subtitle":"Mark, link columns and the legal line","id":"VS-NV-02"} }, context),
 };

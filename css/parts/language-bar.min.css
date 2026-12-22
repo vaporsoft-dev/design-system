@@ -1,0 +1,1 @@
+.lbar{display:flex;height:14px;border-radius:var(--radius-sm);overflow:hidden;gap:2px;margin:8px 0 16px}.lbar i{display:block;min-width:3px}.l-1{background:var(--carmine-fill)}.l-2{background:var(--carmine-200)}.l-3{background:var(--carmine-50)}.lbar i{flex:var(--w)}

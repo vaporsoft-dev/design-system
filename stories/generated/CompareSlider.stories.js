@@ -2,6 +2,7 @@
 import html from '../../components/CompareSlider/preview.html?raw';
 import code from './CompareSlider.code.html?raw';
 import notes from './CompareSlider.notes.html?raw';
+import snippet from './CompareSlider.snippet.html?raw';
 import { viewer } from '../viewer.js';
 
 export default {
@@ -12,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Compare Slider",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Compare Slider","subtitle":"Before and after, split by a handle","id":"VS-DT-05"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Compare Slider","subtitle":"Before and after, split by a handle","id":"VS-DT-05"} }, context),
 };
