@@ -64,6 +64,6 @@ export default {
     controls: { disable: true },
     actions: { disable: true },
     interactions: { disable: true },
-    docs: { toc: false },
+    docs: { toc: false, codePanel: false },
   },
 };
