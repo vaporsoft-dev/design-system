@@ -76,6 +76,7 @@ try {
   for (const s of spots.values()) {
     console.log(`✗ ${s.where}: ${s.kind}${s.text ? ` "${s.text}"` : ''} at ${s.path}${s.clipper ? `, clipped by ${s.clipper}` : ''}`);
     console.log(`    ${s.runs.slice(0, 4).join('; ')}${s.runs.length > 4 ? `; and ${s.runs.length - 4} more runs` : ''}`);
+    console.log(`    ${s.facts}`);
   }
   for (const e of errors) console.log(`! ${e}`);
   console.log(`${spots.size ? 'FAIL' : 'PASS'}: ${spots.size} cut-off spots (${issues.length} across runs), ${allowed.length} allowed, ${errors.length} errors, ${runs} renders in ${Math.round(ms / 1000)} s.`);

@@ -54,7 +54,7 @@ function allowedBy(where, issue) {
 function record(where, run, list) {
   results.runs++;
   for (const i of list) {
-    const row = { where, run: runLabel(run), kind: i.kind, side: i.side || i.axis || '', px: i.px, units: i.units, path: i.path, clipper: i.clipperPath, text: i.text || i.note || '' };
+    const row = { where, run: runLabel(run), kind: i.kind, side: i.side || i.axis || '', px: i.px, units: i.units, path: i.path, clipper: i.clipperPath, text: i.text || i.note || '', facts: i.facts };
     const a = allowedBy(where, i);
     if (a) results.allowed.push({ ...row, why: a.why }); else results.issues.push(row);
   }
@@ -135,7 +135,7 @@ results.ms = Math.round(performance.now() - started);
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const issuesTable = document.getElementById('issues');
-for (const i of results.issues) issuesTable.insertAdjacentHTML('beforeend', `<tr class="bad"><td>${esc(i.where)}</td><td>${esc(i.run)}</td><td>${esc(i.kind)}${i.text ? `: ${esc(i.text)}` : ''}</td><td>${esc(i.side)} ${i.px}px${i.units != null ? ` (${i.units} units)` : ''}</td><td>${esc(i.path)}</td><td>${esc(i.clipper)}</td></tr>`);
+for (const i of results.issues) issuesTable.insertAdjacentHTML('beforeend', `<tr class="bad"><td>${esc(i.where)}</td><td>${esc(i.run)}</td><td>${esc(i.kind)}${i.text ? `: ${esc(i.text)}` : ''}</td><td>${esc(i.side)} ${i.px}px${i.units != null ? ` (${i.units} units)` : ''}</td><td title="${esc(i.facts)}">${esc(i.path)}</td><td>${esc(i.clipper)}</td></tr>`);
 const allowedTable = document.getElementById('allowed');
 for (const i of results.allowed) allowedTable.insertAdjacentHTML('beforeend', `<tr><td>${esc(i.where)}</td><td>${esc(i.run)}</td><td>${esc(i.kind)}</td><td>${esc(i.path)}</td><td>${esc(i.why)}</td></tr>`);
 summary.className = results.issues.length || results.errors.length ? 'bad' : 'ok';

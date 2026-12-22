@@ -284,7 +284,19 @@ export async function findClipping(doc, opts = {}) {
     if (active && active.focus) active.focus({ preventScroll: true });
   }
 
-  return issues.map((i) => ({ ...i, path: describe(i.el), clipperPath: i.clipper && i.clipper !== i.el ? describe(i.clipper) : null }));
+  // What a reader needs to see why: sizes and the clipping box's overflow.
+  const facts = (el, clip) => {
+    if (!el || !el.getBoundingClientRect) return '';
+    const r = el.getBoundingClientRect(), s = style(el);
+    const out = [`${Math.round(r.width * 10) / 10}×${Math.round(r.height * 10) / 10}`];
+    if (clip) out.push(`overflow ${s.overflowX}/${s.overflowY}`, `padding ${s.padding}`);
+    else if (el.namespaceURI !== SVG) out.push(`font ${s.fontSize}/${s.lineHeight}`);
+    return out.join(', ');
+  };
+  return issues.map((i) => ({
+    ...i, path: describe(i.el), clipperPath: i.clipper && i.clipper !== i.el ? describe(i.clipper) : null,
+    facts: `${facts(i.el)}; clipper ${facts(i.clipper, true)}`,
+  }));
 }
 
 function q0(rects) { return rects.reduce((a, q) => (q.height > a.height ? q : a), rects[0]); }
