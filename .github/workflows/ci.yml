@@ -40,7 +40,7 @@ jobs:
       - run: npm ci
       - id: version
         run: echo "version=$(node scripts/version.mjs)" >> "$GITHUB_OUTPUT"
-      # Regenerates the stories and css/vaporsoft.css, then builds the site.
+      # Regenerates the stories, CSS and XAML, then builds the site.
       - run: npm run build-storybook
       # Every component is in sections.json once, and generated files are committed.
       - run: npm run check
