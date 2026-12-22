@@ -15,7 +15,7 @@ iframe{position:absolute;left:-10000px;top:0;width:1280px;height:800px;border:0}
 </head>
 <body>
 <h1>Build checks</h1>
-<p>Each component's snippet is rendered three times, in light and dark: with the full stylesheet, with the minified one, and with core plus only the parts it needs. Every element's computed style, and its ::before and ::after, must match the full stylesheet. The pinned files on jsDelivr must match the files this site serves.</p>
+<p>Each component's snippet is rendered three times, in light and dark: with the full stylesheet, with the minified one, and with core plus only the parts it needs. Every element's computed style, and its ::before and ::after, must match the full stylesheet. Custom properties are compared through the properties that use them, since minifying rewrites their text (600ms becomes .6s) without changing their value. The pinned files on jsDelivr must match the files this site serves.</p>
 <div id="summary">Running…</div>
 <h2>Pinned files</h2><table id="pins"><tr><th>File</th><th>Result</th></tr></table>
 <h2>Differences</h2><table id="diffs"><tr><th>Component</th><th>Theme</th><th>Build</th><th>Element</th><th>Property</th><th>Full</th><th>Other</th></tr></table>
@@ -61,11 +61,13 @@ function report(name, theme, build, a, b) {
   a.forEach((x, i) => {
     const y = b[i].o;
     for (const p of new Set([...Object.keys(x.o), ...Object.keys(y)])) {
-      if (x.o[p] !== y[p] && n < 8) { add(name, theme, build, x.el, p, x.o[p], y[p]); n++; }
+      if (p.startsWith('--')) continue;
+      if (x.o[p] !== y[p]) { if (n < 4) add(name, theme, build, x.el, p, x.o[p], y[p]); n++; }
     }
   });
-  if (n) bad++;
+  if (n) { bad++; failed.add(name); }
 }
+const failed = new Set();
 function add(...cells) { const tr = diffs.insertRow(); for (const c of cells) tr.insertCell().textContent = String(c ?? '').slice(0, 120); }
 
 const names = order.filter((n) => snippets[n]);
@@ -99,7 +101,7 @@ for (const key of ['tokens', 'css', 'full', 'js']) {
   const tr = pins.insertRow(); tr.insertCell().textContent = url; const c = tr.insertCell(); c.textContent = res; c.className = res === 'same bytes' ? 'ok' : 'bad';
 }
 const sum = document.getElementById('summary');
-sum.textContent = `${bad ? 'FAIL' : 'PASS'}: ${runs - bad}/${runs} style comparisons match · pinned files ${pinBad ? 'FAIL' : 'PASS'} · commit ${version.short}`;
+sum.textContent = `${bad ? 'FAIL' : 'PASS'}: ${runs - bad}/${runs} style comparisons match · pinned files ${pinBad ? 'FAIL' : 'PASS'} · commit ${version.short}${failed.size ? ' · differ: ' + [...failed].join(', ') : ''}`;
 sum.className = bad || pinBad ? 'bad' : 'ok';
 </script>
 </body>
