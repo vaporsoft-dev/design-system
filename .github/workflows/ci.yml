@@ -1,12 +1,18 @@
 name: CI
 
-# Every push to main builds and checks the design system, redeploys Storybook
-# to GitHub Pages and publishes the new version of each package. No git tags
-# before 1.0: scripts/version.mjs numbers each push 0.<minor>.<commit count>.
+# Every push to main builds and checks the design system and redeploys
+# Storybook to GitHub Pages. Packing and publishing happen only when someone
+# runs this workflow by hand with "release" ticked. No git tags before 1.0:
+# scripts/version.mjs numbers each commit 0.<minor>.<commit count>.
 on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      release:
+        description: Pack this commit and publish it to the registries that are set up
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -37,15 +43,21 @@ jobs:
       - run: npm run build-storybook
       # Every component is in sections.json once, and generated files are committed.
       - run: npm run check
+      # Every push proves the package packs; only a release run keeps one.
+      - name: Check the web package packs
+        if: ${{ !inputs.release }}
+        run: npm pack --dry-run --silent > /dev/null
       - name: Pack the web package
+        if: ${{ inputs.release }}
         run: |
           npm version "${{ steps.version.outputs.version }}" --no-git-tag-version
           mkdir -p dist && npm pack --pack-destination dist
       - uses: actions/upload-pages-artifact@v5
         with:
           path: storybook-static
-      # Every package from this run, one version, in one download.
+      # Every package from this release run, one version, in one download.
       - uses: actions/upload-artifact@v7
+        if: ${{ inputs.release }}
         with:
           name: vaporsoft-design-system-${{ steps.version.outputs.version }}
           path: dist/
@@ -64,11 +76,12 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v5
 
-  # Publishes once npm is set up: either the NPM_TOKEN secret, or trusted
-  # publishing on npmjs.com plus the NPM_TRUSTED_PUBLISHING variable set to
-  # true (then the token can go). Until then it skips with a notice.
+  # Release runs only. Publishes once npm is set up: either the NPM_TOKEN
+  # secret, or trusted publishing on npmjs.com plus the NPM_TRUSTED_PUBLISHING
+  # variable set to true (then the token can go). Until then it skips with a notice.
   npm:
     needs: build
+    if: ${{ inputs.release && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     permissions:
       id-token: write # trusted publishing and provenance
@@ -101,10 +114,10 @@ jobs:
           npm publish "$tarball" --access public --provenance
 
   # Off until 1.0: tags and GitHub releases start when package.json says 1.0.0.
-  # From then on each version gets a v<version> tag and a release with its packages.
+  # From then on each release run gets a v<version> tag and a release with its packages.
   release:
     needs: [build, npm]
-    if: ${{ !startsWith(needs.build.outputs.version, '0.') }}
+    if: ${{ inputs.release && github.ref == 'refs/heads/main' && !startsWith(needs.build.outputs.version, '0.') }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
