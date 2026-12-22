@@ -1,3 +1,5 @@
+/* Vaporsoft design system. Built from css/src by scripts/generate-stories.mjs. Load after tokens.css. */
+/* ===== 00-base.css ===== */
 @import url("https://fonts.googleapis.com/css2?family=Michroma&family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@500;700&display=swap");
 /* Vaporsoft clean-room components. Load after tokens.css. */
 /* ---------- base ---------- */
@@ -2933,3 +2935,377 @@ p.legend span{display:flex;align-items:center;gap:8px}
 .sx9-sn{font:600 10px/20px var(--font-mono);color:var(--carmine)}.sx9-sub b{font:600 14px/20px var(--font-body);color:var(--ink)}.sx9-sub small{font:10px/20px var(--font-mono);color:var(--mute)}
 .sx9-sub ul{grid-column:1/-1;list-style:none;margin:12px 0 0;padding:0;display:grid;gap:4px}.sx9-sub li{font:12px/18px var(--font-mono);color:var(--soft)}
 @media (max-width:700px){.sx9-h{grid-template-columns:auto minmax(0,1fr)}.sx9-c{display:none}}
+
+/* ===== 10-interaction.css ===== */
+/* ================================================================
+   v11 · Interaction and review pass (22 Dec 2026)
+   One hover language, one segmented style, real cursors.
+   ================================================================ */
+
+/* ---------- cursors: anything that responds says so ---------- */
+.seg button,.seg2 button,.tgl button,.bk-tg .btn,.amt button,.tabs button,.cw-tabs button,
+.cs-tab,.dc-tab,.ch,.chip,.sel,.opt,.cb7-i,.cp7-i,[role=option],[role=tab],.acc-s,.num button,
+.copy,.cw-btn,.dc-copy,.ta,.dl-ed,.xb,.ib2,.cal-h button,.cal-g span,.bnr button,.bnr a,
+.sld,.cmpr,.pgr i,.vc-b,.vc-tab,.vc-k,.tm-r button{cursor:pointer}
+.ch.dis,.ch.dis *{cursor:not-allowed}
+
+/* ---------- one quiet hover for small ghost actions ---------- */
+.ta,.dl-ed,.dc-copy,.xb,.ib2,.cal-h button,.bnr button,.num button,.chip button,.tm-r button{
+  transition:background-color var(--dur-quick,.12s) var(--ease-out,ease),color var(--dur-quick,.12s) var(--ease-out,ease)}
+.ta:hover,.dl-ed:hover,.dc-copy:hover,.xb:hover,.ib2:hover,.cal-h button:hover,.num button:hover,.tm-r button:hover{background:var(--alt);color:var(--ink)}
+.bnr button:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+.chip button:hover{color:var(--carmine)}
+.bnr a:hover{text-decoration:underline;text-underline-offset:3px}
+.copy:hover,.cw-btn:hover{border-color:var(--ink);color:var(--ink)}
+.copy.done:hover{border-color:var(--ok);color:var(--ok)}
+.copy.fail:hover{border-color:var(--danger);color:var(--danger)}
+
+/* ---------- form controls: the box answers the pointer ---------- */
+.ch:not(.dis):hover .cbx:not(.on):not(.mid),.ch:not(.dis):hover .rdo:not(.on){border-color:var(--ink)}
+.ch:not(.dis):hover .swi:not(.on){border-color:var(--ink)}
+.ch:not(.dis):hover .swi.on,.ch:not(.dis):hover .cbx.on,.ch:not(.dis):hover .cbx.mid{filter:brightness(1.12)}
+.chip:hover{border-color:var(--ink)}
+.chip.on:hover{border-color:var(--carmine)}
+.sel:hover,.iw.sel:hover{border-color:var(--ink)}
+.opt:hover,.cb7-i:hover,.cp7-i:hover,[role=option]:hover{background:var(--alt)}
+.opt{display:flex;align-items:center;gap:8px}
+.opt .ck{margin-left:auto}
+.cal-g span:not(.o):not(.sl):hover{background:var(--alt);color:var(--ink)}
+.acc-s:hover{color:var(--carmine)}
+.acc-i:not(.op) .acc-c{display:none}
+.acc-i .cv{transition:transform var(--dur-quick,.12s) var(--ease-out,ease)}
+.acc-i.op .cv{transform:rotate(180deg)}
+.tabs button:hover,.cw-tabs button:hover,.cs-tab:hover,.dc-tab:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.sld{touch-action:none}
+.sld .th{transition:box-shadow var(--dur-quick,.12s)}
+.sld:hover .th{box-shadow:0 0 0 4px var(--carmine-tint)}
+.cmpr{touch-action:none;user-select:none}
+.cmpr:hover .h::after{background-color:var(--carmine-tint)}
+.cmpr .b{clip-path:inset(0 0 0 var(--x,52%))}
+.cmpr .h{left:var(--x,52%)}
+
+/* ---------- segmented controls: one square style ----------
+   The group is the frame. Items sit edge to edge on hairlines,
+   the chosen one fills with ink, and nothing is cut off. */
+.seg,.seg2,.tgl,.bk-tg,.amt,.tabs.bx{
+  display:inline-flex;align-items:stretch;gap:0;padding:0;
+  border:1px solid var(--line-strong);background:var(--panel);
+  border-radius:0;overflow:visible;box-shadow:none;height:auto;width:auto}
+.seg>button,.seg2>button,.tgl>button,.bk-tg>.btn,.amt>button,.tabs.bx>button{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:32px;min-height:32px;margin:0;padding:0 14px;border:0;border-left:1px solid var(--line);
+  border-radius:0;box-shadow:none;background:none;color:var(--soft);
+  font:500 11px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;
+  transition:background-color var(--dur-quick,.12s) var(--ease-out,ease),color var(--dur-quick,.12s) var(--ease-out,ease)}
+.seg>button:first-child,.seg2>button:first-child,.tgl>button:first-child,.bk-tg>.btn:first-child,.amt>button:first-child,.tabs.bx>button:first-child{border-left:0}
+.seg>button:hover,.seg2>button:hover,.tgl>button:hover,.bk-tg>.btn:hover,.amt>button:hover,.tabs.bx>button:hover{background:var(--alt);color:var(--ink)}
+.seg>button[aria-pressed=true],.seg2>button[aria-pressed=true],.tgl>button[aria-pressed=true],.bk-tg>.btn.on,.bk-tg>.btn[aria-pressed=true],.amt>button[aria-pressed=true],.tabs.bx>button[aria-selected=true]{
+  background:var(--ink);color:var(--bg);box-shadow:none}
+.seg>button[aria-pressed=true]+button,.seg2>button[aria-pressed=true]+button,.tgl>button[aria-pressed=true]+button,.bk-tg>.btn.on+.btn,.amt>button[aria-pressed=true]+button,.tabs.bx>button[aria-selected=true]+button{border-left-color:var(--ink)}
+.seg>button:active,.seg2>button:active,.tgl>button:active,.amt>button:active,.tabs.bx>button:active{background:var(--line)}
+.seg>button[aria-pressed=true]:active,.tgl>button[aria-pressed=true]:active,.amt>button[aria-pressed=true]:active{background:var(--ink)}
+.seg>button:focus-visible,.seg2>button:focus-visible,.tgl>button:focus-visible,.bk-tg>.btn:focus-visible,.amt>button:focus-visible,.tabs.bx>button:focus-visible{
+  outline:2px solid var(--focus,var(--carmine));outline-offset:-4px;z-index:1}
+.seg2>button em{font:500 10px var(--font-mono);font-style:normal;color:var(--mute);letter-spacing:0}
+.seg2>button[aria-pressed=true] em{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.seg.ico>button,.tgl>button,.bk-tg>.btn.ic{width:34px;padding:0}
+.seg.sm>button{height:28px;min-height:28px;padding:0 10px}
+.seg.ico.sm>button{width:28px}
+.amt{display:flex;width:100%}
+.amt>button{flex:1;font:500 14px/1 var(--font-mono);letter-spacing:0;height:40px}
+.tabs.bx>button{height:32px}
+
+/* ---------- house rule fixes from the review ---------- */
+.fs .fld,.fs .iw,.tpl-c .fld,.tpl-c .fld .iw{max-width:none;width:100%}
+.fs .g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.scr2 .c{overflow-y:auto;scrollbar-width:none}
+.scr2 .c::-webkit-scrollbar{display:none}
+.cbx:not(.on) svg{display:none}
+
+/* ---------- pager: labelled snap-section pager ---------- */
+.pgr2{display:flex;gap:48px;align-items:flex-start;flex-wrap:wrap}
+.pgr2-v{display:grid;gap:2px;min-width:180px}
+.pgr2-i{display:grid;grid-template-columns:28px 24px 1fr;align-items:center;gap:8px;height:30px;padding:0 10px 0 0;color:var(--mute);font:500 12px var(--font-body);text-decoration:none}
+.pgr2-i i{width:14px;height:2px;background:var(--line-strong);transition:width var(--dur-base,.2s) var(--ease-out,ease),background-color var(--dur-base,.2s)}
+.pgr2-i span{font:500 10px var(--font-mono);letter-spacing:.1em}
+.pgr2-i:hover{color:var(--ink)}.pgr2-i:hover i{background:var(--ink)}
+.pgr2-i.on{color:var(--ink)}.pgr2-i.on i{width:28px;background:var(--carmine-fill)}.pgr2-i.on span{color:var(--carmine)}
+.pgr2-h{display:flex;align-items:center;gap:0;border:1px solid var(--line-strong);height:36px}
+.pgr2-a{display:grid;place-items:center;width:36px;height:100%;border:0;background:none;color:var(--soft)}
+.pgr2-a:hover{background:var(--alt);color:var(--ink)}
+.pgr2-a svg{width:14px;height:14px}
+.pgr2-s{display:flex;align-items:center;gap:6px;padding:0 14px;height:100%;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.pgr2-s i{width:8px;height:8px;border:1px solid var(--line-strong);cursor:pointer;transition:width var(--dur-base,.2s) var(--ease-out,ease)}
+.pgr2-s i:hover{border-color:var(--ink)}
+.pgr2-s i.on{width:24px;background:var(--carmine-fill);border-color:var(--carmine-fill)}
+.pgr2-n{padding:0 14px;font:500 11px var(--font-mono);letter-spacing:.08em;color:var(--mute)}
+.pgr2-n b{color:var(--ink);font-weight:600}
+.pgr2 .cap{display:block;margin-bottom:10px}
+.opt .ck,.lb .opt .ck{display:inline-flex;width:auto;height:auto;margin-left:auto;flex:none}
+
+/* ---------- second pass: the last quiet controls ---------- */
+.toast .ta{cursor:pointer;transition:opacity var(--dur-quick,.12s)}
+.toast .ta:hover{opacity:1;background:none;color:inherit;text-decoration-thickness:2px}
+.tag button,.bdg button{cursor:pointer;transition:background-color var(--dur-quick,.12s)}
+.tag button:hover,.bdg button:hover{background:color-mix(in srgb,currentColor 18%,transparent)}
+.tag{cursor:pointer}
+dl>div:hover .dl-ed,.dl-ed:focus-visible{opacity:1}
+.dl-ed{cursor:pointer;transition:opacity var(--dur-quick,.12s),background-color var(--dur-quick,.12s)}
+.dl-ed:hover{opacity:1;color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.as7-ck{cursor:pointer;transition:box-shadow var(--dur-quick,.12s)}
+.as7-ck:not(.on):hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.as7-ck.on:hover{filter:brightness(1.12)}
+.as7-ck:not(.on) svg{display:none}
+.nm7 .st button{cursor:pointer}
+.nm7 .st button:hover{background:var(--alt);color:var(--ink)}
+.swi{cursor:pointer}
+.swi:not(.on):hover{border-color:var(--ink)}
+.swi.on:hover{filter:brightness(1.12)}
+.hdr .logo:hover,.logo:hover{opacity:.82}
+.vc-tab[aria-selected=true]:hover{filter:brightness(1.06)}
+.cbx:not(.on):not(.mid):hover,.rdo:not(.on):hover{border-color:var(--ink)}
+.cbx.on:hover,.cbx.mid:hover,.rdo.on:hover{filter:brightness(1.12)}
+button.ta:hover{opacity:1;text-decoration-thickness:2px}
+.vc--mac .vc-b:not([data-act=close]):not([data-act=min]):hover{border-color:var(--ink)}
+.vc--mac .vc-b[data-act=min]:hover{border-color:var(--brand-graphite)}
+
+/* ===== 20-chrome.css ===== */
+/* ================================================================
+   v11 · Window chrome
+   One family, eight situations. Every frame is closed on all sides,
+   every control is square, every window carries a kanji seal, and the
+   carmine marks the window you are working in.
+   .vw          the window frame        .vc        the title bar
+   .vc--win     Windows                 .vc--mac   macOS
+   .vc--gnome   Linux (GNOME header)    .vc--studio Vaporsoft Studio
+   .vc--tool    tool palette            .vc--term  terminal
+   .vc--dlg     dialog                  .vc--web   browser
+   ================================================================ */
+.vw{position:relative;display:flex;flex-direction:column;width:100%;min-width:0;background:var(--panel);
+  border:1px solid var(--line-strong);box-shadow:var(--shadow-lift);color:var(--ink);
+  transition:box-shadow var(--dur-base,.2s) var(--ease-out,ease),opacity var(--dur-base,.2s)}
+.vw::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:2px;background:var(--carmine-fill);z-index:2}
+.vw.un{box-shadow:none}
+.vw.un::before{background:var(--line-strong)}
+.vw-body{min-height:0;display:flex;min-width:0;flex:1}
+.vw.is-min .vw-body,.vw.is-min .vw-foot{display:none}
+.vw.is-max{box-shadow:0 0 0 6px color-mix(in srgb,var(--ink) 6%,transparent)}
+.vw.is-closed{opacity:.35;box-shadow:none;cursor:pointer}
+.vw.is-closed .vw-body,.vw.is-closed .vw-foot{display:none}
+.vw.is-closed::after{content:"Closed · click to reopen";position:absolute;right:12px;top:50%;transform:translateY(-50%);font:500 10px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.vw-foot{display:flex;align-items:center;gap:12px;height:26px;padding:0 12px;border-top:1px solid var(--line);background:var(--alt);font:500 10px var(--font-mono);letter-spacing:.06em;color:var(--mute);text-transform:uppercase}
+.vw-foot .r{margin-left:auto}
+.vw-foot .ok::before{content:"";display:inline-block;width:6px;height:6px;background:var(--ok);margin-right:8px;vertical-align:1px}
+
+/* ---------- title bar: shared parts ---------- */
+.vc{display:flex;align-items:center;gap:12px;min-width:0;height:40px;padding:0 0 0 12px;border-bottom:1px solid var(--line);
+  background:var(--alt);font:500 12px/1 var(--font-body);color:var(--ink);user-select:none}
+.vc-seal{position:relative;width:20px;height:20px;flex:none;display:grid;place-items:center;background:var(--ink);color:var(--bg);font:700 11px/1 var(--font-kanji)}
+.vc-seal::after{content:"";position:absolute;right:2px;top:2px;width:3px;height:3px;background:var(--carmine)}
+.vc-t{font:600 12px/1 var(--font-heading);letter-spacing:.02em;white-space:nowrap}
+.vc-s{font:400 11px/1 var(--font-mono);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.vc-ctl{margin-left:auto;display:flex;align-self:stretch;flex:none}
+.vc-b{position:relative;display:grid;place-items:center;width:46px;border:0;padding:0;background:none;color:var(--soft);
+  transition:background-color var(--dur-quick,.12s) var(--ease-out,ease),color var(--dur-quick,.12s) var(--ease-out,ease)}
+.vc-b svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1;stroke-linecap:square;stroke-linejoin:miter;display:block}
+.vc-b:hover,.vc-b.is-hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+.vc-b:active,.vc-b.is-press{background:color-mix(in srgb,var(--ink) 14%,transparent)}
+.vc-b[data-act=close]:hover,.vc-b[data-act=close].is-hover{background:var(--carmine-fill);color:var(--on-carmine)}
+.vc-b[data-act=close]:active,.vc-b[data-act=close].is-press{background:var(--carmine-500)}
+.vc-b:focus-visible{outline:2px solid var(--focus,var(--carmine));outline-offset:-3px}
+.vc-b.on{color:var(--carmine)}
+.vw.un .vc{background:var(--bg);color:var(--mute)}
+.vw.un .vc-seal{background:var(--line-strong);color:var(--panel)}
+.vw.un .vc-seal::after{background:var(--mute)}
+.vw.un .vc-t{color:var(--soft)}
+.vw.un .vc-b{color:var(--mute)}
+
+/* ---------- 01 Windows: Mica bar, seal, 46 px caption keys ---------- */
+.vc--win{height:36px}
+.vc--win .vc-b{width:46px}
+
+/* ---------- 02 macOS: three square keys, centred title ----------
+   The traffic lights become three square plates: close in carmine,
+   the other two in ink. Glyphs appear when the pointer is on the group. */
+.vc--mac{position:relative;justify-content:center;height:36px;padding:0 12px;background:var(--panel)}
+.vc--mac .vc-ctl{position:absolute;left:12px;top:0;bottom:0;margin:0;align-items:center;gap:8px}
+.vc--mac .vc-b{width:13px;height:13px;border:1px solid var(--line-strong);background:var(--well);color:transparent}
+.vc--mac .vc-b svg{width:9px;height:9px;stroke-width:1.2}
+.vc--mac .vc-b[data-act=close]{background:var(--carmine-fill);border-color:var(--carmine-fill)}
+.vc--mac .vc-b[data-act=min]{background:var(--ink);border-color:var(--ink)}
+.vc--mac .vc-ctl:hover .vc-b,.vc--mac .vc-ctl.is-hover .vc-b{color:var(--bg)}
+.vc--mac .vc-ctl:hover .vc-b[data-act=max],.vc--mac .vc-ctl.is-hover .vc-b[data-act=max]{color:var(--ink)}
+.vc--mac .vc-ctl:hover .vc-b[data-act=close],.vc--mac .vc-ctl.is-hover .vc-b[data-act=close]{color:var(--on-carmine)}
+.vc--mac .vc-b:hover,.vc--mac .vc-b.is-hover{background:var(--well)}
+.vc--mac .vc-b[data-act=close]:hover{background:var(--carmine-500)}
+.vc--mac .vc-b[data-act=min]:hover{background:var(--brand-graphite)}
+.vc--mac .vc-b:active,.vc--mac .vc-b.is-press{filter:brightness(.85)}
+.vc--mac .vc-mid{display:flex;align-items:center;gap:8px;min-width:0}
+.vc--mac .vc-seal{width:16px;height:16px;font-size:9px}
+.vw.un .vc--mac .vc-b{background:var(--line);border-color:var(--line);color:transparent}
+
+/* ---------- 03 Linux · GNOME header bar ----------
+   Tall bar that holds the app's own buttons. Window keys sit in one
+   square cluster at the right, separated by hairlines. */
+.vc--gnome{height:46px;padding:0 8px;gap:8px;background:var(--panel)}
+.vc--gnome .vc-k{display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--line-strong);background:var(--panel);color:var(--soft)}
+.vc--gnome .vc-k svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square}
+.vc--gnome .vc-k:hover{border-color:var(--ink);color:var(--ink)}
+.vc--gnome .vc-mid{flex:1;display:grid;justify-items:center;gap:4px;min-width:0}
+.vc--gnome .vc-mid .vc-t{font-size:13px}
+.vc--gnome .vc-ctl{margin:0;align-self:center;height:32px;border:1px solid var(--line-strong)}
+.vc--gnome .vc-b{width:32px;border-left:1px solid var(--line)}
+.vc--gnome .vc-b:first-child{border-left:0}
+
+/* ---------- 04 Vaporsoft Studio: the signature ----------
+   Ink bar in both themes, display type, plate id, tabs in the bar,
+   a carmine hairline under it and crop marks on the frame. */
+.vw--studio{border-color:var(--line-strong)}
+.vw--studio::before{display:none}
+.vw--studio .vw-crop{position:absolute;inset:-7px;pointer-events:none;
+  background:linear-gradient(var(--carmine),var(--carmine)) 0 0/8px 1px no-repeat,linear-gradient(var(--carmine),var(--carmine)) 0 0/1px 8px no-repeat,
+  linear-gradient(var(--carmine),var(--carmine)) 100% 100%/8px 1px no-repeat,linear-gradient(var(--carmine),var(--carmine)) 100% 100%/1px 8px no-repeat}
+.vc--studio{height:42px;padding:0 0 0 14px;background:var(--brand-ink);color:var(--brand-paper);border-bottom:1px solid var(--carmine-fill);gap:14px}
+.vc--studio .vc-seal{background:var(--carmine-fill);color:var(--brand-paper)}
+.vc--studio .vc-seal::after{background:var(--brand-paper)}
+.vc--studio .vc-t{font:400 12px/1 var(--font-display);letter-spacing:.24em;text-transform:uppercase}
+.vc--studio .vc-id{font:500 10px/1 var(--font-mono);letter-spacing:.12em;color:#8b8a86;padding:5px 7px;position:relative}
+.vc--studio .vc-id::before,.vc--studio .vc-id::after{content:"";position:absolute;width:5px;height:5px;border:1px solid #5b5a57}
+.vc--studio .vc-id::before{left:0;top:0;border-right:0;border-bottom:0}
+.vc--studio .vc-id::after{right:0;bottom:0;border-left:0;border-top:0}
+.vc--studio .vc-tabs{display:flex;align-self:stretch;margin-left:8px}
+.vc--studio .vc-tab{display:flex;align-items:center;gap:8px;padding:0 14px;border:0;background:none;color:#8b8a86;font:500 11px/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;position:relative}
+.vc--studio .vc-tab:hover{color:var(--brand-paper)}
+.vc--studio .vc-tab[aria-selected=true]{color:var(--brand-paper)}
+.vc--studio .vc-tab[aria-selected=true]::after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:2px;background:var(--carmine-fill)}
+.vc--studio .vc-tab kbd{font:500 9px var(--font-mono);color:#5b5a57}
+.vc--studio .vc-ctl{gap:1px;padding:7px 8px 7px 0;background:none}
+.vc--studio .vc-b{width:28px;background:#16171c;color:#b9b6b0}
+.vc--studio .vc-b:hover,.vc--studio .vc-b.is-hover{background:#24252c;color:var(--brand-paper)}
+.vc--studio .vc-b[data-act=close]:hover,.vc--studio .vc-b[data-act=close].is-hover{background:var(--carmine-fill);color:var(--brand-paper)}
+.vc--studio .vc-b.on{color:var(--carmine-200)}
+.vw--studio.un .vc--studio{background:#1b1c21;color:#8b8a86;border-bottom-color:#2c2d35}
+.vw--studio.un .vc--studio .vc-t{color:#8b8a86}
+.vw--studio.un .vc-seal{background:#2c2d35}
+
+/* ---------- 05 Tool palette ---------- */
+.vw--tool{box-shadow:var(--shadow-lift);width:auto}
+.vw--tool::before{height:1px;background:var(--line-strong)}
+.vc--tool{height:26px;padding:0 0 0 8px;gap:8px;background:var(--well)}
+.vc--tool .vc-grip{width:8px;height:12px;flex:none;background:radial-gradient(var(--mute) 0 1px,transparent 1.2px) 0 0/4px 4px;opacity:.9}
+.vc--tool .vc-t{font:500 10px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.vc--tool .vc-b{width:26px}
+.vc--tool .vc-b svg{width:10px;height:10px}
+.vw--tool.float{border-style:dashed}
+
+/* ---------- 06 Terminal: tab strip is the title bar ---------- */
+.vw--term{background:var(--code-bg)}
+.vc--term{height:38px;padding:0;gap:0;background:var(--code-bar);color:var(--code-ink)}
+.vc--term .vc-tabs{display:flex;align-self:stretch;min-width:0}
+.vc--term .vc-tab{display:flex;align-items:center;gap:8px;padding:0 14px;border:0;border-right:1px solid var(--line);background:none;color:var(--mute);font:500 11px/1 var(--font-mono);white-space:nowrap}
+.vc--term .vc-tab .p{color:var(--carmine)}
+.vc--term .vc-tab:hover{color:var(--code-ink);background:color-mix(in srgb,var(--code-ink) 5%,transparent)}
+.vc--term .vc-tab[aria-selected=true]{background:var(--code-bg);color:var(--code-ink);box-shadow:inset 0 2px var(--carmine)}
+.vc--term .vc-add{width:36px;align-self:stretch;border:0;background:none;color:var(--mute);display:grid;place-items:center}
+.vc--term .vc-add:hover{color:var(--code-ink);background:color-mix(in srgb,var(--code-ink) 5%,transparent)}
+.vc--term .vc-add svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:square}
+.vc--term .vc-b{color:var(--mute)}
+.vw--term pre{margin:0;padding:14px 16px;font:400 12.5px/1.7 var(--font-mono);color:var(--code-ink);white-space:pre-wrap}
+.vw--term pre .p{color:var(--carmine)}.vw--term pre .m{color:var(--code-comment)}.vw--term pre .ok{color:var(--ok)}
+.vw--term pre .cur{display:inline-block;width:8px;height:15px;background:var(--carmine);vertical-align:-3px;animation:vcblink 1s steps(1) infinite}
+@keyframes vcblink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.vw--term pre .cur{animation:none}}
+
+/* ---------- 07 Dialog: close only, kanji, carmine rule ---------- */
+.vw--dlg{max-width:440px}
+.vw--dlg::before{left:-1px;top:-1px;bottom:-1px;right:auto;width:3px;height:auto}
+.vc--dlg{height:48px;padding:0 0 0 18px;background:var(--panel);border-bottom:0}
+.vc--dlg .vc-kj{font:700 18px/1 var(--font-kanji);color:var(--carmine)}
+.vc--dlg .vc-t{font:600 16px/1 var(--font-heading);letter-spacing:-.01em}
+.vc--dlg .vc-b{width:48px}
+.vw-dlg-b{padding:0 18px 16px 18px;color:var(--soft);font-size:14px;line-height:1.5}
+.vw-dlg-f{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--line);background:var(--alt)}
+
+/* ---------- 08 Browser: square tabs over an address bar ---------- */
+.vc--web{height:36px;padding:0 0 0 8px;gap:0;background:var(--well);align-items:flex-end}
+.vc--web .vc-tabs{display:flex;align-self:stretch;align-items:flex-end;gap:0;min-width:0;padding-top:6px}
+.vc--web .vc-tab{display:flex;align-items:center;gap:8px;height:30px;max-width:200px;padding:0 12px;border:1px solid transparent;border-bottom:0;background:none;color:var(--mute);font:500 12px/1 var(--font-body);white-space:nowrap}
+.vc--web .vc-tab .vc-seal{width:14px;height:14px;font-size:8px}
+.vc--web .vc-tab:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.vc--web .vc-tab[aria-selected=true]{background:var(--panel);color:var(--ink);border-color:var(--line);margin-bottom:-1px;height:31px;box-shadow:inset 0 2px var(--carmine)}
+.vc--web .vc-ctl{align-self:stretch}
+.vw-addr{display:flex;align-items:center;gap:8px;height:40px;padding:0 8px;border-bottom:1px solid var(--line);background:var(--panel)}
+.vw-addr .vc-k{display:grid;place-items:center;width:28px;height:28px;color:var(--soft);border:0;background:none}
+.vw-addr .vc-k:hover{background:var(--alt);color:var(--ink)}
+.vw-addr .vc-k svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square}
+.vw-url{flex:1;display:flex;align-items:center;gap:8px;height:28px;padding:0 10px;border:1px solid var(--line-strong);background:var(--well);font:400 12px var(--font-mono);color:var(--soft);min-width:0}
+.vw-url b{color:var(--ink);font-weight:500}
+.vw-url svg{width:12px;height:12px;fill:none;stroke:var(--ok);stroke-width:1.5;flex:none}
+.vw-url .vw-url-k{margin-left:auto;font:700 12px/1 var(--font-kanji);color:var(--carmine)}
+
+/* ---------- the window gallery ---------- */
+.vwg{display:grid;gap:28px;width:100%}
+.vwg-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+@media(max-width:820px){.vwg-2{grid-template-columns:minmax(0,1fr)}}
+.vwg-k{display:flex;justify-content:flex-start;align-items:baseline;gap:10px;margin:0 0 12px;padding-bottom:8px;border-bottom:1px dashed var(--line)}
+.vwg-k>b{font:600 10px/1 var(--font-mono);letter-spacing:.14em;color:var(--carmine)}
+.vwg-k .vwg-kj{font:700 13px/1 var(--font-kanji);color:var(--ink)}
+.vwg-k .vwg-nm{font:500 10px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+.vwg-k .vwg-nt{flex:1;min-width:0;font:400 12px/1.4 var(--font-body);color:var(--mute)}
+/* bodies used in the gallery */
+.vb-side{width:168px;flex:none;border-right:1px solid var(--line);background:var(--well);padding:10px 8px;display:grid;align-content:start;gap:2px}
+.vb-side a{display:flex;align-items:center;gap:10px;height:30px;padding:0 10px;font-size:13px;color:var(--soft);text-decoration:none;cursor:pointer}
+.vb-side a:hover{background:var(--alt);color:var(--ink)}
+.vb-side a.on{background:var(--panel);color:var(--ink);box-shadow:inset 2px 0 var(--carmine-fill),0 0 0 1px var(--line)}
+.vb-side a small{margin-left:auto;font:500 10px var(--font-mono);color:var(--mute)}
+.vb-side svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter}
+.vb-h{font:500 10px var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding:10px 10px 6px}
+.vb-main{flex:1;min-width:0;padding:16px;display:grid;gap:14px;align-content:start}
+.vb-ttl{display:flex;align-items:baseline;gap:12px}
+.vb-ttl b{font:600 18px var(--font-heading)}
+.vb-ttl small{font:400 11px var(--font-mono);color:var(--mute)}
+.vb-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.vb-tile{aspect-ratio:4/3;border:1px solid var(--line);background:var(--well);display:grid;place-items:center;cursor:pointer;transition:border-color .12s}
+.vb-tile:hover{border-color:var(--ink)}
+.vb-tile.on{border-color:var(--carmine-fill);box-shadow:inset 0 0 0 1px var(--carmine-fill)}
+.vb-tile i{display:grid;grid-template-columns:repeat(3,9px);gap:2px}
+.vb-tile i b{width:9px;height:9px;background:var(--ink)}
+.vb-tile i b.c{background:var(--carmine-fill)}.vb-tile i b.o{background:var(--line-strong)}
+.vb-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.vb-stat{border:1px solid var(--line);padding:10px 12px;display:grid;gap:6px}
+.vb-stat small{font:500 10px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.vb-stat b{font:500 22px/1 var(--font-heading)}
+.vb-stat b em{font:500 11px var(--font-mono);font-style:normal;color:var(--mute);margin-left:4px}
+.vb-stat i{display:block;height:2px;background:var(--line)}
+.vb-stat i::before{content:"";display:block;height:2px;width:var(--v);background:var(--ink)}
+.vb-stat.hot i::before{background:var(--carmine-fill)}
+.vb-list{display:grid;border:1px solid var(--line)}
+.vb-list a{display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;align-items:center;height:34px;padding:0 12px;border-top:1px solid var(--line);font-size:13px;color:var(--ink);cursor:pointer;text-decoration:none}
+.vb-list a:first-child{border-top:0}
+.vb-list a:hover{background:var(--alt)}
+.vb-list a.on{background:var(--carmine-tint);box-shadow:inset 2px 0 var(--carmine-fill)}
+.vb-list code{font:500 10px var(--font-mono);color:var(--carmine);letter-spacing:.06em}
+.vb-list small{font:400 11px var(--font-mono);color:var(--mute)}
+.vb-kv{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:13px;padding:12px 14px}
+.vb-kv dt{font:500 10px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);align-self:center}
+.vb-kv dd{margin:0;font:500 12px var(--font-mono)}
+.vb-tool{display:grid;gap:10px;padding:12px;font-size:13px;min-width:220px}
+.vb-tool label{display:grid;grid-template-columns:70px 1fr;align-items:center;gap:10px;color:var(--soft)}
+.vb-tool .iw{height:30px}
+/* control-state table */
+.vst{width:100%;border:1px solid var(--line-strong);display:grid;grid-template-columns:110px repeat(5,minmax(0,1fr))}
+.vst>*{display:flex;align-items:center;min-height:44px;padding:0 12px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.vst>:nth-child(6n+1){border-left:0}
+.vst>:nth-child(-n+6){border-top:0;min-height:32px;font:500 10px var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);background:var(--well)}
+.vst .lbl{font:500 10px var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.vst .vc{height:32px;border:0;background:none;padding:0;width:auto}
+.vst .vc .vc-ctl{margin:0;height:32px}
+.vst .vc--win .vc-b{width:36px}
+.vst .vc--mac{position:static;height:32px;justify-content:flex-start;padding:0}
+.vst .vc--mac .vc-ctl{position:static}
+.vst .vc--gnome .vc-b{width:28px}.vst .vc--gnome .vc-ctl{height:28px}
+.vst .vc--studio{background:var(--brand-ink);padding:0 4px;height:32px}.vst .vc--studio .vc-ctl{padding:4px 0}
+.vst .vc--tool .vc-b{width:24px}.vst .vc--tool{background:none}
+.vst .un .vc-b{color:var(--mute)}
+.vst .un.vc--mac .vc-b{background:var(--line);border-color:var(--line);color:transparent}
+.vst .un.vc--studio .vc-b{background:#1b1c21;color:#5b5a57}

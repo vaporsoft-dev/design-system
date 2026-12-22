@@ -8,12 +8,14 @@
     "tokens",
     "components",
     "icons",
-    "docs"
+    "docs",
+    "js"
   ],
   "exports": {
     "./css": "./css/vaporsoft.css",
     "./tokens.css": "./tokens/tokens.css",
-    "./tokens.json": "./tokens/tokens.json"
+    "./tokens.json": "./tokens/tokens.json",
+    "./js": "./js/vaporsoft.js"
   },
   "scripts": {
     "generate": "node scripts/generate-stories.mjs",

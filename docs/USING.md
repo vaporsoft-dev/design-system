@@ -11,6 +11,12 @@ Load the tokens first, then the components.
 <link rel="stylesheet" href="https://vaporsoft-dev.github.io/design-system/css/vaporsoft.css">
 ```
 
+To make the controls respond to clicks, add the behaviour script too:
+
+```html
+<script src="https://vaporsoft-dev.github.io/design-system/js/vaporsoft.js" defer></script>
+```
+
 Or copy `tokens/tokens.css` and `css/vaporsoft.css` from this repo into your project.
 
 ## 2. Pick a theme

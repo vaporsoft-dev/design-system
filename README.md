@@ -9,7 +9,8 @@ The clean-room design system behind [vaporsoft.dev](https://vaporsoft.dev): toke
 | Folder | What it holds |
 | --- | --- |
 | `tokens/` | Colour, type, space and radius tokens as CSS variables and JSON |
-| `css/` | `vaporsoft.css`, the component styles. Load it after the tokens |
+| `css/` | `vaporsoft.css`, the component styles, built from `css/src/`. Load it after the tokens |
+| `js/` | `vaporsoft.js`, the behaviour layer that makes the controls respond |
 | `components/` | One folder per component: `preview.html` (the markup) and `README.md` (how to use it). `index.json` lists them all |
 | `icons/` | 484 icons as SVG in light and dark sets, with a browser page |
 | `docs/` | The design, icon, layout and code window guides |
@@ -20,6 +21,7 @@ The clean-room design system behind [vaporsoft.dev](https://vaporsoft.dev): toke
 ```html
 <link rel="stylesheet" href="https://vaporsoft-dev.github.io/design-system/tokens/tokens.css">
 <link rel="stylesheet" href="https://vaporsoft-dev.github.io/design-system/css/vaporsoft.css">
+<script src="https://vaporsoft-dev.github.io/design-system/js/vaporsoft.js" defer></script>
 <html data-theme="dark">
 ```
 

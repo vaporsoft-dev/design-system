@@ -8,6 +8,14 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const sections = JSON.parse(readFileSync(join(root, 'scripts/sections.json'), 'utf8'));
+// Build css/vaporsoft.css from css/src/*.css in name order.
+import { readdirSync } from 'node:fs';
+const srcDir = join(root, 'css/src');
+const cssParts = readdirSync(srcDir).filter((f) => f.endsWith('.css')).sort();
+writeFileSync(join(root, 'css/vaporsoft.css'),
+  '/* Vaporsoft design system. Built from css/src by scripts/generate-stories.mjs. Load after tokens.css. */\n' +
+  cssParts.map((f) => `/* ===== ${f} ===== */\n` + readFileSync(join(srcDir, f), 'utf8')).join('\n'));
+
 const out = join(root, 'stories/generated');
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });

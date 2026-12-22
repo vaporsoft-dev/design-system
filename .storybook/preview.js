@@ -1,6 +1,7 @@
 import '../tokens/tokens.css';
 import '../css/vaporsoft.css';
 import './storybook.css';
+import '../js/vaporsoft.js';
 import { runScripts } from '../stories/card.js';
 
 // Theme: light, dark, or both side by side. Components follow

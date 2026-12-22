@@ -7,7 +7,7 @@ export default {
   title: "10 Windows and surfaces/Windows and panes/App Window",
   tags: ['autodocs'],
   parameters: {
-    docs: { description: { component: "**Five window designs, each shown as a working app: Windows, macOS, Linux, Studio and Tool**\n\n" + readme.replace(/^# .*\n/, '') } },
+    docs: { description: { component: "**Eight window designs, each shown as a working app: Windows, macOS, Linux, Studio, Tool, Terminal, Dialog and Browser**\n\n" + readme.replace(/^# .*\n/, '') } },
     vaporsoft: {"name":"AppWindow","section":"WS","kanji":"窓","id":"VS-WS-01","subsection":"10.1"},
   },
 };
