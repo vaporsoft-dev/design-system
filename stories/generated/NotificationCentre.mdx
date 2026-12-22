@@ -9,6 +9,6 @@ import readme from '../../components/NotificationCentre/README.md?raw';
 
 <Subtitle>{"A list of what happened, read and unread"}</Subtitle>
 
-<Canvas of={Stories.Preview} sourceState="shown" />
+<Canvas of={Stories.Preview} withToolbar sourceState="shown" />
 
 <Markdown>{readme.replace(/^# .*\n+/, '')}</Markdown>

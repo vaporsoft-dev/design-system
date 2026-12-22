@@ -84,7 +84,7 @@ ${hasReadme ? `import readme from '../../components/${name}/README.md?raw';` : '
 
 ${sub ? `<Subtitle>{${JSON.stringify(sub)}}</Subtitle>
 
-` : ''}<Canvas of={Stories.${storyName}} sourceState="${code.length < SHOW_CODE_UNDER ? 'shown' : 'hidden'}" />
+` : ''}<Canvas of={Stories.${storyName}} withToolbar sourceState="${code.length < SHOW_CODE_UNDER ? 'shown' : 'hidden'}" />
 
 <Markdown>{readme.replace(/^# .*\\n+/, '')}</Markdown>
 `);

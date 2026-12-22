@@ -20,6 +20,6 @@ html, body { background: var(--bg); color: var(--ink); }
 /* The code highlighter marks each tag as span.token.tag, which the
    design system's .tag (a pill with a "#" before it) would otherwise style:
    thousands of boxed "#" tokens that freeze the page and hide the code. */
-.docblock-source .token.tag { display: inline; height: auto; padding: 0; gap: 0; border: 0; border-radius: 0; background: none; font: inherit; box-sizing: content-box; cursor: text; text-decoration: none; }
-.docblock-source .token.tag::before { content: none; }
-.docblock-source pre { white-space: pre; }
+.sbdocs .token.tag { display: inline; height: auto; padding: 0; gap: 0; border: 0; border-radius: 0; background: none; font: inherit; box-sizing: content-box; cursor: text; text-decoration: none; }
+.sbdocs .token.tag::before { content: none; }
+.sbdocs .token.tag:hover { border: 0; background: none; }
