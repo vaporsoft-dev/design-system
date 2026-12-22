@@ -43,6 +43,8 @@ Edit a component in `components/<Name>/`. The stories regenerate on every run, o
 
 Every push to `main` runs `.github/workflows/ci.yml`: it builds and checks the system, redeploys Storybook and publishes the packages. There are no git tags before 1.0, so each push gets the version `0.<minor>.<commit count>` from `scripts/version.mjs` (major and minor come from `package.json`). Each run also keeps every package it built, under one version, as a download on the run's page.
 
+Tags and GitHub releases are switched off until 1.0. When `package.json` says `1.0.0`, every version also gets a `v<version>` tag and a release with its packages.
+
 Publishing turns on per registry once it is set up in the repository's Actions settings:
 
 | Registry | Set up |

@@ -99,3 +99,27 @@ jobs:
           # Without a token, npm signs in with the workflow's own identity.
           if [ -n "$NPM_TOKEN" ]; then npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"; fi
           npm publish "$tarball" --access public --provenance
+
+  # Off until 1.0: tags and GitHub releases start when package.json says 1.0.0.
+  # From then on each version gets a v<version> tag and a release with its packages.
+  release:
+    needs: [build, npm]
+    if: ${{ !startsWith(needs.build.outputs.version, '0.') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.build.outputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: vaporsoft-design-system-${{ needs.build.outputs.version }}
+          path: dist
+      - name: Tag and release
+        run: |
+          if gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "v$VERSION is already released."
+            exit 0
+          fi
+          gh release create "v$VERSION" dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "v$VERSION" --generate-notes
