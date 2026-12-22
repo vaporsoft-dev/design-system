@@ -150,7 +150,7 @@ const toEl = (e) => {
     for (const a of c.attrs) attrs[a.name] = a.value ?? '';
     return { tag: c.tag, cls: new Set(c.cls), attrs, pseudo: new Set() };
   }
-  return { tag: e.tag, el: e.el, cls: new Set(e.cls || []), attrs: { ...(e.attrs || {}) }, pseudo: new Set(), index: e.index, count: e.count, typeIndex: e.typeIndex, typeCount: e.typeCount, prev: e.prev ? toEl(e.prev) : null };
+  return { tag: e.tag, el: e.el, cls: new Set(e.cls || []), attrs: { ...(e.attrs || {}) }, pseudo: new Set(e.pseudo || []), index: e.index, count: e.count, typeIndex: e.typeIndex, typeCount: e.typeCount, prev: e.prev ? toEl(e.prev) : null };
 };
 
 // Link a path (root first) into elements with parents, ending at <html data-theme>.

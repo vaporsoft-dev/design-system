@@ -224,14 +224,14 @@
     <Setter Property="Template">
       <ControlTemplate>
         <StackPanel Orientation="Horizontal" Background="{TemplateBinding Background}">
-          <Border Name="Track" Width="36" Height="20" CornerRadius="2" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" Background="{DynamicResource Vs.Brush.Bg}" VerticalAlignment="Center"><Grid ColumnDefinitions="*,*"><Border Name="Fill" Grid.Column="1" Background="{DynamicResource Vs.Brush.LineStrong}"/></Grid></Border>
+          <Border Name="Track" Width="36" Height="20" CornerRadius="2" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" Background="{DynamicResource Vs.Brush.Panel}" VerticalAlignment="Center"><Grid ColumnDefinitions="*,*"><Border Name="Fill" Grid.Column="1" Background="{DynamicResource Vs.Brush.LineStrong}"/></Grid></Border>
           <ContentPresenter Name="PART_ContentPresenter" Margin="8,0,0,0" VerticalAlignment="Center" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"/>
         </StackPanel>
       </ControlTemplate>
     </Setter>
   </Style>
   <Style Selector="CheckBox.swi:checked /template/ Border#Fill"><Setter Property="Grid.Column" Value="0"/><Setter Property="Background" Value="{DynamicResource Vs.Brush.CarmineFill}"/></Style>
-  <Style Selector="CheckBox.swi:checked /template/ Border#Track"><Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.CarmineFill}"/></Style>
+  <Style Selector="CheckBox.swi:checked /template/ Border#Track"><Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.CarmineFill}"/><Setter Property="Background" Value="{DynamicResource Vs.Brush.OnCarmine}"/></Style>
   <Style Selector="CheckBox.swi:disabled"><Setter Property="Opacity" Value="0.4"/></Style>
   <Style Selector="TextBox.iw">
     <Setter Property="Background" Value="{DynamicResource Vs.Brush.Well}"/>
@@ -303,6 +303,94 @@
   <Style Selector="TextBox.iw.area:pointerover /template/ Border#Bd"><Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Ink}"/></Style>
   <Style Selector="TextBox.iw.area:focus-within /template/ Border#Bd"><Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Ink}"/></Style>
   <Style Selector="TextBox.iw.area:disabled"><Setter Property="Opacity" Value="0.4"/></Style>
+  <Style Selector="ComboBox.sel">
+    <Setter Property="Background" Value="{DynamicResource Vs.Brush.Well}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Body}"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="FontWeight" Value="Normal"/>
+    <Setter Property="Padding" Value="12,0,12,0"/>
+    <Setter Property="Height" Value="32"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="CornerRadius" Value="2"/>
+    <Setter Property="FocusAdorner">
+      <FocusAdornerTemplate>
+        <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
+      </FocusAdornerTemplate>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel>
+          <Border Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+            <Grid ColumnDefinitions="*,Auto">
+              <ContentControl Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding ItemTemplate}" VerticalAlignment="Center"/>
+              <ContentControl Grid.Column="1" Template="{DynamicResource Vs.Glyph.chevron-down-16}" Width="16" Height="16" Foreground="{DynamicResource Vs.Brush.Mute}" Focusable="False"/>
+            </Grid>
+          </Border>
+          <Popup Name="PART_Popup" IsOpen="{TemplateBinding IsDropDownOpen, Mode=TwoWay}" PlacementTarget="Bd" Placement="BottomEdgeAlignedLeft" VerticalOffset="4" IsLightDismissEnabled="True" InheritsTransform="True" MinWidth="{Binding Bounds.Width, RelativeSource={RelativeSource TemplatedParent}}">
+            <Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="2" Padding="4,4,4,4" BoxShadow="{DynamicResource Vs.Shadow.Lift}">
+              <ScrollViewer MaxHeight="{TemplateBinding MaxDropDownHeight}"><ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}"/></ScrollViewer>
+            </Border>
+          </Popup>
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="ComboBox.sel:pointerover /template/ Border#Bd"><Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Ink}"/></Style>
+  <Style Selector="ComboBox.sel:dropdownopen /template/ Border#Bd"><Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Ink}"/></Style>
+  <Style Selector="ComboBox.sel:disabled"><Setter Property="Opacity" Value="0.4"/></Style>
+  <Style Selector="ComboBox.sel ComboBoxItem">
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Body}"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="FontWeight" Value="Normal"/>
+    <Setter Property="Padding" Value="8,0,8,0"/>
+    <Setter Property="Height" Value="32"/>
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="CornerRadius" Value="0"/>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="Bd" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+          <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" VerticalAlignment="Center"/>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="ComboBox.sel ComboBoxItem:pointerover /template/ Border#Bd"><Setter Property="Background" Value="{DynamicResource Vs.Brush.Alt}"/></Style>
+  <Style Selector="ComboBox.sel ComboBoxItem:selected /template/ Border#Bd"><Setter Property="Background" Value="{DynamicResource Vs.Brush.CarmineTint}"/></Style>
+  <Style Selector="ComboBox.sel ComboBoxItem:selected"><Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/></Style>
+  <Style Selector="Slider.sld">
+    <Setter Property="Height" Value="22"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="FocusAdorner">
+      <FocusAdornerTemplate>
+        <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
+      </FocusAdornerTemplate>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Grid Background="Transparent">
+          <Border Height="2" Background="{DynamicResource Vs.Brush.LineStrong}" VerticalAlignment="Center"/>
+          <Track Name="PART_Track" Margin="-8,0" Orientation="Horizontal" Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}" Value="{TemplateBinding Value, Mode=TwoWay}">
+            <Track.DecreaseButton>
+              <RepeatButton Name="Fill" Focusable="False" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"><RepeatButton.Template><ControlTemplate>
+                <Border Background="Transparent"><Border Height="2" Margin="8,0,0,0" Background="{DynamicResource Vs.Brush.CarmineFill}" VerticalAlignment="Center"/></Border>
+              </ControlTemplate></RepeatButton.Template></RepeatButton>
+            </Track.DecreaseButton>
+            <Track.IncreaseButton>
+              <RepeatButton Name="Rest" Focusable="False" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"><RepeatButton.Template><ControlTemplate><Border Background="Transparent"/></ControlTemplate></RepeatButton.Template></RepeatButton>
+            </Track.IncreaseButton>
+            <Thumb Name="Knob" Width="16" Height="16"><Thumb.Template><ControlTemplate><Panel><Border Name="Ring" Margin="-4" CornerRadius="6" Background="{DynamicResource Vs.Brush.CarmineTint}" Opacity="0"/><Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.CarmineFill}" BorderThickness="2" CornerRadius="2"/></Panel></ControlTemplate></Thumb.Template></Thumb>
+          </Track>
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="Slider.sld:pointerover /template/ Thumb#Knob /template/ Border#Ring"><Setter Property="Opacity" Value="1"/></Style>
+  <Style Selector="Slider.sld:disabled"><Setter Property="Opacity" Value="0.4"/></Style>
   <Style Selector=":is(Button).bnr-button">
     <Setter Property="HorizontalContentAlignment" Value="Center"/>
     <Setter Property="VerticalContentAlignment" Value="Center"/>
@@ -651,42 +739,6 @@
     <Setter Property="BorderBrush" Value="Transparent"/>
     <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
     <Setter Property="Background" Value="Transparent"/>
-  </Style>
-  <Style Selector=":is(Button).iw-sel">
-    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
-    <Setter Property="VerticalContentAlignment" Value="Center"/>
-    <Setter Property="Cursor" Value="Hand"/>
-    <Setter Property="CornerRadius" Value="2"/>
-    <Setter Property="FocusAdorner">
-      <FocusAdornerTemplate>
-        <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
-      </FocusAdornerTemplate>
-    </Setter>
-    <Setter Property="Template">
-      <ControlTemplate>
-        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
-          <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
-        </Border>
-      </ControlTemplate>
-    </Setter>
-  </Style>
-  <Style Selector=":is(Button).iw-sel">
-    <Setter Property="Background" Value="{DynamicResource Vs.Brush.Well}"/>
-    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
-    <Setter Property="BorderThickness" Value="1"/>
-    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
-    <Setter Property="Padding" Value="0,0,12,0"/>
-    <Setter Property="Height" Value="32"/>
-    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Body}"/>
-    <Setter Property="FontSize" Value="14"/>
-    <Setter Property="FontWeight" Value="Normal"/>
-    <Setter Property="LetterSpacing" Value="0"/>
-  </Style>
-  <Style Selector=":is(Button).iw-sel:pointerover">
-    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Ink}"/>
-  </Style>
-  <Style Selector=":is(Button).iw-sel:disabled">
-    <Setter Property="Opacity" Value="0.45"/>
   </Style>
   <Style Selector=":is(Button).num-button">
     <Setter Property="HorizontalContentAlignment" Value="Center"/>

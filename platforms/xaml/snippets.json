@@ -496,8 +496,9 @@
   "reason": "The snippet .sk places a ::after with position: absolute."
  },
  "Slider": {
-  "status": "web-only",
-  "reason": "The snippet .tk uses position: absolute."
+  "status": "converted",
+  "wpf": "components/Slider/snippet.wpf.xaml",
+  "avalonia": "components/Slider/snippet.avalonia.axaml"
  },
  "SnapSection": {
   "status": "web-only",

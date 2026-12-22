@@ -1112,8 +1112,9 @@
    "preview": "components/Slider/preview.html",
    "readme": "components/Slider/README.md",
    "xaml": {
-    "status": "web-only",
-    "reason": "The snippet .tk uses position: absolute."
+    "status": "converted",
+    "wpf": "components/Slider/snippet.wpf.xaml",
+    "avalonia": "components/Slider/snippet.avalonia.axaml"
    }
   },
   {

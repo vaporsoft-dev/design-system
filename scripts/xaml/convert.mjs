@@ -713,6 +713,11 @@ export function convertSnippet(html, name) {
   const doc = parseHtml(html);
   const roots = elements(doc);
   const conv = new Converter(name);
+  // Controls can look up other parts of the snippet (a select's listbox).
+  conv.find = (test) => {
+    const walk = (n) => { for (const c of elements(n)) { if (test(c)) return c; const hit = walk(c); if (hit) return hit; } return null; };
+    return walk(doc);
+  };
   try {
     const nodes = roots.map((r) => conv.node(r, [], {}, true)).filter(Boolean);
     if (!nodes.length) throw new WebOnly('has nothing to draw');

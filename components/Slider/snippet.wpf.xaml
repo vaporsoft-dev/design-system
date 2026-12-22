@@ -1,0 +1,1 @@
+<Slider Style="{StaticResource Vs.sld}" Minimum="0" Maximum="100" Value="50" Width="340" HorizontalAlignment="Left" AutomationProperties.Name="Value"/>

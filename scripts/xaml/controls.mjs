@@ -5,7 +5,7 @@
 // combination and state, so the themes follow css/src on every build. Only
 // the control templates (which XAML parts draw what) are written here.
 
-import { classes, elements } from './html.mjs';
+import { classes, elements, textOf } from './html.mjs';
 import { computed, insetEdges, px } from './css.mjs';
 import { brushKey, fontKey, fontWeight } from './resources.mjs';
 import { styleKey } from './writer.mjs';
@@ -428,6 +428,11 @@ function buttonNode(n, path, conv) {
 /** Map a snippet element to a control node. With conv = null, only tests. */
 export function matchControl(n, path, conv) {
   const cls = classes(n);
+  if (cls.includes('sld') && n.attrs.role === 'slider') return conv ? sliderNode(n, path, conv) : true;
+  if (n.tag === 'button' && cls.includes('sel') && n.attrs['aria-haspopup'] === 'listbox') {
+    const node = conv ? selectNode(n, path, conv) : true;
+    if (node) return node;
+  }
   if ((n.tag === 'button' || n.tag === 'a') && cls.includes('btn')) {
     if (!conv) return true;
     return buttonNode(n, path, conv);
@@ -491,12 +496,11 @@ function choiceStyles() {
     const offBg = brushOf(off, 'background-color', `${kind}.Background`), offBd = brushOf(off, 'border-top-color', `${kind}.Border`);
     const onBg = brushOf(on, 'background-color', `${kind}.On.Background`), onBd = brushOf(on, 'border-top-color', `${kind}.On.Border`);
     const hoverBd = brushOf(hover, 'border-top-color', `${kind}.Hover.Border`);
+    // The radio's dot is its ::after when checked.
     let dot = null;
     if (kind === 'rdo') {
-      const after = { tag: 'span', cls: ['rdo', 'on'] };
-      const d = computed([...PAGE_PATH, { tag: 'span', cls: ['ch'] }, after]);
-      void d;
-      dot = { size: 8, brush: `{DynamicResource ${brushKey('var(--carmine-fill)', 'var(--carmine-fill)', 'rdo.Dot') || 'Vs.Brush.CarmineFill'}}` };
+      const d = both([{ tag: 'span', cls: ['ch'] }, { tag: 'span', cls: ['rdo', 'on'] }, { tag: 'span', cls: ['rdo', 'on'], el: 'after' }]);
+      dot = { size: fmt(px(d.L.width) ?? 8), brush: brushOf(d, 'background-color', 'rdo.Dot') };
     }
     const shape = (named) =>
       round
@@ -535,7 +539,9 @@ function choiceStyles() {
   const on = both([{ tag: 'span', cls: ['ch'] }, { tag: 'span', cls: ['swi', 'on'] }]);
   const w = fmt(px(off.L.width)), h = fmt(px(off.L.height)), r = fmt(px(off.L['border-radius']) ?? 0);
   const frame = /inset 0 0 0 ([\d.]+)px/.exec(off.L['box-shadow'] || '')?.[1] || '2';
-  const knob = brushOf(off, 'background-color', 'swi.Knob');
+  // The knob is the ::after; it can change colour when on (white in dark).
+  const knobOf = (cls, name) => brushOf(both([{ tag: 'span', cls: ['ch'] }, { tag: 'span', cls }, { tag: 'span', cls, el: 'after' }]), 'background-color', name);
+  const knob = knobOf(['swi'], 'swi.Knob'), onKnob = knobOf(['swi', 'on'], 'swi.On.Knob');
   const offC = ringOf(off, 'swi.Track'), onC = ringOf(on, 'swi.On.Track');
   const track = (named, hide) =>
     `<Border ${named('Track')} Width="${w}" Height="${h}" CornerRadius="${r}" BorderThickness="${frame}" BorderBrush="${offC}" Background="${knob}" VerticalAlignment="Center"><Grid ${hide}><Border ${named('Fill')} Grid.Column="1" Background="${offC}"/></Grid></Border>`;
@@ -544,7 +550,7 @@ function choiceStyles() {
     `            ${track((n) => `x:Name="${n}"`, '').replace('<Grid >', '<Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>')}`,
     `            <ContentPresenter Margin="${gap},0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True"/>`,
     '          </StackPanel>', '          <ControlTemplate.Triggers>',
-    `            <Trigger Property="IsChecked" Value="True"><Setter TargetName="Fill" Property="Grid.Column" Value="0"/><Setter TargetName="Fill" Property="Background" Value="${onC}"/><Setter TargetName="Track" Property="BorderBrush" Value="${onC}"/></Trigger>`,
+    `            <Trigger Property="IsChecked" Value="True"><Setter TargetName="Fill" Property="Grid.Column" Value="0"/><Setter TargetName="Fill" Property="Background" Value="${onC}"/><Setter TargetName="Track" Property="BorderBrush" Value="${onC}"/><Setter TargetName="Track" Property="Background" Value="${onKnob}"/></Trigger>`,
     `            <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="${dis}"/></Trigger>`,
     '          </ControlTemplate.Triggers>', '        </ControlTemplate>', '      </Setter.Value>', '    </Setter>', '  </Style>');
   av.push('  <Style Selector="CheckBox.swi">', ...setterLines(rowSetters, '    '), '    <Setter Property="Template">', '      <ControlTemplate>',
@@ -553,7 +559,7 @@ function choiceStyles() {
     `          <ContentPresenter Name="PART_ContentPresenter" Margin="${gap},0,0,0" VerticalAlignment="Center" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"/>`,
     '        </StackPanel>', '      </ControlTemplate>', '    </Setter>', '  </Style>',
     `  <Style Selector="CheckBox.swi:checked /template/ Border#Fill"><Setter Property="Grid.Column" Value="0"/><Setter Property="Background" Value="${onC}"/></Style>`,
-    `  <Style Selector="CheckBox.swi:checked /template/ Border#Track"><Setter Property="BorderBrush" Value="${onC}"/></Style>`,
+    `  <Style Selector="CheckBox.swi:checked /template/ Border#Track"><Setter Property="BorderBrush" Value="${onC}"/><Setter Property="Background" Value="${onKnob}"/></Style>`,
     `  <Style Selector="CheckBox.swi:disabled"><Setter Property="Opacity" Value="${dis}"/></Style>`);
   return { wpf: wpf.join('\n'), avalonia: av.join('\n') };
 }
@@ -621,7 +627,209 @@ function fieldStyles() {
   return { wpf: wpf.join('\n'), avalonia: av.join('\n') };
 }
 
-export const HAND_STYLES = [choiceStyles, fieldStyles];
+/** Select: the .iw.sel face as a ComboBox, its .lb list and .opt rows. */
+function selectStyles() {
+  const ctx = [{ tag: 'div', cls: ['fld'] }];
+  const face = both([...ctx, { tag: 'button', cls: ['iw', 'sel'] }]);
+  const hover = both([...ctx, { tag: 'button', cls: ['iw', 'sel', 'is-hover'] }]);
+  const focus = both([...ctx, { tag: 'button', cls: ['iw', 'sel', 'is-focus'] }]);
+  const chev = both([...ctx, { tag: 'button', cls: ['iw', 'sel'] }, { tag: 'svg', cls: ['i'] }]);
+  // The chosen value sits in a span with its own padding and type.
+  const value = both([...ctx, { tag: 'button', cls: ['iw', 'sel'] }, { tag: 'span' }]);
+  const list = both([...ctx, { tag: 'div', cls: ['lb'], attrs: { role: 'listbox' } }]);
+  const opt = (attrs, cls = []) => both([...ctx, { tag: 'div', cls: ['lb'], attrs: { role: 'listbox' } }, { tag: 'div', cls: ['opt', ...cls], attrs: { role: 'option', ...attrs } }]);
+  const item = opt({ 'aria-selected': 'false' }), itemHover = opt({ 'aria-selected': 'false' }, ['hi']), itemOn = opt({ 'aria-selected': 'true' });
+  const pad = (cs) => ['left', 'top', 'right', 'bottom'].map((sd) => fmt(px(cs.L[`padding-${sd}`]) ?? 0)).join(',');
+  const r = fmt(px(face.L['border-radius']) ?? 0), lr = fmt(px(list.L['border-radius']) ?? 0), ir = fmt(px(item.L['border-radius']) ?? 0);
+  const h = fmt(px(face.L.height) ?? px(face.L['min-height']) ?? 32);
+  const faceSetters = [
+    ['Background', brushOf(face, 'background-color', 'sel.Background')],
+    ['BorderBrush', brushOf(face, 'border-top-color', 'sel.Border')],
+    ['BorderThickness', fmt(px(face.L['border-top-width']) ?? 1)],
+    ['Foreground', brushOf(value, 'color', 'sel.Text')],
+    ...textSetters(value),
+    ['Padding', ['left', 'top', 'right', 'bottom'].map((sd, i) => fmt((px(face.L[`padding-${sd}`]) ?? 0) + (i === 0 ? px(value.L['padding-left']) ?? 0 : 0))).join(',')],
+    ['Height', h],
+    ['Cursor', 'Hand'],
+  ];
+  const itemSetters = [['Foreground', brushOf(item, 'color', 'opt.Text')], ...textSetters(item), ['Padding', pad(item)], ['Height', fmt(px(item.L.height) ?? 34)], ['Background', 'Transparent'], ['Cursor', 'Hand']];
+  const listBg = brushOf(list, 'background-color', 'lb.Background'), listBd = brushOf(list, 'border-top-color', 'lb.Border');
+  const listPad = pad(list), listBw = fmt(px(list.L['border-top-width']) ?? 1);
+  const chevFg = brushOf(chev, 'color', 'sel.Chevron');
+  const hoverBd = brushOf(hover, 'border-top-color', 'sel.Hover.Border'), focusBd = brushOf(focus, 'border-top-color', 'sel.Focus.Border');
+  const itemHoverBg = brushOf(itemHover, 'background-color', 'opt.Hover.Background'), itemOnBg = brushOf(itemOn, 'background-color', 'opt.On.Background'), itemOnFg = brushOf(itemOn, 'color', 'opt.On.Text');
+  const chevron = '{DynamicResource Vs.Glyph.chevron-down-16}';
+  const wpf = [
+    `  <Style x:Key="Vs.sel.item" TargetType="ComboBoxItem">`, ...setterLines(itemSetters, '    '),
+    `    <Setter Property="vs:Vs.CornerRadius" Value="${ir}"/>`,
+    '    <Setter Property="Template">', '      <Setter.Value>', '        <ControlTemplate TargetType="ComboBoxItem">',
+    '          <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding vs:Vs.CornerRadius}" Padding="{TemplateBinding Padding}">',
+    '            <ContentPresenter VerticalAlignment="Center"/>', '          </Border>',
+    '          <ControlTemplate.Triggers>',
+    `            <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Bd" Property="Background" Value="${itemHoverBg}"/></Trigger>`,
+    `            <Trigger Property="IsSelected" Value="True"><Setter TargetName="Bd" Property="Background" Value="${itemOnBg}"/><Setter Property="Foreground" Value="${itemOnFg}"/></Trigger>`,
+    '          </ControlTemplate.Triggers>', '        </ControlTemplate>', '      </Setter.Value>', '    </Setter>', '  </Style>',
+    `  <Style x:Key="Vs.sel" TargetType="ComboBox">`, ...setterLines(faceSetters, '    '),
+    `    <Setter Property="vs:Vs.CornerRadius" Value="${r}"/>`,
+    '    <Setter Property="ItemContainerStyle" Value="{StaticResource Vs.sel.item}"/>',
+    ...FOCUS_WPF('    '),
+    '    <Setter Property="Template">', '      <Setter.Value>', '        <ControlTemplate TargetType="ComboBox">',
+    '          <Grid>',
+    '            <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding vs:Vs.CornerRadius}" Padding="{TemplateBinding Padding}">',
+    '              <Grid>', '                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>',
+    '                <ContentPresenter Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" VerticalAlignment="Center" IsHitTestVisible="False"/>',
+    `                <ContentControl Grid.Column="1" Template="${chevron}" Width="16" Height="16" Foreground="${chevFg}" Focusable="False" IsHitTestVisible="False"/>`,
+    '              </Grid>', '            </Border>',
+    '            <ToggleButton Focusable="False" ClickMode="Press" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">',
+    '              <ToggleButton.Template><ControlTemplate TargetType="ToggleButton"><Border Background="Transparent"/></ControlTemplate></ToggleButton.Template>',
+    '            </ToggleButton>',
+    '            <Popup x:Name="PART_Popup" IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" VerticalOffset="4" AllowsTransparency="True" Focusable="False" PopupAnimation="None">',
+    `              <Border Background="${listBg}" BorderBrush="${listBd}" BorderThickness="${listBw}" CornerRadius="${lr}" Padding="${listPad}" MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}">`,
+    '                <ScrollViewer MaxHeight="{TemplateBinding MaxDropDownHeight}"><ItemsPresenter/></ScrollViewer>',
+    '              </Border>', '            </Popup>', '          </Grid>',
+    '          <ControlTemplate.Triggers>',
+    `            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="BorderBrush" Value="${hoverBd}"/></Trigger>`,
+    `            <Trigger Property="IsDropDownOpen" Value="True"><Setter TargetName="Bd" Property="BorderBrush" Value="${focusBd}"/></Trigger>`,
+    '            <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.4"/></Trigger>',
+    '          </ControlTemplate.Triggers>', '        </ControlTemplate>', '      </Setter.Value>', '    </Setter>', '  </Style>',
+  ];
+  const av = [
+    '  <Style Selector="ComboBox.sel">', ...setterLines([...faceSetters, ['CornerRadius', r]], '    '),
+    ...FOCUS_AV('    '),
+    '    <Setter Property="Template">', '      <ControlTemplate>', '        <Panel>',
+    '          <Border Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">',
+    '            <Grid ColumnDefinitions="*,Auto">',
+    '              <ContentControl Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding ItemTemplate}" VerticalAlignment="Center"/>',
+    `              <ContentControl Grid.Column="1" Template="${chevron}" Width="16" Height="16" Foreground="${chevFg}" Focusable="False"/>`,
+    '            </Grid>', '          </Border>',
+    '          <Popup Name="PART_Popup" IsOpen="{TemplateBinding IsDropDownOpen, Mode=TwoWay}" PlacementTarget="Bd" Placement="BottomEdgeAlignedLeft" VerticalOffset="4" IsLightDismissEnabled="True" InheritsTransform="True" MinWidth="{Binding Bounds.Width, RelativeSource={RelativeSource TemplatedParent}}">',
+    `            <Border Background="${listBg}" BorderBrush="${listBd}" BorderThickness="${listBw}" CornerRadius="${lr}" Padding="${listPad}" BoxShadow="{DynamicResource Vs.Shadow.Lift}">`,
+    '              <ScrollViewer MaxHeight="{TemplateBinding MaxDropDownHeight}"><ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}"/></ScrollViewer>',
+    '            </Border>', '          </Popup>', '        </Panel>', '      </ControlTemplate>', '    </Setter>', '  </Style>',
+    `  <Style Selector="ComboBox.sel:pointerover /template/ Border#Bd"><Setter Property="BorderBrush" Value="${hoverBd}"/></Style>`,
+    `  <Style Selector="ComboBox.sel:dropdownopen /template/ Border#Bd"><Setter Property="BorderBrush" Value="${focusBd}"/></Style>`,
+    '  <Style Selector="ComboBox.sel:disabled"><Setter Property="Opacity" Value="0.4"/></Style>',
+    '  <Style Selector="ComboBox.sel ComboBoxItem">', ...setterLines([...itemSetters, ['CornerRadius', ir]], '    '),
+    '    <Setter Property="Template">', '      <ControlTemplate>',
+    '        <Border Name="Bd" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">',
+    '          <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" VerticalAlignment="Center"/>',
+    '        </Border>', '      </ControlTemplate>', '    </Setter>', '  </Style>',
+    `  <Style Selector="ComboBox.sel ComboBoxItem:pointerover /template/ Border#Bd"><Setter Property="Background" Value="${itemHoverBg}"/></Style>`,
+    `  <Style Selector="ComboBox.sel ComboBoxItem:selected /template/ Border#Bd"><Setter Property="Background" Value="${itemOnBg}"/></Style>`,
+    `  <Style Selector="ComboBox.sel ComboBoxItem:selected"><Setter Property="Foreground" Value="${itemOnFg}"/></Style>`,
+  ];
+  return { wpf: wpf.join('\n'), avalonia: av.join('\n') };
+}
+
+// A control that fills its line, up to a max-width: XAML would centre a
+// capped stretch, so it takes the max-width and sits at the line start.
+function fillLine(node, cs) {
+  if (!/^inline/.test(cs.display || 'block') || cs.width === '100%') {
+    const max = px(cs['max-width']);
+    Object.assign(node.a, max != null ? { Width: fmt(max), HorizontalAlignment: 'Left' } : { HorizontalAlignment: 'Stretch' });
+  }
+}
+
+/** A select face with its listbox of options: a ComboBox. */
+function selectNode(n, path, conv) {
+  const list = conv.find((e) => e.attrs?.role === 'listbox');
+  const opts = list ? elements(list).filter((e) => e.attrs.role === 'option') : [];
+  if (!opts.length) return null;
+  const text = (e) => textOf(e).replace(/\s+/g, ' ').trim();
+  const node = { t: 'ComboBox', a: {}, style: ['sel'], c: opts.map((o) => ({ t: 'ComboBoxItem', a: {}, content: text(o), c: [] })) };
+  const on = opts.findIndex((o) => o.attrs['aria-selected'] === 'true');
+  if (on >= 0) node.a.SelectedIndex = String(on);
+  const cs = computed([{ tag: 'html' }, { tag: 'body' }, ...path]);
+  fillLine(node, cs);
+  conv.uses.add('Vs.sel');
+  return node;
+}
+
+/** Slider: the .sld track, fill and thumb on a native Slider. */
+function sliderStyles() {
+  const root = { tag: 'div', cls: ['sld'], attrs: { role: 'slider' } };
+  const sld = both([root]);
+  const part = (cls, hover) => both([hover ? { ...root, pseudo: ['hover'] } : root, { tag: 'i', cls: [cls] }]);
+  const tk = part('tk'), fl = part('fl'), th = part('th'), thHover = part('th', true);
+  const h = fmt(px(sld.L.height) ?? 22);
+  const tkH = fmt(px(tk.L.height) ?? 2);
+  const size = px(th.L.width) ?? 16, half = fmt(size / 2);
+  const r = fmt(th.L['border-radius'] === '50%' ? size / 2 : px(th.L['border-radius']) ?? 0);
+  const bw = fmt(px(th.L['border-top-width']) ?? 2);
+  const ring = /0(?:px)?\s+0(?:px)?\s+0(?:px)?\s+([\d.]+)px\s+(.+)$/.exec(thHover.L['box-shadow'] || '');
+  const ringD = /0(?:px)?\s+0(?:px)?\s+0(?:px)?\s+[\d.]+px\s+(.+)$/.exec(thHover.D['box-shadow'] || '');
+  const ringW = ring ? +ring[1] : 0;
+  const ringBrush = ring ? `{DynamicResource ${brushKey(ring[2], ringD ? ringD[1] : ring[2], 'sld.Ring')}}` : 'Transparent';
+  const trackBg = brushOf(tk, 'background-color', 'sld.Track'), fillBg = brushOf(fl, 'background-color', 'sld.Fill');
+  const knobBg = brushOf(th, 'background-color', 'sld.Thumb'), knobBd = brushOf(th, 'border-top-color', 'sld.Thumb.Border');
+  // The thumb's centre sits on the value, overhanging the ends by half its
+  // width, as on the web: the track runs half a thumb past each end.
+  const knob = (name) => [
+    `<Border ${name}="Ring" Margin="-${fmt(ringW)}" CornerRadius="${fmt(+r + ringW)}" Background="${ringBrush}" Opacity="0"/>`,
+    `<Border Background="${knobBg}" BorderBrush="${knobBd}" BorderThickness="${bw}" CornerRadius="${r}"/>`,
+  ];
+  const wpf = [
+    '  <Style x:Key="Vs.sld" TargetType="Slider">',
+    `    <Setter Property="Height" Value="${h}"/>`, '    <Setter Property="Cursor" Value="Hand"/>', ...FOCUS_WPF('    '),
+    '    <Setter Property="Template">', '      <Setter.Value>', '        <ControlTemplate TargetType="Slider">',
+    '          <Grid Background="Transparent">',
+    `            <Border Height="${tkH}" Background="${trackBg}" VerticalAlignment="Center"/>`,
+    `            <Track x:Name="PART_Track" Margin="-${half},0">`,
+    '              <Track.DecreaseRepeatButton>',
+    '                <RepeatButton Command="Slider.DecreaseLarge" Focusable="False"><RepeatButton.Template><ControlTemplate TargetType="RepeatButton">',
+    `                  <Border Background="Transparent"><Border Height="${tkH}" Margin="${half},0,0,0" Background="${fillBg}" VerticalAlignment="Center"/></Border>`,
+    '                </ControlTemplate></RepeatButton.Template></RepeatButton>',
+    '              </Track.DecreaseRepeatButton>',
+    '              <Track.IncreaseRepeatButton>',
+    '                <RepeatButton Command="Slider.IncreaseLarge" Focusable="False"><RepeatButton.Template><ControlTemplate TargetType="RepeatButton"><Border Background="Transparent"/></ControlTemplate></RepeatButton.Template></RepeatButton>',
+    '              </Track.IncreaseRepeatButton>',
+    '              <Track.Thumb>',
+    `                <Thumb Width="${fmt(size)}" Height="${fmt(size)}"><Thumb.Template><ControlTemplate TargetType="Thumb">`,
+    `                  <Grid>${knob('x:Name').join('')}</Grid>`,
+    '                  <ControlTemplate.Triggers>',
+    '                    <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=Slider}}" Value="True"><Setter TargetName="Ring" Property="Opacity" Value="1"/></DataTrigger>',
+    '                  </ControlTemplate.Triggers>',
+    '                </ControlTemplate></Thumb.Template></Thumb>',
+    '              </Track.Thumb>', '            </Track>', '          </Grid>',
+    '          <ControlTemplate.Triggers><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.4"/></Trigger></ControlTemplate.Triggers>',
+    '        </ControlTemplate>', '      </Setter.Value>', '    </Setter>', '  </Style>',
+  ];
+  const av = [
+    '  <Style Selector="Slider.sld">',
+    `    <Setter Property="Height" Value="${h}"/>`, '    <Setter Property="Cursor" Value="Hand"/>', ...FOCUS_AV('    '),
+    '    <Setter Property="Template">', '      <ControlTemplate>', '        <Grid Background="Transparent">',
+    `          <Border Height="${tkH}" Background="${trackBg}" VerticalAlignment="Center"/>`,
+    `          <Track Name="PART_Track" Margin="-${half},0" Orientation="Horizontal" Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}" Value="{TemplateBinding Value, Mode=TwoWay}">`,
+    '            <Track.DecreaseButton>',
+    // Buttons shrink to their content unless told to stretch; the Track
+    // only gives them the room.
+    '              <RepeatButton Name="Fill" Focusable="False" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"><RepeatButton.Template><ControlTemplate>',
+    `                <Border Background="Transparent"><Border Height="${tkH}" Margin="${half},0,0,0" Background="${fillBg}" VerticalAlignment="Center"/></Border>`,
+    '              </ControlTemplate></RepeatButton.Template></RepeatButton>',
+    '            </Track.DecreaseButton>',
+    '            <Track.IncreaseButton>',
+    '              <RepeatButton Name="Rest" Focusable="False" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"><RepeatButton.Template><ControlTemplate><Border Background="Transparent"/></ControlTemplate></RepeatButton.Template></RepeatButton>',
+    '            </Track.IncreaseButton>',
+    `            <Thumb Name="Knob" Width="${fmt(size)}" Height="${fmt(size)}"><Thumb.Template><ControlTemplate><Panel>${knob('Name').join('')}</Panel></ControlTemplate></Thumb.Template></Thumb>`,
+    '          </Track>', '        </Grid>', '      </ControlTemplate>', '    </Setter>', '  </Style>',
+    '  <Style Selector="Slider.sld:pointerover /template/ Thumb#Knob /template/ Border#Ring"><Setter Property="Opacity" Value="1"/></Style>',
+    '  <Style Selector="Slider.sld:disabled"><Setter Property="Opacity" Value="0.4"/></Style>',
+  ];
+  return { wpf: wpf.join('\n'), avalonia: av.join('\n') };
+}
+
+/** A .sld with role="slider": a Slider with the same range and value. */
+function sliderNode(n, path, conv) {
+  const num = (k, d) => (Number.isFinite(parseFloat(n.attrs[k])) ? String(parseFloat(n.attrs[k])) : d);
+  const node = { t: 'Slider', a: { Minimum: num('aria-valuemin', '0'), Maximum: num('aria-valuemax', '100'), Value: num('aria-valuenow', '50') }, style: ['sld'], c: [] };
+  const cs = computed([{ tag: 'html' }, { tag: 'body' }, ...path]);
+  fillLine(node, cs);
+  if (n.attrs['aria-label']) node.a['AutomationProperties.Name'] = n.attrs['aria-label'];
+  conv.uses.add('Vs.sld');
+  return node;
+}
+
+export const HAND_STYLES = [choiceStyles, fieldStyles, selectStyles, sliderStyles];
 
 // ---------- markup -> choice and field controls ----------
 
@@ -668,6 +876,17 @@ function fieldNode(n, path, conv) {
     node.slots.avalonia[`TextBox.${av}`] = x;
     node.slots.wpf[wpf] = x;
   };
+  // Where its context resizes the field (a compact inspector row), say so
+  // on the field itself: the style holds the plain form field.
+  if (!multi) {
+    const ref = [...PAGE_PATH, { tag: 'label', cls: ['fld'] }, { tag: 'span', cls: ['iw'] }];
+    const here = [...PAGE_PATH, ...path];
+    const tag = { tag: 'input', attrs: { type: 'text' } };
+    const [W, I, rW, rI] = [computed(here), computed([...here, { ...tag, cls: classes(input), attrs: input.attrs }]), computed(ref), computed([...ref, tag])];
+    const height = (w, i) => px(w.height) ?? px(w['min-height']) ?? px(i.height);
+    if (height(W, I) !== height(rW, rI) && height(W, I) != null) node.a.Height = fmt(height(W, I));
+    if (I['font-size'] !== rI['font-size'] && px(I['font-size']) != null) node.a.FontSize = fmt(px(I['font-size']));
+  }
   side(kids.slice(0, inputAt), 'InnerLeftContent', 'vs:Vs.Leading');
   side(kids.slice(inputAt + 1), 'InnerRightContent', 'vs:Vs.Trailing');
   conv.uses.add(`Vs.${node.style.join('.')}`);
