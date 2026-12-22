@@ -12,5 +12,5 @@ export default {
 
 export const Preview = {
   render: () => card(html),
-  parameters: { docs: { source: { code, language: 'html', format: false } } },
+  parameters: { docs: { source: { code, language: 'text', format: false } } },
 };
