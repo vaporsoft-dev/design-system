@@ -7,6 +7,8 @@ import { runScripts } from '../stories/card.js';
 // Theme: light, dark, or both side by side. Components follow
 // html[data-theme], exactly as on vaporsoft.dev and in the design canvas.
 const withTheme = (storyFn, context) => {
+  // The component viewer applies the theme itself, to the design only.
+  if (context.parameters.vaporsoft?.viewer) return storyFn();
   const theme = context.globals.theme || 'light';
   const node = storyFn();
   const root = document.documentElement;

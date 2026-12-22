@@ -12,8 +12,7 @@
  "components": [
   {
    "name": "Cover",
-   "title": "Start here/Cover",
-   "subtitle": "",
+   "title": "Start here/Overview",
    "overview": true,
    "preview": "components/Cover/preview.html",
    "readme": null

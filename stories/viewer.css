@@ -1,0 +1,71 @@
+/* Component viewer. Square corners, 1px lines, one carmine accent; follows
+   the theme switch through the tokens. */
+.vsv { --vsv-code-w: 42%; height: 100vh; display: grid; grid-template-rows: auto minmax(0, 1fr); background: var(--bg); color: var(--ink); font: 400 14px/1.4 var(--font-body); }
+
+.vsv-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 10px 20px; border-bottom: 1px solid var(--line-strong); background: var(--bg); }
+.vsv-name { display: flex; align-items: baseline; gap: 12px; min-width: 0; flex: 1 1 280px; }
+.vsv-name h1 { margin: 0; font: 600 18px/1.2 var(--font-heading); letter-spacing: -.01em; white-space: nowrap; }
+.vsv-name p { margin: 0; color: var(--mute); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.vsv-id { font: 500 10px/1 var(--font-mono); letter-spacing: .12em; color: var(--carmine); white-space: nowrap; }
+.vsv-tools { display: flex; align-items: center; gap: 8px; }
+
+.vsv-seg { display: inline-flex; border: 1px solid var(--line-strong); background: var(--panel); }
+.vsv-seg button { height: 32px; min-width: 32px; padding: 0 12px; border: 0; border-radius: 0; background: none; color: var(--soft); font: 500 11px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+.vsv-seg button + button { border-left: 1px solid var(--line-strong); }
+.vsv-seg button:hover { color: var(--ink); background: var(--alt); }
+.vsv-seg button[aria-selected="true"] { color: var(--ink); background: color-mix(in srgb, var(--ink) 7%, var(--panel)); box-shadow: inset 0 -2px 0 var(--carmine); }
+.vsv-seg button:focus-visible, .vsv-btn:focus-visible { outline: 2px solid var(--carmine); outline-offset: 2px; }
+.vsv-zoom .vsv-level { min-width: 64px; color: var(--ink); }
+
+.vsv-btn { position: relative; display: inline-grid; place-items: center; height: 34px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 0; background: var(--panel); color: var(--ink); font: 600 11px/1 var(--font-heading); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.vsv-btn:hover { border-color: var(--ink); }
+.vsv-btn.p { background: var(--carmine-fill); border-color: var(--carmine-fill); color: var(--on-carmine); }
+.vsv-btn[aria-pressed="true"] { box-shadow: inset 0 -2px 0 var(--carmine); }
+.vsv-btn[data-done]::after { content: attr(data-done); position: absolute; inset: -1px; display: grid; place-items: center; background: var(--ink); color: var(--bg); }
+
+/* Views. */
+.vsv-body { display: grid; min-height: 0; grid-template-columns: minmax(0, 1fr); }
+.vsv-stage, .vsv-code, .vsv-notes { min-width: 0; min-height: 0; overflow: auto; }
+.vsv-edge, .vsv-code, .vsv-notes { display: none; }
+.vsv[data-view="split"] .vsv-body { grid-template-columns: minmax(240px, 1fr) 6px var(--vsv-code-w); }
+.vsv[data-view="split"] .vsv-edge, .vsv[data-view="split"] .vsv-code { display: flex; }
+.vsv[data-view="code"] .vsv-stage, .vsv[data-view="notes"] .vsv-stage { display: none; }
+.vsv[data-view="code"] .vsv-code { display: flex; }
+.vsv[data-view="notes"] .vsv-notes { display: block; }
+
+.vsv-stage { padding: 32px; background: var(--bg); }
+.vsv-zoomer { margin: 0 auto; }
+.vsv-pane { background: var(--bg); color: var(--ink); }
+
+.vsv-edge { cursor: col-resize; background: var(--line); border-left: 1px solid var(--line-strong); touch-action: none; }
+.vsv-edge:hover, .vsv-edge:active { background: var(--carmine); }
+
+.vsv-code { flex-direction: column; background: var(--code-bg, var(--well)); color: var(--code-ink, var(--ink)); }
+.vsv-codehead { position: sticky; top: 0; display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid color-mix(in srgb, var(--code-ink, var(--ink)) 18%, transparent); background: var(--code-bar, var(--code-bg, var(--well))); font: 500 10px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--code-comment, var(--mute)); }
+.vsv-codehead span { flex: 1; }
+.vsv-codehead .vsv-btn { height: 28px; padding: 0 10px; background: transparent; color: var(--code-ink, var(--ink)); border-color: color-mix(in srgb, var(--code-ink, var(--ink)) 30%, transparent); }
+.vsv-code pre { flex: 1; margin: 0; padding: 16px 20px 40px; overflow: auto; font: 400 13px/1.6 var(--font-mono); tab-size: 2; white-space: pre; }
+.vsv-code[data-wrap="true"] pre { white-space: pre-wrap; word-break: break-all; }
+.vsv-code .t { color: var(--code-keyword, var(--carmine)); }
+.vsv-code .a { color: var(--code-func, var(--ink)); }
+.vsv-code .s { color: var(--code-string, var(--soft)); }
+.vsv-code .p, .vsv-code .c { color: var(--code-comment, var(--mute)); }
+
+.vsv-notes { padding: 32px 40px 64px; }
+.vsv-notes-in { max-width: 82ch; font-size: 15px; line-height: 1.65; }
+.vsv-notes-in h2, .vsv-notes-in h3 { font: 600 18px/1.3 var(--font-heading); margin: 28px 0 8px; }
+.vsv-notes-in p, .vsv-notes-in ul { margin: 0 0 14px; }
+.vsv-notes-in code { font: 400 13px/1 var(--font-mono); padding: 2px 5px; background: var(--well); border: 1px solid var(--line); }
+.vsv-notes-in table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 14px; }
+.vsv-notes-in th, .vsv-notes-in td { text-align: left; padding: 8px 10px; border: 1px solid var(--line); vertical-align: top; }
+.vsv-notes-in th { font: 500 10px/1.2 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); background: var(--alt); }
+
+/* Tablet and phone: the code goes under the design in Split. */
+@media (max-width: 900px) {
+  .vsv-bar { padding: 10px 12px; }
+  .vsv-name p { display: none; }
+  .vsv-stage { padding: 16px; }
+  .vsv[data-view="split"] .vsv-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 45%); }
+  .vsv[data-view="split"] .vsv-edge { display: none; }
+  .vsv-notes { padding: 20px 16px 48px; }
+}
