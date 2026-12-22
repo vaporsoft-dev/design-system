@@ -33,6 +33,17 @@ Then copy any component's HTML from Storybook or from `components/<Name>/preview
 npm install
 npm run storybook        # http://localhost:6006
 npm run build-storybook  # static site in storybook-static/
+npm run check            # sections.json and generated files are in order
 ```
 
 Edit a component in `components/<Name>/`. The stories regenerate on every run, ordered by `scripts/sections.json`.
+
+## Releases
+
+Every push to `main` runs `.github/workflows/ci.yml`: it builds and checks the system, redeploys Storybook and publishes the packages. There are no git tags before 1.0, so each push gets the version `0.<minor>.<commit count>` from `scripts/version.mjs` (major and minor come from `package.json`). Each run also keeps every package it built, under one version, as a download on the run's page.
+
+Publishing turns on per registry once it is set up in the repository's Actions settings:
+
+| Registry | Set up |
+| --- | --- |
+| npm (`@vaporsoft/design-system`) | Secret `NPM_TOKEN`, or trusted publishing on npmjs.com for `ci.yml` plus variable `NPM_TRUSTED_PUBLISHING` = `true` |

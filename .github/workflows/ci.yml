@@ -1,0 +1,101 @@
+name: CI
+
+# Every push to main builds and checks the design system, redeploys Storybook
+# to GitHub Pages and publishes the new version of each package. No git tags
+# before 1.0: scripts/version.mjs numbers each push 0.<minor>.<commit count>.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One run at a time, in push order, so versions publish in sequence. A run
+# still waiting is replaced by a newer push, which already contains it.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # version.mjs counts commits
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - id: version
+        run: echo "version=$(node scripts/version.mjs)" >> "$GITHUB_OUTPUT"
+      # Regenerates the stories and css/vaporsoft.css, then builds the site.
+      - run: npm run build-storybook
+      # Every component is in sections.json once, and generated files are committed.
+      - run: npm run check
+      - name: Pack the web package
+        run: |
+          npm version "${{ steps.version.outputs.version }}" --no-git-tag-version
+          mkdir -p dist && npm pack --pack-destination dist
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: storybook-static
+      # Every package from this run, one version, in one download.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vaporsoft-design-system-${{ steps.version.outputs.version }}
+          path: dist/
+          if-no-files-found: error
+
+  pages:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  # Publishes once npm is set up: either the NPM_TOKEN secret, or trusted
+  # publishing on npmjs.com plus the NPM_TRUSTED_PUBLISHING variable set to
+  # true (then the token can go). Until then it skips with a notice.
+  npm:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # trusted publishing and provenance
+    env:
+      VERSION: ${{ needs.build.outputs.version }}
+      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+      TRUSTED: ${{ vars.NPM_TRUSTED_PUBLISHING }}
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24 # npm 11, needed for trusted publishing
+      - uses: actions/download-artifact@v4
+        with:
+          name: vaporsoft-design-system-${{ needs.build.outputs.version }}
+          path: dist
+      - name: Publish to npm
+        run: |
+          if [ -z "$NPM_TOKEN" ] && [ "$TRUSTED" != "true" ]; then
+            echo "::notice title=npm publish skipped::Add the NPM_TOKEN secret, or set up trusted publishing, to publish $VERSION."
+            exit 0
+          fi
+          tarball=$(ls dist/*.tgz)
+          name=$(tar -xOzf "$tarball" package/package.json | node -p 'JSON.parse(require("fs").readFileSync(0)).name')
+          if npm view "$name@$VERSION" version >/dev/null 2>&1; then
+            echo "$name@$VERSION is already on npm."
+            exit 0
+          fi
+          # Without a token, npm signs in with the workflow's own identity.
+          if [ -n "$NPM_TOKEN" ]; then npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"; fi
+          npm publish "$tarball" --access public --provenance

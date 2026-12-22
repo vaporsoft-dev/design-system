@@ -1,0 +1,37 @@
+// Checks the repo before a build ships: every component folder sits in
+// scripts/sections.json exactly once, and everything that
+// scripts/generate-stories.mjs writes is committed as generated.
+// Run after `npm run generate` (CI does).
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const problems = [];
+
+// Cover is the Overview page's hero and is placed by the generator itself.
+const placedByGenerator = new Set(['Cover']);
+const sections = JSON.parse(readFileSync(join(root, 'scripts/sections.json'), 'utf8'));
+const listed = sections.flatMap(([divider, , , , subs]) => [divider, ...subs.flatMap(([, cards]) => cards)]);
+const seen = new Map();
+for (const name of listed) seen.set(name, (seen.get(name) || 0) + 1);
+for (const [name, n] of seen) if (n > 1) problems.push(`${name} is listed ${n} times in scripts/sections.json`);
+
+const folders = readdirSync(join(root, 'components'), { withFileTypes: true })
+  .filter((d) => d.isDirectory()).map((d) => d.name);
+for (const name of folders) {
+  if (!existsSync(join(root, 'components', name, 'preview.html'))) problems.push(`components/${name}/ has no preview.html`);
+  if (!seen.has(name) && !placedByGenerator.has(name)) problems.push(`components/${name}/ is missing from scripts/sections.json`);
+}
+
+// Generated files must match what the generator writes from the sources.
+const drift = execFileSync('git', ['status', '--porcelain', '--', 'stories/generated', 'css/vaporsoft.css',
+  'components/index.json', '.storybook/order.json', 'icons/manifest.json'], { cwd: root, encoding: 'utf8' }).trim();
+if (drift) problems.push(`generated files are out of date; run npm run generate and commit:\n${drift}`);
+
+if (problems.length) {
+  console.error(problems.map((p) => `- ${p}`).join('\n'));
+  process.exit(1);
+}
+console.log(`Checks passed: ${folders.length} components, generated files up to date.`);

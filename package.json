@@ -20,7 +20,8 @@
   "scripts": {
     "generate": "node scripts/generate-stories.mjs",
     "storybook": "node scripts/generate-stories.mjs && storybook dev -p 6006",
-    "build-storybook": "node scripts/generate-stories.mjs && storybook build -o storybook-static"
+    "build-storybook": "node scripts/generate-stories.mjs && storybook build -o storybook-static",
+    "check": "node scripts/check.mjs"
   },
   "devDependencies": {
     "@storybook/addon-docs": "^11.1.0",
