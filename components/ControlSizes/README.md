@@ -1,0 +1,14 @@
+# ControlSizes
+
+Every control that sits in a row takes one of four heights, so buttons, fields, selects, toggles and switches line up without nudging.
+
+| Size | Height | Padding | Label | Glyph | Switch | Use |
+| --- | --- | --- | --- | --- | --- | --- |
+| `xs` | 24 | 8 | 10 | 12 | — | chips, tags, inline actions |
+| `sm` | 28 | 12 | 11 | 14 | 28 × 16 | tables, inspectors, toolbars |
+| default | 32 | 16 | 12 | 16 | 36 × 20 | everywhere else |
+| `lg` | 40 | 20 | 13 | 16 | 44 × 24 | one hero action per screen, touch |
+
+The ratios are fixed: horizontal padding is half the height; an icon button is a square of the height; a switch track is twice its height less 4 px, and the knob is the height less 4 px, centred by flex. Badges and keys are 20 px and are not controls. Nothing interactive is shorter than 24 or taller than 40.
+
+The tokens are `--vs-h-xs`, `--vs-h-sm`, `--vs-h-md` and `--vs-h-lg`.

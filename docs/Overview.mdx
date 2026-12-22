@@ -1,0 +1,9 @@
+import { Meta, Markdown, Canvas } from '@storybook/addon-docs/blocks';
+import * as Cover from '../stories/generated/Cover.stories.js';
+import readme from './OVERVIEW.md?raw';
+
+<Meta title="Start here/Overview" />
+
+<Canvas of={Cover.Preview} sourceState="none" />
+
+<Markdown>{readme}</Markdown>

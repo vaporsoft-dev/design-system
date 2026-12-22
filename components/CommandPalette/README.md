@@ -1,0 +1,9 @@
+# CommandPalette
+
+Opens with Ctrl K (⌘ K), centred in the top third, 560 px wide with the lift shadow.
+
+- **Search line** (48 px): the query, a scope chip (`in NFTY`, Tab changes it) and Esc.
+- **Groups** under mono headings with their counts.
+- **Rows** (40 px): a glyph, the title with the matched letters in carmine, a mono hint under it, and the shortcut on the right.
+- **The selected row** uses the system's one selection language: an ink wash, a 2 px carmine edge on the left, the glyph and title in ink, and the shortcut replaced by **Run ↵**, so there is never doubt about what Enter will do. Only one row is ever selected; hover moves it.
+- **Footer**: the keys, and the result count on the right.

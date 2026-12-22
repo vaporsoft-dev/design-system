@@ -1,0 +1,10 @@
+# AssetCard
+
+Each brand asset (wallpaper, logo, icon set) gets one card.
+
+- **Preview**: the dark and light versions as two framed tiles on a well, 8 px apart, each captioned 暗 Dark or 明 Light, so you can always tell which is which. The asset id (`A-01`) sits top left.
+- **Selection** is never just a border. Every card has a check square at the top right of its preview; the selected card fills it carmine, takes the 2 px carmine frame and an ink-wash ground, and the bar above the grid counts what is selected and offers the bulk action.
+- **Facts** are one labelled line each, so the card never grows: formats as file type badges (two, then a `+N` count), sizes as two values and a `+N` count (the full list in its tooltip and the format menu), and the licence in one line that truncates.
+- **Footer**: Download with its format menu, and Copy link.
+
+Cards sit three across at 1280 px, two at 760, and all footers line up.

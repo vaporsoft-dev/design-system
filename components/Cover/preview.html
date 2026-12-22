@@ -1,0 +1,30 @@
+<!-- @dsCard height=320 -->
+<div class="vs-cover">
+<svg viewBox="0 0 960 112" width="960" height="112" aria-hidden="true">
+<!-- blocks: carmine-fill 0-288 (bleeds top), ink 288-544, carmine-600 544-656, carmine-100 656-960; heights from space-24 (96) and space-24+space-4 (112).
+     arrangement: one strip of unequal bands across the top (top-band skeleton: the name is too wide for the 440px zone in Michroma).
+     pattern: the logo's own motif (a literal motif row): its carmine bar and square inside the ink band, plus a dot grid at space-6 (24px) on carmine-100, because the system is precise and mono.
+     scales: widths are space-32 multiples and steps (288 = 9 x space-8, 256 = 2 x space-32, 112, 304); corners radius-none; bar 8 x 64, square space-4. -->
+<rect class="b-car" x="0" y="0" width="288" height="112"/>
+<rect class="b-ink" x="288" y="0" width="256" height="112"/>
+<rect class="b-car" x="320" y="24" width="8" height="64"/>
+<rect class="b-car" x="504" y="16" width="16" height="16"/>
+<rect class="b-deep" x="544" y="16" width="112" height="96"/>
+<rect class="b-rose" x="656" y="0" width="304" height="112"/>
+<g class="b-dot">
+<circle cx="680" cy="24" r="3"/><circle cx="704" cy="24" r="3"/><circle cx="728" cy="24" r="3"/><circle cx="752" cy="24" r="3"/><circle cx="776" cy="24" r="3"/><circle cx="800" cy="24" r="3"/><circle cx="824" cy="24" r="3"/><circle cx="848" cy="24" r="3"/><circle cx="872" cy="24" r="3"/><circle cx="896" cy="24" r="3"/><circle cx="920" cy="24" r="3"/><circle cx="944" cy="24" r="3"/>
+<circle cx="680" cy="48" r="3"/><circle cx="704" cy="48" r="3"/><circle cx="728" cy="48" r="3"/><circle cx="752" cy="48" r="3"/><circle cx="776" cy="48" r="3"/><circle cx="800" cy="48" r="3"/><circle cx="824" cy="48" r="3"/><circle cx="848" cy="48" r="3"/><circle cx="872" cy="48" r="3"/><circle cx="896" cy="48" r="3"/><circle cx="920" cy="48" r="3"/><circle cx="944" cy="48" r="3"/>
+<circle cx="680" cy="72" r="3"/><circle cx="704" cy="72" r="3"/><circle cx="728" cy="72" r="3"/><circle cx="752" cy="72" r="3"/><circle cx="776" cy="72" r="3"/><circle cx="800" cy="72" r="3"/><circle cx="824" cy="72" r="3"/><circle cx="848" cy="72" r="3"/><circle cx="872" cy="72" r="3"/><circle cx="896" cy="72" r="3"/><circle cx="920" cy="72" r="3"/><circle cx="944" cy="72" r="3"/>
+<circle cx="680" cy="96" r="3"/><circle cx="704" cy="96" r="3"/><circle cx="728" cy="96" r="3"/><circle cx="752" cy="96" r="3"/><circle cx="776" cy="96" r="3"/><circle cx="800" cy="96" r="3"/><circle cx="824" cy="96" r="3"/><circle cx="848" cy="96" r="3"/>
+</g>
+</svg>
+<h1 class="vs-cover-name">Vaporsoft<br>clean-room</h1>
+<p class="vs-cover-tag">Sterile, flat and labelled, in carmine, ink and paper.</p>
+</div>
+<style>
+.vs-cover{position:relative;width:960px;height:320px;background:var(--bg);overflow:hidden}
+.vs-cover svg{position:absolute;left:0;top:0;display:block}
+.b-car{fill:var(--carmine-fill)}.b-ink{fill:var(--ink)}.b-deep{fill:var(--carmine-600)}.b-rose{fill:var(--carmine-100)}.b-dot{fill:var(--carmine-600)}
+.vs-cover-name{position:absolute;left:40px;top:136px;margin:0;font:400 64px/.95 var(--font-display);letter-spacing:.04em;color:var(--ink);max-width:880px}
+.vs-cover-tag{position:absolute;left:40px;top:274px;margin:0;font:400 14px/1.4 var(--font-body);color:var(--mute);max-width:440px}
+</style>

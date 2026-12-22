@@ -1,0 +1,35 @@
+{
+  "name": "@vaporsoft/design-system",
+  "version": "0.1.0",
+  "description": "Vaporsoft clean-room design system: tokens, CSS, components, icons and docs, shown in Storybook.",
+  "type": "module",
+  "files": [
+    "css",
+    "tokens",
+    "components",
+    "icons",
+    "docs"
+  ],
+  "exports": {
+    "./css": "./css/vaporsoft.css",
+    "./tokens.css": "./tokens/tokens.css",
+    "./tokens.json": "./tokens/tokens.json"
+  },
+  "scripts": {
+    "generate": "node scripts/generate-stories.mjs",
+    "storybook": "node scripts/generate-stories.mjs && storybook dev -p 6006",
+    "build-storybook": "node scripts/generate-stories.mjs && storybook build -o storybook-static"
+  },
+  "devDependencies": {
+    "@storybook/addon-docs": "^11.1.0",
+    "@storybook/html-vite": "^11.1.0",
+    "storybook": "^11.1.0",
+    "vite": "^8.4.5"
+  },
+  "private": false,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vaporsoft-dev/design-system"
+  },
+  "homepage": "https://vaporsoft-dev.github.io/design-system/"
+}

@@ -1,0 +1,10 @@
+# ActivityList
+
+A feed of commits, merges, releases, issues and stars, newest first and grouped under day captions.
+
+- Each row: a 28 px type tile (commit, merge, issue, star; releases take the 版 seal), the subject in sentence case with its **conventional commit type as a separate mono tag** (`feat` jade, `fix` carmine, `ci` slate, `docs` cobalt), then a meta line: 16 px avatar, author, time, and the hash or number in a mono chip.
+- Lines changed sit on the right in mono: added in jade, removed in carmine.
+- A hairline spine joins the tiles, so the eye runs down the left edge.
+- **Compact** form for sidebars: a 6 px square in the event's colour, one line, the age right-aligned.
+
+Write subjects as sentences people can read ("Keep the window position when DPI changes"), not raw commit prefixes.

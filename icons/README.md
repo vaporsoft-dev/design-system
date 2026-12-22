@@ -1,0 +1,13 @@
+# Vaporsoft icons v3
+
+484 icons, each in a light and a dark set. Open `index.html` to browse them by section, search by name and switch between the light and dark sets.
+
+| Folder | What | Files |
+| --- | --- | --- |
+| `glyphs/current/` | 293 glyphs in 16 categories, `currentColor`, 24 px (stroke 1.5) and `-16` (stroke 2) | for code: they take the text colour |
+| `glyphs/light/`, `glyphs/dark/` | the same glyphs in ink `#07080b` and paper `#f2ede6` | for design tools |
+| `files/light/`, `files/dark/` | 135 file types in nine families: 64 master, `-32` and `-16` | |
+| `folders/`, `places/` | 18 folders, 14 places and drives | light and dark |
+| `apps/` | 8 products on macOS, Windows and Linux plates, plus `-16` | light and dark |
+
+The drawing rules are in `ICONS.md`.

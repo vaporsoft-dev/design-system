@@ -1,0 +1,12 @@
+<!-- @dsCard group="Code" height=424 subtitle="Title bar, tabs, line numbers, highlight and copy" -->
+<div class="dual one st"><div data-theme=""><div class="ch9"><span class="ch9-k" lang="ja" aria-hidden="true">符</span><span class="ch9-e"><b>11</b>Code<em>/</em>Code blocks</span><i class="pid">VS-CO-01</i><p class="ch9-s">Title bar, tabs, line numbers, highlight and copy</p></div><!--/ch9--><figure class="cw" style="margin:20px">
+<div class="cw-bar"><span class="cw-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="cw-title">Program.cs</span><span class="cw-lang">C#</span><button class="cw-btn" type="button" id="cp"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="4.5" y="4.5" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M9.5 2.5h-7v7" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Copy</button></div>
+<div class="cw-tabs" role="tablist" aria-label="File"><button role="tab" aria-selected="true">Program.cs</button><button role="tab" aria-selected="false" tabindex="-1">Probe.csproj</button></div>
+<pre><code id="code"><span class="l"><span class="k">using</span> <span class="t">Vaporsoft.Akira</span>;</span><span class="l"> </span><span class="l"><span class="k">var</span> collector = <span class="k">new</span> <span class="t">MachineSnapshotCollector</span>(<span class="k">new</span> <span class="t">WmiQueryExecutor</span>());</span><span class="l hl"><span class="k">var</span> snapshot = <span class="k">await</span> collector.<span class="f">CollectAsync</span>();</span><span class="l"><span class="c">// serialize with the AOT-safe JSON context</span></span></code></pre>
+<figcaption class="cw-foot"><span class="ok">✓ 26 snapshot types</span><span>.NET 10</span><span class="r">Line 4 does the work</span></figcaption>
+</figure></div></div>
+<script>
+const b=document.getElementById('cp');
+b.addEventListener('click',async()=>{const txt=[...document.querySelectorAll('#code .l')].map(l=>l.textContent.replace(/\s+$/,'')).join('\n');const t=b.lastChild,o=t.textContent;try{await navigator.clipboard.writeText(txt);t.textContent='Copied';b.classList.add('done')}catch(e){t.textContent='Select to copy'}setTimeout(()=>{t.textContent=o;b.classList.remove('done')},1500)});
+document.querySelectorAll('[role=tab]').forEach(x=>x.addEventListener('click',()=>document.querySelectorAll('[role=tab]').forEach(y=>y.setAttribute('aria-selected',String(y===x)))));
+</script>

@@ -1,0 +1,5 @@
+# CodeInput
+
+Six boxes for a code sent by email or text, centred in their card and split three and three with a short rule, so the code reads the way people say it. Typing moves to the next box; pasting fills them all; the current box shows a carmine caret. A wrong code turns the boxes red and says what to do next; a right one turns them jade and stamps 検 (verified).
+
+Set `autocomplete="one-time-code"` and `inputmode="numeric"`, and keep the message under the boxes, centred, in mono.

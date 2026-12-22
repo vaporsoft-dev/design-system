@@ -1,0 +1,236 @@
+/* Vaporsoft clean-room — generated from tokens.json */
+:root, [data-theme="light"] {
+  --bg: #ffffff; /* Page ground. Snap sections alternate bg and alt. Dark is brand-ink-deep, the same as the dark icon tiles. */
+  --alt: #f5f5f3; /* Alternate band ground: a cool, near-neutral paper. */
+  --panel: #ffffff; /* Cards, panels, code-window bodies sit on this. */
+  --well: #fafaf9; /* Inset wells: inputs, spec-chip values, code gutters. */
+  --ink: #07080b; /* Primary text and the logo glyphs. */
+  --soft: #45464b; /* Secondary text, body copy on bands. */
+  --mute: #6b6d73; /* Captions, spec keys, document ids. */
+  --line: #e7e7e4; /* The 1px hairline. Borders, not shadows. */
+  --line-strong: #d4d4d0; /* Hover borders, dividers inside panels. */
+  --carmine: #a11f31; /* Brand accent: links, the S, rules, keywords. Text-safe on bg. */
+  --carmine-fill: #a11f31; /* Primary button and filled marks. Paper text on top. */
+  --carmine-tint: #f7e9ea; /* Selected rows, active tab ground, highlight wash. */
+  --on-carmine: #ffffff; /* Text on carmine-fill. */
+  --ok: #067647; /* Positive state: stable, passing, online. Jade. */
+  --warn: #b54708; /* Caution state: alpha, beta, deprecated. Signal amber. */
+  --ok-tint: #f0faf5; /* Ground for positive notices. */
+  --warn-tint: #fff8ec; /* Ground for caution notices. */
+  --danger: #c4261b; /* Errors and destructive actions: signal red, never the brand carmine. */
+  --danger-tint: #fff3f1; /* Ground for error notices. */
+  --info: #175cd3; /* Neutral information: cobalt. */
+  --info-tint: #f0f6ff; /* Ground for information notices. */
+  --focus: #a11f31; /* Focus ring. */
+  --overlay: #07080b; /* Scrim behind dialogs, at 48% (light) or 64% (dark). */
+  --diff-add: #ecfaf2; /* Added line ground in diffs. */
+  --diff-del: #fdf0ef; /* Removed line ground in diffs. */
+  --chart-1: #a11f31; /* Chart series 1: carmine. */
+  --chart-2: #175cd3; /* Chart series 2: cobalt. */
+  --chart-3: #079455; /* Chart series 3: jade. */
+  --chart-4: #dc6803; /* Chart series 4: signal amber. */
+  --chart-5: #7a5af8; /* Chart series 5: violet. */
+  --chart-6: #667085; /* Chart series 6: slate. */
+  --code-bg: #fbfbfa; /* Code window body. */
+  --code-bar: #f3f3f1; /* Code window title bar. */
+  --code-ink: #1d1c1a; /* Plain code text. */
+  --code-keyword: #a11f31; /* Keywords and commands. */
+  --code-string: #067647; /* Strings (jade). */
+  --code-type: #175cd3; /* Types, classes, flags (cobalt). */
+  --code-number: #b54708; /* Numbers, versions (amber). */
+  --code-comment: #686b75; /* Comments and prompts. */
+  --code-func: #6941c6; /* Function and method names (violet). */
+  --carmine-50: #e2c6c3; /* Brand ramp and core brand colours, the same in both themes. Use for marks, swatches and illustration, not text. */
+  --carmine-100: #d39ea1; /* Brand ramp and core brand colours, the same in both themes. Use for marks, swatches and illustration, not text. */
+  --carmine-200: #c3777e; /* Brand ramp and core brand colours, the same in both themes. Use for marks, swatches and illustration, not text. */
+  --carmine-300: #b44f5b; /* Brand ramp and core brand colours, the same in both themes. Use for marks, swatches and illustration, not text. */
+  --carmine-400: #a11f31; /* Brand ramp and core brand colours, the same in both themes. Use for marks, swatches and illustration, not text. */
+  --carmine-500: #801c2b; /* Brand ramp and core brand colours, the same in both themes. Use for marks, swatches and illustration, not text. */
+  --carmine-600: #641a26; /* Brand ramp and core brand colours, the same in both themes. Use for marks, swatches and illustration, not text. */
+  --carmine-700: #491822; /* Brand ramp and core brand colours, the same in both themes. Use for marks, swatches and illustration, not text. */
+  --carmine-800: #2d151d; /* Brand ramp and core brand colours, the same in both themes. Use for marks, swatches and illustration, not text. */
+  --brand-ink: #07080b; /* Brand ramp and core brand colours, the same in both themes. Use for marks, swatches and illustration, not text. */
+  --brand-paper: #f2ede6; /* Brand ramp and core brand colours, the same in both themes. Use for marks, swatches and illustration, not text. */
+  --brand-graphite: #121318; /* Brand ramp and core brand colours, the same in both themes. Use for marks, swatches and illustration, not text. */
+  --shadow-none: none; /* No shadow. The default: borders, not shadows. */
+  --shadow-focus: 0 0 0 3px rgba(161,31,49,.28); /* Keyboard focus ring. */
+  --shadow-lift: 0 1px 0 rgba(7,8,11,.04), 0 12px 32px -16px rgba(7,8,11,.18); /* Only for floating menus and toasts. */
+  --brand-ink-deep: #050608; /* Brand ramp and core brand colours, the same in both themes. Use for marks, swatches and illustration, not text. */
+}
+[data-theme="dark"] {
+  --bg: #050608;
+  --alt: #0a0b0e;
+  --panel: #0f1014;
+  --well: #08090c;
+  --ink: #f2ede6;
+  --soft: #b9b3aa;
+  --mute: #8f8b84;
+  --line: #1d1e24;
+  --line-strong: #2c2d35;
+  --carmine: #e5566b;
+  --carmine-fill: #b8283b;
+  --carmine-tint: #1f0f15;
+  --on-carmine: #ffffff;
+  --ok: #47cd89;
+  --warn: #fdb022;
+  --ok-tint: #0a1a12;
+  --warn-tint: #1c1407;
+  --danger: #f97066;
+  --danger-tint: #200d0c;
+  --info: #6cb6ff;
+  --info-tint: #0a1424;
+  --focus: #e5566b;
+  --overlay: #000000;
+  --diff-add: #0b1f14;
+  --diff-del: #2a1116;
+  --chart-1: #e5566b;
+  --chart-2: #6cb6ff;
+  --chart-3: #47cd89;
+  --chart-4: #fdb022;
+  --chart-5: #9b8afb;
+  --chart-6: #98a2b3;
+  --code-bg: #08090c;
+  --code-bar: #111217;
+  --code-ink: #e8e2d8;
+  --code-keyword: #ef6b7d;
+  --code-string: #5fd99b;
+  --code-type: #84c4ff;
+  --code-number: #fdb022;
+  --code-comment: #8a8d96;
+  --code-func: #b692f6;
+  --carmine-50: #e2c6c3;
+  --carmine-100: #d39ea1;
+  --carmine-200: #c3777e;
+  --carmine-300: #b44f5b;
+  --carmine-400: #a11f31;
+  --carmine-500: #801c2b;
+  --carmine-600: #641a26;
+  --carmine-700: #491822;
+  --carmine-800: #2d151d;
+  --brand-ink: #07080b;
+  --brand-paper: #f2ede6;
+  --brand-graphite: #121318;
+}
+:root {
+  --space-0: 0px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-round: 50%; /* radios and status dots only; the system is square, so there is no pill */
+  --font-display: 'Michroma', 'Space Grotesk', system-ui, sans-serif;
+  --font-heading: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-kanji: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+  --text-display-xl: 600 88px/0.95 var(--font-heading);
+  --text-display: 600 64px/1 var(--font-heading);
+  --text-h1: 600 44px/1.05 var(--font-heading);
+  --text-h2: 600 32px/1.1 var(--font-heading);
+  --text-h3: 600 22px/1.25 var(--font-heading);
+  --text-lead: 400 19px/1.55 var(--font-body);
+  --text-body: 400 16px/1.6 var(--font-body);
+  --text-small: 400 14px/1.5 var(--font-body);
+  --text-label: 400 10px/1.2 var(--font-display);
+  --text-mono: 400 13px/1.55 var(--font-mono);
+  --text-mono-sm: 500 11px/1.4 var(--font-mono);
+  --text-kanji: 700 28px/1 var(--font-kanji);
+}
+.display-xl {
+  font-family: var(--font-heading);
+  font-size: 88px;
+  line-height: 0.95;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.display {
+  font-family: var(--font-heading);
+  font-size: 64px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.h1 {
+  font-family: var(--font-heading);
+  font-size: 44px;
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.h2 {
+  font-family: var(--font-heading);
+  font-size: 32px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.h3 {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.lead {
+  font-family: var(--font-body);
+  font-size: 19px;
+  line-height: 1.55;
+  font-weight: 400;
+  letter-spacing: 0em;
+}
+.body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 400;
+  letter-spacing: 0em;
+}
+.small {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0em;
+}
+.label {
+  font-family: var(--font-display);
+  font-size: 10px;
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+}
+.mono {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.55;
+  font-weight: 400;
+  letter-spacing: 0em;
+}
+.mono-sm {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.kanji {
+  font-family: var(--font-kanji);
+  font-size: 28px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: 0em;
+}

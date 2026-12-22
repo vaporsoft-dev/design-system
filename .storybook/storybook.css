@@ -1,0 +1,11 @@
+/* Storybook frame only: the page ground follows the chosen theme. */
+html, body { background: var(--bg); color: var(--ink); }
+.vs-story { min-width: 0; }
+.vs-both { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--line); }
+.vs-both > [data-theme] { background: var(--bg); color: var(--ink); padding: 24px; min-width: 0; overflow-x: auto; }
+.vs-both > [data-theme] + [data-theme] { border-left: 1px solid var(--line); }
+.vs-both .vs-tag { font: 500 11px/1 "JetBrains Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); margin-bottom: 16px; display: block; }
+@media (max-width: 900px) { .vs-both { grid-template-columns: 1fr; } .vs-both > [data-theme] + [data-theme] { border-left: 0; border-top: 1px solid var(--line); } }
+.vs-frame { background: var(--bg); color: var(--ink); padding: 24px; border: 1px solid var(--line); }
+/* Keep the component CSS's table rules off the written guides on Docs pages. */
+.sbdocs-content .sbdocs table:not(.vs-story table) tr, .sbdocs-content .sbdocs table:not(.vs-story table) td, .sbdocs-content .sbdocs table:not(.vs-story table) th { background: transparent; color: inherit; }
