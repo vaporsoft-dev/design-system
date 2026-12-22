@@ -21,11 +21,13 @@ iframe{position:absolute;left:-10000px;top:0;width:1280px;height:800px;border:0}
 <h2>Differences</h2><table id="diffs"><tr><th>Component</th><th>Theme</th><th>Build</th><th>Element</th><th>Property</th><th>Full</th><th>Other</th></tr></table>
 <script type="module">
 const base = new URL('.', location.href).href;
+// A fresh query on every file, so the check never reads a cached copy from an earlier deploy.
+const fresh = `?t=${Date.now()}`;
 const [snippets, parts, version] = await Promise.all(
-  ['check-snippets.json', 'css/parts/index.json', 'version.json'].map((f) => fetch(base + f).then((r) => r.json())));
+  ['check-snippets.json', 'css/parts/index.json', 'version.json'].map((f) => fetch(base + f + fresh).then((r) => r.json())));
 const order = Object.keys(parts.parts);
 const need = (name, acc = new Set()) => { for (const n of parts.parts[name].needs) if (!acc.has(n)) { acc.add(n); need(n, acc); } acc.add(name); return acc; };
-const links = (files) => files.map((f) => `<link rel="stylesheet" href="${base}${f}">`).join('');
+const links = (files) => files.map((f) => `<link rel="stylesheet" href="${base}${f}${fresh}">`).join('');
 const FREEZE = '<style>*,*::before,*::after{transition:none!important;caret-color:transparent!important}</style>';
 
 function frame(html, theme, files) {
@@ -94,7 +96,7 @@ for (const key of ['tokens', 'css', 'full', 'js']) {
   const local = base + url.slice(version.base.length + 1);
   let res;
   try {
-    const [a, b] = await Promise.all([fetch(url).then((r) => (r.ok ? r.text() : Promise.reject(r.status))), fetch(local).then((r) => r.text())]);
+    const [a, b] = await Promise.all([fetch(url).then((r) => (r.ok ? r.text() : Promise.reject(r.status))), fetch(local + fresh).then((r) => r.text())]);
     res = a === b ? 'same bytes' : `differs (${a.length} vs ${b.length})`;
   } catch (e) { res = `failed: ${e}`; }
   if (res !== 'same bytes') pinBad++;
