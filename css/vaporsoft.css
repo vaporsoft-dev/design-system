@@ -591,6 +591,7 @@ p.legend span{display:flex;align-items:center;gap:8px}
 .cbx{border-radius:var(--radius-sm)}.rdo{border-radius:50%}
 .cbx.on,.cbx.mid{background:var(--carmine-fill);border-color:var(--carmine-fill)}
 .cbx.mid::after{content:"";width:8px;height:2px;background:var(--on-carmine)}
+.cbx>.i{margin:-1.5px}
 .rdo.on{border-color:var(--carmine-fill)}.rdo.on::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--carmine-fill)}
 .ch.dis{opacity:.45;cursor:not-allowed}
 .ch.is-focus .cbx,.ch.is-focus .rdo,.ch.is-focus .swi{outline:2px solid var(--focus);outline-offset:2px}
@@ -841,7 +842,7 @@ p.legend span{display:flex;align-items:center;gap:8px}
 .dlg-b{padding:8px 24px 16px;font-size:14px;color:var(--soft);display:grid;gap:12px}
 .dlg-f{display:flex;gap:12px;justify-content:flex-end;padding:12px 16px;border-top:1px solid var(--line);background:var(--well)}
 .dlg.dz .dlg-h .i{color:var(--danger)}
-.drw{width:100%;display:grid;grid-template-columns:1fr 300px;height:250px;border:1px solid var(--line-strong);overflow:hidden}
+.drw{width:100%;display:grid;grid-template-columns:1fr min(300px,85%);height:250px;border:1px solid var(--line-strong);overflow:hidden}
 .drw .bk{background:color-mix(in srgb,var(--overlay) 40%,var(--alt))}
 .drw .pn{background:var(--panel);border-left:1px solid var(--line-strong);display:flex;flex-direction:column;box-shadow:var(--shadow-lift)}
 .drw .pn .pa-b{flex:1}
@@ -985,7 +986,7 @@ p.legend span{display:flex;align-items:center;gap:8px}
 .cap b{color:var(--carmine);font-weight:500;margin-right:8px}
 .spc{display:grid;gap:8px;align-content:start;justify-items:start;min-width:0}
 .spc>.cap{padding-bottom:4px;border-bottom:1px dashed var(--line);justify-self:stretch}
-.sgrid{width:100%;display:grid;gap:24px 24px;grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
+.sgrid{width:100%;display:grid;gap:24px 24px;grid-template-columns:repeat(auto-fill,minmax(max(160px,(100% - (var(--n,3) - 1) * 24px) / var(--n,3)),1fr))}
 .sgrid.n2{--n:2}.sgrid.n4{--n:4}.sgrid.n5{--n:5}
 
 /* ---------- One control scale: 24 / 32 / 40 / 48 ---------- */
@@ -1001,8 +1002,8 @@ p.legend span{display:flex;align-items:center;gap:8px}
 .iw{min-height:40px;transition:border-color var(--dur-quick) var(--ease-out),box-shadow var(--dur-quick) var(--ease-out)}
 .iw>.i{margin-left:12px}
 .iw input{height:38px;font-size:14px;padding:0 12px}
-.iw.sm{min-height:32px}.iw.sm input{height:30px;font-size:13px;padding:0 8px}.iw.sm>.i{margin-left:8px}
-.iw.tall{min-height:48px}.iw.tall input{height:46px;font-size:16px}.iw.tall>.i{margin-left:16px}
+.iw.sm{min-height:32px}.iw.sm input{font-size:13px;padding:0 8px}.iw.sm>.i{margin-left:8px}
+.iw.tall{min-height:48px}.iw.tall input{font-size:16px}.iw.tall>.i{margin-left:16px}
 .iw:hover,.iw.is-hover{border-color:var(--soft)}
 .iw input:focus{outline:none}
 .iw:focus-within,.iw.is-focus{border-color:var(--carmine);box-shadow:0 0 0 1px var(--carmine)}
@@ -1039,6 +1040,8 @@ p.legend span{display:flex;align-items:center;gap:8px}
 /* One focus language: a 2px carmine line, 2px out, on everything you can reach with Tab */
 :focus-visible,.is-focus{outline:2px solid var(--focus);outline-offset:2px}
 .iw.is-focus{outline:0}
+/* In a strip that clips or scrolls its buttons, the same line sits just inside, where the strip can't cut it off */
+.tabs button:focus-visible,.tabs button.is-focus,.num button:focus-visible,.num button.is-focus,.famt button:focus-visible,.famt button.is-focus,.cw-tabs button:focus-visible,.cw-tabs button.is-focus,.cmd .cw-btn:focus-visible,.cmd .cw-btn.is-focus{outline-offset:-2px}
 
 /* ---------- Hanko seals: the clean-room's one warm gesture ---------- */
 .seal{--s:40px;width:var(--s);height:var(--s);flex:none;display:inline-grid;place-items:center;color:var(--carmine);
@@ -1728,7 +1731,7 @@ p.legend span{display:flex;align-items:center;gap:8px}
 .ck-lg em{font-style:normal;color:var(--soft)}
 .spc:has(>.rw>div>.ckc){justify-items:stretch}.spc>.rw:has(>div>.ckc){width:100%}.spc>.rw>.ckc{flex:1 1 100%}
 /* --- MotionKit --- */
-.mk-cnt{display:inline-flex;align-items:flex-start;font:500 32px/32px var(--font-mono);color:var(--ink);height:32px;overflow:hidden}
+.mk-cnt{display:inline-flex;align-items:flex-start;font:500 32px/32px var(--font-mono);color:var(--ink);height:32px;overflow:visible clip}
 .mk-dg{display:flex;flex-direction:column;animation:mk-roll 4s steps(1) infinite}
 .mk-dg i{font-style:normal;height:32px}
 .mk-dg.b{animation:mk-roll2 4s steps(1) infinite}
@@ -2196,7 +2199,8 @@ p.legend span{display:flex;align-items:center;gap:8px}
 .as5-sq{position:absolute;right:10px;top:10px;width:8px;height:8px;background:var(--carmine)}
 .as5-wm{font:600 7px var(--font-mono);letter-spacing:.2em;color:var(--ink)}
 .as5-lg{display:inline-flex;align-items:center;gap:4px;font:600 10px var(--font-display,var(--font-heading));letter-spacing:.18em;color:var(--ink)}
-.as5-lg .mk{width:14px;height:14px;display:grid;place-items:center;background:var(--ink);color:var(--bg);font:700 10px var(--font-kanji)}
+.as7-f .as5-a{container-type:inline-size}.as7-f .as5-lg{font-size:min(10px,6.8cqi)}
+.as5-lg .mk{width:1.4em;height:1.4em;display:grid;place-items:center;background:var(--ink);color:var(--bg);font:700 1em var(--font-kanji)}
 .as5-ics{display:grid;grid-template-columns:repeat(3,16px);gap:8px;color:var(--ink)}.as5-ics i{display:grid;place-items:center}.as5-ics .i{width:14px;height:14px}
 .as5-ics i:nth-child(5){color:var(--carmine)}
 .as5-id{position:absolute;left:8px;top:8px;font:500 10px var(--font-mono);letter-spacing:.14em;color:var(--carmine);background:var(--panel);padding:1px 4px;box-shadow:inset 0 0 0 1px var(--line)}
@@ -2638,6 +2642,7 @@ p.legend span{display:flex;align-items:center;gap:8px}
 .as7-v{height:20px;padding:0 8px;display:inline-grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line);font:11px var(--font-mono);color:var(--ink);flex:none}
 .as7-more{height:20px;padding:0 8px;display:inline-grid;place-items:center;background:var(--ink);color:var(--bg);font:600 10px var(--font-mono);flex:none}
 .as7-m .ftx{flex:none}
+.as7-m dd .ftx2{flex:0 1 auto;min-width:0;overflow:hidden}.as7-m dd .ftx2>span{overflow:hidden;text-overflow:ellipsis}
 .as7-ft{display:flex;align-items:center;gap:4px;padding:12px 16px 16px;margin-top:auto}
 .as7-ft .btn.p{flex:1}
 .spc>.rw:has(>.as7-w),.rw:has(>.as7-w){width:100%}

@@ -46,16 +46,21 @@ const PARALLEL = 4;
 const results = { issues: [], allowed: [], runs: 0, errors: [] };
 const runLabel = (r) => [r.theme, r.view, `${r.width}px`, r.zoom && r.zoom !== 1 ? `zoom ${Math.round(r.zoom * 100)}%` : ''].filter(Boolean).join(' ');
 
-function allowedBy(where, issue) {
-  return allow.find((a) => (a.where === where || where.startsWith(`${a.where} `) || a.where === '*')
+// scripts/clip-allow.json lists what is cut off on purpose: the component,
+// an optional kind and a piece of the element's or clipping box's path, an
+// optional widest page width it applies to, and why.
+function allowedBy(name, run, issue) {
+  return allow.find((a) => (a.where === name || a.where === '*')
     && (!a.kind || a.kind === issue.kind)
+    && (!a.maxWidth || run.width <= a.maxWidth)
     && (!a.path || issue.path.includes(a.path) || (issue.clipperPath || '').includes(a.path)));
 }
-function record(where, run, list) {
+function record(name, run, list, title = name) {
   results.runs++;
+  const where = title === name ? name : `${title} (${name})`;
   for (const i of list) {
     const row = { where, run: runLabel(run), kind: i.kind, side: i.side || i.axis || '', px: i.px, units: i.units, path: i.path, clipper: i.clipperPath, text: i.text || i.note || '', facts: i.facts };
-    const a = allowedBy(where, i);
+    const a = allowedBy(name, run, i);
     if (a) results.allowed.push({ ...row, why: a.why }); else results.issues.push(row);
   }
 }
@@ -96,9 +101,11 @@ async function story(entry, run) {
     const d = f.contentDocument;
     for (let i = 0; i < 100 && !d.querySelector('.vsv-stage .vs-story, .vsv-stage > *'); i++) await new Promise((r) => setTimeout(r, 100));
     await settle(d);
-    record(entry.title, run, await findClipping(d));
+    record(componentOf(entry), run, await findClipping(d), entry.title);
   } finally { f.remove(); }
 }
+// A component page's story file is named after its component folder.
+const componentOf = (entry) => (entry.importPath.match(/generated\/(\w+)\.stories/) || [, entry.title])[1];
 
 async function docs(entry, run) {
   const f = await load(run.width, 900, (f) => { f.src = `${base}iframe.html?id=${entry.id}&viewMode=docs`; });
@@ -115,7 +122,7 @@ async function docs(entry, run) {
 const jobs = [], storyJobs = [];
 const entries = Object.values(index.entries);
 if (!only || only === 'components') for (const name of Object.keys(previews)) if (!names || names.has(name)) for (const run of COMPONENT_RUNS) jobs.push(() => component(name, run));
-if (!only || only === 'stories') for (const e of entries.filter((e) => e.type === 'story')) if (!names || names.has(e.title.split('/').pop())) for (const run of STORY_RUNS) storyJobs.push(() => story(e, run));
+if (!only || only === 'stories') for (const e of entries.filter((e) => e.type === 'story')) if (!names || names.has(componentOf(e))) for (const run of STORY_RUNS) storyJobs.push(() => story(e, run));
 if (!only || only === 'docs') for (const e of entries.filter((e) => e.type === 'docs')) if (!names || names.has(e.title.split('/').pop())) for (const run of DOCS_RUNS) jobs.push(() => docs(e, run));
 
 const started = performance.now();

@@ -1,1 +1,6 @@
-[]
+[
+  { "where": "MotionKit", "path": "span.mk-type", "why": "Typewriter demo: the box reveals the line as it types, so the rest is hidden until then." },
+  { "where": "MotionKit", "path": "span.mk-tick", "why": "Ticker demo: the line scrolls through a window, so most of it is outside at any moment." },
+  { "where": "BrandBanners", "kind": "svg", "path": "svg.bn8 > text", "why": "The large outlined kanji bleeds off the banner edge by design." },
+  { "where": "Drawer", "kind": "shadow", "path": "div.drw", "why": "The frame stands for the screen and the drawer runs its full height, so its shadow stops at the frame as it would at a screen edge." }
+]

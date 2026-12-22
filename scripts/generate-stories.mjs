@@ -134,7 +134,7 @@ writeFileSync(join(root, 'build/site/checks.html'), readFileSync(join(root, 'scr
 // The clipping check page (npm run check:clip) and the previews it renders.
 const previews = Object.fromEntries(index.map((c) => [c.name, clean(readFileSync(join(root, c.preview), 'utf8'))]));
 writeFileSync(join(root, 'build/site/clip-previews.json'), JSON.stringify(previews) + '\n');
-for (const f of ['clipcheck.html', 'clip-detect.js', 'clip-allow.json']) writeFileSync(join(root, 'build/site', f), readFileSync(join(root, 'scripts', f), 'utf8'));
+for (const f of ['clipcheck.html', 'clip-detect.js', 'svg-bounds.mjs', 'clip-allow.json']) writeFileSync(join(root, 'build/site', f), readFileSync(join(root, 'scripts', f), 'utf8'));
 console.log(`Version: ${v.short}.`);
 
 // Stylesheets: full, minified and one part per component with a snippet.

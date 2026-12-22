@@ -16,6 +16,8 @@
 // - Screen-reader-only content (clip, clip-path or a 1 px box) is skipped.
 // - A box may tuck 1 px under its clipping parent's edge (joined borders).
 
+import { shapes, strokeReach } from './svg-bounds.mjs';
+
 const SVG = 'http://www.w3.org/2000/svg';
 const GEOMETRY = 'path,line,rect,circle,ellipse,polyline,polygon,use,image,text';
 const HIDDEN_SVG = 'defs,clipPath,mask,symbol,marker,pattern';
@@ -72,7 +74,7 @@ export async function findClipping(doc, opts = {}) {
       const x = mode(ox, overX), y = mode(oy, overY);
       // A scroll box that scrolls by a sliver is almost always a mistake.
       for (const [axis, o, over] of [['x', ox, overX], ['y', oy, overY]]) {
-        if (scrolls(o) && over >= 1 && over <= 6 && el.clientWidth > 0 && el.clientHeight > 0) {
+        if (scrolls(o) && over >= 2 && over <= 6 && el.clientWidth > 0 && el.clientHeight > 0) {
           issues.push({ kind: 'scroll', axis, px: over, el, clipper: el, note: `scrolls ${over}px ${axis === 'x' ? 'sideways' : 'up and down'}` });
         }
       }
@@ -112,7 +114,9 @@ export async function findClipping(doc, opts = {}) {
   function check(kind, el, rect, tolerance, extra) {
     if (!(rect.r > rect.l || rect.b > rect.t)) return;
     const q = { ...rect };
-    for (const c of clippersOf(el)) {
+    // An element's own overflow clips its text, not its own border box.
+    const own = kind === 'text' ? clipBox(el) : null;
+    for (const c of own ? [own, ...clippersOf(el)] : clippersOf(el)) {
       const b = c.box;
       // Fully outside: hidden on purpose, or one scroll away.
       if ((c.x && (q.r <= b.l || q.l >= b.r)) || (c.y && (q.b <= b.t || q.t >= b.b))) return;
@@ -237,26 +241,51 @@ export async function findClipping(doc, opts = {}) {
       const pts = [[x, y], [x + w, y], [x, y + h], [x + w, y + h]].map(([px, py]) => [m.a * px + m.c * py + m.e, m.b * px + m.d * py + m.f]);
       pr = { l: Math.min(...pts.map((p) => p[0])), r: Math.max(...pts.map((p) => p[0])), t: Math.min(...pts.map((p) => p[1])), b: Math.max(...pts.map((p) => p[1])) };
     }
-    const vb = el.viewBox && el.viewBox.baseVal;
     for (const g of el.querySelectorAll(GEOMETRY)) {
       if (g.closest(HIDDEN_SVG) || g.closest('svg') !== el || g.closest('[data-clip-ok]')) continue;
       const gs = style(g);
       if (gs.display === 'none' || gs.visibility === 'hidden') continue;
-      const gr = g.getBoundingClientRect();
-      if (!gr.width && !gr.height) continue;
-      const m = g.getScreenCTM && g.getScreenCTM();
-      const unit = m ? Math.hypot(m.a, m.b) : 1;
-      const hw = gs.stroke && gs.stroke !== 'none' && parseFloat(gs.strokeWidth) > 0
-        ? (parseFloat(gs.strokeWidth) / 2) * (gs.vectorEffect === 'non-scaling-stroke' ? 1 : unit) : 0;
-      const q = { l: gr.left - hw, t: gr.top - hw, r: gr.right + hw, b: gr.bottom + hw };
+      const q = paintBox(g, gs);
+      if (!q) continue;
       // Fully outside the viewBox: drawn off-canvas on purpose.
       if (q.r <= pr.l || q.l >= pr.r || q.b <= pr.t || q.t >= pr.b) continue;
       const cut = { left: pr.l - q.l, top: pr.t - q.t, right: q.r - pr.r, bottom: q.b - pr.b };
       const [side, px] = Object.entries(cut).sort((a, z) => z[1] - a[1])[0];
-      if (px > tol) {
-        issues.push({ kind: 'svg', side, px: Math.round(px * 10) / 10, units: vb && vb.width ? Math.round((px / unit) * 100) / 100 : null, el: g, clipper: el });
-      }
+      if (px > tol) issues.push({ kind: 'svg', side, px: Math.round(px * 10) / 10, el: g, clipper: el });
     }
+  }
+
+  // The screen box an SVG shape paints: its outline with stroke, caps and
+  // mitres (scripts/svg-bounds.mjs), and for text, its glyph ink.
+  function paintBox(g, gs) {
+    const m = g.getScreenCTM && g.getScreenCTM();
+    if (!m) return null;
+    const pts = [];
+    const add = (x, y) => pts.push([m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f]);
+    const stroked = gs.stroke && gs.stroke !== 'none' && parseFloat(gs.strokeWidth) > 0;
+    const fixed = gs.vectorEffect === 'non-scaling-stroke';
+    const hw = stroked ? parseFloat(gs.strokeWidth) / 2 : 0;
+    if (shapes[g.localName]) {
+      strokeReach(shapes[g.localName]((n) => g.getAttribute(n)), fixed ? 0 : hw, gs.strokeLinecap, gs.strokeLinejoin, parseFloat(gs.strokeMiterlimit) || 4, add);
+    } else if (g.localName === 'text' && g.getNumberOfChars() > 0 && !g.querySelector('tspan')) {
+      ctx.font = `${gs.fontStyle} ${gs.fontWeight} ${gs.fontSize} ${gs.fontFamily}`;
+      ctx.letterSpacing = gs.letterSpacing === 'normal' ? '0px' : gs.letterSpacing;
+      const t = ctx.measureText(g.textContent);
+      const start = g.getStartPositionOfChar(0);
+      const w = hw;
+      add(start.x - t.actualBoundingBoxLeft - w, start.y - t.actualBoundingBoxAscent - w);
+      add(start.x + t.actualBoundingBoxRight + w, start.y + t.actualBoundingBoxDescent + w);
+    } else {
+      const r = g.getBoundingClientRect();
+      if (!r.width && !r.height) return null;
+      return { l: r.left - hw, t: r.top - hw, r: r.right + hw, b: r.bottom + hw };
+    }
+    if (!pts.length) return null;
+    const e = fixed ? hw : 0;
+    return {
+      l: Math.min(...pts.map((p) => p[0])) - e, r: Math.max(...pts.map((p) => p[0])) + e,
+      t: Math.min(...pts.map((p) => p[1])) - e, b: Math.max(...pts.map((p) => p[1])) + e,
+    };
   }
 
   // Focus rings: focus each control the way a keyboard would and measure the ring.

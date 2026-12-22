@@ -1,9 +1,10 @@
 // How far an SVG's drawing reaches, stroke, caps and mitred joins included,
 // measured against the viewBox of the <svg> that holds it. An <svg> clips what
 // it draws to its viewBox, so anything past it is cut off on screen.
-// Used by scripts/check.mjs for every file in icons/. Plain string parsing, no
-// dependencies; covers the elements the icon set uses (path, rect, circle,
-// ellipse, line, polyline, polygon, nested svg). Text is not measured.
+// Used by scripts/check.mjs for every file in icons/, and by
+// scripts/clip-detect.js in the browser for inline SVG. Plain string parsing,
+// no dependencies; covers path, rect, circle, ellipse, line, polyline,
+// polygon and nested svg. Text is not measured here.
 
 const num = /-?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/gi;
 const attr = (tag, name) => {
@@ -78,7 +79,7 @@ function flatten(d) {
 
 // Every point the stroke can paint: the line's two edges, square or round caps
 // at open ends, and the tip of each mitre that stays under the mitre limit.
-function strokeReach(subs, hw, cap, join, limit, add) {
+export function strokeReach(subs, hw, cap, join, limit, add) {
   for (const { pts, closed } of subs) {
     for (const p of pts) add(p.x, p.y);
     if (!hw) continue;
@@ -113,14 +114,15 @@ function strokeReach(subs, hw, cap, join, limit, add) {
   }
 }
 
-const shapes = {
-  path: (t) => flatten(attr(t, 'd') || ''),
-  rect: (t) => { const x = +(attr(t, 'x') || 0), y = +(attr(t, 'y') || 0), w = +(attr(t, 'width') || 0), h = +(attr(t, 'height') || 0); return [{ pts: [{ x, y }, { x: x + w, y }, { x: x + w, y: y + h }, { x, y: y + h }], closed: true }]; },
-  line: (t) => [{ pts: [{ x: +(attr(t, 'x1') || 0), y: +(attr(t, 'y1') || 0) }, { x: +(attr(t, 'x2') || 0), y: +(attr(t, 'y2') || 0) }], closed: false }],
-  polyline: (t) => { const v = (attr(t, 'points') || '').match(num).map(Number); const pts = []; for (let k = 0; k + 1 < v.length; k += 2) pts.push({ x: v[k], y: v[k + 1] }); return [{ pts, closed: false }]; },
-  polygon: (t) => { const s = shapes.polyline(t); s[0].closed = true; return s; },
-  circle: (t) => ellipse(+(attr(t, 'cx') || 0), +(attr(t, 'cy') || 0), +(attr(t, 'r') || 0), +(attr(t, 'r') || 0)),
-  ellipse: (t) => ellipse(+(attr(t, 'cx') || 0), +(attr(t, 'cy') || 0), +(attr(t, 'rx') || 0), +(attr(t, 'ry') || 0)),
+// Each shape as subpaths of points; a(name) reads one of its attributes.
+export const shapes = {
+  path: (a) => flatten(a('d') || ''),
+  rect: (a) => { const x = +(a('x') || 0), y = +(a('y') || 0), w = +(a('width') || 0), h = +(a('height') || 0); return [{ pts: [{ x, y }, { x: x + w, y }, { x: x + w, y: y + h }, { x, y: y + h }], closed: true }]; },
+  line: (a) => [{ pts: [{ x: +(a('x1') || 0), y: +(a('y1') || 0) }, { x: +(a('x2') || 0), y: +(a('y2') || 0) }], closed: false }],
+  polyline: (a) => { const v = ((a('points') || '').match(num) || []).map(Number); const pts = []; for (let k = 0; k + 1 < v.length; k += 2) pts.push({ x: v[k], y: v[k + 1] }); return [{ pts, closed: false }]; },
+  polygon: (a) => { const s = shapes.polyline(a); s[0].closed = true; return s; },
+  circle: (a) => ellipse(+(a('cx') || 0), +(a('cy') || 0), +(a('r') || 0), +(a('r') || 0)),
+  ellipse: (a) => ellipse(+(a('cx') || 0), +(a('cy') || 0), +(a('rx') || 0), +(a('ry') || 0)),
 };
 function ellipse(cx, cy, rx, ry) {
   const pts = []; for (let k = 0; k < 64; k++) { const a = (k / 64) * 2 * Math.PI; pts.push({ x: cx + rx * Math.cos(a), y: cy + ry * Math.sin(a), smooth: true }); }
@@ -161,7 +163,7 @@ export function svgBounds(text) {
     const st = inherit(tag, groups.at(-1) || base);
     const vp = stack.at(-1);
     const hw = st.stroke && st.stroke !== 'none' ? st.width / 2 : 0;
-    strokeReach(shapes[lname](tag), hw, st.cap, st.join, st.limit, (x, y) => {
+    strokeReach(shapes[lname]((n) => attr(tag, n)), hw, st.cap, st.join, st.limit, (x, y) => {
       vp.minX = Math.min(vp.minX, x); vp.minY = Math.min(vp.minY, y); vp.maxX = Math.max(vp.maxX, x); vp.maxY = Math.max(vp.maxY, y);
     });
   }
