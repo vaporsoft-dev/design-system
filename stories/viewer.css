@@ -46,10 +46,10 @@
 .vsv-codehead .vsv-btn { height: 28px; padding: 0 10px; background: transparent; color: var(--code-ink, var(--ink)); border-color: color-mix(in srgb, var(--code-ink, var(--ink)) 30%, transparent); }
 .vsv-code pre { flex: 1; margin: 0; padding: 16px 20px 40px; overflow: auto; font: 400 13px/1.6 var(--font-mono); tab-size: 2; white-space: pre; }
 .vsv-code[data-wrap="true"] pre { white-space: pre-wrap; word-break: break-all; }
-.vsv-code .t { color: var(--code-keyword, var(--carmine)); }
-.vsv-code .a { color: var(--code-func, var(--ink)); }
-.vsv-code .s { color: var(--code-string, var(--soft)); }
-.vsv-code .p, .vsv-code .c { color: var(--code-comment, var(--mute)); }
+.vsv-code pre .t { color: var(--code-keyword, var(--carmine)); }
+.vsv-code pre .a { color: var(--code-func, var(--ink)); }
+.vsv-code pre .s { color: var(--code-string, var(--soft)); }
+.vsv-code pre .p, .vsv-code pre .c { color: var(--code-comment, var(--mute)); }
 
 .vsv-notes { padding: 32px 40px 64px; }
 .vsv-notes-in { max-width: 82ch; font-size: 15px; line-height: 1.65; }
