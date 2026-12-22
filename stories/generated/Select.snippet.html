@@ -1,7 +1,10 @@
 <div class="fld">
-  <span class="f-l">Label</span>
-  <span class="iw sel"><span>Option one</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg></span>
-  <div class="lb" role="listbox" aria-label="Label">
+  <span class="f-l" id="select-label">Label</span>
+  <button class="iw sel" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="select-label select-value">
+    <span id="select-value">Option one</span>
+    <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>
+  </button>
+  <div class="lb" role="listbox" aria-labelledby="select-label" hidden>
     <div class="opt" role="option" aria-selected="true">Option one</div>
     <div class="opt" role="option" aria-selected="false">Option two</div>
     <div class="opt" role="option" aria-selected="false">Option three</div>

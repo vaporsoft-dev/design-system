@@ -3,7 +3,8 @@
  * segmented groups, tabs, checkboxes, radios, switches, chips, options,
  * accordions, steppers, removable chips, dismissable messages, copy
  * buttons, sliders, the compare slider, scroll rails, the date picker,
- * the pager and window chrome. Event delegation on the document, so it
+ * the pager, window chrome, the theme switch, selects, code inputs and
+ * tag inputs. Event delegation on the document, so it
  * works for markup added later. No dependencies. Load once:
  *   <script src="js/vaporsoft.js" defer></script>
  */
@@ -11,6 +12,7 @@
   if (window.__vaporsoftBehaviour) return;
   window.__vaporsoftBehaviour = true;
   var doc = document;
+  var X = '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg>';
   var CHECK = '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M5 12L10 17L19 7"/></svg>';
 
   function closest(t, sel) { return t && t.closest ? t.closest(sel) : null; }
@@ -30,8 +32,95 @@
     el.__t = setTimeout(function () { el.innerHTML = keep; if (!had) el.classList.remove(cls); }, ms || 1600);
   }
 
+
+  // ---- Theme switch -------------------------------------------------------
+  // [data-theme-switch] on a group of buttons with value="light", "dark" or
+  // "system", or on one button that cycles through them. It sets data-theme
+  // on the nearest element that has one (normally <html>), remembers the
+  // page's choice, and follows the device while System is picked.
+  var THEMES = ['light', 'dark', 'system'];
+  var prefersDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function themeRoot(el) { return (el.parentElement && el.parentElement.closest('[data-theme]')) || doc.documentElement; }
+  function syncThemeSwitches(root, choice) {
+    root.querySelectorAll('[data-theme-switch]').forEach(function (sw) {
+      if (themeRoot(sw) !== root) return;
+      if (sw.matches('button')) { sw.setAttribute('aria-label', 'Theme: ' + choice + '. Switch theme'); return; }
+      sw.querySelectorAll('button[value]').forEach(function (b) { var on = b.value === choice; b.setAttribute('aria-pressed', on); b.classList.toggle('on', on); });
+    });
+  }
+  function applyTheme(root, choice) {
+    root.setAttribute('data-theme-choice', choice);
+    root.setAttribute('data-theme', choice === 'system' ? (prefersDark && prefersDark.matches ? 'dark' : 'light') : choice);
+    syncThemeSwitches(root, choice);
+    if (root === doc.documentElement) { try { localStorage.setItem('vs-theme', choice); } catch (e) { /* private mode */ } }
+  }
+  if (prefersDark && prefersDark.addEventListener) prefersDark.addEventListener('change', function () {
+    doc.querySelectorAll('[data-theme-choice=system]').forEach(function (r) { applyTheme(r, 'system'); });
+  });
+  function initTheme() {
+    var root = doc.documentElement, sw = Array.prototype.find.call(doc.querySelectorAll('[data-theme-switch]'), function (s) { return themeRoot(s) === root; });
+    if (!sw) return;
+    var saved; try { saved = localStorage.getItem('vs-theme'); } catch (e) { /* private mode */ }
+    var pressed = sw.querySelector('button[value][aria-pressed=true]');
+    if (THEMES.indexOf(saved) >= 0) applyTheme(root, saved);
+    else if (pressed) applyTheme(root, pressed.value);
+    else syncThemeSwitches(root, root.getAttribute('data-theme') || 'light');
+  }
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', initTheme); else initTheme();
+
+  // ---- Select ---------------------------------------------------------------
+  // A .sel button with aria-haspopup="listbox" opens the listbox right after it.
+  function selList(b) { var n = b && b.nextElementSibling; return n && n.matches('[role=listbox]') ? n : null; }
+  function selOptions(lb) { return Array.prototype.slice.call(lb.querySelectorAll('[role=option]:not([aria-disabled=true])')); }
+  function selOpen(b, open, focusOption) {
+    var lb = selList(b); if (!lb) return;
+    b.setAttribute('aria-expanded', open); lb.hidden = !open;
+    if (!open) return;
+    selOptions(lb).forEach(function (o) { if (!o.hasAttribute('tabindex')) o.tabIndex = -1; });
+    if (focusOption) { var o = lb.querySelector('[role=option][aria-selected=true]') || selOptions(lb)[0]; if (o) o.focus(); }
+  }
+  function selPick(o) {
+    var lb = closest(o, '[role=listbox]'), b = lb.previousElementSibling;
+    lb.querySelectorAll('[role=option]').forEach(function (x) { var on = x === o; x.setAttribute('aria-selected', on); x.classList.toggle('on', on); x.classList.toggle('hi', on); });
+    var v = b.querySelector('span'); if (v) v.textContent = o.textContent.trim();
+    selOpen(b, false); b.focus();
+  }
+
+  // ---- Code input -------------------------------------------------------------
+  // A real input over the boxes (.otp>input) holds the code; the boxes show it.
+  function otpPaint(inp) {
+    var cells = closest(inp, '.otp').querySelectorAll('span'), v = inp.value, focused = doc.activeElement === inp;
+    cells.forEach(function (c, i) { c.textContent = v.charAt(i); c.classList.toggle('on', focused && i === v.length); });
+  }
+
+  // ---- Tag input --------------------------------------------------------------
+  function addTag(inp, text) {
+    var box = inp.parentElement, chips = box.querySelectorAll('.chip');
+    if (!text || Array.prototype.some.call(chips, function (c) { return c.firstChild && c.firstChild.textContent.trim().toLowerCase() === text.toLowerCase(); })) return;
+    var chip = doc.createElement('span'), b = doc.createElement('button'), svg = box.querySelector('.chip button svg');
+    chip.className = 'chip'; chip.append(text);
+    b.type = 'button'; b.setAttribute('aria-label', 'Remove ' + text); b.innerHTML = svg ? svg.outerHTML : X;
+    chip.append(b); box.insertBefore(chip, inp);
+  }
+
   doc.addEventListener('click', function (e) {
     var t = e.target, el;
+
+    // Close any open select that this click is outside of.
+    doc.querySelectorAll('.sel[aria-expanded=true]').forEach(function (b) { var lb = selList(b); if (!b.contains(t) && !(lb && lb.contains(t))) selOpen(b, false); });
+    // Theme switch.
+    if ((el = closest(t, '[data-theme-switch]'))) {
+      var root = themeRoot(el), choice;
+      if (el.matches('button')) choice = THEMES[(THEMES.indexOf(root.getAttribute('data-theme-choice') || root.getAttribute('data-theme') || 'light') + 1) % 3];
+      else { var tb = closest(t, 'button[value]'); if (!tb || !el.contains(tb)) return; choice = tb.value; }
+      if (THEMES.indexOf(choice) >= 0) applyTheme(root, choice);
+      return;
+    }
+    // Select: open and close, pick an option.
+    if ((el = closest(t, '.sel[aria-haspopup]'))) { selOpen(el, el.getAttribute('aria-expanded') !== 'true', e.detail === 0); return; }
+    if ((el = closest(t, '[role=option]')) && closest(el, '.sel[aria-haspopup]+[role=listbox]')) { if (!disabled(el)) selPick(el); return; }
+    // Tag input: a click on the field's empty space goes to its input.
+    if ((el = closest(t, '.iw.tags')) && t === el) { var ti = el.querySelector('input'); if (ti) ti.focus(); return; }
 
     // Window chrome: minimise, maximise, close, pin.
     if ((el = closest(t, '.vc-b[data-act]'))) {
@@ -87,7 +176,8 @@
     }
     // Remove a chip or tag.
     if ((el = closest(t, '.chip button,.tag button,.bdg button,[aria-label^="Remove"]'))) {
-      var chip = closest(el, '.chip,.tag,.bdg,.lchip'); if (chip) { chip.style.transition = 'opacity .14s'; chip.style.opacity = '0'; setTimeout(function () { chip.remove(); }, 140); }
+      var chip = closest(el, '.chip,.tag,.bdg,.lchip'), back = chip && closest(chip, '.iw.tags'); back = back && back.querySelector('input');
+      if (chip) { chip.style.transition = 'opacity .14s'; chip.style.opacity = '0'; setTimeout(function () { chip.remove(); if (back) back.focus(); }, 140); }
       return;
     }
     // Dismiss banners, notices and toasts.
@@ -173,6 +263,55 @@
     items.forEach(function (s, i) { if (s.classList.contains('on')) n = i + 1; });
     var c = pg.querySelector('.pgr2-n'); if (c) c.innerHTML = '<b>' + String(n).padStart(2, '0') + '</b> / ' + String(items.length).padStart(2, '0');
   }
+
+  // Select keys: arrows open the list and move through it, Home and End
+  // jump, a letter jumps to the next option that starts with it, Escape and
+  // Tab close. Enter and Space pick (through the click they make).
+  doc.addEventListener('keydown', function (e) {
+    var t = e.target, b, lb, opts, i, n;
+    if (!t.matches) return;
+    if (t.matches('.sel[aria-haspopup]') && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { selOpen(t, true, true); e.preventDefault(); return; }
+    if (!t.matches('[role=option]') || !(lb = closest(t, '[role=listbox]')) || !(b = lb.previousElementSibling) || !b.matches('.sel[aria-haspopup]')) return;
+    opts = selOptions(lb); i = opts.indexOf(t);
+    if (e.key === 'Escape') { selOpen(b, false); b.focus(); e.preventDefault(); return; }
+    if (e.key === 'Tab') { selOpen(b, false); return; }
+    if (e.key === 'ArrowDown') n = opts[Math.min(opts.length - 1, i + 1)];
+    else if (e.key === 'ArrowUp') n = opts[Math.max(0, i - 1)];
+    else if (e.key === 'Home') n = opts[0];
+    else if (e.key === 'End') n = opts[opts.length - 1];
+    else if (e.key.length === 1 && /\S/.test(e.key)) {
+      var k = e.key.toLowerCase(), order = opts.slice(i + 1).concat(opts.slice(0, i + 1));
+      n = order.find(function (o) { return o.textContent.trim().toLowerCase().indexOf(k) === 0; });
+    }
+    if (n) { n.focus(); e.preventDefault(); }
+  });
+
+  // Tag input: Enter or a comma adds what was typed; Backspace in an empty
+  // field removes the last tag.
+  doc.addEventListener('keydown', function (e) {
+    var inp = e.target;
+    if (!inp.matches || !inp.matches('.iw.tags input')) return;
+    if ((e.key === 'Enter' || e.key === ',') && inp.value.trim()) { e.preventDefault(); addTag(inp, inp.value.replace(/,/g, '').trim()); inp.value = ''; }
+    else if (e.key === 'Backspace' && !inp.value) { var chips = inp.parentElement.querySelectorAll('.chip'); if (chips.length) chips[chips.length - 1].remove(); }
+  });
+
+  // Code input: keep what the code allows, show it in the boxes, and keep
+  // the caret at the end so typing always fills the next box.
+  doc.addEventListener('input', function (e) {
+    var inp = e.target;
+    if (!inp.matches || !inp.matches('.otp>input')) return;
+    var max = closest(inp, '.otp').querySelectorAll('span').length;
+    inp.value = inp.value.replace(inp.inputMode === 'numeric' ? /\D/g : /\s/g, '').slice(0, max);
+    otpPaint(inp);
+  });
+  ['focusin', 'focusout', 'pointerup'].forEach(function (type) {
+    doc.addEventListener(type, function (e) {
+      var inp = e.target;
+      if (!inp.matches || !inp.matches('.otp>input')) return;
+      if (type !== 'focusout') { var end = inp.value.length; inp.setSelectionRange(end, end); }
+      setTimeout(function () { otpPaint(inp); });
+    });
+  });
 
   // Space and Enter press controls drawn as spans (checkboxes, radios,
   // switches, accordion heads and other role=button elements), as they
