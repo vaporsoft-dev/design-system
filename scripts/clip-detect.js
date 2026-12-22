@@ -11,7 +11,8 @@
 //   false alarm, while a cut-off last letter is.
 // - Something fully outside the clipping box is hidden on purpose (a closed
 //   panel, a slide not shown) and does not count; only a partial cut does.
-// - Text in a box with text-overflow: ellipsis is truncated on purpose.
+// - Text in a box with text-overflow: ellipsis is truncated on purpose
+//   sideways (it is still checked up and down, where glyphs can be cut).
 // - Screen-reader-only content (clip, clip-path or a 1 px box) is skipped.
 // - A box may tuck 1 px under its clipping parent's edge (joined borders).
 
@@ -62,12 +63,13 @@ export async function findClipping(doc, opts = {}) {
         l: r.left + parseFloat(s.borderLeftWidth) * k, t: r.top + parseFloat(s.borderTopWidth) * k,
         r: r.right - parseFloat(s.borderRightWidth) * k, b: r.bottom - parseFloat(s.borderBottomWidth) * k,
       };
-      // A scroll box clips only on an axis where it has nothing to scroll:
-      // where it does scroll, the rest is one scroll away, not cut off.
+      // Per axis: 'clip' cuts off what runs past the box; 'scroll' keeps it
+      // one scroll away. A scroll box with nothing to scroll on an axis still
+      // cuts off what doesn't count as scrollable: outlines, shadows, glyph ink.
       const scrolls = (o) => o === 'auto' || o === 'scroll';
       const overX = el.scrollWidth - el.clientWidth, overY = el.scrollHeight - el.clientHeight;
-      const x = paint || ox === 'hidden' || ox === 'clip' || (scrolls(ox) && overX < 1);
-      const y = paint || oy === 'hidden' || oy === 'clip' || (scrolls(oy) && overY < 1);
+      const mode = (o, over) => (paint || o === 'hidden' || o === 'clip' ? 'clip' : scrolls(o) ? (over >= 1 ? 'scroll' : 'clip') : null);
+      const x = mode(ox, overX), y = mode(oy, overY);
       // A scroll box that scrolls by a sliver is almost always a mistake.
       for (const [axis, o, over] of [['x', ox, overX], ['y', oy, overY]]) {
         if (scrolls(o) && over >= 1 && over <= 6 && el.clientWidth > 0 && el.clientHeight > 0) {
@@ -105,23 +107,29 @@ export async function findClipping(doc, opts = {}) {
     return out;
   }
 
-  // Checks one painted rectangle against everything that clips its element.
+  // Checks one painted rectangle against everything that clips its element,
+  // from the nearest box out. What a box leaves visible goes on to the next.
   function check(kind, el, rect, tolerance, extra) {
     if (!(rect.r > rect.l || rect.b > rect.t)) return;
+    const q = { ...rect };
     for (const c of clippersOf(el)) {
       const b = c.box;
-      // Fully outside: hidden on purpose, and nothing further up can show it.
-      if ((c.x && (rect.r <= b.l || rect.l >= b.r)) || (c.y && (rect.b <= b.t || rect.t >= b.b))) return;
-      if (kind === 'text' && c.ellipsis) continue;
+      // Fully outside: hidden on purpose, or one scroll away.
+      if ((c.x && (q.r <= b.l || q.l >= b.r)) || (c.y && (q.b <= b.t || q.t >= b.b))) return;
+      // Text cut short with an ellipsis is truncated on purpose, sideways only.
+      const sideways = c.x === 'clip' && !(kind === 'text' && c.ellipsis);
+      const upDown = c.y === 'clip';
       const cut = {
-        left: c.x ? b.l - rect.l : 0, right: c.x ? rect.r - b.r : 0,
-        top: c.y ? b.t - rect.t : 0, bottom: c.y ? rect.b - b.b : 0,
+        left: sideways ? b.l - q.l : 0, right: sideways ? q.r - b.r : 0,
+        top: upDown ? b.t - q.t : 0, bottom: upDown ? q.b - b.b : 0,
       };
       const [side, px] = Object.entries(cut).sort((a, z) => z[1] - a[1])[0];
       if (px > tolerance) {
         issues.push({ kind, side, px: Math.round(px * 10) / 10, el, clipper: c.el, ...extra });
         return;
       }
+      if (c.x) { q.l = Math.max(q.l, b.l); q.r = Math.min(q.r, b.r); }
+      if (c.y) { q.t = Math.max(q.t, b.t); q.b = Math.min(q.b, b.b); }
     }
   }
 
@@ -140,6 +148,8 @@ export async function findClipping(doc, opts = {}) {
     if (skipped(el)) continue;
     const isSvg = el.namespaceURI === SVG;
     if (isSvg && el.localName !== 'svg') continue;
+    // An <svg> inside another draws in its parent's coordinates: only its viewBox matters.
+    if (isSvg && el.parentElement && el.parentElement.namespaceURI === SVG) { svgContent(el); continue; }
     const s = style(el);
     const r = el.getBoundingClientRect();
     if (!r.width && !r.height) continue;
@@ -206,29 +216,45 @@ export async function findClipping(doc, opts = {}) {
       }
     }
 
-    // SVG drawing past its own viewBox (an <svg> clips to it unless overflow is visible).
-    if (el.localName === 'svg' && s.overflow !== 'visible') {
-      const vb = el.viewBox && el.viewBox.baseVal;
-      const pr = { l: box.l + parseFloat(s.paddingLeft) * k + parseFloat(s.borderLeftWidth) * k, t: box.t + parseFloat(s.paddingTop) * k + parseFloat(s.borderTopWidth) * k };
-      pr.r = box.r - parseFloat(s.paddingRight) * k - parseFloat(s.borderRightWidth) * k;
-      pr.b = box.b - parseFloat(s.paddingBottom) * k - parseFloat(s.borderBottomWidth) * k;
-      for (const g of el.querySelectorAll(GEOMETRY)) {
-        if (g.closest(HIDDEN_SVG) || g.closest('svg') !== el || g.closest('[data-clip-ok]')) continue;
-        const gs = style(g);
-        if (gs.display === 'none' || gs.visibility === 'hidden') continue;
-        const gr = g.getBoundingClientRect();
-        if (!gr.width && !gr.height) continue;
-        const m = g.getScreenCTM && g.getScreenCTM();
-        const unit = m ? Math.hypot(m.a, m.b) : 1;
-        const hw = gs.stroke && gs.stroke !== 'none' && parseFloat(gs.strokeWidth) > 0
-          ? (parseFloat(gs.strokeWidth) / 2) * (gs.vectorEffect === 'non-scaling-stroke' ? 1 : unit) : 0;
-        const q = { l: gr.left - hw, t: gr.top - hw, r: gr.right + hw, b: gr.bottom + hw };
-        const cut = Math.max(pr.l - q.l, pr.t - q.t, q.r - pr.r, q.b - pr.b);
-        // Fully outside the viewBox: drawn off-canvas on purpose.
-        if (q.r <= pr.l || q.l >= pr.r || q.b <= pr.t || q.t >= pr.b) continue;
-        if (cut > tol) {
-          issues.push({ kind: 'svg', px: Math.round(cut * 10) / 10, units: vb && vb.width ? Math.round((cut / unit) * 100) / 100 : null, el: g, clipper: el });
-        }
+    if (el.localName === 'svg') svgContent(el, s, box, k);
+  }
+
+  // SVG drawing past its own viewBox (an <svg> clips to it unless overflow is visible).
+  function svgContent(el, s = style(el), box, k = 1) {
+    if (s.overflow === 'visible') return;
+    let pr;
+    if (box) {
+      // The outer <svg>: its CSS content box.
+      pr = {
+        l: box.l + (parseFloat(s.paddingLeft) + parseFloat(s.borderLeftWidth)) * k, t: box.t + (parseFloat(s.paddingTop) + parseFloat(s.borderTopWidth)) * k,
+        r: box.r - (parseFloat(s.paddingRight) + parseFloat(s.borderRightWidth)) * k, b: box.b - (parseFloat(s.paddingBottom) + parseFloat(s.borderBottomWidth)) * k,
+      };
+    } else {
+      // A nested <svg>: its x, y, width and height in the parent's coordinates.
+      const m = el.parentElement.getScreenCTM();
+      if (!m) return;
+      const x = el.x.baseVal.value, y = el.y.baseVal.value, w = el.width.baseVal.value, h = el.height.baseVal.value;
+      const pts = [[x, y], [x + w, y], [x, y + h], [x + w, y + h]].map(([px, py]) => [m.a * px + m.c * py + m.e, m.b * px + m.d * py + m.f]);
+      pr = { l: Math.min(...pts.map((p) => p[0])), r: Math.max(...pts.map((p) => p[0])), t: Math.min(...pts.map((p) => p[1])), b: Math.max(...pts.map((p) => p[1])) };
+    }
+    const vb = el.viewBox && el.viewBox.baseVal;
+    for (const g of el.querySelectorAll(GEOMETRY)) {
+      if (g.closest(HIDDEN_SVG) || g.closest('svg') !== el || g.closest('[data-clip-ok]')) continue;
+      const gs = style(g);
+      if (gs.display === 'none' || gs.visibility === 'hidden') continue;
+      const gr = g.getBoundingClientRect();
+      if (!gr.width && !gr.height) continue;
+      const m = g.getScreenCTM && g.getScreenCTM();
+      const unit = m ? Math.hypot(m.a, m.b) : 1;
+      const hw = gs.stroke && gs.stroke !== 'none' && parseFloat(gs.strokeWidth) > 0
+        ? (parseFloat(gs.strokeWidth) / 2) * (gs.vectorEffect === 'non-scaling-stroke' ? 1 : unit) : 0;
+      const q = { l: gr.left - hw, t: gr.top - hw, r: gr.right + hw, b: gr.bottom + hw };
+      // Fully outside the viewBox: drawn off-canvas on purpose.
+      if (q.r <= pr.l || q.l >= pr.r || q.b <= pr.t || q.t >= pr.b) continue;
+      const cut = { left: pr.l - q.l, top: pr.t - q.t, right: q.r - pr.r, bottom: q.b - pr.b };
+      const [side, px] = Object.entries(cut).sort((a, z) => z[1] - a[1])[0];
+      if (px > tol) {
+        issues.push({ kind: 'svg', side, px: Math.round(px * 10) / 10, units: vb && vb.width ? Math.round((px / unit) * 100) / 100 : null, el: g, clipper: el });
       }
     }
   }
