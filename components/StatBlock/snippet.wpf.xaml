@@ -1,0 +1,33 @@
+<StackPanel>
+  <Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="2" Margin="0,0,0,12">
+    <Grid TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*"/>
+        <ColumnDefinition Width="*"/>
+        <ColumnDefinition Width="*"/>
+      </Grid.ColumnDefinitions>
+      <Border Padding="16" Grid.Column="0">
+        <StackPanel>
+          <TextBlock LineHeight="25.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"><Run Text="LABEL" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}"/></TextBlock>
+          <TextBlock Text="120" LineHeight="25.6" TextWrapping="Wrap" Margin="0,8,0,0" LineStackingStrategy="BlockLineHeight"/>
+          <TextBlock LineHeight="25.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"><Run Text="unit" FontSize="12" Foreground="{DynamicResource Vs.Brush.Soft}"/></TextBlock>
+        </StackPanel>
+      </Border>
+      <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="1,0,0,0" Padding="16" Grid.Column="1">
+        <StackPanel>
+          <TextBlock LineHeight="25.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"><Run Text="LABEL" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}"/></TextBlock>
+          <TextBlock Text="36" LineHeight="25.6" TextWrapping="Wrap" Margin="0,8,0,0" LineStackingStrategy="BlockLineHeight"/>
+          <TextBlock LineHeight="25.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"><Run Text="unit" FontSize="12" Foreground="{DynamicResource Vs.Brush.Soft}"/></TextBlock>
+        </StackPanel>
+      </Border>
+      <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="1,0,0,0" Padding="16" Grid.Column="2">
+        <StackPanel>
+          <TextBlock LineHeight="25.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"><Run Text="LABEL" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}"/></TextBlock>
+          <TextBlock Text="904" LineHeight="25.6" TextWrapping="Wrap" Margin="0,8,0,0" LineStackingStrategy="BlockLineHeight"/>
+          <TextBlock LineHeight="25.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"><Run Text="unit" FontSize="12" Foreground="{DynamicResource Vs.Brush.Soft}"/></TextBlock>
+        </StackPanel>
+      </Border>
+    </Grid>
+  </Border>
+  <TextBlock Text="Source, 1 Jan 2026." FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" FontWeight="Normal" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="19.2" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+</StackPanel>

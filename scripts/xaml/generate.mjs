@@ -16,6 +16,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseSvg, flatten, toXamlPath, fmt } from './svg.mjs';
 import { textLayout } from './text.mjs';
+import { buildControls } from './build-controls.mjs';
+import { derivedBrushes } from './resources.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.resolve(here, '../..');
@@ -128,6 +130,9 @@ function colorEntries(theme, indent) {
   lines.push(`<!-- Dialog scrim: overlay at ${scrim[theme] * 100}% -->`);
   lines.push(`<Color x:Key="Vs.Color.Scrim">${argb(overlay, scrim[theme])}</Color>`);
   lines.push(`<SolidColorBrush x:Key="Vs.Brush.Scrim" Color="${argb(overlay, scrim[theme])}"/>`);
+  const derived = derivedBrushes();
+  if (derived.length) lines.push('<!-- Colours the components mix from the tokens (color-mix, brightness) -->');
+  for (const [key, v] of derived) lines.push(`<SolidColorBrush x:Key="${key}" Color="${v[theme]}"/>`);
   return lines.map((l) => indent + l).join('\n') + '\n';
 }
 
@@ -338,7 +343,11 @@ function write(rel, text) {
   return rel;
 }
 
-const written = [];
+// Control styles and snippet conversions run first: they add the derived
+// colours that the colour dictionaries below must hold.
+const controls = buildControls(repo);
+
+const written = controls.files.map(([rel, text]) => write(path.relative(OUT, path.join(repo, rel)), text));
 for (const [name, fw] of Object.entries(FRAMEWORKS)) {
   const f = (base) => `${name}/Vaporsoft.${base}.${fw.ext}`;
   if (fw.swap) {
@@ -361,4 +370,4 @@ written.push(
   ),
 );
 
-console.log(`xaml: ${written.length} files, ${glyphs.length} glyphs, ${colourIcons.length} colour icons per theme -> platforms/xaml`);
+console.log(`xaml: ${written.length} files, ${glyphs.length} glyphs, ${colourIcons.length} colour icons per theme, ${controls.summary}`);

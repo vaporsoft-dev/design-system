@@ -1,0 +1,124 @@
+// Writes the converter's node tree as WPF or Avalonia XAML.
+//
+// Node: { t, a, c, runs, tracks, gap, style }
+//   a      attributes: a string, { res } (DynamicResource), { static } (StaticResource),
+//          { av } (Avalonia only) or { wpf } (WPF only)
+//   runs   TextBlock inlines: [{ text, a }]
+//   tracks { cols, rows } grid tracks
+//   gap    { Horizontal, Vertical } space between children
+//   style  control style classes, e.g. ['btn', 'p']
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// A literal value that starts with { would read as a markup extension.
+const literal = (s) => esc(/^\{/.test(s) ? `{}${s}` : s);
+
+function value(v, fw) {
+  if (v == null) return null;
+  if (typeof v === 'string') return v;
+  if ('av' in v || 'wpf' in v) return value(v[fw === 'avalonia' ? 'av' : 'wpf'], fw);
+  if ('res' in v) return `{DynamicResource ${v.res}}`;
+  if ('static' in v) return `{StaticResource ${v.static}}`;
+  return String(v);
+}
+
+export const styleKey = (classes) => `Vs.${classes.join('.')}`;
+
+function addMargin(a, side, gap) {
+  const cur = (a.Margin || '0').split(',').map(Number);
+  const m = cur.length === 1 ? [cur[0], cur[0], cur[0], cur[0]] : cur.length === 2 ? [cur[0], cur[1], cur[0], cur[1]] : cur;
+  m[side] += gap;
+  a.Margin = m.join(',');
+}
+
+// WPF has no Spacing on panels: the gap becomes a margin on each child.
+function wpfGaps(n) {
+  if (!n.gap || !n.c?.length) return;
+  if (n.t === 'StackPanel') {
+    const horizontal = n.a.Orientation === 'Horizontal';
+    const gap = n.gap[horizontal ? 'Horizontal' : 'Vertical'];
+    if (gap) n.c.slice(0, -1).forEach((k) => addMargin((k.a ??= {}), horizontal ? 2 : 3, gap));
+  } else if (n.t === 'WrapPanel') {
+    // Right and bottom margins on every item give the same gaps when lines wrap.
+    for (const k of n.c) {
+      if (n.gap.Horizontal) addMargin((k.a ??= {}), 2, n.gap.Horizontal);
+      if (n.gap.Vertical) addMargin((k.a ??= {}), 3, n.gap.Vertical);
+    }
+  } else if (n.t === 'Grid') {
+    const cols = n.tracks?.cols?.length || 1, rows = n.tracks?.rows?.length || 1;
+    for (const k of n.c) {
+      const col = +(k.a?.['Grid.Column'] || 0), row = +(k.a?.['Grid.Row'] || 0);
+      if (n.gap.Horizontal && col < cols - 1 && n.tracks?.cols?.[col + 1] !== '*' ) addMargin((k.a ??= {}), 2, n.gap.Horizontal);
+      if (n.gap.Vertical && row < rows - 1) addMargin((k.a ??= {}), 3, n.gap.Vertical);
+    }
+  }
+}
+
+function clone(n) {
+  return n && { ...n, a: { ...(n.a || {}) }, c: n.c?.map(clone), runs: n.runs?.map((r) => ({ ...r, a: { ...r.a } })) };
+}
+
+const usesVs = (n) => Object.keys(n.a || {}).some((k) => k.startsWith('vs:')) || (n.c || []).some(usesVs);
+
+export function write(tree, fw, { xmlns = '' } = {}) {
+  const lines = [];
+  // WPF snippets that need the design system's attached properties declare their namespace.
+  if (fw === 'wpf' && usesVs(tree)) xmlns = `${xmlns} xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Wpf"`.trim();
+  const emit = (n, depth, isRoot) => {
+    n = clone(n);
+    if (fw === 'wpf') wpfGaps(n);
+    const pad = '  '.repeat(depth);
+    const attrs = [];
+    if (isRoot && xmlns) attrs.push(xmlns);
+    if (n.style?.length) attrs.push(fw === 'avalonia' ? `Classes="${n.style.join(' ')}"` : `Style="{StaticResource ${styleKey(n.style)}}"`);
+    if (fw === 'avalonia' && n.gap) {
+      if (n.t === 'StackPanel') {
+        const g = n.gap[n.a.Orientation === 'Horizontal' ? 'Horizontal' : 'Vertical'];
+        if (g) attrs.push(`Spacing="${g}"`);
+      } else if (n.t === 'WrapPanel') {
+        if (n.gap.Horizontal) attrs.push(`ItemSpacing="${n.gap.Horizontal}"`);
+        if (n.gap.Vertical) attrs.push(`LineSpacing="${n.gap.Vertical}"`);
+      } else if (n.t === 'Grid') {
+        if (n.gap.Horizontal && n.tracks?.cols) attrs.push(`ColumnSpacing="${n.gap.Horizontal}"`);
+        if (n.gap.Vertical && n.tracks?.rows) attrs.push(`RowSpacing="${n.gap.Vertical}"`);
+      }
+    }
+    if (fw === 'avalonia' && n.tracks?.cols) attrs.push(`ColumnDefinitions="${n.tracks.cols.join(',')}"`);
+    if (fw === 'avalonia' && n.tracks?.rows) attrs.push(`RowDefinitions="${n.tracks.rows.join(',')}"`);
+    if (fw === 'wpf' && n.t === 'TextBlock' && n.a.LineHeight) n.a.LineStackingStrategy = 'BlockLineHeight';
+    let text = null;
+    if (n.t === 'TextBlock' && n.runs?.length === 1 && !Object.keys(n.runs[0].a).length) text = n.runs[0].text;
+    if (text != null) attrs.push(`Text="${literal(text)}"`);
+    for (const [k, v] of Object.entries(n.a || {})) {
+      const out = value(v, fw);
+      if (out != null) attrs.push(`${k}="${typeof v === 'string' ? literal(out) : esc(out)}"`);
+    }
+    const body = [];
+    if (fw === 'wpf' && n.tracks?.cols) body.push(`${pad}  <Grid.ColumnDefinitions>`, ...n.tracks.cols.map((w) => `${pad}    <ColumnDefinition Width="${w}"/>`), `${pad}  </Grid.ColumnDefinitions>`);
+    if (fw === 'wpf' && n.tracks?.rows) body.push(`${pad}  <Grid.RowDefinitions>`, ...n.tracks.rows.map((h) => `${pad}    <RowDefinition Height="${h}"/>`), `${pad}  </Grid.RowDefinitions>`);
+    let inline = null;
+    if (n.t === 'TextBlock' && text == null && n.runs) {
+      // Runs on one line: whitespace between them would add spaces.
+      inline = n.runs
+        .filter((r) => r.text)
+        .map((r) => {
+          const ra = Object.entries(r.a).map(([k, v]) => [k, value(v, fw)]).filter(([, v]) => v != null).map(([k, v]) => ` ${k}="${esc(v)}"`).join('');
+          return `<Run Text="${literal(r.text)}"${ra}/>`;
+        })
+        .join('');
+    }
+    if (n.content != null) attrs.push(`Content="${literal(n.content)}"`);
+    const open = `${pad}<${n.t}${attrs.length ? ' ' + attrs.join(' ') : ''}`;
+    if (inline) {
+      lines.push(`${open}>${inline}</${n.t}>`);
+    } else if (body.length || n.c?.length) {
+      lines.push(open + '>');
+      lines.push(...body);
+      for (const k of n.c || []) emit(k, depth + 1, false);
+      lines.push(`${pad}</${n.t}>`);
+    } else {
+      lines.push(open + '/>');
+    }
+  };
+  emit(tree, 0, true);
+  return lines.join('\n') + '\n';
+}

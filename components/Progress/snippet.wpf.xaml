@@ -1,0 +1,20 @@
+<Grid TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}" MaxWidth="340" Width="340" HorizontalAlignment="Left">
+  <Grid.RowDefinitions>
+    <RowDefinition Height="Auto"/>
+    <RowDefinition Height="Auto"/>
+  </Grid.RowDefinitions>
+  <Grid TextElement.FontFamily="{DynamicResource Vs.Font.Mono}" TextElement.FontSize="11" TextElement.Foreground="{DynamicResource Vs.Brush.Mute}" Grid.Row="0" Margin="0,0,0,8">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="Auto"/>
+      <ColumnDefinition Width="*"/>
+      <ColumnDefinition Width="Auto"/>
+    </Grid.ColumnDefinitions>
+    <TextBlock Text="Progress" LineHeight="17.6" TextWrapping="Wrap" HorizontalAlignment="Left" Grid.Column="0" LineStackingStrategy="BlockLineHeight"/>
+    <TextBlock Text="40%" LineHeight="17.6" TextWrapping="Wrap" HorizontalAlignment="Left" Grid.Column="2" LineStackingStrategy="BlockLineHeight"/>
+  </Grid>
+  <Border Background="{DynamicResource Vs.Brush.Line}" Height="4" ClipToBounds="True" Grid.Row="1">
+    <Border Background="{DynamicResource Vs.Brush.CarmineFill}">
+      <StackPanel/>
+    </Border>
+  </Border>
+</Grid>

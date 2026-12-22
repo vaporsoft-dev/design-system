@@ -1,0 +1,3 @@
+<Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1,1,1,2" CornerRadius="2" Padding="4,0" Height="20" MinWidth="20" HorizontalAlignment="Left">
+  <TextBlock Text="K" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Soft}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+</Border>

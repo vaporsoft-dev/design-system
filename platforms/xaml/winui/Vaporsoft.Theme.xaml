@@ -112,6 +112,21 @@
       <!-- Dialog scrim: overlay at 48% -->
       <Color x:Key="Vs.Color.Scrim">#7A07080B</Color>
       <SolidColorBrush x:Key="Vs.Brush.Scrim" Color="#7A07080B"/>
+      <!-- Colours the components mix from the tokens (color-mix, brightness) -->
+      <SolidColorBrush x:Key="Vs.Brush.btn.Background" Color="#FFEBEBEB"/>
+      <SolidColorBrush x:Key="Vs.Brush.btn.d.Background" Color="#FFC4261B"/>
+      <SolidColorBrush x:Key="Vs.Brush.btn.d.Background2" Color="#FFB42319"/>
+      <SolidColorBrush x:Key="Vs.Brush.btn.g.Background" Color="#1A07080B"/>
+      <SolidColorBrush x:Key="Vs.Brush.btn.g.Background2" Color="#0F07080B"/>
+      <SolidColorBrush x:Key="Vs.Brush.btn.ink.Background" Color="#FF2A2B2D"/>
+      <SolidColorBrush x:Key="Vs.Brush.btn.p.Background" Color="#FF761A28"/>
+      <SolidColorBrush x:Key="Vs.Brush.btn.p.Background2" Color="#FF541620"/>
+      <SolidColorBrush x:Key="Vs.Brush.co.Border" Color="#FFB1C3E0"/>
+      <SolidColorBrush x:Key="Vs.Brush.i.Background" Color="#FF3178C6"/>
+      <SolidColorBrush x:Key="Vs.Brush.i.Border" Color="#1F000000"/>
+      <SolidColorBrush x:Key="Vs.Brush.Icon" Color="#FF47CD89"/>
+      <SolidColorBrush x:Key="Vs.Brush.k.Background" Color="#FF3E3E41"/>
+      <SolidColorBrush x:Key="Vs.Brush.sb-i.Background" Color="#0D07080B"/>
     </ResourceDictionary>
     <ResourceDictionary x:Key="Default">
       <Color x:Key="Vs.Color.Bg">#FF050608</Color>
@@ -223,6 +238,21 @@
       <!-- Dialog scrim: overlay at 64% -->
       <Color x:Key="Vs.Color.Scrim">#A3000000</Color>
       <SolidColorBrush x:Key="Vs.Brush.Scrim" Color="#A3000000"/>
+      <!-- Colours the components mix from the tokens (color-mix, brightness) -->
+      <SolidColorBrush x:Key="Vs.Brush.btn.Background" Color="#FF212225"/>
+      <SolidColorBrush x:Key="Vs.Brush.btn.d.Background" Color="#FFD92D20"/>
+      <SolidColorBrush x:Key="Vs.Brush.btn.d.Background2" Color="#FFC8291D"/>
+      <SolidColorBrush x:Key="Vs.Brush.btn.g.Background" Color="#1AF2EDE6"/>
+      <SolidColorBrush x:Key="Vs.Brush.btn.g.Background2" Color="#0FF2EDE6"/>
+      <SolidColorBrush x:Key="Vs.Brush.btn.ink.Background" Color="#FFD1CDC7"/>
+      <SolidColorBrush x:Key="Vs.Brush.btn.p.Background" Color="#FF761A28"/>
+      <SolidColorBrush x:Key="Vs.Brush.btn.p.Background2" Color="#FF541620"/>
+      <SolidColorBrush x:Key="Vs.Brush.co.Border" Color="#FF32465D"/>
+      <SolidColorBrush x:Key="Vs.Brush.i.Background" Color="#FF3178C6"/>
+      <SolidColorBrush x:Key="Vs.Brush.i.Border" Color="#1F000000"/>
+      <SolidColorBrush x:Key="Vs.Brush.Icon" Color="#FF067647"/>
+      <SolidColorBrush x:Key="Vs.Brush.k.Background" Color="#FFBEBAB5"/>
+      <SolidColorBrush x:Key="Vs.Brush.sb-i.Background" Color="#12F2EDE6"/>
     </ResourceDictionary>
   </ResourceDictionary.ThemeDictionaries>
 </ResourceDictionary>

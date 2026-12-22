@@ -1,0 +1,18 @@
+<Border CornerRadius="2" Height="14" ClipToBounds="True">
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="70*"/>
+      <ColumnDefinition Width="20*"/>
+      <ColumnDefinition Width="10*"/>
+    </Grid.ColumnDefinitions>
+    <Border Background="{DynamicResource Vs.Brush.CarmineFill}" MinWidth="3" Grid.Column="0" Margin="0,0,2,0">
+      <StackPanel/>
+    </Border>
+    <Border Background="{DynamicResource Vs.Brush.Carmine200}" MinWidth="3" Grid.Column="1" Margin="0,0,2,0">
+      <StackPanel/>
+    </Border>
+    <Border Background="{DynamicResource Vs.Brush.Carmine50}" MinWidth="3" Grid.Column="2">
+      <StackPanel/>
+    </Border>
+  </Grid>
+</Border>

@@ -306,12 +306,14 @@ function viewBoxTransform(attrs) {
 }
 
 // Paint value -> { kind: 'none' | 'current' | 'color', color: '#rrggbb', opacity }
-function paint(value, ctx) {
+function paint(value, ctx, lenient) {
   if (value === undefined || value === 'none' || value === 'transparent') return null;
   if (value === 'currentColor') {
-    if (ctx.color && ctx.color !== 'currentColor') return { kind: 'color', color: normHex(ctx.color) };
+    if (ctx.color && ctx.color !== 'currentColor') return { kind: 'color', color: lenient ? '#000000' : normHex(ctx.color) };
     return { kind: 'current' };
   }
+  // Snippets may colour icons with CSS variables; matching ignores colour.
+  if (lenient && !/^#|^[a-z]+$/i.test(value.trim())) return { kind: 'color', color: '#000000' };
   return { kind: 'color', color: normHex(value) };
 }
 
@@ -344,8 +346,8 @@ export function flatten(svg, opts = {}) {
   function emit(segs, node, style, T, clip) {
     const scale = Math.sqrt(Math.abs(T.a * T.d));
     const op = num(node.attrs.opacity, 1);
-    const fill = paint(style.fill, style);
-    const stroke = paint(style.stroke, style);
+    const fill = paint(style.fill, style, opts.lenient);
+    const stroke = paint(style.stroke, style, opts.lenient);
     if (fill) fill.opacity = num(style['fill-opacity'], 1);
     if (stroke) stroke.opacity = num(style['stroke-opacity'], 1);
     if (!fill && !stroke) return;

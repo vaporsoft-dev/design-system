@@ -1,0 +1,3 @@
+<Border BorderThickness="2" CornerRadius="2" Width="40" Height="40" HorizontalAlignment="Left">
+  <TextBlock Text="済" FontFamily="{DynamicResource Vs.Font.Kanji}" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource Vs.Brush.Carmine}" TextWrapping="Wrap" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+</Border>

@@ -1,0 +1,1 @@
+<TextBlock Text="Learn more" FontFamily="{DynamicResource Vs.Font.Body}" FontSize="14" FontWeight="Normal" Foreground="{DynamicResource Vs.Brush.Carmine}" TextDecorations="Underline" LineHeight="22.4" TextWrapping="Wrap" HorizontalAlignment="Left"/>

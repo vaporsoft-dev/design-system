@@ -1,0 +1,41 @@
+<Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="4" Padding="16" Width="280" HorizontalAlignment="Left">
+  <Grid TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+    <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,12">
+      <Border Background="{DynamicResource Vs.Brush.Alt}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="2" Width="32" Height="32" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,12,0">
+        <TextBlock Text="A" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="12" FontWeight="Medium" LineHeight="19.2" TextWrapping="Wrap" VerticalAlignment="Center" HorizontalAlignment="Center" LineStackingStrategy="BlockLineHeight"/>
+      </Border>
+      <StackPanel HorizontalAlignment="Left" VerticalAlignment="Center">
+        <TextBlock Text="Name" FontFamily="{DynamicResource Vs.Font.Heading}" FontWeight="Medium" LineHeight="25.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+        <TextBlock LineHeight="25.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"><Run Text="Description" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" Foreground="{DynamicResource Vs.Brush.Mute}"/></TextBlock>
+      </StackPanel>
+    </StackPanel>
+    <TextBlock Text="Description text." FontSize="13" Foreground="{DynamicResource Vs.Brush.Soft}" LineHeight="20.8" TextWrapping="Wrap" Grid.Row="1" Margin="0,0,0,12" LineStackingStrategy="BlockLineHeight"/>
+    <WrapPanel Orientation="Horizontal" Grid.Row="2">
+      <Border BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="2" Height="20" HorizontalAlignment="Left" ClipToBounds="True" Margin="0,0,4,0">
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" TextElement.FontFamily="{DynamicResource Vs.Font.Mono}" TextElement.FontSize="10" TextElement.FontWeight="Medium">
+          <Border Background="{DynamicResource Vs.Brush.Well}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="0,0,1,0" Padding="8,0" HorizontalAlignment="Left">
+            <TextBlock Text="LICENSE" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="18" VerticalAlignment="Center" LineStackingStrategy="BlockLineHeight"/>
+          </Border>
+          <Border Background="{DynamicResource Vs.Brush.Panel}" Padding="8,0" HorizontalAlignment="Left">
+            <TextBlock Text="MIT" LineHeight="18" LineStackingStrategy="BlockLineHeight"/>
+          </Border>
+        </StackPanel>
+      </Border>
+      <Border BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="2" Height="20" HorizontalAlignment="Left" ClipToBounds="True" Margin="0,0,4,0">
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" TextElement.FontFamily="{DynamicResource Vs.Font.Mono}" TextElement.FontSize="10" TextElement.FontWeight="Medium">
+          <Border Background="{DynamicResource Vs.Brush.Well}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="0,0,1,0" Padding="8,0" HorizontalAlignment="Left">
+            <TextBlock Text="VERSION" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="18" VerticalAlignment="Center" LineStackingStrategy="BlockLineHeight"/>
+          </Border>
+          <Border Background="{DynamicResource Vs.Brush.Panel}" Padding="8,0" HorizontalAlignment="Left">
+            <TextBlock Text="v1.0.0" LineHeight="18" LineStackingStrategy="BlockLineHeight"/>
+          </Border>
+        </StackPanel>
+      </Border>
+    </WrapPanel>
+  </Grid>
+</Border>

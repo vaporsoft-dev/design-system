@@ -1,0 +1,10 @@
+<Border CornerRadius="2" Height="20" HorizontalAlignment="Left" ClipToBounds="True">
+  <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" TextElement.FontFamily="{DynamicResource Vs.Font.Mono}" TextElement.FontSize="10" TextElement.FontWeight="Medium" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
+    <Border Background="{DynamicResource Vs.Brush.k.Background}" Padding="8,0" HorizontalAlignment="Left">
+      <TextBlock Text="build" Foreground="{DynamicResource Vs.Brush.Bg}" LineHeight="20" VerticalAlignment="Center"/>
+    </Border>
+    <Border Background="{DynamicResource Vs.Brush.Ok}" Padding="8,0" HorizontalAlignment="Left">
+      <TextBlock Text="passing" Foreground="{DynamicResource Vs.Brush.Bg}" LineHeight="20"/>
+    </Border>
+  </StackPanel>
+</Border>

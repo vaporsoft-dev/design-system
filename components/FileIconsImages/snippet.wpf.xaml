@@ -1,0 +1,1 @@
+<ContentControl Template="{DynamicResource Vs.File.png}" Width="64" Height="64" Focusable="False"/>

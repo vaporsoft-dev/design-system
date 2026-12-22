@@ -1,0 +1,15 @@
+<StackPanel TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="14" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Soft}" MaxWidth="560" Width="560" HorizontalAlignment="Left">
+  <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1" Padding="0,0,0,8" Margin="0,0,0,12">
+    <StackPanel Spacing="12" Orientation="Horizontal" TextElement.FontFamily="{DynamicResource Vs.Font.Heading}" TextElement.FontSize="24" TextElement.FontWeight="SemiBold" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}" TextElement.LetterSpacing="-0.48">
+      <TextBlock Text="Title" TextWrapping="Wrap"/>
+      <TextBlock Text="#" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="14" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.LineStrong}" LetterSpacing="-0.28" TextWrapping="Wrap" HorizontalAlignment="Left"/>
+    </StackPanel>
+  </Border>
+  <TextBlock Text="Description text." LineHeight="23.1" TextWrapping="Wrap" Margin="0,0,0,12"/>
+  <Border Padding="20,0,0,0" Margin="0,0,0,12">
+    <StackPanel>
+      <TextBlock Text="First item" LineHeight="23.1" TextWrapping="Wrap"/>
+      <TextBlock Text="Second item" LineHeight="23.1" TextWrapping="Wrap"/>
+    </StackPanel>
+  </Border>
+</StackPanel>

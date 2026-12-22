@@ -1,0 +1,27 @@
+<Grid TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}" Width="220" HorizontalAlignment="Left">
+  <Grid.RowDefinitions>
+    <RowDefinition Height="Auto"/>
+    <RowDefinition Height="Auto"/>
+    <RowDefinition Height="Auto"/>
+    <RowDefinition Height="Auto"/>
+    <RowDefinition Height="Auto"/>
+  </Grid.RowDefinitions>
+  <Border Padding="16,0,0,8" Grid.Row="0" Margin="0,0,0,2">
+    <StackPanel Orientation="Horizontal" TextElement.FontFamily="{DynamicResource Vs.Font.Mono}" TextElement.FontSize="10" TextElement.FontWeight="Medium" TextElement.Foreground="{DynamicResource Vs.Brush.Mute}">
+      <TextBlock Text="目次" FontFamily="{DynamicResource Vs.Font.Kanji}" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource Vs.Brush.Carmine}" LineHeight="20.8" TextWrapping="Wrap" HorizontalAlignment="Left" Margin="0,0,8,0" LineStackingStrategy="BlockLineHeight"/>
+      <TextBlock Text="ON THIS PAGE" LineHeight="16" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+    </StackPanel>
+  </Border>
+  <Border Padding="16,4,0,4" HorizontalAlignment="Left" Grid.Row="1" Margin="0,0,0,2">
+    <TextBlock Text="Section" FontSize="13" Foreground="{DynamicResource Vs.Brush.Soft}" LineHeight="20.8" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+  </Border>
+  <Border Padding="16,4,0,4" HorizontalAlignment="Left" Grid.Row="2" Margin="0,0,0,2">
+    <TextBlock Text="Section" FontSize="13" LineHeight="20.8" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+  </Border>
+  <Border Padding="24,4,0,4" HorizontalAlignment="Left" Grid.Row="3" Margin="0,0,0,2">
+    <TextBlock Text="Subsection" FontSize="12" Foreground="{DynamicResource Vs.Brush.Soft}" LineHeight="19.2" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+  </Border>
+  <Border Padding="16,4,0,4" HorizontalAlignment="Left" Grid.Row="4">
+    <TextBlock Text="Section" FontSize="13" Foreground="{DynamicResource Vs.Brush.Soft}" LineHeight="20.8" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+  </Border>
+</Grid>

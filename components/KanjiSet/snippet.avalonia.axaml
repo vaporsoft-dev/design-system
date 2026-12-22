@@ -1,0 +1,1 @@
+<TextBlock Text="章" FontFamily="{DynamicResource Vs.Font.Kanji}" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource Vs.Brush.Ink}" LineHeight="25.6" TextWrapping="Wrap" HorizontalAlignment="Left"/>

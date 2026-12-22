@@ -1,0 +1,3 @@
+<Border Background="{DynamicResource Vs.Brush.Well}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="1" CornerRadius="2" Padding="8,1" HorizontalAlignment="Left">
+  <TextBlock Text="--flag" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" FontWeight="Normal" Foreground="{DynamicResource Vs.Brush.CodeInk}" LineHeight="19.2" TextWrapping="Wrap"/>
+</Border>

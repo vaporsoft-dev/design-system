@@ -1,0 +1,31 @@
+<Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="1">
+  <StackPanel TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
+    <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1" Padding="16,12">
+      <Grid ColumnSpacing="12" ColumnDefinitions="Auto,*,Auto" TextElement.FontSize="14">
+        <StackPanel HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="0">
+          <TextBlock Text="Item" LineHeight="22.4" TextWrapping="Wrap"/>
+          <TextBlock Text="Detail" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="19.2" TextWrapping="Wrap"/>
+        </StackPanel>
+        <TextBlock Text="Value" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="19.2" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="2"/>
+      </Grid>
+    </Border>
+    <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1" Padding="16,12">
+      <Grid ColumnSpacing="12" ColumnDefinitions="Auto,*,Auto" TextElement.FontSize="14">
+        <StackPanel HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="0">
+          <TextBlock Text="Item" LineHeight="22.4" TextWrapping="Wrap"/>
+          <TextBlock Text="Detail" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="19.2" TextWrapping="Wrap"/>
+        </StackPanel>
+        <TextBlock Text="Value" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="19.2" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="2"/>
+      </Grid>
+    </Border>
+    <Border Padding="16,12">
+      <Grid ColumnSpacing="12" ColumnDefinitions="Auto,*,Auto" TextElement.FontSize="14">
+        <StackPanel HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="0">
+          <TextBlock Text="Item" LineHeight="22.4" TextWrapping="Wrap"/>
+          <TextBlock Text="Detail" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="19.2" TextWrapping="Wrap"/>
+        </StackPanel>
+        <TextBlock Text="Value" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="19.2" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="2"/>
+      </Grid>
+    </Border>
+  </StackPanel>
+</Border>

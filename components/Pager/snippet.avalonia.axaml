@@ -1,0 +1,29 @@
+<Grid RowSpacing="2" RowDefinitions="Auto,Auto,Auto" TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}" MinWidth="180">
+  <Border Padding="0,0,10,0" Height="30" Grid.Row="0">
+    <Grid ColumnSpacing="8" ColumnDefinitions="28,24,*" TextElement.FontSize="12" TextElement.FontWeight="Medium">
+      <Border Background="{DynamicResource Vs.Brush.CarmineFill}" Width="28" Height="2" HorizontalAlignment="Left" Grid.Column="0" VerticalAlignment="Center">
+        <StackPanel HorizontalAlignment="Left"/>
+      </Border>
+      <TextBlock Text="01" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" Foreground="{DynamicResource Vs.Brush.Carmine}" LetterSpacing="1" LineHeight="16" TextWrapping="Wrap" HorizontalAlignment="Left" Grid.Column="1" VerticalAlignment="Center"/>
+      <TextBlock Text="Section" LineHeight="19.2" TextWrapping="Wrap" Grid.Column="2" VerticalAlignment="Center"/>
+    </Grid>
+  </Border>
+  <Border Padding="0,0,10,0" Height="30" Grid.Row="1">
+    <Grid ColumnSpacing="8" ColumnDefinitions="28,24,*" TextElement.FontSize="12" TextElement.FontWeight="Medium" TextElement.Foreground="{DynamicResource Vs.Brush.Mute}">
+      <Border Background="{DynamicResource Vs.Brush.LineStrong}" Width="14" Height="2" HorizontalAlignment="Left" Grid.Column="0" VerticalAlignment="Center">
+        <StackPanel HorizontalAlignment="Left"/>
+      </Border>
+      <TextBlock Text="02" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" LetterSpacing="1" LineHeight="16" TextWrapping="Wrap" HorizontalAlignment="Left" Grid.Column="1" VerticalAlignment="Center"/>
+      <TextBlock Text="Section" LineHeight="19.2" TextWrapping="Wrap" Grid.Column="2" VerticalAlignment="Center"/>
+    </Grid>
+  </Border>
+  <Border Padding="0,0,10,0" Height="30" Grid.Row="2">
+    <Grid ColumnSpacing="8" ColumnDefinitions="28,24,*" TextElement.FontSize="12" TextElement.FontWeight="Medium" TextElement.Foreground="{DynamicResource Vs.Brush.Mute}">
+      <Border Background="{DynamicResource Vs.Brush.LineStrong}" Width="14" Height="2" HorizontalAlignment="Left" Grid.Column="0" VerticalAlignment="Center">
+        <StackPanel HorizontalAlignment="Left"/>
+      </Border>
+      <TextBlock Text="03" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" LetterSpacing="1" LineHeight="16" TextWrapping="Wrap" HorizontalAlignment="Left" Grid.Column="1" VerticalAlignment="Center"/>
+      <TextBlock Text="Section" LineHeight="19.2" TextWrapping="Wrap" Grid.Column="2" VerticalAlignment="Center"/>
+    </Grid>
+  </Border>
+</Grid>

@@ -1,0 +1,4 @@
+<StackPanel xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Wpf" Orientation="Horizontal" HorizontalAlignment="Left">
+  <Button Style="{StaticResource Vs.btn}" vs:Vs.CornerRadius="2,0,0,2" Content="COPY"/>
+  <Button Style="{StaticResource Vs.btn}" vs:Vs.CornerRadius="0,2,2,0" Margin="-1,0,0,0" Content="SHARE"/>
+</StackPanel>

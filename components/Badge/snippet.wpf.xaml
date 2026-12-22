@@ -1,0 +1,3 @@
+<Border Background="{DynamicResource Vs.Brush.Well}" BorderThickness="1" CornerRadius="2" Padding="8,0" Height="20" HorizontalAlignment="Left">
+  <TextBlock Text="LABEL" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource Vs.Brush.Soft}" VerticalAlignment="Center"/>
+</Border>

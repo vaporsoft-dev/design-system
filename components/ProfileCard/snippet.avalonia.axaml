@@ -1,0 +1,36 @@
+<Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="4" Padding="20" MaxWidth="320" Width="320" HorizontalAlignment="Left">
+  <Grid RowSpacing="12" RowDefinitions="Auto,Auto,Auto" TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
+    <StackPanel Spacing="12" Orientation="Horizontal" Grid.Row="0">
+      <Border Background="{DynamicResource Vs.Brush.CarmineFill}" BorderBrush="{DynamicResource Vs.Brush.CarmineFill}" BorderThickness="1" CornerRadius="2" Width="48" Height="48" HorizontalAlignment="Left" VerticalAlignment="Center">
+        <TextBlock Text="AB" FontFamily="{DynamicResource Vs.Font.Heading}" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.OnCarmine}" LineHeight="25.6" TextWrapping="Wrap" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <StackPanel HorizontalAlignment="Left" VerticalAlignment="Center">
+        <TextBlock Text="Name" FontFamily="{DynamicResource Vs.Font.Heading}" FontWeight="Medium" LineHeight="25.6" TextWrapping="Wrap"/>
+        <TextBlock LineHeight="25.6" TextWrapping="Wrap"><Run Text="@handle" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" Foreground="{DynamicResource Vs.Brush.Mute}"/></TextBlock>
+      </StackPanel>
+    </StackPanel>
+    <StackPanel Spacing="16" Orientation="Horizontal" TextElement.FontFamily="{DynamicResource Vs.Font.Mono}" TextElement.FontSize="11" TextElement.Foreground="{DynamicResource Vs.Brush.Mute}" Grid.Row="1">
+      <StackPanel HorizontalAlignment="Left">
+        <TextBlock Text="128" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="16" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Ink}" LineHeight="25.6" TextWrapping="Wrap"/>
+        <TextBlock Text="Supporters" LineHeight="17.6" TextWrapping="Wrap"/>
+      </StackPanel>
+      <StackPanel HorizontalAlignment="Left">
+        <TextBlock Text="42" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="16" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Ink}" LineHeight="25.6" TextWrapping="Wrap"/>
+        <TextBlock Text="Posts" LineHeight="17.6" TextWrapping="Wrap"/>
+      </StackPanel>
+      <StackPanel HorizontalAlignment="Left">
+        <TextBlock Text="6" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="16" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Ink}" LineHeight="25.6" TextWrapping="Wrap"/>
+        <TextBlock Text="Tiers" LineHeight="17.6" TextWrapping="Wrap"/>
+      </StackPanel>
+    </StackPanel>
+    <WrapPanel ItemSpacing="4" Orientation="Horizontal" Grid.Row="2">
+      <Button Classes="btn p sm">
+        <StackPanel Spacing="8" Orientation="Horizontal">
+          <ContentControl Template="{StaticResource Vs.Glyph.heart-16}" Width="14" Height="14" Foreground="{DynamicResource Vs.Brush.OnCarmine}" Focusable="False" VerticalAlignment="Center"/>
+          <TextBlock Text="TIP" VerticalAlignment="Center"/>
+        </StackPanel>
+      </Button>
+      <Button Classes="btn sm" Content="FOLLOW"/>
+    </WrapPanel>
+  </Grid>
+</Border>

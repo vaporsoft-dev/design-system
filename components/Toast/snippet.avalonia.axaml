@@ -1,0 +1,3 @@
+<Border Background="{DynamicResource Vs.Brush.Ink}" BoxShadow="0 1 0 0 #0A07080B, 0 12 32 -16 #2E07080B" CornerRadius="2" Padding="16,12">
+  <TextBlock Text="Copied" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Bg}" LineHeight="19.2"/>
+</Border>

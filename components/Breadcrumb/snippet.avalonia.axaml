@@ -1,0 +1,7 @@
+<WrapPanel ItemSpacing="8" LineSpacing="8" Orientation="Horizontal" TextElement.FontFamily="{DynamicResource Vs.Font.Mono}" TextElement.FontSize="11" TextElement.FontWeight="Medium" TextElement.Foreground="{DynamicResource Vs.Brush.Mute}" TextElement.LetterSpacing="0.88">
+  <TextBlock Text="HOME" Foreground="{DynamicResource Vs.Brush.Soft}" LineHeight="17.6" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+  <TextBlock Text="/" Foreground="{DynamicResource Vs.Brush.LineStrong}" LineHeight="17.6" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+  <TextBlock Text="SECTION" Foreground="{DynamicResource Vs.Brush.Soft}" LineHeight="17.6" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+  <TextBlock Text="/" Foreground="{DynamicResource Vs.Brush.LineStrong}" LineHeight="17.6" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+  <TextBlock Text="PAGE" Foreground="{DynamicResource Vs.Brush.Ink}" LineHeight="17.6" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+</WrapPanel>
