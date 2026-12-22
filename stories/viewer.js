@@ -37,8 +37,8 @@ function highlight(code) {
     if (!/^<\/?[a-zA-Z]/.test(part)) return esc(part);
     const m = part.match(/^(<\/?)([a-zA-Z][\w:-]*)([\s\S]*?)(\/?>)$/);
     if (!m) return esc(part);
-    const attrs = esc(m[3]).replace(/([\w:@.-]+)(=)("[^"]*"|'[^']*')?/g,
-      (all, name, eq, val) => `<span class="a">${name}</span>${eq}${val ? `<span class="s">${val}</span>` : ''}`);
+    const attrs = esc(m[3]).replace(/([\w:@.-]+)(?:(=)("[^"]*"|'[^']*'))?/g,
+      (all, name, eq, val) => `<span class="a">${name}</span>${eq || ''}${val ? `<span class="s">${val}</span>` : ''}`);
     return `<span class="p">${esc(m[1])}</span><span class="t">${m[2]}</span>${attrs}<span class="p">${esc(m[4])}</span>`;
   });
 }
