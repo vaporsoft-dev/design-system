@@ -1,16 +1,22 @@
 <Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="4" Padding="20,16" MaxWidth="400" Width="400" HorizontalAlignment="Left">
   <Grid RowSpacing="12" RowDefinitions="Auto,Auto,Auto" TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
-    <WrapPanel ItemSpacing="12" LineSpacing="12" Orientation="Horizontal" Grid.Row="0">
-      <TextBlock Text="v1.0.0" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="20" FontWeight="SemiBold" LetterSpacing="-0.4" TextWrapping="Wrap" VerticalAlignment="Center"/>
-      <Border Background="{DynamicResource Vs.Brush.OkTint}" BorderThickness="1" CornerRadius="2" Padding="8,0" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center">
+    <Grid ColumnSpacing="12" ColumnDefinitions="Auto,Auto,*,Auto" Grid.Row="0">
+      <TextBlock Text="v1.0.0" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="20" FontWeight="SemiBold" LetterSpacing="-0.4" TextWrapping="Wrap" VerticalAlignment="Center" Grid.Column="0"/>
+      <Border Background="{DynamicResource Vs.Brush.OkTint}" BorderThickness="1" CornerRadius="2" Padding="8,0" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="1">
         <TextBlock Text="STABLE" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource Vs.Brush.Ok}" LetterSpacing="1" VerticalAlignment="Center"/>
       </Border>
-      <TextBlock Text="1 Jan 2026" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="17.6" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Center"/>
-    </WrapPanel>
+      <TextBlock Text="1 Jan 2026" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="17.6" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="3"/>
+    </Grid>
     <Border Padding="16,0,0,0" Grid.Row="1">
       <Grid RowSpacing="4" RowDefinitions="Auto,Auto" TextElement.FontSize="14" TextElement.Foreground="{DynamicResource Vs.Brush.Soft}">
-        <TextBlock Text="First change" LineHeight="22.4" TextWrapping="Wrap" Grid.Row="0"/>
-        <TextBlock Text="Second change" LineHeight="22.4" TextWrapping="Wrap" Grid.Row="1"/>
+        <Grid ColumnDefinitions="15,*" Margin="-15,0,0,0" Grid.Row="0">
+          <TextBlock Text="•" Grid.Column="0" HorizontalAlignment="Right" Margin="0,0,6,0" LineHeight="22.4"/>
+          <TextBlock Text="First change" LineHeight="22.4" TextWrapping="Wrap" Grid.Column="1"/>
+        </Grid>
+        <Grid ColumnDefinitions="15,*" Margin="-15,0,0,0" Grid.Row="1">
+          <TextBlock Text="•" Grid.Column="0" HorizontalAlignment="Right" Margin="0,0,6,0" LineHeight="22.4"/>
+          <TextBlock Text="Second change" LineHeight="22.4" TextWrapping="Wrap" Grid.Column="1"/>
+        </Grid>
       </Grid>
     </Border>
     <Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="1" Padding="12" Grid.Row="2">

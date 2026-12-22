@@ -1,0 +1,6 @@
+<Grid ColumnSpacing="16" RowSpacing="8" ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto" TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
+  <TextBlock Text="概要" FontFamily="{DynamicResource Vs.Font.Kanji}" FontSize="60" FontWeight="Bold" Foreground="{DynamicResource Vs.Brush.Carmine}" TextWrapping="Wrap" Grid.Column="0" Grid.Row="0" Grid.RowSpan="2" VerticalAlignment="Bottom"/>
+  <TextBlock Text="LABEL" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LetterSpacing="1.2" LineHeight="12" TextWrapping="Wrap" Grid.Column="1" Grid.Row="0" VerticalAlignment="Bottom"/>
+  <TextBlock Text="Title" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="46" FontWeight="SemiBold" LetterSpacing="-0.92" TextWrapping="Wrap" Grid.Column="1" Grid.Row="1" VerticalAlignment="Bottom"/>
+  <TextBlock Text="Description text." Foreground="{DynamicResource Vs.Brush.Soft}" LineHeight="25.6" TextWrapping="Wrap" Grid.Column="1" Grid.Row="2" VerticalAlignment="Bottom"/>
+</Grid>

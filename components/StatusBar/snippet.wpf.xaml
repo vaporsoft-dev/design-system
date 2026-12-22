@@ -7,9 +7,7 @@
       <ColumnDefinition Width="Auto"/>
     </Grid.ColumnDefinitions>
     <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="0" Margin="0,0,16,0">
-      <Border Background="{DynamicResource Vs.Brush.Ok}" Width="6" Height="6" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,8,0">
-        <StackPanel HorizontalAlignment="Left"/>
-      </Border>
+      <Border Background="{DynamicResource Vs.Brush.Ok}" Width="6" Height="6" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,8,0"/>
       <TextBlock Text="Ready" LineHeight="17.6" VerticalAlignment="Center" LineStackingStrategy="BlockLineHeight"/>
     </StackPanel>
     <TextBlock Text="3 selected" LineHeight="17.6" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Column="1" LineStackingStrategy="BlockLineHeight"/>

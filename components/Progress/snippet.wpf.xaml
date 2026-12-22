@@ -13,8 +13,12 @@
     <TextBlock Text="40%" LineHeight="17.6" TextWrapping="Wrap" HorizontalAlignment="Left" Grid.Column="2" LineStackingStrategy="BlockLineHeight"/>
   </Grid>
   <Border Background="{DynamicResource Vs.Brush.Line}" Height="4" ClipToBounds="True" Grid.Row="1">
-    <Border Background="{DynamicResource Vs.Brush.CarmineFill}">
-      <StackPanel/>
-    </Border>
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="40*"/>
+        <ColumnDefinition Width="60*"/>
+      </Grid.ColumnDefinitions>
+      <Border Background="{DynamicResource Vs.Brush.CarmineFill}" Grid.Column="0"/>
+    </Grid>
   </Border>
 </Grid>

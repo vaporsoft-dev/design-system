@@ -1,3 +1,3 @@
 <Border Background="{DynamicResource Vs.Brush.Ink}" CornerRadius="2" Width="32" Height="32" HorizontalAlignment="Left">
-  <TextBlock Text="AB" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="12.16" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Bg}" TextWrapping="Wrap" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+  <TextBlock Text="AB" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="12.16" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Bg}" TextWrapping="Wrap" VerticalAlignment="Center" TextAlignment="Center" HorizontalAlignment="Center"/>
 </Border>

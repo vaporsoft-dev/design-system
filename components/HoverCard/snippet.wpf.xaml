@@ -7,7 +7,7 @@
     </Grid.RowDefinitions>
     <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,12">
       <Border Background="{DynamicResource Vs.Brush.Alt}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="2" Width="32" Height="32" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,12,0">
-        <TextBlock Text="A" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="12" FontWeight="Medium" LineHeight="19.2" TextWrapping="Wrap" VerticalAlignment="Center" HorizontalAlignment="Center" LineStackingStrategy="BlockLineHeight"/>
+        <TextBlock Text="A" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="12" FontWeight="Medium" LineHeight="19.2" TextWrapping="Wrap" VerticalAlignment="Center" TextAlignment="Center" HorizontalAlignment="Center" LineStackingStrategy="BlockLineHeight"/>
       </Border>
       <StackPanel HorizontalAlignment="Left" VerticalAlignment="Center">
         <TextBlock Text="Name" FontFamily="{DynamicResource Vs.Font.Heading}" FontWeight="Medium" LineHeight="25.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>

@@ -1,9 +1,7 @@
 <Border Background="{DynamicResource Vs.Brush.Alt}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="1" Padding="12,0" Height="28">
   <Grid ColumnSpacing="16" ColumnDefinitions="Auto,Auto,*,Auto" TextElement.FontFamily="{DynamicResource Vs.Font.Mono}" TextElement.FontSize="11" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Soft}">
     <StackPanel Spacing="8" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="0">
-      <Border Background="{DynamicResource Vs.Brush.Ok}" Width="6" Height="6" HorizontalAlignment="Left" VerticalAlignment="Center">
-        <StackPanel HorizontalAlignment="Left"/>
-      </Border>
+      <Border Background="{DynamicResource Vs.Brush.Ok}" Width="6" Height="6" HorizontalAlignment="Left" VerticalAlignment="Center"/>
       <TextBlock Text="Ready" LineHeight="17.6" VerticalAlignment="Center"/>
     </StackPanel>
     <TextBlock Text="3 selected" LineHeight="17.6" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Column="1"/>

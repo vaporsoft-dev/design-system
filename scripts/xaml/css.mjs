@@ -88,7 +88,7 @@ const specificity = ({ target, ancestors }) =>
 // ---------- matching ----------
 
 function matches(c, el) {
-  if (!c || c.el) return false;
+  if (!c || (c.el || null) !== (el.el || null)) return false;
   if (c.tag && c.tag !== el.tag) return false;
   if (!c.cls.every((k) => el.cls.has(k))) return false;
   for (const a of c.attrs) {
@@ -101,6 +101,8 @@ function matches(c, el) {
     if (p === 'first-child') { if (el.index !== 0) return false; continue; }
     if (p === 'last-child') { if (el.index == null || el.index !== el.count - 1) return false; continue; }
     if (p === 'only-child') { if (el.count !== 1) return false; continue; }
+    if (p === 'first-of-type') { if (el.typeIndex !== 0) return false; continue; }
+    if (p === 'last-of-type') { if (el.typeIndex == null || el.typeIndex !== el.typeCount - 1) return false; continue; }
     if (!el.pseudo.has(p)) return false;
   }
   return !c.not.some((n) => matches(n, el));
@@ -148,7 +150,7 @@ const toEl = (e) => {
     for (const a of c.attrs) attrs[a.name] = a.value ?? '';
     return { tag: c.tag, cls: new Set(c.cls), attrs, pseudo: new Set() };
   }
-  return { tag: e.tag, cls: new Set(e.cls || []), attrs: { ...(e.attrs || {}) }, pseudo: new Set(), index: e.index, count: e.count, prev: e.prev ? toEl(e.prev) : null };
+  return { tag: e.tag, el: e.el, cls: new Set(e.cls || []), attrs: { ...(e.attrs || {}) }, pseudo: new Set(), index: e.index, count: e.count, typeIndex: e.typeIndex, typeCount: e.typeCount, prev: e.prev ? toEl(e.prev) : null };
 };
 
 // Link a path (root first) into elements with parents, ending at <html data-theme>.
@@ -157,7 +159,9 @@ function linkPath(target, theme) {
   let parent = { tag: 'html', cls: new Set(), attrs: { 'data-theme': theme }, pseudo: new Set() };
   for (const e of els) {
     if (e.tag === 'html') { e.attrs['data-theme'] = theme; e.parent = null; parent = e; continue; }
-    e.parent = parent;
+    // A ::before or ::after entry follows its element; its selector chain
+    // starts at the element's own parent.
+    e.parent = e.el ? parent.parent : parent;
     if (e.prev) e.prev.parent = parent;
     parent = e;
   }
@@ -354,8 +358,19 @@ export function pseudoElements(target, theme = 'light') {
   );
 }
 
+// The few browser defaults the snippets rely on without restating them.
+const UA = {
+  b: [['font-weight', '700']],
+  strong: [['font-weight', '700']],
+  i: [['font-style', 'italic']],
+  em: [['font-style', 'italic']],
+  pre: [['white-space', 'pre']],
+  ul: [['list-style-type', 'disc']],
+  ol: [['list-style-type', 'decimal']],
+};
+
 // Properties that pass from parent to child in CSS.
-const INHERITED = new Set(['color', 'font-family', 'font-size', 'font-weight', 'font-style', 'line-height', 'letter-spacing', 'text-transform', 'text-align', 'white-space', 'visibility', 'cursor']);
+const INHERITED = new Set(['color', 'font-family', 'font-size', 'font-weight', 'font-style', 'line-height', 'letter-spacing', 'text-transform', 'text-align', 'white-space', 'visibility', 'cursor', 'list-style-type']);
 
 /**
  * Computed style of the last element of a path, CSS-style: inherited
@@ -369,7 +384,8 @@ export function computed(pathIn, { theme = 'light', state = null } = {}) {
   const custom = { ...cssVars(theme) };
   let out = {};
   for (let i = 0; i < path.length; i++) {
-    const decls = resolve(path.slice(0, i + 1), { theme, state: i === path.length - 1 ? state : null, raw: true });
+    // The browser's own defaults come first, so the stylesheet wins.
+    const decls = [...(path[i].el ? [] : UA[path[i].tag] || []), ...resolve(path.slice(0, i + 1), { theme, state: i === path.length - 1 ? state : null, raw: true })];
     for (const decl of String(path[i].style || '').split(';')) {
       const k = decl.indexOf(':');
       if (k > 0) decls.push([decl.slice(0, k).trim(), decl.slice(k + 1).trim()]);
@@ -388,19 +404,58 @@ export function computed(pathIn, { theme = 'light', state = null } = {}) {
       if (value === undefined) continue;
       for (const [lp, lv] of expand(p, value)) out[lp] = lv;
     }
+    // currentColor in any other property is this element's own colour.
+    for (const [p, v] of Object.entries(out)) if (p !== 'color' && /currentcolor/i.test(v) && out.color) out[p] = v.replace(/currentcolor/gi, out.color);
     inherited = Object.fromEntries(Object.entries(out).filter(([p]) => INHERITED.has(p)));
   }
   return out;
 }
 
 // calc() with px lengths and plain numbers: calc(32px*.38) -> 12.16px
+/**
+ * An inset box-shadow with no blur draws edges inside the box, like a
+ * border that takes no room: `inset 0 -2px red` is a 2px bottom edge,
+ * `inset 0 0 0 1px red` a ring. Returns { sides: [left, top, right, bottom],
+ * color } when every shadow is such an edge in one colour, or null.
+ */
+export function insetEdges(value) {
+  if (!value || value === 'none') return null;
+  const sides = [0, 0, 0, 0];
+  let colour = null;
+  for (const part of value.split(/,(?![^(]*\))/)) {
+    const c = /(?:rgba?|color-mix|hsla?)\(.*\)|#[0-9a-f]{3,8}\b|\b[a-z]+$/i.exec(part.replace(/^\s*inset\s+/, ''))?.[0];
+    if (!/^\s*inset\b/.test(part) || !c || (colour && colour !== c)) return null;
+    colour = c;
+    const [x = 0, y = 0, blur = 0, spread = 0] = part.replace(/^\s*inset\s+/, '').replace(c, '').trim().split(/\s+/).map((n) => parseFloat(n) || 0);
+    if (blur) return null;
+    const grow = (i, n) => { sides[i] = Math.max(sides[i], n); };
+    for (let i = 0; i < 4; i++) grow(i, spread);
+    if (x > 0) grow(0, x + spread); else if (x < 0) grow(2, -x + spread);
+    if (y > 0) grow(1, y + spread); else if (y < 0) grow(3, -y + spread);
+  }
+  return sides.some(Boolean) ? { sides, color: colour } : null;
+}
+
+// Viewport units are read at a desktop window, 1280 by 800, the size the
+// native controls are designed for.
+const VIEWPORT = { vw: 12.8, vh: 8, vmin: 8, vmax: 12.8 };
+
 export function evalCalc(v) {
-  return v.replace(/calc\(([^()]*)\)/g, (m, expr) => {
-    const unit = /px/.test(expr) ? 'px' : '';
-    if (/%|em|vw|vh|fr/.test(expr)) return m;
-    const js = expr.replace(/px/g, '');
-    if (!/^[\d.\s+\-*/()]+$/.test(js)) return m;
-    const n = Function(`return (${js})`)();
-    return Number.isFinite(n) ? `${Math.round(n * 1000) / 1000}${unit}` : m;
-  });
+  let prev;
+  do {
+    prev = v;
+    v = v.replace(/\b(calc|clamp|min|max)\(([^()]*)\)/g, (m, fn, body) => {
+      const args = body.split(',').map((a) => a.trim().replace(/([\d.]+)(vw|vh|vmin|vmax)\b/g, (_, n, u) => `${n * VIEWPORT[u]}px`));
+      const unit = args.some((a) => /px/.test(a)) ? 'px' : '';
+      const nums = args.map((a) => {
+        if (/%|em|fr|var\(/.test(a)) return NaN;
+        const js = a.replace(/px/g, '');
+        return /^[\d.\s+\-*/()]+$/.test(js) ? Function(`return (${js})`)() : NaN;
+      });
+      if (nums.some((n) => !Number.isFinite(n))) return m;
+      const n = fn === 'calc' ? nums[0] : fn === 'min' ? Math.min(...nums) : fn === 'max' ? Math.max(...nums) : Math.max(nums[0], Math.min(nums[1], nums[2]));
+      return `${Math.round(n * 1000) / 1000}${unit}`;
+    });
+  } while (v !== prev);
+  return v;
 }

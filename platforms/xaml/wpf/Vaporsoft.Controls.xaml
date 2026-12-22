@@ -89,12 +89,12 @@
     <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.OnCarmine}"/>
     <Style.Triggers>
       <Trigger Property="IsMouseOver" Value="True">
-        <Setter Property="Background" Value="{DynamicResource Vs.Brush.btn.p.Background}"/>
-        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.btn.p.Background}"/>
+        <Setter Property="Background" Value="{DynamicResource Vs.Brush.btn-p-bz.Background}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.btn-p-bz.Background}"/>
       </Trigger>
       <Trigger Property="IsPressed" Value="True">
-        <Setter Property="Background" Value="{DynamicResource Vs.Brush.btn.p.Background2}"/>
-        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.btn.p.Background2}"/>
+        <Setter Property="Background" Value="{DynamicResource Vs.Brush.btn.p.Background}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.btn.p.Background}"/>
       </Trigger>
     </Style.Triggers>
   </Style>
@@ -106,12 +106,12 @@
     <Setter Property="Width" Value="32"/>
     <Style.Triggers>
       <Trigger Property="IsMouseOver" Value="True">
-        <Setter Property="Background" Value="{DynamicResource Vs.Brush.btn.p.Background}"/>
-        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.btn.p.Background}"/>
+        <Setter Property="Background" Value="{DynamicResource Vs.Brush.btn-p-bz.Background}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.btn-p-bz.Background}"/>
       </Trigger>
       <Trigger Property="IsPressed" Value="True">
-        <Setter Property="Background" Value="{DynamicResource Vs.Brush.btn.p.Background2}"/>
-        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.btn.p.Background2}"/>
+        <Setter Property="Background" Value="{DynamicResource Vs.Brush.btn.p.Background}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.btn.p.Background}"/>
       </Trigger>
     </Style.Triggers>
   </Style>
@@ -124,12 +124,12 @@
     <Setter Property="FontSize" Value="11"/>
     <Style.Triggers>
       <Trigger Property="IsMouseOver" Value="True">
-        <Setter Property="Background" Value="{DynamicResource Vs.Brush.btn.p.Background}"/>
-        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.btn.p.Background}"/>
+        <Setter Property="Background" Value="{DynamicResource Vs.Brush.btn-p-bz.Background}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.btn-p-bz.Background}"/>
       </Trigger>
       <Trigger Property="IsPressed" Value="True">
-        <Setter Property="Background" Value="{DynamicResource Vs.Brush.btn.p.Background2}"/>
-        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.btn.p.Background2}"/>
+        <Setter Property="Background" Value="{DynamicResource Vs.Brush.btn.p.Background}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.btn.p.Background}"/>
       </Trigger>
     </Style.Triggers>
   </Style>
@@ -143,12 +143,12 @@
     <Setter Property="FontSize" Value="11"/>
     <Style.Triggers>
       <Trigger Property="IsMouseOver" Value="True">
-        <Setter Property="Background" Value="{DynamicResource Vs.Brush.btn.p.Background}"/>
-        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.btn.p.Background}"/>
+        <Setter Property="Background" Value="{DynamicResource Vs.Brush.btn-p-bz.Background}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.btn-p-bz.Background}"/>
       </Trigger>
       <Trigger Property="IsPressed" Value="True">
-        <Setter Property="Background" Value="{DynamicResource Vs.Brush.btn.p.Background2}"/>
-        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.btn.p.Background2}"/>
+        <Setter Property="Background" Value="{DynamicResource Vs.Brush.btn.p.Background}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.btn.p.Background}"/>
       </Trigger>
     </Style.Triggers>
   </Style>
@@ -161,12 +161,12 @@
     <Setter Property="FontSize" Value="13"/>
     <Style.Triggers>
       <Trigger Property="IsMouseOver" Value="True">
-        <Setter Property="Background" Value="{DynamicResource Vs.Brush.btn.p.Background}"/>
-        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.btn.p.Background}"/>
+        <Setter Property="Background" Value="{DynamicResource Vs.Brush.btn-p-bz.Background}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.btn-p-bz.Background}"/>
       </Trigger>
       <Trigger Property="IsPressed" Value="True">
-        <Setter Property="Background" Value="{DynamicResource Vs.Brush.btn.p.Background2}"/>
-        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.btn.p.Background2}"/>
+        <Setter Property="Background" Value="{DynamicResource Vs.Brush.btn.p.Background}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.btn.p.Background}"/>
       </Trigger>
     </Style.Triggers>
   </Style>
@@ -180,12 +180,12 @@
     <Setter Property="FontSize" Value="13"/>
     <Style.Triggers>
       <Trigger Property="IsMouseOver" Value="True">
-        <Setter Property="Background" Value="{DynamicResource Vs.Brush.btn.p.Background}"/>
-        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.btn.p.Background}"/>
+        <Setter Property="Background" Value="{DynamicResource Vs.Brush.btn-p-bz.Background}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.btn-p-bz.Background}"/>
       </Trigger>
       <Trigger Property="IsPressed" Value="True">
-        <Setter Property="Background" Value="{DynamicResource Vs.Brush.btn.p.Background2}"/>
-        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.btn.p.Background2}"/>
+        <Setter Property="Background" Value="{DynamicResource Vs.Brush.btn.p.Background}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.btn.p.Background}"/>
       </Trigger>
     </Style.Triggers>
   </Style>
@@ -856,5 +856,817 @@
         </ControlTemplate>
       </Setter.Value>
     </Setter>
+  </Style>
+  <Style x:Key="Vs.bnr-button" TargetType="ButtonBase">
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+    <Setter Property="Padding" Value="0"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Body}"/>
+    <Setter Property="FontSize" Value="14"/>
+    <Setter Property="FontWeight" Value="Normal"/>
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="vs:Vs.CornerRadius" Value="0"/>
+    <Setter Property="FocusVisualStyle">
+      <Setter.Value>
+        <Style>
+          <Setter Property="Control.Template">
+            <Setter.Value>
+              <ControlTemplate>
+                <Rectangle Margin="-4" Stroke="{DynamicResource Vs.Brush.Focus}" StrokeThickness="2" SnapsToDevicePixels="True"/>
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
+        </Style>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ButtonBase">
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding vs:Vs.CornerRadius}" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True"/>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="IsMouseOver" Value="True">
+        <Setter Property="Background" Value="{DynamicResource Vs.Brush.bnr-button.Background}"/>
+      </Trigger>
+      <Trigger Property="IsPressed" Value="True">
+        <Setter Property="Background" Value="Transparent"/>
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="Vs.cal-h-button" TargetType="ButtonBase">
+    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Line}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+    <Setter Property="Padding" Value="0"/>
+    <Setter Property="Height" Value="28"/>
+    <Setter Property="Width" Value="28"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Heading}"/>
+    <Setter Property="FontSize" Value="14"/>
+    <Setter Property="FontWeight" Value="Medium"/>
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="vs:Vs.CornerRadius" Value="2"/>
+    <Setter Property="FocusVisualStyle">
+      <Setter.Value>
+        <Style>
+          <Setter Property="Control.Template">
+            <Setter.Value>
+              <ControlTemplate>
+                <Rectangle Margin="-4" Stroke="{DynamicResource Vs.Brush.Focus}" StrokeThickness="2" SnapsToDevicePixels="True"/>
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
+        </Style>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ButtonBase">
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding vs:Vs.CornerRadius}" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True"/>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="IsMouseOver" Value="True">
+        <Setter Property="Background" Value="{DynamicResource Vs.Brush.Alt}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
+      </Trigger>
+      <Trigger Property="IsPressed" Value="True">
+        <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+        <Setter Property="Background" Value="Transparent"/>
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="Vs.chip" TargetType="ButtonBase">
+    <Setter Property="Background" Value="{DynamicResource Vs.Brush.Panel}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
+    <Setter Property="Padding" Value="8,0,4,0"/>
+    <Setter Property="Height" Value="24"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Mono}"/>
+    <Setter Property="FontSize" Value="11"/>
+    <Setter Property="FontWeight" Value="Medium"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="vs:Vs.CornerRadius" Value="2"/>
+    <Setter Property="FocusVisualStyle">
+      <Setter.Value>
+        <Style>
+          <Setter Property="Control.Template">
+            <Setter.Value>
+              <ControlTemplate>
+                <Rectangle Margin="-4" Stroke="{DynamicResource Vs.Brush.Focus}" StrokeThickness="2" SnapsToDevicePixels="True"/>
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
+        </Style>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ButtonBase">
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding vs:Vs.CornerRadius}" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True"/>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="IsMouseOver" Value="True">
+        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Ink}"/>
+      </Trigger>
+      <Trigger Property="IsPressed" Value="True">
+        <Setter Property="Background" Value="{DynamicResource Vs.Brush.Well}"/>
+      </Trigger>
+      <Trigger Property="IsEnabled" Value="False">
+        <Setter Property="Opacity" Value="0.4"/>
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="Vs.clr" TargetType="ButtonBase">
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Carmine}"/>
+    <Setter Property="Padding" Value="0"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Mono}"/>
+    <Setter Property="FontSize" Value="11"/>
+    <Setter Property="FontWeight" Value="Medium"/>
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="vs:Vs.CornerRadius" Value="0"/>
+    <Setter Property="FocusVisualStyle">
+      <Setter.Value>
+        <Style>
+          <Setter Property="Control.Template">
+            <Setter.Value>
+              <ControlTemplate>
+                <Rectangle Margin="-4" Stroke="{DynamicResource Vs.Brush.Focus}" StrokeThickness="2" SnapsToDevicePixels="True"/>
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
+        </Style>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ButtonBase">
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding vs:Vs.CornerRadius}" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True"/>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="Vs.copy" TargetType="ButtonBase">
+    <Setter Property="Background" Value="{DynamicResource Vs.Brush.Panel}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+    <Setter Property="Padding" Value="12,0,12,0"/>
+    <Setter Property="Height" Value="32"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Mono}"/>
+    <Setter Property="FontSize" Value="11"/>
+    <Setter Property="FontWeight" Value="Medium"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="vs:Vs.CornerRadius" Value="2"/>
+    <Setter Property="FocusVisualStyle">
+      <Setter.Value>
+        <Style>
+          <Setter Property="Control.Template">
+            <Setter.Value>
+              <ControlTemplate>
+                <Rectangle Margin="-4" Stroke="{DynamicResource Vs.Brush.Focus}" StrokeThickness="2" SnapsToDevicePixels="True"/>
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
+        </Style>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ButtonBase">
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding vs:Vs.CornerRadius}" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True"/>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="IsMouseOver" Value="True">
+        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Ink}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
+      </Trigger>
+      <Trigger Property="IsPressed" Value="True">
+        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="Vs.cw-btn-cmd" TargetType="ButtonBase">
+    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Line}"/>
+    <Setter Property="BorderThickness" Value="1,0,0,0"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+    <Setter Property="Padding" Value="12,1,13,1"/>
+    <Setter Property="Height" Value="40"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Mono}"/>
+    <Setter Property="FontSize" Value="11"/>
+    <Setter Property="FontWeight" Value="Medium"/>
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="vs:Vs.CornerRadius" Value="0"/>
+    <Setter Property="FocusVisualStyle">
+      <Setter.Value>
+        <Style>
+          <Setter Property="Control.Template">
+            <Setter.Value>
+              <ControlTemplate>
+                <Rectangle Margin="-4" Stroke="{DynamicResource Vs.Brush.Focus}" StrokeThickness="2" SnapsToDevicePixels="True"/>
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
+        </Style>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ButtonBase">
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding vs:Vs.CornerRadius}" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True"/>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="IsMouseOver" Value="True">
+        <Setter Property="Background" Value="{DynamicResource Vs.Brush.Panel}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Ink}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
+        <Setter Property="Padding" Value="12,0,12,0"/>
+      </Trigger>
+      <Trigger Property="IsPressed" Value="True">
+        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Line}"/>
+        <Setter Property="BorderThickness" Value="1,0,0,0"/>
+        <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+        <Setter Property="Padding" Value="12,1,13,1"/>
+        <Setter Property="Background" Value="Transparent"/>
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="Vs.ib2" TargetType="ButtonBase">
+    <Setter Property="BorderBrush" Value="Transparent"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+    <Setter Property="Padding" Value="0"/>
+    <Setter Property="Height" Value="32"/>
+    <Setter Property="Width" Value="32"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Body}"/>
+    <Setter Property="FontSize" Value="16"/>
+    <Setter Property="FontWeight" Value="Normal"/>
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="vs:Vs.CornerRadius" Value="2"/>
+    <Setter Property="FocusVisualStyle">
+      <Setter.Value>
+        <Style>
+          <Setter Property="Control.Template">
+            <Setter.Value>
+              <ControlTemplate>
+                <Rectangle Margin="-4" Stroke="{DynamicResource Vs.Brush.Focus}" StrokeThickness="2" SnapsToDevicePixels="True"/>
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
+        </Style>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ButtonBase">
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding vs:Vs.CornerRadius}" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True"/>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="ToggleButton.IsChecked" Value="True">
+        <Setter Property="Background" Value="{DynamicResource Vs.Brush.CarmineTint}"/>
+      </Trigger>
+      <Trigger Property="IsMouseOver" Value="True">
+        <Setter Property="Background" Value="{DynamicResource Vs.Brush.Alt}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
+      </Trigger>
+      <Trigger Property="IsPressed" Value="True">
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+        <Setter Property="Background" Value="Transparent"/>
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="Vs.ib2-pa-h" TargetType="ButtonBase">
+    <Setter Property="BorderBrush" Value="Transparent"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+    <Setter Property="Padding" Value="0"/>
+    <Setter Property="Height" Value="32"/>
+    <Setter Property="Width" Value="32"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Mono}"/>
+    <Setter Property="FontSize" Value="10"/>
+    <Setter Property="FontWeight" Value="Medium"/>
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="vs:Vs.CornerRadius" Value="2"/>
+    <Setter Property="FocusVisualStyle">
+      <Setter.Value>
+        <Style>
+          <Setter Property="Control.Template">
+            <Setter.Value>
+              <ControlTemplate>
+                <Rectangle Margin="-4" Stroke="{DynamicResource Vs.Brush.Focus}" StrokeThickness="2" SnapsToDevicePixels="True"/>
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
+        </Style>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ButtonBase">
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding vs:Vs.CornerRadius}" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True"/>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="ToggleButton.IsChecked" Value="True">
+        <Setter Property="Background" Value="{DynamicResource Vs.Brush.CarmineTint}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Carmine}"/>
+      </Trigger>
+      <Trigger Property="IsMouseOver" Value="True">
+        <Setter Property="Background" Value="{DynamicResource Vs.Brush.Alt}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
+      </Trigger>
+      <Trigger Property="IsPressed" Value="True">
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+        <Setter Property="Background" Value="Transparent"/>
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="Vs.ib2-tbar" TargetType="ButtonBase">
+    <Setter Property="BorderBrush" Value="Transparent"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+    <Setter Property="Padding" Value="0"/>
+    <Setter Property="Height" Value="32"/>
+    <Setter Property="Width" Value="32"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Body}"/>
+    <Setter Property="FontSize" Value="16"/>
+    <Setter Property="FontWeight" Value="Normal"/>
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="vs:Vs.CornerRadius" Value="2"/>
+    <Setter Property="FocusVisualStyle">
+      <Setter.Value>
+        <Style>
+          <Setter Property="Control.Template">
+            <Setter.Value>
+              <ControlTemplate>
+                <Rectangle Margin="-4" Stroke="{DynamicResource Vs.Brush.Focus}" StrokeThickness="2" SnapsToDevicePixels="True"/>
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
+        </Style>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ButtonBase">
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding vs:Vs.CornerRadius}" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True"/>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="ToggleButton.IsChecked" Value="True">
+        <Setter Property="Background" Value="{DynamicResource Vs.Brush.CarmineTint}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Carmine}"/>
+      </Trigger>
+      <Trigger Property="IsMouseOver" Value="True">
+        <Setter Property="Background" Value="{DynamicResource Vs.Brush.Alt}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
+      </Trigger>
+      <Trigger Property="IsPressed" Value="True">
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+        <Setter Property="Background" Value="Transparent"/>
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="Vs.iw-sel" TargetType="ButtonBase">
+    <Setter Property="Background" Value="{DynamicResource Vs.Brush.Well}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+    <Setter Property="Padding" Value="0,0,12,0"/>
+    <Setter Property="Height" Value="32"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Body}"/>
+    <Setter Property="FontSize" Value="14"/>
+    <Setter Property="FontWeight" Value="Normal"/>
+    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="vs:Vs.CornerRadius" Value="2"/>
+    <Setter Property="FocusVisualStyle">
+      <Setter.Value>
+        <Style>
+          <Setter Property="Control.Template">
+            <Setter.Value>
+              <ControlTemplate>
+                <Rectangle Margin="-4" Stroke="{DynamicResource Vs.Brush.Focus}" StrokeThickness="2" SnapsToDevicePixels="True"/>
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
+        </Style>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ButtonBase">
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding vs:Vs.CornerRadius}" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True"/>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="IsMouseOver" Value="True">
+        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Ink}"/>
+      </Trigger>
+      <Trigger Property="IsEnabled" Value="False">
+        <Setter Property="Opacity" Value="0.45"/>
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="Vs.num-button" TargetType="ButtonBase">
+    <Setter Property="Background" Value="{DynamicResource Vs.Brush.Alt}"/>
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+    <Setter Property="Padding" Value="0"/>
+    <Setter Property="Width" Value="32"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Body}"/>
+    <Setter Property="FontSize" Value="16"/>
+    <Setter Property="FontWeight" Value="Normal"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="vs:Vs.CornerRadius" Value="0"/>
+    <Setter Property="FocusVisualStyle">
+      <Setter.Value>
+        <Style>
+          <Setter Property="Control.Template">
+            <Setter.Value>
+              <ControlTemplate>
+                <Rectangle Margin="-4" Stroke="{DynamicResource Vs.Brush.Focus}" StrokeThickness="2" SnapsToDevicePixels="True"/>
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
+        </Style>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ButtonBase">
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding vs:Vs.CornerRadius}" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True"/>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="IsMouseOver" Value="True">
+        <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
+      </Trigger>
+      <Trigger Property="IsPressed" Value="True">
+        <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="Vs.seg-button" TargetType="ButtonBase">
+    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Line}"/>
+    <Setter Property="BorderThickness" Value="1,0,0,0"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+    <Setter Property="Padding" Value="14,0,14,0"/>
+    <Setter Property="Height" Value="32"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Mono}"/>
+    <Setter Property="FontSize" Value="11"/>
+    <Setter Property="FontWeight" Value="Medium"/>
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="vs:Vs.CornerRadius" Value="0"/>
+    <Setter Property="FocusVisualStyle">
+      <Setter.Value>
+        <Style>
+          <Setter Property="Control.Template">
+            <Setter.Value>
+              <ControlTemplate>
+                <Rectangle Margin="-4" Stroke="{DynamicResource Vs.Brush.Focus}" StrokeThickness="2" SnapsToDevicePixels="True"/>
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
+        </Style>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ButtonBase">
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding vs:Vs.CornerRadius}" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True"/>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="ToggleButton.IsChecked" Value="True">
+        <Setter Property="Background" Value="{DynamicResource Vs.Brush.Ink}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Bg}"/>
+      </Trigger>
+      <Trigger Property="IsMouseOver" Value="True">
+        <Setter Property="Background" Value="{DynamicResource Vs.Brush.Alt}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
+      </Trigger>
+      <Trigger Property="IsPressed" Value="True">
+        <Setter Property="Background" Value="{DynamicResource Vs.Brush.Line}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="Vs.seg-vw-sw-button" TargetType="ButtonBase">
+    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Line}"/>
+    <Setter Property="BorderThickness" Value="1,0,0,0"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+    <Setter Property="Padding" Value="0"/>
+    <Setter Property="Height" Value="32"/>
+    <Setter Property="Width" Value="32"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Mono}"/>
+    <Setter Property="FontSize" Value="11"/>
+    <Setter Property="FontWeight" Value="Medium"/>
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="vs:Vs.CornerRadius" Value="0"/>
+    <Setter Property="FocusVisualStyle">
+      <Setter.Value>
+        <Style>
+          <Setter Property="Control.Template">
+            <Setter.Value>
+              <ControlTemplate>
+                <Rectangle Margin="-4" Stroke="{DynamicResource Vs.Brush.Focus}" StrokeThickness="2" SnapsToDevicePixels="True"/>
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
+        </Style>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ButtonBase">
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding vs:Vs.CornerRadius}" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True"/>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="ToggleButton.IsChecked" Value="True">
+        <Setter Property="Background" Value="{DynamicResource Vs.Brush.Ink}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Bg}"/>
+      </Trigger>
+      <Trigger Property="IsMouseOver" Value="True">
+        <Setter Property="Background" Value="{DynamicResource Vs.Brush.Alt}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
+      </Trigger>
+      <Trigger Property="IsPressed" Value="True">
+        <Setter Property="Background" Value="{DynamicResource Vs.Brush.Line}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="Vs.sel" TargetType="ButtonBase">
+    <Setter Property="Background" Value="{DynamicResource Vs.Brush.Panel}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
+    <Setter Property="Padding" Value="12,0,8,0"/>
+    <Setter Property="Height" Value="32"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Body}"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="FontWeight" Value="Normal"/>
+    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="vs:Vs.CornerRadius" Value="2"/>
+    <Setter Property="FocusVisualStyle">
+      <Setter.Value>
+        <Style>
+          <Setter Property="Control.Template">
+            <Setter.Value>
+              <ControlTemplate>
+                <Rectangle Margin="-4" Stroke="{DynamicResource Vs.Brush.Focus}" StrokeThickness="2" SnapsToDevicePixels="True"/>
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
+        </Style>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ButtonBase">
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding vs:Vs.CornerRadius}" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True"/>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="IsMouseOver" Value="True">
+        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Ink}"/>
+      </Trigger>
+      <Trigger Property="IsPressed" Value="True">
+        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="Vs.ta" TargetType="ButtonBase">
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Bg}"/>
+    <Setter Property="Padding" Value="0"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Mono}"/>
+    <Setter Property="FontSize" Value="11"/>
+    <Setter Property="FontWeight" Value="Medium"/>
+    <Setter Property="Opacity" Value="0.8"/>
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="vs:Vs.CornerRadius" Value="0"/>
+    <Setter Property="FocusVisualStyle">
+      <Setter.Value>
+        <Style>
+          <Setter Property="Control.Template">
+            <Setter.Value>
+              <ControlTemplate>
+                <Rectangle Margin="-4" Stroke="{DynamicResource Vs.Brush.Focus}" StrokeThickness="2" SnapsToDevicePixels="True"/>
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
+        </Style>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ButtonBase">
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding vs:Vs.CornerRadius}" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True"/>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="IsMouseOver" Value="True">
+        <Setter Property="Opacity" Value="1"/>
+      </Trigger>
+      <Trigger Property="IsPressed" Value="True">
+        <Setter Property="Opacity" Value="0.8"/>
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="Vs.tabs-tab" TargetType="ButtonBase">
+    <Setter Property="BorderThickness" Value="0,0,0,2"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+    <Setter Property="Padding" Value="16,2,16,0"/>
+    <Setter Property="Height" Value="40"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Heading}"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="FontWeight" Value="Medium"/>
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="vs:Vs.CornerRadius" Value="0"/>
+    <Setter Property="FocusVisualStyle">
+      <Setter.Value>
+        <Style>
+          <Setter Property="Control.Template">
+            <Setter.Value>
+              <ControlTemplate>
+                <Rectangle Margin="-4" Stroke="{DynamicResource Vs.Brush.Focus}" StrokeThickness="2" SnapsToDevicePixels="True"/>
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
+        </Style>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ButtonBase">
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding vs:Vs.CornerRadius}" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True"/>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="ToggleButton.IsChecked" Value="True">
+        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Carmine}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
+      </Trigger>
+      <Trigger Property="IsMouseOver" Value="True">
+        <Setter Property="Background" Value="{DynamicResource Vs.Brush.tabs-tab.Background}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
+      </Trigger>
+      <Trigger Property="IsPressed" Value="True">
+        <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+        <Setter Property="Background" Value="Transparent"/>
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="Vs.xb" TargetType="ButtonBase">
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Mute}"/>
+    <Setter Property="Padding" Value="0"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Mono}"/>
+    <Setter Property="FontSize" Value="11"/>
+    <Setter Property="FontWeight" Value="Medium"/>
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="vs:Vs.CornerRadius" Value="0"/>
+    <Setter Property="FocusVisualStyle">
+      <Setter.Value>
+        <Style>
+          <Setter Property="Control.Template">
+            <Setter.Value>
+              <ControlTemplate>
+                <Rectangle Margin="-4" Stroke="{DynamicResource Vs.Brush.Focus}" StrokeThickness="2" SnapsToDevicePixels="True"/>
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
+        </Style>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ButtonBase">
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding vs:Vs.CornerRadius}" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True"/>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="IsMouseOver" Value="True">
+        <Setter Property="Background" Value="{DynamicResource Vs.Brush.Alt}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Carmine}"/>
+      </Trigger>
+      <Trigger Property="IsPressed" Value="True">
+        <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Mute}"/>
+        <Setter Property="Background" Value="Transparent"/>
+      </Trigger>
+    </Style.Triggers>
   </Style>
 </ResourceDictionary>

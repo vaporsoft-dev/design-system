@@ -1,3 +1,7 @@
-<Border BorderThickness="2" CornerRadius="2" Width="40" Height="40" HorizontalAlignment="Left">
-  <TextBlock Text="済" FontFamily="{DynamicResource Vs.Font.Kanji}" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource Vs.Brush.Carmine}" TextWrapping="Wrap" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+<Border Background="{DynamicResource Vs.Brush.seal.Background}" BorderBrush="{DynamicResource Vs.Brush.Carmine}" BorderThickness="2" CornerRadius="2" Width="40" Height="40" HorizontalAlignment="Left" RenderTransform="1,-0.07,0.07,1,0,0" RenderTransformOrigin="0.5,0.5">
+  <Border BorderBrush="{DynamicResource Vs.Brush.Bg}" BorderThickness="2">
+    <Border BorderBrush="{DynamicResource Vs.Brush.Carmine}" BorderThickness="1">
+      <TextBlock Text="済" FontFamily="{DynamicResource Vs.Font.Kanji}" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource Vs.Brush.Carmine}" TextWrapping="Wrap" VerticalAlignment="Center" TextAlignment="Center" HorizontalAlignment="Center"/>
+    </Border>
+  </Border>
 </Border>

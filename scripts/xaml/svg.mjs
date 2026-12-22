@@ -279,6 +279,10 @@ function rectPath(x, y, w, h, rx, ry) {
   );
 }
 
+function ellipsePath(cx, cy, rx, ry) {
+  return `M${cx - rx} ${cy}A${rx} ${ry} 0 1 0 ${cx + rx} ${cy}A${rx} ${ry} 0 1 0 ${cx - rx} ${cy}Z`;
+}
+
 function circlePath(cx, cy, r) {
   return `M${cx - r} ${cy}A${r} ${r} 0 1 0 ${cx + r} ${cy}A${r} ${r} 0 1 0 ${cx - r} ${cy}Z`;
 }
@@ -293,6 +297,19 @@ const INHERIT = [
 
 const compose = (p, c) => ({ a: p.a * c.a, d: p.d * c.d, e: p.a * c.e + p.e, f: p.d * c.f + p.f });
 
+// translate() and scale() only: the shapes stay axis-aligned, so they can
+// be flattened without a matrix. Anything else is refused.
+function parseTransform(v) {
+  let t = { a: 1, d: 1, e: 0, f: 0 };
+  const re = /(translate|scale)\(([^)]*)\)/g;
+  if (v.replace(re, '').trim()) throw new Error(`transform "${v}" is not supported`);
+  for (const [, fn, args] of v.matchAll(re)) {
+    const [x, y] = args.trim().split(/[\s,]+/).map(Number);
+    t = compose(t, fn === 'translate' ? { a: 1, d: 1, e: x, f: y ?? 0 } : { a: x, d: y ?? x, e: 0, f: 0 });
+  }
+  return t;
+}
+
 function viewBoxTransform(attrs) {
   const vb = (attrs.viewBox || '').trim().split(/[\s,]+/).map(Number);
   const x = num(attrs.x), y = num(attrs.y);
@@ -306,8 +323,10 @@ function viewBoxTransform(attrs) {
 }
 
 // Paint value -> { kind: 'none' | 'current' | 'color', color: '#rrggbb', opacity }
-function paint(value, ctx, lenient) {
+function paint(value, ctx, lenient, raw) {
   if (value === undefined || value === 'none' || value === 'transparent') return null;
+  // raw: leave CSS colours (var(), rgb()) for the caller to resolve.
+  if (raw) return value === 'currentColor' ? { kind: 'current' } : { kind: 'css', value: value.trim() };
   if (value === 'currentColor') {
     if (ctx.color && ctx.color !== 'currentColor') return { kind: 'color', color: lenient ? '#000000' : normHex(ctx.color) };
     return { kind: 'current' };
@@ -337,17 +356,20 @@ export function flatten(svg, opts = {}) {
   const items = [];
   const base = { fill: '#000000', 'stroke-width': '1', 'stroke-linecap': 'butt', 'stroke-linejoin': 'miter', 'stroke-miterlimit': '4' };
 
+  // opts.css(node, ancestors) adds what a stylesheet sets on the node.
+  const lineage = [];
   function styleOf(node, parent) {
     const s = { ...parent };
     for (const k of INHERIT) if (node.attrs[k] !== undefined) s[k] = node.attrs[k];
+    if (opts.css) Object.assign(s, opts.css(node, lineage));
     return s;
   }
 
   function emit(segs, node, style, T, clip) {
     const scale = Math.sqrt(Math.abs(T.a * T.d));
     const op = num(node.attrs.opacity, 1);
-    const fill = paint(style.fill, style, opts.lenient);
-    const stroke = paint(style.stroke, style, opts.lenient);
+    const fill = paint(style.fill, style, opts.lenient, opts.raw);
+    const stroke = paint(style.stroke, style, opts.lenient, opts.raw);
     if (fill) fill.opacity = num(style['fill-opacity'], 1);
     if (stroke) stroke.opacity = num(style['stroke-opacity'], 1);
     if (!fill && !stroke) return;
@@ -382,22 +404,34 @@ export function flatten(svg, opts = {}) {
         c = { x0: Math.max(clip.x0, x), y0: Math.max(clip.y0, y), x1: Math.min(clip.x1, x + w), y1: Math.min(clip.y1, y + h) };
         t = compose(T, viewBoxTransform(A));
       }
+      lineage.push(node);
       for (const child of node.children) walk(child, s, t, c, false);
+      lineage.pop();
       return;
     }
     if (node.tag === 'g') {
-      if (node.attrs.transform) throw new Error('group transforms are not supported');
       const s = styleOf(node, style);
-      for (const child of node.children) walk(child, s, T, clip, false);
+      const t = node.attrs.transform ? compose(T, parseTransform(node.attrs.transform)) : T;
+      lineage.push(node);
+      for (const child of node.children) walk(child, s, t, clip, false);
+      lineage.pop();
       return;
     }
-    if (node.attrs.transform) throw new Error(`transform on <${node.tag}> is not supported`);
+    if (node.attrs.transform) T = compose(T, parseTransform(node.attrs.transform));
     const s = styleOf(node, style);
     const A = node.attrs;
     if (node.tag === 'path') emit(absolutize(A.d), node, s, T, clip);
     else if (node.tag === 'rect')
       emit(absolutize(rectPath(num(A.x), num(A.y), num(A.width), num(A.height), A.rx && num(A.rx), A.ry && num(A.ry))), node, s, T, clip);
     else if (node.tag === 'circle') emit(absolutize(circlePath(num(A.cx), num(A.cy), num(A.r))), node, s, T, clip);
+    else if (node.tag === 'ellipse') emit(absolutize(ellipsePath(num(A.cx), num(A.cy), num(A.rx), num(A.ry))), node, s, T, clip);
+    else if (node.tag === 'line') emit(absolutize(`M${num(A.x1)} ${num(A.y1)}L${num(A.x2)} ${num(A.y2)}`), node, { ...s, fill: 'none' }, T, clip);
+    else if (node.tag === 'polyline' || node.tag === 'polygon') {
+      const pts = (A.points || '').trim().split(/[\s,]+/).map(Number);
+      let d = '';
+      for (let i = 0; i + 1 < pts.length; i += 2) d += `${i ? 'L' : 'M'}${pts[i]} ${pts[i + 1]}`;
+      emit(absolutize(d + (node.tag === 'polygon' ? 'Z' : '')), node, s, T, clip);
+    }
     else if (node.tag === 'text') {
       if (!opts.text) throw new Error('icon has <text> but no text layout was given');
       const content = decode(node.children.filter((c) => c.tag === '#text').map((c) => c.text).join(''));

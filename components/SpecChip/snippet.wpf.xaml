@@ -1,27 +1,30 @@
 <Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="2" HorizontalAlignment="Left" ClipToBounds="True">
-  <WrapPanel Orientation="Horizontal" TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
-    <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,1,0" Padding="16,8">
+  <Grid TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*"/>
+      <ColumnDefinition Width="*"/>
+      <ColumnDefinition Width="*"/>
+    </Grid.ColumnDefinitions>
+    <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,1,0" Padding="16,8" Grid.Column="0">
       <StackPanel>
         <TextBlock Text="LABEL" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" TextWrapping="Wrap" Margin="0,0,0,4"/>
         <TextBlock Text="Value" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" FontWeight="Medium" LineHeight="14.4" VerticalAlignment="Center" LineStackingStrategy="BlockLineHeight"/>
       </StackPanel>
     </Border>
-    <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,1,0" Padding="16,8">
+    <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,1,0" Padding="16,8" Grid.Column="1">
       <StackPanel>
         <TextBlock Text="LABEL" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" TextWrapping="Wrap" Margin="0,0,0,4"/>
         <TextBlock Text="Value" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" FontWeight="Medium" LineHeight="14.4" VerticalAlignment="Center" LineStackingStrategy="BlockLineHeight"/>
       </StackPanel>
     </Border>
-    <Border Padding="16,8">
+    <Border Padding="16,8" Grid.Column="2">
       <StackPanel>
         <TextBlock Text="STATUS" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" TextWrapping="Wrap" Margin="0,0,0,4"/>
         <StackPanel Orientation="Horizontal" TextElement.FontFamily="{DynamicResource Vs.Font.Mono}" TextElement.FontSize="12" TextElement.FontWeight="Medium">
-          <Border Background="{DynamicResource Vs.Brush.Ok}" Width="6" Height="6" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,8,0">
-            <StackPanel HorizontalAlignment="Left"/>
-          </Border>
+          <Border Background="{DynamicResource Vs.Brush.Ok}" Width="6" Height="6" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,8,0"/>
           <TextBlock Text="Active" LineHeight="14.4" VerticalAlignment="Center" LineStackingStrategy="BlockLineHeight"/>
         </StackPanel>
       </StackPanel>
     </Border>
-  </WrapPanel>
+  </Grid>
 </Border>

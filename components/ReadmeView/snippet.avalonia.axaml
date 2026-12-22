@@ -8,8 +8,14 @@
   <TextBlock Text="Description text." LineHeight="23.1" TextWrapping="Wrap" Margin="0,0,0,12"/>
   <Border Padding="20,0,0,0" Margin="0,0,0,12">
     <StackPanel>
-      <TextBlock Text="First item" LineHeight="23.1" TextWrapping="Wrap"/>
-      <TextBlock Text="Second item" LineHeight="23.1" TextWrapping="Wrap"/>
+      <Grid ColumnDefinitions="15,*" Margin="-15,0,0,0">
+        <TextBlock Text="•" Grid.Column="0" HorizontalAlignment="Right" Margin="0,0,6,0" LineHeight="23.1"/>
+        <TextBlock Text="First item" LineHeight="23.1" TextWrapping="Wrap" Grid.Column="1"/>
+      </Grid>
+      <Grid ColumnDefinitions="15,*" Margin="-15,0,0,0">
+        <TextBlock Text="•" Grid.Column="0" HorizontalAlignment="Right" Margin="0,0,6,0" LineHeight="23.1"/>
+        <TextBlock Text="Second item" LineHeight="23.1" TextWrapping="Wrap" Grid.Column="1"/>
+      </Grid>
     </StackPanel>
   </Border>
 </StackPanel>

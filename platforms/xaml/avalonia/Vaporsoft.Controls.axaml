@@ -74,12 +74,12 @@
     <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Bg}"/>
   </Style>
   <Style Selector=":is(Button).btn.p:pointerover">
-    <Setter Property="Background" Value="{DynamicResource Vs.Brush.btn.p.Background}"/>
-    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.btn.p.Background}"/>
+    <Setter Property="Background" Value="{DynamicResource Vs.Brush.btn-p-bz.Background}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.btn-p-bz.Background}"/>
   </Style>
   <Style Selector=":is(Button).btn.p:pressed">
-    <Setter Property="Background" Value="{DynamicResource Vs.Brush.btn.p.Background2}"/>
-    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.btn.p.Background2}"/>
+    <Setter Property="Background" Value="{DynamicResource Vs.Brush.btn.p.Background}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.btn.p.Background}"/>
   </Style>
   <Style Selector=":is(Button).btn.g">
     <Setter Property="Background" Value="Transparent"/>
@@ -303,4 +303,654 @@
   <Style Selector="TextBox.iw.area:pointerover /template/ Border#Bd"><Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Ink}"/></Style>
   <Style Selector="TextBox.iw.area:focus-within /template/ Border#Bd"><Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Ink}"/></Style>
   <Style Selector="TextBox.iw.area:disabled"><Setter Property="Opacity" Value="0.4"/></Style>
+  <Style Selector=":is(Button).bnr-button">
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="CornerRadius" Value="0"/>
+    <Setter Property="FocusAdorner">
+      <FocusAdornerTemplate>
+        <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
+      </FocusAdornerTemplate>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+          <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector=":is(Button).bnr-button">
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+    <Setter Property="Padding" Value="0"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Body}"/>
+    <Setter Property="FontSize" Value="14"/>
+    <Setter Property="FontWeight" Value="Normal"/>
+    <Setter Property="Background" Value="Transparent"/>
+  </Style>
+  <Style Selector=":is(Button).bnr-button:pointerover">
+    <Setter Property="Background" Value="{DynamicResource Vs.Brush.bnr-button.Background}"/>
+  </Style>
+  <Style Selector=":is(Button).bnr-button:pressed">
+    <Setter Property="Background" Value="Transparent"/>
+  </Style>
+  <Style Selector=":is(Button).cal-h-button">
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="CornerRadius" Value="2"/>
+    <Setter Property="FocusAdorner">
+      <FocusAdornerTemplate>
+        <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
+      </FocusAdornerTemplate>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+          <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector=":is(Button).cal-h-button">
+    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Line}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+    <Setter Property="Padding" Value="0"/>
+    <Setter Property="Height" Value="28"/>
+    <Setter Property="Width" Value="28"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Heading}"/>
+    <Setter Property="FontSize" Value="14"/>
+    <Setter Property="FontWeight" Value="Medium"/>
+    <Setter Property="Background" Value="Transparent"/>
+  </Style>
+  <Style Selector=":is(Button).cal-h-button:pointerover">
+    <Setter Property="Background" Value="{DynamicResource Vs.Brush.Alt}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
+  </Style>
+  <Style Selector=":is(Button).cal-h-button:pressed">
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+    <Setter Property="Background" Value="Transparent"/>
+  </Style>
+  <Style Selector=":is(Button).chip">
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="CornerRadius" Value="2"/>
+    <Setter Property="FocusAdorner">
+      <FocusAdornerTemplate>
+        <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
+      </FocusAdornerTemplate>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+          <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector=":is(Button).chip">
+    <Setter Property="Background" Value="{DynamicResource Vs.Brush.Panel}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
+    <Setter Property="Padding" Value="8,0,4,0"/>
+    <Setter Property="Height" Value="24"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Mono}"/>
+    <Setter Property="FontSize" Value="11"/>
+    <Setter Property="FontWeight" Value="Medium"/>
+  </Style>
+  <Style Selector=":is(Button).chip:pointerover">
+    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Ink}"/>
+  </Style>
+  <Style Selector=":is(Button).chip:pressed">
+    <Setter Property="Background" Value="{DynamicResource Vs.Brush.Well}"/>
+  </Style>
+  <Style Selector=":is(Button).chip:disabled">
+    <Setter Property="Opacity" Value="0.4"/>
+  </Style>
+  <Style Selector=":is(Button).clr">
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="CornerRadius" Value="0"/>
+    <Setter Property="FocusAdorner">
+      <FocusAdornerTemplate>
+        <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
+      </FocusAdornerTemplate>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+          <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector=":is(Button).clr">
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Carmine}"/>
+    <Setter Property="Padding" Value="0"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Mono}"/>
+    <Setter Property="FontSize" Value="11"/>
+    <Setter Property="FontWeight" Value="Medium"/>
+    <Setter Property="LetterSpacing" Value="0.88"/>
+    <Setter Property="Background" Value="Transparent"/>
+  </Style>
+  <Style Selector=":is(Button).copy">
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="CornerRadius" Value="2"/>
+    <Setter Property="FocusAdorner">
+      <FocusAdornerTemplate>
+        <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
+      </FocusAdornerTemplate>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+          <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector=":is(Button).copy">
+    <Setter Property="Background" Value="{DynamicResource Vs.Brush.Panel}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+    <Setter Property="Padding" Value="12,0,12,0"/>
+    <Setter Property="Height" Value="32"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Mono}"/>
+    <Setter Property="FontSize" Value="11"/>
+    <Setter Property="FontWeight" Value="Medium"/>
+  </Style>
+  <Style Selector=":is(Button).copy:pointerover">
+    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Ink}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
+  </Style>
+  <Style Selector=":is(Button).copy:pressed">
+    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+  </Style>
+  <Style Selector=":is(Button).cw-btn-cmd">
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="CornerRadius" Value="0"/>
+    <Setter Property="FocusAdorner">
+      <FocusAdornerTemplate>
+        <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
+      </FocusAdornerTemplate>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+          <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector=":is(Button).cw-btn-cmd">
+    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Line}"/>
+    <Setter Property="BorderThickness" Value="1,0,0,0"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+    <Setter Property="Padding" Value="12,1,13,1"/>
+    <Setter Property="Height" Value="40"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Mono}"/>
+    <Setter Property="FontSize" Value="11"/>
+    <Setter Property="FontWeight" Value="Medium"/>
+    <Setter Property="Background" Value="Transparent"/>
+  </Style>
+  <Style Selector=":is(Button).cw-btn-cmd:pointerover">
+    <Setter Property="Background" Value="{DynamicResource Vs.Brush.Panel}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Ink}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
+    <Setter Property="Padding" Value="12,0,12,0"/>
+  </Style>
+  <Style Selector=":is(Button).cw-btn-cmd:pressed">
+    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Line}"/>
+    <Setter Property="BorderThickness" Value="1,0,0,0"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+    <Setter Property="Padding" Value="12,1,13,1"/>
+    <Setter Property="Background" Value="Transparent"/>
+  </Style>
+  <Style Selector=":is(Button).ib2">
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="CornerRadius" Value="2"/>
+    <Setter Property="FocusAdorner">
+      <FocusAdornerTemplate>
+        <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
+      </FocusAdornerTemplate>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+          <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector=":is(Button).ib2">
+    <Setter Property="BorderBrush" Value="Transparent"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+    <Setter Property="Padding" Value="0"/>
+    <Setter Property="Height" Value="32"/>
+    <Setter Property="Width" Value="32"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Body}"/>
+    <Setter Property="FontSize" Value="16"/>
+    <Setter Property="FontWeight" Value="Normal"/>
+    <Setter Property="Background" Value="Transparent"/>
+  </Style>
+  <Style Selector=":is(Button).ib2:checked">
+    <Setter Property="Background" Value="{DynamicResource Vs.Brush.CarmineTint}"/>
+  </Style>
+  <Style Selector=":is(Button).ib2:pointerover">
+    <Setter Property="Background" Value="{DynamicResource Vs.Brush.Alt}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
+  </Style>
+  <Style Selector=":is(Button).ib2:pressed">
+    <Setter Property="BorderBrush" Value="Transparent"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+    <Setter Property="Background" Value="Transparent"/>
+  </Style>
+  <Style Selector=":is(Button).ib2-pa-h">
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="CornerRadius" Value="2"/>
+    <Setter Property="FocusAdorner">
+      <FocusAdornerTemplate>
+        <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
+      </FocusAdornerTemplate>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+          <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector=":is(Button).ib2-pa-h">
+    <Setter Property="BorderBrush" Value="Transparent"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+    <Setter Property="Padding" Value="0"/>
+    <Setter Property="Height" Value="32"/>
+    <Setter Property="Width" Value="32"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Mono}"/>
+    <Setter Property="FontSize" Value="10"/>
+    <Setter Property="FontWeight" Value="Medium"/>
+    <Setter Property="LetterSpacing" Value="1.2"/>
+    <Setter Property="Background" Value="Transparent"/>
+  </Style>
+  <Style Selector=":is(Button).ib2-pa-h:checked">
+    <Setter Property="Background" Value="{DynamicResource Vs.Brush.CarmineTint}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Carmine}"/>
+  </Style>
+  <Style Selector=":is(Button).ib2-pa-h:pointerover">
+    <Setter Property="Background" Value="{DynamicResource Vs.Brush.Alt}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
+  </Style>
+  <Style Selector=":is(Button).ib2-pa-h:pressed">
+    <Setter Property="BorderBrush" Value="Transparent"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+    <Setter Property="Background" Value="Transparent"/>
+  </Style>
+  <Style Selector=":is(Button).ib2-tbar">
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="CornerRadius" Value="2"/>
+    <Setter Property="FocusAdorner">
+      <FocusAdornerTemplate>
+        <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
+      </FocusAdornerTemplate>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+          <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector=":is(Button).ib2-tbar">
+    <Setter Property="BorderBrush" Value="Transparent"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+    <Setter Property="Padding" Value="0"/>
+    <Setter Property="Height" Value="32"/>
+    <Setter Property="Width" Value="32"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Body}"/>
+    <Setter Property="FontSize" Value="16"/>
+    <Setter Property="FontWeight" Value="Normal"/>
+    <Setter Property="Background" Value="Transparent"/>
+  </Style>
+  <Style Selector=":is(Button).ib2-tbar:checked">
+    <Setter Property="Background" Value="{DynamicResource Vs.Brush.CarmineTint}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Carmine}"/>
+  </Style>
+  <Style Selector=":is(Button).ib2-tbar:pointerover">
+    <Setter Property="Background" Value="{DynamicResource Vs.Brush.Alt}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
+  </Style>
+  <Style Selector=":is(Button).ib2-tbar:pressed">
+    <Setter Property="BorderBrush" Value="Transparent"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+    <Setter Property="Background" Value="Transparent"/>
+  </Style>
+  <Style Selector=":is(Button).iw-sel">
+    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="CornerRadius" Value="2"/>
+    <Setter Property="FocusAdorner">
+      <FocusAdornerTemplate>
+        <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
+      </FocusAdornerTemplate>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+          <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector=":is(Button).iw-sel">
+    <Setter Property="Background" Value="{DynamicResource Vs.Brush.Well}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+    <Setter Property="Padding" Value="0,0,12,0"/>
+    <Setter Property="Height" Value="32"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Body}"/>
+    <Setter Property="FontSize" Value="14"/>
+    <Setter Property="FontWeight" Value="Normal"/>
+    <Setter Property="LetterSpacing" Value="0"/>
+  </Style>
+  <Style Selector=":is(Button).iw-sel:pointerover">
+    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Ink}"/>
+  </Style>
+  <Style Selector=":is(Button).iw-sel:disabled">
+    <Setter Property="Opacity" Value="0.45"/>
+  </Style>
+  <Style Selector=":is(Button).num-button">
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="CornerRadius" Value="0"/>
+    <Setter Property="FocusAdorner">
+      <FocusAdornerTemplate>
+        <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
+      </FocusAdornerTemplate>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+          <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector=":is(Button).num-button">
+    <Setter Property="Background" Value="{DynamicResource Vs.Brush.Alt}"/>
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+    <Setter Property="Padding" Value="0"/>
+    <Setter Property="Width" Value="32"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Body}"/>
+    <Setter Property="FontSize" Value="16"/>
+    <Setter Property="FontWeight" Value="Normal"/>
+  </Style>
+  <Style Selector=":is(Button).num-button:pointerover">
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
+  </Style>
+  <Style Selector=":is(Button).num-button:pressed">
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+  </Style>
+  <Style Selector=":is(Button).seg-button">
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="CornerRadius" Value="0"/>
+    <Setter Property="FocusAdorner">
+      <FocusAdornerTemplate>
+        <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
+      </FocusAdornerTemplate>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+          <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector=":is(Button).seg-button">
+    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Line}"/>
+    <Setter Property="BorderThickness" Value="1,0,0,0"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+    <Setter Property="Padding" Value="14,0,14,0"/>
+    <Setter Property="Height" Value="32"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Mono}"/>
+    <Setter Property="FontSize" Value="11"/>
+    <Setter Property="FontWeight" Value="Medium"/>
+    <Setter Property="LetterSpacing" Value="0.88"/>
+    <Setter Property="Background" Value="Transparent"/>
+  </Style>
+  <Style Selector=":is(Button).seg-button:checked">
+    <Setter Property="Background" Value="{DynamicResource Vs.Brush.Ink}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Bg}"/>
+  </Style>
+  <Style Selector=":is(Button).seg-button:pointerover">
+    <Setter Property="Background" Value="{DynamicResource Vs.Brush.Alt}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
+  </Style>
+  <Style Selector=":is(Button).seg-button:pressed">
+    <Setter Property="Background" Value="{DynamicResource Vs.Brush.Line}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+  </Style>
+  <Style Selector=":is(Button).seg-vw-sw-button">
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="CornerRadius" Value="0"/>
+    <Setter Property="FocusAdorner">
+      <FocusAdornerTemplate>
+        <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
+      </FocusAdornerTemplate>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+          <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector=":is(Button).seg-vw-sw-button">
+    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Line}"/>
+    <Setter Property="BorderThickness" Value="1,0,0,0"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+    <Setter Property="Padding" Value="0"/>
+    <Setter Property="Height" Value="32"/>
+    <Setter Property="Width" Value="32"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Mono}"/>
+    <Setter Property="FontSize" Value="11"/>
+    <Setter Property="FontWeight" Value="Medium"/>
+    <Setter Property="LetterSpacing" Value="0.88"/>
+    <Setter Property="Background" Value="Transparent"/>
+  </Style>
+  <Style Selector=":is(Button).seg-vw-sw-button:checked">
+    <Setter Property="Background" Value="{DynamicResource Vs.Brush.Ink}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Bg}"/>
+  </Style>
+  <Style Selector=":is(Button).seg-vw-sw-button:pointerover">
+    <Setter Property="Background" Value="{DynamicResource Vs.Brush.Alt}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
+  </Style>
+  <Style Selector=":is(Button).seg-vw-sw-button:pressed">
+    <Setter Property="Background" Value="{DynamicResource Vs.Brush.Line}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+  </Style>
+  <Style Selector=":is(Button).sel">
+    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="CornerRadius" Value="2"/>
+    <Setter Property="FocusAdorner">
+      <FocusAdornerTemplate>
+        <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
+      </FocusAdornerTemplate>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+          <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector=":is(Button).sel">
+    <Setter Property="Background" Value="{DynamicResource Vs.Brush.Panel}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
+    <Setter Property="Padding" Value="12,0,8,0"/>
+    <Setter Property="Height" Value="32"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Body}"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="FontWeight" Value="Normal"/>
+  </Style>
+  <Style Selector=":is(Button).sel:pointerover">
+    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Ink}"/>
+  </Style>
+  <Style Selector=":is(Button).sel:pressed">
+    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
+  </Style>
+  <Style Selector=":is(Button).ta">
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="CornerRadius" Value="0"/>
+    <Setter Property="FocusAdorner">
+      <FocusAdornerTemplate>
+        <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
+      </FocusAdornerTemplate>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+          <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector=":is(Button).ta">
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Bg}"/>
+    <Setter Property="Padding" Value="0"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Mono}"/>
+    <Setter Property="FontSize" Value="11"/>
+    <Setter Property="FontWeight" Value="Medium"/>
+    <Setter Property="LetterSpacing" Value="0.88"/>
+    <Setter Property="Opacity" Value="0.8"/>
+    <Setter Property="Background" Value="Transparent"/>
+  </Style>
+  <Style Selector=":is(Button).ta:pointerover">
+    <Setter Property="Opacity" Value="1"/>
+  </Style>
+  <Style Selector=":is(Button).ta:pressed">
+    <Setter Property="Opacity" Value="0.8"/>
+  </Style>
+  <Style Selector=":is(Button).tabs-tab">
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="CornerRadius" Value="0"/>
+    <Setter Property="FocusAdorner">
+      <FocusAdornerTemplate>
+        <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
+      </FocusAdornerTemplate>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+          <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector=":is(Button).tabs-tab">
+    <Setter Property="BorderThickness" Value="0,0,0,2"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+    <Setter Property="Padding" Value="16,2,16,0"/>
+    <Setter Property="Height" Value="40"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Heading}"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="FontWeight" Value="Medium"/>
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+  </Style>
+  <Style Selector=":is(Button).tabs-tab:checked">
+    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Carmine}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
+  </Style>
+  <Style Selector=":is(Button).tabs-tab:pointerover">
+    <Setter Property="Background" Value="{DynamicResource Vs.Brush.tabs-tab.Background}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
+  </Style>
+  <Style Selector=":is(Button).tabs-tab:pressed">
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+    <Setter Property="Background" Value="Transparent"/>
+  </Style>
+  <Style Selector=":is(Button).xb">
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="CornerRadius" Value="0"/>
+    <Setter Property="FocusAdorner">
+      <FocusAdornerTemplate>
+        <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
+      </FocusAdornerTemplate>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+          <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector=":is(Button).xb">
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Mute}"/>
+    <Setter Property="Padding" Value="0"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Mono}"/>
+    <Setter Property="FontSize" Value="11"/>
+    <Setter Property="FontWeight" Value="Medium"/>
+    <Setter Property="Background" Value="Transparent"/>
+  </Style>
+  <Style Selector=":is(Button).xb:pointerover">
+    <Setter Property="Background" Value="{DynamicResource Vs.Brush.Alt}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Carmine}"/>
+  </Style>
+  <Style Selector=":is(Button).xb:pressed">
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Mute}"/>
+    <Setter Property="Background" Value="Transparent"/>
+  </Style>
 </Styles>

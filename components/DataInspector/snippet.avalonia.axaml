@@ -1,8 +1,12 @@
 <Border Background="{DynamicResource Vs.Brush.CodeBg}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="1" Padding="12,8">
   <StackPanel TextElement.FontFamily="{DynamicResource Vs.Font.Mono}" TextElement.FontSize="12" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.CodeInk}">
-    <TextBlock LineHeight="22.8"><Run Text="▾" Foreground="{DynamicResource Vs.Brush.Mute}"/><Run Text="{}{"/></TextBlock>
+    <StackPanel Orientation="Horizontal">
+      <TextBlock Text="▾" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="22.8" Width="16" HorizontalAlignment="Left"/>
+      <TextBlock Text="{}{" LineHeight="22.8"/>
+    </StackPanel>
     <Border Padding="16,0,0,0">
-      <StackPanel>
+      <StackPanel Orientation="Horizontal">
+        <Border Width="16" HorizontalAlignment="Left"/>
         <TextBlock LineHeight="22.8"><Run Text="&quot;name&quot;" Foreground="{DynamicResource Vs.Brush.CodeType}"/><Run Text=": "/><Run Text="&quot;value&quot;" Foreground="{DynamicResource Vs.Brush.CodeString}"/><Run Text=","/></TextBlock>
         <Border HorizontalAlignment="Left" Opacity="0">
           <StackPanel HorizontalAlignment="Left">
@@ -12,7 +16,8 @@
       </StackPanel>
     </Border>
     <Border Padding="16,0,0,0">
-      <StackPanel>
+      <StackPanel Orientation="Horizontal">
+        <Border Width="16" HorizontalAlignment="Left"/>
         <TextBlock LineHeight="22.8"><Run Text="&quot;enabled&quot;" Foreground="{DynamicResource Vs.Brush.CodeType}"/><Run Text=": "/><Run Text="true" Foreground="{DynamicResource Vs.Brush.CodeKeyword}"/></TextBlock>
         <Border HorizontalAlignment="Left" Opacity="0">
           <StackPanel HorizontalAlignment="Left">
@@ -21,6 +26,9 @@
         </Border>
       </StackPanel>
     </Border>
-    <TextBlock LineHeight="22.8"><Run Text="}"/></TextBlock>
+    <StackPanel Orientation="Horizontal">
+      <Border Width="16" HorizontalAlignment="Left"/>
+      <TextBlock Text="}" LineHeight="22.8"/>
+    </StackPanel>
   </StackPanel>
 </Border>

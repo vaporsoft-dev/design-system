@@ -15,9 +15,9 @@
       </Grid>
     </Grid>
     <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,1,0,0" Padding="0,16,0,0" Grid.Row="2">
-      <StackPanel Spacing="12" Orientation="Horizontal">
-        <Button Classes="btn g" Content="CANCEL"/>
-        <Button Classes="btn p" Content="SAVE"/>
+      <StackPanel Spacing="12" Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button Classes="btn g" VerticalAlignment="Stretch" Content="CANCEL"/>
+        <Button Classes="btn p" VerticalAlignment="Stretch" Content="SAVE"/>
       </StackPanel>
     </Border>
   </Grid>

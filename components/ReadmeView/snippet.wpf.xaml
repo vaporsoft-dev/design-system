@@ -8,8 +8,22 @@
   <TextBlock Text="Description text." LineHeight="23.1" TextWrapping="Wrap" Margin="0,0,0,12" LineStackingStrategy="BlockLineHeight"/>
   <Border Padding="20,0,0,0" Margin="0,0,0,12">
     <StackPanel>
-      <TextBlock Text="First item" LineHeight="23.1" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
-      <TextBlock Text="Second item" LineHeight="23.1" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+      <Grid Margin="-15,0,0,0">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="15"/>
+          <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <TextBlock Text="•" Grid.Column="0" HorizontalAlignment="Right" Margin="0,0,6,0" LineHeight="23.1" LineStackingStrategy="BlockLineHeight"/>
+        <TextBlock Text="First item" LineHeight="23.1" TextWrapping="Wrap" Grid.Column="1" LineStackingStrategy="BlockLineHeight"/>
+      </Grid>
+      <Grid Margin="-15,0,0,0">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="15"/>
+          <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <TextBlock Text="•" Grid.Column="0" HorizontalAlignment="Right" Margin="0,0,6,0" LineHeight="23.1" LineStackingStrategy="BlockLineHeight"/>
+        <TextBlock Text="Second item" LineHeight="23.1" TextWrapping="Wrap" Grid.Column="1" LineStackingStrategy="BlockLineHeight"/>
+      </Grid>
     </StackPanel>
   </Border>
 </StackPanel>

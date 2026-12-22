@@ -1,0 +1,27 @@
+<Border Background="{DynamicResource Vs.Brush.CodeBg}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="2" MinHeight="40" ClipToBounds="True">
+  <Grid TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*"/>
+      <ColumnDefinition Width="Auto"/>
+    </Grid.ColumnDefinitions>
+    <Border Padding="16,0" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="0">
+      <StackPanel HorizontalAlignment="Left" TextElement.FontFamily="{DynamicResource Vs.Font.Mono}" TextElement.FontSize="13" TextElement.Foreground="{DynamicResource Vs.Brush.CodeInk}">
+        <StackPanel Orientation="Horizontal">
+          <TextBlock Text="$" LineHeight="40" Foreground="{DynamicResource Vs.Brush.Carmine}" Margin="0,0,8,0" LineStackingStrategy="BlockLineHeight"/>
+          <TextBlock Text="npm install example" LineHeight="40" LineStackingStrategy="BlockLineHeight"/>
+        </StackPanel>
+      </StackPanel>
+    </Border>
+    <Button Style="{StaticResource Vs.cw-btn-cmd}" VerticalAlignment="Center" Grid.Column="1">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+        <Viewbox Width="13" Height="13" VerticalAlignment="Center" Margin="0,0,8,0">
+          <Canvas Width="14" Height="14">
+            <Path Data="F1 M4.5,4.5 L11.5,4.5 L11.5,11.5 L4.5,11.5 Z" Stroke="{DynamicResource Vs.Brush.Soft}" StrokeThickness="1.3" StrokeStartLineCap="Flat" StrokeEndLineCap="Flat" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+            <Path Data="F1 M9.5,2.5 L2.5,2.5 L2.5,9.5" Stroke="{DynamicResource Vs.Brush.Soft}" StrokeThickness="1.3" StrokeStartLineCap="Flat" StrokeEndLineCap="Flat" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+          </Canvas>
+        </Viewbox>
+        <TextBlock Text="Copy" VerticalAlignment="Center"/>
+      </StackPanel>
+    </Button>
+  </Grid>
+</Border>

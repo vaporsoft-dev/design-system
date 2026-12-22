@@ -5,7 +5,7 @@
       <RowDefinition Height="Auto"/>
       <RowDefinition Height="Auto"/>
     </Grid.RowDefinitions>
-    <TextBlock Text="構成" FontFamily="{DynamicResource Vs.Font.Kanji}" FontSize="32" FontWeight="Bold" Foreground="{DynamicResource Vs.Brush.Carmine}" TextWrapping="Wrap" Margin="0,0,0,16" HorizontalAlignment="Left" Grid.Row="0"/>
+    <TextBlock Text="構成" FontFamily="{DynamicResource Vs.Font.Kanji}" FontSize="32" FontWeight="Bold" Foreground="{DynamicResource Vs.Brush.Carmine}" TextWrapping="Wrap" Margin="0,0,0,16" Grid.Row="0"/>
     <TextBlock Text="Title" FontFamily="{DynamicResource Vs.Font.Heading}" FontWeight="SemiBold" TextWrapping="Wrap" Grid.Row="1" Margin="0,0,0,8"/>
     <TextBlock Text="Description text." FontSize="14" Foreground="{DynamicResource Vs.Brush.Soft}" LineHeight="22.4" TextWrapping="Wrap" Grid.Row="2" LineStackingStrategy="BlockLineHeight"/>
   </Grid>

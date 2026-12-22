@@ -6,21 +6,24 @@
 // the control templates (which XAML parts draw what) are written here.
 
 import { classes, elements } from './html.mjs';
-import { computed, px } from './css.mjs';
+import { computed, insetEdges, px } from './css.mjs';
 import { brushKey, fontKey, fontWeight } from './resources.mjs';
 import { styleKey } from './writer.mjs';
 import { WebOnly } from './errors.mjs';
+import { styleOf } from './convert.mjs';
 
 const fmt = (n) => String(Math.round(n * 100) / 100);
+const PAGE_PATH_EARLY = [{ tag: 'html' }, { tag: 'body' }];
 const product = (axes) => axes.reduce((acc, axis) => acc.flatMap((c) => [c, ...axis.map((v) => [...c, v])]), [[]]);
 
 // ---------- CSS -> control properties ----------
 
+const joinSides = (v) => (v.every((x) => x === v[0]) ? fmt(v[0]) : v.map(fmt).join(','));
+
 function sides(cs, kind) {
-  const v = ['left', 'top', 'right', 'bottom'].map((s) =>
+  return joinSides(['left', 'top', 'right', 'bottom'].map((s) =>
     kind === 'border' ? (/none|hidden/.test(cs[`border-${s}-style`] || 'none') ? 0 : px(cs[`border-${s}-width`]) ?? 0) : px(cs[`${kind}-${s}`]) ?? 0,
-  );
-  return v.every((x) => x === v[0]) ? fmt(v[0]) : v.map(fmt).join(',');
+  ));
 }
 
 /** Control properties for one class combination and state, both themes. */
@@ -34,10 +37,38 @@ function boxProps(path, state, name) {
     return k ? { res: k } : k === null ? 'Transparent' : undefined;
   };
   p.Background = b('background-color', 'Background', filter);
-  p.BorderBrush = b('border-top-color', 'Border', filter);
+  // The colour of the first side that is drawn (a lone border-left still counts).
+  const drawn = ['top', 'left', 'bottom', 'right'].filter((sd) => (px(L[`border-${sd}-width`]) ?? 0) > 0 && !/none|hidden/.test(L[`border-${sd}-style`] || 'none'));
+  const visible = (sd) => !/^transparent$|rgba\([^)]*,\s*0\)$/.test(L[`border-${sd}-color`] || '');
+  const side = drawn.find(visible) || drawn[0] || 'top';
+  p.BorderBrush = b(`border-${side}-color`, 'Border', filter);
   p.BorderThickness = sides(L, 'border');
   p.Foreground = b('color', 'Text');
   p.Padding = sides(L, 'padding');
+  // One brush per control: sides drawn in another colour than the chosen one
+  // (often transparent, keeping room) become padding of the same width.
+  const widths = ['left', 'top', 'right', 'bottom'].map((sd) => (/none|hidden/.test(L[`border-${sd}-style`] || 'none') ? 0 : px(L[`border-${sd}-width`]) ?? 0));
+  const odd = ['left', 'top', 'right', 'bottom'].map((sd, i) => widths[i] > 0 && L[`border-${sd}-color`] !== L[`border-${side}-color`]);
+  if (odd.some(Boolean)) {
+    const pad = ['left', 'top', 'right', 'bottom'].map((sd, i) => (px(L[`padding-${sd}`]) ?? 0) + (odd[i] ? widths[i] : 0));
+    p.BorderThickness = joinSides(widths.map((w, i) => (odd[i] ? 0 : w)));
+    p.Padding = joinSides(pad);
+  }
+  // Inset edges (a tab's underline, a ring) draw like a border when there is none.
+  const edge = p.BorderThickness === '0' && insetEdges(L['box-shadow']);
+  if (edge) {
+    const dark = insetEdges(D['box-shadow']);
+    const k = brushKey(edge.color, (dark || edge).color, `${name}.Border`);
+    if (k) {
+      p.BorderBrush = { res: k };
+      p.BorderThickness = joinSides(edge.sides);
+      // The shadow takes no room, the border does: a one-sided edge would
+      // push the content off centre, so the opposite side gets the same room.
+      const pad = ['left', 'top', 'right', 'bottom'].map((sd) => px(L[`padding-${sd}`]) ?? 0);
+      edge.sides.forEach((n, i) => { pad[(i + 2) % 4] += Math.max(0, n - edge.sides[(i + 2) % 4]); });
+      p.Padding = joinSides(pad);
+    }
+  }
   const h = px(L.height) ?? px(L['min-height']);
   if (h != null) p.Height = fmt(h);
   const w = px(L.width);
@@ -183,7 +214,9 @@ function covers(states, target, style) {
   return states.indexOf(style) < states.indexOf(target) && style !== 'checked';
 }
 
-const DEFAULTS = { Opacity: '1', RenderTransform: { translateY: 0 }, BorderThickness: '0', Padding: '0' };
+// Only values every theme already gives. Padding and borders are not among
+// them: Fluent and the WPF default theme pad and frame a Button.
+const DEFAULTS = { Opacity: '1', RenderTransform: { translateY: 0 } };
 const isDefault = (p, v) => p in DEFAULTS && same(DEFAULTS[p], v);
 
 // ---------- families ----------
@@ -277,45 +310,117 @@ button.avType = ':is(Button)';
 
 export const FAMILIES = [button];
 
+// Buttons the markup styles with its own classes (tabs, icon buttons, the
+// segments of a toggle) get a family of their own, read from the CSS in
+// the context where the snippet uses them. Registered while converting.
+const extra = new Map();
+export const extraFamilies = () => [...extra.values()];
+export const resetFamilies = () => extra.clear();
+
+const CHECKED_ATTRS = { 'aria-selected': 'true', 'aria-pressed': 'true', 'aria-checked': 'true' };
+const UNCHECKED_ATTRS = { 'aria-selected': 'false', 'aria-pressed': 'false', 'aria-checked': 'false' };
+
+function familyFor(n, path) {
+  const cls = classes(n).filter((k) => k !== 'on' && k !== 'dis');
+  const parent = path.at(-2);
+  const where = parent?.cls?.length ? parent.cls.join('-') : parent?.tag || 'x';
+  const base0 = cls.length ? cls.join('-') : `${where}-${n.attrs.role || n.tag}`;
+  const context = path.slice(0, -1).map(({ tag, cls: c, attrs }) => ({ tag, cls: c, attrs }));
+  const self = (checked) => ({ tag: n.tag, cls: checked ? [...cls, 'on'] : cls, attrs: { ...n.attrs, ...(checked ? CHECKED_ATTRS : UNCHECKED_ATTRS) } });
+  const base = computed([...PAGE_PATH_EARLY, ...context, self(false)]);
+  const radius = fmt(px(base['border-radius']) ?? 0);
+  const cache = new Map();
+  const raw = (state) => {
+    if (!cache.has(state)) cache.set(state, boxProps([...PAGE_PATH_EARLY, ...context, self(state === 'checked')], state === 'checked' || state === 'base' ? null : state, base0));
+    return { ...cache.get(state) };
+  };
+  // The same classes can look different in another context (a copy button
+  // in a command line has a divider): those get the context in their name.
+  const look = JSON.stringify(['base', 'checked', 'hover'].map(raw));
+  let name = base0;
+  for (let i = 2; extra.has(name) && extra.get(name).look !== look; i++) name = i === 2 ? `${base0}-${where}` : `${base0}-${where}${i}`;
+  if (extra.has(name)) return extra.get(name);
+  const def = {
+    name,
+    look,
+    axes: [],
+    states: ['checked', 'hover', 'pressed', 'disabled'],
+    wpfType: () => 'ButtonBase',
+    avType: ':is(Button)',
+    props(combo, state) {
+      const p = raw(state);
+      delete p.CornerRadius;
+      if (!p.Background) p.Background = 'Transparent';
+      // An edge drawn only in some states (a selected tab's underline) keeps
+      // its room in the others, so the label doesn't move.
+      const edge = ['base', ...def.states].map((st) => raw(st).BorderThickness).find((t) => t && t !== '0');
+      if (edge && (!p.BorderThickness || p.BorderThickness === '0')) {
+        const lit = ['base', ...def.states].map(raw).find((q) => q.BorderThickness === edge);
+        Object.assign(p, { BorderThickness: edge, BorderBrush: 'Transparent', Padding: lit.Padding });
+      }
+      return p;
+    },
+    wpfBase: (i) => [
+      `${i}<Setter Property="HorizontalContentAlignment" Value="${align(base)}"/>`,
+      `${i}<Setter Property="VerticalContentAlignment" Value="Center"/>`,
+      `${i}<Setter Property="Cursor" Value="Hand"/>`,
+      `${i}<Setter Property="vs:Vs.CornerRadius" Value="${radius}"/>`,
+      ...FOCUS_WPF(i),
+      ...boxTemplateWpf(i, radius, 'ButtonBase'),
+    ],
+    avBase: () => [
+      `  <Style Selector=":is(Button).${name}">`,
+      `    <Setter Property="HorizontalContentAlignment" Value="${align(base)}"/>`,
+      `    <Setter Property="VerticalContentAlignment" Value="Center"/>`,
+      `    <Setter Property="Cursor" Value="Hand"/>`,
+      `    <Setter Property="CornerRadius" Value="${radius}"/>`,
+      ...FOCUS_AV('    '),
+      ...boxTemplateAv('    '),
+      `  </Style>`,
+    ],
+  };
+  extra.set(name, def);
+  return def;
+}
+
+const align = (cs) => (/space-between/.test(cs['justify-content'] || '') ? 'Stretch' : /start|left/.test(cs['justify-content'] || '') || (cs.display === 'flex' && !cs['justify-content']) ? 'Left' : /end|right/.test(cs['justify-content'] || '') ? 'Right' : 'Center');
+
 // ---------- snippet markup -> controls ----------
 
 const BUTTON_AXES = new Set(button.axes.flat());
 
 function buttonNode(n, path, conv) {
   const cls = classes(n);
-  const pressed = cls.includes('on') || n.attrs['aria-pressed'] === 'true';
-  const style = ['btn', ...button.axes.flatMap((axis) => axis.filter((v) => cls.includes(v)))];
-  const unknown = cls.filter((k) => k !== 'btn' && k !== 'on' && !BUTTON_AXES.has(k));
-  if (unknown.length) return null;
+  const isBtn = cls.includes('btn') && cls.every((k) => k === 'btn' || k === 'on' || k === 'dis' || BUTTON_AXES.has(k));
+  const checked = cls.includes('on') || ['aria-pressed', 'aria-selected', 'aria-checked'].some((a) => n.attrs[a] === 'true');
+  const toggles = ['aria-pressed', 'aria-selected', 'aria-checked'].some((a) => a in n.attrs) || cls.includes('on');
+  const style = isBtn ? ['btn', ...button.axes.flatMap((axis) => axis.filter((v) => cls.includes(v)))] : [familyFor(n, path).name];
   const cs = computed([{ tag: 'html' }, { tag: 'body' }, ...path]);
-  const kids = [];
-  for (const c of n.children) {
-    if (c.tag === '#text') {
-      const t = c.text.replace(/\s+/g, ' ').trim();
-      if (t) kids.push({ t: 'TextBlock', a: {}, runs: [{ text: cs['text-transform'] === 'uppercase' ? t.toUpperCase() : t, a: {} }] });
-    } else {
-      const x = conv.node(c, path, {});
-      if (x) kids.push(x);
-    }
-  }
-  const node = { t: pressed || n.attrs['aria-pressed'] ? 'ToggleButton' : 'Button', a: {}, style, c: [] };
-  if (pressed) node.a.IsChecked = 'True';
+  // The content is laid out like any other box: text, icons, a spacer.
+  const items = conv.items(n, path, styleOf(path), {});
+  const radio = ['tab', 'radio'].includes(n.attrs.role);
+  const node = { t: radio ? 'RadioButton' : toggles ? 'ToggleButton' : 'Button', a: {}, style, c: [] };
+  if (checked) node.a.IsChecked = 'True';
   // Where the markup's context changes the button (a button group squares
   // inner corners and overlaps borders), say so on the button itself.
-  const alone = computed([{ tag: 'html' }, { tag: 'body' }, { tag: n.tag, cls }]);
+  const alone = isBtn ? computed([{ tag: 'html' }, { tag: 'body' }, { tag: n.tag, cls }]) : computed([{ tag: 'html' }, { tag: 'body' }, ...path.slice(0, -1), { tag: n.tag, cls, attrs: n.attrs }]);
   const r = (v) => (v || '0').split(/\s+/).map((x) => fmt(px(x) ?? 0));
   if (cs['border-radius'] !== alone['border-radius']) {
     const [tl, tr = tl, br = tl, bl = tr] = r(cs['border-radius']);
     node.a.CornerRadius = { av: [tl, tr, br, bl].join(','), wpf: null };
     node.a['vs:Vs.CornerRadius'] = { wpf: [tl, tr, br, bl].join(','), av: null };
   }
+  if (!isBtn && sides(cs, 'border') !== sides(alone, 'border')) node.a.BorderThickness = sides(cs, 'border');
   const ml = px(cs['margin-left']), mt = px(cs['margin-top']);
   if (ml || mt) node.a.Margin = `${fmt(ml ?? 0)},${fmt(mt ?? 0)},0,0`;
   if (n.attrs.disabled != null || n.attrs['aria-disabled'] === 'true' || cls.includes('dis')) node.a.IsEnabled = 'False';
-  if (n.attrs['aria-label'] && !kids.some((k) => k.t === 'TextBlock')) node.a['AutomationProperties.Name'] = n.attrs['aria-label'];
-  if (kids.length === 1 && kids[0].t === 'TextBlock') node.content = kids[0].runs[0].text;
-  else if (kids.length === 1) node.c = kids;
-  else if (kids.length) node.c = [{ t: 'StackPanel', a: { Orientation: 'Horizontal' }, gap: { Horizontal: px(cs.gap) ?? 0 }, c: kids.map((k) => ({ ...k, a: { ...k.a, VerticalAlignment: 'Center' } })) }];
+  if (n.attrs['aria-label'] && !items.some((k) => k.text)) node.a['AutomationProperties.Name'] = n.attrs['aria-label'];
+  const only = items.length === 1 ? items[0] : null;
+  if (only?.text && only.runs.length === 1 && !Object.keys(only.runs[0].a).length) node.content = only.runs[0].text;
+  else if (only) node.c = [only.node ?? { t: 'TextBlock', a: {}, runs: only.runs }];
+  else if (items.length) node.c = [conv.panel(styleOf(path), items)];
+  // A block-level button (a select's face) fills its line, as on the web.
+  if ((!/^inline/.test(cs.display || 'inline') && px(cs.width) == null) || cs.width === '100%') node.a.HorizontalAlignment = 'Stretch';
   conv.uses.add(styleKey(style));
   return node;
 }
@@ -327,7 +432,13 @@ export function matchControl(n, path, conv) {
     if (!conv) return true;
     return buttonNode(n, path, conv);
   }
+  if (n.tag === 'button' || ((n.tag === 'a' || n.tag === 'div' || n.tag === 'span') && ['button', 'tab'].includes(n.attrs.role))) {
+    return conv ? buttonNode(n, path, conv) : true;
+  }
   if (cls.includes('ch') && elements(n).some((c) => ['cbx', 'rdo', 'swi'].some((k) => classes(c).includes(k)))) {
+    return conv ? choiceNode(n, path, conv) : true;
+  }
+  if (['cbx', 'rdo', 'swi'].some((k) => cls.includes(k)) && ['switch', 'checkbox', 'radio'].includes(n.attrs.role)) {
     return conv ? choiceNode(n, path, conv) : true;
   }
   if (cls.includes('iw') && !cls.includes('sel') && !cls.includes('tags') && elements(n).some((c) => c.tag === 'input' || c.tag === 'textarea')) {
@@ -515,7 +626,9 @@ export const HAND_STYLES = [choiceStyles, fieldStyles];
 // ---------- markup -> choice and field controls ----------
 
 function choiceNode(n, path, conv) {
-  const boxEl = elements(n).find((c) => ['cbx', 'rdo', 'swi'].some((k) => classes(c).includes(k)));
+  // A .ch row with its box and label, or a lone box (a switch in a form row).
+  const isBox = (c) => ['cbx', 'rdo', 'swi'].some((k) => classes(c).includes(k));
+  const boxEl = isBox(n) ? n : elements(n).find(isBox);
   const kind = ['cbx', 'rdo', 'swi'].find((k) => classes(boxEl).includes(k));
   const label = n.children.filter((c) => c !== boxEl).map((c) => (c.tag === '#text' ? c.text : '')).join('').replace(/\s+/g, ' ').trim();
   const on = classes(boxEl).includes('on') || boxEl.attrs['aria-checked'] === 'true';

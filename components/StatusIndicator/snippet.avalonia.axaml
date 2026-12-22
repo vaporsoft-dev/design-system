@@ -1,6 +1,4 @@
 <StackPanel Spacing="8" Orientation="Horizontal" HorizontalAlignment="Left" TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="14" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
-  <Border Background="{DynamicResource Vs.Brush.Ok}" Width="6" Height="6" HorizontalAlignment="Left" VerticalAlignment="Center">
-    <StackPanel HorizontalAlignment="Left"/>
-  </Border>
+  <Border Background="{DynamicResource Vs.Brush.Ok}" Width="6" Height="6" HorizontalAlignment="Left" VerticalAlignment="Center"/>
   <TextBlock Text="Running" LineHeight="22.4" VerticalAlignment="Center"/>
 </StackPanel>

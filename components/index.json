@@ -43,8 +43,9 @@
    "preview": "components/Logo/preview.html",
    "readme": "components/Logo/README.md",
    "xaml": {
-    "status": "web-only",
-    "reason": "The snippet draws an inline SVG that is not in the icon set."
+    "status": "converted",
+    "wpf": "components/Logo/snippet.wpf.xaml",
+    "avalonia": "components/Logo/snippet.avalonia.axaml"
    }
   },
   {
@@ -59,8 +60,9 @@
    "preview": "components/ProductMark/preview.html",
    "readme": "components/ProductMark/README.md",
    "xaml": {
-    "status": "web-only",
-    "reason": "The snippet draws an inline SVG that is not in the icon set."
+    "status": "converted",
+    "wpf": "components/ProductMark/snippet.wpf.xaml",
+    "avalonia": "components/ProductMark/snippet.avalonia.axaml"
    }
   },
   {
@@ -93,7 +95,7 @@
    "readme": "components/Motifs/README.md",
    "xaml": {
     "status": "web-only",
-    "reason": "The snippet .leader draws generated content (::before or ::after)."
+    "reason": "The snippet .leader has a ::after that uses a CSS transform."
    }
   },
   {
@@ -260,7 +262,7 @@
    "readme": "components/MotionSets/README.md",
    "xaml": {
     "status": "web-only",
-    "reason": "The snippet .btn has no XAML mapping yet."
+    "reason": "The snippet <i> is animated."
    }
   },
   {
@@ -770,7 +772,7 @@
    "readme": "components/AppIcons/README.md",
    "xaml": {
     "status": "web-only",
-    "reason": "The snippet draws an inline SVG that is not in the icon set."
+    "reason": "The snippet draws SVG text."
    }
   },
   {
@@ -866,8 +868,9 @@
    "preview": "components/CopyButton/preview.html",
    "readme": "components/CopyButton/README.md",
    "xaml": {
-    "status": "web-only",
-    "reason": "The snippet .copy has no XAML mapping yet."
+    "status": "converted",
+    "wpf": "components/CopyButton/snippet.wpf.xaml",
+    "avalonia": "components/CopyButton/snippet.avalonia.axaml"
    }
   },
   {
@@ -916,8 +919,9 @@
    "preview": "components/ThemeToggle/preview.html",
    "readme": "components/ThemeToggle/README.md",
    "xaml": {
-    "status": "web-only",
-    "reason": "The snippet <button> has no XAML mapping yet."
+    "status": "converted",
+    "wpf": "components/ThemeToggle/snippet.wpf.xaml",
+    "avalonia": "components/ThemeToggle/snippet.avalonia.axaml"
    }
   },
   {
@@ -1057,8 +1061,9 @@
    "preview": "components/NumberStepper/preview.html",
    "readme": "components/NumberStepper/README.md",
    "xaml": {
-    "status": "web-only",
-    "reason": "The snippet <button> has no XAML mapping yet."
+    "status": "converted",
+    "wpf": "components/NumberStepper/snippet.wpf.xaml",
+    "avalonia": "components/NumberStepper/snippet.avalonia.axaml"
    }
   },
   {
@@ -1090,8 +1095,9 @@
    "preview": "components/Select/preview.html",
    "readme": "components/Select/README.md",
    "xaml": {
-    "status": "web-only",
-    "reason": "The snippet .iw has no XAML mapping yet."
+    "status": "converted",
+    "wpf": "components/Select/snippet.wpf.xaml",
+    "avalonia": "components/Select/snippet.avalonia.axaml"
    }
   },
   {
@@ -1122,8 +1128,9 @@
    "preview": "components/DatePicker/preview.html",
    "readme": "components/DatePicker/README.md",
    "xaml": {
-    "status": "web-only",
-    "reason": "The snippet <button> has no XAML mapping yet."
+    "status": "converted",
+    "wpf": "components/DatePicker/snippet.wpf.xaml",
+    "avalonia": "components/DatePicker/snippet.avalonia.axaml"
    }
   },
   {
@@ -1155,7 +1162,7 @@
    "readme": "components/TagInput/README.md",
    "xaml": {
     "status": "web-only",
-    "reason": "The snippet <button> has no XAML mapping yet."
+    "reason": "The snippet <input> has no XAML mapping yet."
    }
   },
   {
@@ -1264,8 +1271,9 @@
    "preview": "components/Tabs/preview.html",
    "readme": "components/Tabs/README.md",
    "xaml": {
-    "status": "web-only",
-    "reason": "The snippet <button> has no XAML mapping yet."
+    "status": "converted",
+    "wpf": "components/Tabs/snippet.wpf.xaml",
+    "avalonia": "components/Tabs/snippet.avalonia.axaml"
    }
   },
   {
@@ -1314,7 +1322,7 @@
    "readme": "components/Stepper/README.md",
    "xaml": {
     "status": "web-only",
-    "reason": "The snippet .dn draws generated content (::before or ::after)."
+    "reason": "The snippet .dn places a ::after with position: absolute."
    }
   },
   {
@@ -1363,8 +1371,9 @@
    "preview": "components/FilterBar/preview.html",
    "readme": "components/FilterBar/README.md",
    "xaml": {
-    "status": "web-only",
-    "reason": "The snippet .xb has no XAML mapping yet."
+    "status": "converted",
+    "wpf": "components/FilterBar/snippet.wpf.xaml",
+    "avalonia": "components/FilterBar/snippet.avalonia.axaml"
    }
   },
   {
@@ -1424,7 +1433,7 @@
    "readme": "components/DetailList/README.md",
    "xaml": {
     "status": "web-only",
-    "reason": "The snippet <dt> draws generated content (::before or ::after)."
+    "reason": "The snippet <dt> draws a dotted or dashed ::after."
    }
   },
   {
@@ -1456,8 +1465,9 @@
    "preview": "components/ViewTypes/preview.html",
    "readme": "components/ViewTypes/README.md",
    "xaml": {
-    "status": "web-only",
-    "reason": "The snippet <button> has no XAML mapping yet."
+    "status": "converted",
+    "wpf": "components/ViewTypes/snippet.wpf.xaml",
+    "avalonia": "components/ViewTypes/snippet.avalonia.axaml"
    }
   },
   {
@@ -1473,7 +1483,7 @@
    "readme": "components/Chart/README.md",
    "xaml": {
     "status": "web-only",
-    "reason": "The snippet draws an inline SVG that is not in the icon set."
+    "reason": "The snippet draws SVG text."
    }
   },
   {
@@ -1489,7 +1499,7 @@
    "readme": "components/ChartKit/README.md",
    "xaml": {
     "status": "web-only",
-    "reason": "The snippet draws an inline SVG that is not in the icon set."
+    "reason": "The snippet draws SVG text."
    }
   },
   {
@@ -1634,7 +1644,7 @@
    "readme": "components/Skeleton/README.md",
    "xaml": {
     "status": "web-only",
-    "reason": "The snippet .sk draws generated content (::before or ::after)."
+    "reason": "The snippet .sk places a ::after with position: absolute."
    }
   },
   {
@@ -1666,7 +1676,7 @@
    "readme": "components/ActivityList/README.md",
    "xaml": {
     "status": "web-only",
-    "reason": "The snippet <ol> draws generated content (::before or ::after)."
+    "reason": "The snippet <ol> places a ::before with position: absolute."
    }
   },
   {
@@ -1682,7 +1692,7 @@
    "readme": "components/Timeline/README.md",
    "xaml": {
     "status": "web-only",
-    "reason": "The snippet .tln draws generated content (::before or ::after)."
+    "reason": "The snippet .tln places a ::before with position: absolute."
    }
   },
   {
@@ -1715,7 +1725,7 @@
    "readme": "components/Tooltip/README.md",
    "xaml": {
     "status": "web-only",
-    "reason": "The snippet .tip draws generated content (::before or ::after)."
+    "reason": "The snippet .tip places a ::after with position: absolute."
    }
   },
   {
@@ -1774,8 +1784,9 @@
    "preview": "components/Tag/preview.html",
    "readme": "components/Tag/README.md",
    "xaml": {
-    "status": "web-only",
-    "reason": "The snippet .tag draws generated content (::before or ::after)."
+    "status": "converted",
+    "wpf": "components/Tag/snippet.wpf.xaml",
+    "avalonia": "components/Tag/snippet.avalonia.axaml"
    }
   },
   {
@@ -1953,7 +1964,7 @@
    "readme": "components/ProductCard/README.md",
    "xaml": {
     "status": "web-only",
-    "reason": "The snippet draws an inline SVG that is not in the icon set."
+    "reason": "The snippet .lab uses position: absolute."
    }
   },
   {
@@ -1969,7 +1980,7 @@
    "readme": "components/ProductLoom/README.md",
    "xaml": {
     "status": "web-only",
-    "reason": "The snippet <button> has no XAML mapping yet."
+    "reason": "The snippet .role uses position: absolute."
    }
   },
   {
@@ -2047,7 +2058,7 @@
    "readme": "components/AppWindow/README.md",
    "xaml": {
     "status": "web-only",
-    "reason": "The snippet .vw draws generated content (::before or ::after)."
+    "reason": "The snippet .vw places a ::before with position: absolute."
    }
   },
   {
@@ -2062,8 +2073,9 @@
    "preview": "components/Panel/preview.html",
    "readme": "components/Panel/README.md",
    "xaml": {
-    "status": "web-only",
-    "reason": "The snippet .ib2 has no XAML mapping yet."
+    "status": "converted",
+    "wpf": "components/Panel/snippet.wpf.xaml",
+    "avalonia": "components/Panel/snippet.avalonia.axaml"
    }
   },
   {
@@ -2112,8 +2124,9 @@
    "preview": "components/Inspector/preview.html",
    "readme": "components/Inspector/README.md",
    "xaml": {
-    "status": "web-only",
-    "reason": "The snippet .swi draws generated content (::before or ::after)."
+    "status": "converted",
+    "wpf": "components/Inspector/snippet.wpf.xaml",
+    "avalonia": "components/Inspector/snippet.avalonia.axaml"
    }
   },
   {
@@ -2144,8 +2157,9 @@
    "preview": "components/Toolbar/preview.html",
    "readme": "components/Toolbar/README.md",
    "xaml": {
-    "status": "web-only",
-    "reason": "The snippet .ib2 has no XAML mapping yet."
+    "status": "converted",
+    "wpf": "components/Toolbar/snippet.wpf.xaml",
+    "avalonia": "components/Toolbar/snippet.avalonia.axaml"
    }
   },
   {
@@ -2177,8 +2191,9 @@
    "preview": "components/Dialog/preview.html",
    "readme": "components/Dialog/README.md",
    "xaml": {
-    "status": "web-only",
-    "reason": "The snippet .ib2 has no XAML mapping yet."
+    "status": "converted",
+    "wpf": "components/Dialog/snippet.wpf.xaml",
+    "avalonia": "components/Dialog/snippet.avalonia.axaml"
    }
   },
   {
@@ -2210,7 +2225,7 @@
    "readme": "components/Popover/README.md",
    "xaml": {
     "status": "web-only",
-    "reason": "The snippet .pop draws generated content (::before or ::after)."
+    "reason": "The snippet .pop places a ::before with position: absolute."
    }
   },
   {
@@ -2275,8 +2290,9 @@
    "preview": "components/Banner/preview.html",
    "readme": "components/Banner/README.md",
    "xaml": {
-    "status": "web-only",
-    "reason": "The snippet <button> has no XAML mapping yet."
+    "status": "converted",
+    "wpf": "components/Banner/snippet.wpf.xaml",
+    "avalonia": "components/Banner/snippet.avalonia.axaml"
    }
   },
   {
@@ -2291,8 +2307,9 @@
    "preview": "components/Notice/preview.html",
    "readme": "components/Notice/README.md",
    "xaml": {
-    "status": "web-only",
-    "reason": "The snippet .ta has no XAML mapping yet."
+    "status": "converted",
+    "wpf": "components/Notice/snippet.wpf.xaml",
+    "avalonia": "components/Notice/snippet.avalonia.axaml"
    }
   },
   {
@@ -2325,7 +2342,7 @@
    "readme": "components/NotificationCentre/README.md",
    "xaml": {
     "status": "web-only",
-    "reason": "The snippet .ib2 has no XAML mapping yet."
+    "reason": "The snippet .nci places a ::after with position: absolute."
    }
   },
   {
@@ -2369,7 +2386,7 @@
    "readme": "components/CodeWindow/README.md",
    "xaml": {
     "status": "web-only",
-    "reason": "The snippet .cw-btn has no XAML mapping yet."
+    "reason": "The snippet .l fills a ::before with counter(ln)."
    }
   },
   {
@@ -2401,8 +2418,9 @@
    "preview": "components/DiffView/preview.html",
    "readme": "components/DiffView/README.md",
    "xaml": {
-    "status": "web-only",
-    "reason": "The snippet .l draws generated content (::before or ::after)."
+    "status": "converted",
+    "wpf": "components/DiffView/snippet.wpf.xaml",
+    "avalonia": "components/DiffView/snippet.avalonia.axaml"
    }
   },
   {
@@ -2417,8 +2435,9 @@
    "preview": "components/Command/preview.html",
    "readme": "components/Command/README.md",
    "xaml": {
-    "status": "web-only",
-    "reason": "The snippet .cw-btn has no XAML mapping yet."
+    "status": "converted",
+    "wpf": "components/Command/snippet.wpf.xaml",
+    "avalonia": "components/Command/snippet.avalonia.axaml"
    }
   },
   {
@@ -2434,7 +2453,7 @@
    "readme": "components/Terminal/README.md",
    "xaml": {
     "status": "web-only",
-    "reason": "The snippet .cw-btn has no XAML mapping yet."
+    "reason": "The snippet .cur is animated."
    }
   },
   {
@@ -2494,8 +2513,9 @@
    "preview": "components/SectionHead/preview.html",
    "readme": "components/SectionHead/README.md",
    "xaml": {
-    "status": "web-only",
-    "reason": "The snippet a grid uses columns the XAML can't match (auto minmax(0,1fr))."
+    "status": "converted",
+    "wpf": "components/SectionHead/snippet.wpf.xaml",
+    "avalonia": "components/SectionHead/snippet.avalonia.axaml"
    }
   },
   {

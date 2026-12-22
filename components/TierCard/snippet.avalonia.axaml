@@ -1,7 +1,7 @@
 <Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="4" Padding="20" MaxWidth="260" Width="260" HorizontalAlignment="Left">
   <Grid RowSpacing="12" RowDefinitions="Auto,Auto,Auto,Auto" TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
-    <TextBlock Text="TIER" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LetterSpacing="1.2" LineHeight="12" TextWrapping="Wrap" HorizontalAlignment="Left" Grid.Row="0"/>
-    <TextBlock FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="32" FontWeight="Medium" LetterSpacing="-0.64" TextWrapping="Wrap" HorizontalAlignment="Left" Grid.Row="1"><Run Text="$4"/><Run Text=" / month" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" Foreground="{DynamicResource Vs.Brush.Mute}"/></TextBlock>
+    <TextBlock Text="TIER" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LetterSpacing="1.2" LineHeight="12" TextWrapping="Wrap" Grid.Row="0"/>
+    <TextBlock FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="32" FontWeight="Medium" LetterSpacing="-0.64" TextWrapping="Wrap" Grid.Row="1"><Run Text="$4"/><Run Text=" / month" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" Foreground="{DynamicResource Vs.Brush.Mute}"/></TextBlock>
     <Grid RowSpacing="8" RowDefinitions="Auto,Auto" TextElement.FontSize="14" TextElement.Foreground="{DynamicResource Vs.Brush.Soft}" Grid.Row="2">
       <StackPanel Spacing="8" Orientation="Horizontal" Grid.Row="0">
         <ContentControl Template="{StaticResource Vs.Glyph.check-16}" Width="16" Height="16" Foreground="{DynamicResource Vs.Brush.Ok}" Focusable="False" VerticalAlignment="Center"/>
@@ -12,6 +12,6 @@
         <TextBlock Text="Second perk" LineHeight="22.4" TextWrapping="Wrap" VerticalAlignment="Center"/>
       </StackPanel>
     </Grid>
-    <Button Classes="btn sm" Grid.Row="3" Content="CHOOSE"/>
+    <Button Classes="btn sm" Grid.Row="3" HorizontalAlignment="Stretch" Content="CHOOSE"/>
   </Grid>
 </Border>

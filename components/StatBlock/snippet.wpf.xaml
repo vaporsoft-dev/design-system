@@ -9,21 +9,21 @@
       <Border Padding="16" Grid.Column="0">
         <StackPanel>
           <TextBlock LineHeight="25.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"><Run Text="LABEL" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}"/></TextBlock>
-          <TextBlock Text="120" LineHeight="25.6" TextWrapping="Wrap" Margin="0,8,0,0" LineStackingStrategy="BlockLineHeight"/>
+          <TextBlock Text="120" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="30" FontWeight="Medium" LineHeight="34.5" TextWrapping="Wrap" Margin="0,8,0,0" LineStackingStrategy="BlockLineHeight"/>
           <TextBlock LineHeight="25.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"><Run Text="unit" FontSize="12" Foreground="{DynamicResource Vs.Brush.Soft}"/></TextBlock>
         </StackPanel>
       </Border>
       <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="1,0,0,0" Padding="16" Grid.Column="1">
         <StackPanel>
           <TextBlock LineHeight="25.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"><Run Text="LABEL" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}"/></TextBlock>
-          <TextBlock Text="36" LineHeight="25.6" TextWrapping="Wrap" Margin="0,8,0,0" LineStackingStrategy="BlockLineHeight"/>
+          <TextBlock Text="36" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="30" FontWeight="Medium" LineHeight="34.5" TextWrapping="Wrap" Margin="0,8,0,0" LineStackingStrategy="BlockLineHeight"/>
           <TextBlock LineHeight="25.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"><Run Text="unit" FontSize="12" Foreground="{DynamicResource Vs.Brush.Soft}"/></TextBlock>
         </StackPanel>
       </Border>
       <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="1,0,0,0" Padding="16" Grid.Column="2">
         <StackPanel>
           <TextBlock LineHeight="25.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"><Run Text="LABEL" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}"/></TextBlock>
-          <TextBlock Text="904" LineHeight="25.6" TextWrapping="Wrap" Margin="0,8,0,0" LineStackingStrategy="BlockLineHeight"/>
+          <TextBlock Text="904" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="30" FontWeight="Medium" LineHeight="34.5" TextWrapping="Wrap" Margin="0,8,0,0" LineStackingStrategy="BlockLineHeight"/>
           <TextBlock LineHeight="25.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"><Run Text="unit" FontSize="12" Foreground="{DynamicResource Vs.Brush.Soft}"/></TextBlock>
         </StackPanel>
       </Border>

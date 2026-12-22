@@ -2,7 +2,7 @@
   <Grid RowSpacing="12" RowDefinitions="Auto,Auto,Auto" TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
     <StackPanel Spacing="12" Orientation="Horizontal" Grid.Row="0">
       <Border Background="{DynamicResource Vs.Brush.CarmineFill}" BorderBrush="{DynamicResource Vs.Brush.CarmineFill}" BorderThickness="1" CornerRadius="2" Width="48" Height="48" HorizontalAlignment="Left" VerticalAlignment="Center">
-        <TextBlock Text="AB" FontFamily="{DynamicResource Vs.Font.Heading}" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.OnCarmine}" LineHeight="25.6" TextWrapping="Wrap" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+        <TextBlock Text="AB" FontFamily="{DynamicResource Vs.Font.Heading}" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.OnCarmine}" LineHeight="25.6" TextWrapping="Wrap" VerticalAlignment="Center" TextAlignment="Center" HorizontalAlignment="Center"/>
       </Border>
       <StackPanel HorizontalAlignment="Left" VerticalAlignment="Center">
         <TextBlock Text="Name" FontFamily="{DynamicResource Vs.Font.Heading}" FontWeight="Medium" LineHeight="25.6" TextWrapping="Wrap"/>
@@ -25,7 +25,7 @@
     </StackPanel>
     <WrapPanel ItemSpacing="4" Orientation="Horizontal" Grid.Row="2">
       <Button Classes="btn p sm">
-        <StackPanel Spacing="8" Orientation="Horizontal">
+        <StackPanel Spacing="8" Orientation="Horizontal" HorizontalAlignment="Center">
           <ContentControl Template="{StaticResource Vs.Glyph.heart-16}" Width="14" Height="14" Foreground="{DynamicResource Vs.Brush.OnCarmine}" Focusable="False" VerticalAlignment="Center"/>
           <TextBlock Text="TIP" VerticalAlignment="Center"/>
         </StackPanel>

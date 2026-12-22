@@ -1,0 +1,141 @@
+<Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" BoxShadow="0 1 0 0 #0A07080B, 0 12 32 -16 #2E07080B" CornerRadius="2" Padding="12" Width="280" HorizontalAlignment="Left">
+  <StackPanel TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
+    <Grid ColumnDefinitions="Auto,*,Auto,*,Auto" TextElement.FontFamily="{DynamicResource Vs.Font.Heading}" TextElement.FontSize="14" TextElement.FontWeight="Medium" Margin="0,0,0,12">
+      <Button Classes="cal-h-button" AutomationProperties.Name="Previous month" VerticalAlignment="Center" Grid.Column="0">
+        <ContentControl Template="{StaticResource Vs.Glyph.chevron-left-16}" Width="16" Height="16" Foreground="{DynamicResource Vs.Brush.Soft}" Focusable="False"/>
+      </Button>
+      <TextBlock Text="December 2026" LineHeight="22.4" TextWrapping="Wrap" VerticalAlignment="Center" Grid.Column="2"/>
+      <Button Classes="cal-h-button" AutomationProperties.Name="Next month" VerticalAlignment="Center" Grid.Column="4">
+        <ContentControl Template="{StaticResource Vs.Glyph.chevron-right-16}" Width="16" Height="16" Foreground="{DynamicResource Vs.Brush.Soft}" Focusable="False"/>
+      </Button>
+    </Grid>
+    <Grid ColumnSpacing="2" RowSpacing="2" ColumnDefinitions="*,*,*,*,*,*,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
+      <Border Padding="0,4" Grid.Column="0" Grid.Row="0">
+        <TextBlock Text="MO" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LetterSpacing="0.6" LineHeight="16" TextWrapping="Wrap" TextAlignment="Center"/>
+      </Border>
+      <Border Padding="0,4" Grid.Column="1" Grid.Row="0">
+        <TextBlock Text="TU" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LetterSpacing="0.6" LineHeight="16" TextWrapping="Wrap" TextAlignment="Center"/>
+      </Border>
+      <Border Padding="0,4" Grid.Column="2" Grid.Row="0">
+        <TextBlock Text="WE" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LetterSpacing="0.6" LineHeight="16" TextWrapping="Wrap" TextAlignment="Center"/>
+      </Border>
+      <Border Padding="0,4" Grid.Column="3" Grid.Row="0">
+        <TextBlock Text="TH" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LetterSpacing="0.6" LineHeight="16" TextWrapping="Wrap" TextAlignment="Center"/>
+      </Border>
+      <Border Padding="0,4" Grid.Column="4" Grid.Row="0">
+        <TextBlock Text="FR" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LetterSpacing="0.6" LineHeight="16" TextWrapping="Wrap" TextAlignment="Center"/>
+      </Border>
+      <Border Padding="0,4" Grid.Column="5" Grid.Row="0">
+        <TextBlock Text="SA" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LetterSpacing="0.6" LineHeight="16" TextWrapping="Wrap" TextAlignment="Center"/>
+      </Border>
+      <Border Padding="0,4" Grid.Column="6" Grid.Row="0">
+        <TextBlock Text="SU" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LetterSpacing="0.6" LineHeight="16" TextWrapping="Wrap" TextAlignment="Center"/>
+      </Border>
+      <Border CornerRadius="2" Height="34" Opacity="0.55" Grid.Column="0" Grid.Row="1">
+        <TextBlock Text="30" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="19.2" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <Border CornerRadius="2" Height="34" Grid.Column="1" Grid.Row="1">
+        <TextBlock Text="1" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" LineHeight="19.2" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <Border CornerRadius="2" Height="34" Grid.Column="2" Grid.Row="1">
+        <TextBlock Text="2" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" LineHeight="19.2" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <Border CornerRadius="2" Height="34" Grid.Column="3" Grid.Row="1">
+        <TextBlock Text="3" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" LineHeight="19.2" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <Border CornerRadius="2" Height="34" Grid.Column="4" Grid.Row="1">
+        <TextBlock Text="4" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" LineHeight="19.2" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <Border CornerRadius="2" Height="34" Grid.Column="5" Grid.Row="1">
+        <TextBlock Text="5" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" LineHeight="19.2" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <Border CornerRadius="2" Height="34" Grid.Column="6" Grid.Row="1">
+        <TextBlock Text="6" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" LineHeight="19.2" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <Border CornerRadius="2" Height="34" Grid.Column="0" Grid.Row="2">
+        <TextBlock Text="7" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" LineHeight="19.2" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <Border CornerRadius="2" Height="34" Grid.Column="1" Grid.Row="2">
+        <TextBlock Text="8" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" LineHeight="19.2" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <Border CornerRadius="2" Height="34" Grid.Column="2" Grid.Row="2">
+        <TextBlock Text="9" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" LineHeight="19.2" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <Border CornerRadius="2" Height="34" Grid.Column="3" Grid.Row="2">
+        <TextBlock Text="10" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" LineHeight="19.2" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <Border CornerRadius="2" Height="34" Grid.Column="4" Grid.Row="2">
+        <TextBlock Text="11" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" LineHeight="19.2" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <Border CornerRadius="2" Height="34" Grid.Column="5" Grid.Row="2">
+        <TextBlock Text="12" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" LineHeight="19.2" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <Border CornerRadius="2" Height="34" Grid.Column="6" Grid.Row="2">
+        <TextBlock Text="13" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" LineHeight="19.2" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <Border CornerRadius="2" Height="34" Grid.Column="0" Grid.Row="3">
+        <TextBlock Text="14" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" LineHeight="19.2" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <Border CornerRadius="2" Height="34" Grid.Column="1" Grid.Row="3">
+        <TextBlock Text="15" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" LineHeight="19.2" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <Border CornerRadius="2" Height="34" Grid.Column="2" Grid.Row="3">
+        <TextBlock Text="16" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" LineHeight="19.2" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <Border CornerRadius="2" Height="34" Grid.Column="3" Grid.Row="3">
+        <TextBlock Text="17" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" LineHeight="19.2" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <Border CornerRadius="2" Height="34" Grid.Column="4" Grid.Row="3">
+        <TextBlock Text="18" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" LineHeight="19.2" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <Border CornerRadius="2" Height="34" Grid.Column="5" Grid.Row="3">
+        <TextBlock Text="19" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" LineHeight="19.2" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <Border CornerRadius="2" Height="34" Grid.Column="6" Grid.Row="3">
+        <TextBlock Text="20" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" LineHeight="19.2" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <Border CornerRadius="2" Height="34" Grid.Column="0" Grid.Row="4">
+        <TextBlock Text="21" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" LineHeight="19.2" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <Border CornerRadius="2" Height="34" Grid.Column="1" Grid.Row="4">
+        <TextBlock Text="22" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" LineHeight="19.2" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <Border CornerRadius="2" Height="34" Grid.Column="2" Grid.Row="4">
+        <TextBlock Text="23" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" LineHeight="19.2" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <Border CornerRadius="2" Height="34" Grid.Column="3" Grid.Row="4">
+        <TextBlock Text="24" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" LineHeight="19.2" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <Border CornerRadius="2" Height="34" Grid.Column="4" Grid.Row="4">
+        <TextBlock Text="25" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" LineHeight="19.2" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <Border CornerRadius="2" Height="34" Grid.Column="5" Grid.Row="4">
+        <TextBlock Text="26" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" LineHeight="19.2" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <Border CornerRadius="2" Height="34" Grid.Column="6" Grid.Row="4">
+        <TextBlock Text="27" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" LineHeight="19.2" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <Border CornerRadius="2" Height="34" Grid.Column="0" Grid.Row="5">
+        <TextBlock Text="28" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" LineHeight="19.2" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <Border CornerRadius="2" Height="34" Grid.Column="1" Grid.Row="5">
+        <TextBlock Text="29" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" LineHeight="19.2" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <Border CornerRadius="2" Height="34" Grid.Column="2" Grid.Row="5">
+        <TextBlock Text="30" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" LineHeight="19.2" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <Border CornerRadius="2" Height="34" Grid.Column="3" Grid.Row="5">
+        <TextBlock Text="31" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" LineHeight="19.2" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <Border CornerRadius="2" Height="34" Opacity="0.55" Grid.Column="4" Grid.Row="5">
+        <TextBlock Text="1" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="19.2" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <Border CornerRadius="2" Height="34" Opacity="0.55" Grid.Column="5" Grid.Row="5">
+        <TextBlock Text="2" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="19.2" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <Border CornerRadius="2" Height="34" Opacity="0.55" Grid.Column="6" Grid.Row="5">
+        <TextBlock Text="3" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="19.2" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+    </Grid>
+  </StackPanel>
+</Border>

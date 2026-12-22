@@ -2,7 +2,7 @@
   <Grid RowSpacing="12" RowDefinitions="Auto,Auto,Auto" TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
     <StackPanel Spacing="12" Orientation="Horizontal" Grid.Row="0">
       <Border Background="{DynamicResource Vs.Brush.CarmineFill}" BorderBrush="{DynamicResource Vs.Brush.CarmineFill}" BorderThickness="1" CornerRadius="2" Width="32" Height="32" HorizontalAlignment="Left" VerticalAlignment="Center">
-        <TextBlock Text="仮" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.OnCarmine}" LineHeight="19.2" TextWrapping="Wrap" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+        <TextBlock Text="仮" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.OnCarmine}" LineHeight="19.2" TextWrapping="Wrap" VerticalAlignment="Center" TextAlignment="Center" HorizontalAlignment="Center"/>
       </Border>
       <StackPanel HorizontalAlignment="Left" VerticalAlignment="Center">
         <TextBlock Text="Version 1.1.0 is ready" FontFamily="{DynamicResource Vs.Font.Heading}" FontWeight="Medium" LineHeight="25.6" TextWrapping="Wrap"/>
@@ -11,13 +11,19 @@
     </StackPanel>
     <Border Padding="16,0,0,0" Grid.Row="1">
       <StackPanel TextElement.FontSize="13" TextElement.Foreground="{DynamicResource Vs.Brush.Soft}">
-        <TextBlock Text="First change" LineHeight="20.8" TextWrapping="Wrap"/>
-        <TextBlock Text="Second change" LineHeight="20.8" TextWrapping="Wrap"/>
+        <Grid ColumnDefinitions="14,*" Margin="-14,0,0,0">
+          <TextBlock Text="•" Grid.Column="0" HorizontalAlignment="Right" Margin="0,0,6,0" LineHeight="20.8"/>
+          <TextBlock Text="First change" LineHeight="20.8" TextWrapping="Wrap" Grid.Column="1"/>
+        </Grid>
+        <Grid ColumnDefinitions="14,*" Margin="-14,0,0,0">
+          <TextBlock Text="•" Grid.Column="0" HorizontalAlignment="Right" Margin="0,0,6,0" LineHeight="20.8"/>
+          <TextBlock Text="Second change" LineHeight="20.8" TextWrapping="Wrap" Grid.Column="1"/>
+        </Grid>
       </StackPanel>
     </Border>
-    <StackPanel Spacing="8" Orientation="Horizontal" Grid.Row="2">
-      <Button Classes="btn g sm" Content="LATER"/>
-      <Button Classes="btn p sm" Content="RESTART NOW"/>
+    <StackPanel Spacing="8" Orientation="Horizontal" HorizontalAlignment="Right" Grid.Row="2">
+      <Button Classes="btn g sm" VerticalAlignment="Stretch" Content="LATER"/>
+      <Button Classes="btn p sm" VerticalAlignment="Stretch" Content="RESTART NOW"/>
     </StackPanel>
   </Grid>
 </Border>

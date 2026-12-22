@@ -1,0 +1,107 @@
+<Border Background="{DynamicResource Vs.Brush.CodeBg}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="4" ClipToBounds="True">
+  <Grid TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.CodeInk}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+    <Border Background="{DynamicResource Vs.Brush.CodeBar}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1" Padding="12,0,8,0" Height="38" Grid.Row="0">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto"/>
+          <ColumnDefinition Width="Auto"/>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Grid.Column="0" Margin="0,0,12,0">
+          <Border Background="{DynamicResource Vs.Brush.Carmine}" BorderBrush="{DynamicResource Vs.Brush.Carmine}" BorderThickness="1" Width="7" Height="7" HorizontalAlignment="Left" Margin="0,0,4,0"/>
+          <Border BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" Width="7" Height="7" HorizontalAlignment="Left" Margin="0,0,4,0"/>
+          <Border BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" Width="7" Height="7" HorizontalAlignment="Left"/>
+        </StackPanel>
+        <Border HorizontalAlignment="Left" ClipToBounds="True" VerticalAlignment="Center" Grid.Column="1">
+          <TextBlock Text="Title" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Soft}"/>
+        </Border>
+        <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="1" CornerRadius="2" Padding="8,4" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="3">
+          <TextBlock Text="+1 −1" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource Vs.Brush.Mute}" TextWrapping="Wrap"/>
+        </Border>
+      </Grid>
+    </Border>
+    <Border Padding="0,16" Grid.Row="1">
+      <StackPanel TextElement.FontFamily="{DynamicResource Vs.Font.Mono}" TextElement.FontSize="13">
+        <StackPanel>
+          <Border Padding="0,0,16,0">
+            <StackPanel Orientation="Horizontal">
+              <Grid TextElement.Foreground="{DynamicResource Vs.Brush.Mute}" Margin="0,0,4,0" HorizontalAlignment="Left">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="32"/>
+                  <ColumnDefinition Width="32"/>
+                  <ColumnDefinition Width="20"/>
+                </Grid.ColumnDefinitions>
+                <Border Padding="0,0,8,0" Grid.Column="0">
+                  <TextBlock Text="1" LineHeight="22.1" TextAlignment="Right" LineStackingStrategy="BlockLineHeight"/>
+                </Border>
+                <Border Padding="0,0,8,0" Grid.Column="1">
+                  <TextBlock Text="1" LineHeight="22.1" TextAlignment="Right" LineStackingStrategy="BlockLineHeight"/>
+                </Border>
+                <Border Grid.Column="2"/>
+              </Grid>
+              <TextBlock Text="function name() {" LineHeight="22.1" LineStackingStrategy="BlockLineHeight"/>
+            </StackPanel>
+          </Border>
+          <Border Background="{DynamicResource Vs.Brush.DiffDel}" BorderBrush="{DynamicResource Vs.Brush.Danger}" BorderThickness="2,0,0,0" Padding="0,0,16,0">
+            <StackPanel Orientation="Horizontal">
+              <Grid TextElement.Foreground="{DynamicResource Vs.Brush.Danger}" Margin="0,0,4,0" HorizontalAlignment="Left">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="32"/>
+                  <ColumnDefinition Width="32"/>
+                  <ColumnDefinition Width="20"/>
+                </Grid.ColumnDefinitions>
+                <Border Padding="0,0,8,0" Grid.Column="0">
+                  <TextBlock Text="2" LineHeight="22.1" TextAlignment="Right" LineStackingStrategy="BlockLineHeight"/>
+                </Border>
+                <Border Padding="0,0,8,0" Grid.Column="1"/>
+                <TextBlock Text="−" FontWeight="Medium" LineHeight="22.1" TextAlignment="Center" Grid.Column="2" LineStackingStrategy="BlockLineHeight"/>
+              </Grid>
+              <TextBlock Text="  return 1;" LineHeight="22.1" LineStackingStrategy="BlockLineHeight"/>
+            </StackPanel>
+          </Border>
+          <Border Background="{DynamicResource Vs.Brush.DiffAdd}" BorderBrush="{DynamicResource Vs.Brush.Ok}" BorderThickness="2,0,0,0" Padding="0,0,16,0">
+            <StackPanel Orientation="Horizontal">
+              <Grid TextElement.Foreground="{DynamicResource Vs.Brush.Ok}" Margin="0,0,4,0" HorizontalAlignment="Left">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="32"/>
+                  <ColumnDefinition Width="32"/>
+                  <ColumnDefinition Width="20"/>
+                </Grid.ColumnDefinitions>
+                <Border Padding="0,0,8,0" Grid.Column="0"/>
+                <Border Padding="0,0,8,0" Grid.Column="1">
+                  <TextBlock Text="2" LineHeight="22.1" TextAlignment="Right" LineStackingStrategy="BlockLineHeight"/>
+                </Border>
+                <TextBlock Text="+" FontWeight="Medium" LineHeight="22.1" TextAlignment="Center" Grid.Column="2" LineStackingStrategy="BlockLineHeight"/>
+              </Grid>
+              <TextBlock Text="  return 2;" LineHeight="22.1" LineStackingStrategy="BlockLineHeight"/>
+            </StackPanel>
+          </Border>
+          <Border Padding="0,0,16,0">
+            <StackPanel Orientation="Horizontal">
+              <Grid TextElement.Foreground="{DynamicResource Vs.Brush.Mute}" Margin="0,0,4,0" HorizontalAlignment="Left">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="32"/>
+                  <ColumnDefinition Width="32"/>
+                  <ColumnDefinition Width="20"/>
+                </Grid.ColumnDefinitions>
+                <Border Padding="0,0,8,0" Grid.Column="0">
+                  <TextBlock Text="3" LineHeight="22.1" TextAlignment="Right" LineStackingStrategy="BlockLineHeight"/>
+                </Border>
+                <Border Padding="0,0,8,0" Grid.Column="1">
+                  <TextBlock Text="3" LineHeight="22.1" TextAlignment="Right" LineStackingStrategy="BlockLineHeight"/>
+                </Border>
+                <Border Grid.Column="2"/>
+              </Grid>
+              <TextBlock Text="}" LineHeight="22.1" LineStackingStrategy="BlockLineHeight"/>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </StackPanel>
+    </Border>
+  </Grid>
+</Border>

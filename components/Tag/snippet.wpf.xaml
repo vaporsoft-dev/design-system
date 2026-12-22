@@ -1,0 +1,6 @@
+<Border Background="{DynamicResource Vs.Brush.Alt}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="1" CornerRadius="2" Padding="8,0" Height="24" HorizontalAlignment="Left">
+  <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="12" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Soft}">
+    <TextBlock LineHeight="19.2" VerticalAlignment="Center" Margin="0,0,8,0" LineStackingStrategy="BlockLineHeight"><Run Text="#" FontFamily="{DynamicResource Vs.Font.Mono}" Foreground="{DynamicResource Vs.Brush.Mute}" TextDecorations="Underline"/></TextBlock>
+    <TextBlock Text="label" LineHeight="19.2" VerticalAlignment="Center" LineStackingStrategy="BlockLineHeight"/>
+  </StackPanel>
+</Border>

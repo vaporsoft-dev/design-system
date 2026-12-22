@@ -4,8 +4,8 @@
     <TextBlock Text="40%" LineHeight="17.6" TextWrapping="Wrap" HorizontalAlignment="Left" Grid.Column="2"/>
   </Grid>
   <Border Background="{DynamicResource Vs.Brush.Line}" Height="4" ClipToBounds="True" Grid.Row="1">
-    <Border Background="{DynamicResource Vs.Brush.CarmineFill}">
-      <StackPanel/>
-    </Border>
+    <Grid ColumnDefinitions="40*,60*">
+      <Border Background="{DynamicResource Vs.Brush.CarmineFill}" Grid.Column="0"/>
+    </Grid>
   </Border>
 </Grid>

@@ -32,9 +32,9 @@
       </Grid>
     </Grid>
     <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,1,0,0" Padding="0,16,0,0" Grid.Row="2">
-      <StackPanel Orientation="Horizontal">
-        <Button Style="{StaticResource Vs.btn.g}" Margin="0,0,12,0" Content="CANCEL"/>
-        <Button Style="{StaticResource Vs.btn.p}" Content="SAVE"/>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button Style="{StaticResource Vs.btn.g}" VerticalAlignment="Stretch" Margin="0,0,12,0" Content="CANCEL"/>
+        <Button Style="{StaticResource Vs.btn.p}" VerticalAlignment="Stretch" Content="SAVE"/>
       </StackPanel>
     </Border>
   </Grid>

@@ -1,0 +1,7 @@
+<Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1">
+  <StackPanel Orientation="Horizontal">
+    <RadioButton Style="{StaticResource Vs.tabs-tab}" IsChecked="True" VerticalAlignment="Stretch" Margin="0,0,2,0" Content="Overview"/>
+    <RadioButton Style="{StaticResource Vs.tabs-tab}" VerticalAlignment="Stretch" Margin="0,0,2,0" Content="Details"/>
+    <RadioButton Style="{StaticResource Vs.tabs-tab}" VerticalAlignment="Stretch" Content="Settings"/>
+  </StackPanel>
+</Border>

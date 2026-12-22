@@ -4,7 +4,7 @@
   </vs:Vs.Leading>
   <vs:Vs.Trailing>
     <Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1,1,1,2" CornerRadius="2" Padding="4,0" Height="20" MinWidth="20" Margin="0,0,8,0" HorizontalAlignment="Left">
-      <TextBlock Text="/" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Soft}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      <TextBlock Text="/" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Soft}" VerticalAlignment="Center" TextAlignment="Center" HorizontalAlignment="Center"/>
     </Border>
   </vs:Vs.Trailing>
 </TextBox>

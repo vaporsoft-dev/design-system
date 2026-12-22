@@ -1,12 +1,10 @@
 <Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" Width="150" HorizontalAlignment="Left">
   <StackPanel TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
-    <Border Background="{DynamicResource Vs.Brush.Carmine}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1" Height="72">
-      <StackPanel/>
-    </Border>
+    <Border Background="{DynamicResource Vs.Brush.Carmine}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1" Height="72"/>
     <Border Padding="12,8">
       <Grid RowSpacing="2" RowDefinitions="Auto,Auto">
-        <TextBlock Text="Carmine" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="13" FontWeight="Medium" LineHeight="20.8" TextWrapping="Wrap" HorizontalAlignment="Left" Grid.Row="0"/>
-        <TextBlock Text="--carmine" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="17.6" TextWrapping="Wrap" HorizontalAlignment="Left" Grid.Row="1"/>
+        <TextBlock Text="Carmine" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="13" FontWeight="Medium" LineHeight="20.8" TextWrapping="Wrap" Grid.Row="0"/>
+        <TextBlock Text="--carmine" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="17.6" TextWrapping="Wrap" Grid.Row="1"/>
       </Grid>
     </Border>
   </StackPanel>

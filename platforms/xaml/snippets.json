@@ -5,15 +5,15 @@
  },
  "ActivityList": {
   "status": "web-only",
-  "reason": "The snippet <ol> draws generated content (::before or ::after)."
+  "reason": "The snippet <ol> places a ::before with position: absolute."
  },
  "AppIcons": {
   "status": "web-only",
-  "reason": "The snippet draws an inline SVG that is not in the icon set."
+  "reason": "The snippet draws SVG text."
  },
  "AppWindow": {
   "status": "web-only",
-  "reason": "The snippet .vw draws generated content (::before or ::after)."
+  "reason": "The snippet .vw places a ::before with position: absolute."
  },
  "AssetCard": {
   "status": "web-only",
@@ -30,8 +30,9 @@
   "avalonia": "components/Badge/snippet.avalonia.axaml"
  },
  "Banner": {
-  "status": "web-only",
-  "reason": "The snippet <button> has no XAML mapping yet."
+  "status": "converted",
+  "wpf": "components/Banner/snippet.wpf.xaml",
+  "avalonia": "components/Banner/snippet.avalonia.axaml"
  },
  "Breadcrumb": {
   "status": "converted",
@@ -55,11 +56,11 @@
  },
  "Chart": {
   "status": "web-only",
-  "reason": "The snippet draws an inline SVG that is not in the icon set."
+  "reason": "The snippet draws SVG text."
  },
  "ChartKit": {
   "status": "web-only",
-  "reason": "The snippet draws an inline SVG that is not in the icon set."
+  "reason": "The snippet draws SVG text."
  },
  "Choice": {
   "status": "converted",
@@ -72,15 +73,16 @@
  },
  "CodeWindow": {
   "status": "web-only",
-  "reason": "The snippet .cw-btn has no XAML mapping yet."
+  "reason": "The snippet .l fills a ::before with counter(ln)."
  },
  "ColorPicker": {
   "status": "web-only",
   "reason": "The snippet .cp-sq uses a background image or gradient."
  },
  "Command": {
-  "status": "web-only",
-  "reason": "The snippet .cw-btn has no XAML mapping yet."
+  "status": "converted",
+  "wpf": "components/Command/snippet.wpf.xaml",
+  "avalonia": "components/Command/snippet.avalonia.axaml"
  },
  "CommandPalette": {
   "status": "web-only",
@@ -91,8 +93,9 @@
   "reason": "The snippet .a uses position: absolute."
  },
  "CopyButton": {
-  "status": "web-only",
-  "reason": "The snippet .copy has no XAML mapping yet."
+  "status": "converted",
+  "wpf": "components/CopyButton/snippet.wpf.xaml",
+  "avalonia": "components/CopyButton/snippet.avalonia.axaml"
  },
  "DataInspector": {
   "status": "converted",
@@ -100,20 +103,23 @@
   "avalonia": "components/DataInspector/snippet.avalonia.axaml"
  },
  "DatePicker": {
-  "status": "web-only",
-  "reason": "The snippet <button> has no XAML mapping yet."
+  "status": "converted",
+  "wpf": "components/DatePicker/snippet.wpf.xaml",
+  "avalonia": "components/DatePicker/snippet.avalonia.axaml"
  },
  "DetailList": {
   "status": "web-only",
-  "reason": "The snippet <dt> draws generated content (::before or ::after)."
+  "reason": "The snippet <dt> draws a dotted or dashed ::after."
  },
  "Dialog": {
-  "status": "web-only",
-  "reason": "The snippet .ib2 has no XAML mapping yet."
+  "status": "converted",
+  "wpf": "components/Dialog/snippet.wpf.xaml",
+  "avalonia": "components/Dialog/snippet.avalonia.axaml"
  },
  "DiffView": {
-  "status": "web-only",
-  "reason": "The snippet .l draws generated content (::before or ::after)."
+  "status": "converted",
+  "wpf": "components/DiffView/snippet.wpf.xaml",
+  "avalonia": "components/DiffView/snippet.avalonia.axaml"
  },
  "Divider": {
   "status": "converted",
@@ -188,8 +194,9 @@
   "avalonia": "components/FileIconsSystem/snippet.avalonia.axaml"
  },
  "FilterBar": {
-  "status": "web-only",
-  "reason": "The snippet .xb has no XAML mapping yet."
+  "status": "converted",
+  "wpf": "components/FilterBar/snippet.wpf.xaml",
+  "avalonia": "components/FilterBar/snippet.avalonia.axaml"
  },
  "FlowDiagram": {
   "status": "web-only",
@@ -305,8 +312,9 @@
   "avalonia": "components/InlineCode/snippet.avalonia.axaml"
  },
  "Inspector": {
-  "status": "web-only",
-  "reason": "The snippet .swi draws generated content (::before or ::after)."
+  "status": "converted",
+  "wpf": "components/Inspector/snippet.wpf.xaml",
+  "avalonia": "components/Inspector/snippet.avalonia.axaml"
  },
  "KanjiSet": {
   "status": "converted",
@@ -343,8 +351,9 @@
   "reason": "The snippet <i> is animated."
  },
  "Logo": {
-  "status": "web-only",
-  "reason": "The snippet draws an inline SVG that is not in the icon set."
+  "status": "converted",
+  "wpf": "components/Logo/snippet.wpf.xaml",
+  "avalonia": "components/Logo/snippet.avalonia.axaml"
  },
  "MediaCard": {
   "status": "web-only",
@@ -357,7 +366,7 @@
  },
  "Motifs": {
   "status": "web-only",
-  "reason": "The snippet .leader draws generated content (::before or ::after)."
+  "reason": "The snippet .leader has a ::after that uses a CSS transform."
  },
  "Motion": {
   "status": "web-only",
@@ -365,19 +374,21 @@
  },
  "MotionSets": {
   "status": "web-only",
-  "reason": "The snippet .btn has no XAML mapping yet."
+  "reason": "The snippet <i> is animated."
  },
  "Notice": {
-  "status": "web-only",
-  "reason": "The snippet .ta has no XAML mapping yet."
+  "status": "converted",
+  "wpf": "components/Notice/snippet.wpf.xaml",
+  "avalonia": "components/Notice/snippet.avalonia.axaml"
  },
  "NotificationCentre": {
   "status": "web-only",
-  "reason": "The snippet .ib2 has no XAML mapping yet."
+  "reason": "The snippet .nci places a ::after with position: absolute."
  },
  "NumberStepper": {
-  "status": "web-only",
-  "reason": "The snippet <button> has no XAML mapping yet."
+  "status": "converted",
+  "wpf": "components/NumberStepper/snippet.wpf.xaml",
+  "avalonia": "components/NumberStepper/snippet.avalonia.axaml"
  },
  "Pager": {
   "status": "converted",
@@ -390,8 +401,9 @@
   "avalonia": "components/Pagination/snippet.avalonia.axaml"
  },
  "Panel": {
-  "status": "web-only",
-  "reason": "The snippet .ib2 has no XAML mapping yet."
+  "status": "converted",
+  "wpf": "components/Panel/snippet.wpf.xaml",
+  "avalonia": "components/Panel/snippet.avalonia.axaml"
  },
  "PlaceIcons": {
   "status": "converted",
@@ -405,19 +417,20 @@
  },
  "Popover": {
   "status": "web-only",
-  "reason": "The snippet .pop draws generated content (::before or ::after)."
+  "reason": "The snippet .pop places a ::before with position: absolute."
  },
  "ProductCard": {
   "status": "web-only",
-  "reason": "The snippet draws an inline SVG that is not in the icon set."
+  "reason": "The snippet .lab uses position: absolute."
  },
  "ProductLoom": {
   "status": "web-only",
-  "reason": "The snippet <button> has no XAML mapping yet."
+  "reason": "The snippet .role uses position: absolute."
  },
  "ProductMark": {
-  "status": "web-only",
-  "reason": "The snippet draws an inline SVG that is not in the icon set."
+  "status": "converted",
+  "wpf": "components/ProductMark/snippet.wpf.xaml",
+  "avalonia": "components/ProductMark/snippet.avalonia.axaml"
  },
  "ProfileCard": {
   "status": "converted",
@@ -459,12 +472,14 @@
   "avalonia": "components/SearchField/snippet.avalonia.axaml"
  },
  "SectionHead": {
-  "status": "web-only",
-  "reason": "The snippet a grid uses columns the XAML can't match (auto minmax(0,1fr))."
+  "status": "converted",
+  "wpf": "components/SectionHead/snippet.wpf.xaml",
+  "avalonia": "components/SectionHead/snippet.avalonia.axaml"
  },
  "Select": {
-  "status": "web-only",
-  "reason": "The snippet .iw has no XAML mapping yet."
+  "status": "converted",
+  "wpf": "components/Select/snippet.wpf.xaml",
+  "avalonia": "components/Select/snippet.avalonia.axaml"
  },
  "ShortcutSheet": {
   "status": "converted",
@@ -478,7 +493,7 @@
  },
  "Skeleton": {
   "status": "web-only",
-  "reason": "The snippet .sk draws generated content (::before or ::after)."
+  "reason": "The snippet .sk places a ::after with position: absolute."
  },
  "Slider": {
   "status": "web-only",
@@ -515,7 +530,7 @@
  },
  "Stepper": {
   "status": "web-only",
-  "reason": "The snippet .dn draws generated content (::before or ::after)."
+  "reason": "The snippet .dn places a ::after with position: absolute."
  },
  "Swatch": {
   "status": "converted",
@@ -532,20 +547,22 @@
   "avalonia": "components/TableOfContents/snippet.avalonia.axaml"
  },
  "Tabs": {
-  "status": "web-only",
-  "reason": "The snippet <button> has no XAML mapping yet."
+  "status": "converted",
+  "wpf": "components/Tabs/snippet.wpf.xaml",
+  "avalonia": "components/Tabs/snippet.avalonia.axaml"
  },
  "Tag": {
-  "status": "web-only",
-  "reason": "The snippet .tag draws generated content (::before or ::after)."
+  "status": "converted",
+  "wpf": "components/Tag/snippet.wpf.xaml",
+  "avalonia": "components/Tag/snippet.avalonia.axaml"
  },
  "TagInput": {
   "status": "web-only",
-  "reason": "The snippet <button> has no XAML mapping yet."
+  "reason": "The snippet <input> has no XAML mapping yet."
  },
  "Terminal": {
   "status": "web-only",
-  "reason": "The snippet .cw-btn has no XAML mapping yet."
+  "reason": "The snippet .cur is animated."
  },
  "TextArea": {
   "status": "converted",
@@ -558,8 +575,9 @@
   "avalonia": "components/TextField/snippet.avalonia.axaml"
  },
  "ThemeToggle": {
-  "status": "web-only",
-  "reason": "The snippet <button> has no XAML mapping yet."
+  "status": "converted",
+  "wpf": "components/ThemeToggle/snippet.wpf.xaml",
+  "avalonia": "components/ThemeToggle/snippet.avalonia.axaml"
  },
  "TierCard": {
   "status": "converted",
@@ -568,7 +586,7 @@
  },
  "Timeline": {
   "status": "web-only",
-  "reason": "The snippet .tln draws generated content (::before or ::after)."
+  "reason": "The snippet .tln places a ::before with position: absolute."
  },
  "Toast": {
   "status": "converted",
@@ -576,12 +594,13 @@
   "avalonia": "components/Toast/snippet.avalonia.axaml"
  },
  "Toolbar": {
-  "status": "web-only",
-  "reason": "The snippet .ib2 has no XAML mapping yet."
+  "status": "converted",
+  "wpf": "components/Toolbar/snippet.wpf.xaml",
+  "avalonia": "components/Toolbar/snippet.avalonia.axaml"
  },
  "Tooltip": {
   "status": "web-only",
-  "reason": "The snippet .tip draws generated content (::before or ::after)."
+  "reason": "The snippet .tip places a ::after with position: absolute."
  },
  "TreeView": {
   "status": "converted",
@@ -594,7 +613,8 @@
   "avalonia": "components/UpdatePrompt/snippet.avalonia.axaml"
  },
  "ViewTypes": {
-  "status": "web-only",
-  "reason": "The snippet <button> has no XAML mapping yet."
+  "status": "converted",
+  "wpf": "components/ViewTypes/snippet.wpf.xaml",
+  "avalonia": "components/ViewTypes/snippet.avalonia.axaml"
  }
 }

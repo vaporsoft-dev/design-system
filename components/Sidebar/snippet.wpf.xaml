@@ -9,7 +9,7 @@
     <Border Padding="12,12,12,4" Grid.Row="0" Margin="0,0,0,1">
       <TextBlock Text="SECTION" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="16" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
     </Border>
-    <Border Background="{DynamicResource Vs.Brush.sb-i.Background}" Padding="8,0" Height="32" Grid.Row="1" Margin="0,0,0,1">
+    <Border Background="{DynamicResource Vs.Brush.sb-i.Background}" BorderBrush="{DynamicResource Vs.Brush.Carmine}" BorderThickness="2,0,0,0" Padding="8,0" Height="32" Grid.Row="1" Margin="0,0,0,1">
       <Grid TextElement.FontSize="13" TextElement.FontWeight="Medium">
         <Grid.ColumnDefinitions>
           <ColumnDefinition Width="Auto"/>

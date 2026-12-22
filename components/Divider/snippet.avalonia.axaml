@@ -1,3 +1,1 @@
-<Border Background="{DynamicResource Vs.Brush.Line}" Height="1">
-  <StackPanel/>
-</Border>
+<Border Background="{DynamicResource Vs.Brush.Line}" Height="1"/>

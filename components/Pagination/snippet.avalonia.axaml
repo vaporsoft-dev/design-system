@@ -5,19 +5,19 @@
     </Grid>
   </Border>
   <Border BorderBrush="{DynamicResource Vs.Brush.Ink}" BorderThickness="1" CornerRadius="2" Padding="8,0" Height="36" MinWidth="36" VerticalAlignment="Center">
-    <TextBlock Text="1" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" FontWeight="Medium" LineHeight="19.2" TextWrapping="Wrap" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+    <TextBlock Text="1" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" FontWeight="Medium" LineHeight="19.2" TextWrapping="Wrap" VerticalAlignment="Center" TextAlignment="Center" HorizontalAlignment="Center"/>
   </Border>
   <Border BorderThickness="1" CornerRadius="2" Padding="8,0" Height="36" MinWidth="36" VerticalAlignment="Center">
-    <TextBlock Text="2" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Soft}" LineHeight="19.2" TextWrapping="Wrap" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+    <TextBlock Text="2" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Soft}" LineHeight="19.2" TextWrapping="Wrap" VerticalAlignment="Center" TextAlignment="Center" HorizontalAlignment="Center"/>
   </Border>
   <Border BorderThickness="1" CornerRadius="2" Padding="8,0" Height="36" MinWidth="36" VerticalAlignment="Center">
-    <TextBlock Text="3" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Soft}" LineHeight="19.2" TextWrapping="Wrap" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+    <TextBlock Text="3" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Soft}" LineHeight="19.2" TextWrapping="Wrap" VerticalAlignment="Center" TextAlignment="Center" HorizontalAlignment="Center"/>
   </Border>
   <Border BorderThickness="1" CornerRadius="2" Padding="8,0" Height="36" MinWidth="36" VerticalAlignment="Center">
-    <TextBlock Text="…" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Soft}" LineHeight="19.2" TextWrapping="Wrap" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+    <TextBlock Text="…" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Soft}" LineHeight="19.2" TextWrapping="Wrap" VerticalAlignment="Center" TextAlignment="Center" HorizontalAlignment="Center"/>
   </Border>
   <Border BorderThickness="1" CornerRadius="2" Padding="8,0" Height="36" MinWidth="36" VerticalAlignment="Center">
-    <TextBlock Text="10" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Soft}" LineHeight="19.2" TextWrapping="Wrap" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+    <TextBlock Text="10" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Soft}" LineHeight="19.2" TextWrapping="Wrap" VerticalAlignment="Center" TextAlignment="Center" HorizontalAlignment="Center"/>
   </Border>
   <Border BorderThickness="1" CornerRadius="2" Padding="8,0" Height="36" MinWidth="36" VerticalAlignment="Center">
     <Grid>

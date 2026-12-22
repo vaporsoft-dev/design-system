@@ -6,8 +6,8 @@
       <RowDefinition Height="Auto"/>
       <RowDefinition Height="Auto"/>
     </Grid.RowDefinitions>
-    <TextBlock Text="TIER" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="12" TextWrapping="Wrap" HorizontalAlignment="Left" Grid.Row="0" Margin="0,0,0,12" LineStackingStrategy="BlockLineHeight"/>
-    <TextBlock FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="32" FontWeight="Medium" TextWrapping="Wrap" HorizontalAlignment="Left" Grid.Row="1" Margin="0,0,0,12"><Run Text="$4"/><Run Text=" / month" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" Foreground="{DynamicResource Vs.Brush.Mute}"/></TextBlock>
+    <TextBlock Text="TIER" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="12" TextWrapping="Wrap" Grid.Row="0" Margin="0,0,0,12" LineStackingStrategy="BlockLineHeight"/>
+    <TextBlock FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="32" FontWeight="Medium" TextWrapping="Wrap" Grid.Row="1" Margin="0,0,0,12"><Run Text="$4"/><Run Text=" / month" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" Foreground="{DynamicResource Vs.Brush.Mute}"/></TextBlock>
     <Grid TextElement.FontSize="14" TextElement.Foreground="{DynamicResource Vs.Brush.Soft}" Grid.Row="2" Margin="0,0,0,12">
       <Grid.RowDefinitions>
         <RowDefinition Height="Auto"/>
@@ -22,6 +22,6 @@
         <TextBlock Text="Second perk" LineHeight="22.4" TextWrapping="Wrap" VerticalAlignment="Center" LineStackingStrategy="BlockLineHeight"/>
       </StackPanel>
     </Grid>
-    <Button Style="{StaticResource Vs.btn.sm}" Grid.Row="3" Content="CHOOSE"/>
+    <Button Style="{StaticResource Vs.btn.sm}" Grid.Row="3" HorizontalAlignment="Stretch" Content="CHOOSE"/>
   </Grid>
 </Border>
