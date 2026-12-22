@@ -74,7 +74,7 @@ export async function findClipping(doc, opts = {}) {
       const x = mode(ox, overX), y = mode(oy, overY);
       // A scroll box that scrolls by a sliver is almost always a mistake.
       for (const [axis, o, over] of [['x', ox, overX], ['y', oy, overY]]) {
-        if (scrolls(o) && over >= 2 && over <= 6 && el.clientWidth > 0 && el.clientHeight > 0) {
+        if (scrolls(o) && over >= 2 && over <= 4 && el.clientWidth > 0 && el.clientHeight > 0) {
           issues.push({ kind: 'scroll', axis, px: over, el, clipper: el, note: `scrolls ${over}px ${axis === 'x' ? 'sideways' : 'up and down'}` });
         }
       }

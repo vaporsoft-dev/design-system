@@ -97,7 +97,7 @@ html[data-vs-theme=dark] .th-sun{display:none}
 .cw-dots{display:flex;gap:4px;flex:none}
 .cw-dots i{width:7px;height:7px;border:1px solid var(--line-strong);display:block}
 .cw-dots i:first-child{background:var(--carmine);border-color:var(--carmine)}
-.cw-title{font:500 12px/1 var(--font-mono);color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cw-title{font:500 12px/16px var(--font-mono);color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cw-lang{font:600 10px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);padding:4px 8px;border-radius:var(--radius-sm);margin-left:auto;flex:none}
 .cw-btn{display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px;border:1px solid transparent;background:none;cursor:pointer;font:500 11px/1 var(--font-mono);color:var(--soft);border-radius:var(--radius-sm);flex:none}
 .cw-btn:hover,.cw-btn.is-hover{border-color:var(--line-strong);color:var(--ink);background:var(--panel)}
@@ -1171,7 +1171,7 @@ p.legend span{display:flex;align-items:center;gap:8px}
 .two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px}
 .sec-h{display:flex;align-items:center;gap:8px;font:500 10px var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .sec-h .kji{font-size:12px;letter-spacing:0}.sec-h a{margin-left:auto;color:var(--carmine);text-decoration:none}
-.spark{width:100%;height:120px;display:block}
+.spark{width:100%;height:120px;display:block;overflow:visible}
 .spark .ax{stroke:var(--line);stroke-width:1}
 .spark .l1{fill:none;stroke:var(--chart-1);stroke-width:1.5}.spark .l2{fill:none;stroke:var(--chart-2);stroke-width:1.5}
 .spark .ar{fill:color-mix(in srgb,var(--chart-1) 10%,transparent)}
@@ -1916,7 +1916,7 @@ p.legend span{display:flex;align-items:center;gap:8px}
 .dl-ps dl>div{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;min-height:36px;padding:0 12px;border-bottom:1px dashed var(--line)}
 .dl-ps dl>div:last-child{border-bottom:0}
 .dl-ps dt{font:12px var(--font-body);color:var(--soft)}
-.dl-ps dd{margin:0;display:flex;align-items:center;gap:8px;font:13px var(--font-body);color:var(--ink);min-width:0;overflow:hidden;white-space:nowrap}
+.dl-ps dd{margin:0;display:flex;align-items:center;gap:8px;font:13px var(--font-body);color:var(--ink);min-width:0;overflow:clip visible;white-space:nowrap}
 .dl-ps dd>.i{width:12px;height:12px;color:var(--mute)}
 .dl-ps dd s{color:var(--mute);font:12px var(--font-mono)}
 .dl-ps .swc{width:10px;height:10px;background:var(--c);display:inline-block}
@@ -2640,6 +2640,7 @@ p.legend span{display:flex;align-items:center;gap:8px}
 .as7-m dd{margin:0;display:flex;align-items:center;gap:4px;min-width:0;overflow:hidden;white-space:nowrap}
 .as7-m dd.t{display:block;text-overflow:ellipsis;font:11px var(--font-mono);color:var(--soft)}
 .as7-v{height:20px;padding:0 8px;display:inline-grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line);font:11px var(--font-mono);color:var(--ink);flex:none}
+.as7-m dd .as7-v{display:block;line-height:20px;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .as7-more{height:20px;padding:0 8px;display:inline-grid;place-items:center;background:var(--ink);color:var(--bg);font:600 10px var(--font-mono);flex:none}
 .as7-m .ftx{flex:none}
 .as7-m dd .ftx2{flex:0 1 auto;min-width:0;overflow:hidden}.as7-m dd .ftx2>span{overflow:hidden;text-overflow:ellipsis}
@@ -2749,9 +2750,9 @@ p.legend span{display:flex;align-items:center;gap:8px}
 
 /* ================= DetailList: property sheet and dense ================= */
 .dl-ps7 dl>div{grid-template-columns:104px minmax(0,1fr) auto;column-gap:8px}
-.dl-ps7 dd{overflow:hidden}
+.dl-ps7 dd{overflow:clip visible}
 .dl-ps7 dd .v{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dl-ps7 .ch2 dd{overflow:hidden}
+.dl-ps7 .ch2 dd{overflow:clip visible}
 .dl-tr{display:flex;align-items:center;justify-content:flex-end;gap:4px;min-width:0}
 .dl-tr .bdg{flex:none;margin:0}.dl-tr .cap{margin:0;white-space:nowrap}
 .dl-ps7 .dl-ed{position:static;opacity:.6}

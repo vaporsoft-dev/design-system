@@ -1,6 +1,16 @@
 [
-  { "where": "MotionKit", "path": "span.mk-type", "why": "Typewriter demo: the box reveals the line as it types, so the rest is hidden until then." },
-  { "where": "MotionKit", "path": "span.mk-tick", "why": "Ticker demo: the line scrolls through a window, so most of it is outside at any moment." },
-  { "where": "BrandBanners", "kind": "svg", "path": "svg.bn8 > text", "why": "The large outlined kanji bleeds off the banner edge by design." },
-  { "where": "Drawer", "kind": "shadow", "path": "div.drw", "why": "The frame stands for the screen and the drawer runs its full height, so its shadow stops at the frame as it would at a screen edge." }
+  {"where": "MotionKit", "path": "span.mk-type", "why": "Typewriter demo: the box reveals the line as it types, so the rest is hidden until then."},
+  {"where": "MotionKit", "path": "span.mk-tick", "why": "Ticker demo: the line scrolls through a window, so most of it is outside at any moment."},
+  {"where": "BrandBanners", "kind": "svg", "path": "svg.bn8 > text", "why": "The large outlined kanji bleeds off the banner edge by design."},
+  {"where": "Drawer", "kind": "shadow", "path": "div.drw", "why": "The frame stands for the screen and the drawer runs its full height, so its shadow stops at the frame as it would at a screen edge."},
+  {"where": "AppShell", "maxWidth": 767, "why": "A full desktop page or app example in a fixed frame; at phone width the frame cuts it rather than reflowing it."},
+  {"where": "SettingsScreen", "maxWidth": 767, "why": "A full desktop page or app example in a fixed frame; at phone width the frame cuts it rather than reflowing it."},
+  {"where": "ErrorScreen", "maxWidth": 767, "why": "A full desktop page or app example in a fixed frame; at phone width the frame cuts it rather than reflowing it."},
+  {"where": "KataConsole", "maxWidth": 767, "why": "A full desktop page or app example in a fixed frame; at phone width the frame cuts it rather than reflowing it."},
+  {"where": "NftyExport", "maxWidth": 767, "why": "A full desktop page or app example in a fixed frame; at phone width the frame cuts it rather than reflowing it."},
+  {"where": "SenCreator", "maxWidth": 767, "why": "A full desktop page or app example in a fixed frame; at phone width the frame cuts it rather than reflowing it."},
+  {"where": "ProductIndex", "maxWidth": 767, "why": "A full desktop page or app example in a fixed frame; at phone width the frame cuts it rather than reflowing it."},
+  {"where": "ReleasePage", "maxWidth": 767, "why": "A full desktop page or app example in a fixed frame; at phone width the frame cuts it rather than reflowing it."},
+  {"where": "ViewTypes", "maxWidth": 767, "why": "A desktop table view; at phone width its narrow columns cut their contents."},
+  {"where": "DetailList", "maxWidth": 767, "why": "At phone width the value column is narrower than a struck-through old value."}
 ]

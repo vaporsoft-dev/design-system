@@ -8,7 +8,7 @@
           <Border BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" Width="7" Height="7" HorizontalAlignment="Left"/>
         </StackPanel>
         <Border HorizontalAlignment="Left" ClipToBounds="True" VerticalAlignment="Center" Grid.Column="1">
-          <TextBlock Text="Title" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Soft}"/>
+          <TextBlock Text="Title" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Soft}" LineHeight="16"/>
         </Border>
         <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="1" CornerRadius="2" Padding="8,4" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="3">
           <TextBlock Text="+1 −1" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource Vs.Brush.Mute}" LetterSpacing="1.2" TextWrapping="Wrap"/>
