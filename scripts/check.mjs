@@ -1,6 +1,6 @@
 // Checks the repo before a build ships: every component folder sits in
 // scripts/sections.json exactly once, icons carry no metadata, and everything that
-// scripts/generate-stories.mjs writes is committed as generated.
+// scripts/generate-stories.mjs and scripts/xaml/generate.mjs write is committed as generated.
 // Run after `npm run generate` (CI does).
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -39,7 +39,7 @@ if (heavy.length) problems.push(`${heavy.length} icons carry a <metadata> block;
 
 // Generated files must match what the generator writes from the sources.
 const drift = execFileSync('git', ['status', '--porcelain', '--', 'stories/generated', 'css/vaporsoft.css', 'css/vaporsoft.min.css', 'css/parts',
-  'components/index.json', '.storybook/order.json', 'icons/manifest.json'], { cwd: root, encoding: 'utf8' }).trim();
+  'components/index.json', '.storybook/order.json', 'icons/manifest.json', 'platforms/xaml'], { cwd: root, encoding: 'utf8' }).trim();
 if (drift) problems.push(`generated files are out of date; run npm run generate and commit:\n${drift}`);
 
 if (problems.length) {

@@ -20,10 +20,12 @@
     "./js": "./js/vaporsoft.js"
   },
   "scripts": {
-    "generate": "node scripts/generate-stories.mjs",
+    "generate": "node scripts/generate-stories.mjs && node scripts/xaml/generate.mjs",
+    "xaml": "node scripts/xaml/generate.mjs",
+    "xaml:outline": "node scripts/xaml/outline-text.mjs",
     "build:css": "node scripts/build-css.mjs",
     "storybook": "node scripts/generate-stories.mjs && storybook dev -p 6006",
-    "build-storybook": "node scripts/generate-stories.mjs && storybook build -o storybook-static",
+    "build-storybook": "node scripts/generate-stories.mjs && node scripts/xaml/generate.mjs && storybook build -o storybook-static",
     "check": "node scripts/check.mjs && node scripts/check-snippets.mjs"
   },
   "devDependencies": {

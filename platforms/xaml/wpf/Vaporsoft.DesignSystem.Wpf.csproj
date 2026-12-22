@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Packs the generated WPF resources: dotnet pack -c Release (builds on Windows, or anywhere with EnableWindowsTargeting) -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <PackageId>Vaporsoft.DesignSystem.Wpf</PackageId>
+    <Description>Vaporsoft design system for WPF: colours, type, spacing, radius, glyphs and icons, generated from the web tokens.</Description>
+    <PackageTags>vaporsoft;design-system;wpf;theme;icons</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="../README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>
