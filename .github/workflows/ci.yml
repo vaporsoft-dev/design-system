@@ -23,10 +23,10 @@ jobs:
     outputs:
       version: ${{ steps.version.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0 # version.mjs counts commits
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
@@ -41,11 +41,11 @@ jobs:
         run: |
           npm version "${{ steps.version.outputs.version }}" --no-git-tag-version
           mkdir -p dist && npm pack --pack-destination dist
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: storybook-static
       # Every package from this run, one version, in one download.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: vaporsoft-design-system-${{ steps.version.outputs.version }}
           path: dist/
@@ -62,7 +62,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
   # Publishes once npm is set up: either the NPM_TOKEN secret, or trusted
   # publishing on npmjs.com plus the NPM_TRUSTED_PUBLISHING variable set to
@@ -77,10 +77,10 @@ jobs:
       NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
       TRUSTED: ${{ vars.NPM_TRUSTED_PUBLISHING }}
     steps:
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 24 # npm 11, needed for trusted publishing
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           name: vaporsoft-design-system-${{ needs.build.outputs.version }}
           path: dist
