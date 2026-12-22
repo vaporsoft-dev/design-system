@@ -44,6 +44,12 @@ jobs:
       - run: npm run build-storybook
       # Every component is in sections.json once, and generated files are committed.
       - run: npm run check
+      # Nothing in a component, a component page or a docs page is cut off:
+      # text, borders, focus rings, shadows and icons, light and dark, at
+      # several widths and zoom levels. Uses the runner's Chrome.
+      - name: Check nothing is clipped
+        run: npm run check:clip
+        continue-on-error: true
       # Every push proves the package packs; only a release run keeps one.
       - name: Check the web package packs
         if: ${{ !inputs.release }}

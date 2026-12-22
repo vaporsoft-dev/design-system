@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Clipping check</title>
+<link rel="stylesheet" href="tokens/tokens.css">
+<style>
+body{margin:0;padding:24px;font:14px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+h1{font-size:18px;margin:0 0 8px}h2{font-size:15px;margin:24px 0 8px}
+#summary{font:600 14px monospace;padding:8px 12px;border:1px solid var(--line-strong);display:inline-block}
+table{border-collapse:collapse;font:12px monospace;margin-top:8px}td,th{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+.bad{color:var(--danger)}.ok{color:var(--ok)}
+iframe{position:absolute;left:-10000px;top:0;border:0}
+</style>
+</head>
+<body>
+<h1>Clipping check</h1>
+<p>Every component is rendered on its own in light and dark, at three page widths and at the viewer's zoom levels; every component page is opened in the Storybook viewer at desktop widths; every docs page is opened at two widths. Each time, all text (by its ink), borders, outlines, focus rings, shadows and SVG drawing is measured against every box that clips it. Anything cut off by more than half a pixel is listed below. Add <code>?only=components</code>, <code>stories</code> or <code>docs</code>, or <code>&amp;names=Button,Toolbar</code>, to run part of it.</p>
+<div id="summary">Running…</div>
+<h2>Cut off</h2><table id="issues"><tr><th>Where</th><th>Run</th><th>What</th><th>Cut</th><th>Element</th><th>Clipped by</th></tr></table>
+<h2>Allowed (on purpose)</h2><table id="allowed"><tr><th>Where</th><th>Run</th><th>What</th><th>Element</th><th>Why</th></tr></table>
+<script type="module">
+import { findClipping } from './clip-detect.js';
+
+const base = new URL('.', location.href).href;
+const params = new URLSearchParams(location.search);
+const only = params.get('only');
+const names = params.get('names') ? new Set(params.get('names').split(',')) : null;
+const fresh = `?t=${Date.now()}`;
+const get = (f) => fetch(base + f + fresh).then((r) => r.json());
+const [previews, index, allow] = await Promise.all([get('clip-previews.json'), get('index.json'), get('clip-allow.json')]);
+
+// Runs: a component on its own (light and dark, three widths, the viewer's
+// zoom levels), the viewer at desktop widths, and the docs pages.
+const COMPONENT_RUNS = [
+  { theme: 'light', width: 1280, zoom: 1 }, { theme: 'dark', width: 1280, zoom: 1 },
+  { theme: 'light', width: 768, zoom: 1 }, { theme: 'light', width: 390, zoom: 1 },
+  { theme: 'light', width: 1280, zoom: 1.25 }, { theme: 'light', width: 1280, zoom: 1.1 },
+  { theme: 'light', width: 1280, zoom: 0.9 }, { theme: 'dark', width: 1920, zoom: 1.25 },
+];
+const STORY_RUNS = [{ width: 1920, view: 'design' }, { width: 1280, view: 'design' }, { width: 1440, view: 'split' }];
+const DOCS_RUNS = [{ width: 1280 }, { width: 768 }];
+const FREEZE = '<style>*,*::before,*::after{transition:none!important;caret-color:transparent!important;animation-play-state:paused!important}</style>';
+const PARALLEL = 4;
+
+const results = { issues: [], allowed: [], runs: 0, errors: [] };
+const runLabel = (r) => [r.theme, r.view, `${r.width}px`, r.zoom && r.zoom !== 1 ? `zoom ${Math.round(r.zoom * 100)}%` : ''].filter(Boolean).join(' ');
+
+function allowedBy(where, issue) {
+  return allow.find((a) => (a.where === where || where.startsWith(`${a.where} `) || a.where === '*')
+    && (!a.kind || a.kind === issue.kind)
+    && (!a.path || issue.path.includes(a.path) || (issue.clipperPath || '').includes(a.path)));
+}
+function record(where, run, list) {
+  results.runs++;
+  for (const i of list) {
+    const row = { where, run: runLabel(run), kind: i.kind, side: i.side || i.axis || '', px: i.px, units: i.units, path: i.path, clipper: i.clipperPath, text: i.text || i.note || '' };
+    const a = allowedBy(where, i);
+    if (a) results.allowed.push({ ...row, why: a.why }); else results.issues.push(row);
+  }
+}
+
+const frames = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+function load(width, height, setup) {
+  return new Promise((resolve, reject) => {
+    const f = document.createElement('iframe');
+    f.style.width = `${width}px`; f.style.height = `${height}px`;
+    const t = setTimeout(() => reject(new Error('timed out')), 30000);
+    f.onload = () => { clearTimeout(t); resolve(f); };
+    setup(f);
+    document.body.append(f);
+  });
+}
+async function settle(d) {
+  await d.fonts.ready;
+  d.getAnimations().forEach((a) => { try { a.pause(); a.currentTime = 0; } catch { /* finished */ } });
+  await frames();
+}
+
+async function component(name, run) {
+  const html = previews[name];
+  const f = await load(run.width, 900, (f) => {
+    f.srcdoc = `<!doctype html><html data-theme="${run.theme}"><head><link rel="stylesheet" href="${base}tokens/tokens.css"><link rel="stylesheet" href="${base}css/vaporsoft.css">${FREEZE}<style>body{margin:0;padding:32px;background:var(--bg)}</style></head><body><div style="zoom:${run.zoom}"><div data-theme="${run.theme}" style="background:var(--bg);color:var(--ink)"><div class="vs-story">${html}</div></div></div><script src="${base}js/vaporsoft.js"><\/script></body></html>`;
+  });
+  try {
+    await settle(f.contentDocument);
+    record(name, run, await findClipping(f.contentDocument));
+  } finally { f.remove(); }
+}
+
+async function story(entry, run) {
+  localStorage.setItem('vs-view', run.view);
+  localStorage.removeItem('vs-zoom');
+  const f = await load(run.width, 900, (f) => { f.src = `${base}iframe.html?id=${entry.id}&viewMode=story&globals=theme:light`; });
+  try {
+    const d = f.contentDocument;
+    for (let i = 0; i < 100 && !d.querySelector('.vsv-stage .vs-story, .vsv-stage > *'); i++) await new Promise((r) => setTimeout(r, 100));
+    await settle(d);
+    record(entry.title, run, await findClipping(d));
+  } finally { f.remove(); }
+}
+
+async function docs(entry, run) {
+  const f = await load(run.width, 900, (f) => { f.src = `${base}iframe.html?id=${entry.id}&viewMode=docs`; });
+  try {
+    const d = f.contentDocument;
+    for (let i = 0; i < 150 && !d.querySelector('.sbdocs-content'); i++) await new Promise((r) => setTimeout(r, 100));
+    await new Promise((r) => setTimeout(r, 500));
+    await settle(d);
+    record(entry.title, run, await findClipping(d));
+  } finally { f.remove(); }
+}
+
+// Story pages share localStorage for the view, so they run one at a time.
+const jobs = [], storyJobs = [];
+const entries = Object.values(index.entries);
+if (!only || only === 'components') for (const name of Object.keys(previews)) if (!names || names.has(name)) for (const run of COMPONENT_RUNS) jobs.push(() => component(name, run));
+if (!only || only === 'stories') for (const e of entries.filter((e) => e.type === 'story')) if (!names || names.has(e.title.split('/').pop())) for (const run of STORY_RUNS) storyJobs.push(() => story(e, run));
+if (!only || only === 'docs') for (const e of entries.filter((e) => e.type === 'docs')) if (!names || names.has(e.title.split('/').pop())) for (const run of DOCS_RUNS) jobs.push(() => docs(e, run));
+
+const started = performance.now();
+const summary = document.getElementById('summary');
+let done = 0;
+const total = jobs.length + storyJobs.length;
+async function worker(queue) {
+  while (queue.length) {
+    const job = queue.shift();
+    try { await job(); } catch (e) { results.errors.push(String(e && e.message || e)); }
+    done++;
+    summary.textContent = `Running… ${done} of ${total}`;
+  }
+}
+await Promise.all([...Array(PARALLEL)].map(() => worker(jobs)).concat(worker(storyJobs)));
+results.ms = Math.round(performance.now() - started);
+
+const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const issuesTable = document.getElementById('issues');
+for (const i of results.issues) issuesTable.insertAdjacentHTML('beforeend', `<tr class="bad"><td>${esc(i.where)}</td><td>${esc(i.run)}</td><td>${esc(i.kind)}${i.text ? `: ${esc(i.text)}` : ''}</td><td>${esc(i.side)} ${i.px}px${i.units != null ? ` (${i.units} units)` : ''}</td><td>${esc(i.path)}</td><td>${esc(i.clipper)}</td></tr>`);
+const allowedTable = document.getElementById('allowed');
+for (const i of results.allowed) allowedTable.insertAdjacentHTML('beforeend', `<tr><td>${esc(i.where)}</td><td>${esc(i.run)}</td><td>${esc(i.kind)}</td><td>${esc(i.path)}</td><td>${esc(i.why)}</td></tr>`);
+summary.className = results.issues.length || results.errors.length ? 'bad' : 'ok';
+summary.textContent = `${results.issues.length || results.errors.length ? 'FAIL' : 'PASS'}: ${results.issues.length} cut off, ${results.allowed.length} allowed, ${results.errors.length} errors, ${results.runs} renders in ${Math.round(results.ms / 1000)} s`;
+window.clipResults = results;
+</script>
+</body>
+</html>

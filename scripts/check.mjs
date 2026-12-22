@@ -6,6 +6,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { svgBounds } from './svg-bounds.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const problems = [];
@@ -37,6 +38,17 @@ const svgs = [];
 const heavy = svgs.filter((p) => /<metadata|xmlns:c2pa/.test(readFileSync(p, 'utf8')));
 if (heavy.length) problems.push(`${heavy.length} icons carry a <metadata> block; remove it (first: ${heavy[0].slice(root.length + 1)})`);
 
+// Nothing an icon draws, stroke caps and mitres included, may reach past its
+// viewBox: an <svg> cuts it off there (docs/ICONS.md: 24 grid, 2 px padding).
+for (const p of svgs) {
+  const text = readFileSync(p, 'utf8');
+  if (/\stransform=/.test(text)) { problems.push(`${p.slice(root.length + 1)} uses transform, which the bounds check can't follow`); continue; }
+  for (const v of svgBounds(text)) {
+    const cut = Object.entries(v.past).filter(([, n]) => n > 0.01);
+    if (cut.length) problems.push(`${p.slice(root.length + 1)} draws past its viewBox (${cut.map(([side, n]) => `${side} ${n}`).join(', ')}) and is cut off`);
+  }
+}
+
 // Generated files must match what the generator writes from the sources.
 const drift = execFileSync('git', ['status', '--porcelain', '--', 'stories/generated', 'css/vaporsoft.css', 'css/vaporsoft.min.css', 'css/parts',
   'components', '.storybook/order.json', 'icons/manifest.json', 'platforms/xaml'], { cwd: root, encoding: 'utf8' }).trim();
@@ -46,4 +58,4 @@ if (problems.length) {
   console.error(problems.map((p) => `- ${p}`).join('\n'));
   process.exit(1);
 }
-console.log(`Checks passed: ${folders.length} components, ${svgs.length} clean icons, generated files up to date.`);
+console.log(`Checks passed: ${folders.length} components, ${svgs.length} clean icons inside their viewBox, generated files up to date.`);

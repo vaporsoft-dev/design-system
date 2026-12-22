@@ -26,7 +26,8 @@
     "build:css": "node scripts/build-css.mjs",
     "storybook": "node scripts/generate-stories.mjs && node scripts/xaml/generate.mjs && storybook dev -p 6006",
     "build-storybook": "node scripts/generate-stories.mjs && node scripts/xaml/generate.mjs && storybook build -o storybook-static",
-    "check": "node scripts/check.mjs && node scripts/check-snippets.mjs"
+    "check": "node scripts/check.mjs && node scripts/check-snippets.mjs",
+    "check:clip": "node scripts/check-clip.mjs"
   },
   "devDependencies": {
     "@storybook/addon-docs": "^11.1.0",
