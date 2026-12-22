@@ -1,0 +1,8 @@
+<Grid TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="14" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}" MaxWidth="340" Width="340" HorizontalAlignment="Left">
+  <Grid.RowDefinitions>
+    <RowDefinition Height="Auto"/>
+    <RowDefinition Height="Auto"/>
+  </Grid.RowDefinitions>
+  <TextBlock Text="NAME" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="12" TextWrapping="Wrap" Grid.Row="0" Margin="0,0,0,8" LineStackingStrategy="BlockLineHeight"/>
+  <TextBox Style="{StaticResource Vs.iw}" Grid.Row="1"/>
+</Grid>

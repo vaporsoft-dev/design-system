@@ -1,0 +1,24 @@
+<Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="1" CornerRadius="2" Padding="20,16,20,20">
+  <Grid RowSpacing="16" RowDefinitions="Auto,Auto,Auto" TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
+    <StackPanel Spacing="12" Orientation="Horizontal" Grid.Row="0">
+      <TextBlock Text="問" FontFamily="{DynamicResource Vs.Font.Kanji}" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource Vs.Brush.Carmine}" LineHeight="32" TextWrapping="Wrap" HorizontalAlignment="Left"/>
+      <TextBlock Text="Contact" FontFamily="{DynamicResource Vs.Font.Heading}" FontWeight="SemiBold" LetterSpacing="-0.32" TextWrapping="Wrap"/>
+    </StackPanel>
+    <Grid ColumnSpacing="16" ColumnDefinitions="*,*" Grid.Row="1">
+      <Grid RowSpacing="8" RowDefinitions="Auto,Auto" TextElement.FontSize="14" Grid.Column="0">
+        <TextBlock Text="NAME" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LetterSpacing="1.2" LineHeight="12" TextWrapping="Wrap" Grid.Row="0"/>
+        <TextBox Classes="iw" Grid.Row="1"/>
+      </Grid>
+      <Grid RowSpacing="8" RowDefinitions="Auto,Auto" TextElement.FontSize="14" Grid.Column="1">
+        <TextBlock Text="EMAIL" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LetterSpacing="1.2" LineHeight="12" TextWrapping="Wrap" Grid.Row="0"/>
+        <TextBox Classes="iw" Grid.Row="1"/>
+      </Grid>
+    </Grid>
+    <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,1,0,0" Padding="0,16,0,0" Grid.Row="2">
+      <StackPanel Spacing="12" Orientation="Horizontal">
+        <Button Classes="btn g" Content="CANCEL"/>
+        <Button Classes="btn p" Content="SAVE"/>
+      </StackPanel>
+    </Border>
+  </Grid>
+</Border>

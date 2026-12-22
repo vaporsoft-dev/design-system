@@ -14,8 +14,10 @@ import { computed, pseudoElements, px, color as cssColor } from './css.mjs';
 import { brushKey, fontKey, fontWeight, argbOf } from './resources.mjs';
 import { matchControl } from './controls.mjs';
 import { findIcon } from './icon-match.mjs';
+import { WebOnly } from './errors.mjs';
 
-export class WebOnly extends Error {}
+export { WebOnly };
+
 
 const BLOCK = new Set(['block', 'flex', 'grid', 'list-item', 'table', 'flow-root']);
 const fmt = (n) => String(Math.round(n * 100) / 100);
@@ -463,7 +465,8 @@ export function convertSnippet(html, name) {
   try {
     const nodes = roots.map((r) => conv.node(r, [], {}, true)).filter(Boolean);
     if (!nodes.length) throw new WebOnly('has nothing to draw');
-    const tree = nodes.length === 1 ? nodes[0] : { t: 'StackPanel', a: {}, gap: { Vertical: 12 }, c: nodes };
+    // Several top-level elements stack as blocks do in the page, without a gap.
+    const tree = nodes.length === 1 ? nodes[0] : { t: 'StackPanel', a: {}, c: nodes };
     return { status: 'converted', tree, uses: [...conv.uses] };
   } catch (e) {
     if (e instanceof WebOnly) return { status: 'web-only', reason: e.message };

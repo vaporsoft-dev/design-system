@@ -990,8 +990,9 @@
    "preview": "components/TextField/preview.html",
    "readme": "components/TextField/README.md",
    "xaml": {
-    "status": "web-only",
-    "reason": "The snippet <input> has no XAML mapping yet."
+    "status": "converted",
+    "wpf": "components/TextField/snippet.wpf.xaml",
+    "avalonia": "components/TextField/snippet.avalonia.axaml"
    }
   },
   {
@@ -1006,8 +1007,9 @@
    "preview": "components/TextArea/preview.html",
    "readme": "components/TextArea/README.md",
    "xaml": {
-    "status": "web-only",
-    "reason": "The snippet <textarea> has no XAML mapping yet."
+    "status": "converted",
+    "wpf": "components/TextArea/snippet.wpf.xaml",
+    "avalonia": "components/TextArea/snippet.avalonia.axaml"
    }
   },
   {
@@ -1022,8 +1024,9 @@
    "preview": "components/SearchField/preview.html",
    "readme": "components/SearchField/README.md",
    "xaml": {
-    "status": "web-only",
-    "reason": "The snippet <input> has no XAML mapping yet."
+    "status": "converted",
+    "wpf": "components/SearchField/snippet.wpf.xaml",
+    "avalonia": "components/SearchField/snippet.avalonia.axaml"
    }
   },
   {
@@ -1070,8 +1073,9 @@
    "preview": "components/Choice/preview.html",
    "readme": "components/Choice/README.md",
    "xaml": {
-    "status": "web-only",
-    "reason": "The snippet .rdo draws generated content (::before or ::after)."
+    "status": "converted",
+    "wpf": "components/Choice/snippet.wpf.xaml",
+    "avalonia": "components/Choice/snippet.avalonia.axaml"
    }
   },
   {
@@ -1166,8 +1170,9 @@
    "preview": "components/FormSection/preview.html",
    "readme": "components/FormSection/README.md",
    "xaml": {
-    "status": "web-only",
-    "reason": "The snippet <input> has no XAML mapping yet."
+    "status": "converted",
+    "wpf": "components/FormSection/snippet.wpf.xaml",
+    "avalonia": "components/FormSection/snippet.avalonia.axaml"
    }
   },
   {
@@ -1359,7 +1364,7 @@
    "readme": "components/FilterBar/README.md",
    "xaml": {
     "status": "web-only",
-    "reason": "The snippet <input> has no XAML mapping yet."
+    "reason": "The snippet .xb has no XAML mapping yet."
    }
   },
   {

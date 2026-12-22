@@ -1,0 +1,8 @@
+<StackPanel>
+  <CheckBox Style="{StaticResource Vs.cbx}" Content="Label"/>
+  <StackPanel>
+    <RadioButton Style="{StaticResource Vs.rdo}" IsChecked="True" Content="Option one"/>
+    <RadioButton Style="{StaticResource Vs.rdo}" Content="Option two"/>
+  </StackPanel>
+  <CheckBox Style="{StaticResource Vs.swi}" Content="Setting"/>
+</StackPanel>

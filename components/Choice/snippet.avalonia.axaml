@@ -1,0 +1,8 @@
+<StackPanel>
+  <CheckBox Classes="cbx" Content="Label"/>
+  <StackPanel>
+    <RadioButton Classes="rdo" IsChecked="True" Content="Option one"/>
+    <RadioButton Classes="rdo" Content="Option two"/>
+  </StackPanel>
+  <CheckBox Classes="swi" Content="Setting"/>
+</StackPanel>

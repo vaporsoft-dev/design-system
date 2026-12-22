@@ -1,0 +1,41 @@
+<Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="1" CornerRadius="2" Padding="20,16,20,20">
+  <Grid TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+    <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,16">
+      <TextBlock Text="問" FontFamily="{DynamicResource Vs.Font.Kanji}" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource Vs.Brush.Carmine}" LineHeight="32" TextWrapping="Wrap" HorizontalAlignment="Left" Margin="0,0,12,0" LineStackingStrategy="BlockLineHeight"/>
+      <TextBlock Text="Contact" FontFamily="{DynamicResource Vs.Font.Heading}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+    </StackPanel>
+    <Grid Grid.Row="1" Margin="0,0,0,16">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*"/>
+        <ColumnDefinition Width="*"/>
+      </Grid.ColumnDefinitions>
+      <Grid TextElement.FontSize="14" Grid.Column="0">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <TextBlock Text="NAME" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="12" TextWrapping="Wrap" Grid.Row="0" Margin="0,0,0,8" LineStackingStrategy="BlockLineHeight"/>
+        <TextBox Style="{StaticResource Vs.iw}" Grid.Row="1"/>
+      </Grid>
+      <Grid TextElement.FontSize="14" Grid.Column="1">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <TextBlock Text="EMAIL" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="12" TextWrapping="Wrap" Grid.Row="0" Margin="0,0,0,8" LineStackingStrategy="BlockLineHeight"/>
+        <TextBox Style="{StaticResource Vs.iw}" Grid.Row="1"/>
+      </Grid>
+    </Grid>
+    <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,1,0,0" Padding="0,16,0,0" Grid.Row="2">
+      <StackPanel Orientation="Horizontal">
+        <Button Style="{StaticResource Vs.btn.g}" Margin="0,0,12,0" Content="CANCEL"/>
+        <Button Style="{StaticResource Vs.btn.p}" Content="SAVE"/>
+      </StackPanel>
+    </Border>
+  </Grid>
+</Border>

@@ -1,4 +1,4 @@
-<StackPanel Spacing="12">
+<StackPanel>
   <Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="2">
     <Grid ColumnDefinitions="*,*,*" TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
       <Border Padding="16" Grid.Column="0">

@@ -9,6 +9,7 @@ import { classes, elements } from './html.mjs';
 import { computed, px } from './css.mjs';
 import { brushKey, fontKey, fontWeight } from './resources.mjs';
 import { styleKey } from './writer.mjs';
+import { WebOnly } from './errors.mjs';
 
 const fmt = (n) => String(Math.round(n * 100) / 100);
 const product = (axes) => axes.reduce((acc, axis) => acc.flatMap((c) => [c, ...axis.map((v) => [...c, v])]), [[]]);
@@ -326,5 +327,237 @@ export function matchControl(n, path, conv) {
     if (!conv) return true;
     return buttonNode(n, path, conv);
   }
+  if (cls.includes('ch') && elements(n).some((c) => ['cbx', 'rdo', 'swi'].some((k) => classes(c).includes(k)))) {
+    return conv ? choiceNode(n, path, conv) : true;
+  }
+  if (cls.includes('iw') && !cls.includes('sel') && !cls.includes('tags') && elements(n).some((c) => c.tag === 'input' || c.tag === 'textarea')) {
+    return conv ? fieldNode(n, path, conv) : true;
+  }
   return conv ? null : false;
 }
+
+// ---------- hand-drawn control templates, values from the CSS ----------
+
+const PAGE_PATH = [{ tag: 'html' }, { tag: 'body' }];
+const both = (path, state) => ({ L: computed([...PAGE_PATH, ...path], { theme: 'light', state }), D: computed([...PAGE_PATH, ...path], { theme: 'dark', state }) });
+const brushOf = ({ L, D }, prop, name, darkProp = prop) => {
+  const k = brushKey(L[prop], D[darkProp], name);
+  return k ? `{DynamicResource ${k}}` : 'Transparent';
+};
+// First colour of a box-shadow ring, for the switch track.
+const ringColor = (v) => /(#[0-9a-f]{3,8}|rgba?\([^)]*\))\s*(?:,|$)/i.exec(v || '')?.[1];
+const ringOf = (cs, name) => {
+  const k = brushKey(ringColor(cs.L['box-shadow']), ringColor(cs.D['box-shadow']), name);
+  return k ? `{DynamicResource ${k}}` : 'Transparent';
+};
+const textSetters = ({ L }) => {
+  const s = [];
+  const font = fontKey(L['font-family']);
+  if (font) s.push(['FontFamily', `{DynamicResource ${font}}`]);
+  if (px(L['font-size']) != null) s.push(['FontSize', fmt(px(L['font-size']))]);
+  if (fontWeight(L['font-weight'])) s.push(['FontWeight', fontWeight(L['font-weight'])]);
+  return s;
+};
+const setterLines = (list, i) => list.map(([p, v]) => `${i}<Setter Property="${p}" Value="${v}"/>`);
+
+/** Checkbox, radio and switch: the .ch row with its .cbx, .rdo or .swi box. */
+function choiceStyles() {
+  const row = both([{ tag: 'span', cls: ['ch'] }]);
+  const gap = fmt(px(row.L.gap) ?? 8);
+  const dis = fmt(parseFloat(both([{ tag: 'span', cls: ['ch', 'dis'] }]).L.opacity || '1'));
+  // The row is as tall as one line of its label.
+  const line = fmt((parseFloat(row.L['line-height']) || 1.2) * (px(row.L['font-size']) ?? 14));
+  const rowSetters = [['Foreground', brushOf(row, 'color', 'ch.Text')], ...textSetters(row), ['MinHeight', line], ['Cursor', 'Hand'], ['Background', 'Transparent']];
+  const wpf = [], av = [];
+
+  const box = (kind, wpfType) => {
+    const off = both([{ tag: 'span', cls: ['ch'] }, { tag: 'span', cls: [kind] }]);
+    const on = both([{ tag: 'span', cls: ['ch'] }, { tag: 'span', cls: [kind, 'on'] }]);
+    const hover = both([{ tag: 'span', cls: ['ch', 'is-hover'] }, { tag: 'span', cls: [kind] }]);
+    const w = fmt(px(off.L.width)), h = fmt(px(off.L.height)), bw = fmt(px(off.L['border-top-width']) ?? 0);
+    const round = off.L['border-radius'] === '50%';
+    const r = round ? null : fmt(px(off.L['border-radius']) ?? 0);
+    const offBg = brushOf(off, 'background-color', `${kind}.Background`), offBd = brushOf(off, 'border-top-color', `${kind}.Border`);
+    const onBg = brushOf(on, 'background-color', `${kind}.On.Background`), onBd = brushOf(on, 'border-top-color', `${kind}.On.Border`);
+    const hoverBd = brushOf(hover, 'border-top-color', `${kind}.Hover.Border`);
+    let dot = null;
+    if (kind === 'rdo') {
+      const after = { tag: 'span', cls: ['rdo', 'on'] };
+      const d = computed([...PAGE_PATH, { tag: 'span', cls: ['ch'] }, after]);
+      void d;
+      dot = { size: 8, brush: `{DynamicResource ${brushKey('var(--carmine-fill)', 'var(--carmine-fill)', 'rdo.Dot') || 'Vs.Brush.CarmineFill'}}` };
+    }
+    const shape = (named) =>
+      round
+        ? `<Grid Width="${w}" Height="${h}" VerticalAlignment="Center"><Ellipse ${named('Box')} Fill="${offBg}" Stroke="${offBd}" StrokeThickness="${bw}"/><Ellipse ${named('Dot')} Width="${dot.size}" Height="${dot.size}" Fill="${dot.brush}" ${'OPACITY0'}/></Grid>`
+        : `<Border ${named('Box')} Width="${w}" Height="${h}" CornerRadius="${r}" BorderThickness="${bw}" Background="${offBg}" BorderBrush="${offBd}" VerticalAlignment="Center"/>`;
+    const name = kind;
+    const fill = round ? 'Fill' : 'Background', stroke = round ? 'Stroke' : 'BorderBrush';
+    // WPF
+    wpf.push(`  <Style x:Key="Vs.${name}" TargetType="${wpfType}">`, ...setterLines(rowSetters, '    '), '    <Setter Property="Template">', '      <Setter.Value>', `        <ControlTemplate TargetType="${wpfType}">`,
+      `          <StackPanel Orientation="Horizontal" Background="{TemplateBinding Background}">`,
+      `            ${shape((n) => `x:Name="${n}"`).replace('OPACITY0', 'Visibility="Collapsed"')}`,
+      `            <ContentPresenter Margin="${gap},0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True"/>`,
+      '          </StackPanel>', '          <ControlTemplate.Triggers>',
+      `            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="${stroke}" Value="${hoverBd}"/></Trigger>`,
+      `            <Trigger Property="IsChecked" Value="True"><Setter TargetName="Box" Property="${fill}" Value="${onBg}"/><Setter TargetName="Box" Property="${stroke}" Value="${onBd}"/>${dot ? '<Setter TargetName="Dot" Property="Visibility" Value="Visible"/>' : ''}</Trigger>`,
+      `            <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="${dis}"/></Trigger>`,
+      '          </ControlTemplate.Triggers>', '        </ControlTemplate>', '      </Setter.Value>', '    </Setter>', '  </Style>');
+    // Avalonia
+    const sel = `${wpfType}.${name}`;
+    av.push(`  <Style Selector="${sel}">`, ...setterLines(rowSetters, '    '), '    <Setter Property="Template">', '      <ControlTemplate>',
+      `        <StackPanel Orientation="Horizontal" Background="{TemplateBinding Background}">`,
+      `          ${shape((n) => `Name="${n}"`).replace('OPACITY0', 'IsVisible="False"')}`,
+      `          <ContentPresenter Name="PART_ContentPresenter" Margin="${gap},0,0,0" VerticalAlignment="Center" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"/>`,
+      '        </StackPanel>', '      </ControlTemplate>', '    </Setter>', '  </Style>',
+      `  <Style Selector="${sel}:pointerover /template/ ${round ? 'Ellipse' : 'Border'}#Box"><Setter Property="${stroke}" Value="${hoverBd}"/></Style>`,
+      `  <Style Selector="${sel}:checked /template/ ${round ? 'Ellipse' : 'Border'}#Box"><Setter Property="${fill}" Value="${onBg}"/><Setter Property="${stroke}" Value="${onBd}"/></Style>`,
+      ...(dot ? [`  <Style Selector="${sel}:checked /template/ Ellipse#Dot"><Setter Property="IsVisible" Value="True"/></Style>`] : []),
+      `  <Style Selector="${sel}:disabled"><Setter Property="Opacity" Value="${dis}"/></Style>`);
+  };
+  box('cbx', 'CheckBox');
+  box('rdo', 'RadioButton');
+
+  // The switch: a framed track, half knob and half fill; the fill moves
+  // to the knob's other side when it is on.
+  const off = both([{ tag: 'span', cls: ['ch'] }, { tag: 'span', cls: ['swi'] }]);
+  const on = both([{ tag: 'span', cls: ['ch'] }, { tag: 'span', cls: ['swi', 'on'] }]);
+  const w = fmt(px(off.L.width)), h = fmt(px(off.L.height)), r = fmt(px(off.L['border-radius']) ?? 0);
+  const frame = /inset 0 0 0 ([\d.]+)px/.exec(off.L['box-shadow'] || '')?.[1] || '2';
+  const knob = brushOf(off, 'background-color', 'swi.Knob');
+  const offC = ringOf(off, 'swi.Track'), onC = ringOf(on, 'swi.On.Track');
+  const track = (named, hide) =>
+    `<Border ${named('Track')} Width="${w}" Height="${h}" CornerRadius="${r}" BorderThickness="${frame}" BorderBrush="${offC}" Background="${knob}" VerticalAlignment="Center"><Grid ${hide}><Border ${named('Fill')} Grid.Column="1" Background="${offC}"/></Grid></Border>`;
+  wpf.push('  <Style x:Key="Vs.swi" TargetType="CheckBox">', ...setterLines(rowSetters, '    '), '    <Setter Property="Template">', '      <Setter.Value>', '        <ControlTemplate TargetType="CheckBox">',
+    '          <StackPanel Orientation="Horizontal" Background="{TemplateBinding Background}">',
+    `            ${track((n) => `x:Name="${n}"`, '').replace('<Grid >', '<Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>')}`,
+    `            <ContentPresenter Margin="${gap},0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True"/>`,
+    '          </StackPanel>', '          <ControlTemplate.Triggers>',
+    `            <Trigger Property="IsChecked" Value="True"><Setter TargetName="Fill" Property="Grid.Column" Value="0"/><Setter TargetName="Fill" Property="Background" Value="${onC}"/><Setter TargetName="Track" Property="BorderBrush" Value="${onC}"/></Trigger>`,
+    `            <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="${dis}"/></Trigger>`,
+    '          </ControlTemplate.Triggers>', '        </ControlTemplate>', '      </Setter.Value>', '    </Setter>', '  </Style>');
+  av.push('  <Style Selector="CheckBox.swi">', ...setterLines(rowSetters, '    '), '    <Setter Property="Template">', '      <ControlTemplate>',
+    '        <StackPanel Orientation="Horizontal" Background="{TemplateBinding Background}">',
+    `          ${track((n) => `Name="${n}"`, 'ColumnDefinitions="*,*"').replace('<Grid ColumnDefinitions', '<Grid ColumnDefinitions')}`,
+    `          <ContentPresenter Name="PART_ContentPresenter" Margin="${gap},0,0,0" VerticalAlignment="Center" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"/>`,
+    '        </StackPanel>', '      </ControlTemplate>', '    </Setter>', '  </Style>',
+    `  <Style Selector="CheckBox.swi:checked /template/ Border#Fill"><Setter Property="Grid.Column" Value="0"/><Setter Property="Background" Value="${onC}"/></Style>`,
+    `  <Style Selector="CheckBox.swi:checked /template/ Border#Track"><Setter Property="BorderBrush" Value="${onC}"/></Style>`,
+    `  <Style Selector="CheckBox.swi:disabled"><Setter Property="Opacity" Value="${dis}"/></Style>`);
+  return { wpf: wpf.join('\n'), avalonia: av.join('\n') };
+}
+
+/** Text fields: the .iw well around an input or textarea. */
+function fieldStyles() {
+  const ctx = [{ tag: 'label', cls: ['fld'] }];
+  const well = both([...ctx, { tag: 'span', cls: ['iw'] }]);
+  const hover = both([...ctx, { tag: 'span', cls: ['iw', 'is-hover'] }]);
+  const focus = both([...ctx, { tag: 'span', cls: ['iw', 'is-focus'] }]);
+  const input = both([...ctx, { tag: 'span', cls: ['iw'] }, { tag: 'input', attrs: { type: 'text' } }]);
+  const area = both([...ctx, { tag: 'span', cls: ['iw'] }, { tag: 'textarea' }]);
+  const h = fmt(px(well.L.height) ?? px(well.L['min-height']) ?? 32);
+  const r = fmt(px(well.L['border-radius']) ?? 0);
+  const bw = fmt(px(well.L['border-top-width']) ?? 1);
+  const pad = (cs) => ['left', 'top', 'right', 'bottom'].map((s) => fmt(px(cs.L[`padding-${s}`]) ?? 0)).join(',');
+  const setters = (cs) => [
+    ['Background', brushOf(well, 'background-color', 'iw.Background')],
+    ['BorderBrush', brushOf(well, 'border-top-color', 'iw.Border')],
+    ['BorderThickness', bw],
+    ['Foreground', brushOf(cs, 'color', 'iw.Text')],
+    ['CaretBrush', brushOf(cs, 'color', 'iw.Text')],
+    ...textSetters(cs),
+    ['Padding', pad(cs)],
+  ];
+  const hoverBd = brushOf(hover, 'border-top-color', 'iw.Hover.Border'), focusBd = brushOf(focus, 'border-top-color', 'iw.Focus.Border');
+  const placeholder = `{DynamicResource ${brushKey('var(--mute)', 'var(--mute)', 'iw.Placeholder')}}`;
+  const wpf = [], av = [];
+  for (const [key, cs, multi] of [['iw', input, false], ['iw.area', area, true]]) {
+    const extra = multi
+      ? [['AcceptsReturn', 'True'], ['TextWrapping', 'Wrap'], ['VerticalContentAlignment', 'Top'], ['MinHeight', fmt(px(area.L['min-height']) ?? 96)]]
+      : [['Height', h], ['VerticalContentAlignment', 'Center']];
+    wpf.push(`  <Style x:Key="Vs.${key}" TargetType="TextBox">`, ...setterLines([...setters(cs), ...extra], '    '),
+      `    <Setter Property="vs:Vs.CornerRadius" Value="${r}"/>`,
+      '    <Setter Property="Template">', '      <Setter.Value>', '        <ControlTemplate TargetType="TextBox">',
+      '          <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding vs:Vs.CornerRadius}" SnapsToDevicePixels="True">',
+      '            <Grid>', '              <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>',
+      '              <ContentPresenter Content="{TemplateBinding vs:Vs.Leading}" VerticalAlignment="Center"/>',
+      '              <ScrollViewer x:Name="PART_ContentHost" Grid.Column="1" Margin="{TemplateBinding Padding}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="False" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>',
+      `              <TextBlock x:Name="Placeholder" Grid.Column="1" Margin="{TemplateBinding Padding}" Text="{TemplateBinding vs:Vs.Placeholder}" Foreground="${placeholder}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" IsHitTestVisible="False" Visibility="Collapsed"/>`,
+      '              <ContentPresenter Grid.Column="2" Content="{TemplateBinding vs:Vs.Trailing}" VerticalAlignment="Center"/>',
+      '            </Grid>', '          </Border>', '          <ControlTemplate.Triggers>',
+      '            <Trigger Property="Text" Value=""><Setter TargetName="Placeholder" Property="Visibility" Value="Visible"/></Trigger>',
+      `            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="BorderBrush" Value="${hoverBd}"/></Trigger>`,
+      `            <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="Bd" Property="BorderBrush" Value="${focusBd}"/></Trigger>`,
+      '            <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.4"/></Trigger>',
+      '          </ControlTemplate.Triggers>', '        </ControlTemplate>', '      </Setter.Value>', '    </Setter>', '  </Style>');
+    const sel = `TextBox.${key.replace('.', '.')}`;
+    av.push(`  <Style Selector="${sel}">`, ...setterLines([...setters(cs), ...extra, ['CornerRadius', r], ['PlaceholderForeground', placeholder]], '    '),
+      '    <Setter Property="Template">', '      <ControlTemplate>',
+      '        <Border Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">',
+      '          <Grid ColumnDefinitions="Auto,*,Auto">',
+      '            <ContentPresenter Content="{TemplateBinding InnerLeftContent}" VerticalAlignment="Center"/>',
+      '            <ScrollViewer Name="PART_ScrollViewer" Grid.Column="1" Margin="{TemplateBinding Padding}" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">',
+      '              <Panel>',
+      '                <TextBlock Name="PART_Placeholder" Text="{TemplateBinding PlaceholderText}" Foreground="{TemplateBinding PlaceholderForeground}" IsVisible="{TemplateBinding Text, Converter={x:Static StringConverters.IsNullOrEmpty}}" TextWrapping="{TemplateBinding TextWrapping}"/>',
+      '                <TextPresenter Name="PART_TextPresenter" Text="{TemplateBinding Text, Mode=TwoWay}" CaretIndex="{TemplateBinding CaretIndex}" SelectionStart="{TemplateBinding SelectionStart}" SelectionEnd="{TemplateBinding SelectionEnd}" TextAlignment="{TemplateBinding TextAlignment}" TextWrapping="{TemplateBinding TextWrapping}" PasswordChar="{TemplateBinding PasswordChar}" RevealPassword="{TemplateBinding RevealPassword}" SelectionBrush="{TemplateBinding SelectionBrush}" SelectionForegroundBrush="{TemplateBinding SelectionForegroundBrush}" CaretBrush="{TemplateBinding CaretBrush}"/>',
+      '              </Panel>', '            </ScrollViewer>',
+      '            <ContentPresenter Grid.Column="2" Content="{TemplateBinding InnerRightContent}" VerticalAlignment="Center"/>',
+      '          </Grid>', '        </Border>', '      </ControlTemplate>', '    </Setter>', '  </Style>',
+      `  <Style Selector="${sel}:pointerover /template/ Border#Bd"><Setter Property="BorderBrush" Value="${hoverBd}"/></Style>`,
+      `  <Style Selector="${sel}:focus-within /template/ Border#Bd"><Setter Property="BorderBrush" Value="${focusBd}"/></Style>`,
+      `  <Style Selector="${sel}:disabled"><Setter Property="Opacity" Value="0.4"/></Style>`);
+  }
+  return { wpf: wpf.join('\n'), avalonia: av.join('\n') };
+}
+
+export const HAND_STYLES = [choiceStyles, fieldStyles];
+
+// ---------- markup -> choice and field controls ----------
+
+function choiceNode(n, path, conv) {
+  const boxEl = elements(n).find((c) => ['cbx', 'rdo', 'swi'].some((k) => classes(c).includes(k)));
+  const kind = ['cbx', 'rdo', 'swi'].find((k) => classes(boxEl).includes(k));
+  const label = n.children.filter((c) => c !== boxEl).map((c) => (c.tag === '#text' ? c.text : '')).join('').replace(/\s+/g, ' ').trim();
+  const on = classes(boxEl).includes('on') || boxEl.attrs['aria-checked'] === 'true';
+  const node = { t: kind === 'rdo' ? 'RadioButton' : 'CheckBox', a: {}, style: [kind], c: [] };
+  if (on) node.a.IsChecked = 'True';
+  if (classes(n).includes('dis')) node.a.IsEnabled = 'False';
+  if (label) node.content = label;
+  else if (boxEl.attrs['aria-label']) node.a['AutomationProperties.Name'] = boxEl.attrs['aria-label'];
+  conv.uses.add(`Vs.${kind}`);
+  return node;
+}
+
+function fieldNode(n, path, conv) {
+  const kids = n.children.filter((c) => c.tag !== '#text' || c.text.trim());
+  const inputAt = kids.findIndex((c) => c.tag === 'input' || c.tag === 'textarea');
+  const input = kids[inputAt];
+  const multi = input.tag === 'textarea';
+  const node = { t: 'TextBox', a: {}, style: multi ? ['iw', 'area'] : ['iw'], c: [] };
+  const ph = input.attrs.placeholder;
+  if (ph) { node.a.PlaceholderText = { av: ph }; node.a['vs:Vs.Placeholder'] = { wpf: ph }; }
+  if (input.attrs.value) node.a.Text = input.attrs.value;
+  if (input.attrs['aria-label']) node.a['AutomationProperties.Name'] = input.attrs['aria-label'];
+  if (input.attrs.disabled != null) node.a.IsEnabled = 'False';
+  const side = (list, av, wpf) => {
+    const els = list.filter((c) => c.tag !== '#text');
+    if (!els.length) return;
+    if (els.length > 1) throw new WebOnly('a text field holds more than one item on one side');
+    const entry = { tag: n.tag, cls: classes(n), attrs: n.attrs };
+    const x = conv.node(els[0], [...path.slice(0, -1), entry], {});
+    if (!x) return;
+    // The browser spaces these with their own margins and the well's padding.
+    const cs = computed([...PAGE_PATH, ...path, { tag: els[0].tag, cls: classes(els[0]), attrs: els[0].attrs }]);
+    const ml = px(cs['margin-left']) ?? 0, mr = px(cs['margin-right']) ?? 0;
+    const isLeft = av === 'InnerLeftContent';
+    x.a.Margin = isLeft ? `${fmt(ml || 12)},0,${fmt(mr)},0` : `${fmt(ml)},0,${fmt(mr || 12)},0`;
+    node.slots ??= { avalonia: {}, wpf: {} };
+    node.slots.avalonia[`TextBox.${av}`] = x;
+    node.slots.wpf[wpf] = x;
+  };
+  side(kids.slice(0, inputAt), 'InnerLeftContent', 'vs:Vs.Leading');
+  side(kids.slice(inputAt + 1), 'InnerRightContent', 'vs:Vs.Trailing');
+  conv.uses.add(`Vs.${node.style.join('.')}`);
+  return node;
+}
+

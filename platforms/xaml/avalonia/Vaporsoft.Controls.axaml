@@ -172,4 +172,135 @@
   <Style Selector=":is(Button).btn.g.sm.ic">
     <Setter Property="Padding" Value="8,0,8,0"/>
   </Style>
+  <Style Selector="CheckBox.cbx">
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Body}"/>
+    <Setter Property="FontSize" Value="14"/>
+    <Setter Property="FontWeight" Value="Normal"/>
+    <Setter Property="MinHeight" Value="22.4"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <StackPanel Orientation="Horizontal" Background="{TemplateBinding Background}">
+          <Border Name="Box" Width="16" Height="16" CornerRadius="2" BorderThickness="1.5" Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" VerticalAlignment="Center"/>
+          <ContentPresenter Name="PART_ContentPresenter" Margin="8,0,0,0" VerticalAlignment="Center" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"/>
+        </StackPanel>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="CheckBox.cbx:pointerover /template/ Border#Box"><Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Ink}"/></Style>
+  <Style Selector="CheckBox.cbx:checked /template/ Border#Box"><Setter Property="Background" Value="{DynamicResource Vs.Brush.CarmineFill}"/><Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.CarmineFill}"/></Style>
+  <Style Selector="CheckBox.cbx:disabled"><Setter Property="Opacity" Value="0.4"/></Style>
+  <Style Selector="RadioButton.rdo">
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Body}"/>
+    <Setter Property="FontSize" Value="14"/>
+    <Setter Property="FontWeight" Value="Normal"/>
+    <Setter Property="MinHeight" Value="22.4"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <StackPanel Orientation="Horizontal" Background="{TemplateBinding Background}">
+          <Grid Width="16" Height="16" VerticalAlignment="Center"><Ellipse Name="Box" Fill="{DynamicResource Vs.Brush.Panel}" Stroke="{DynamicResource Vs.Brush.LineStrong}" StrokeThickness="1.5"/><Ellipse Name="Dot" Width="8" Height="8" Fill="{DynamicResource Vs.Brush.CarmineFill}" IsVisible="False"/></Grid>
+          <ContentPresenter Name="PART_ContentPresenter" Margin="8,0,0,0" VerticalAlignment="Center" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"/>
+        </StackPanel>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="RadioButton.rdo:pointerover /template/ Ellipse#Box"><Setter Property="Stroke" Value="{DynamicResource Vs.Brush.Ink}"/></Style>
+  <Style Selector="RadioButton.rdo:checked /template/ Ellipse#Box"><Setter Property="Fill" Value="{DynamicResource Vs.Brush.Panel}"/><Setter Property="Stroke" Value="{DynamicResource Vs.Brush.CarmineFill}"/></Style>
+  <Style Selector="RadioButton.rdo:checked /template/ Ellipse#Dot"><Setter Property="IsVisible" Value="True"/></Style>
+  <Style Selector="RadioButton.rdo:disabled"><Setter Property="Opacity" Value="0.4"/></Style>
+  <Style Selector="CheckBox.swi">
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Body}"/>
+    <Setter Property="FontSize" Value="14"/>
+    <Setter Property="FontWeight" Value="Normal"/>
+    <Setter Property="MinHeight" Value="22.4"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <StackPanel Orientation="Horizontal" Background="{TemplateBinding Background}">
+          <Border Name="Track" Width="36" Height="20" CornerRadius="2" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" Background="{DynamicResource Vs.Brush.Bg}" VerticalAlignment="Center"><Grid ColumnDefinitions="*,*"><Border Name="Fill" Grid.Column="1" Background="{DynamicResource Vs.Brush.LineStrong}"/></Grid></Border>
+          <ContentPresenter Name="PART_ContentPresenter" Margin="8,0,0,0" VerticalAlignment="Center" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"/>
+        </StackPanel>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="CheckBox.swi:checked /template/ Border#Fill"><Setter Property="Grid.Column" Value="0"/><Setter Property="Background" Value="{DynamicResource Vs.Brush.CarmineFill}"/></Style>
+  <Style Selector="CheckBox.swi:checked /template/ Border#Track"><Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.CarmineFill}"/></Style>
+  <Style Selector="CheckBox.swi:disabled"><Setter Property="Opacity" Value="0.4"/></Style>
+  <Style Selector="TextBox.iw">
+    <Setter Property="Background" Value="{DynamicResource Vs.Brush.Well}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
+    <Setter Property="CaretBrush" Value="{DynamicResource Vs.Brush.Ink}"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Body}"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="FontWeight" Value="Normal"/>
+    <Setter Property="Padding" Value="12,0,12,0"/>
+    <Setter Property="Height" Value="32"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="CornerRadius" Value="2"/>
+    <Setter Property="PlaceholderForeground" Value="{DynamicResource Vs.Brush.Mute}"/>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+          <Grid ColumnDefinitions="Auto,*,Auto">
+            <ContentPresenter Content="{TemplateBinding InnerLeftContent}" VerticalAlignment="Center"/>
+            <ScrollViewer Name="PART_ScrollViewer" Grid.Column="1" Margin="{TemplateBinding Padding}" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+              <Panel>
+                <TextBlock Name="PART_Placeholder" Text="{TemplateBinding PlaceholderText}" Foreground="{TemplateBinding PlaceholderForeground}" IsVisible="{TemplateBinding Text, Converter={x:Static StringConverters.IsNullOrEmpty}}" TextWrapping="{TemplateBinding TextWrapping}"/>
+                <TextPresenter Name="PART_TextPresenter" Text="{TemplateBinding Text, Mode=TwoWay}" CaretIndex="{TemplateBinding CaretIndex}" SelectionStart="{TemplateBinding SelectionStart}" SelectionEnd="{TemplateBinding SelectionEnd}" TextAlignment="{TemplateBinding TextAlignment}" TextWrapping="{TemplateBinding TextWrapping}" PasswordChar="{TemplateBinding PasswordChar}" RevealPassword="{TemplateBinding RevealPassword}" SelectionBrush="{TemplateBinding SelectionBrush}" SelectionForegroundBrush="{TemplateBinding SelectionForegroundBrush}" CaretBrush="{TemplateBinding CaretBrush}"/>
+              </Panel>
+            </ScrollViewer>
+            <ContentPresenter Grid.Column="2" Content="{TemplateBinding InnerRightContent}" VerticalAlignment="Center"/>
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="TextBox.iw:pointerover /template/ Border#Bd"><Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Ink}"/></Style>
+  <Style Selector="TextBox.iw:focus-within /template/ Border#Bd"><Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Ink}"/></Style>
+  <Style Selector="TextBox.iw:disabled"><Setter Property="Opacity" Value="0.4"/></Style>
+  <Style Selector="TextBox.iw.area">
+    <Setter Property="Background" Value="{DynamicResource Vs.Brush.Well}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
+    <Setter Property="CaretBrush" Value="{DynamicResource Vs.Brush.Ink}"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Body}"/>
+    <Setter Property="FontSize" Value="16"/>
+    <Setter Property="FontWeight" Value="Normal"/>
+    <Setter Property="Padding" Value="12,12,12,12"/>
+    <Setter Property="AcceptsReturn" Value="True"/>
+    <Setter Property="TextWrapping" Value="Wrap"/>
+    <Setter Property="VerticalContentAlignment" Value="Top"/>
+    <Setter Property="MinHeight" Value="120"/>
+    <Setter Property="CornerRadius" Value="2"/>
+    <Setter Property="PlaceholderForeground" Value="{DynamicResource Vs.Brush.Mute}"/>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+          <Grid ColumnDefinitions="Auto,*,Auto">
+            <ContentPresenter Content="{TemplateBinding InnerLeftContent}" VerticalAlignment="Center"/>
+            <ScrollViewer Name="PART_ScrollViewer" Grid.Column="1" Margin="{TemplateBinding Padding}" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+              <Panel>
+                <TextBlock Name="PART_Placeholder" Text="{TemplateBinding PlaceholderText}" Foreground="{TemplateBinding PlaceholderForeground}" IsVisible="{TemplateBinding Text, Converter={x:Static StringConverters.IsNullOrEmpty}}" TextWrapping="{TemplateBinding TextWrapping}"/>
+                <TextPresenter Name="PART_TextPresenter" Text="{TemplateBinding Text, Mode=TwoWay}" CaretIndex="{TemplateBinding CaretIndex}" SelectionStart="{TemplateBinding SelectionStart}" SelectionEnd="{TemplateBinding SelectionEnd}" TextAlignment="{TemplateBinding TextAlignment}" TextWrapping="{TemplateBinding TextWrapping}" PasswordChar="{TemplateBinding PasswordChar}" RevealPassword="{TemplateBinding RevealPassword}" SelectionBrush="{TemplateBinding SelectionBrush}" SelectionForegroundBrush="{TemplateBinding SelectionForegroundBrush}" CaretBrush="{TemplateBinding CaretBrush}"/>
+              </Panel>
+            </ScrollViewer>
+            <ContentPresenter Grid.Column="2" Content="{TemplateBinding InnerRightContent}" VerticalAlignment="Center"/>
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="TextBox.iw.area:pointerover /template/ Border#Bd"><Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Ink}"/></Style>
+  <Style Selector="TextBox.iw.area:focus-within /template/ Border#Bd"><Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Ink}"/></Style>
+  <Style Selector="TextBox.iw.area:disabled"><Setter Property="Opacity" Value="0.4"/></Style>
 </Styles>

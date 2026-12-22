@@ -57,7 +57,9 @@ function clone(n) {
   return n && { ...n, a: { ...(n.a || {}) }, c: n.c?.map(clone), runs: n.runs?.map((r) => ({ ...r, a: { ...r.a } })) };
 }
 
-const usesVs = (n) => Object.keys(n.a || {}).some((k) => k.startsWith('vs:')) || (n.c || []).some(usesVs);
+
+const usesVs = (n) =>
+  Object.keys(n.a || {}).some((k) => k.startsWith('vs:')) || Object.keys(n.slots?.wpf || {}).length > 0 || (n.c || []).some(usesVs);
 
 export function write(tree, fw, { xmlns = '' } = {}) {
   const lines = [];
@@ -110,9 +112,15 @@ export function write(tree, fw, { xmlns = '' } = {}) {
     const open = `${pad}<${n.t}${attrs.length ? ' ' + attrs.join(' ') : ''}`;
     if (inline) {
       lines.push(`${open}>${inline}</${n.t}>`);
-    } else if (body.length || n.c?.length) {
+    } else if (body.length || n.c?.length || n.slots) {
       lines.push(open + '>');
       lines.push(...body);
+      // Content slots as property elements: <TextBox.InnerLeftContent>, <vs:Vs.Leading>.
+      for (const [prop, child] of Object.entries(n.slots?.[fw] || {})) {
+        lines.push(`${pad}  <${prop}>`);
+        emit(child, depth + 2, false);
+        lines.push(`${pad}  </${prop}>`);
+      }
       for (const k of n.c || []) emit(k, depth + 1, false);
       lines.push(`${pad}</${n.t}>`);
     } else {
