@@ -383,7 +383,7 @@
             <Track.IncreaseButton>
               <RepeatButton Name="Rest" Focusable="False" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"><RepeatButton.Template><ControlTemplate><Border Background="Transparent"/></ControlTemplate></RepeatButton.Template></RepeatButton>
             </Track.IncreaseButton>
-            <Thumb Name="Knob" Width="16" Height="16"><Thumb.Template><ControlTemplate><Panel><Border Name="Ring" Margin="-4" CornerRadius="6" Background="{DynamicResource Vs.Brush.CarmineTint}" Opacity="0"/><Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.CarmineFill}" BorderThickness="2" CornerRadius="2"/></Panel></ControlTemplate></Thumb.Template></Thumb>
+            <Thumb Name="Knob" Width="16" Height="16" ClipToBounds="False"><Thumb.Template><ControlTemplate><Panel><Border Name="Ring" Margin="-4" CornerRadius="6" Background="{DynamicResource Vs.Brush.CarmineTint}" Opacity="0"/><Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.CarmineFill}" BorderThickness="2" CornerRadius="2"/></Panel></ControlTemplate></Thumb.Template></Thumb>
           </Track>
         </Grid>
       </ControlTemplate>

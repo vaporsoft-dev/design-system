@@ -1,5 +1,5 @@
 <StackPanel HorizontalAlignment="Left">
-  <Viewbox Width="215" Height="36">
+  <Viewbox Width="215">
     <Canvas Width="382" Height="64">
       <Path Data="F1 M10,0 L54,0 A10,10 0 0 1 64,10 L64,54 A10,10 0 0 1 54,64 L10,64 A10,10 0 0 1 0,54 L0,10 A10,10 0 0 1 10,0 Z" Fill="{DynamicResource Vs.Brush.Alt}"/>
       <Path Data="F1 M9,14 L11.5,14 L11.5,50 L9,50 Z" Fill="{DynamicResource Vs.Brush.Carmine}"/>

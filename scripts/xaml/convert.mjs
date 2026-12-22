@@ -551,7 +551,12 @@ function drawing(source, here, cs, entry) {
   const attr = (k) => (svg.attrs[k] && /^[\d.]+(px)?$/.test(svg.attrs[k]) ? parseFloat(svg.attrs[k]) : null);
   const w = px(cs.get('width')) ?? attr('width') ?? L.width;
   const h = px(cs.get('height')) ?? attr('height') ?? (w * L.height) / L.width;
-  const a = { Width: fmt(w), Height: fmt(h) };
+  // A percentage size fills the parent, as on the web: the Viewbox stretches
+  // by default, so it gets no fixed size that could overflow its box.
+  const pct = (k) => /%$/.test(cs.get(k) || '');
+  const a = {};
+  if (!pct('width')) a.Width = fmt(w);
+  if (!pct('height')) a.Height = fmt(h);
   if (svg.attrs['aria-label']) a['AutomationProperties.Name'] = svg.attrs['aria-label'];
   return { t: 'Viewbox', a, c: [{ t: 'Canvas', a: { Width: svgFmt(L.width), Height: svgFmt(L.height) }, c: paths }] };
 }

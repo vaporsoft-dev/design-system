@@ -37,9 +37,10 @@ npm run storybook        # http://localhost:6006
 npm run build-storybook  # static site in storybook-static/
 npm run check            # sections.json, generated files, snippets and icon bounds are in order
 npm run check:clip       # nothing is cut off (needs Chrome; run after build-storybook)
+npm run check:clip:xaml  # the same for the Avalonia snippets (needs .NET 10)
 ```
 
-`npm run check:clip` opens the built site's `/clipcheck.html` in headless Chrome. It renders every component in light and dark at three widths and the viewer's zoom levels, every component page and every docs page, and measures all text (by its glyph ink), borders, outlines, focus rings, shadows and SVG drawing against the boxes that clip them. Anything cut off by more than half a pixel fails the build. Things cut off on purpose, such as a ticker or a bleeding kanji, are listed with a reason in `scripts/clip-allow.json`. The same page is served with Storybook, so you can open it on the live site.
+`npm run check:clip` opens the built site's `/clipcheck.html` in headless Chrome. It renders every component in light and dark at three widths and the viewer's zoom levels, every component page and every docs page, and measures all text (by its glyph ink), borders, outlines, focus rings, shadows and SVG drawing against the boxes that clip them. Anything cut off by more than half a pixel fails the build. Things cut off on purpose, such as a ticker or a bleeding kanji, are listed with a reason in `scripts/clip-allow.json`. The same page is served with Storybook, so you can open it on the live site. `npm run check:clip:xaml` renders every Avalonia snippet headless (`scripts/xaml/clipcheck`) and checks text, shapes and borders against every element that clips.
 
 Edit a component in `components/<Name>/`. The stories regenerate on every run, ordered by `scripts/sections.json`.
 

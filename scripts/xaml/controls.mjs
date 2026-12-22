@@ -810,7 +810,8 @@ function sliderStyles() {
     '            <Track.IncreaseButton>',
     '              <RepeatButton Name="Rest" Focusable="False" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"><RepeatButton.Template><ControlTemplate><Border Background="Transparent"/></ControlTemplate></RepeatButton.Template></RepeatButton>',
     '            </Track.IncreaseButton>',
-    `            <Thumb Name="Knob" Width="${fmt(size)}" Height="${fmt(size)}"><Thumb.Template><ControlTemplate><Panel>${knob('Name').join('')}</Panel></ControlTemplate></Thumb.Template></Thumb>`,
+    // The theme's Thumb clips to its box, which would hide the hover ring around the knob.
+    `            <Thumb Name="Knob" Width="${fmt(size)}" Height="${fmt(size)}" ClipToBounds="False"><Thumb.Template><ControlTemplate><Panel>${knob('Name').join('')}</Panel></ControlTemplate></Thumb.Template></Thumb>`,
     '          </Track>', '        </Grid>', '      </ControlTemplate>', '    </Setter>', '  </Style>',
     '  <Style Selector="Slider.sld:pointerover /template/ Thumb#Knob /template/ Border#Ring"><Setter Property="Opacity" Value="1"/></Style>',
     '  <Style Selector="Slider.sld:disabled"><Setter Property="Opacity" Value="0.4"/></Style>',
