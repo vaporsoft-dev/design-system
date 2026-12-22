@@ -46,6 +46,18 @@ export function buildControls(repo) {
     }
   }
   files.push(['platforms/xaml/snippets.json', JSON.stringify(report, null, 1) + '\n']);
+
+  // The component index (written by generate-stories.mjs) lists the XAML
+  // versions too, so agents find them next to the HTML snippet.
+  const indexFile = path.join(repo, 'components/index.json');
+  if (fs.existsSync(indexFile)) {
+    const index = JSON.parse(fs.readFileSync(indexFile, 'utf8'));
+    for (const c of index.components) {
+      if (report[c.name]) c.xaml = report[c.name];
+      else delete c.xaml;
+    }
+    files.push(['components/index.json', JSON.stringify(index, null, 1) + '\n']);
+  }
   const converted = Object.values(report).filter((r) => r.status === 'converted').length;
   return {
     files,

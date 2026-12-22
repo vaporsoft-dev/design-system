@@ -82,3 +82,4 @@
 .vsv-pin { font-family: var(--font-mono); font-weight: 500; letter-spacing: .04em; text-transform: none; }
 /* Room below a snippet that opens a list (a select), so it stays in view. */
 .vsv-live:has([aria-haspopup]) { padding-bottom: 180px; }
+.vsv-seg[hidden] { display: none; }

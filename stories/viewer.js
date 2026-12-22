@@ -10,6 +10,7 @@
 // Zoom sits in the bar too, starts a little in on wide screens, and is also
 // remembered. Plain DOM, no dependencies.
 import { card, runScripts } from './card.js';
+import { LANGS, LANG_NAMES, xamlFor } from './xaml.js';
 import version from '../build/version.json';
 import './viewer.css';
 
@@ -145,8 +146,23 @@ export function viewer({ html, code: showcase, snippet, notes, meta }, context) 
     b.dataset.v = v;
     srcTabs.append(b);
   }
+  // Language: the HTML snippet, or its WPF or Avalonia version.
+  const component = context?.parameters?.vaporsoft?.name;
+  let lang = snippet ? store.get('vs-lang', 'html') : 'html';
+  if (!LANG_NAMES[lang]) lang = 'html';
+  const langTabs = el('div', 'vsv-seg vsv-lang');
+  langTabs.setAttribute('role', 'tablist');
+  langTabs.setAttribute('aria-label', 'Language');
+  for (const [v, label] of LANGS) {
+    const b = el('button', null, label);
+    b.type = 'button';
+    b.setAttribute('role', 'tab');
+    b.dataset.v = v;
+    langTabs.append(b);
+  }
+  langTabs.hidden = !snippet;
   const count = el('span', 'vsv-count');
-  codeHead.append(srcTabs, count);
+  codeHead.append(langTabs, srcTabs, count);
   const wrap = el('button', 'vsv-btn', 'Wrap');
   wrap.type = 'button';
   wrap.setAttribute('aria-pressed', store.get('vs-wrap', 'false'));
@@ -161,19 +177,35 @@ export function viewer({ html, code: showcase, snippet, notes, meta }, context) 
   const live = el('div', 'vsv-live');
   live.setAttribute('data-theme', theme === 'both' ? 'light' : theme);
   live.setAttribute('aria-label', 'Snippet preview');
-  const current = () => (source === 'snippet' ? snippet : showcase);
+  let xaml = '';
+  const current = () => (lang !== 'html' ? xaml : source === 'snippet' ? snippet : showcase);
   let filled = '';
-  const fillCode = () => {
-    if (filled === source) return;
-    filled = source;
+  const fillCode = async () => {
+    const key = `${lang}|${source}`;
+    if (filled === key) return;
+    filled = key;
+    for (const b of langTabs.children) b.setAttribute('aria-selected', String(b.dataset.v === lang));
+    srcTabs.hidden = lang !== 'html';
+    if (lang !== 'html') {
+      const r = await xamlFor(component, lang);
+      if (filled !== key) return;
+      xaml = r.code ?? `<!-- Web only: ${r.webOnly} -->\n`;
+    }
     const code = current();
     if (code.length < COLOUR_UNDER) codeEl.innerHTML = highlight(code);
     else codeEl.textContent = code;
-    count.textContent = `HTML · ${code.split('\n').length.toLocaleString()} lines`;
+    count.textContent = `${LANG_NAMES[lang]} · ${code.split('\n').length.toLocaleString()} lines`;
     for (const b of srcTabs.children) b.setAttribute('aria-selected', String(b.dataset.v === source));
-    live.hidden = source !== 'snippet';
-    if (source === 'snippet' && !live.childElementCount) { live.innerHTML = snippet; }
+    live.hidden = lang !== 'html' || source !== 'snippet';
+    if (!live.hidden && !live.childElementCount) { live.innerHTML = snippet; }
   };
+  langTabs.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b || b.dataset.v === lang) return;
+    lang = b.dataset.v;
+    store.set('vs-lang', lang);
+    fillCode();
+  });
   srcTabs.addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b || b.dataset.v === source) return;

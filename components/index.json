@@ -41,7 +41,11 @@
    "subsection": "01.1",
    "snippet": "components/Logo/snippet.html",
    "preview": "components/Logo/preview.html",
-   "readme": "components/Logo/README.md"
+   "readme": "components/Logo/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet draws an inline SVG that is not in the icon set."
+   }
   },
   {
    "name": "ProductMark",
@@ -53,7 +57,11 @@
    "subsection": "01.1",
    "snippet": "components/ProductMark/snippet.html",
    "preview": "components/ProductMark/preview.html",
-   "readme": "components/ProductMark/README.md"
+   "readme": "components/ProductMark/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet draws an inline SVG that is not in the icon set."
+   }
   },
   {
    "name": "Seal",
@@ -65,7 +73,12 @@
    "subsection": "01.1",
    "snippet": "components/Seal/snippet.html",
    "preview": "components/Seal/preview.html",
-   "readme": "components/Seal/README.md"
+   "readme": "components/Seal/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/Seal/snippet.wpf.xaml",
+    "avalonia": "components/Seal/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "Motifs",
@@ -77,7 +90,11 @@
    "subsection": "01.1",
    "snippet": "components/Motifs/snippet.html",
    "preview": "components/Motifs/preview.html",
-   "readme": "components/Motifs/README.md"
+   "readme": "components/Motifs/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet .leader draws generated content (::before or ::after)."
+   }
   },
   {
    "name": "Swatch",
@@ -89,7 +106,12 @@
    "subsection": "01.1",
    "snippet": "components/Swatch/snippet.html",
    "preview": "components/Swatch/preview.html",
-   "readme": "components/Swatch/README.md"
+   "readme": "components/Swatch/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/Swatch/snippet.wpf.xaml",
+    "avalonia": "components/Swatch/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "Palette",
@@ -137,7 +159,12 @@
    "subsection": "01.3",
    "snippet": "components/KanjiSet/snippet.html",
    "preview": "components/KanjiSet/preview.html",
-   "readme": "components/KanjiSet/README.md"
+   "readme": "components/KanjiSet/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/KanjiSet/snippet.wpf.xaml",
+    "avalonia": "components/KanjiSet/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "Spacing",
@@ -173,7 +200,12 @@
    "subsection": "01.4",
    "snippet": "components/Divider/snippet.html",
    "preview": "components/Divider/preview.html",
-   "readme": "components/Divider/README.md"
+   "readme": "components/Divider/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/Divider/snippet.wpf.xaml",
+    "avalonia": "components/Divider/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "CornersDepth",
@@ -197,7 +229,11 @@
    "subsection": "01.5",
    "snippet": "components/Motion/snippet.html",
    "preview": "components/Motion/preview.html",
-   "readme": "components/Motion/README.md"
+   "readme": "components/Motion/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet .seal is animated."
+   }
   },
   {
    "name": "MotionKit",
@@ -221,7 +257,11 @@
    "subsection": "01.5",
    "snippet": "components/MotionSets/snippet.html",
    "preview": "components/MotionSets/preview.html",
-   "readme": "components/MotionSets/README.md"
+   "readme": "components/MotionSets/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet .btn has no XAML mapping yet."
+   }
   },
   {
    "name": "Iconography",
@@ -268,7 +308,12 @@
    "subsection": "02.2",
    "snippet": "components/GlyphsInterface/snippet.html",
    "preview": "components/GlyphsInterface/preview.html",
-   "readme": "components/GlyphsInterface/README.md"
+   "readme": "components/GlyphsInterface/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/GlyphsInterface/snippet.wpf.xaml",
+    "avalonia": "components/GlyphsInterface/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "GlyphsNavigation",
@@ -280,7 +325,12 @@
    "subsection": "02.2",
    "snippet": "components/GlyphsNavigation/snippet.html",
    "preview": "components/GlyphsNavigation/preview.html",
-   "readme": "components/GlyphsNavigation/README.md"
+   "readme": "components/GlyphsNavigation/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/GlyphsNavigation/snippet.wpf.xaml",
+    "avalonia": "components/GlyphsNavigation/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "GlyphsEditing",
@@ -292,7 +342,12 @@
    "subsection": "02.2",
    "snippet": "components/GlyphsEditing/snippet.html",
    "preview": "components/GlyphsEditing/preview.html",
-   "readme": "components/GlyphsEditing/README.md"
+   "readme": "components/GlyphsEditing/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/GlyphsEditing/snippet.wpf.xaml",
+    "avalonia": "components/GlyphsEditing/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "GlyphsFiles",
@@ -304,7 +359,12 @@
    "subsection": "02.2",
    "snippet": "components/GlyphsFiles/snippet.html",
    "preview": "components/GlyphsFiles/preview.html",
-   "readme": "components/GlyphsFiles/README.md"
+   "readme": "components/GlyphsFiles/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/GlyphsFiles/snippet.wpf.xaml",
+    "avalonia": "components/GlyphsFiles/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "GlyphsCommunication",
@@ -316,7 +376,12 @@
    "subsection": "02.2",
    "snippet": "components/GlyphsCommunication/snippet.html",
    "preview": "components/GlyphsCommunication/preview.html",
-   "readme": "components/GlyphsCommunication/README.md"
+   "readme": "components/GlyphsCommunication/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/GlyphsCommunication/snippet.wpf.xaml",
+    "avalonia": "components/GlyphsCommunication/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "GlyphsMedia",
@@ -328,7 +393,12 @@
    "subsection": "02.2",
    "snippet": "components/GlyphsMedia/snippet.html",
    "preview": "components/GlyphsMedia/preview.html",
-   "readme": "components/GlyphsMedia/README.md"
+   "readme": "components/GlyphsMedia/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/GlyphsMedia/snippet.wpf.xaml",
+    "avalonia": "components/GlyphsMedia/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "GlyphsDevices",
@@ -340,7 +410,12 @@
    "subsection": "02.2",
    "snippet": "components/GlyphsDevices/snippet.html",
    "preview": "components/GlyphsDevices/preview.html",
-   "readme": "components/GlyphsDevices/README.md"
+   "readme": "components/GlyphsDevices/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/GlyphsDevices/snippet.wpf.xaml",
+    "avalonia": "components/GlyphsDevices/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "GlyphsCharts",
@@ -352,7 +427,12 @@
    "subsection": "02.2",
    "snippet": "components/GlyphsCharts/snippet.html",
    "preview": "components/GlyphsCharts/preview.html",
-   "readme": "components/GlyphsCharts/README.md"
+   "readme": "components/GlyphsCharts/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/GlyphsCharts/snippet.wpf.xaml",
+    "avalonia": "components/GlyphsCharts/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "GlyphsDevelopment",
@@ -364,7 +444,12 @@
    "subsection": "02.2",
    "snippet": "components/GlyphsDevelopment/snippet.html",
    "preview": "components/GlyphsDevelopment/preview.html",
-   "readme": "components/GlyphsDevelopment/README.md"
+   "readme": "components/GlyphsDevelopment/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/GlyphsDevelopment/snippet.wpf.xaml",
+    "avalonia": "components/GlyphsDevelopment/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "GlyphsStatus",
@@ -376,7 +461,12 @@
    "subsection": "02.2",
    "snippet": "components/GlyphsStatus/snippet.html",
    "preview": "components/GlyphsStatus/preview.html",
-   "readme": "components/GlyphsStatus/README.md"
+   "readme": "components/GlyphsStatus/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/GlyphsStatus/snippet.wpf.xaml",
+    "avalonia": "components/GlyphsStatus/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "GlyphsSecurity",
@@ -388,7 +478,12 @@
    "subsection": "02.2",
    "snippet": "components/GlyphsSecurity/snippet.html",
    "preview": "components/GlyphsSecurity/preview.html",
-   "readme": "components/GlyphsSecurity/README.md"
+   "readme": "components/GlyphsSecurity/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/GlyphsSecurity/snippet.wpf.xaml",
+    "avalonia": "components/GlyphsSecurity/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "GlyphsCommerce",
@@ -400,7 +495,12 @@
    "subsection": "02.2",
    "snippet": "components/GlyphsCommerce/snippet.html",
    "preview": "components/GlyphsCommerce/preview.html",
-   "readme": "components/GlyphsCommerce/README.md"
+   "readme": "components/GlyphsCommerce/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/GlyphsCommerce/snippet.wpf.xaml",
+    "avalonia": "components/GlyphsCommerce/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "GlyphsPeople",
@@ -412,7 +512,12 @@
    "subsection": "02.2",
    "snippet": "components/GlyphsPeople/snippet.html",
    "preview": "components/GlyphsPeople/preview.html",
-   "readme": "components/GlyphsPeople/README.md"
+   "readme": "components/GlyphsPeople/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/GlyphsPeople/snippet.wpf.xaml",
+    "avalonia": "components/GlyphsPeople/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "GlyphsTime",
@@ -424,7 +529,12 @@
    "subsection": "02.2",
    "snippet": "components/GlyphsTime/snippet.html",
    "preview": "components/GlyphsTime/preview.html",
-   "readme": "components/GlyphsTime/README.md"
+   "readme": "components/GlyphsTime/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/GlyphsTime/snippet.wpf.xaml",
+    "avalonia": "components/GlyphsTime/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "GlyphsLayout",
@@ -436,7 +546,12 @@
    "subsection": "02.2",
    "snippet": "components/GlyphsLayout/snippet.html",
    "preview": "components/GlyphsLayout/preview.html",
-   "readme": "components/GlyphsLayout/README.md"
+   "readme": "components/GlyphsLayout/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/GlyphsLayout/snippet.wpf.xaml",
+    "avalonia": "components/GlyphsLayout/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "GlyphsVaporsoft",
@@ -448,7 +563,12 @@
    "subsection": "02.2",
    "snippet": "components/GlyphsVaporsoft/snippet.html",
    "preview": "components/GlyphsVaporsoft/preview.html",
-   "readme": "components/GlyphsVaporsoft/README.md"
+   "readme": "components/GlyphsVaporsoft/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/GlyphsVaporsoft/snippet.wpf.xaml",
+    "avalonia": "components/GlyphsVaporsoft/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "FileIconsCode",
@@ -460,7 +580,12 @@
    "subsection": "02.3",
    "snippet": "components/FileIconsCode/snippet.html",
    "preview": "components/FileIconsCode/preview.html",
-   "readme": "components/FileIconsCode/README.md"
+   "readme": "components/FileIconsCode/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/FileIconsCode/snippet.wpf.xaml",
+    "avalonia": "components/FileIconsCode/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "FileIconsExecutables",
@@ -472,7 +597,12 @@
    "subsection": "02.3",
    "snippet": "components/FileIconsExecutables/snippet.html",
    "preview": "components/FileIconsExecutables/preview.html",
-   "readme": "components/FileIconsExecutables/README.md"
+   "readme": "components/FileIconsExecutables/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/FileIconsExecutables/snippet.wpf.xaml",
+    "avalonia": "components/FileIconsExecutables/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "FileIconsData",
@@ -484,7 +614,12 @@
    "subsection": "02.3",
    "snippet": "components/FileIconsData/snippet.html",
    "preview": "components/FileIconsData/preview.html",
-   "readme": "components/FileIconsData/README.md"
+   "readme": "components/FileIconsData/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/FileIconsData/snippet.wpf.xaml",
+    "avalonia": "components/FileIconsData/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "FileIconsDocuments",
@@ -496,7 +631,12 @@
    "subsection": "02.3",
    "snippet": "components/FileIconsDocuments/snippet.html",
    "preview": "components/FileIconsDocuments/preview.html",
-   "readme": "components/FileIconsDocuments/README.md"
+   "readme": "components/FileIconsDocuments/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/FileIconsDocuments/snippet.wpf.xaml",
+    "avalonia": "components/FileIconsDocuments/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "FileIconsImages",
@@ -508,7 +648,12 @@
    "subsection": "02.3",
    "snippet": "components/FileIconsImages/snippet.html",
    "preview": "components/FileIconsImages/preview.html",
-   "readme": "components/FileIconsImages/README.md"
+   "readme": "components/FileIconsImages/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/FileIconsImages/snippet.wpf.xaml",
+    "avalonia": "components/FileIconsImages/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "FileIconsMedia",
@@ -520,7 +665,12 @@
    "subsection": "02.3",
    "snippet": "components/FileIconsMedia/snippet.html",
    "preview": "components/FileIconsMedia/preview.html",
-   "readme": "components/FileIconsMedia/README.md"
+   "readme": "components/FileIconsMedia/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/FileIconsMedia/snippet.wpf.xaml",
+    "avalonia": "components/FileIconsMedia/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "FileIconsArchives",
@@ -532,7 +682,12 @@
    "subsection": "02.3",
    "snippet": "components/FileIconsArchives/snippet.html",
    "preview": "components/FileIconsArchives/preview.html",
-   "readme": "components/FileIconsArchives/README.md"
+   "readme": "components/FileIconsArchives/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/FileIconsArchives/snippet.wpf.xaml",
+    "avalonia": "components/FileIconsArchives/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "FileIconsSystem",
@@ -544,7 +699,12 @@
    "subsection": "02.3",
    "snippet": "components/FileIconsSystem/snippet.html",
    "preview": "components/FileIconsSystem/preview.html",
-   "readme": "components/FileIconsSystem/README.md"
+   "readme": "components/FileIconsSystem/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/FileIconsSystem/snippet.wpf.xaml",
+    "avalonia": "components/FileIconsSystem/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "FileIconsSecurity",
@@ -556,7 +716,12 @@
    "subsection": "02.3",
    "snippet": "components/FileIconsSecurity/snippet.html",
    "preview": "components/FileIconsSecurity/preview.html",
-   "readme": "components/FileIconsSecurity/README.md"
+   "readme": "components/FileIconsSecurity/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/FileIconsSecurity/snippet.wpf.xaml",
+    "avalonia": "components/FileIconsSecurity/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "FolderIcons",
@@ -568,7 +733,12 @@
    "subsection": "02.4",
    "snippet": "components/FolderIcons/snippet.html",
    "preview": "components/FolderIcons/preview.html",
-   "readme": "components/FolderIcons/README.md"
+   "readme": "components/FolderIcons/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/FolderIcons/snippet.wpf.xaml",
+    "avalonia": "components/FolderIcons/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "PlaceIcons",
@@ -580,7 +750,12 @@
    "subsection": "02.4",
    "snippet": "components/PlaceIcons/snippet.html",
    "preview": "components/PlaceIcons/preview.html",
-   "readme": "components/PlaceIcons/README.md"
+   "readme": "components/PlaceIcons/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/PlaceIcons/snippet.wpf.xaml",
+    "avalonia": "components/PlaceIcons/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "AppIcons",
@@ -592,7 +767,11 @@
    "subsection": "02.4",
    "snippet": "components/AppIcons/snippet.html",
    "preview": "components/AppIcons/preview.html",
-   "readme": "components/AppIcons/README.md"
+   "readme": "components/AppIcons/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet draws an inline SVG that is not in the icon set."
+   }
   },
   {
    "name": "BrandBanners",
@@ -627,7 +806,12 @@
    "subsection": "03.1",
    "snippet": "components/Button/snippet.html",
    "preview": "components/Button/preview.html",
-   "readme": "components/Button/README.md"
+   "readme": "components/Button/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/Button/snippet.wpf.xaml",
+    "avalonia": "components/Button/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "ButtonKit",
@@ -663,7 +847,12 @@
    "subsection": "03.1",
    "snippet": "components/ButtonGroup/snippet.html",
    "preview": "components/ButtonGroup/preview.html",
-   "readme": "components/ButtonGroup/README.md"
+   "readme": "components/ButtonGroup/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/ButtonGroup/snippet.wpf.xaml",
+    "avalonia": "components/ButtonGroup/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "CopyButton",
@@ -675,7 +864,11 @@
    "subsection": "03.1",
    "snippet": "components/CopyButton/snippet.html",
    "preview": "components/CopyButton/preview.html",
-   "readme": "components/CopyButton/README.md"
+   "readme": "components/CopyButton/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet .copy has no XAML mapping yet."
+   }
   },
   {
    "name": "Link",
@@ -687,7 +880,12 @@
    "subsection": "03.2",
    "snippet": "components/Link/snippet.html",
    "preview": "components/Link/preview.html",
-   "readme": "components/Link/README.md"
+   "readme": "components/Link/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/Link/snippet.wpf.xaml",
+    "avalonia": "components/Link/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "Kbd",
@@ -699,7 +897,12 @@
    "subsection": "03.2",
    "snippet": "components/Kbd/snippet.html",
    "preview": "components/Kbd/preview.html",
-   "readme": "components/Kbd/README.md"
+   "readme": "components/Kbd/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/Kbd/snippet.wpf.xaml",
+    "avalonia": "components/Kbd/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "ThemeToggle",
@@ -711,7 +914,11 @@
    "subsection": "03.2",
    "snippet": "components/ThemeToggle/snippet.html",
    "preview": "components/ThemeToggle/preview.html",
-   "readme": "components/ThemeToggle/README.md"
+   "readme": "components/ThemeToggle/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet <button> has no XAML mapping yet."
+   }
   },
   {
    "name": "Controls",
@@ -781,7 +988,11 @@
    "subsection": "05.1",
    "snippet": "components/TextField/snippet.html",
    "preview": "components/TextField/preview.html",
-   "readme": "components/TextField/README.md"
+   "readme": "components/TextField/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet <input> has no XAML mapping yet."
+   }
   },
   {
    "name": "TextArea",
@@ -793,7 +1004,11 @@
    "subsection": "05.1",
    "snippet": "components/TextArea/snippet.html",
    "preview": "components/TextArea/preview.html",
-   "readme": "components/TextArea/README.md"
+   "readme": "components/TextArea/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet <textarea> has no XAML mapping yet."
+   }
   },
   {
    "name": "SearchField",
@@ -805,7 +1020,11 @@
    "subsection": "05.1",
    "snippet": "components/SearchField/snippet.html",
    "preview": "components/SearchField/preview.html",
-   "readme": "components/SearchField/README.md"
+   "readme": "components/SearchField/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet <input> has no XAML mapping yet."
+   }
   },
   {
    "name": "CodeInput",
@@ -817,7 +1036,11 @@
    "subsection": "05.1",
    "snippet": "components/CodeInput/snippet.html",
    "preview": "components/CodeInput/preview.html",
-   "readme": "components/CodeInput/README.md"
+   "readme": "components/CodeInput/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet <input> uses position: absolute."
+   }
   },
   {
    "name": "NumberStepper",
@@ -829,7 +1052,11 @@
    "subsection": "05.1",
    "snippet": "components/NumberStepper/snippet.html",
    "preview": "components/NumberStepper/preview.html",
-   "readme": "components/NumberStepper/README.md"
+   "readme": "components/NumberStepper/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet <button> has no XAML mapping yet."
+   }
   },
   {
    "name": "Choice",
@@ -841,7 +1068,11 @@
    "subsection": "05.2",
    "snippet": "components/Choice/snippet.html",
    "preview": "components/Choice/preview.html",
-   "readme": "components/Choice/README.md"
+   "readme": "components/Choice/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet .rdo draws generated content (::before or ::after)."
+   }
   },
   {
    "name": "Select",
@@ -853,7 +1084,11 @@
    "subsection": "05.2",
    "snippet": "components/Select/snippet.html",
    "preview": "components/Select/preview.html",
-   "readme": "components/Select/README.md"
+   "readme": "components/Select/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet .iw has no XAML mapping yet."
+   }
   },
   {
    "name": "Slider",
@@ -865,7 +1100,11 @@
    "subsection": "05.2",
    "snippet": "components/Slider/snippet.html",
    "preview": "components/Slider/preview.html",
-   "readme": "components/Slider/README.md"
+   "readme": "components/Slider/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet .tk uses position: absolute."
+   }
   },
   {
    "name": "DatePicker",
@@ -877,7 +1116,11 @@
    "subsection": "05.2",
    "snippet": "components/DatePicker/snippet.html",
    "preview": "components/DatePicker/preview.html",
-   "readme": "components/DatePicker/README.md"
+   "readme": "components/DatePicker/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet <button> has no XAML mapping yet."
+   }
   },
   {
    "name": "ColorPicker",
@@ -889,7 +1132,11 @@
    "subsection": "05.2",
    "snippet": "components/ColorPicker/snippet.html",
    "preview": "components/ColorPicker/preview.html",
-   "readme": "components/ColorPicker/README.md"
+   "readme": "components/ColorPicker/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet .cp-sq uses a background image or gradient."
+   }
   },
   {
    "name": "TagInput",
@@ -901,7 +1148,11 @@
    "subsection": "05.2",
    "snippet": "components/TagInput/snippet.html",
    "preview": "components/TagInput/preview.html",
-   "readme": "components/TagInput/README.md"
+   "readme": "components/TagInput/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet <button> has no XAML mapping yet."
+   }
   },
   {
    "name": "FormSection",
@@ -913,7 +1164,11 @@
    "subsection": "05.3",
    "snippet": "components/FormSection/snippet.html",
    "preview": "components/FormSection/preview.html",
-   "readme": "components/FormSection/README.md"
+   "readme": "components/FormSection/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet <input> has no XAML mapping yet."
+   }
   },
   {
    "name": "FileDrop",
@@ -925,7 +1180,11 @@
    "subsection": "05.3",
    "snippet": "components/FileDrop/snippet.html",
    "preview": "components/FileDrop/preview.html",
-   "readme": "components/FileDrop/README.md"
+   "readme": "components/FileDrop/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet .sr uses position: absolute."
+   }
   },
   {
    "name": "Navigation",
@@ -948,7 +1207,11 @@
    "subsection": "06.1",
    "snippet": "components/Header/snippet.html",
    "preview": "components/Header/preview.html",
-   "readme": "components/Header/README.md"
+   "readme": "components/Header/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet .hdr uses a backdrop filter."
+   }
   },
   {
    "name": "Footer",
@@ -960,7 +1223,12 @@
    "subsection": "06.1",
    "snippet": "components/Footer/snippet.html",
    "preview": "components/Footer/preview.html",
-   "readme": "components/Footer/README.md"
+   "readme": "components/Footer/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/Footer/snippet.wpf.xaml",
+    "avalonia": "components/Footer/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "TableOfContents",
@@ -972,7 +1240,12 @@
    "subsection": "06.1",
    "snippet": "components/TableOfContents/snippet.html",
    "preview": "components/TableOfContents/preview.html",
-   "readme": "components/TableOfContents/README.md"
+   "readme": "components/TableOfContents/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/TableOfContents/snippet.wpf.xaml",
+    "avalonia": "components/TableOfContents/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "Tabs",
@@ -984,7 +1257,11 @@
    "subsection": "06.2",
    "snippet": "components/Tabs/snippet.html",
    "preview": "components/Tabs/preview.html",
-   "readme": "components/Tabs/README.md"
+   "readme": "components/Tabs/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet <button> has no XAML mapping yet."
+   }
   },
   {
    "name": "Accordion",
@@ -996,7 +1273,11 @@
    "subsection": "06.2",
    "snippet": "components/Accordion/snippet.html",
    "preview": "components/Accordion/preview.html",
-   "readme": "components/Accordion/README.md"
+   "readme": "components/Accordion/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet .cv uses a CSS transform."
+   }
   },
   {
    "name": "Breadcrumb",
@@ -1008,7 +1289,12 @@
    "subsection": "06.2",
    "snippet": "components/Breadcrumb/snippet.html",
    "preview": "components/Breadcrumb/preview.html",
-   "readme": "components/Breadcrumb/README.md"
+   "readme": "components/Breadcrumb/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/Breadcrumb/snippet.wpf.xaml",
+    "avalonia": "components/Breadcrumb/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "Stepper",
@@ -1020,7 +1306,11 @@
    "subsection": "06.2",
    "snippet": "components/Stepper/snippet.html",
    "preview": "components/Stepper/preview.html",
-   "readme": "components/Stepper/README.md"
+   "readme": "components/Stepper/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet .dn draws generated content (::before or ::after)."
+   }
   },
   {
    "name": "Pager",
@@ -1032,7 +1322,12 @@
    "subsection": "06.3",
    "snippet": "components/Pager/snippet.html",
    "preview": "components/Pager/preview.html",
-   "readme": "components/Pager/README.md"
+   "readme": "components/Pager/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/Pager/snippet.wpf.xaml",
+    "avalonia": "components/Pager/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "Pagination",
@@ -1044,7 +1339,12 @@
    "subsection": "06.3",
    "snippet": "components/Pagination/snippet.html",
    "preview": "components/Pagination/preview.html",
-   "readme": "components/Pagination/README.md"
+   "readme": "components/Pagination/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/Pagination/snippet.wpf.xaml",
+    "avalonia": "components/Pagination/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "FilterBar",
@@ -1056,7 +1356,11 @@
    "subsection": "06.3",
    "snippet": "components/FilterBar/snippet.html",
    "preview": "components/FilterBar/preview.html",
-   "readme": "components/FilterBar/README.md"
+   "readme": "components/FilterBar/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet <input> has no XAML mapping yet."
+   }
   },
   {
    "name": "Data",
@@ -1079,7 +1383,11 @@
    "subsection": "07.1",
    "snippet": "components/Table/snippet.html",
    "preview": "components/Table/preview.html",
-   "readme": "components/Table/README.md"
+   "readme": "components/Table/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet .dtb has no XAML mapping yet."
+   }
   },
   {
    "name": "List",
@@ -1091,7 +1399,12 @@
    "subsection": "07.1",
    "snippet": "components/List/snippet.html",
    "preview": "components/List/preview.html",
-   "readme": "components/List/README.md"
+   "readme": "components/List/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/List/snippet.wpf.xaml",
+    "avalonia": "components/List/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "DetailList",
@@ -1103,7 +1416,11 @@
    "subsection": "07.1",
    "snippet": "components/DetailList/snippet.html",
    "preview": "components/DetailList/preview.html",
-   "readme": "components/DetailList/README.md"
+   "readme": "components/DetailList/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet <dt> draws generated content (::before or ::after)."
+   }
   },
   {
    "name": "TreeView",
@@ -1115,7 +1432,12 @@
    "subsection": "07.1",
    "snippet": "components/TreeView/snippet.html",
    "preview": "components/TreeView/preview.html",
-   "readme": "components/TreeView/README.md"
+   "readme": "components/TreeView/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/TreeView/snippet.wpf.xaml",
+    "avalonia": "components/TreeView/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "ViewTypes",
@@ -1127,7 +1449,11 @@
    "subsection": "07.1",
    "snippet": "components/ViewTypes/snippet.html",
    "preview": "components/ViewTypes/preview.html",
-   "readme": "components/ViewTypes/README.md"
+   "readme": "components/ViewTypes/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet <button> has no XAML mapping yet."
+   }
   },
   {
    "name": "Chart",
@@ -1139,7 +1465,11 @@
    "subsection": "07.2",
    "snippet": "components/Chart/snippet.html",
    "preview": "components/Chart/preview.html",
-   "readme": "components/Chart/README.md"
+   "readme": "components/Chart/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet draws an inline SVG that is not in the icon set."
+   }
   },
   {
    "name": "ChartKit",
@@ -1151,7 +1481,11 @@
    "subsection": "07.2",
    "snippet": "components/ChartKit/snippet.html",
    "preview": "components/ChartKit/preview.html",
-   "readme": "components/ChartKit/README.md"
+   "readme": "components/ChartKit/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet draws an inline SVG that is not in the icon set."
+   }
   },
   {
    "name": "StatBlock",
@@ -1163,7 +1497,12 @@
    "subsection": "07.2",
    "snippet": "components/StatBlock/snippet.html",
    "preview": "components/StatBlock/preview.html",
-   "readme": "components/StatBlock/README.md"
+   "readme": "components/StatBlock/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/StatBlock/snippet.wpf.xaml",
+    "avalonia": "components/StatBlock/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "LanguageBar",
@@ -1175,7 +1514,12 @@
    "subsection": "07.2",
    "snippet": "components/LanguageBar/snippet.html",
    "preview": "components/LanguageBar/preview.html",
-   "readme": "components/LanguageBar/README.md"
+   "readme": "components/LanguageBar/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/LanguageBar/snippet.wpf.xaml",
+    "avalonia": "components/LanguageBar/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "SpecChip",
@@ -1187,7 +1531,12 @@
    "subsection": "07.2",
    "snippet": "components/SpecChip/snippet.html",
    "preview": "components/SpecChip/preview.html",
-   "readme": "components/SpecChip/README.md"
+   "readme": "components/SpecChip/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/SpecChip/snippet.wpf.xaml",
+    "avalonia": "components/SpecChip/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "FlowDiagram",
@@ -1199,7 +1548,11 @@
    "subsection": "07.2",
    "snippet": "components/FlowDiagram/snippet.html",
    "preview": "components/FlowDiagram/preview.html",
-   "readme": "components/FlowDiagram/README.md"
+   "readme": "components/FlowDiagram/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet .fdg-c uses a background image or gradient."
+   }
   },
   {
    "name": "StatusIndicator",
@@ -1211,7 +1564,12 @@
    "subsection": "07.3",
    "snippet": "components/StatusIndicator/snippet.html",
    "preview": "components/StatusIndicator/preview.html",
-   "readme": "components/StatusIndicator/README.md"
+   "readme": "components/StatusIndicator/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/StatusIndicator/snippet.wpf.xaml",
+    "avalonia": "components/StatusIndicator/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "Progress",
@@ -1223,7 +1581,12 @@
    "subsection": "07.3",
    "snippet": "components/Progress/snippet.html",
    "preview": "components/Progress/preview.html",
-   "readme": "components/Progress/README.md"
+   "readme": "components/Progress/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/Progress/snippet.wpf.xaml",
+    "avalonia": "components/Progress/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "Loader",
@@ -1235,7 +1598,11 @@
    "subsection": "07.3",
    "snippet": "components/Loader/snippet.html",
    "preview": "components/Loader/preview.html",
-   "readme": "components/Loader/README.md"
+   "readme": "components/Loader/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet <i> is animated."
+   }
   },
   {
    "name": "LoaderKit",
@@ -1259,7 +1626,11 @@
    "subsection": "07.3",
    "snippet": "components/Skeleton/snippet.html",
    "preview": "components/Skeleton/preview.html",
-   "readme": "components/Skeleton/README.md"
+   "readme": "components/Skeleton/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet .sk draws generated content (::before or ::after)."
+   }
   },
   {
    "name": "EmptyState",
@@ -1271,7 +1642,11 @@
    "subsection": "07.3",
    "snippet": "components/EmptyState/snippet.html",
    "preview": "components/EmptyState/preview.html",
-   "readme": "components/EmptyState/README.md"
+   "readme": "components/EmptyState/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet .es-k uses a background image or gradient."
+   }
   },
   {
    "name": "ActivityList",
@@ -1283,7 +1658,11 @@
    "subsection": "07.4",
    "snippet": "components/ActivityList/snippet.html",
    "preview": "components/ActivityList/preview.html",
-   "readme": "components/ActivityList/README.md"
+   "readme": "components/ActivityList/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet <ol> draws generated content (::before or ::after)."
+   }
   },
   {
    "name": "Timeline",
@@ -1295,7 +1674,11 @@
    "subsection": "07.4",
    "snippet": "components/Timeline/snippet.html",
    "preview": "components/Timeline/preview.html",
-   "readme": "components/Timeline/README.md"
+   "readme": "components/Timeline/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet .tln draws generated content (::before or ::after)."
+   }
   },
   {
    "name": "Avatar",
@@ -1307,7 +1690,12 @@
    "subsection": "07.4",
    "snippet": "components/Avatar/snippet.html",
    "preview": "components/Avatar/preview.html",
-   "readme": "components/Avatar/README.md"
+   "readme": "components/Avatar/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/Avatar/snippet.wpf.xaml",
+    "avalonia": "components/Avatar/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "Tooltip",
@@ -1319,7 +1707,11 @@
    "subsection": "07.4",
    "snippet": "components/Tooltip/snippet.html",
    "preview": "components/Tooltip/preview.html",
-   "readme": "components/Tooltip/README.md"
+   "readme": "components/Tooltip/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet .tip draws generated content (::before or ::after)."
+   }
   },
   {
    "name": "CompareSlider",
@@ -1331,7 +1723,11 @@
    "subsection": "07.4",
    "snippet": "components/CompareSlider/snippet.html",
    "preview": "components/CompareSlider/preview.html",
-   "readme": "components/CompareSlider/README.md"
+   "readme": "components/CompareSlider/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet .a uses position: absolute."
+   }
   },
   {
    "name": "Badges",
@@ -1354,7 +1750,12 @@
    "subsection": "08.1",
    "snippet": "components/Badge/snippet.html",
    "preview": "components/Badge/preview.html",
-   "readme": "components/Badge/README.md"
+   "readme": "components/Badge/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/Badge/snippet.wpf.xaml",
+    "avalonia": "components/Badge/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "Tag",
@@ -1366,7 +1767,11 @@
    "subsection": "08.1",
    "snippet": "components/Tag/snippet.html",
    "preview": "components/Tag/preview.html",
-   "readme": "components/Tag/README.md"
+   "readme": "components/Tag/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet .tag draws generated content (::before or ::after)."
+   }
   },
   {
    "name": "LanguageChip",
@@ -1378,7 +1783,12 @@
    "subsection": "08.1",
    "snippet": "components/LanguageChip/snippet.html",
    "preview": "components/LanguageChip/preview.html",
-   "readme": "components/LanguageChip/README.md"
+   "readme": "components/LanguageChip/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/LanguageChip/snippet.wpf.xaml",
+    "avalonia": "components/LanguageChip/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "PlatformBadge",
@@ -1390,7 +1800,12 @@
    "subsection": "08.1",
    "snippet": "components/PlatformBadge/snippet.html",
    "preview": "components/PlatformBadge/preview.html",
-   "readme": "components/PlatformBadge/README.md"
+   "readme": "components/PlatformBadge/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/PlatformBadge/snippet.wpf.xaml",
+    "avalonia": "components/PlatformBadge/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "RepoBadge",
@@ -1402,7 +1817,12 @@
    "subsection": "08.1",
    "snippet": "components/RepoBadge/snippet.html",
    "preview": "components/RepoBadge/preview.html",
-   "readme": "components/RepoBadge/README.md"
+   "readme": "components/RepoBadge/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/RepoBadge/snippet.wpf.xaml",
+    "avalonia": "components/RepoBadge/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "Cards",
@@ -1425,7 +1845,12 @@
    "subsection": "09.1",
    "snippet": "components/FeatureCard/snippet.html",
    "preview": "components/FeatureCard/preview.html",
-   "readme": "components/FeatureCard/README.md"
+   "readme": "components/FeatureCard/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/FeatureCard/snippet.wpf.xaml",
+    "avalonia": "components/FeatureCard/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "MediaCard",
@@ -1437,7 +1862,11 @@
    "subsection": "09.1",
    "snippet": "components/MediaCard/snippet.html",
    "preview": "components/MediaCard/preview.html",
-   "readme": "components/MediaCard/README.md"
+   "readme": "components/MediaCard/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet .im uses a background image or gradient."
+   }
   },
   {
    "name": "AssetCard",
@@ -1449,7 +1878,11 @@
    "subsection": "09.1",
    "snippet": "components/AssetCard/snippet.html",
    "preview": "components/AssetCard/preview.html",
-   "readme": "components/AssetCard/README.md"
+   "readme": "components/AssetCard/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet .as7-id uses position: absolute."
+   }
   },
   {
    "name": "ProfileCard",
@@ -1461,7 +1894,12 @@
    "subsection": "09.1",
    "snippet": "components/ProfileCard/snippet.html",
    "preview": "components/ProfileCard/preview.html",
-   "readme": "components/ProfileCard/README.md"
+   "readme": "components/ProfileCard/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/ProfileCard/snippet.wpf.xaml",
+    "avalonia": "components/ProfileCard/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "Callout",
@@ -1473,7 +1911,12 @@
    "subsection": "09.1",
    "snippet": "components/Callout/snippet.html",
    "preview": "components/Callout/preview.html",
-   "readme": "components/Callout/README.md"
+   "readme": "components/Callout/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/Callout/snippet.wpf.xaml",
+    "avalonia": "components/Callout/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "HoverCard",
@@ -1485,7 +1928,12 @@
    "subsection": "09.1",
    "snippet": "components/HoverCard/snippet.html",
    "preview": "components/HoverCard/preview.html",
-   "readme": "components/HoverCard/README.md"
+   "readme": "components/HoverCard/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/HoverCard/snippet.wpf.xaml",
+    "avalonia": "components/HoverCard/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "ProductCard",
@@ -1497,7 +1945,11 @@
    "subsection": "09.2",
    "snippet": "components/ProductCard/snippet.html",
    "preview": "components/ProductCard/preview.html",
-   "readme": "components/ProductCard/README.md"
+   "readme": "components/ProductCard/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet draws an inline SVG that is not in the icon set."
+   }
   },
   {
    "name": "ProductLoom",
@@ -1509,7 +1961,11 @@
    "subsection": "09.2",
    "snippet": "components/ProductLoom/snippet.html",
    "preview": "components/ProductLoom/preview.html",
-   "readme": "components/ProductLoom/README.md"
+   "readme": "components/ProductLoom/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet <button> has no XAML mapping yet."
+   }
   },
   {
    "name": "ReleaseCard",
@@ -1521,7 +1977,12 @@
    "subsection": "09.2",
    "snippet": "components/ReleaseCard/snippet.html",
    "preview": "components/ReleaseCard/preview.html",
-   "readme": "components/ReleaseCard/README.md"
+   "readme": "components/ReleaseCard/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/ReleaseCard/snippet.wpf.xaml",
+    "avalonia": "components/ReleaseCard/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "TierCard",
@@ -1533,7 +1994,12 @@
    "subsection": "09.2",
    "snippet": "components/TierCard/snippet.html",
    "preview": "components/TierCard/preview.html",
-   "readme": "components/TierCard/README.md"
+   "readme": "components/TierCard/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/TierCard/snippet.wpf.xaml",
+    "avalonia": "components/TierCard/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "DownloadRow",
@@ -1545,7 +2011,12 @@
    "subsection": "09.2",
    "snippet": "components/DownloadRow/snippet.html",
    "preview": "components/DownloadRow/preview.html",
-   "readme": "components/DownloadRow/README.md"
+   "readme": "components/DownloadRow/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/DownloadRow/snippet.wpf.xaml",
+    "avalonia": "components/DownloadRow/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "Surfaces",
@@ -1568,7 +2039,11 @@
    "subsection": "10.1",
    "snippet": "components/AppWindow/snippet.html",
    "preview": "components/AppWindow/preview.html",
-   "readme": "components/AppWindow/README.md"
+   "readme": "components/AppWindow/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet .vw draws generated content (::before or ::after)."
+   }
   },
   {
    "name": "Panel",
@@ -1580,7 +2055,11 @@
    "subsection": "10.1",
    "snippet": "components/Panel/snippet.html",
    "preview": "components/Panel/preview.html",
-   "readme": "components/Panel/README.md"
+   "readme": "components/Panel/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet .ib2 has no XAML mapping yet."
+   }
   },
   {
    "name": "SplitPane",
@@ -1592,7 +2071,12 @@
    "subsection": "10.1",
    "snippet": "components/SplitPane/snippet.html",
    "preview": "components/SplitPane/preview.html",
-   "readme": "components/SplitPane/README.md"
+   "readme": "components/SplitPane/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/SplitPane/snippet.wpf.xaml",
+    "avalonia": "components/SplitPane/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "Sidebar",
@@ -1604,7 +2088,12 @@
    "subsection": "10.1",
    "snippet": "components/Sidebar/snippet.html",
    "preview": "components/Sidebar/preview.html",
-   "readme": "components/Sidebar/README.md"
+   "readme": "components/Sidebar/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/Sidebar/snippet.wpf.xaml",
+    "avalonia": "components/Sidebar/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "Inspector",
@@ -1616,7 +2105,11 @@
    "subsection": "10.1",
    "snippet": "components/Inspector/snippet.html",
    "preview": "components/Inspector/preview.html",
-   "readme": "components/Inspector/README.md"
+   "readme": "components/Inspector/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet .swi draws generated content (::before or ::after)."
+   }
   },
   {
    "name": "Scrollbar",
@@ -1628,7 +2121,11 @@
    "subsection": "10.1",
    "snippet": "components/Scrollbar/snippet.html",
    "preview": "components/Scrollbar/preview.html",
-   "readme": "components/Scrollbar/README.md"
+   "readme": "components/Scrollbar/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet .rail uses a background image or gradient."
+   }
   },
   {
    "name": "Toolbar",
@@ -1640,7 +2137,11 @@
    "subsection": "10.2",
    "snippet": "components/Toolbar/snippet.html",
    "preview": "components/Toolbar/preview.html",
-   "readme": "components/Toolbar/README.md"
+   "readme": "components/Toolbar/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet .ib2 has no XAML mapping yet."
+   }
   },
   {
    "name": "StatusBar",
@@ -1652,7 +2153,12 @@
    "subsection": "10.2",
    "snippet": "components/StatusBar/snippet.html",
    "preview": "components/StatusBar/preview.html",
-   "readme": "components/StatusBar/README.md"
+   "readme": "components/StatusBar/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/StatusBar/snippet.wpf.xaml",
+    "avalonia": "components/StatusBar/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "Dialog",
@@ -1664,7 +2170,11 @@
    "subsection": "10.3",
    "snippet": "components/Dialog/snippet.html",
    "preview": "components/Dialog/preview.html",
-   "readme": "components/Dialog/README.md"
+   "readme": "components/Dialog/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet .ib2 has no XAML mapping yet."
+   }
   },
   {
    "name": "Drawer",
@@ -1676,7 +2186,11 @@
    "subsection": "10.3",
    "snippet": "components/Drawer/snippet.html",
    "preview": "components/Drawer/preview.html",
-   "readme": "components/Drawer/README.md"
+   "readme": "components/Drawer/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet .bk uses a background image or gradient."
+   }
   },
   {
    "name": "Popover",
@@ -1688,7 +2202,11 @@
    "subsection": "10.3",
    "snippet": "components/Popover/snippet.html",
    "preview": "components/Popover/preview.html",
-   "readme": "components/Popover/README.md"
+   "readme": "components/Popover/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet .pop draws generated content (::before or ::after)."
+   }
   },
   {
    "name": "Menu",
@@ -1700,7 +2218,12 @@
    "subsection": "10.3",
    "snippet": "components/Menu/snippet.html",
    "preview": "components/Menu/preview.html",
-   "readme": "components/Menu/README.md"
+   "readme": "components/Menu/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/Menu/snippet.wpf.xaml",
+    "avalonia": "components/Menu/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "CommandPalette",
@@ -1712,7 +2235,11 @@
    "subsection": "10.3",
    "snippet": "components/CommandPalette/snippet.html",
    "preview": "components/CommandPalette/preview.html",
-   "readme": "components/CommandPalette/README.md"
+   "readme": "components/CommandPalette/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet .caret is animated."
+   }
   },
   {
    "name": "ShortcutSheet",
@@ -1724,7 +2251,12 @@
    "subsection": "10.3",
    "snippet": "components/ShortcutSheet/snippet.html",
    "preview": "components/ShortcutSheet/preview.html",
-   "readme": "components/ShortcutSheet/README.md"
+   "readme": "components/ShortcutSheet/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/ShortcutSheet/snippet.wpf.xaml",
+    "avalonia": "components/ShortcutSheet/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "Banner",
@@ -1736,7 +2268,11 @@
    "subsection": "10.4",
    "snippet": "components/Banner/snippet.html",
    "preview": "components/Banner/preview.html",
-   "readme": "components/Banner/README.md"
+   "readme": "components/Banner/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet <button> has no XAML mapping yet."
+   }
   },
   {
    "name": "Notice",
@@ -1748,7 +2284,11 @@
    "subsection": "10.4",
    "snippet": "components/Notice/snippet.html",
    "preview": "components/Notice/preview.html",
-   "readme": "components/Notice/README.md"
+   "readme": "components/Notice/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet .ta has no XAML mapping yet."
+   }
   },
   {
    "name": "Toast",
@@ -1760,7 +2300,12 @@
    "subsection": "10.4",
    "snippet": "components/Toast/snippet.html",
    "preview": "components/Toast/preview.html",
-   "readme": "components/Toast/README.md"
+   "readme": "components/Toast/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/Toast/snippet.wpf.xaml",
+    "avalonia": "components/Toast/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "NotificationCentre",
@@ -1772,7 +2317,11 @@
    "subsection": "10.4",
    "snippet": "components/NotificationCentre/snippet.html",
    "preview": "components/NotificationCentre/preview.html",
-   "readme": "components/NotificationCentre/README.md"
+   "readme": "components/NotificationCentre/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet .ib2 has no XAML mapping yet."
+   }
   },
   {
    "name": "UpdatePrompt",
@@ -1784,7 +2333,12 @@
    "subsection": "10.4",
    "snippet": "components/UpdatePrompt/snippet.html",
    "preview": "components/UpdatePrompt/preview.html",
-   "readme": "components/UpdatePrompt/README.md"
+   "readme": "components/UpdatePrompt/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/UpdatePrompt/snippet.wpf.xaml",
+    "avalonia": "components/UpdatePrompt/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "Code",
@@ -1807,7 +2361,11 @@
    "subsection": "11.1",
    "snippet": "components/CodeWindow/snippet.html",
    "preview": "components/CodeWindow/preview.html",
-   "readme": "components/CodeWindow/README.md"
+   "readme": "components/CodeWindow/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet .cw-btn has no XAML mapping yet."
+   }
   },
   {
    "name": "InlineCode",
@@ -1819,7 +2377,12 @@
    "subsection": "11.1",
    "snippet": "components/InlineCode/snippet.html",
    "preview": "components/InlineCode/preview.html",
-   "readme": "components/InlineCode/README.md"
+   "readme": "components/InlineCode/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/InlineCode/snippet.wpf.xaml",
+    "avalonia": "components/InlineCode/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "DiffView",
@@ -1831,7 +2394,11 @@
    "subsection": "11.1",
    "snippet": "components/DiffView/snippet.html",
    "preview": "components/DiffView/preview.html",
-   "readme": "components/DiffView/README.md"
+   "readme": "components/DiffView/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet .l draws generated content (::before or ::after)."
+   }
   },
   {
    "name": "Command",
@@ -1843,7 +2410,11 @@
    "subsection": "11.2",
    "snippet": "components/Command/snippet.html",
    "preview": "components/Command/preview.html",
-   "readme": "components/Command/README.md"
+   "readme": "components/Command/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet .cw-btn has no XAML mapping yet."
+   }
   },
   {
    "name": "Terminal",
@@ -1855,7 +2426,11 @@
    "subsection": "11.2",
    "snippet": "components/Terminal/snippet.html",
    "preview": "components/Terminal/preview.html",
-   "readme": "components/Terminal/README.md"
+   "readme": "components/Terminal/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet .cw-btn has no XAML mapping yet."
+   }
   },
   {
    "name": "ReadmeView",
@@ -1867,7 +2442,12 @@
    "subsection": "11.3",
    "snippet": "components/ReadmeView/snippet.html",
    "preview": "components/ReadmeView/preview.html",
-   "readme": "components/ReadmeView/README.md"
+   "readme": "components/ReadmeView/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/ReadmeView/snippet.wpf.xaml",
+    "avalonia": "components/ReadmeView/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "DataInspector",
@@ -1879,7 +2459,12 @@
    "subsection": "11.3",
    "snippet": "components/DataInspector/snippet.html",
    "preview": "components/DataInspector/preview.html",
-   "readme": "components/DataInspector/README.md"
+   "readme": "components/DataInspector/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/DataInspector/snippet.wpf.xaml",
+    "avalonia": "components/DataInspector/snippet.avalonia.axaml"
+   }
   },
   {
    "name": "Layouts",
@@ -1902,7 +2487,11 @@
    "subsection": "12.1",
    "snippet": "components/SectionHead/snippet.html",
    "preview": "components/SectionHead/preview.html",
-   "readme": "components/SectionHead/README.md"
+   "readme": "components/SectionHead/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet a grid uses columns the XAML can't match (auto minmax(0,1fr))."
+   }
   },
   {
    "name": "SnapSection",
@@ -1914,7 +2503,11 @@
    "subsection": "12.1",
    "snippet": "components/SnapSection/snippet.html",
    "preview": "components/SnapSection/preview.html",
-   "readme": "components/SnapSection/README.md"
+   "readme": "components/SnapSection/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet .s-id uses position: absolute."
+   }
   },
   {
    "name": "AppShell",
