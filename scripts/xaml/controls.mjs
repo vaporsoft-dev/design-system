@@ -10,7 +10,7 @@ import { computed, insetEdges, px } from './css.mjs';
 import { brushKey, fontKey, fontWeight } from './resources.mjs';
 import { styleKey } from './writer.mjs';
 import { WebOnly } from './errors.mjs';
-import { styleOf } from './convert.mjs';
+import { styleOf, JS_STATES } from './convert.mjs';
 
 const fmt = (n) => String(Math.round(n * 100) / 100);
 const PAGE_PATH_EARLY = [{ tag: 'html' }, { tag: 'body' }];
@@ -422,6 +422,9 @@ function buttonNode(n, path, conv) {
   // Content that spreads across the button (a label and a chevron pushed to the end) fills it.
   if (node.c[0]?.t === 'Grid' && node.c[0].tracks?.cols?.includes('*')) node.a.HorizontalContentAlignment = 'Stretch';
   if (items.some((it) => it.node?.placed || it.node?.pending)) throw new WebOnly('places boxes inside a button');
+  // A button that opens the part after it (aria-expanded), where the page
+  // script toggles its parent open: vs:Disclosure does the same.
+  if ('aria-expanded' in n.attrs && JS_STATES.some(([k]) => path.at(-2)?.cls?.includes(k))) node.a['vs:Disclosure.IsOpen'] = n.attrs['aria-expanded'] === 'true' ? 'True' : 'False';
   // A copy button copies its code block, as js/vaporsoft.js does on the web.
   const copies = cls.some((k) => ['copy', 'cw-btn', 'dc-copy', 'mk-copy'].includes(k)) && (!cls.includes('cw-btn') || /copy/i.test(n.attrs['aria-label'] || textOf(n)));
   const block = copies && [...path].reverse().find((e) => e.node && (e.cls || []).some((k) => ['cw', 'dc-code', 'cmd', 'ex'].includes(k)));
@@ -436,6 +439,35 @@ function buttonNode(n, path, conv) {
   if ((!/^inline/.test(cs.display || 'inline') && px(cs.width) == null) || cs.width === '100%') node.a.HorizontalAlignment = 'Stretch';
   conv.uses.add(styleKey(style));
   return node;
+}
+
+// A tag field: its chips are an ItemsControl of strings drawn with the first
+// chip as the template, so vs:Tags (Behaviours.cs) can add one on Enter or a
+// comma and remove one with its button or Backspace, as the page script does.
+function tagList(n, path, conv, field, before) {
+  const chips = before.filter((c) => c.tag !== '#text');
+  if (!chips.length || chips.some((c) => !classes(c).includes('chip'))) throw new WebOnly('a tag field holds something other than chips');
+  const entry = { tag: n.tag, cls: classes(n), attrs: n.attrs };
+  const chip = conv.node(chips[0], [...path.slice(0, -1), entry], {}, false, { index: 0, count: chips.length });
+  const label = textOf(chips[0]).trim();
+  // The chip's own label becomes the item; its remove button is named for it.
+  const bind = (x) => {
+    if (x.t === 'TextBlock' && (x.a.Text === label || x.runs?.[0]?.text === label)) { delete x.runs; x.a.Text = { raw: '{Binding}' }; }
+    if (/Button$/.test(x.t)) x.a['AutomationProperties.Name'] = 'Remove tag';
+    (x.c || []).forEach(bind);
+  };
+  bind(chip);
+  for (const k of ['HorizontalAlignment']) delete chip.a[k];
+  chip.a.VerticalAlignment = 'Center';
+  const gap = fmt(px(computed([...PAGE_PATH, ...path]).gap) ?? 8);
+  chip.a.Margin = { wpf: `0,0,${gap},0`, av: null };
+  const panel = { t: 'StackPanel', a: { Orientation: 'Horizontal' }, gap: { Horizontal: +gap }, c: [] };
+  const slots = { 'ItemsControl.ItemsPanel': { t: 'ItemsPanelTemplate', a: {}, c: [panel] }, 'ItemsControl.ItemTemplate': { t: 'DataTemplate', a: { 'x:DataType': { av: 'x:String', wpf: null } }, c: [chip] } };
+  const list = { t: 'ItemsControl', a: { Margin: '12,0,0,0', VerticalAlignment: 'Center' }, slots: { avalonia: slots, wpf: slots }, c: chips.map((c) => ({ t: 'String', ns: { avalonia: 'x', wpf: 'sys' }, text: textOf(c).trim(), a: {} })) };
+  field.slots ??= { avalonia: {}, wpf: {} };
+  field.slots.avalonia['TextBox.InnerLeftContent'] = list;
+  field.slots.wpf['vs:Vs.Leading'] = list;
+  field.a['vs:Tags.Input'] = 'True';
 }
 
 /** Map a snippet element to a control node. With conv = null, only tests. */
@@ -903,7 +935,8 @@ function fieldNode(n, path, conv) {
     if (height(W, I) !== height(rW, rI) && height(W, I) != null) node.a.Height = fmt(height(W, I));
     if (I['font-size'] !== rI['font-size'] && px(I['font-size']) != null) node.a.FontSize = fmt(px(I['font-size']));
   }
-  side(kids.slice(0, inputAt), 'InnerLeftContent', 'vs:Vs.Leading');
+  if (classes(n).includes('tags')) tagList(n, path, conv, node, kids.slice(0, inputAt));
+  else side(kids.slice(0, inputAt), 'InnerLeftContent', 'vs:Vs.Leading');
   side(kids.slice(inputAt + 1), 'InnerRightContent', 'vs:Vs.Trailing');
   conv.uses.add(`Vs.${node.style.join('.')}`);
   return node;

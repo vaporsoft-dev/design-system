@@ -97,4 +97,93 @@ namespace Vaporsoft
             return false;
         }
     }
+
+    /// <summary>
+    /// vs:Disclosure.IsOpen on a Button opens and closes the element after it
+    /// (an accordion section), on click and on Enter or Space; parts of the
+    /// button with vs:Disclosure.Turn (a chevron) turn that many degrees while
+    /// it is open, as on the web.
+    /// </summary>
+    public static class Disclosure
+    {
+        public static readonly DependencyProperty IsOpenProperty = DependencyProperty.RegisterAttached(
+            "IsOpen", typeof(bool?), typeof(Disclosure), new PropertyMetadata(null, (d, e) =>
+            {
+                if (d is not ButtonBase b) return;
+                if (e.OldValue == null) b.Click += (_, _) => SetIsOpen(b, !(GetIsOpen(b) ?? false));
+                else Apply(b);
+            }));
+        public static bool? GetIsOpen(DependencyObject b) => (bool?)b.GetValue(IsOpenProperty);
+        public static void SetIsOpen(DependencyObject b, bool? v) => b.SetValue(IsOpenProperty, v);
+
+        public static readonly DependencyProperty TurnProperty = DependencyProperty.RegisterAttached("Turn", typeof(double?), typeof(Disclosure), new PropertyMetadata(null));
+        public static double? GetTurn(DependencyObject c) => (double?)c.GetValue(TurnProperty);
+        public static void SetTurn(DependencyObject c, double? v) => c.SetValue(TurnProperty, v);
+
+        static void Apply(ButtonBase b)
+        {
+            var open = GetIsOpen(b) ?? false;
+            if (b.Parent is Panel p)
+            {
+                var i = p.Children.IndexOf(b);
+                if (i >= 0 && i + 1 < p.Children.Count) p.Children[i + 1].Visibility = open ? Visibility.Visible : Visibility.Collapsed;
+            }
+            foreach (var c in Copy.Descendants(b).OfType<UIElement>().Append(b))
+                if (GetTurn(c) is double t) c.RenderTransform = open ? new RotateTransform(t) : Transform.Identity;
+        }
+    }
+
+    /// <summary>
+    /// vs:Tags.Input on the TextBox of a tag field (its chips are an ItemsControl
+    /// of strings in vs:Vs.Leading): Enter or a comma adds what was typed, unless
+    /// that tag is already there; Backspace in an empty field removes the last
+    /// tag; a chip's button removes its tag. As the page script does on the web.
+    /// </summary>
+    public static class Tags
+    {
+        public static readonly DependencyProperty InputProperty = DependencyProperty.RegisterAttached(
+            "Input", typeof(bool), typeof(Tags), new PropertyMetadata(false, (d, e) =>
+            {
+                if (d is not TextBox box || e.NewValue is not true) return;
+                box.PreviewKeyDown += OnKey;
+                box.PreviewTextInput += OnText;
+                box.Loaded += (_, _) =>
+                {
+                    if (List(box) is { } list && list.Tag as string != "vs-tags")
+                    {
+                        list.Tag = "vs-tags";
+                        list.AddHandler(ButtonBase.ClickEvent, new RoutedEventHandler((_, a) =>
+                        {
+                            if (a.OriginalSource is FrameworkElement c && c.DataContext is string tag) { list.Items.Remove(tag); box.Focus(); a.Handled = true; }
+                        }));
+                    }
+                };
+            }));
+        public static bool GetInput(DependencyObject t) => (bool)t.GetValue(InputProperty);
+        public static void SetInput(DependencyObject t, bool v) => t.SetValue(InputProperty, v);
+
+        static ItemsControl? List(TextBox box) => Vs.GetLeading(box) as ItemsControl;
+
+        public static bool Add(TextBox box, string text)
+        {
+            text = text.Replace(",", "").Trim();
+            if (List(box) is not { } list || text.Length == 0 || list.Items.OfType<string>().Any(t => string.Equals(t, text, StringComparison.OrdinalIgnoreCase))) return false;
+            list.Items.Add(text);
+            return true;
+        }
+
+        static void OnKey(object sender, System.Windows.Input.KeyEventArgs e)
+        {
+            if (sender is not TextBox box) return;
+            if (e.Key == System.Windows.Input.Key.Enter && !string.IsNullOrWhiteSpace(box.Text)) { Add(box, box.Text); box.Text = ""; e.Handled = true; }
+            else if (e.Key == System.Windows.Input.Key.Back && string.IsNullOrEmpty(box.Text) && List(box) is { } list && list.Items.Count > 0) { list.Items.RemoveAt(list.Items.Count - 1); e.Handled = true; }
+        }
+
+        static void OnText(object sender, System.Windows.Input.TextCompositionEventArgs e)
+        {
+            if (sender is not TextBox box || e.Text != ",") return;
+            if (!string.IsNullOrWhiteSpace(box.Text)) { Add(box, box.Text); box.Text = ""; }
+            e.Handled = true;
+        }
+    }
 }

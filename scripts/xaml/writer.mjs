@@ -20,6 +20,7 @@ function value(v, fw) {
   if (typeof v === 'string') return v;
   if ('av' in v || 'wpf' in v) return value(v[fw === 'avalonia' ? 'av' : 'wpf'], fw);
   if ('res' in v) return `{DynamicResource ${v.res}}`;
+  if ('raw' in v) return v.raw;
   if ('static' in v) return `{StaticResource ${v.static}}`;
   return String(v);
 }
@@ -62,7 +63,7 @@ function clone(n) {
 
 
 const usesVs = (n, fw) =>
-  n.t.startsWith('vs:') || Object.entries(n.a || {}).some(([k, v]) => k.startsWith('vs:') && value(v, fw) != null) || (fw === 'wpf' && Object.keys(n.slots?.wpf || {}).length > 0) || (n.c || []).some((k) => usesVs(k, fw));
+  n.t.startsWith('vs:') || Object.values(n.slots?.[fw] || {}).some((k) => usesVs(k, fw)) || Object.entries(n.a || {}).some(([k, v]) => k.startsWith('vs:') && value(v, fw) != null) || (fw === 'wpf' && Object.keys(n.slots?.wpf || {}).length > 0) || (n.c || []).some((k) => usesVs(k, fw));
 
 // A hard-edged opacity mask that keeps one part of the box (clip-path: inset).
 function maskLines(m, type, fw, pad) {
@@ -79,6 +80,8 @@ export function write(tree, fw, { xmlns = '' } = {}) {
   const lines = [];
   // WPF snippets that need the design system's attached properties declare their namespace.
   if (fw === 'wpf' && usesVs(tree, fw)) xmlns = `${xmlns} xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Wpf"`.trim();
+  const usesSys = (n) => n.ns?.[fw] === 'sys' || (n.c || []).some(usesSys) || Object.values(n.slots?.[fw] || {}).some(usesSys);
+  if (fw === 'wpf' && usesSys(tree)) xmlns = `${xmlns} xmlns:sys="clr-namespace:System;assembly=mscorlib"`.trim();
   if (fw === 'avalonia' && usesVs(tree, fw)) xmlns = `${xmlns} xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Avalonia"`.trim();
   const emit = (n, depth, isRoot) => {
     n = clone(n);
@@ -139,6 +142,8 @@ export function write(tree, fw, { xmlns = '' } = {}) {
         .join('');
     }
     if (n.content != null) attrs.push(`Content="${literal(n.content)}"`);
+    // A plain value in an items list: <x:String>Design</x:String>.
+    if (n.text != null && n.ns) { lines.push(`${pad}<${n.ns[fw]}:${n.t}>${esc(n.text)}</${n.ns[fw]}:${n.t}>`); return; }
     const open = `${pad}<${n.t}${attrs.length ? ' ' + attrs.join(' ') : ''}`;
     if (inline && !props.length) {
       lines.push(`${open}>${inline}</${n.t}>`);

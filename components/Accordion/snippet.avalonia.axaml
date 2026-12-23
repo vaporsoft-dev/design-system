@@ -1,11 +1,11 @@
-<Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,1,0,0">
+<Border xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Avalonia" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,1,0,0">
   <StackPanel TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
     <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1">
       <StackPanel>
-        <Button Classes="acc-s" HorizontalContentAlignment="Stretch" HorizontalAlignment="Stretch">
+        <Button Classes="acc-s" HorizontalContentAlignment="Stretch" vs:Disclosure.IsOpen="True" HorizontalAlignment="Stretch">
           <Grid ColumnSpacing="12" ColumnDefinitions="Auto,*,Auto">
             <TextBlock Text="Title" LineHeight="25.6" TextWrapping="Wrap" VerticalAlignment="Center" Grid.Column="0"/>
-            <StackPanel HorizontalAlignment="Left" RenderTransform="rotate(180deg)" VerticalAlignment="Center" Grid.Column="2">
+            <StackPanel HorizontalAlignment="Left" RenderTransform="rotate(180deg)" vs:Disclosure.Turn="180" VerticalAlignment="Center" Grid.Column="2">
               <ContentControl Template="{StaticResource Vs.Glyph.chevron-down-16}" Width="16" Height="16" Foreground="{DynamicResource Vs.Brush.Mute}" Focusable="False"/>
             </StackPanel>
           </Grid>
@@ -16,14 +16,19 @@
       </StackPanel>
     </Border>
     <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1">
-      <Button Classes="acc-s" HorizontalContentAlignment="Stretch" HorizontalAlignment="Stretch">
-        <Grid ColumnSpacing="12" ColumnDefinitions="Auto,*,Auto">
-          <TextBlock Text="Title" LineHeight="25.6" TextWrapping="Wrap" VerticalAlignment="Center" Grid.Column="0"/>
-          <StackPanel HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="2">
-            <ContentControl Template="{StaticResource Vs.Glyph.chevron-down-16}" Width="16" Height="16" Foreground="{DynamicResource Vs.Brush.Mute}" Focusable="False"/>
-          </StackPanel>
-        </Grid>
-      </Button>
+      <StackPanel>
+        <Button Classes="acc-s" HorizontalContentAlignment="Stretch" vs:Disclosure.IsOpen="False" HorizontalAlignment="Stretch">
+          <Grid ColumnSpacing="12" ColumnDefinitions="Auto,*,Auto">
+            <TextBlock Text="Title" LineHeight="25.6" TextWrapping="Wrap" VerticalAlignment="Center" Grid.Column="0"/>
+            <StackPanel HorizontalAlignment="Left" vs:Disclosure.Turn="180" VerticalAlignment="Center" Grid.Column="2">
+              <ContentControl Template="{StaticResource Vs.Glyph.chevron-down-16}" Width="16" Height="16" Foreground="{DynamicResource Vs.Brush.Mute}" Focusable="False"/>
+            </StackPanel>
+          </Grid>
+        </Button>
+        <Border Padding="0,0,0,16" IsVisible="False">
+          <TextBlock Text="Content." FontSize="14" Foreground="{DynamicResource Vs.Brush.Soft}" LineHeight="22.4" TextWrapping="Wrap"/>
+        </Border>
+      </StackPanel>
     </Border>
   </StackPanel>
 </Border>

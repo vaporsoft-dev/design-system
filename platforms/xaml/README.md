@@ -159,7 +159,11 @@ Every snippet converts. What CSS does beyond boxes and text is drawn with what X
 - **Transforms** become `RenderTransform`; **animations** from the stylesheet's `@keyframes` become a style animation on Avalonia and a storyboard that starts on `Loaded` on WPF (opacity, transform, and a background that changes colour, drawn as a second layer that fades). Stepped animations hold each value, as `steps()` does.
 - **Drawings with text** (charts, flow diagrams, app icons) keep their labels as text, placed on the drawing's baseline.
 - **Tables** are a Grid; a box that scrolls is a `ScrollViewer`; a code block's line numbers are written out.
-- **Behaviour:** `vs:Copy.Text` on a copy button copies its code block and reads Copied for a moment; `vs:Code.Digits` makes a code input take digits and show them in its boxes. Both are in the package (`Behaviours.cs`).
+- **Behaviour,** as the page script does on the web, from `Behaviours.cs` in each package:
+  - `vs:Copy.Text` on a copy button copies its code block and reads Copied for a moment.
+  - `vs:Code.Digits` makes a code input take digits and show them in its boxes.
+  - `vs:Disclosure.IsOpen` on an accordion heading opens and closes the section after it on click, Enter or Space; parts with `vs:Disclosure.Turn` (the chevron) turn while it is open. A closed section is in the XAML, hidden until opened.
+  - `vs:Tags.Input` on a tag field adds a tag on Enter or a comma (skipping one that is already there) and removes the last on Backspace in an empty field; a chip's button removes its tag. The chips are an `ItemsControl` of strings drawn with the chip template, so an app can bind its own list to `ItemsSource`.
 
 Outer shadows are drawn on Avalonia (`BoxShadow`) and left out on WPF. A frosted header (`backdrop-filter`) keeps its see-through background without the blur, since neither framework blurs what's behind a control. Text is laid out by each framework, so line breaks and font rendering can differ by a pixel or two from the browser.
 

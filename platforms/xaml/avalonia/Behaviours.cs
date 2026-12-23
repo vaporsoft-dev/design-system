@@ -3,6 +3,7 @@ using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input.Platform;
+using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media;
@@ -85,5 +86,95 @@ public static class Code
             }
             tb.Text = ch;
         }
+    }
+}
+
+/// <summary>
+/// vs:Disclosure.IsOpen on a Button opens and closes the element after it
+/// (an accordion section), on click and on Enter or Space; parts of the
+/// button with vs:Disclosure.Turn (a chevron) turn that many degrees while
+/// it is open, as on the web.
+/// </summary>
+public static class Disclosure
+{
+    public static readonly AttachedProperty<bool?> IsOpenProperty = AvaloniaProperty.RegisterAttached<Button, bool?>("IsOpen", typeof(Disclosure));
+    public static bool? GetIsOpen(Button b) => b.GetValue(IsOpenProperty);
+    public static void SetIsOpen(Button b, bool? v) => b.SetValue(IsOpenProperty, v);
+
+    public static readonly AttachedProperty<double?> TurnProperty = AvaloniaProperty.RegisterAttached<Control, double?>("Turn", typeof(Disclosure));
+    public static double? GetTurn(Control c) => c.GetValue(TurnProperty);
+    public static void SetTurn(Control c, double? v) => c.SetValue(TurnProperty, v);
+
+    static Disclosure() => IsOpenProperty.Changed.AddClassHandler<Button>((b, e) =>
+    {
+        if (e.OldValue == null) b.Click += (_, _) => SetIsOpen(b, !(GetIsOpen(b) ?? false));
+        else Apply(b);
+    });
+
+    static void Apply(Button b)
+    {
+        var open = GetIsOpen(b) ?? false;
+        if (b.Parent is Panel p)
+        {
+            var i = p.Children.IndexOf(b);
+            if (i >= 0 && i + 1 < p.Children.Count) p.Children[i + 1].IsVisible = open;
+        }
+        foreach (var c in b.GetVisualDescendants().OfType<Control>().Append(b))
+            if (GetTurn(c) is double t) c.RenderTransform = open ? new RotateTransform(t) : null;
+    }
+}
+
+/// <summary>
+/// vs:Tags.Input on the TextBox of a tag field (its chips are an ItemsControl
+/// of strings beside the text): Enter or a comma adds what was typed, unless
+/// that tag is already there; Backspace in an empty field removes the last
+/// tag; a chip's button removes its tag. As the page script does on the web.
+/// </summary>
+public static class Tags
+{
+    public static readonly AttachedProperty<bool> InputProperty = AvaloniaProperty.RegisterAttached<TextBox, bool>("Input", typeof(Tags));
+    public static bool GetInput(TextBox t) => t.GetValue(InputProperty);
+    public static void SetInput(TextBox t, bool v) => t.SetValue(InputProperty, v);
+
+    static Tags() => InputProperty.Changed.AddClassHandler<TextBox>((box, e) =>
+    {
+        if (e.NewValue is not true) return;
+        box.AddHandler(InputElement.KeyDownEvent, OnKey, Avalonia.Interactivity.RoutingStrategies.Tunnel);
+        box.AddHandler(InputElement.TextInputEvent, OnText, Avalonia.Interactivity.RoutingStrategies.Tunnel);
+        box.AttachedToVisualTree += (_, _) =>
+        {
+            if (List(box) is { } list && !list.Classes.Contains("vs-tags"))
+            {
+                list.Classes.Add("vs-tags");
+                list.AddHandler(Button.ClickEvent, (_, a) =>
+                {
+                    if (a.Source is Control c && c.DataContext is string tag) { list.Items.Remove(tag); box.Focus(); a.Handled = true; }
+                });
+            }
+        };
+    });
+
+    static ItemsControl? List(TextBox box) => box.InnerLeftContent as ItemsControl ?? box.GetVisualDescendants().OfType<ItemsControl>().FirstOrDefault();
+
+    public static bool Add(TextBox box, string text)
+    {
+        text = text.Replace(",", "").Trim();
+        if (List(box) is not { } list || text.Length == 0 || list.Items.OfType<string>().Any(t => string.Equals(t, text, StringComparison.OrdinalIgnoreCase))) return false;
+        list.Items.Add(text);
+        return true;
+    }
+
+    static void OnKey(object? sender, Avalonia.Input.KeyEventArgs e)
+    {
+        if (sender is not TextBox box) return;
+        if (e.Key == Avalonia.Input.Key.Enter && !string.IsNullOrWhiteSpace(box.Text)) { Add(box, box.Text!); box.Text = ""; e.Handled = true; }
+        else if (e.Key == Avalonia.Input.Key.Back && string.IsNullOrEmpty(box.Text) && List(box) is { ItemCount: > 0 } list) { list.Items.RemoveAt(list.ItemCount - 1); e.Handled = true; }
+    }
+
+    static void OnText(object? sender, Avalonia.Input.TextInputEventArgs e)
+    {
+        if (sender is not TextBox box || e.Text != ",") return;
+        if (!string.IsNullOrWhiteSpace(box.Text)) { Add(box, box.Text!); box.Text = ""; }
+        e.Handled = true;
     }
 }

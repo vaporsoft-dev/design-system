@@ -91,6 +91,25 @@ function clipShare(v) {
   return i < 0 ? { side: null } : { side: ['top', 'right', 'bottom', 'left'][i], share: cut[i] };
 }
 
+// Classes that js/vaporsoft.js toggles to open a part of a component: the
+// closed form is drawn with what the open one shows, and vs:Disclosure
+// (Behaviours.cs) switches between them, as the page script does.
+export const JS_STATES = [['acc-i', 'op']];
+
+// The path with the nearest such parent opened (or, with flip, opened or
+// closed, whichever it isn't), or null when no parent has one.
+export function openPath(path, flip = false) {
+  for (let i = path.length - 2; i >= 0; i--) {
+    const hit = JS_STATES.find(([k]) => path[i].cls?.includes(k));
+    if (!hit) continue;
+    const has = path[i].cls.includes(hit[1]);
+    if (has && !flip) return null;
+    const cls = has ? path[i].cls.filter((c) => c !== hit[1]) : [...path[i].cls, hit[1]];
+    return [...path.slice(0, i), { ...path[i], cls }, ...path.slice(i + 1)];
+  }
+  return null;
+}
+
 // Visually hidden (the screen-reader-only pattern): nothing to draw.
 const hidden = (cs) => /^inset\(50%\)$/.test(cs.get('clip-path') || '') || (isPlaced(cs) && px(cs.get('width')) === 1 && px(cs.get('height')) === 1);
 
@@ -199,6 +218,18 @@ class Converter {
     const tf = rootPlaced ? { ops: [] } : parseTransform(cs.get('transform'), placed ? {} : { w: size.w, h: size.h });
     if ((tf.shiftX || tf.shiftY) && !placed) throw new WebOnly(`${describe(here.at(-1))} moves by a share of a size the XAML doesn't know`);
     Object.assign(out.a, transformAttrs(tf.ops, cs));
+    // A part that turns when the page script opens its parent (an accordion's
+    // chevron): the turn of the open state, for vs:Disclosure to apply.
+    const other = openPath(here, true);
+    if (other) {
+      const isOpen = JS_STATES.some(([k, c]) => here.some((e) => e.cls?.includes(k) && e.cls.includes(c)));
+      const openTf = (isOpen ? cs : styleOf(other)).get('transform') || 'none', shutTf = (isOpen ? styleOf(other) : cs).get('transform') || 'none';
+      const turn = /^rotate\((-?[\d.]+)deg\)$/.exec(openTf.trim());
+      if (openTf !== shutTf && turn && shutTf === 'none') {
+        out.a['vs:Disclosure.Turn'] = turn[1];
+        out.a.RenderTransformOrigin = { wpf: '0.5,0.5', av: null };
+      }
+    }
     if (placed) {
       place(out, cs, { x: tf.shiftX, y: tf.shiftY });
       out.placed = true;
@@ -216,12 +247,20 @@ class Converter {
       if (cs.get('display') === 'none') return null;
       return this.finish(findIcon(n.source, cs) ?? drawing(n.source, here, cs, entry), cs, here, entry.cls[0] || 'svg', { isRoot });
     }
-    if (styleOf(here).get('display') === 'none') return null;
+    if (styleOf(here).get('display') === 'none') {
+      // Hidden only until the page script opens its parent (a closed accordion
+      // section): drawn as it looks open, and hidden until a click opens it.
+      const open = openPath(here);
+      if (!open || styleOf(open).get('display') === 'none') return null;
+      const x = this.node(n, open.slice(0, -1), inherited, isRoot, sib);
+      if (x) x.a.IsVisible = { av: 'False', wpf: null }, x.a.Visibility = { wpf: 'Collapsed', av: null };
+      return x;
+    }
     const control = matchControl(n, here, this);
     if (control) return isPlaced(styleOf(here)) && !isRoot ? this.finish(control, styleOf(here), here, entry.cls[0] || n.tag) : control;
 
     const cs = styleOf(here);
-    if (cs.get('display') === 'none' || hidden(cs)) return null;
+    if (hidden(cs)) return null;
     const why = unsupported(cs, isRoot);
     if (why) throw new WebOnly(`${describe(entry)} ${why}`);
     for (const [name, by] of counterSteps(cs.get('counter-reset'), 0)) this.counters[name] = by;
