@@ -46,15 +46,32 @@ Edit a component in `components/<Name>/`. The stories regenerate on every run, o
 
 ## Releases
 
-Every push to `main` runs `.github/workflows/ci.yml`: it builds and checks the system, redeploys Storybook and test-packs the npm and NuGet packages without keeping them. Nothing is published on a push. To release, open Actions > CI > Run workflow on `main` and tick **release**: that run packs this commit and publishes it to every registry that is set up, and keeps the packages as one download on the run's page. There are no git tags before 1.0, so the version is `0.<minor>.<commit count>` from `scripts/version.mjs` (major and minor come from `package.json`).
+Every push to `main` and every pull request runs `.github/workflows/ci.yml`: it builds and checks the system and test-packs the npm and NuGet packages without keeping them, and a push to `main` also redeploys Storybook. Nothing is published on a push.
 
-Tags and GitHub releases are switched off until 1.0. When `package.json` says `1.0.0`, every release run also gives its version a `v<version>` tag and a release with its packages.
+### Versions
+
+All packages share one version, `version` in `package.json`, set by hand. `npm run xaml` copies it into the NuGet packages. It follows [Semantic Versioning 2.0.0](https://semver.org): `MAJOR.MINOR.PATCH`, optionally followed by `-alpha`, `-beta` or `-rc` and a number, such as `0.0.1-alpha`, `0.2.0-beta.3` or `1.0.0-rc.1`. Labels go alpha, beta, rc, then the plain release. The repo started at `0.0.0-alpha`.
+
+- PATCH: fixes only; nothing about how it is used changes.
+- MINOR: new features that break nothing.
+- MAJOR: breaking changes. Below 1.0, a breaking change raises MINOR instead.
+
+Raise the version in the same commit or pull request as the change, and add its lines under a `## <version>` heading in `CHANGELOG.md`. Each released version gets one git tag, `v<version>` (always with the v, such as `v0.0.1-alpha`), made on `main` by the release run. Tags are never moved or deleted.
+
+`scripts/version.mjs` runs in every build and stops it when the version breaks these rules, when `package.json`, `package-lock.json` and the NuGet props disagree, or when `CHANGELOG.md` has no section for the version. A release run also stops when tag `v<version>` already points at another commit, or when the version is lower than one on npm or NuGet, or already there without its tag on this commit.
+
+### Releasing
+
+1. Make sure the version on `main` is the one to release and has its `CHANGELOG.md` section.
+2. Open Actions > CI > Run workflow on `main` and tick **release**. The run tags the commit `v<version>`, publishes the packages to every registry that is set up, and makes the GitHub release (marked as a prerelease for alpha, beta and rc) with the packages attached.
+
+If a release stops halfway, running it again from the same commit finishes it.
 
 Publishing turns on per registry once it is set up:
 
 | Registry | Set up |
 | --- | --- |
-| npm (`@vaporsoft/design-system`) | Trusted publishing on npmjs.com for `vaporsoft-dev/design-system`, workflow `ci.yml`. No token is stored. npm only takes a trusted publisher on a package that exists, so the first version is published once by hand (below) |
+| npm (`@vaporsoft/design-system`) | Trusted publishing on npmjs.com for `vaporsoft-dev/design-system`, workflow `ci.yml`. No token is stored. npm only takes a trusted publisher on a package that exists, so a `0.0.0-alpha` placeholder is published once by hand (below) |
 | NuGet (`Vaporsoft.DesignSystem.Wpf`, `Vaporsoft.DesignSystem.Avalonia`) | Trusted publishing policy on nuget.org for `vaporsoft-dev/design-system`, workflow `ci.yml`, plus variable `NUGET_USER` = the nuget.org account name. No API key is stored |
 
 First npm publish, once, from your own computer (no token goes in the repo):
@@ -62,7 +79,7 @@ First npm publish, once, from your own computer (no token goes in the repo):
 ```sh
 npm login                                   # the account that owns the @vaporsoft org
 mkdir vaporsoft-placeholder && cd vaporsoft-placeholder
-npm init -y --scope=@vaporsoft && npm pkg set name=@vaporsoft/design-system version=0.0.0
+npm init -y --scope=@vaporsoft && npm pkg set name=@vaporsoft/design-system version=0.0.0-alpha
 npm publish --access public
 ```
 

@@ -1,13 +1,16 @@
 name: CI
 
-# Every push to main builds and checks the design system, test-packs the npm
-# and NuGet packages and redeploys Storybook to GitHub Pages. Packages are kept
-# and published only when someone runs this workflow by hand with "release"
-# ticked. No git tags before 1.0: scripts/version.mjs numbers each commit
-# 0.<minor>.<commit count>.
+# Every push to main and every pull request builds and checks the design
+# system and test-packs the npm and NuGet packages; pushes to main also
+# redeploy Storybook to GitHub Pages. Packages are kept and published only
+# when someone runs this workflow by hand on main with "release" ticked, which
+# also tags the commit v<version> and makes its GitHub release.
+# The version is the one set by hand in package.json; scripts/version.mjs
+# checks it against the versioning rules (see README, Releases).
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
     inputs:
       release:
@@ -18,11 +21,11 @@ on:
 permissions:
   contents: read
 
-# One run at a time, in push order, so versions publish in sequence. A run
-# still waiting is replaced by a newer push, which already contains it.
+# One run at a time per branch, in push order. On main a run still waiting is
+# replaced by a newer push; a pull request's older run is cancelled outright.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -31,15 +34,17 @@ jobs:
       version: ${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0 # version.mjs counts commits
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
       - run: npm ci
+      # Checks the version against the rules. A release run also needs its
+      # CHANGELOG section and refuses a version lower than one on npm or NuGet.
       - id: version
-        run: echo "version=$(node scripts/version.mjs)" >> "$GITHUB_OUTPUT"
+        run: |
+          version=$(node scripts/version.mjs ${{ inputs.release && '--release' || '' }})
+          echo "version=$version" >> "$GITHUB_OUTPUT"
       # Regenerates the stories, CSS and XAML, then builds the site.
       - run: npm run build-storybook
       # Every component is in sections.json once, and generated files are committed.
@@ -55,9 +60,7 @@ jobs:
         run: npm pack --dry-run --silent > /dev/null
       - name: Pack the web package
         if: ${{ inputs.release }}
-        run: |
-          npm version "${{ steps.version.outputs.version }}" --no-git-tag-version
-          mkdir -p dist && npm pack --pack-destination dist
+        run: mkdir -p dist && npm pack --pack-destination dist
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 10.0.x
@@ -95,6 +98,7 @@ jobs:
           done
           ls "$OUT"/*.nupkg
       - uses: actions/upload-pages-artifact@v5
+        if: ${{ github.event_name != 'pull_request' }}
         with:
           path: storybook-static
       # Every package from this release run, one version, in one download.
@@ -107,6 +111,7 @@ jobs:
 
   pages:
     needs: build
+    if: ${{ github.event_name != 'pull_request' }}
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -118,14 +123,37 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v5
 
+  # Release runs only. One tag per version, v plus the version in package.json
+  # (v0.0.1-alpha), made on main at this commit before anything publishes. A
+  # tag is never moved or deleted: if v<version> already points elsewhere, the
+  # version check in build has stopped the run. On a re-run it already points here.
+  tag:
+    needs: build
+    if: ${{ inputs.release && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      TAG: v${{ needs.build.outputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Tag v${{ needs.build.outputs.version }}
+        run: |
+          if sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --jq .object.sha 2>/dev/null); then
+            [ "$sha" = "$GITHUB_SHA" ] || { echo "::error::$TAG already points at $sha, not $GITHUB_SHA. Raise the version."; exit 1; }
+            echo "$TAG already points at this commit."
+            exit 0
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$TAG" -f sha="$GITHUB_SHA" --silent
+          echo "Tagged $GITHUB_SHA as $TAG."
+
   # Release runs only. Publishes with npm trusted publishing, so no token is
   # stored: npm checks this workflow's identity against the trusted publisher
   # set on the package's page on npmjs.com (vaporsoft-dev/design-system, ci.yml).
   # npm only lets a trusted publisher be added to a package that exists, so
   # until the first version is on npm this job skips with a notice.
   npm:
-    needs: build
-    if: ${{ inputs.release && github.ref == 'refs/heads/main' }}
+    needs: [build, tag]
     runs-on: ubuntu-latest
     permissions:
       id-token: write # trusted publishing and provenance
@@ -164,8 +192,7 @@ jobs:
   # once its trusted publishing policy for this repo and ci.yml exists.
   # Until then it skips with a notice.
   nuget:
-    needs: build
-    if: ${{ inputs.release && github.ref == 'refs/heads/main' }}
+    needs: [build, tag]
     runs-on: ubuntu-latest
     permissions:
       id-token: write # trusted publishing
@@ -190,11 +217,11 @@ jobs:
         if: ${{ vars.NUGET_USER != '' }}
         run: dotnet nuget push "dist/*.nupkg" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
 
-  # Off until 1.0: tags and GitHub releases start when package.json says 1.0.0.
-  # From then on each release run gets a v<version> tag and a release with its packages.
-  release:
-    needs: [build, npm, nuget]
-    if: ${{ inputs.release && github.ref == 'refs/heads/main' && !startsWith(needs.build.outputs.version, '0.') }}
+  # After the packages publish, the version's GitHub release: notes, and the
+  # packages attached. Prereleases (0.0.1-alpha, 1.0.0-rc.1) are marked as such.
+  # A release is never changed once made.
+  github-release:
+    needs: [build, tag, npm, nuget]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -206,10 +233,11 @@ jobs:
         with:
           name: vaporsoft-design-system-${{ needs.build.outputs.version }}
           path: dist
-      - name: Tag and release
+      - name: Release v${{ needs.build.outputs.version }}
         run: |
           if gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "v$VERSION is already released."
             exit 0
           fi
-          gh release create "v$VERSION" dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "v$VERSION" --generate-notes
+          pre=""; case "$VERSION" in *-*) pre="--prerelease";; esac
+          gh release create "v$VERSION" dist/* --repo "$GITHUB_REPOSITORY" --verify-tag --title "v$VERSION" --generate-notes $pre
