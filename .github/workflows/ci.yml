@@ -118,9 +118,11 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v5
 
-  # Release runs only. Publishes once npm is set up: either the NPM_TOKEN
-  # secret, or trusted publishing on npmjs.com plus the NPM_TRUSTED_PUBLISHING
-  # variable set to true (then the token can go). Until then it skips with a notice.
+  # Release runs only. Publishes with npm trusted publishing, so no token is
+  # stored: npm checks this workflow's identity against the trusted publisher
+  # set on the package's page on npmjs.com (vaporsoft-dev/design-system, ci.yml).
+  # npm only lets a trusted publisher be added to a package that exists, so
+  # until the first version is on npm this job skips with a notice.
   npm:
     needs: build
     if: ${{ inputs.release && github.ref == 'refs/heads/main' }}
@@ -129,30 +131,32 @@ jobs:
       id-token: write # trusted publishing and provenance
     env:
       VERSION: ${{ needs.build.outputs.version }}
-      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-      TRUSTED: ${{ vars.NPM_TRUSTED_PUBLISHING }}
     steps:
       - uses: actions/setup-node@v7
         with:
-          node-version: 24 # npm 11, needed for trusted publishing
+          node-version: 24
       - uses: actions/download-artifact@v7
         with:
           name: vaporsoft-design-system-${{ needs.build.outputs.version }}
           path: dist
       - name: Publish to npm
         run: |
-          if [ -z "$NPM_TOKEN" ] && [ "$TRUSTED" != "true" ]; then
-            echo "::notice title=npm publish skipped::Add the NPM_TOKEN secret, or set up trusted publishing, to publish $VERSION."
-            exit 0
-          fi
+          # Trusted publishing needs npm 11.5.1 or later.
+          node -e 'const [a,b,c]=process.argv[1].split(".").map(Number);process.exit(a>11||(a==11&&(b>5||(b==5&&c>=1)))?0:1)' "$(npm --version)" \
+            || npm install -g npm@11 --silent
           tarball=$(ls dist/*.tgz)
           name=$(tar -xOzf "$tarball" package/package.json | node -p 'JSON.parse(require("fs").readFileSync(0)).name')
+          if ! out=$(npm view "$name" name 2>&1); then
+            if grep -q E404 <<<"$out"; then
+              echo "::notice title=npm publish skipped::$name is not on npm yet. Publish its first version by hand and add the trusted publisher (README, Releases) to publish $VERSION."
+              exit 0
+            fi
+            echo "$out"; exit 1
+          fi
           if npm view "$name@$VERSION" version >/dev/null 2>&1; then
             echo "$name@$VERSION is already on npm."
             exit 0
           fi
-          # Without a token, npm signs in with the workflow's own identity.
-          if [ -n "$NPM_TOKEN" ]; then npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"; fi
           npm publish "$tarball" --access public --provenance
 
   # Release runs only. Publishes with nuget.org trusted publishing, so no API

@@ -50,9 +50,21 @@ Every push to `main` runs `.github/workflows/ci.yml`: it builds and checks the s
 
 Tags and GitHub releases are switched off until 1.0. When `package.json` says `1.0.0`, every release run also gives its version a `v<version>` tag and a release with its packages.
 
-Publishing turns on per registry once it is set up in the repository's Actions settings:
+Publishing turns on per registry once it is set up:
 
 | Registry | Set up |
 | --- | --- |
-| npm (`@vaporsoft/design-system`) | Secret `NPM_TOKEN`, or trusted publishing on npmjs.com for `ci.yml` plus variable `NPM_TRUSTED_PUBLISHING` = `true` |
+| npm (`@vaporsoft/design-system`) | Trusted publishing on npmjs.com for `vaporsoft-dev/design-system`, workflow `ci.yml`. No token is stored. npm only takes a trusted publisher on a package that exists, so the first version is published once by hand (below) |
 | NuGet (`Vaporsoft.DesignSystem.Wpf`, `Vaporsoft.DesignSystem.Avalonia`) | Trusted publishing policy on nuget.org for `vaporsoft-dev/design-system`, workflow `ci.yml`, plus variable `NUGET_USER` = the nuget.org account name. No API key is stored |
+
+First npm publish, once, from your own computer (no token goes in the repo):
+
+```sh
+npm login                                   # the account that owns the @vaporsoft org
+mkdir vaporsoft-placeholder && cd vaporsoft-placeholder
+npm init -y --scope=@vaporsoft && npm pkg set name=@vaporsoft/design-system version=0.0.0
+npm publish --access public
+```
+
+Then on npmjs.com open the package > Settings > Trusted Publisher, pick GitHub Actions and enter organization `vaporsoft-dev`, repository `design-system`, workflow `ci.yml`, environment empty. The next release run publishes the real version through the workflow.
+
