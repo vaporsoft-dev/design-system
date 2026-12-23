@@ -57,8 +57,8 @@
 /* tick: a 2 px rail over a ruler, a tick every tenth and a long one at the half */
 .pbar.sv-tick .pg{height:10px;overflow:visible;background:linear-gradient(var(--line),var(--line)) 0 0/100% 2px no-repeat,linear-gradient(var(--line-strong),var(--line-strong)) 50% 2px/1px 8px no-repeat,linear-gradient(var(--line-strong),var(--line-strong)) 100% 2px/1px 4px no-repeat,repeating-linear-gradient(90deg,var(--line-strong) 0 1px,transparent 1px 10%) 0 2px/100% 4px no-repeat}
 .pbar.sv-tick .pg i{height:2px}
-/* frame: the fill sits inside a closed hairline frame, like a gauge */
-.pbar.sv-frame .pg{height:12px;padding:2px;border:1px solid var(--line-strong);background:var(--panel)}
+/* frame: the fill sits inside a closed hairline frame, 2 px off, like a gauge */
+.pbar.sv-frame .pg{height:8px;margin:3px;background:transparent;outline:1px solid var(--line-strong);outline-offset:2px}
 
 /* ---------- 4 · Indeterminate bars: .scan ----------
    .pbar.ind takes any track style above as well. */

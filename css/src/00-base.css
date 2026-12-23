@@ -741,7 +741,7 @@ p.legend span{display:flex;align-items:center;gap:8px}
 .pbar{width:100%;max-width:340px;display:grid;gap:8px}.pbar .pg{height:4px;margin:0}
 .pbar .lab2{display:flex;justify-content:space-between;font:11px var(--font-mono);color:var(--mute)}
 .pbar.ind .pg i{width:35%;animation:vs-ind 1.4s ease-in-out infinite}
-@keyframes vs-ind{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
+@keyframes vs-ind{0%{transform:translateX(-101%)}100%{transform:translateX(300%)}}
 .ring{--p:62;width:48px;height:48px;border-radius:50%;background:conic-gradient(var(--carmine-fill) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
 .ring::before{content:attr(data-v);width:38px;height:38px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font:500 11px var(--font-mono);color:var(--ink)}
 .steps2{display:flex;gap:4px}.steps2 i{width:28px;height:4px;background:var(--line)}.steps2 i.on{background:var(--carmine-fill)}
