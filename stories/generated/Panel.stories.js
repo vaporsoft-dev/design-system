@@ -8,10 +8,10 @@ import { viewer } from '../viewer.js';
 export default {
   title: "10 Windows and surfaces/Windows and panes/Panel",
   tags: ['!autodocs'],
-  parameters: { layout: 'fullscreen', vaporsoft: {"name":"Panel","viewer":true,"section":"WS","kanji":"窓","id":"VS-WS-02","subsection":"10.1"} },
+  parameters: { layout: 'fullscreen', vaporsoft: {"name":"Panel","viewer":true,"section":"WS","kanji":"窓","id":"VS-WS-03","subsection":"10.1"} },
 };
 
 export const Preview = {
   name: "Panel",
-  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Panel","subtitle":"Header, body, footer, and collapsed","id":"VS-WS-02"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Panel","subtitle":"Header, body, footer, and collapsed","id":"VS-WS-03"} }, context),
 };

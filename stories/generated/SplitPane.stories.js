@@ -8,10 +8,10 @@ import { viewer } from '../viewer.js';
 export default {
   title: "10 Windows and surfaces/Windows and panes/Split Pane",
   tags: ['!autodocs'],
-  parameters: { layout: 'fullscreen', vaporsoft: {"name":"SplitPane","viewer":true,"section":"WS","kanji":"窓","id":"VS-WS-03","subsection":"10.1"} },
+  parameters: { layout: 'fullscreen', vaporsoft: {"name":"SplitPane","viewer":true,"section":"WS","kanji":"窓","id":"VS-WS-04","subsection":"10.1"} },
 };
 
 export const Preview = {
   name: "Split Pane",
-  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Split Pane","subtitle":"Two or three panes with a resize handle","id":"VS-WS-03"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Split Pane","subtitle":"Two or three panes with a resize handle","id":"VS-WS-04"} }, context),
 };

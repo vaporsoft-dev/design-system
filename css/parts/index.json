@@ -601,7 +601,14 @@
   "AppWindow": {
    "file": "app-window.min.css",
    "needs": [
+    "WindowChrome",
     "Notice"
+   ]
+  },
+  "WindowChrome": {
+   "file": "window-chrome.min.css",
+   "needs": [
+    "AppWindow"
    ]
   },
   "Panel": {

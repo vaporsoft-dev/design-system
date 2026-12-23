@@ -248,6 +248,7 @@
   "Windows and panes",
   [
    "App Window",
+   "Window Chrome",
    "Panel",
    "Split Pane",
    "Sidebar",

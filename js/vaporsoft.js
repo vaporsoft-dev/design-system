@@ -122,16 +122,8 @@
     // Tag input: a click on the field's empty space goes to its input.
     if ((el = closest(t, '.iw.tags')) && t === el) { var ti = el.querySelector('input'); if (ti) ti.focus(); return; }
 
-    // Window chrome: minimise, maximise, close, pin.
-    if ((el = closest(t, '.vc-b[data-act]'))) {
-      var win = closest(el, '.vw'); if (!win) return;
-      var act = el.getAttribute('data-act');
-      if (act === 'min') win.classList.toggle('is-min');
-      if (act === 'max') { win.classList.toggle('is-max'); el.setAttribute('aria-label', win.classList.contains('is-max') ? 'Restore' : 'Maximise'); }
-      if (act === 'close') { win.classList.add('is-closed'); }
-      if (act === 'pin') { el.classList.toggle('on'); el.setAttribute('aria-pressed', el.classList.contains('on') ? 'true' : 'false'); }
-      return;
-    }
+    // Window chrome: caption keys (see the Window chrome kit block at the end).
+    if ((el = closest(t, '.vc-b[data-act]'))) { vwCaption(el); return; }
     if ((el = closest(t, '.vw.is-closed'))) { el.classList.remove('is-closed', 'is-min'); return; }
     if ((el = closest(t, '.vw'))) {
       // Clicking a window focuses it among its peers.
@@ -381,4 +373,97 @@
     var span = c.scrollHeight - c.clientHeight, h = c.clientHeight / c.scrollHeight * 100;
     th.style.height = h + '%'; th.style.top = (span ? c.scrollTop / span * (100 - h) : 0) + '%';
   }, true);
+  // ---- Window chrome kit (components/WindowChrome) ------------------------
+  // Caption keys send a cancelable "vs:window" event from their .vw frame,
+  // detail { action, frame, button }, action one of minimise, maximise,
+  // restore, close, pin, fullscreen, collapse, and "resize" (with detail.edge)
+  // from the resize edges. A host (Electron, Tauri, WebView2) listens and calls
+  // preventDefault() to act on its real window; otherwise the in-page window
+  // changes itself. The host reports the real state back with a
+  // "vs:window-state" event on the frame, detail { maximised, fullscreen,
+  // focused, minimised }, which sets the classes and the keys' labels.
+  // A frame with data-vw-drag moves by its title bar (pointer, or arrow keys on
+  // a focusable title bar); data-vw-resize lets its edges resize it in the page.
+  // Double-clicking a title bar maximises or restores a window that has a key for it.
+  var VW_ACT = { min: 'minimise', close: 'close', pin: 'pin', fold: 'collapse' };
+  var VW_LIVE = 'button,a,input,select,textarea,label,[role=tab],[role=menuitem],[tabindex]:not(.vc),.vc-nodrag';
+  var vwFsWin = null;
+  function vwSend(win, action, extra) {
+    var detail = { action: action, frame: win };
+    for (var k in extra) detail[k] = extra[k];
+    var ev = new CustomEvent('vs:window', { bubbles: true, cancelable: true, detail: detail });
+    return win.dispatchEvent(ev);
+  }
+  function vwState(win, s) {
+    if ('maximised' in s) win.classList.toggle('is-max', !!s.maximised);
+    if ('fullscreen' in s) win.classList.toggle('is-full', !!s.fullscreen);
+    if ('minimised' in s) win.classList.toggle('is-min', !!s.minimised);
+    if ('focused' in s) win.classList.toggle('un', !s.focused);
+    var max = win.querySelector('.vc-b[data-act=max]'), full = win.querySelector('.vc-b[data-act=full]'), fold = win.querySelector('.vc-b[data-act=fold]');
+    if (max) max.setAttribute('aria-label', win.classList.contains('is-max') ? 'Restore' : 'Maximise');
+    if (full) full.setAttribute('aria-label', win.classList.contains('is-full') ? 'Exit full screen' : 'Full screen');
+    if (fold) { var open = !win.classList.contains('is-min'); fold.setAttribute('aria-label', open ? 'Collapse' : 'Expand'); fold.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  }
+  function vwFull(win, on) {
+    var target = win.classList.contains('vw--shell') ? doc.documentElement : win;
+    vwFsWin = win;
+    if (on && target.requestFullscreen) target.requestFullscreen().catch(function () { vwState(win, { fullscreen: true }); });
+    else if (!on && doc.fullscreenElement) doc.exitFullscreen();
+    else vwState(win, { fullscreen: on });
+  }
+  function vwCaption(btn) {
+    var win = closest(btn, '.vw'); if (!win || disabled(btn)) return;
+    var a = btn.getAttribute('data-act'), max = win.classList.contains('is-max'), full = win.classList.contains('is-full');
+    var action = a === 'max' ? (max ? 'restore' : 'maximise') : a === 'full' ? 'fullscreen' : VW_ACT[a];
+    if (!action || !vwSend(win, action, { button: btn })) return;
+    if (a === 'min' || a === 'fold') vwState(win, { minimised: !win.classList.contains('is-min') });
+    else if (a === 'max') vwState(win, { maximised: !max });
+    else if (a === 'full') vwFull(win, !full);
+    else if (a === 'close') win.classList.add('is-closed');
+    else if (a === 'pin') { var on = btn.getAttribute('aria-pressed') !== 'true'; btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.classList.toggle('on', on); }
+  }
+  doc.addEventListener('fullscreenchange', function () {
+    if (vwFsWin) vwState(vwFsWin, { fullscreen: !!doc.fullscreenElement });
+    if (!doc.fullscreenElement) vwFsWin = null;
+  });
+  doc.addEventListener('vs:window-state', function (e) { var w = closest(e.target, '.vw'); if (w) vwState(w, e.detail || {}); });
+  doc.addEventListener('dblclick', function (e) {
+    var bar = closest(e.target, '.vc'); if (!bar || closest(e.target, VW_LIVE)) return;
+    var win = closest(bar, '.vw'), key = win && win.querySelector('.vc-b[data-act=max]');
+    if (key && !win.classList.contains('is-full')) vwCaption(key);
+  });
+  function vwXY(win) { var m = (win.style.translate || '').match(/-?[\d.]+/g) || []; return [+m[0] || 0, +m[1] || 0]; }
+  function vwMove(win, x, y) { win.style.translate = Math.round(x) + 'px ' + Math.round(y) + 'px'; }
+  doc.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0) return;
+    var edge = closest(e.target, '.vw [data-edge]'), bar = !edge && closest(e.target, '.vw[data-vw-drag] .vc');
+    if (!edge && (!bar || closest(e.target, VW_LIVE))) return;
+    var win = closest(edge || bar, '.vw');
+    if (win.classList.contains('is-max') || win.classList.contains('is-full')) return;
+    var side = edge && edge.getAttribute('data-edge');
+    if (edge && (!vwSend(win, 'resize', { edge: side }) || !win.hasAttribute('data-vw-resize'))) return;
+    e.preventDefault();
+    var x0 = e.clientX, y0 = e.clientY, p0 = vwXY(win), w0 = win.offsetWidth, h0 = win.offsetHeight;
+    var cs = getComputedStyle(win), minW = parseFloat(cs.minWidth) || 0, minH = parseFloat(cs.minHeight) || 0;
+    win.classList.add('is-dragging');
+    function move(ev) {
+      var dx = ev.clientX - x0, dy = ev.clientY - y0, x = p0[0], y = p0[1];
+      if (!side) { vwMove(win, x + dx, y + dy); return; }
+      if (/e/.test(side)) win.style.width = Math.max(minW, w0 + dx) + 'px';
+      if (/s/.test(side)) win.style.height = Math.max(minH, h0 + dy) + 'px';
+      if (/w/.test(side)) { var w = Math.max(minW, w0 - dx); win.style.width = w + 'px'; x += w0 - w; }
+      if (/n/.test(side)) { var h = Math.max(minH, h0 - dy); win.style.height = h + 'px'; y += h0 - h; }
+      vwMove(win, x, y);
+    }
+    function up() { win.classList.remove('is-dragging'); doc.removeEventListener('pointermove', move); doc.removeEventListener('pointerup', up); }
+    doc.addEventListener('pointermove', move); doc.addEventListener('pointerup', up);
+  });
+  doc.addEventListener('keydown', function (e) {
+    var bar = e.target.classList && e.target.classList.contains('vc') && closest(e.target, '.vw[data-vw-drag]');
+    var d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (!bar || !d || bar.classList.contains('is-max') || bar.classList.contains('is-full')) return;
+    e.preventDefault();
+    var p = vwXY(bar), step = e.shiftKey ? 32 : 8;
+    vwMove(bar, p[0] + d[0] * step, p[1] + d[1] * step);
+  });
 })();
