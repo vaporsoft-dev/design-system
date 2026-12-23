@@ -8,3 +8,14 @@ Each brand asset (wallpaper, logo, icon set) gets one card.
 - **Footer**: Download with its format menu, and Copy link.
 
 Cards sit three across at 1280 px, two at 760, and all footers line up.
+
+## Styles
+
+Add one class to each `.as7`. Selection still fills the check and frames the card.
+
+| Class | Look | Use |
+| --- | --- | --- |
+| `.as7` | Framed card with the preview on the well | The default |
+| `.sv-flat` | No card frame; only the preview is framed, and selection frames the preview | Large grids |
+| `.sv-dense` | Tighter preview and body | Four or more across |
+| `.sv-plate` | The preview on an ink plate | Assets that are mostly light |

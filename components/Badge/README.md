@@ -20,3 +20,16 @@ Forms, all 20 px tall with mono capitals and 2 px corners:
 - **Serial**: a plate id inside crop marks (`VS-AK-01`), for builds and assets.
 
 Plus a 6 px square **dot** for live states, **counts** (99+ caps), **versions** split into channel and number, and **removable** badges in filters.
+
+## Styles
+
+Each form is one class on `.bdg` (or its own class); the meaning class is a second. These are the badge styles.
+
+| Class | Look | Use |
+| --- | --- | --- |
+| `.bdg.sft` | Soft: tint ground | Lists and tables, the default |
+| `.bdg.sol` | Solid fill | The one thing that must be seen |
+| `.bdg.out` | Outline | Quiet labels beside headings |
+| `.b7-kp` | Kanji plate | Headers and release pages |
+| `.b7-ed` | Edge: a 2 px state bar on the well | Tables with many rows |
+| `.b7-nt` / `.b7-sr` | Notched corner / serial plate in crop marks | New and featured / builds and assets |

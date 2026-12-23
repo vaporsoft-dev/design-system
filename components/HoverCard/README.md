@@ -1,3 +1,25 @@
 # HoverCard
 
 Appears after 500 ms over a name or a repo link and stays while the pointer is on it. Lift shadow, 280 px wide: identity, one line, two or three badges. Never put the only way to an action inside it.
+
+## Styles
+
+Add one class to `.hcard`.
+
+| Class | Look | Use |
+| --- | --- | --- |
+| `.hcard` | Lifted with a shadow | The default |
+| `.sv-flat` | No shadow, ink frame | Dense tools, or over busy grounds |
+| `.sv-edge` | Carmine top rule | Repositories and products |
+| `.sv-band` | Identity on a band | People |
+
+## Motion
+
+Motion styles combine with any look. Under reduced motion they keep only the fade.
+
+| Class | Look | Use |
+| --- | --- | --- |
+| default | Appears at once | Keyboard focus |
+| `.sv-mo-fade` | Fades in | Any look |
+| `.sv-mo-drop` | Fades in from 6 px above | Cards below their link |
+| `.sv-mo-unfold` | Revealed from the top down | Larger cards |
