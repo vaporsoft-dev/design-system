@@ -13,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Button",
-  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Button","subtitle":"Six roles, four sizes on one scale, every state and four busy styles","id":"VS-AC-01"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Button","subtitle":"Six roles, four sizes, every state, and styles for hover, busy, done and error","id":"VS-AC-01"} }, context),
 };

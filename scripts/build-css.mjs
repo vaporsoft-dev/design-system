@@ -76,6 +76,7 @@ function bucketOf(selector, own) {
   for (const comp of compounds) {
     for (const [, c] of comp.matchAll(/\.(-?[_a-zA-Z][\w-]*)/g)) {
       anyClass = true;
+      if (c.startsWith('mo-')) return 'core'; // mo- motion utilities (enter, leave, page) go on any element, so every page gets them
       if (own[c]) return own[c];
     }
   }

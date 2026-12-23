@@ -13,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Progress",
-  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Progress","subtitle":"Bar, indeterminate, loom meter and step count","id":"VS-DT-02"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Progress","subtitle":"Bar, indeterminate, loom meter and step count; five track styles","id":"VS-DT-02"} }, context),
 };

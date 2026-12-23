@@ -224,7 +224,7 @@
   {
    "name": "Motion",
    "title": "01 Foundations/Motion/Motion",
-   "subtitle": "Five durations, two curves, eight moves you can watch",
+   "subtitle": "Five durations, two curves, the house moves, and sets for enter, leave and pages",
    "section": "FD",
    "kanji": "基",
    "id": "VS-FD-01",
@@ -240,7 +240,7 @@
   {
    "name": "MotionKit",
    "title": "01 Foundations/Motion/Kit",
-   "subtitle": "Sixteen more moves, each with its timing, all looping live",
+   "subtitle": "Nineteen more moves, each with its timing, all looping live",
    "section": "FD",
    "kanji": "基",
    "id": "VS-FD-02",
@@ -801,7 +801,7 @@
   {
    "name": "Button",
    "title": "03 Actions/Buttons/Button",
-   "subtitle": "Six roles, four sizes on one scale, every state and four busy styles",
+   "subtitle": "Six roles, four sizes, every state, and styles for hover, busy, done and error",
    "section": "AC",
    "kanji": "動",
    "id": "VS-AC-01",
@@ -1573,7 +1573,7 @@
   {
    "name": "StatusIndicator",
    "title": "07 Data/Status and progress/Status Indicator",
-   "subtitle": "A dot with a word, and a live pulse",
+   "subtitle": "A square with a word, and four live styles",
    "section": "DT",
    "kanji": "数",
    "id": "VS-DT-01",
@@ -1590,7 +1590,7 @@
   {
    "name": "Progress",
    "title": "07 Data/Status and progress/Progress",
-   "subtitle": "Bar, indeterminate, loom meter and step count",
+   "subtitle": "Bar, indeterminate, loom meter and step count; five track styles",
    "section": "DT",
    "kanji": "数",
    "id": "VS-DT-02",
@@ -1607,7 +1607,7 @@
   {
    "name": "Loader",
    "title": "07 Data/Status and progress/Loader",
-   "subtitle": "Loom loader, scan line, spinner and caret",
+   "subtitle": "Loom loader, spinner, scan line and caret, each in four styles",
    "section": "DT",
    "kanji": "数",
    "id": "VS-DT-03",
@@ -1635,7 +1635,7 @@
   {
    "name": "Skeleton",
    "title": "07 Data/Status and progress/Skeleton",
-   "subtitle": "Loading shapes that match the content",
+   "subtitle": "Loading shapes that match the content, in four styles",
    "section": "DT",
    "kanji": "数",
    "id": "VS-DT-05",

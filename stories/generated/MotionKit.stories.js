@@ -12,5 +12,5 @@ export default {
 
 export const Preview = {
   name: "Kit",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Kit","subtitle":"Sixteen more moves, each with its timing, all looping live","id":"VS-FD-02"} }, context),
+  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Kit","subtitle":"Nineteen more moves, each with its timing, all looping live","id":"VS-FD-02"} }, context),
 };

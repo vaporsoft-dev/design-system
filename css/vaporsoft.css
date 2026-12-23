@@ -743,7 +743,7 @@ p.legend span{display:flex;align-items:center;gap:8px}
 .pbar{width:100%;max-width:340px;display:grid;gap:8px}.pbar .pg{height:4px;margin:0}
 .pbar .lab2{display:flex;justify-content:space-between;font:11px var(--font-mono);color:var(--mute)}
 .pbar.ind .pg i{width:35%;animation:vs-ind 1.4s ease-in-out infinite}
-@keyframes vs-ind{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
+@keyframes vs-ind{0%{transform:translateX(-101%)}100%{transform:translateX(300%)}}
 .ring{--p:62;width:48px;height:48px;border-radius:50%;background:conic-gradient(var(--carmine-fill) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
 .ring::before{content:attr(data-v);width:38px;height:38px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font:500 11px var(--font-mono);color:var(--ink)}
 .steps2{display:flex;gap:4px}.steps2 i{width:28px;height:4px;background:var(--line)}.steps2 i.on{background:var(--carmine-fill)}
@@ -1101,8 +1101,8 @@ p.legend span{display:flex;align-items:center;gap:8px}
 
 /* ---------- Motion specimens (looping demos in the Motion card) ---------- */
 .mo{display:grid;gap:8px;align-content:start;min-width:0}
-.mo-st{height:96px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;position:relative;overflow:hidden;border-radius:var(--radius-sm)}
-.mo-st.crop{border-color:transparent;background-color:var(--panel)}
+.mst{height:96px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;position:relative;overflow:hidden;border-radius:var(--radius-sm)}
+.mst.crop{border-color:transparent;background-color:var(--panel)}
 .mo .cap{display:grid;gap:2px}
 .mo .cap em{font-style:normal;color:var(--carmine)}
 .lp-press{animation:lp-press 2.4s var(--ease-out) infinite}
@@ -2499,11 +2499,11 @@ p.legend span{display:flex;align-items:center;gap:8px}
 .tk7 i{width:3px;height:3px;background:currentColor;opacity:.25;animation:tk7 .9s steps(1,end) infinite}
 .tk7 i:nth-child(2){animation-delay:.3s}.tk7 i:nth-child(3){animation-delay:.6s}
 @keyframes tk7{0%,33%{opacity:1}34%,100%{opacity:.25}}
-.bz-scan::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:32%;background:currentColor;opacity:.85;animation:sc7 1.4s cubic-bezier(.45,0,.55,1) infinite}
+.bz.bz-scan::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:32%;background:currentColor;opacity:.85;animation:sc7 1.4s cubic-bezier(.45,0,.55,1) infinite}
 @keyframes sc7{0%{transform:translateX(-100%)}100%{transform:translateX(320%)}}
-.bz-fill::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,currentColor 0 1px,transparent 1px 6px);opacity:.16;animation:fl7 1.2s linear infinite;background-size:200% 100%}
+.bz.bz-fill::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,currentColor 0 1px,transparent 1px 6px);opacity:.16;animation:fl7 1.2s linear infinite;background-size:200% 100%}
 @keyframes fl7{to{background-position:-17px 0}}
-.bz-quiet>span{animation:qt7 1.6s ease-in-out infinite}
+.bz.bz-quiet>span{animation:qt7 1.6s ease-in-out infinite}
 @keyframes qt7{0%,100%{opacity:1}50%{opacity:.55}}
 .btn.bz>span{position:relative}
 .btn.bz .lm7{margin-right:0}
@@ -3348,6 +3348,307 @@ button.ta:hover{opacity:1;text-decoration-thickness:2px}
 .otp{position:relative}
 .otp>input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:none;opacity:0;font-size:16px;cursor:text}
 .otp>input:focus{outline:0}
+
+/* ===== 50-motion.css ===== */
+/* ================================================================
+   v13 · Motion styles (23 Dec 2026)
+   Every animation type has a default and at least two sv- styles to
+   choose from. Same grammar throughout: square shapes, one carmine
+   accent, short travel, nothing bounces more than once. Under
+   prefers-reduced-motion travel stops; colour and opacity may stay.
+   The index of every type and its classes: components/Motion/README.md
+   Keyframes here are prefixed vm- so they never meet another file's.
+   ================================================================ */
+
+/* ---------- 1 · Waiting, unknown length: .loom-ld ----------
+   Same nine <i> markup for every style; only the class changes.
+   --fg is the filled square on a plain ground (white on filled buttons). */
+.loom-ld{--fg:var(--ink)}
+.btn.p .loom-ld,.btn.d .loom-ld{--fg:#fff}
+/* weave: the squares fill in the weave order and unravel in the same order; the centre is carmine */
+.loom-ld.sv-weave i{animation:vm-weave 1.8s steps(1,end) infinite}
+.loom-ld.sv-weave i:nth-child(1){animation-delay:0s}.loom-ld.sv-weave i:nth-child(5){background:var(--lo);animation:vm-weave-c 1.8s steps(1,end) .12s infinite}
+.loom-ld.sv-weave i:nth-child(9){animation-delay:.24s}.loom-ld.sv-weave i:nth-child(2){animation-delay:.36s}.loom-ld.sv-weave i:nth-child(6){animation-delay:.48s}
+.loom-ld.sv-weave i:nth-child(7){animation-delay:.6s}.loom-ld.sv-weave i:nth-child(3){animation-delay:.72s}.loom-ld.sv-weave i:nth-child(4){animation-delay:.84s}.loom-ld.sv-weave i:nth-child(8){animation-delay:.96s}
+@keyframes vm-weave{0%{background:var(--lo)}8%,58%{background:var(--fg)}59%,100%{background:var(--lo)}}
+@keyframes vm-weave-c{0%{background:var(--lo)}8%,58%{background:var(--hi)}59%,100%{background:var(--lo)}}
+/* orbit: only the four corners, the carmine one steps round them */
+.loom-ld.sv-orbit i:nth-child(2n){visibility:hidden}
+.loom-ld.sv-orbit i{animation-name:vm-orbit;animation-duration:1.2s}
+@keyframes vm-orbit{0%{background:var(--hi)}25%,100%{background:var(--lo)}}
+/* rows: an ink row passes down the frame; the centre square stays carmine */
+.loom-ld.sv-rows i{animation:vm-rows 1.2s steps(1,end) infinite}
+.loom-ld.sv-rows i:nth-child(n+4){animation-delay:.4s}.loom-ld.sv-rows i:nth-child(n+7){animation-delay:.8s}
+.loom-ld.sv-rows i:nth-child(5){background:var(--hi);animation:none}
+@keyframes vm-rows{0%{background:var(--fg)}33.3%,100%{background:var(--lo)}}
+
+/* ---------- 2 · Busy inside a button: .spin ----------
+   Every style keeps the 12 px box, so the button never changes size. */
+.btn .spin.sv-quad,.btn .spin.sv-fill,.btn .spin.sv-dash{border-color:color-mix(in srgb,currentColor 32%,transparent);transform:none}
+/* quad: a lit quarter steps round the square */
+.btn .spin.sv-quad{background:linear-gradient(currentColor,currentColor) 0 0/50% 50% no-repeat;animation:vm-quad .8s steps(1,end) infinite}
+@keyframes vm-quad{0%{background-position:0 0}25%{background-position:100% 0}50%{background-position:100% 100%}75%{background-position:0 100%}}
+/* fill: the square fills from the bottom in three steps, then empties */
+.btn .spin.sv-fill{background:linear-gradient(currentColor,currentColor) 0 100%/100% 0 no-repeat;animation:vm-fillup 1.2s steps(1,end) infinite}
+@keyframes vm-fillup{0%{background-size:100% 0}25%{background-size:100% 34%}50%{background-size:100% 67%}75%{background-size:100% 100%}}
+/* dash: no frame; a 4 px dash runs along a 2 px rail */
+.btn .spin.sv-dash{border:0;background:linear-gradient(currentColor,currentColor) -4px 50%/4px 2px no-repeat,linear-gradient(color-mix(in srgb,currentColor 30%,transparent),color-mix(in srgb,currentColor 30%,transparent)) 0 50%/100% 2px no-repeat;animation:vm-dash 1s var(--ease-std) infinite}
+@keyframes vm-dash{to{background-position:12px 50%,0 50%}}
+
+/* ---------- 3 · Determinate bars: .pbar ----------
+   Every style reads the fill from --v. The fill moves to a new value in dur-base. */
+.pg i{transition:width var(--dur-base) var(--ease-out)}
+/* rail: a hairline track, a 2 px fill and a needle at its head */
+.pbar.sv-rail .pg{height:8px;overflow:visible;background:linear-gradient(var(--line-strong),var(--line-strong)) 0 50%/100% 1px no-repeat}
+.pbar.sv-rail .pg i{position:relative;height:2px;margin-top:3px}
+.pbar.ind.sv-rail .pg{overflow:hidden}
+.pbar.sv-rail .pg i::after{content:"";position:absolute;right:-1px;top:-3px;width:2px;height:8px;background:var(--carmine-fill)}
+/* seg: twenty cells; the fill snaps to whole cells where the browser can round */
+.pbar.sv-seg .pg{height:8px;-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(5% - 2px),transparent calc(5% - 2px) 5%);mask:repeating-linear-gradient(90deg,#000 0 calc(5% - 2px),transparent calc(5% - 2px) 5%)}
+@supports (width:round(down,10%,5%)){.pbar.sv-seg .pg i{width:round(down,var(--v),5%)}}
+/* tick: a 2 px rail over a ruler, a tick every tenth and a long one at the half */
+.pbar.sv-tick .pg{height:10px;overflow:visible;background:linear-gradient(var(--line),var(--line)) 0 0/100% 2px no-repeat,linear-gradient(var(--line-strong),var(--line-strong)) 50% 2px/1px 8px no-repeat,linear-gradient(var(--line-strong),var(--line-strong)) 100% 2px/1px 4px no-repeat,repeating-linear-gradient(90deg,var(--line-strong) 0 1px,transparent 1px 10%) 0 2px/100% 4px no-repeat}
+.pbar.sv-tick .pg i{height:2px}
+/* frame: the fill sits inside a closed hairline frame, 2 px off, like a gauge */
+.pbar.sv-frame .pg{height:8px;margin:3px;background:transparent;outline:1px solid var(--line-strong);outline-offset:2px}
+
+/* ---------- 4 · Indeterminate bars: .scan ----------
+   .pbar.ind takes any track style above as well. */
+/* shuttle: a solid carmine segment crosses and comes back, like the loom's shuttle */
+.scan.sv-shuttle::after{width:20%;background:var(--carmine);animation:vm-shuttle 1.2s var(--ease-std) infinite alternate}
+@keyframes vm-shuttle{from{transform:translateX(0)}to{transform:translateX(400%)}}
+/* ticks: a run of short carmine dashes steps across */
+.scan.sv-ticks::after{width:30%;background:repeating-linear-gradient(90deg,var(--carmine) 0 4px,transparent 4px 7px);animation:vs-scan 1.6s steps(12,end) infinite}
+/* wipe: the track fills from the left, then drains out to the right */
+.scan.sv-wipe::after{inset:0;width:auto;background:var(--carmine);animation:vm-wipe 1.8s var(--ease-std) infinite}
+@keyframes vm-wipe{0%{clip-path:inset(0 100% 0 0)}50%{clip-path:inset(0)}100%{clip-path:inset(0 0 0 100%)}}
+
+/* ---------- 5 · Skeleton: .sk ---------- */
+/* pulse: the block breathes; no travel, so it is the reduced-motion friendly one */
+.sk.sv-pulse::after{content:none}
+.sk.sv-pulse{animation:vm-skp 1.6s ease-in-out infinite}
+@keyframes vm-skp{50%{background:color-mix(in srgb,var(--line) 45%,var(--bg))}}
+/* wipe: a darker layer draws in from the left, as if the content were being laid */
+.sk.sv-wipe::after{transform:none;background:color-mix(in srgb,var(--ink) 7%,transparent);animation:vm-skw 1.6s var(--ease-std) infinite}
+@keyframes vm-skw{0%{clip-path:inset(0 100% 0 0);opacity:1}60%{clip-path:inset(0);opacity:1}100%{clip-path:inset(0);opacity:0}}
+/* hatch: clean-room hatching drifts slowly across the block */
+.sk.sv-hatch::after{transform:none;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ink) 10%,transparent) 0 1px,transparent 1px 6px);animation:fl7 1.2s linear infinite}
+
+/* ---------- 6 · Live status: .stat ---------- */
+/* blink: the square switches on and off, like a recording light */
+.stat.sv-blink .dot.live{box-shadow:none;animation:vm-blink 1.2s steps(1,end) infinite}
+@keyframes vm-blink{50%{opacity:.2}}
+/* breathe: the square fades down and back */
+.stat.sv-breathe .dot.live{box-shadow:none;animation:vm-breathe 2s ease-in-out infinite}
+@keyframes vm-breathe{50%{opacity:.35}}
+/* sweep: three squares in a row, the lit one steps along */
+.stat.sv-sweep .dot.live{--dc:var(--mute);margin-right:18px;animation:vm-sweep 1.2s steps(1,end) infinite}
+.stat.sv-sweep .dot.live.ok{--dc:var(--ok)}.stat.sv-sweep .dot.live.warn{--dc:var(--warn)}.stat.sv-sweep .dot.live.dg{--dc:var(--danger)}.stat.sv-sweep .dot.live.info{--dc:var(--info)}.stat.sv-sweep .dot.live.car{--dc:var(--carmine)}
+@keyframes vm-sweep{
+  0%{background:var(--dc);box-shadow:9px 0 0 color-mix(in srgb,var(--dc) 25%,transparent),18px 0 0 color-mix(in srgb,var(--dc) 25%,transparent)}
+  33.3%{background:color-mix(in srgb,var(--dc) 25%,transparent);box-shadow:9px 0 0 var(--dc),18px 0 0 color-mix(in srgb,var(--dc) 25%,transparent)}
+  66.6%{background:color-mix(in srgb,var(--dc) 25%,transparent);box-shadow:9px 0 0 color-mix(in srgb,var(--dc) 25%,transparent),18px 0 0 var(--dc)}}
+
+/* ---------- 7 · Caret: .caret ---------- */
+.caret.sv-bar{width:2px}
+.caret.sv-under{height:2px;vertical-align:-2px}
+.caret.sv-fade{animation:vm-caret 1.1s ease-in-out infinite}
+@keyframes vm-caret{50%{opacity:.15}}
+/* typing dots: step lights one square at a time; fade breathes them in turn. Neither moves. */
+.ld5-dots.sv-step i,.ld5-dots.sv-fade i{transform:none;opacity:.3}
+.ld5-dots.sv-step i{animation:vm-step 1.2s steps(1,end) infinite}
+.ld5-dots.sv-step i:nth-child(2){animation-delay:.4s}.ld5-dots.sv-step i:nth-child(3){animation-delay:.8s}
+@keyframes vm-step{0%{opacity:1;background:var(--ink)}33.3%,100%{opacity:.3}}
+.ld5-dots.sv-fade i{animation:vm-dotfade 1.2s ease-in-out infinite}
+.ld5-dots.sv-fade i:nth-child(2){animation-delay:.2s}.ld5-dots.sv-fade i:nth-child(3){animation-delay:.4s}
+@keyframes vm-dotfade{0%,100%{opacity:.3}30%{opacity:1}}
+
+/* ---------- 8 · Button hover and press: .btn ----------
+   Each style works on every role; keyboard focus shows the same as hover.
+   --fx is the colour drawn in, --fx-on the label over it. */
+.btn.sv-wipe,.btn.sv-crop,.btn.sv-rule{--fx:var(--carmine-fill);--fx-on:var(--on-carmine);background-repeat:no-repeat;
+  transition:background-color var(--dur-quick) var(--ease-out),background-size var(--dur-base) var(--ease-out),border-color var(--dur-quick) var(--ease-out),color var(--dur-quick) var(--ease-out),transform var(--dur-instant) var(--ease-out)}
+/* wipe: a fill wipes in from the left edge; carmine on plain roles, ink on filled ones */
+.btn.sv-wipe{background-image:linear-gradient(var(--fx),var(--fx));background-position:0 0;background-size:0 100%}
+.btn.sv-wipe:is(.p,.d){--fx:var(--ink);--fx-on:var(--bg)}
+.btn.sv-wipe.g{--fx:var(--carmine-tint);--fx-on:var(--carmine)}
+.btn.sv-wipe.dq{--fx:var(--danger);--fx-on:#fff}
+.btn.sv-wipe:is(:hover,:focus-visible,.is-hover){background-image:linear-gradient(var(--fx),var(--fx));background-repeat:no-repeat;background-position:0 0;background-size:100% 100%;--hb:var(--fx);border-color:var(--hb);color:var(--fx-on);filter:none}
+.btn.sv-wipe.g:is(:hover,:focus-visible,.is-hover){--hb:transparent}
+/* crop: the frame gives way to four crop marks that draw in at the corners */
+.btn.sv-crop{--fx:var(--ink);--mk:linear-gradient(var(--fx),var(--fx));
+  background-image:var(--mk),var(--mk),var(--mk),var(--mk),var(--mk),var(--mk),var(--mk),var(--mk);
+  background-position:0 0,0 0,100% 0,100% 0,100% 100%,100% 100%,0 100%,0 100%;background-origin:border-box;
+  background-size:0 2px,2px 0,0 2px,2px 0,0 2px,2px 0,0 2px,2px 0}
+/* filled roles open up on hover: a tint of their colour, the label and the marks in it */
+.btn.sv-crop:is(.p,.ol,.g){--fx:var(--carmine)}.btn.sv-crop:is(.d,.dq){--fx:var(--danger)}
+.btn.sv-crop.p{--fx-tint:var(--carmine-tint)}.btn.sv-crop.d{--fx-tint:var(--danger-tint)}.btn.sv-crop.ink{--fx-tint:color-mix(in srgb,var(--ink) 8%,var(--panel))}
+.btn.sv-crop:is(:hover,:focus-visible,.is-hover){background-image:var(--mk),var(--mk),var(--mk),var(--mk),var(--mk),var(--mk),var(--mk),var(--mk);background-repeat:no-repeat;background-origin:border-box;
+  background-position:0 0,0 0,100% 0,100% 0,100% 100%,100% 100%,0 100%,0 100%;
+  background-size:8px 2px,2px 8px,8px 2px,2px 8px,8px 2px,2px 8px,8px 2px,2px 8px;--hb:transparent;border-color:var(--hb);filter:none}
+.btn.sv-crop:is(.p,.d,.ink):is(:hover,:focus-visible,.is-hover){background-color:var(--fx-tint);color:var(--fx)}
+/* rule: a 2 px rule draws along the bottom edge, inside the frame */
+.btn.sv-rule{--fx:var(--carmine);background-image:linear-gradient(var(--fx),var(--fx));background-position:0 100%;background-size:0 2px}
+.btn.sv-rule:is(.p,.d,.ink){--fx:color-mix(in srgb,currentColor 85%,transparent)}
+.btn.sv-rule:is(:hover,:focus-visible,.is-hover){background-image:linear-gradient(var(--fx),var(--fx));background-repeat:no-repeat;background-position:0 100%;background-size:100% 2px}
+.btn.sv-rule:not(.p):not(.d):not(.ink):not(.ol):not(.dq):is(:hover,:focus-visible,.is-hover){--hb:var(--line-strong);border-color:var(--hb)}
+.btn.sv-rule.g:is(:hover,:focus-visible,.is-hover){--hb:transparent}
+/* the showcase's .is-hover state carries a stronger ink-frame rule; keep each style's own frame */
+.btn.is-hover:is(.sv-wipe,.sv-crop,.sv-rule):not(.p):not(.g):not(.d):not(.ink):not(.ol):not(.dq){border-color:var(--hb)}
+/* lift: rises 2 px with the lift shadow; a press sets it down */
+.btn.sv-lift{transition:background-color var(--dur-quick) var(--ease-out),border-color var(--dur-quick) var(--ease-out),color var(--dur-quick) var(--ease-out),transform var(--dur-quick) var(--ease-out),box-shadow var(--dur-quick) var(--ease-out)}
+.btn.sv-lift:is(:hover,:focus-visible,.is-hover){transform:translateY(-2px);box-shadow:var(--shadow-lift)}
+.btn.sv-lift.g:is(:hover,:focus-visible,.is-hover){box-shadow:none}
+.btn.sv-lift:is(:active,.is-active){transform:none;box-shadow:none}
+
+/* Busy styles (bz-loom, bz-scan, bz-tick, bz-fill, bz-quiet) run only while .bz is on,
+   so the style class can stay on the button; its loom or tick marks hide at rest. */
+.btn:not(.bz) :is(.lm7,.tk7){display:none}
+
+/* ---------- 9 · Button done and error: .btn.is-done, .btn.is-err ----------
+   Set the state class (vsMotion.state does it) and change the label.
+   Default: the frame turns ok and the check glyph draws; an error nudges once. */
+.btn:is(.is-done,.is-err){background-image:none;filter:none;transition:none}
+.btn.is-done,.btn.is-done:hover{color:var(--ok);border-color:var(--ok);background-color:var(--ok-tint)}
+.btn.is-err,.btn.is-err:hover{color:var(--danger);border-color:var(--danger);background-color:var(--danger-tint)}
+.btn.is-done>svg path{stroke-dasharray:40;animation:vm-draw var(--dur-slow) var(--ease-out) both}
+@keyframes vm-draw{from{stroke-dashoffset:40}to{stroke-dashoffset:0}}
+.btn.is-err{animation:vm-nudge var(--dur-base) var(--ease-std)}
+@keyframes vm-nudge{40%{translate:-2px 0}}
+/* stamp: a 済 seal in the label stamps in; an error flashes the frame twice and holds */
+.btn.sv-stamp .seal{display:none}
+.btn.sv-stamp.is-done .seal{display:inline-grid;animation:vs-stamp var(--dur-slow) var(--ease-out) both}
+.btn.sv-stamp.is-done>svg path{animation:none}
+.btn.sv-stamp.is-err{animation:vm-frame 1s steps(1,end)}
+@keyframes vm-frame{0%,50%{border-color:var(--line-strong)}25%,75%{border-color:var(--danger)}}
+/* flash: the button floods with the status colour once, then settles to the tint */
+.btn.sv-flash.is-done{animation:vm-flash-ok .6s var(--ease-out)}
+.btn.sv-flash.is-err{animation:vm-flash-err .6s var(--ease-out)}
+@keyframes vm-flash-ok{0%,20%{background-color:var(--ok);border-color:var(--ok);color:var(--bg)}}
+@keyframes vm-flash-err{0%,20%{background-color:var(--danger);border-color:var(--danger);color:var(--bg)}}
+/* quiet: colour only, crossfading slowly; nothing draws, nothing moves */
+.btn.sv-quiet{transition:background-color var(--dur-slow) var(--ease-out),border-color var(--dur-slow) var(--ease-out),color var(--dur-slow) var(--ease-out)}
+.btn.sv-quiet.is-err,.btn.sv-quiet.is-done>svg path{animation:none}
+
+/* ---------- 10 · Copy feedback: .copy, .cw-btn ---------- */
+/* flash: a status tint washes out of the button */
+:is(.copy,.cw-btn).sv-flash.done{animation:vm-copy-ok .7s var(--ease-out)}
+:is(.copy,.cw-btn).sv-flash.fail{animation:vm-copy-err .7s var(--ease-out)}
+@keyframes vm-copy-ok{0%,15%{background-color:color-mix(in srgb,var(--ok) 24%,var(--panel))}}
+@keyframes vm-copy-err{0%,15%{background-color:color-mix(in srgb,var(--danger) 24%,var(--panel))}}
+/* stamp: a small 済 seal stamps in after the label */
+:is(.copy,.cw-btn).sv-stamp.done::after{content:"済";display:inline-grid;place-items:center;width:16px;height:16px;box-sizing:border-box;border:1px solid currentColor;font:700 10px/1 var(--font-kanji);animation:vs-stamp var(--dur-slow) var(--ease-out) both}
+/* tick: the copy glyph gives way to a check that draws itself */
+:is(.copy,.cw-btn).sv-tick.done svg{display:none}
+:is(.copy,.cw-btn).sv-tick.done::before{content:"";width:9px;height:5px;margin:0 2px 3px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(-45deg);animation:vm-tick var(--dur-base) var(--ease-out) both}
+@keyframes vm-tick{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 -2px 0 0)}}
+
+/* ---------- 11 · Number change: .mk-num ----------
+   vsMotion.number(el, value) changes it. Default: counts from the old value
+   to the new one. roll and flash swap the value and mark the change. */
+.mk-num{display:inline-block;position:relative;font-variant-numeric:tabular-nums}
+.mk-num.sv-roll.chg{animation:vm-roll-in var(--dur-base) var(--ease-out)}
+.mk-num.sv-roll.chg::before{content:attr(data-old);position:absolute;left:0;top:0;animation:vm-roll-out var(--dur-quick) var(--ease-in) both}
+@keyframes vm-roll-in{from{translate:0 .4em;opacity:0}}
+@keyframes vm-roll-out{to{translate:0 -.4em;opacity:0}}
+.mk-num.sv-flash{background:linear-gradient(var(--carmine),var(--carmine)) 0 100%/0 2px no-repeat}
+.mk-num.sv-flash.chg{animation:vm-num-flash 1.2s var(--ease-out)}
+@keyframes vm-num-flash{0%{background-color:var(--carmine-tint);background-size:100% 2px}60%{background-color:transparent;background-size:100% 2px}100%{background-size:100% 0}}
+
+/* ---------- 12 · Enter and leave: mo- utilities ----------
+   Put one on a dialog, drawer, popover, menu, toast, tooltip, hover card
+   or notice. It plays when the element is shown (hidden removed, inserted).
+   .mo-out plays the leave; vsMotion.leave(el) adds it, then hides the
+   element. They use translate and scale, so a component's own transform
+   (a centred dialog, a fixed toast) is kept. Leave is faster than enter. */
+.mo-fade{animation:vm-in var(--dur-base) var(--ease-out) backwards}
+.mo-rise{animation:vm-rise var(--dur-base) var(--ease-out) backwards}
+.mo-drop{animation:vm-drop var(--dur-base) var(--ease-out) backwards}
+.mo-scale{transform-origin:var(--mo-origin,50% 50%);animation:vm-scale var(--dur-slow) var(--ease-out) backwards}
+.mo-wipe{animation:vm-wipe-in var(--dur-slow) var(--ease-out) backwards}
+.mo-slide{animation:vm-slide var(--dur-base) var(--ease-out) backwards}
+.mo-slide.mo-l{--mo-x:-100%}
+.mo-fade.mo-out{animation:vm-out var(--dur-quick) var(--ease-in) forwards}
+.mo-rise.mo-out{animation:vm-rise-out var(--dur-quick) var(--ease-in) forwards}
+.mo-drop.mo-out{animation:vm-drop-out var(--dur-quick) var(--ease-in) forwards}
+.mo-scale.mo-out{animation:vm-scale-out var(--dur-quick) var(--ease-in) forwards}
+.mo-wipe.mo-out{animation:vm-wipe-out var(--dur-base) var(--ease-std) forwards}
+.mo-slide.mo-out{animation:vm-slide-out var(--dur-quick) var(--ease-in) forwards}
+@keyframes vm-in{from{opacity:0}}
+@keyframes vm-out{to{opacity:0}}
+@keyframes vm-rise{from{opacity:0;translate:0 8px}}
+@keyframes vm-rise-out{to{opacity:0;translate:0 4px}}
+@keyframes vm-drop{from{opacity:0;translate:0 -8px}}
+@keyframes vm-drop-out{to{opacity:0;translate:0 -4px}}
+@keyframes vm-scale{from{opacity:0;scale:.96}}
+@keyframes vm-scale-out{to{opacity:0;scale:.98}}
+@keyframes vm-wipe-in{from{clip-path:inset(0 100% 0 0)}}
+@keyframes vm-wipe-out{to{clip-path:inset(0 0 0 100%)}}
+@keyframes vm-slide{from{translate:var(--mo-x,100%) 0}}
+@keyframes vm-slide-out{to{translate:var(--mo-x,100%) 0}}
+
+/* ---------- 13 · Page and section transitions: mo- utilities ----------
+   Put the class on each page or section. .mo-pages stacks them in one cell,
+   so the old one can leave while the new one enters. */
+.mo-pages{display:grid}.mo-pages>*{grid-area:1/1;min-width:0}
+.mo-cross{animation:vm-in var(--dur-slow) var(--ease-out) backwards}
+.mo-cross.mo-out{animation:vm-out var(--dur-base) var(--ease-in) forwards}
+.mo-shift{animation:vm-shift var(--dur-slow) var(--ease-out) backwards}
+.mo-shift.mo-out{animation:vm-shift-out var(--dur-base) var(--ease-in) forwards}
+.mo-shift.mo-back{--mo-x:-24px}
+@keyframes vm-shift{from{opacity:0;translate:var(--mo-x,24px) 0}}
+@keyframes vm-shift-out{to{opacity:0;translate:calc(var(--mo-x,24px) * -1) 0}}
+.mo-curtain{position:relative;z-index:1;animation:vm-curtain var(--dur-slow) var(--ease-std) backwards}
+.mo-curtain.mo-out{z-index:0;animation:vm-hold var(--dur-slow) linear forwards}
+@keyframes vm-curtain{from{clip-path:inset(0 0 100% 0)}}
+@keyframes vm-hold{to{opacity:1}}
+.mo-stack{position:relative;z-index:1;animation:vm-stack var(--dur-slow) var(--ease-out) backwards}
+.mo-stack.mo-out{z-index:0;animation:vm-stack-out var(--dur-slow) var(--ease-out) forwards}
+@keyframes vm-stack{from{translate:0 16px;opacity:0;box-shadow:var(--shadow-lift)}}
+@keyframes vm-stack-out{to{scale:.98;opacity:.4}}
+
+/* ---------- 14 · Theme switch: [data-theme-switch] ----------
+   The switch's sv- class picks how the page changes over. It needs the
+   View Transitions API; elsewhere the change is instant, as by default. */
+html[data-theme-fx]::view-transition-old(root),html[data-theme-fx]::view-transition-new(root){mix-blend-mode:normal}
+html[data-theme-fx=fade]::view-transition-old(root),html[data-theme-fx=fade]::view-transition-new(root){animation-duration:var(--dur-slow);animation-timing-function:var(--ease-std)}
+html[data-theme-fx=wipe]::view-transition-old(root),html[data-theme-fx=open]::view-transition-old(root){animation:none}
+html[data-theme-fx=wipe]::view-transition-new(root){animation:vm-wipe-in .48s var(--ease-std) both}
+html[data-theme-fx=open]::view-transition-new(root){animation:vm-open .48s var(--ease-out) both}
+@keyframes vm-open{from{clip-path:inset(var(--ty,50%) calc(100% - var(--tx,50%)) calc(100% - var(--ty,50%)) var(--tx,50%))}to{clip-path:inset(0)}}
+
+/* ---------- 15 · Button groups and segmented controls ---------- */
+/* gap: the buttons stand apart, 4 px between, each with its own frame */
+.bgroup.sv-gap{gap:4px}
+.bgroup.sv-gap .btn{border-radius:var(--radius-sm)}.bgroup.sv-gap .btn+.btn{margin-left:0}
+.bgroup.sv-gap .btn.p+.btn.p{border-left-color:var(--carmine-fill)}
+/* bar: one closed frame with quiet buttons divided by hairlines */
+.bgroup.sv-bar{border:1px solid var(--line-strong);background:var(--panel)}
+.bgroup.sv-bar .btn:not(.p){border-color:transparent;background:transparent}
+.bgroup.sv-bar .btn+.btn{margin-left:0;background-image:linear-gradient(var(--line-strong),var(--line-strong));background-position:0 50%;background-size:1px 50%;background-repeat:no-repeat}
+.bgroup.sv-bar .btn:not(.p):is(:hover,.is-hover){background-color:var(--alt);border-color:transparent}
+/* under: the chosen item keeps the ground and gets a 2 px carmine rule */
+.seg.sv-under>button[aria-pressed=true]{background:none;color:var(--ink);box-shadow:inset 0 -2px 0 var(--carmine)}
+.seg.sv-under>button[aria-pressed=true]+button{border-left-color:var(--line)}
+.seg.sv-under>button[aria-pressed=true]:active{background:var(--line)}
+/* mark: the chosen item gets a tinted ground and a carmine edge mark */
+.seg.sv-mark>button[aria-pressed=true]{background:var(--carmine-tint);color:var(--carmine);box-shadow:inset 2px 0 0 var(--carmine)}
+.seg.sv-mark>button[aria-pressed=true]+button{border-left-color:var(--line)}
+.seg.sv-mark>button[aria-pressed=true]:active{background:var(--carmine-tint)}
+.seg>button{transition:background-color var(--dur-quick) var(--ease-out),color var(--dur-quick) var(--ease-out),box-shadow var(--dur-quick) var(--ease-out)}
+
+/* ---------- Showcase: a class name inside a caption reads as written ---------- */
+.mo .cap code,.spc>.cap code{font:500 11px/1.3 var(--font-mono);letter-spacing:0;text-transform:none;color:var(--carmine)}
+
+/* ---------- Reduced motion ----------
+   Travel stops; a colour or opacity change may stay. The overlay and page
+   utilities fall back to a plain fade, so things still arrive and leave. */
+@media (prefers-reduced-motion:reduce){
+  .loom-ld.sv-weave i,.loom-ld.sv-rows i,.btn .spin,.scan::after,.sk::after,.ld5-dots i,
+  .btn.is-err,.btn.is-done,.btn.is-done>svg path,.btn.is-done .seal,:is(.copy,.cw-btn)::before,:is(.copy,.cw-btn)::after,.mk-num,.mk-num::before{animation:none!important}
+  :is(.mo-rise,.mo-drop,.mo-scale,.mo-wipe,.mo-slide,.mo-shift,.mo-curtain,.mo-stack){animation-name:vm-in}
+  :is(.mo-rise,.mo-drop,.mo-scale,.mo-wipe,.mo-slide,.mo-shift,.mo-curtain,.mo-stack).mo-out{animation-name:vm-out}
+}
 
 /* ===== 60-styles.css ===== */
 /* ================================================================

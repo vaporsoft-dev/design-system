@@ -13,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Status Indicator",
-  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Status Indicator","subtitle":"A dot with a word, and a live pulse","id":"VS-DT-01"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Status Indicator","subtitle":"A square with a word, and four live styles","id":"VS-DT-01"} }, context),
 };
