@@ -347,7 +347,8 @@ function normHex(v) {
 
 /**
  * Flatten an SVG document into drawables in root viewBox units.
- * opts.text(textNode, style, transform) -> segs | null lays out <text>.
+ * opts.text(textNode, style, transform) -> segs | null lays out <text>;
+ * opts.textItem keeps each <text> as an item of its own ({ text, fill }).
  * Returns { width, height, items: [{ segs, clip, fill, stroke, strokeWidth, cap, join, miter, opacity, fillRule }] }
  */
 export function flatten(svg, opts = {}) {
@@ -431,6 +432,13 @@ export function flatten(svg, opts = {}) {
       let d = '';
       for (let i = 0; i + 1 < pts.length; i += 2) d += `${i ? 'L' : 'M'}${pts[i]} ${pts[i + 1]}`;
       emit(absolutize(d + (node.tag === 'polygon' ? 'Z' : '')), node, s, T, clip);
+    }
+    else if (node.tag === 'text' && opts.textItem) {
+      // Kept as text (component drawings): its baseline point and style.
+      const content = decode(node.children.filter((c) => c.tag === '#text').map((c) => c.text).join(''));
+      const fill = paint(s.fill, s, opts.lenient, opts.raw);
+      if (fill) fill.opacity = num(s['fill-opacity'], 1);
+      items.push({ text: { content, x: T.a * num(A.x) + T.e, y: T.d * num(A.y) + T.f, scale: Math.abs(T.a), style: s }, fill, opacity: num(A.opacity, 1) });
     }
     else if (node.tag === 'text') {
       if (!opts.text) throw new Error('icon has <text> but no text layout was given');

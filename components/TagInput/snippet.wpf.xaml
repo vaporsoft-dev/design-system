@@ -1,0 +1,29 @@
+<Grid xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Wpf" TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="14" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}" MaxWidth="340" Width="340" HorizontalAlignment="Left">
+  <Grid.RowDefinitions>
+    <RowDefinition Height="Auto"/>
+    <RowDefinition Height="Auto"/>
+  </Grid.RowDefinitions>
+  <TextBlock Text="TAGS" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="12" TextWrapping="Wrap" Grid.Row="0" Margin="0,0,0,8" LineStackingStrategy="BlockLineHeight"/>
+  <TextBox Style="{StaticResource Vs.iw}" vs:Vs.Placeholder="Add a tag" Height="44" Grid.Row="1">
+    <vs:Vs.Leading>
+      <StackPanel Orientation="Horizontal" Margin="12,0,0,0">
+        <Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="2" Padding="8,0,4,0" Height="24" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,8,0">
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" TextElement.FontFamily="{DynamicResource Vs.Font.Mono}" TextElement.FontSize="11" TextElement.FontWeight="Medium" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
+            <TextBlock Text="Design" LineHeight="15.4" VerticalAlignment="Center" Margin="0,0,8,0" LineStackingStrategy="BlockLineHeight"/>
+            <Button Style="{StaticResource Vs.chip-button}" AutomationProperties.Name="Remove Design" HorizontalAlignment="Stretch" VerticalAlignment="Center">
+              <ContentControl Template="{StaticResource Vs.Glyph.close-16}" Width="16" Height="16" Foreground="{DynamicResource Vs.Brush.Mute}" Focusable="False"/>
+            </Button>
+          </StackPanel>
+        </Border>
+        <Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="2" Padding="8,0,4,0" Height="24" HorizontalAlignment="Left" VerticalAlignment="Center">
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" TextElement.FontFamily="{DynamicResource Vs.Font.Mono}" TextElement.FontSize="11" TextElement.FontWeight="Medium" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
+            <TextBlock Text="Docs" LineHeight="15.4" VerticalAlignment="Center" Margin="0,0,8,0" LineStackingStrategy="BlockLineHeight"/>
+            <Button Style="{StaticResource Vs.chip-button}" AutomationProperties.Name="Remove Docs" HorizontalAlignment="Stretch" VerticalAlignment="Center">
+              <ContentControl Template="{StaticResource Vs.Glyph.close-16}" Width="16" Height="16" Foreground="{DynamicResource Vs.Brush.Mute}" Focusable="False"/>
+            </Button>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </vs:Vs.Leading>
+  </TextBox>
+</Grid>

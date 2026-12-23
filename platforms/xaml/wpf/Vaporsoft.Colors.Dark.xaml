@@ -111,6 +111,53 @@
   <Color x:Key="Vs.Color.Scrim">#A3000000</Color>
   <SolidColorBrush x:Key="Vs.Brush.Scrim" Color="#A3000000"/>
   <!-- Colours the components mix from the tokens (color-mix, brightness) -->
+  <LinearGradientBrush x:Key="Vs.Brush.a.Gradient" StartPoint="0.146,0.146" EndPoint="0.854,0.854">
+    <GradientStop Color="#FF0F1014" Offset="0"/>
+    <GradientStop Color="#FF050608" Offset="1"/>
+  </LinearGradientBrush>
+  <RadialGradientBrush x:Key="Vs.Brush.a.Gradient2" Center="0.5,0.5" GradientOrigin="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+    <GradientStop Color="#D9E5566B" Offset="0"/>
+    <GradientStop Color="#4DE5566B" Offset="0.55"/>
+    <GradientStop Color="#00000000" Offset="1"/>
+  </RadialGradientBrush>
+  <SolidColorBrush x:Key="Vs.Brush.ap9.Fill" Color="#FF0D0E12"/>
+  <DrawingBrush x:Key="Vs.Brush.as5-a.Pattern" TileMode="Tile" Stretch="None" Viewbox="0,0,8,8" ViewboxUnits="Absolute" Viewport="-8,-8,8,8" ViewportUnits="Absolute" AlignmentX="Left" AlignmentY="Top">
+    <DrawingBrush.Drawing>
+      <DrawingGroup>
+        <GeometryDrawing Brush="#00000000" Geometry="M0,0H8V8H0Z"/>
+        <GeometryDrawing Brush="#FF1D1E24" Geometry="M3,4a1,1 0 1 0 2,0a1,1 0 1 0 -2,0Z"/>
+      </DrawingGroup>
+    </DrawingBrush.Drawing>
+  </DrawingBrush>
+  <SolidColorBrush x:Key="Vs.Brush.b.Layer" Color="#FFE5566B"/>
+  <DrawingBrush x:Key="Vs.Brush.b.Pattern" TileMode="Tile" Stretch="None" Viewbox="0,0,8,8" ViewboxUnits="Absolute" Viewport="-8,-8,8,8" ViewportUnits="Absolute" AlignmentX="Left" AlignmentY="Top">
+    <DrawingBrush.Drawing>
+      <DrawingGroup>
+        <GeometryDrawing Brush="#00000000" Geometry="M0,0H8V8H0Z"/>
+        <GeometryDrawing Brush="#FF0F1014" Geometry="M4,0h4v4h-4Z"/>
+        <GeometryDrawing Brush="#FF08090C" Geometry="M4,4h4v4h-4Z"/>
+        <GeometryDrawing Brush="#FF0F1014" Geometry="M0,4h4v4h-4Z"/>
+        <GeometryDrawing Brush="#FF08090C" Geometry="M0,0h4v4h-4Z"/>
+      </DrawingGroup>
+    </DrawingBrush.Drawing>
+  </DrawingBrush>
+  <SolidColorBrush x:Key="Vs.Brush.bk.Layer" Color="#99000000"/>
+  <DrawingBrush x:Key="Vs.Brush.bk.Pattern" TileMode="Tile" Stretch="None" Viewbox="0,0,24,24" ViewboxUnits="Absolute" Viewport="-24,-24,24,24" ViewportUnits="Absolute" AlignmentX="Left" AlignmentY="Top">
+    <DrawingBrush.Drawing>
+      <DrawingGroup>
+        <GeometryDrawing Brush="#00000000" Geometry="M0,0H24V24H0Z"/>
+        <GeometryDrawing Brush="#FF1D1E24" Geometry="M0,0h1v24h-1Z"/>
+      </DrawingGroup>
+    </DrawingBrush.Drawing>
+  </DrawingBrush>
+  <DrawingBrush x:Key="Vs.Brush.bk.Pattern2" TileMode="Tile" Stretch="None" Viewbox="0,0,24,24" ViewboxUnits="Absolute" Viewport="-24,-24,24,24" ViewportUnits="Absolute" AlignmentX="Left" AlignmentY="Top">
+    <DrawingBrush.Drawing>
+      <DrawingGroup>
+        <GeometryDrawing Brush="#00000000" Geometry="M0,0H24V24H0Z"/>
+        <GeometryDrawing Brush="#FF1D1E24" Geometry="M0,0h24v1h-24Z"/>
+      </DrawingGroup>
+    </DrawingBrush.Drawing>
+  </DrawingBrush>
   <SolidColorBrush x:Key="Vs.Brush.bnr-button.Background" Color="#1FB9B3AA"/>
   <SolidColorBrush x:Key="Vs.Brush.bnr.Border" Color="#FF354C66"/>
   <SolidColorBrush x:Key="Vs.Brush.btn-p-bz.Background" Color="#FF761A28"/>
@@ -118,15 +165,140 @@
   <SolidColorBrush x:Key="Vs.Brush.btn.d.Background" Color="#FFD92D20"/>
   <SolidColorBrush x:Key="Vs.Brush.btn.d.Background2" Color="#FFC8291D"/>
   <SolidColorBrush x:Key="Vs.Brush.btn.g.Background" Color="#1AF2EDE6"/>
-  <SolidColorBrush x:Key="Vs.Brush.btn.g.Background2" Color="#0FF2EDE6"/>
   <SolidColorBrush x:Key="Vs.Brush.btn.ink.Background" Color="#FFD1CDC7"/>
   <SolidColorBrush x:Key="Vs.Brush.btn.p.Background" Color="#FF541620"/>
   <SolidColorBrush x:Key="Vs.Brush.co.Border" Color="#FF32465D"/>
+  <LinearGradientBrush x:Key="Vs.Brush.cp-hue.Gradient" StartPoint="0,0.5" EndPoint="1,0.5">
+    <GradientStop Color="#FFFF0000" Offset="0"/>
+    <GradientStop Color="#FFFFFF00" Offset="0.167"/>
+    <GradientStop Color="#FF00FF00" Offset="0.333"/>
+    <GradientStop Color="#FF00FFFF" Offset="0.5"/>
+    <GradientStop Color="#FF0000FF" Offset="0.667"/>
+    <GradientStop Color="#FFFF00FF" Offset="0.833"/>
+    <GradientStop Color="#FFFF0000" Offset="1"/>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="Vs.Brush.cp-sq.Gradient" StartPoint="0,0.5" EndPoint="1,0.5">
+    <GradientStop Color="#FFFFFFFF" Offset="0"/>
+    <GradientStop Color="#FFD8364C" Offset="1"/>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="Vs.Brush.cp-sq.Gradient2" StartPoint="0.5,1" EndPoint="0.5,0">
+    <GradientStop Color="#FF000000" Offset="0"/>
+    <GradientStop Color="#00000000" Offset="1"/>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="Vs.Brush.cp7-i.Background" Color="#FF1F1F23"/>
+  <DrawingBrush x:Key="Vs.Brush.drop.Edge" TileMode="Tile" Stretch="None" Viewbox="0,0,9,1.5" ViewboxUnits="Absolute" Viewport="-9,-1.5,9,1.5" ViewportUnits="Absolute" AlignmentX="Left" AlignmentY="Top">
+    <DrawingBrush.Drawing>
+      <DrawingGroup>
+        <GeometryDrawing Brush="#00000000" Geometry="M0,0H9V1.5H0Z"/>
+        <GeometryDrawing Brush="#FF2C2D35" Geometry="M0,0h4.5v1.5h-4.5Z"/>
+      </DrawingGroup>
+    </DrawingBrush.Drawing>
+  </DrawingBrush>
+  <DrawingBrush x:Key="Vs.Brush.drop.Edge2" TileMode="Tile" Stretch="None" Viewbox="0,0,1.5,9" ViewboxUnits="Absolute" Viewport="-1.5,-9,1.5,9" ViewportUnits="Absolute" AlignmentX="Left" AlignmentY="Top">
+    <DrawingBrush.Drawing>
+      <DrawingGroup>
+        <GeometryDrawing Brush="#00000000" Geometry="M0,0H1.5V9H0Z"/>
+        <GeometryDrawing Brush="#FF2C2D35" Geometry="M0,0h1.5v4.5h-1.5Z"/>
+      </DrawingGroup>
+    </DrawingBrush.Drawing>
+  </DrawingBrush>
+  <DrawingBrush x:Key="Vs.Brush.dt.after.Edge" TileMode="Tile" Stretch="None" Viewbox="0,0,2,1" ViewboxUnits="Absolute" Viewport="-2,-1,2,1" ViewportUnits="Absolute" AlignmentX="Left" AlignmentY="Top">
+    <DrawingBrush.Drawing>
+      <DrawingGroup>
+        <GeometryDrawing Brush="#00000000" Geometry="M0,0H2V1H0Z"/>
+        <GeometryDrawing Brush="#FF2C2D35" Geometry="M0,0h1v1h-1Z"/>
+      </DrawingGroup>
+    </DrawingBrush.Drawing>
+  </DrawingBrush>
+  <DrawingBrush x:Key="Vs.Brush.empty.Edge" TileMode="Tile" Stretch="None" Viewbox="0,0,6,1" ViewboxUnits="Absolute" Viewport="-6,-1,6,1" ViewportUnits="Absolute" AlignmentX="Left" AlignmentY="Top">
+    <DrawingBrush.Drawing>
+      <DrawingGroup>
+        <GeometryDrawing Brush="#00000000" Geometry="M0,0H6V1H0Z"/>
+        <GeometryDrawing Brush="#FF2C2D35" Geometry="M0,0h3v1h-3Z"/>
+      </DrawingGroup>
+    </DrawingBrush.Drawing>
+  </DrawingBrush>
+  <DrawingBrush x:Key="Vs.Brush.empty.Edge2" TileMode="Tile" Stretch="None" Viewbox="0,0,1,6" ViewboxUnits="Absolute" Viewport="-1,-6,1,6" ViewportUnits="Absolute" AlignmentX="Left" AlignmentY="Top">
+    <DrawingBrush.Drawing>
+      <DrawingGroup>
+        <GeometryDrawing Brush="#00000000" Geometry="M0,0H1V6H0Z"/>
+        <GeometryDrawing Brush="#FF2C2D35" Geometry="M0,0h1v3h-1Z"/>
+      </DrawingGroup>
+    </DrawingBrush.Drawing>
+  </DrawingBrush>
+  <DrawingBrush x:Key="Vs.Brush.es-k.Pattern" TileMode="Tile" Stretch="None" Viewbox="0,0,8,8" ViewboxUnits="Absolute" Viewport="-8,-8,8,8" ViewportUnits="Absolute" AlignmentX="Left" AlignmentY="Top">
+    <DrawingBrush.Drawing>
+      <DrawingGroup>
+        <GeometryDrawing Brush="#00000000" Geometry="M0,0H8V8H0Z"/>
+        <GeometryDrawing Brush="#2EE5566B" Geometry="M3,4a1,1 0 1 0 2,0a1,1 0 1 0 -2,0Z"/>
+      </DrawingGroup>
+    </DrawingBrush.Drawing>
+  </DrawingBrush>
+  <DrawingBrush x:Key="Vs.Brush.fdg-c.Pattern" TileMode="Tile" Stretch="None" Viewbox="0,0,16,16" ViewboxUnits="Absolute" Viewport="-8,-8,16,16" ViewportUnits="Absolute" AlignmentX="Left" AlignmentY="Top">
+    <DrawingBrush.Drawing>
+      <DrawingGroup>
+        <GeometryDrawing Brush="#00000000" Geometry="M0,0H16V16H0Z"/>
+        <GeometryDrawing Brush="#FF1D1E24" Geometry="M7,8a1,1 0 1 0 2,0a1,1 0 1 0 -2,0Z"/>
+      </DrawingGroup>
+    </DrawingBrush.Drawing>
+  </DrawingBrush>
+  <DrawingBrush x:Key="Vs.Brush.figcaption.Edge" TileMode="Tile" Stretch="None" Viewbox="0,0,6,1" ViewboxUnits="Absolute" Viewport="-6,-1,6,1" ViewportUnits="Absolute" AlignmentX="Left" AlignmentY="Top">
+    <DrawingBrush.Drawing>
+      <DrawingGroup>
+        <GeometryDrawing Brush="#00000000" Geometry="M0,0H6V1H0Z"/>
+        <GeometryDrawing Brush="#FF1D1E24" Geometry="M0,0h3v1h-3Z"/>
+      </DrawingGroup>
+    </DrawingBrush.Drawing>
+  </DrawingBrush>
+  <SolidColorBrush x:Key="Vs.Brush.hdr.Background" Color="#E0050608"/>
   <SolidColorBrush x:Key="Vs.Brush.i.Background" Color="#FF3178C6"/>
-  <SolidColorBrush x:Key="Vs.Brush.i.Border" Color="#1F000000"/>
+  <SolidColorBrush x:Key="Vs.Brush.i.Border" Color="#4D000000"/>
+  <SolidColorBrush x:Key="Vs.Brush.i.Border2" Color="#1F000000"/>
   <SolidColorBrush x:Key="Vs.Brush.Icon" Color="#FF067647"/>
+  <DrawingBrush x:Key="Vs.Brush.im.Pattern" TileMode="Tile" Stretch="None" Viewbox="0,0,12,12" ViewboxUnits="Absolute" Viewport="-6,-6,12,12" ViewportUnits="Absolute" AlignmentX="Left" AlignmentY="Top">
+    <DrawingBrush.Drawing>
+      <DrawingGroup>
+        <GeometryDrawing Brush="#00000000" Geometry="M0,0H12V12H0Z"/>
+        <GeometryDrawing Brush="#FF2C2D35" Geometry="M5,6a1,1 0 1 0 2,0a1,1 0 1 0 -2,0Z"/>
+      </DrawingGroup>
+    </DrawingBrush.Drawing>
+  </DrawingBrush>
   <SolidColorBrush x:Key="Vs.Brush.k.Background" Color="#FFBEBAB5"/>
+  <SolidColorBrush x:Key="Vs.Brush.nci.Background" Color="#801F0F15"/>
+  <DrawingBrush x:Key="Vs.Brush.p.Edge" TileMode="Tile" Stretch="None" Viewbox="0,0,6,1" ViewboxUnits="Absolute" Viewport="-6,-1,6,1" ViewportUnits="Absolute" AlignmentX="Left" AlignmentY="Top">
+    <DrawingBrush.Drawing>
+      <DrawingGroup>
+        <GeometryDrawing Brush="#00000000" Geometry="M0,0H6V1H0Z"/>
+        <GeometryDrawing Brush="#FF8F8B84" Geometry="M0,0h3v1h-3Z"/>
+      </DrawingGroup>
+    </DrawingBrush.Drawing>
+  </DrawingBrush>
+  <DrawingBrush x:Key="Vs.Brush.p.Edge2" TileMode="Tile" Stretch="None" Viewbox="0,0,1,6" ViewboxUnits="Absolute" Viewport="-1,-6,1,6" ViewportUnits="Absolute" AlignmentX="Left" AlignmentY="Top">
+    <DrawingBrush.Drawing>
+      <DrawingGroup>
+        <GeometryDrawing Brush="#00000000" Geometry="M0,0H1V6H0Z"/>
+        <GeometryDrawing Brush="#FF8F8B84" Geometry="M0,0h1v3h-1Z"/>
+      </DrawingGroup>
+    </DrawingBrush.Drawing>
+  </DrawingBrush>
+  <DrawingBrush x:Key="Vs.Brush.rail.Pattern" TileMode="Tile" Stretch="None" Viewbox="0,0,4,1" ViewboxUnits="Absolute" Viewport="-1,-1,4,1" ViewportUnits="Absolute" AlignmentX="Left" AlignmentY="Top">
+    <DrawingBrush.Drawing>
+      <DrawingGroup>
+        <GeometryDrawing Brush="#00000000" Geometry="M0,0H4V1H0Z"/>
+        <GeometryDrawing Brush="#FF2C2D35" Geometry="M0,37h4v1h-4Z"/>
+      </DrawingGroup>
+    </DrawingBrush.Drawing>
+  </DrawingBrush>
   <SolidColorBrush x:Key="Vs.Brush.sb-i.Background" Color="#12F2EDE6"/>
   <SolidColorBrush x:Key="Vs.Brush.seal.Background" Color="#0FE5566B"/>
+  <LinearGradientBrush x:Key="Vs.Brush.sk.after.Gradient" StartPoint="0,0.5" EndPoint="1,0.5">
+    <GradientStop Color="#00000000" Offset="0"/>
+    <GradientStop Color="#8C050608" Offset="0.5"/>
+    <GradientStop Color="#00000000" Offset="1"/>
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="Vs.Brush.svg.Fill" Color="#FF000000"/>
   <SolidColorBrush x:Key="Vs.Brush.tabs-tab.Background" Color="#0AF2EDE6"/>
+  <SolidColorBrush x:Key="Vs.Brush.vc-b.Background" Color="#14F2EDE6"/>
+  <SolidColorBrush x:Key="Vs.Brush.vc-b.Background2" Color="#24F2EDE6"/>
+  <SolidColorBrush x:Key="Vs.Brush.vc-brand.Background" Color="#0FF2EDE6"/>
 </ResourceDictionary>

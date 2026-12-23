@@ -1,0 +1,46 @@
+<Border xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Avalonia" Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="1" Padding="16,12">
+  <Grid RowSpacing="12" RowDefinitions="Auto,Auto,Auto" TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
+    <vs:Layer Grid.Row="0" VerticalAlignment="Center">
+      <Border Background="{DynamicResource Vs.Brush.figcaption.Edge}" vs:Layer.Left="0" vs:Layer.Right="0" Height="1" vs:Layer.Bottom="0"/>
+      <Border BorderThickness="0,0,0,1" Padding="0,0,0,8">
+        <Grid ColumnSpacing="8" ColumnDefinitions="Auto,*,Auto">
+          <TextBlock Text="Title" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="13" FontWeight="Medium" LineHeight="20.8" TextWrapping="Wrap" HorizontalAlignment="Left" Grid.Column="0"/>
+          <TextBlock Text="UNIT" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LetterSpacing="1.2" LineHeight="12" TextWrapping="Wrap" HorizontalAlignment="Left" Grid.Column="2"/>
+        </Grid>
+      </Border>
+    </vs:Layer>
+    <Viewbox ClipToBounds="False" AutomationProperties.Name="Line chart" Grid.Row="1" VerticalAlignment="Center">
+      <Canvas Width="316" Height="146">
+        <Path Data="F1 M32,16.5 L300,16.5" Stroke="{DynamicResource Vs.Brush.Line}" StrokeThickness="1" StrokeLineCap="Flat" StrokeJoin="Miter" StrokeMiterLimit="4"/>
+        <Path Data="F1 M32,52.5 L300,52.5" Stroke="{DynamicResource Vs.Brush.Line}" StrokeThickness="1" StrokeLineCap="Flat" StrokeJoin="Miter" StrokeMiterLimit="4"/>
+        <Path Data="F1 M32,88.5 L300,88.5" Stroke="{DynamicResource Vs.Brush.Line}" StrokeThickness="1" StrokeLineCap="Flat" StrokeJoin="Miter" StrokeMiterLimit="4"/>
+        <Path Data="F1 M32,124.5 L300,124.5" Stroke="{DynamicResource Vs.Brush.Line}" StrokeThickness="1" StrokeLineCap="Flat" StrokeJoin="Miter" StrokeMiterLimit="4"/>
+        <TextBlock Text="60" FontSize="10" Canvas.Top="8.8" FontFamily="{DynamicResource Vs.Font.Mono}" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LetterSpacing="0.8" Canvas.Left="-3974" Width="4000" TextAlignment="Right"/>
+        <TextBlock Text="40" FontSize="10" Canvas.Top="44.8" FontFamily="{DynamicResource Vs.Font.Mono}" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LetterSpacing="0.8" Canvas.Left="-3974" Width="4000" TextAlignment="Right"/>
+        <TextBlock Text="20" FontSize="10" Canvas.Top="80.8" FontFamily="{DynamicResource Vs.Font.Mono}" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LetterSpacing="0.8" Canvas.Left="-3974" Width="4000" TextAlignment="Right"/>
+        <TextBlock Text="0" FontSize="10" Canvas.Top="116.8" FontFamily="{DynamicResource Vs.Font.Mono}" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LetterSpacing="0.8" Canvas.Left="-3974" Width="4000" TextAlignment="Right"/>
+        <Path Data="F1 M32,102.4 L85.6,98.8 L139.2,93.4 L192.8,89.8 L246.4,80.8 L300,73.6" Stroke="{DynamicResource Vs.Brush.Info}" StrokeThickness="1.5" StrokeLineCap="Flat" StrokeJoin="Miter" StrokeMiterLimit="4"/>
+        <Path Data="F1 M32,91.6 L85.6,84.4 L139.2,75.4 L192.8,68.2 L246.4,59.2 L300,44.8" Stroke="{DynamicResource Vs.Brush.Carmine}" StrokeThickness="1.5" StrokeLineCap="Flat" StrokeJoin="Miter" StrokeMiterLimit="4"/>
+        <Path Data="F1 M297,41.8 L303,41.8 L303,47.8 L297,47.8 Z" Fill="{DynamicResource Vs.Brush.Carmine}"/>
+        <TextBlock Text="1" FontSize="10" Canvas.Top="129.8" FontFamily="{DynamicResource Vs.Font.Mono}" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LetterSpacing="0.8" Canvas.Left="-1968" Width="4000" TextAlignment="Center"/>
+        <TextBlock Text="2" FontSize="10" Canvas.Top="129.8" FontFamily="{DynamicResource Vs.Font.Mono}" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LetterSpacing="0.8" Canvas.Left="-1914.4" Width="4000" TextAlignment="Center"/>
+        <TextBlock Text="3" FontSize="10" Canvas.Top="129.8" FontFamily="{DynamicResource Vs.Font.Mono}" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LetterSpacing="0.8" Canvas.Left="-1860.8" Width="4000" TextAlignment="Center"/>
+        <TextBlock Text="4" FontSize="10" Canvas.Top="129.8" FontFamily="{DynamicResource Vs.Font.Mono}" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LetterSpacing="0.8" Canvas.Left="-1807.2" Width="4000" TextAlignment="Center"/>
+        <TextBlock Text="5" FontSize="10" Canvas.Top="129.8" FontFamily="{DynamicResource Vs.Font.Mono}" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LetterSpacing="0.8" Canvas.Left="-1753.6" Width="4000" TextAlignment="Center"/>
+        <TextBlock Text="6" FontSize="10" Canvas.Top="129.8" FontFamily="{DynamicResource Vs.Font.Mono}" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LetterSpacing="0.8" Canvas.Left="-1700" Width="4000" TextAlignment="Center"/>
+      </Canvas>
+    </Viewbox>
+    <StackPanel Orientation="Horizontal" Grid.Row="2" VerticalAlignment="Center">
+      <WrapPanel ItemSpacing="16" LineSpacing="8" Orientation="Horizontal" TextElement.FontFamily="{DynamicResource Vs.Font.Mono}" TextElement.FontSize="10" TextElement.FontWeight="Medium" TextElement.Foreground="{DynamicResource Vs.Brush.Soft}" TextElement.LetterSpacing="1.2">
+        <StackPanel Spacing="8" Orientation="Horizontal" HorizontalAlignment="Left">
+          <Border Background="{DynamicResource Vs.Brush.Carmine}" Width="8" Height="8" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+          <TextBlock Text="SERIES" LineHeight="12" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+        </StackPanel>
+        <StackPanel Spacing="8" Orientation="Horizontal" HorizontalAlignment="Left">
+          <Border Background="{DynamicResource Vs.Brush.Info}" Width="8" Height="8" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+          <TextBlock Text="SERIES" LineHeight="12" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+        </StackPanel>
+      </WrapPanel>
+    </StackPanel>
+  </Grid>
+</Border>

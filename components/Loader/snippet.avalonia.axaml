@@ -1,0 +1,219 @@
+<Grid ColumnSpacing="2" RowSpacing="2" ColumnDefinitions="6,6,6" RowDefinitions="Auto,Auto,Auto" HorizontalAlignment="Left">
+  <Border Background="{DynamicResource Vs.Brush.LineStrong}" Width="6" Height="6" HorizontalAlignment="Left" Grid.Column="0" Grid.Row="0">
+    <Border Classes="vs-anim1" Background="{DynamicResource Vs.Brush.CarmineFill}" Opacity="0">
+      <Border.Styles>
+        <Style Selector="Border.vs-anim1">
+          <Style.Animations>
+            <Animation Duration="0:00:1.2" IterationCount="INFINITE">
+              <KeyFrame Cue="0%">
+                <Setter Property="Opacity" Value="1"/>
+              </KeyFrame>
+              <KeyFrame Cue="12.49%">
+                <Setter Property="Opacity" Value="0.9999"/>
+              </KeyFrame>
+              <KeyFrame Cue="12.5%">
+                <Setter Property="Opacity" Value="0"/>
+              </KeyFrame>
+              <KeyFrame Cue="99.99%">
+                <Setter Property="Opacity" Value="0"/>
+              </KeyFrame>
+              <KeyFrame Cue="100%">
+                <Setter Property="Opacity" Value="0"/>
+              </KeyFrame>
+            </Animation>
+          </Style.Animations>
+        </Style>
+      </Border.Styles>
+    </Border>
+  </Border>
+  <Border Background="{DynamicResource Vs.Brush.LineStrong}" Width="6" Height="6" HorizontalAlignment="Left" Grid.Column="1" Grid.Row="0">
+    <Border Classes="vs-anim2" Background="{DynamicResource Vs.Brush.CarmineFill}" Opacity="0">
+      <Border.Styles>
+        <Style Selector="Border.vs-anim2">
+          <Style.Animations>
+            <Animation Duration="0:00:1.2" Delay="0:00:0.15" IterationCount="INFINITE">
+              <KeyFrame Cue="0%">
+                <Setter Property="Opacity" Value="1"/>
+              </KeyFrame>
+              <KeyFrame Cue="12.49%">
+                <Setter Property="Opacity" Value="0.9999"/>
+              </KeyFrame>
+              <KeyFrame Cue="12.5%">
+                <Setter Property="Opacity" Value="0"/>
+              </KeyFrame>
+              <KeyFrame Cue="99.99%">
+                <Setter Property="Opacity" Value="0"/>
+              </KeyFrame>
+              <KeyFrame Cue="100%">
+                <Setter Property="Opacity" Value="0"/>
+              </KeyFrame>
+            </Animation>
+          </Style.Animations>
+        </Style>
+      </Border.Styles>
+    </Border>
+  </Border>
+  <Border Background="{DynamicResource Vs.Brush.LineStrong}" Width="6" Height="6" HorizontalAlignment="Left" Grid.Column="2" Grid.Row="0">
+    <Border Classes="vs-anim3" Background="{DynamicResource Vs.Brush.CarmineFill}" Opacity="0">
+      <Border.Styles>
+        <Style Selector="Border.vs-anim3">
+          <Style.Animations>
+            <Animation Duration="0:00:1.2" Delay="0:00:0.3" IterationCount="INFINITE">
+              <KeyFrame Cue="0%">
+                <Setter Property="Opacity" Value="1"/>
+              </KeyFrame>
+              <KeyFrame Cue="12.49%">
+                <Setter Property="Opacity" Value="0.9999"/>
+              </KeyFrame>
+              <KeyFrame Cue="12.5%">
+                <Setter Property="Opacity" Value="0"/>
+              </KeyFrame>
+              <KeyFrame Cue="99.99%">
+                <Setter Property="Opacity" Value="0"/>
+              </KeyFrame>
+              <KeyFrame Cue="100%">
+                <Setter Property="Opacity" Value="0"/>
+              </KeyFrame>
+            </Animation>
+          </Style.Animations>
+        </Style>
+      </Border.Styles>
+    </Border>
+  </Border>
+  <Border Background="{DynamicResource Vs.Brush.LineStrong}" Width="6" Height="6" HorizontalAlignment="Left" Grid.Column="0" Grid.Row="1">
+    <Border Classes="vs-anim4" Background="{DynamicResource Vs.Brush.CarmineFill}" Opacity="0">
+      <Border.Styles>
+        <Style Selector="Border.vs-anim4">
+          <Style.Animations>
+            <Animation Duration="0:00:1.2" Delay="0:00:1.05" IterationCount="INFINITE">
+              <KeyFrame Cue="0%">
+                <Setter Property="Opacity" Value="1"/>
+              </KeyFrame>
+              <KeyFrame Cue="12.49%">
+                <Setter Property="Opacity" Value="0.9999"/>
+              </KeyFrame>
+              <KeyFrame Cue="12.5%">
+                <Setter Property="Opacity" Value="0"/>
+              </KeyFrame>
+              <KeyFrame Cue="99.99%">
+                <Setter Property="Opacity" Value="0"/>
+              </KeyFrame>
+              <KeyFrame Cue="100%">
+                <Setter Property="Opacity" Value="0"/>
+              </KeyFrame>
+            </Animation>
+          </Style.Animations>
+        </Style>
+      </Border.Styles>
+    </Border>
+  </Border>
+  <Border Width="6" Height="6" HorizontalAlignment="Left" Grid.Column="1" Grid.Row="1"/>
+  <Border Background="{DynamicResource Vs.Brush.LineStrong}" Width="6" Height="6" HorizontalAlignment="Left" Grid.Column="2" Grid.Row="1">
+    <Border Classes="vs-anim5" Background="{DynamicResource Vs.Brush.CarmineFill}" Opacity="0">
+      <Border.Styles>
+        <Style Selector="Border.vs-anim5">
+          <Style.Animations>
+            <Animation Duration="0:00:1.2" Delay="0:00:0.45" IterationCount="INFINITE">
+              <KeyFrame Cue="0%">
+                <Setter Property="Opacity" Value="1"/>
+              </KeyFrame>
+              <KeyFrame Cue="12.49%">
+                <Setter Property="Opacity" Value="0.9999"/>
+              </KeyFrame>
+              <KeyFrame Cue="12.5%">
+                <Setter Property="Opacity" Value="0"/>
+              </KeyFrame>
+              <KeyFrame Cue="99.99%">
+                <Setter Property="Opacity" Value="0"/>
+              </KeyFrame>
+              <KeyFrame Cue="100%">
+                <Setter Property="Opacity" Value="0"/>
+              </KeyFrame>
+            </Animation>
+          </Style.Animations>
+        </Style>
+      </Border.Styles>
+    </Border>
+  </Border>
+  <Border Background="{DynamicResource Vs.Brush.LineStrong}" Width="6" Height="6" HorizontalAlignment="Left" Grid.Column="0" Grid.Row="2">
+    <Border Classes="vs-anim6" Background="{DynamicResource Vs.Brush.CarmineFill}" Opacity="0">
+      <Border.Styles>
+        <Style Selector="Border.vs-anim6">
+          <Style.Animations>
+            <Animation Duration="0:00:1.2" Delay="0:00:0.9" IterationCount="INFINITE">
+              <KeyFrame Cue="0%">
+                <Setter Property="Opacity" Value="1"/>
+              </KeyFrame>
+              <KeyFrame Cue="12.49%">
+                <Setter Property="Opacity" Value="0.9999"/>
+              </KeyFrame>
+              <KeyFrame Cue="12.5%">
+                <Setter Property="Opacity" Value="0"/>
+              </KeyFrame>
+              <KeyFrame Cue="99.99%">
+                <Setter Property="Opacity" Value="0"/>
+              </KeyFrame>
+              <KeyFrame Cue="100%">
+                <Setter Property="Opacity" Value="0"/>
+              </KeyFrame>
+            </Animation>
+          </Style.Animations>
+        </Style>
+      </Border.Styles>
+    </Border>
+  </Border>
+  <Border Background="{DynamicResource Vs.Brush.LineStrong}" Width="6" Height="6" HorizontalAlignment="Left" Grid.Column="1" Grid.Row="2">
+    <Border Classes="vs-anim7" Background="{DynamicResource Vs.Brush.CarmineFill}" Opacity="0">
+      <Border.Styles>
+        <Style Selector="Border.vs-anim7">
+          <Style.Animations>
+            <Animation Duration="0:00:1.2" Delay="0:00:0.75" IterationCount="INFINITE">
+              <KeyFrame Cue="0%">
+                <Setter Property="Opacity" Value="1"/>
+              </KeyFrame>
+              <KeyFrame Cue="12.49%">
+                <Setter Property="Opacity" Value="0.9999"/>
+              </KeyFrame>
+              <KeyFrame Cue="12.5%">
+                <Setter Property="Opacity" Value="0"/>
+              </KeyFrame>
+              <KeyFrame Cue="99.99%">
+                <Setter Property="Opacity" Value="0"/>
+              </KeyFrame>
+              <KeyFrame Cue="100%">
+                <Setter Property="Opacity" Value="0"/>
+              </KeyFrame>
+            </Animation>
+          </Style.Animations>
+        </Style>
+      </Border.Styles>
+    </Border>
+  </Border>
+  <Border Background="{DynamicResource Vs.Brush.LineStrong}" Width="6" Height="6" HorizontalAlignment="Left" Grid.Column="2" Grid.Row="2">
+    <Border Classes="vs-anim8" Background="{DynamicResource Vs.Brush.CarmineFill}" Opacity="0">
+      <Border.Styles>
+        <Style Selector="Border.vs-anim8">
+          <Style.Animations>
+            <Animation Duration="0:00:1.2" Delay="0:00:0.6" IterationCount="INFINITE">
+              <KeyFrame Cue="0%">
+                <Setter Property="Opacity" Value="1"/>
+              </KeyFrame>
+              <KeyFrame Cue="12.49%">
+                <Setter Property="Opacity" Value="0.9999"/>
+              </KeyFrame>
+              <KeyFrame Cue="12.5%">
+                <Setter Property="Opacity" Value="0"/>
+              </KeyFrame>
+              <KeyFrame Cue="99.99%">
+                <Setter Property="Opacity" Value="0"/>
+              </KeyFrame>
+              <KeyFrame Cue="100%">
+                <Setter Property="Opacity" Value="0"/>
+              </KeyFrame>
+            </Animation>
+          </Style.Animations>
+        </Style>
+      </Border.Styles>
+    </Border>
+  </Border>
+</Grid>

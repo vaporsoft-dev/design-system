@@ -46,6 +46,21 @@ export function brushKey(light, dark, name, filter) {
   return key;
 }
 
+/**
+ * A gradient or pattern brush with a light and a dark version (see paint.mjs
+ * for the spec), written into the colour dictionaries like the derived
+ * colours. Returns its key.
+ */
+export function paintKey(light, dark, name) {
+  const pair = JSON.stringify([light, dark]);
+  if (byPair.has(pair)) return byPair.get(pair);
+  let key = `Vs.Brush.${name}`;
+  for (let n = 2; derived.has(key); n++) key = `Vs.Brush.${name}${n}`;
+  derived.set(key, { light, dark });
+  byPair.set(pair, key);
+  return key;
+}
+
 export const derivedBrushes = () => [...derived.entries()].sort(([a], [b]) => a.localeCompare(b));
 
 // Font stacks from tokens -> Vs.Font.* keys.

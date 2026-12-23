@@ -3,7 +3,7 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <PackageId>Vaporsoft.DesignSystem.Avalonia</PackageId>
-    <Description>Vaporsoft design system for Avalonia: colours, type, spacing, radius, glyphs, icons and control styles generated from the web tokens, plus custom window chrome (VsWindowFrame).</Description>
+    <Description>Vaporsoft design system for Avalonia: colours, type, spacing, radius, glyphs, icons and control styles generated from the web tokens, plus custom window chrome (VsWindowFrame), the Layer panel the component snippets place parts with, and copy and code-input behaviours.</Description>
     <PackageTags>vaporsoft;design-system;avalonia;theme;icons</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <Nullable>enable</Nullable>

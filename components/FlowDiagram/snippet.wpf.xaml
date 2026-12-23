@@ -1,0 +1,53 @@
+<Border xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Wpf" Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1">
+  <StackPanel TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
+    <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1" Padding="16,12">
+      <Grid TextElement.FontFamily="{DynamicResource Vs.Font.Mono}" TextElement.FontSize="10" TextElement.Foreground="{DynamicResource Vs.Brush.Mute}">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto"/>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <TextBlock LineHeight="16" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="0" LineStackingStrategy="BlockLineHeight"><Run Text="PF-01" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Carmine}"/><Run Text=" · TITLE"/></TextBlock>
+        <WrapPanel Orientation="Horizontal" TextElement.FontSize="11" TextElement.Foreground="{DynamicResource Vs.Brush.Soft}" Margin="0,8,0,0" VerticalAlignment="Center" Grid.Column="2">
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,0,12,12">
+            <Border Background="{DynamicResource Vs.Brush.CarmineTint}" BorderBrush="{DynamicResource Vs.Brush.Carmine}" BorderThickness="1" Width="10" Height="10" HorizontalAlignment="Left" Margin="0,0,16,0" VerticalAlignment="Center"/>
+            <TextBlock Text="FABRIC" LineHeight="16" VerticalAlignment="Center" LineStackingStrategy="BlockLineHeight"/>
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,0,12,12">
+            <Border BorderBrush="{DynamicResource Vs.Brush.Ink}" BorderThickness="1" Width="10" Height="10" HorizontalAlignment="Left" Margin="0,0,16,0" VerticalAlignment="Center"/>
+            <TextBlock Text="SHIPPED" LineHeight="16" VerticalAlignment="Center" LineStackingStrategy="BlockLineHeight"/>
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,0,12,12">
+            <vs:Layer Margin="0,0,16,0" Width="10" Height="10" HorizontalAlignment="Left" VerticalAlignment="Center">
+              <Border Background="{DynamicResource Vs.Brush.p.Edge}" vs:Layer.Left="0" vs:Layer.Right="0" Height="1" vs:Layer.Top="0"/>
+              <Border Background="{DynamicResource Vs.Brush.p.Edge2}" vs:Layer.Top="0" vs:Layer.Bottom="0" Width="1" vs:Layer.Right="0"/>
+              <Border Background="{DynamicResource Vs.Brush.p.Edge}" vs:Layer.Left="0" vs:Layer.Right="0" Height="1" vs:Layer.Bottom="0"/>
+              <Border Background="{DynamicResource Vs.Brush.p.Edge2}" vs:Layer.Top="0" vs:Layer.Bottom="0" Width="1" vs:Layer.Left="0"/>
+              <Border BorderThickness="1"/>
+            </vs:Layer>
+            <TextBlock Text="PLANNED" LineHeight="16" VerticalAlignment="Center" LineStackingStrategy="BlockLineHeight"/>
+          </StackPanel>
+        </WrapPanel>
+      </Grid>
+    </Border>
+    <vs:Layer>
+      <Border Background="{DynamicResource Vs.Brush.fdg-c.Pattern}" vs:Layer.Left="0" vs:Layer.Top="0" vs:Layer.Right="0" vs:Layer.Bottom="0"/>
+      <Border Padding="16">
+        <Viewbox ClipToBounds="False" AutomationProperties.Name="Flow diagram">
+          <Canvas Width="416" Height="88">
+            <Path Data="F1 M160,44 L250,44" Stroke="{DynamicResource Vs.Brush.Ink}" StrokeThickness="1" StrokeStartLineCap="Flat" StrokeEndLineCap="Flat" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+            <Path Data="F1 M256,44 L250,40.5 L250,47.5 Z" Fill="{DynamicResource Vs.Brush.Ink}"/>
+            <Path Data="F1 M0.5,8.5 L159.5,8.5 L159.5,79.5 L0.5,79.5 Z" Fill="{DynamicResource Vs.Brush.Panel}" Stroke="{DynamicResource Vs.Brush.LineStrong}" StrokeThickness="1" StrokeStartLineCap="Flat" StrokeEndLineCap="Flat" StrokeLineJoin="Miter" StrokeMiterLimit="4" Clip="M0,0H416V88H0Z"/>
+            <TextBlock Text="P-01 · PROVIDER" FontSize="10" Canvas.Top="17.8" FontFamily="{DynamicResource Vs.Font.Mono}" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" Canvas.Left="12"/>
+            <TextBlock Text="Name" FontSize="14" Canvas.Top="38.22" FontFamily="{DynamicResource Vs.Font.Heading}" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Ink}" Canvas.Left="12"/>
+            <TextBlock Text="Detail" FontSize="11" Canvas.Top="57.34" FontFamily="{DynamicResource Vs.Font.Body}" Foreground="{DynamicResource Vs.Brush.Soft}" Canvas.Left="12"/>
+            <Path Data="F1 M256.5,8.5 L415.5,8.5 L415.5,79.5 L256.5,79.5 Z" Fill="{DynamicResource Vs.Brush.CarmineTint}" Stroke="{DynamicResource Vs.Brush.Carmine}" StrokeThickness="1" StrokeStartLineCap="Flat" StrokeEndLineCap="Flat" StrokeLineJoin="Miter" StrokeMiterLimit="4" Clip="M0,0H416V88H0Z"/>
+            <TextBlock Text="F-01 · FABRIC" FontSize="10" Canvas.Top="17.8" FontFamily="{DynamicResource Vs.Font.Mono}" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Carmine}" Canvas.Left="268"/>
+            <TextBlock Text="Name" FontSize="14" Canvas.Top="38.22" FontFamily="{DynamicResource Vs.Font.Heading}" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Ink}" Canvas.Left="268"/>
+            <TextBlock Text="Detail" FontSize="11" Canvas.Top="57.34" FontFamily="{DynamicResource Vs.Font.Body}" Foreground="{DynamicResource Vs.Brush.Soft}" Canvas.Left="268"/>
+          </Canvas>
+        </Viewbox>
+      </Border>
+    </vs:Layer>
+  </StackPanel>
+</Border>

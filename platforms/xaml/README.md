@@ -109,7 +109,7 @@ Use the `-16` glyph at 16 px: it has the heavier 2 px stroke from the icon rules
 
 ## Controls and component snippets
 
-Every component's HTML snippet is converted to WPF and Avalonia on each build. The results sit next to the HTML as `components/<Name>/snippet.wpf.xaml` and `snippet.avalonia.axaml`. Storybook's code view has an HTML / WPF / Avalonia switch, and `components/index.json` lists both files for agents under each component's `xaml` field. `platforms/xaml/snippets.json` says which snippets converted and, for the rest, why they stay web-only.
+Every component's HTML snippet is converted to WPF and Avalonia on each build. The results sit next to the HTML as `components/<Name>/snippet.wpf.xaml` and `snippet.avalonia.axaml`. Storybook's code view has an HTML / WPF / Avalonia switch, and `components/index.json` lists both files for agents under each component's `xaml` field. `platforms/xaml/snippets.json` lists them, and would give the reason for any snippet that can't be matched.
 
 The snippets use the control styles in `Controls`:
 
@@ -118,7 +118,16 @@ The snippets use the control styles in `Controls`:
 
 Buttons that the web styles through their place in the markup (tabs, segmented toggles, icon buttons in a toolbar) get a style named after their classes and context, such as `Vs.tabs-tab` or `Classes="seg-button"`. Inline SVGs that aren't icons are drawn as paths.
 
-A snippet stays web-only when it needs something XAML can't match exactly: absolute positioning, CSS transforms, animation, gradients, backdrop filters, dotted lines, SVG text or a counter. Outer shadows are drawn on Avalonia (`BoxShadow`) and left out on WPF. Text is laid out by each framework, so line breaks and font rendering can differ by a pixel or two from the browser.
+Every snippet converts. What CSS does beyond boxes and text is drawn with what XAML has:
+
+- **Positioned parts** (badges, dots, rails, arrows, overlays) sit in a `vs:Layer` panel around their positioned ancestor, placed from its edges like CSS absolute boxes: `vs:Layer.Left="50%+21"`, `vs:Layer.Top`, `Right`, `Bottom`, `BoxWidth`, `BoxHeight`, and `ShiftX`/`ShiftY` for a translate by a share of the part's own size. `Ratio` on a layer keeps an `aspect-ratio`.
+- **Backgrounds:** gradients become gradient brushes, and small repeating patterns (dot grids, rules, checkerboards) and dashed or dotted borders become tiled drawing brushes. Each is a resource with a light and a dark version in `Colors` and `Theme`, so it follows the theme.
+- **Transforms** become `RenderTransform`; **animations** from the stylesheet's `@keyframes` become a style animation on Avalonia and a storyboard that starts on `Loaded` on WPF (opacity, transform, and a background that changes colour, drawn as a second layer that fades). Stepped animations hold each value, as `steps()` does.
+- **Drawings with text** (charts, flow diagrams, app icons) keep their labels as text, placed on the drawing's baseline.
+- **Tables** are a Grid; a box that scrolls is a `ScrollViewer`; a code block's line numbers are written out.
+- **Behaviour:** `vs:Copy.Text` on a copy button copies its code block and reads Copied for a moment; `vs:Code.Digits` makes a code input take digits and show them in its boxes. Both are in the package (`Behaviours.cs`).
+
+Outer shadows are drawn on Avalonia (`BoxShadow`) and left out on WPF. A frosted header (`backdrop-filter`) keeps its see-through background without the blur, since neither framework blurs what's behind a control. Text is laid out by each framework, so line breaks and font rendering can differ by a pixel or two from the browser.
 
 Viewport units (`vw`, `vh`) are read at a 1280 by 800 window, so text sized with `clamp()` takes its desktop size.
 

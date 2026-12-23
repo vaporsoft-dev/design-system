@@ -1,0 +1,62 @@
+<Border xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Avalonia" Background="{DynamicResource Vs.Brush.CodeBg}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="4" ClipToBounds="True">
+  <Grid RowDefinitions="Auto,*" TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.CodeInk}">
+    <Border Background="{DynamicResource Vs.Brush.CodeBar}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1" Padding="12,0,8,0" Height="38" Grid.Row="0">
+      <Grid ColumnSpacing="12" ColumnDefinitions="Auto,Auto,*,Auto,Auto">
+        <StackPanel Spacing="4" Orientation="Horizontal" VerticalAlignment="Center" Grid.Column="0">
+          <Border Background="{DynamicResource Vs.Brush.Carmine}" BorderBrush="{DynamicResource Vs.Brush.Carmine}" BorderThickness="1" Width="7" Height="7" HorizontalAlignment="Left"/>
+          <Border BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" Width="7" Height="7" HorizontalAlignment="Left"/>
+          <Border BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" Width="7" Height="7" HorizontalAlignment="Left"/>
+        </StackPanel>
+        <Border HorizontalAlignment="Left" ClipToBounds="True" VerticalAlignment="Center" Grid.Column="1">
+          <TextBlock Text="Title" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Soft}" LineHeight="16"/>
+        </Border>
+        <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="1" CornerRadius="2" Padding="8,4" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="3">
+          <TextBlock Text="JS" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource Vs.Brush.Mute}" LetterSpacing="1.2" TextWrapping="Wrap"/>
+        </Border>
+        <Button Classes="cw-btn" vs:Copy.Text="// Comment&#10;const name = &quot;value&quot;;&#10;console.log(name);" VerticalAlignment="Center" Grid.Column="4">
+          <StackPanel Spacing="8" Orientation="Horizontal" HorizontalAlignment="Left">
+            <Viewbox Width="13" Height="13" VerticalAlignment="Center">
+              <Canvas Width="14" Height="14">
+                <Path Data="F1 M4.5,4.5 L11.5,4.5 L11.5,11.5 L4.5,11.5 Z" Stroke="{DynamicResource Vs.Brush.Soft}" StrokeThickness="1.3" StrokeLineCap="Flat" StrokeJoin="Miter" StrokeMiterLimit="4"/>
+                <Path Data="F1 M9.5,2.5 L2.5,2.5 L2.5,9.5" Stroke="{DynamicResource Vs.Brush.Soft}" StrokeThickness="1.3" StrokeLineCap="Flat" StrokeJoin="Miter" StrokeMiterLimit="4"/>
+              </Canvas>
+            </Viewbox>
+            <TextBlock Text="Copy" VerticalAlignment="Center"/>
+          </StackPanel>
+        </Button>
+      </Grid>
+    </Border>
+    <Border Padding="0,16" Grid.Row="1">
+      <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+        <StackPanel TextElement.FontFamily="{DynamicResource Vs.Font.Mono}" TextElement.FontSize="13">
+          <StackPanel>
+            <Border Padding="0,0,16,0">
+              <StackPanel Orientation="Horizontal">
+                <Border Padding="0,0,15.6,0" Width="41.6" HorizontalAlignment="Left" Opacity="0.7">
+                  <TextBlock Text="1" Foreground="{DynamicResource Vs.Brush.CodeComment}" LineHeight="22.1" TextAlignment="Right" HorizontalAlignment="Stretch"/>
+                </Border>
+                <TextBlock LineHeight="22.1"><Run Text="// Comment" Foreground="{DynamicResource Vs.Brush.CodeComment}" FontStyle="Italic"/></TextBlock>
+              </StackPanel>
+            </Border>
+            <Border Padding="0,0,16,0">
+              <StackPanel Orientation="Horizontal">
+                <Border Padding="0,0,15.6,0" Width="41.6" HorizontalAlignment="Left" Opacity="0.7">
+                  <TextBlock Text="2" Foreground="{DynamicResource Vs.Brush.CodeComment}" LineHeight="22.1" TextAlignment="Right" HorizontalAlignment="Stretch"/>
+                </Border>
+                <TextBlock LineHeight="22.1"><Run Text="const" Foreground="{DynamicResource Vs.Brush.CodeKeyword}"/><Run Text=" name = "/><Run Text="&quot;value&quot;" Foreground="{DynamicResource Vs.Brush.CodeString}"/><Run Text=";"/></TextBlock>
+              </StackPanel>
+            </Border>
+            <Border Padding="0,0,16,0">
+              <StackPanel Orientation="Horizontal">
+                <Border Padding="0,0,15.6,0" Width="41.6" HorizontalAlignment="Left" Opacity="0.7">
+                  <TextBlock Text="3" Foreground="{DynamicResource Vs.Brush.CodeComment}" LineHeight="22.1" TextAlignment="Right" HorizontalAlignment="Stretch"/>
+                </Border>
+                <TextBlock LineHeight="22.1"><Run Text="console."/><Run Text="log" Foreground="{DynamicResource Vs.Brush.CodeFunc}"/><Run Text="(name);"/></TextBlock>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </StackPanel>
+      </ScrollViewer>
+    </Border>
+  </Grid>
+</Border>

@@ -14,7 +14,7 @@
     <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.2" />
   </ItemGroup>
   <ItemGroup>
-    <!-- The hand-written window chrome (VsWindowFrame) lives in the Avalonia package. -->
+    <!-- The hand-written window chrome (VsWindowFrame), the Layer panel and the behaviours live in the Avalonia package. -->
     <None Include="chrome-sample.xml" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="../../../platforms/xaml/avalonia/Vaporsoft.DesignSystem.Avalonia.csproj" />
   </ItemGroup>

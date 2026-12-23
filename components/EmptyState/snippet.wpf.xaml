@@ -1,0 +1,30 @@
+<vs:Layer xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Wpf">
+  <Border Background="{DynamicResource Vs.Brush.empty.Edge}" vs:Layer.Left="0" vs:Layer.Right="0" Height="1" vs:Layer.Top="0"/>
+  <Border Background="{DynamicResource Vs.Brush.empty.Edge2}" vs:Layer.Top="0" vs:Layer.Bottom="0" Width="1" vs:Layer.Right="0"/>
+  <Border Background="{DynamicResource Vs.Brush.empty.Edge}" vs:Layer.Left="0" vs:Layer.Right="0" Height="1" vs:Layer.Bottom="0"/>
+  <Border Background="{DynamicResource Vs.Brush.empty.Edge2}" vs:Layer.Top="0" vs:Layer.Bottom="0" Width="1" vs:Layer.Left="0"/>
+  <Border BorderThickness="1" Padding="20,24">
+    <Grid TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+      </Grid.RowDefinitions>
+      <vs:Layer Width="72" Height="72" HorizontalAlignment="Center" Grid.Row="0" Margin="0,0,0,8">
+        <Border Background="{DynamicResource Vs.Brush.CarmineTint}" vs:Layer.Left="0" vs:Layer.Top="0" vs:Layer.Right="0" vs:Layer.Bottom="0"/>
+        <Border Background="{DynamicResource Vs.Brush.es-k.Pattern}" vs:Layer.Left="0" vs:Layer.Top="0" vs:Layer.Right="0" vs:Layer.Bottom="0"/>
+        <Border>
+          <Grid>
+            <TextBlock Text="索" FontFamily="{DynamicResource Vs.Font.Kanji}" FontSize="40" FontWeight="Bold" Foreground="{DynamicResource Vs.Brush.Carmine}" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+          </Grid>
+        </Border>
+        <Border BorderBrush="{DynamicResource Vs.Brush.Carmine}" BorderThickness="1,1,0,0" Width="6" Height="6" vs:Layer.Left="4" vs:Layer.Top="4"/>
+        <Border BorderBrush="{DynamicResource Vs.Brush.Carmine}" BorderThickness="0,0,1,1" Width="6" Height="6" vs:Layer.Right="4" vs:Layer.Bottom="4"/>
+      </vs:Layer>
+      <TextBlock Text="Title" FontFamily="{DynamicResource Vs.Font.Heading}" FontWeight="SemiBold" TextWrapping="Wrap" TextAlignment="Center" Grid.Row="1" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+      <TextBlock Text="One sentence on what will appear here and how." FontSize="14" Foreground="{DynamicResource Vs.Brush.Soft}" LineHeight="22.4" TextWrapping="Wrap" TextAlignment="Center" MaxWidth="300" Width="300" HorizontalAlignment="Center" Grid.Row="2" Margin="0,0,0,8" LineStackingStrategy="BlockLineHeight"/>
+      <Button Style="{StaticResource Vs.btn.sm}" Grid.Row="3" HorizontalAlignment="Center" Content="ADD ITEM"/>
+    </Grid>
+  </Border>
+</vs:Layer>

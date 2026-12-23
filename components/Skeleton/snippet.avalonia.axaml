@@ -1,0 +1,31 @@
+<vs:Layer xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Avalonia" Width="180" Height="12" HorizontalAlignment="Left" ClipToBounds="True">
+  <Border Background="{DynamicResource Vs.Brush.Line}" CornerRadius="2"/>
+  <vs:Layer Classes="vs-anim1" vs:Layer.Left="0" vs:Layer.Right="0" vs:Layer.Top="0" vs:Layer.Bottom="0">
+    <vs:Layer.RenderTransform>
+      <TransformGroup>
+        <ScaleTransform/>
+        <RotateTransform/>
+        <TranslateTransform/>
+      </TransformGroup>
+    </vs:Layer.RenderTransform>
+    <vs:Layer.Styles>
+      <Style Selector="vs|Layer.vs-anim1">
+        <Style.Animations>
+          <Animation Duration="0:00:1.4" IterationCount="INFINITE">
+            <Animation.Easing>
+              <SplineEasing X1="0.25" Y1="0.1" X2="0.25" Y2="1"/>
+            </Animation.Easing>
+            <KeyFrame Cue="0%">
+              <Setter Property="TranslateTransform.X" Value="-180"/>
+            </KeyFrame>
+            <KeyFrame Cue="100%">
+              <Setter Property="TranslateTransform.X" Value="180"/>
+            </KeyFrame>
+          </Animation>
+        </Style.Animations>
+      </Style>
+    </vs:Layer.Styles>
+    <Border Background="{DynamicResource Vs.Brush.sk.after.Gradient}" vs:Layer.Left="0" vs:Layer.Right="0" vs:Layer.Top="0" vs:Layer.Bottom="0"/>
+    <Border/>
+  </vs:Layer>
+</vs:Layer>

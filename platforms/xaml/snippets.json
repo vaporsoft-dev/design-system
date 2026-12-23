@@ -1,23 +1,28 @@
 {
  "Accordion": {
-  "status": "web-only",
-  "reason": "The snippet .cv uses a CSS transform."
+  "status": "converted",
+  "wpf": "components/Accordion/snippet.wpf.xaml",
+  "avalonia": "components/Accordion/snippet.avalonia.axaml"
  },
  "ActivityList": {
-  "status": "web-only",
-  "reason": "The snippet <ol> places a ::before with position: absolute."
+  "status": "converted",
+  "wpf": "components/ActivityList/snippet.wpf.xaml",
+  "avalonia": "components/ActivityList/snippet.avalonia.axaml"
  },
  "AppIcons": {
-  "status": "web-only",
-  "reason": "The snippet draws SVG text."
+  "status": "converted",
+  "wpf": "components/AppIcons/snippet.wpf.xaml",
+  "avalonia": "components/AppIcons/snippet.avalonia.axaml"
  },
  "AppWindow": {
-  "status": "web-only",
-  "reason": "The snippet .vw places a ::before with position: absolute."
+  "status": "converted",
+  "wpf": "components/AppWindow/snippet.wpf.xaml",
+  "avalonia": "components/AppWindow/snippet.avalonia.axaml"
  },
  "AssetCard": {
-  "status": "web-only",
-  "reason": "The snippet .as7-id uses position: absolute."
+  "status": "converted",
+  "wpf": "components/AssetCard/snippet.wpf.xaml",
+  "avalonia": "components/AssetCard/snippet.avalonia.axaml"
  },
  "Avatar": {
   "status": "converted",
@@ -55,12 +60,14 @@
   "avalonia": "components/Callout/snippet.avalonia.axaml"
  },
  "Chart": {
-  "status": "web-only",
-  "reason": "The snippet draws SVG text."
+  "status": "converted",
+  "wpf": "components/Chart/snippet.wpf.xaml",
+  "avalonia": "components/Chart/snippet.avalonia.axaml"
  },
  "ChartKit": {
-  "status": "web-only",
-  "reason": "The snippet draws SVG text."
+  "status": "converted",
+  "wpf": "components/ChartKit/snippet.wpf.xaml",
+  "avalonia": "components/ChartKit/snippet.avalonia.axaml"
  },
  "Choice": {
   "status": "converted",
@@ -68,16 +75,19 @@
   "avalonia": "components/Choice/snippet.avalonia.axaml"
  },
  "CodeInput": {
-  "status": "web-only",
-  "reason": "The snippet <input> uses position: absolute."
+  "status": "converted",
+  "wpf": "components/CodeInput/snippet.wpf.xaml",
+  "avalonia": "components/CodeInput/snippet.avalonia.axaml"
  },
  "CodeWindow": {
-  "status": "web-only",
-  "reason": "The snippet .l fills a ::before with counter(ln)."
+  "status": "converted",
+  "wpf": "components/CodeWindow/snippet.wpf.xaml",
+  "avalonia": "components/CodeWindow/snippet.avalonia.axaml"
  },
  "ColorPicker": {
-  "status": "web-only",
-  "reason": "The snippet .cp-sq uses a background image or gradient."
+  "status": "converted",
+  "wpf": "components/ColorPicker/snippet.wpf.xaml",
+  "avalonia": "components/ColorPicker/snippet.avalonia.axaml"
  },
  "Command": {
   "status": "converted",
@@ -85,12 +95,14 @@
   "avalonia": "components/Command/snippet.avalonia.axaml"
  },
  "CommandPalette": {
-  "status": "web-only",
-  "reason": "The snippet .caret is animated."
+  "status": "converted",
+  "wpf": "components/CommandPalette/snippet.wpf.xaml",
+  "avalonia": "components/CommandPalette/snippet.avalonia.axaml"
  },
  "CompareSlider": {
-  "status": "web-only",
-  "reason": "The snippet .a uses position: absolute."
+  "status": "converted",
+  "wpf": "components/CompareSlider/snippet.wpf.xaml",
+  "avalonia": "components/CompareSlider/snippet.avalonia.axaml"
  },
  "CopyButton": {
   "status": "converted",
@@ -108,8 +120,9 @@
   "avalonia": "components/DatePicker/snippet.avalonia.axaml"
  },
  "DetailList": {
-  "status": "web-only",
-  "reason": "The snippet <dt> draws a dotted or dashed ::after."
+  "status": "converted",
+  "wpf": "components/DetailList/snippet.wpf.xaml",
+  "avalonia": "components/DetailList/snippet.avalonia.axaml"
  },
  "Dialog": {
   "status": "converted",
@@ -132,12 +145,14 @@
   "avalonia": "components/DownloadRow/snippet.avalonia.axaml"
  },
  "Drawer": {
-  "status": "web-only",
-  "reason": "The snippet .bk uses a background image or gradient."
+  "status": "converted",
+  "wpf": "components/Drawer/snippet.wpf.xaml",
+  "avalonia": "components/Drawer/snippet.avalonia.axaml"
  },
  "EmptyState": {
-  "status": "web-only",
-  "reason": "The snippet .es-k uses a background image or gradient."
+  "status": "converted",
+  "wpf": "components/EmptyState/snippet.wpf.xaml",
+  "avalonia": "components/EmptyState/snippet.avalonia.axaml"
  },
  "FeatureCard": {
   "status": "converted",
@@ -145,8 +160,9 @@
   "avalonia": "components/FeatureCard/snippet.avalonia.axaml"
  },
  "FileDrop": {
-  "status": "web-only",
-  "reason": "The snippet .sr uses position: absolute."
+  "status": "converted",
+  "wpf": "components/FileDrop/snippet.wpf.xaml",
+  "avalonia": "components/FileDrop/snippet.avalonia.axaml"
  },
  "FileIconsArchives": {
   "status": "converted",
@@ -199,8 +215,9 @@
   "avalonia": "components/FilterBar/snippet.avalonia.axaml"
  },
  "FlowDiagram": {
-  "status": "web-only",
-  "reason": "The snippet .fdg-c uses a background image or gradient."
+  "status": "converted",
+  "wpf": "components/FlowDiagram/snippet.wpf.xaml",
+  "avalonia": "components/FlowDiagram/snippet.avalonia.axaml"
  },
  "FolderIcons": {
   "status": "converted",
@@ -298,8 +315,9 @@
   "avalonia": "components/GlyphsVaporsoft/snippet.avalonia.axaml"
  },
  "Header": {
-  "status": "web-only",
-  "reason": "The snippet .hdr uses a backdrop filter."
+  "status": "converted",
+  "wpf": "components/Header/snippet.wpf.xaml",
+  "avalonia": "components/Header/snippet.avalonia.axaml"
  },
  "HoverCard": {
   "status": "converted",
@@ -347,8 +365,9 @@
   "avalonia": "components/List/snippet.avalonia.axaml"
  },
  "Loader": {
-  "status": "web-only",
-  "reason": "The snippet <i> is animated."
+  "status": "converted",
+  "wpf": "components/Loader/snippet.wpf.xaml",
+  "avalonia": "components/Loader/snippet.avalonia.axaml"
  },
  "Logo": {
   "status": "converted",
@@ -356,8 +375,9 @@
   "avalonia": "components/Logo/snippet.avalonia.axaml"
  },
  "MediaCard": {
-  "status": "web-only",
-  "reason": "The snippet .im uses a background image or gradient."
+  "status": "converted",
+  "wpf": "components/MediaCard/snippet.wpf.xaml",
+  "avalonia": "components/MediaCard/snippet.avalonia.axaml"
  },
  "Menu": {
   "status": "converted",
@@ -365,16 +385,19 @@
   "avalonia": "components/Menu/snippet.avalonia.axaml"
  },
  "Motifs": {
-  "status": "web-only",
-  "reason": "The snippet .leader has a ::after that uses a CSS transform."
+  "status": "converted",
+  "wpf": "components/Motifs/snippet.wpf.xaml",
+  "avalonia": "components/Motifs/snippet.avalonia.axaml"
  },
  "Motion": {
-  "status": "web-only",
-  "reason": "The snippet .seal is animated."
+  "status": "converted",
+  "wpf": "components/Motion/snippet.wpf.xaml",
+  "avalonia": "components/Motion/snippet.avalonia.axaml"
  },
  "MotionSets": {
-  "status": "web-only",
-  "reason": "The snippet <i> is animated."
+  "status": "converted",
+  "wpf": "components/MotionSets/snippet.wpf.xaml",
+  "avalonia": "components/MotionSets/snippet.avalonia.axaml"
  },
  "Notice": {
   "status": "converted",
@@ -382,8 +405,9 @@
   "avalonia": "components/Notice/snippet.avalonia.axaml"
  },
  "NotificationCentre": {
-  "status": "web-only",
-  "reason": "The snippet .nci places a ::after with position: absolute."
+  "status": "converted",
+  "wpf": "components/NotificationCentre/snippet.wpf.xaml",
+  "avalonia": "components/NotificationCentre/snippet.avalonia.axaml"
  },
  "NumberStepper": {
   "status": "converted",
@@ -416,16 +440,19 @@
   "avalonia": "components/PlatformBadge/snippet.avalonia.axaml"
  },
  "Popover": {
-  "status": "web-only",
-  "reason": "The snippet .pop places a ::before with position: absolute."
+  "status": "converted",
+  "wpf": "components/Popover/snippet.wpf.xaml",
+  "avalonia": "components/Popover/snippet.avalonia.axaml"
  },
  "ProductCard": {
-  "status": "web-only",
-  "reason": "The snippet .lab uses position: absolute."
+  "status": "converted",
+  "wpf": "components/ProductCard/snippet.wpf.xaml",
+  "avalonia": "components/ProductCard/snippet.avalonia.axaml"
  },
  "ProductLoom": {
-  "status": "web-only",
-  "reason": "The snippet .role uses position: absolute."
+  "status": "converted",
+  "wpf": "components/ProductLoom/snippet.wpf.xaml",
+  "avalonia": "components/ProductLoom/snippet.avalonia.axaml"
  },
  "ProductMark": {
   "status": "converted",
@@ -458,8 +485,9 @@
   "avalonia": "components/RepoBadge/snippet.avalonia.axaml"
  },
  "Scrollbar": {
-  "status": "web-only",
-  "reason": "The snippet .rail uses a background image or gradient."
+  "status": "converted",
+  "wpf": "components/Scrollbar/snippet.wpf.xaml",
+  "avalonia": "components/Scrollbar/snippet.avalonia.axaml"
  },
  "Seal": {
   "status": "converted",
@@ -492,8 +520,9 @@
   "avalonia": "components/Sidebar/snippet.avalonia.axaml"
  },
  "Skeleton": {
-  "status": "web-only",
-  "reason": "The snippet .sk places a ::after with position: absolute."
+  "status": "converted",
+  "wpf": "components/Skeleton/snippet.wpf.xaml",
+  "avalonia": "components/Skeleton/snippet.avalonia.axaml"
  },
  "Slider": {
   "status": "converted",
@@ -501,8 +530,9 @@
   "avalonia": "components/Slider/snippet.avalonia.axaml"
  },
  "SnapSection": {
-  "status": "web-only",
-  "reason": "The snippet .s-id uses position: absolute."
+  "status": "converted",
+  "wpf": "components/SnapSection/snippet.wpf.xaml",
+  "avalonia": "components/SnapSection/snippet.avalonia.axaml"
  },
  "SpecChip": {
   "status": "converted",
@@ -530,8 +560,9 @@
   "avalonia": "components/StatusIndicator/snippet.avalonia.axaml"
  },
  "Stepper": {
-  "status": "web-only",
-  "reason": "The snippet .dn places a ::after with position: absolute."
+  "status": "converted",
+  "wpf": "components/Stepper/snippet.wpf.xaml",
+  "avalonia": "components/Stepper/snippet.avalonia.axaml"
  },
  "Swatch": {
   "status": "converted",
@@ -539,8 +570,9 @@
   "avalonia": "components/Swatch/snippet.avalonia.axaml"
  },
  "Table": {
-  "status": "web-only",
-  "reason": "The snippet .dtb has no XAML mapping yet."
+  "status": "converted",
+  "wpf": "components/Table/snippet.wpf.xaml",
+  "avalonia": "components/Table/snippet.avalonia.axaml"
  },
  "TableOfContents": {
   "status": "converted",
@@ -558,12 +590,14 @@
   "avalonia": "components/Tag/snippet.avalonia.axaml"
  },
  "TagInput": {
-  "status": "web-only",
-  "reason": "The snippet <input> has no XAML mapping yet."
+  "status": "converted",
+  "wpf": "components/TagInput/snippet.wpf.xaml",
+  "avalonia": "components/TagInput/snippet.avalonia.axaml"
  },
  "Terminal": {
-  "status": "web-only",
-  "reason": "The snippet .cur is animated."
+  "status": "converted",
+  "wpf": "components/Terminal/snippet.wpf.xaml",
+  "avalonia": "components/Terminal/snippet.avalonia.axaml"
  },
  "TextArea": {
   "status": "converted",
@@ -586,8 +620,9 @@
   "avalonia": "components/TierCard/snippet.avalonia.axaml"
  },
  "Timeline": {
-  "status": "web-only",
-  "reason": "The snippet .tln places a ::before with position: absolute."
+  "status": "converted",
+  "wpf": "components/Timeline/snippet.wpf.xaml",
+  "avalonia": "components/Timeline/snippet.avalonia.axaml"
  },
  "Toast": {
   "status": "converted",
@@ -600,8 +635,9 @@
   "avalonia": "components/Toolbar/snippet.avalonia.axaml"
  },
  "Tooltip": {
-  "status": "web-only",
-  "reason": "The snippet .tip places a ::after with position: absolute."
+  "status": "converted",
+  "wpf": "components/Tooltip/snippet.wpf.xaml",
+  "avalonia": "components/Tooltip/snippet.avalonia.axaml"
  },
  "TreeView": {
   "status": "converted",
@@ -619,7 +655,8 @@
   "avalonia": "components/ViewTypes/snippet.avalonia.axaml"
  },
  "WindowChrome": {
-  "status": "web-only",
-  "reason": "The snippet .vw places a ::before with position: absolute."
+  "status": "converted",
+  "wpf": "components/WindowChrome/snippet.wpf.xaml",
+  "avalonia": "components/WindowChrome/snippet.avalonia.axaml"
  }
 }

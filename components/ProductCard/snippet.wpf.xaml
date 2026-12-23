@@ -1,0 +1,56 @@
+<vs:Layer xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Wpf">
+  <Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="4" Padding="16">
+    <Grid TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="*"/>
+        <RowDefinition Height="Auto"/>
+      </Grid.RowDefinitions>
+      <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,12">
+        <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="1" CornerRadius="6" Width="52" Height="52" HorizontalAlignment="Left" ClipToBounds="True" VerticalAlignment="Center" Margin="0,0,16,0">
+          <Viewbox>
+            <Canvas Width="64" Height="64">
+              <Path Data="F1 M0,0 L64,0 L64,64 L0,64 Z" Fill="{DynamicResource Vs.Brush.Well}"/>
+            </Canvas>
+          </Viewbox>
+        </Border>
+        <StackPanel VerticalAlignment="Center">
+          <TextBlock LineHeight="25.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"><Run Text="LIBRARY" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Carmine}"/></TextBlock>
+          <TextBlock Text="Name" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap"/>
+        </StackPanel>
+      </StackPanel>
+      <TextBlock Text="Description text." FontSize="14" Foreground="{DynamicResource Vs.Brush.Soft}" LineHeight="21" TextWrapping="Wrap" Grid.Row="1" Margin="0,0,0,12" LineStackingStrategy="BlockLineHeight"/>
+      <Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="2" ClipToBounds="True" Grid.Row="2">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+          </Grid.ColumnDefinitions>
+          <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,1,0" Padding="12,8" Grid.Column="0">
+            <StackPanel>
+              <TextBlock Text="LICENSE" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" TextWrapping="Wrap" Margin="0,0,0,2"/>
+              <TextBlock Text="MIT" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" FontWeight="Medium" LineHeight="14.4" VerticalAlignment="Center" LineStackingStrategy="BlockLineHeight"/>
+            </StackPanel>
+          </Border>
+          <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,1,0" Padding="12,8" Grid.Column="1">
+            <StackPanel>
+              <TextBlock Text="VERSION" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" TextWrapping="Wrap" Margin="0,0,0,2"/>
+              <TextBlock Text="v1.0.0" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" FontWeight="Medium" LineHeight="14.4" VerticalAlignment="Center" LineStackingStrategy="BlockLineHeight"/>
+            </StackPanel>
+          </Border>
+          <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,1,0" Padding="12,8" Grid.Column="2">
+            <StackPanel>
+              <TextBlock Text="SOURCE" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" TextWrapping="Wrap" Margin="0,0,0,2"/>
+              <TextBlock Text="Public" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" FontWeight="Medium" LineHeight="14.4" VerticalAlignment="Center" LineStackingStrategy="BlockLineHeight"/>
+            </StackPanel>
+          </Border>
+        </Grid>
+      </Border>
+    </Grid>
+  </Border>
+  <TextBlock Text="U-01" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="12" TextWrapping="Wrap" vs:Layer.Right="17" vs:Layer.Top="15" LineStackingStrategy="BlockLineHeight"/>
+  <Border Opacity="0" vs:Layer.Right="17" vs:Layer.Top="45">
+    <TextBlock Text="Open →" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Carmine}" LineHeight="19.2" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+  </Border>
+</vs:Layer>

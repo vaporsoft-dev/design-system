@@ -1,0 +1,13 @@
+<vs:Layer xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Wpf" Width="260" HorizontalAlignment="Left">
+  <Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="2" Padding="16">
+    <Grid TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="14" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Soft}">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+      </Grid.RowDefinitions>
+      <TextBlock Text="Title" FontFamily="{DynamicResource Vs.Font.Heading}" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Ink}" LineHeight="22.4" TextWrapping="Wrap" Grid.Row="0" Margin="0,0,0,8" LineStackingStrategy="BlockLineHeight"/>
+      <TextBlock Text="Description text." LineHeight="22.4" TextWrapping="Wrap" Grid.Row="1" LineStackingStrategy="BlockLineHeight"/>
+    </Grid>
+  </Border>
+  <Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1,1,0,0" Width="10" Height="10" RenderTransform="0.7071,0.7071,-0.7071,0.7071,0,0" RenderTransformOrigin="0.5,0.5" vs:Layer.Left="25" vs:Layer.Top="-5"/>
+</vs:Layer>

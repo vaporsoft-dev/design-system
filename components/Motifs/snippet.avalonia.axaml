@@ -1,0 +1,8 @@
+<Grid xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Avalonia" ColumnSpacing="8" ColumnDefinitions="Auto,*,Auto" TextElement.FontFamily="{DynamicResource Vs.Font.Mono}" TextElement.FontSize="11" TextElement.FontWeight="Medium" TextElement.Foreground="{DynamicResource Vs.Brush.Mute}">
+  <TextBlock Text="Label" LineHeight="17.6" TextWrapping="Wrap" Grid.Column="0"/>
+  <vs:Layer RenderTransform="translate(0px,-3px)" Grid.Column="1">
+    <Border Background="{DynamicResource Vs.Brush.dt.after.Edge}" vs:Layer.Left="0" vs:Layer.Right="0" Height="1" vs:Layer.Bottom="0"/>
+    <Border BorderThickness="0,0,0,1"/>
+  </vs:Layer>
+  <TextBlock Text="Value" Foreground="{DynamicResource Vs.Brush.Ink}" LineHeight="17.6" TextWrapping="Wrap" HorizontalAlignment="Left" Grid.Column="2"/>
+</Grid>

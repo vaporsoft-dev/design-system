@@ -1,0 +1,43 @@
+<Border Classes="vs-anim1" Background="{DynamicResource Vs.Brush.seal.Background}" BorderBrush="{DynamicResource Vs.Brush.Carmine}" BorderThickness="2" CornerRadius="2" Width="40" Height="40" HorizontalAlignment="Left">
+  <Border.RenderTransform>
+    <TransformGroup>
+      <ScaleTransform/>
+      <RotateTransform/>
+      <TranslateTransform/>
+    </TransformGroup>
+  </Border.RenderTransform>
+  <Border.Styles>
+    <Style Selector="Border.vs-anim1">
+      <Style.Animations>
+        <Animation Duration="0:00:0.36" FillMode="Both">
+          <Animation.Easing>
+            <SplineEasing X1="0.2" Y1="0.8" X2="0.2" Y2="1"/>
+          </Animation.Easing>
+          <KeyFrame Cue="0%">
+            <Setter Property="Opacity" Value="0"/>
+            <Setter Property="ScaleTransform.ScaleX" Value="1.7"/>
+            <Setter Property="ScaleTransform.ScaleY" Value="1.7"/>
+            <Setter Property="RotateTransform.Angle" Value="-16"/>
+          </KeyFrame>
+          <KeyFrame Cue="55%">
+            <Setter Property="Opacity" Value="1"/>
+            <Setter Property="ScaleTransform.ScaleX" Value="0.92"/>
+            <Setter Property="ScaleTransform.ScaleY" Value="0.92"/>
+            <Setter Property="RotateTransform.Angle" Value="-3"/>
+          </KeyFrame>
+          <KeyFrame Cue="100%">
+            <Setter Property="Opacity" Value="1"/>
+            <Setter Property="ScaleTransform.ScaleX" Value="1"/>
+            <Setter Property="ScaleTransform.ScaleY" Value="1"/>
+            <Setter Property="RotateTransform.Angle" Value="-4"/>
+          </KeyFrame>
+        </Animation>
+      </Style.Animations>
+    </Style>
+  </Border.Styles>
+  <Border BorderBrush="{DynamicResource Vs.Brush.Bg}" BorderThickness="2">
+    <Border BorderBrush="{DynamicResource Vs.Brush.Carmine}" BorderThickness="1">
+      <TextBlock Text="済" FontFamily="{DynamicResource Vs.Font.Kanji}" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource Vs.Brush.Carmine}" TextWrapping="Wrap" VerticalAlignment="Center" TextAlignment="Center" HorizontalAlignment="Center"/>
+    </Border>
+  </Border>
+</Border>

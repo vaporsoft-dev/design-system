@@ -18,6 +18,7 @@ import { parseSvg, flatten, toXamlPath, fmt } from './svg.mjs';
 import { textLayout } from './text.mjs';
 import { buildControls } from './build-controls.mjs';
 import { derivedBrushes } from './resources.mjs';
+import { brushXaml } from './paint.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.resolve(here, '../..');
@@ -119,7 +120,7 @@ const dictionary = (fw, what, body) => `${header(fw, what)}<ResourceDictionary $
 const colorTokens = tokens.color.tokens;
 const scrim = { light: 0.48, dark: 0.64 }; // .scrim in css/src/00-base.css
 
-function colorEntries(theme, indent) {
+function colorEntries(theme, indent, fw) {
   const lines = [];
   for (const t of colorTokens) {
     const k = pascal(t.name);
@@ -132,16 +133,19 @@ function colorEntries(theme, indent) {
   lines.push(`<SolidColorBrush x:Key="Vs.Brush.Scrim" Color="${argb(overlay, scrim[theme])}"/>`);
   const derived = derivedBrushes();
   if (derived.length) lines.push('<!-- Colours the components mix from the tokens (color-mix, brightness) -->');
-  for (const [key, v] of derived) lines.push(`<SolidColorBrush x:Key="${key}" Color="${v[theme]}"/>`);
+  // Gradients and patterns (snippet backgrounds, dashed edges) only where the snippets are: WPF and Avalonia.
+  for (const [key, v] of derived) { const x = brushXaml(key, v[theme], fw); if (x) lines.push(...x.split("\n")); }
   return lines.map((l) => indent + l).join('\n') + '\n';
 }
+
+const fwName = (fw) => Object.keys(FRAMEWORKS).find((k) => FRAMEWORKS[k] === fw);
 
 // WinUI 3 falls back to "Default" for the dark theme and high contrast;
 // Avalonia names its variants Light and Dark.
 function themeDictionaries(fw) {
   const darkKey = fw === FRAMEWORKS.winui ? 'Default' : 'Dark';
   const block = (theme, key) =>
-    `    <ResourceDictionary x:Key="${key}">\n${colorEntries(theme, '      ')}    </ResourceDictionary>\n`;
+    `    <ResourceDictionary x:Key="${key}">\n${colorEntries(theme, '      ', fwName(fw))}    </ResourceDictionary>\n`;
   return (
     `  <ResourceDictionary.ThemeDictionaries>\n` +
     block('light', 'Light') +
@@ -351,8 +355,8 @@ const written = controls.files.map(([rel, text]) => write(path.relative(OUT, pat
 for (const [name, fw] of Object.entries(FRAMEWORKS)) {
   const f = (base) => `${name}/Vaporsoft.${base}.${fw.ext}`;
   if (fw.swap) {
-    written.push(write(f('Colors.Light'), dictionary(fw, 'light colours', colorEntries('light', '  '))));
-    written.push(write(f('Colors.Dark'), dictionary(fw, 'dark colours', colorEntries('dark', '  '))));
+    written.push(write(f('Colors.Light'), dictionary(fw, 'light colours', colorEntries('light', '  ', name))));
+    written.push(write(f('Colors.Dark'), dictionary(fw, 'dark colours', colorEntries('dark', '  ', name))));
   }
   if (fw.themeDictionaries) written.push(write(f('Theme'), dictionary(fw, 'colours for both themes, following the app theme', themeDictionaries(fw))));
   written.push(write(f('Tokens'), dictionary(fw, 'type, spacing, radius and shadow tokens', tokenEntries(fw))));

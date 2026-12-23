@@ -1,0 +1,24 @@
+<Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="1" Padding="16,12" MaxWidth="380" Width="380" HorizontalAlignment="Left">
+  <StackPanel TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
+    <TextBlock LineHeight="25.6" TextWrapping="Wrap"><Run Text="TITLE" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LetterSpacing="1.2"/></TextBlock>
+    <Viewbox ClipToBounds="False" AutomationProperties.Name="Line chart">
+      <Canvas Width="340" Height="110">
+        <Path Data="F1 M0,100 L340,100" Stroke="{DynamicResource Vs.Brush.Line}" StrokeThickness="1" StrokeLineCap="Flat" StrokeJoin="Miter" StrokeMiterLimit="4" Clip="M0,0H340V110H0Z"/>
+        <Path Data="F1 M10,82 L46,70 L82,74 L118,56 L154,62 L190,44 L226,48 L262,30 L298,36 L334,18" Stroke="{DynamicResource Vs.Brush.Carmine}" StrokeThickness="2" StrokeLineCap="Flat" StrokeJoin="Miter" StrokeMiterLimit="4"/>
+        <Path Data="F1 M10,81.2 L46,74 L82,76.4 L118,65.6 L154,69.2 L190,58.4 L226,60.8 L262,50 L298,53.6 L334,42.8" Stroke="{DynamicResource Vs.Brush.Info}" StrokeThickness="2" StrokeLineCap="Flat" StrokeJoin="Miter" StrokeMiterLimit="4"/>
+        <TextBlock Text="JAN" FontSize="10" Canvas.Top="99.8" FontFamily="{DynamicResource Vs.Font.Mono}" Foreground="{DynamicResource Vs.Brush.Mute}" Canvas.Left="0"/>
+        <TextBlock Text="OCT" FontSize="10" Canvas.Top="99.8" FontFamily="{DynamicResource Vs.Font.Mono}" Foreground="{DynamicResource Vs.Brush.Mute}" Canvas.Left="310"/>
+      </Canvas>
+    </Viewbox>
+    <WrapPanel ItemSpacing="16" LineSpacing="16" Orientation="Horizontal" TextElement.FontFamily="{DynamicResource Vs.Font.Mono}" TextElement.FontSize="11" TextElement.Foreground="{DynamicResource Vs.Brush.Soft}" Margin="0,8,0,0">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+        <Border Background="{DynamicResource Vs.Brush.Carmine}" Width="10" Height="3" HorizontalAlignment="Left" Margin="0,0,8,0"/>
+        <TextBlock Text="Series" LineHeight="17.6" TextWrapping="Wrap"/>
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+        <Border Background="{DynamicResource Vs.Brush.Info}" Width="10" Height="3" HorizontalAlignment="Left" Margin="0,0,8,0"/>
+        <TextBlock Text="Series" LineHeight="17.6" TextWrapping="Wrap"/>
+      </StackPanel>
+    </WrapPanel>
+  </StackPanel>
+</Border>

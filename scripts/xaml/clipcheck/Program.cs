@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Shapes;
 using Avalonia.Headless;
 using Avalonia.Markup.Xaml;
@@ -121,6 +122,8 @@ static class P
         foreach (var v in root.GetSelfAndVisualDescendants())
         {
             if (!v.IsEffectivelyVisible || v.Bounds.Width <= 0 && v.Bounds.Height <= 0) continue;
+            // A part that an animation moves (a shimmer sweeping across) is cut by its box on purpose.
+            if (v.GetSelfAndVisualAncestors().Any(a => a is StyledElement se && se.Classes.Any(c => c.StartsWith("vs-anim")) && a is Visual av && av.RenderTransform is TransformGroup)) continue;
             Rect? paint = null;
             string what = null;
             if (v is TextBlock tb && !string.IsNullOrEmpty(tb.Text))
@@ -154,7 +157,16 @@ static class P
                 var c = ToWin(a, new Rect(a.Bounds.Size));
                 if (p.Right <= c.Left || p.Left >= c.Right || p.Bottom <= c.Top || p.Top >= c.Bottom) break; // hidden on purpose
                 var tol = what == "box" ? 1.0 : 0.5;
-                var cut = new[] { ("left", c.Left - p.Left), ("right", p.Right - c.Right), ("top", c.Top - p.Top), ("bottom", p.Bottom - c.Bottom) }.OrderByDescending(x => x.Item2).First();
+                var cuts = new[] { ("left", c.Left - p.Left), ("right", p.Right - c.Right), ("top", c.Top - p.Top), ("bottom", p.Bottom - c.Bottom) };
+                // A scroll box clips only along axes that have nothing to scroll: past the edge is where scrolling reaches.
+                if (a is ScrollContentPresenter sp)
+                {
+                    var scrollsX = sp.Extent.Width > sp.Viewport.Width + 0.5;
+                    var scrollsY = sp.Extent.Height > sp.Viewport.Height + 0.5;
+                    cuts = cuts.Where(x => !(scrollsX && (x.Item1 == "left" || x.Item1 == "right")) && !(scrollsY && (x.Item1 == "top" || x.Item1 == "bottom"))).ToArray();
+                    if (cuts.Length == 0) continue;
+                }
+                var cut = cuts.OrderByDescending(x => x.Item2).First();
                 if (cut.Item2 > tol) { found.Add($"{name}: {what} {Describe(v)} cut {cut.Item1} {cut.Item2:0.#} px by {Describe(a)}"); break; }
                 p = p.Intersect(c);
             }

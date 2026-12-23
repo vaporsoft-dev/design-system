@@ -419,6 +419,19 @@ function buttonNode(n, path, conv) {
   if (only?.text && only.runs.length === 1 && !Object.keys(only.runs[0].a).length) node.content = only.runs[0].text;
   else if (only) node.c = [only.node ?? { t: 'TextBlock', a: {}, runs: only.runs }];
   else if (items.length) node.c = [conv.panel(styleOf(path), items)];
+  // Content that spreads across the button (a label and a chevron pushed to the end) fills it.
+  if (node.c[0]?.t === 'Grid' && node.c[0].tracks?.cols?.includes('*')) node.a.HorizontalContentAlignment = 'Stretch';
+  if (items.some((it) => it.node?.placed || it.node?.pending)) throw new WebOnly('places boxes inside a button');
+  // A copy button copies its code block, as js/vaporsoft.js does on the web.
+  const copies = cls.some((k) => ['copy', 'cw-btn', 'dc-copy', 'mk-copy'].includes(k)) && (!cls.includes('cw-btn') || /copy/i.test(n.attrs['aria-label'] || textOf(n)));
+  const block = copies && [...path].reverse().find((e) => e.node && (e.cls || []).some((k) => ['cw', 'dc-code', 'cmd', 'ex'].includes(k)));
+  if (block) {
+    const code = (function find(x) { for (const c of elements(x)) { if (c.tag === 'pre' || c.tag === 'code') return c; const hit = find(c); if (hit) return hit; } return null; })(block.node);
+    // One line per .l line; the prompt ($) is never copied.
+    const text = (x) => (x.tag === '#text' ? x.text : classes(x).includes('p') && block.cls.includes('cmd') ? '' : (x.children || []).map(text).join('') + (classes(x).includes('l') ? '\n' : ''));
+    const txt = code ? text(code).trim() : '';
+    if (txt) node.a['vs:Copy.Text'] = txt;
+  }
   // A block-level button (a select's face) fills its line, as on the web.
   if ((!/^inline/.test(cs.display || 'inline') && px(cs.width) == null) || cs.width === '100%') node.a.HorizontalAlignment = 'Stretch';
   conv.uses.add(styleKey(style));
@@ -446,7 +459,7 @@ export function matchControl(n, path, conv) {
   if (['cbx', 'rdo', 'swi'].some((k) => cls.includes(k)) && ['switch', 'checkbox', 'radio'].includes(n.attrs.role)) {
     return conv ? choiceNode(n, path, conv) : true;
   }
-  if (cls.includes('iw') && !cls.includes('sel') && !cls.includes('tags') && elements(n).some((c) => c.tag === 'input' || c.tag === 'textarea')) {
+  if (cls.includes('iw') && !cls.includes('sel') && elements(n).some((c) => c.tag === 'input' || c.tag === 'textarea')) {
     return conv ? fieldNode(n, path, conv) : true;
   }
   return conv ? null : false;
@@ -864,10 +877,12 @@ function fieldNode(n, path, conv) {
   const side = (list, av, wpf) => {
     const els = list.filter((c) => c.tag !== '#text');
     if (!els.length) return;
-    if (els.length > 1) throw new WebOnly('a text field holds more than one item on one side');
     const entry = { tag: n.tag, cls: classes(n), attrs: n.attrs };
-    const x = conv.node(els[0], [...path.slice(0, -1), entry], {});
-    if (!x) return;
+    // Several items on one side (the chips of a tag field) sit in a row, spaced by the well's gap.
+    const parts = els.map((el, i) => conv.node(el, [...path.slice(0, -1), entry], {}, false, { index: i, count: els.length })).filter(Boolean);
+    if (!parts.length) return;
+    const wellGap = px(computed([...PAGE_PATH, ...path]).gap) ?? 8;
+    const x = parts.length === 1 ? parts[0] : { t: 'StackPanel', a: { Orientation: 'Horizontal' }, gap: { Horizontal: wellGap }, c: parts.map((p) => ({ ...p, a: { ...p.a, VerticalAlignment: 'Center' } })) };
     // The browser spaces these with their own margins and the well's padding.
     const cs = computed([...PAGE_PATH, ...path, { tag: els[0].tag, cls: classes(els[0]), attrs: els[0].attrs }]);
     const ml = px(cs['margin-left']) ?? 0, mr = px(cs['margin-right']) ?? 0;

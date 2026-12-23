@@ -1,0 +1,7 @@
+<Viewbox Width="64" Height="64" ClipToBounds="False" AutomationProperties.Name="Vaporsoft app">
+  <Canvas Width="64" Height="64">
+    <Path Data="F1 M17.5,6 L46.5,6 A11.5,11.5 0 0 1 58,17.5 L58,46.5 A11.5,11.5 0 0 1 46.5,58 L17.5,58 A11.5,11.5 0 0 1 6,46.5 L6,17.5 A11.5,11.5 0 0 1 17.5,6 Z" Fill="{DynamicResource Vs.Brush.ap9.Fill}"/>
+    <TextBlock Text="仮想" FontSize="16" Canvas.Top="22.7" FontFamily="{DynamicResource Vs.Font.Body}" Foreground="{DynamicResource Vs.Brush.BrandPaper}" Canvas.Left="-1968" Width="4000" TextAlignment="Center"/>
+    <Path Data="F1 M48.1,48.1 L52.8,48.1 L52.8,52.8 L48.1,52.8 Z" Fill="{DynamicResource Vs.Brush.Carmine400}"/>
+  </Canvas>
+</Viewbox>

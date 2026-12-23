@@ -1,0 +1,35 @@
+<vs:Layer xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Avalonia" Width="560" Height="315" MaxWidth="560" HorizontalAlignment="Left" ClipToBounds="True">
+  <Border BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1"/>
+  <vs:Layer vs:Layer.Left="1" vs:Layer.Right="1" vs:Layer.Top="1" vs:Layer.Bottom="1">
+    <Border Background="{DynamicResource Vs.Brush.a.Gradient}" vs:Layer.Left="0" vs:Layer.Right="0" vs:Layer.Top="0" vs:Layer.Bottom="0"/>
+    <Border Background="{DynamicResource Vs.Brush.a.Gradient2}" vs:Layer.BoxWidth="30%" vs:Layer.Left="26%" vs:Layer.ShiftX="-26%" vs:Layer.BoxHeight="54%" vs:Layer.Top="50%" vs:Layer.ShiftY="-50%"/>
+    <Border/>
+  </vs:Layer>
+  <vs:Layer vs:Layer.Left="1" vs:Layer.Right="1" vs:Layer.Top="1" vs:Layer.Bottom="1">
+    <vs:Layer.OpacityMask>
+      <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%">
+        <GradientStop Color="#00000000" Offset="0"/>
+        <GradientStop Color="#00000000" Offset="0.52"/>
+        <GradientStop Color="#FF000000" Offset="0.52"/>
+        <GradientStop Color="#FF000000" Offset="1"/>
+      </LinearGradientBrush>
+    </vs:Layer.OpacityMask>
+    <Border Background="{DynamicResource Vs.Brush.b.Pattern}" vs:Layer.Left="0" vs:Layer.Top="0" vs:Layer.Right="0" vs:Layer.Bottom="0"/>
+    <Border Background="{DynamicResource Vs.Brush.b.Layer}" vs:Layer.BoxWidth="18%" vs:Layer.Left="76%" vs:Layer.ShiftX="-76%" vs:Layer.BoxHeight="32%" vs:Layer.Top="50%" vs:Layer.ShiftY="-50%"/>
+    <Border/>
+  </vs:Layer>
+  <vs:Layer Width="2" vs:Layer.Left="52%" vs:Layer.Top="1" vs:Layer.Bottom="1">
+    <Border Background="{DynamicResource Vs.Brush.Carmine}"/>
+    <vs:Layer Width="16" Height="32" vs:Layer.Left="50%-8" vs:Layer.Top="50%-16">
+      <Border Background="{DynamicResource Vs.Brush.Panel}" vs:Layer.Left="1" vs:Layer.Top="1" vs:Layer.Right="1" vs:Layer.Bottom="1"/>
+      <Border Background="{DynamicResource Vs.Brush.b.Layer}" Width="2" vs:Layer.Left="50%+1" vs:Layer.ShiftX="-50%" Height="12" vs:Layer.Top="50%+1" vs:Layer.ShiftY="-50%"/>
+      <Border BorderBrush="{DynamicResource Vs.Brush.Carmine}" BorderThickness="1" CornerRadius="2"/>
+    </vs:Layer>
+  </vs:Layer>
+  <Border Background="{DynamicResource Vs.Brush.Panel}" Padding="8,4" vs:Layer.Left="9" vs:Layer.Bottom="9">
+    <TextBlock Text="BEFORE" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" LetterSpacing="1" LineHeight="16" TextWrapping="Wrap"/>
+  </Border>
+  <Border Background="{DynamicResource Vs.Brush.Panel}" Padding="8,4" vs:Layer.Right="9" vs:Layer.Bottom="9">
+    <TextBlock Text="AFTER" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" LetterSpacing="1" LineHeight="16" TextWrapping="Wrap"/>
+  </Border>
+</vs:Layer>

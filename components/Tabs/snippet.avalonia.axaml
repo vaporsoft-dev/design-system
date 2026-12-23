@@ -1,7 +1,9 @@
 <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1">
-  <StackPanel Spacing="2" Orientation="Horizontal">
-    <RadioButton Classes="tabs-tab" IsChecked="True" VerticalAlignment="Stretch" Content="Overview"/>
-    <RadioButton Classes="tabs-tab" VerticalAlignment="Stretch" Content="Details"/>
-    <RadioButton Classes="tabs-tab" VerticalAlignment="Stretch" Content="Settings"/>
-  </StackPanel>
+  <ScrollViewer HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled">
+    <StackPanel Spacing="2" Orientation="Horizontal">
+      <RadioButton Classes="tabs-tab" IsChecked="True" VerticalAlignment="Stretch" Content="Overview"/>
+      <RadioButton Classes="tabs-tab" VerticalAlignment="Stretch" Content="Details"/>
+      <RadioButton Classes="tabs-tab" VerticalAlignment="Stretch" Content="Settings"/>
+    </StackPanel>
+  </ScrollViewer>
 </Border>

@@ -1,0 +1,80 @@
+<StackPanel xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Avalonia">
+  <Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="2" HorizontalAlignment="Center">
+    <ScrollViewer HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
+        <RadioButton Classes="famt-tab" IsChecked="True" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+          <StackPanel Spacing="8" Orientation="Horizontal">
+            <TextBlock Text="LIBRARIES" LineHeight="19.2" VerticalAlignment="Center"/>
+            <Border HorizontalAlignment="Left" Opacity="0.7" VerticalAlignment="Center">
+              <TextBlock Text="2" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Bg}" LetterSpacing="1" LineHeight="16"/>
+            </Border>
+          </StackPanel>
+        </RadioButton>
+        <RadioButton Classes="famt-tab" BorderThickness="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+          <StackPanel Spacing="8" Orientation="Horizontal">
+            <TextBlock Text="APPS" LineHeight="19.2" VerticalAlignment="Center"/>
+            <TextBlock Text="1" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LetterSpacing="1" LineHeight="16" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+          </StackPanel>
+        </RadioButton>
+      </StackPanel>
+    </ScrollViewer>
+  </Border>
+  <Grid RowDefinitions="Auto,Auto,Auto" TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
+    <Grid Grid.Row="0">
+      <vs:Layer>
+        <Border Background="{DynamicResource Vs.Brush.empty.Edge}" vs:Layer.Left="0" vs:Layer.Right="0" Height="1" vs:Layer.Top="0"/>
+        <Border Background="{DynamicResource Vs.Brush.empty.Edge2}" vs:Layer.Top="0" vs:Layer.Bottom="0" Width="1" vs:Layer.Right="0"/>
+        <Border Background="{DynamicResource Vs.Brush.empty.Edge}" vs:Layer.Left="0" vs:Layer.Right="0" Height="1" vs:Layer.Bottom="0"/>
+        <Border Background="{DynamicResource Vs.Brush.empty.Edge2}" vs:Layer.Top="0" vs:Layer.Bottom="0" Width="1" vs:Layer.Left="0"/>
+        <Border BorderThickness="1" CornerRadius="4" Padding="16">
+          <Grid RowSpacing="12" RowDefinitions="Auto,*">
+            <StackPanel Spacing="16" Orientation="Horizontal" Grid.Row="0">
+              <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="1" CornerRadius="6" Width="52" Height="52" HorizontalAlignment="Left" ClipToBounds="True" VerticalAlignment="Center">
+                <Viewbox>
+                  <Canvas Width="64" Height="64">
+                    <Path Data="F1 M0,0 L64,0 L64,64 L0,64 Z" Fill="{DynamicResource Vs.Brush.Well}"/>
+                  </Canvas>
+                </Viewbox>
+              </Border>
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock LineHeight="25.6" TextWrapping="Wrap"><Run Text="TOOL" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Carmine}" LetterSpacing="0.66"/></TextBlock>
+                <TextBlock Text="Name" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="20" FontWeight="SemiBold" LetterSpacing="-0.3" TextWrapping="Wrap"/>
+              </StackPanel>
+            </StackPanel>
+            <TextBlock Text="Description text." FontSize="14" Foreground="{DynamicResource Vs.Brush.Soft}" LineHeight="21" TextWrapping="Wrap" Grid.Row="1"/>
+          </Grid>
+        </Border>
+        <Border BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="2" Padding="8,4" vs:Layer.Right="17" vs:Layer.Top="15">
+          <TextBlock Text="SURFACE" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource Vs.Brush.Mute}" LetterSpacing="1.4" LineHeight="16" TextWrapping="Wrap"/>
+        </Border>
+      </vs:Layer>
+    </Grid>
+    <vs:Layer Height="28" Grid.Row="1">
+      <Border/>
+      <Border Background="{DynamicResource Vs.Brush.Carmine}" Width="1" vs:Layer.Left="50%" vs:Layer.Top="0" vs:Layer.Bottom="0"/>
+    </vs:Layer>
+    <vs:Layer Grid.Row="2">
+      <Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="4" Padding="16">
+        <Grid RowSpacing="12" RowDefinitions="Auto,*">
+          <StackPanel Spacing="16" Orientation="Horizontal" Grid.Row="0">
+            <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="1" CornerRadius="6" Width="52" Height="52" HorizontalAlignment="Left" ClipToBounds="True" VerticalAlignment="Center">
+              <Viewbox>
+                <Canvas Width="64" Height="64">
+                  <Path Data="F1 M0,0 L64,0 L64,64 L0,64 Z" Fill="{DynamicResource Vs.Brush.Well}"/>
+                </Canvas>
+              </Viewbox>
+            </Border>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock LineHeight="25.6" TextWrapping="Wrap"><Run Text="LIBRARY" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Carmine}" LetterSpacing="0.66"/></TextBlock>
+              <TextBlock Text="Name" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="20" FontWeight="SemiBold" LetterSpacing="-0.3" TextWrapping="Wrap"/>
+            </StackPanel>
+          </StackPanel>
+          <TextBlock Text="Description text." FontSize="14" Foreground="{DynamicResource Vs.Brush.Soft}" LineHeight="21" TextWrapping="Wrap" Grid.Row="1"/>
+        </Grid>
+      </Border>
+      <Border BorderBrush="{DynamicResource Vs.Brush.Carmine}" BorderThickness="1" CornerRadius="2" Padding="8,4" vs:Layer.Right="17" vs:Layer.Top="15">
+        <TextBlock Text="FABRIC" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource Vs.Brush.Carmine}" LetterSpacing="1.4" LineHeight="16" TextWrapping="Wrap"/>
+      </Border>
+    </vs:Layer>
+  </Grid>
+</StackPanel>

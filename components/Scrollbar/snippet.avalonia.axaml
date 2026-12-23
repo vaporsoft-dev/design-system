@@ -1,0 +1,52 @@
+<Border xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Avalonia" Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" Height="152" ClipToBounds="True">
+  <Grid ColumnDefinitions="*,10" TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
+    <Border ClipToBounds="True" Grid.Column="0">
+      <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Hidden">
+        <StackPanel>
+          <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1" Padding="12,0" Height="28">
+            <Grid ColumnDefinitions="Auto,*,Auto" TextElement.FontSize="13">
+              <TextBlock Text="Row 1" LineHeight="20.8" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="0"/>
+              <TextBlock Text="Value" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="17.6" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="2"/>
+            </Grid>
+          </Border>
+          <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1" Padding="12,0" Height="28">
+            <Grid ColumnDefinitions="Auto,*,Auto" TextElement.FontSize="13">
+              <TextBlock Text="Row 2" LineHeight="20.8" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="0"/>
+              <TextBlock Text="Value" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="17.6" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="2"/>
+            </Grid>
+          </Border>
+          <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1" Padding="12,0" Height="28">
+            <Grid ColumnDefinitions="Auto,*,Auto" TextElement.FontSize="13">
+              <TextBlock Text="Row 3" LineHeight="20.8" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="0"/>
+              <TextBlock Text="Value" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="17.6" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="2"/>
+            </Grid>
+          </Border>
+          <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1" Padding="12,0" Height="28">
+            <Grid ColumnDefinitions="Auto,*,Auto" TextElement.FontSize="13">
+              <TextBlock Text="Row 4" LineHeight="20.8" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="0"/>
+              <TextBlock Text="Value" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="17.6" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="2"/>
+            </Grid>
+          </Border>
+          <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1" Padding="12,0" Height="28">
+            <Grid ColumnDefinitions="Auto,*,Auto" TextElement.FontSize="13">
+              <TextBlock Text="Row 5" LineHeight="20.8" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="0"/>
+              <TextBlock Text="Value" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="17.6" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="2"/>
+            </Grid>
+          </Border>
+          <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1" Padding="12,0" Height="28">
+            <Grid ColumnDefinitions="Auto,*,Auto" TextElement.FontSize="13">
+              <TextBlock Text="Row 6" LineHeight="20.8" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="0"/>
+              <TextBlock Text="Value" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="17.6" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="2"/>
+            </Grid>
+          </Border>
+        </StackPanel>
+      </ScrollViewer>
+    </Border>
+    <vs:Layer Grid.Column="1">
+      <Border Background="{DynamicResource Vs.Brush.Well}" vs:Layer.Left="1" vs:Layer.Top="0" vs:Layer.Right="0" vs:Layer.Bottom="0"/>
+      <Border Background="{DynamicResource Vs.Brush.rail.Pattern}" vs:Layer.Left="1" vs:Layer.Top="0" vs:Layer.Right="0" vs:Layer.Bottom="0"/>
+      <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="1,0,0,0"/>
+      <Border Background="{DynamicResource Vs.Brush.LineStrong}" vs:Layer.Left="2" vs:Layer.Right="1" vs:Layer.Top="0" vs:Layer.BoxHeight="40%"/>
+    </vs:Layer>
+  </Grid>
+</Border>

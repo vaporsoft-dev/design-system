@@ -1,0 +1,46 @@
+<vs:Layer xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Avalonia">
+  <Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="4" Padding="16">
+    <Grid RowSpacing="12" RowDefinitions="Auto,*,Auto" TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
+      <StackPanel Spacing="16" Orientation="Horizontal" Grid.Row="0">
+        <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="1" CornerRadius="6" Width="52" Height="52" HorizontalAlignment="Left" ClipToBounds="True" VerticalAlignment="Center">
+          <Viewbox>
+            <Canvas Width="64" Height="64">
+              <Path Data="F1 M0,0 L64,0 L64,64 L0,64 Z" Fill="{DynamicResource Vs.Brush.Well}"/>
+            </Canvas>
+          </Viewbox>
+        </Border>
+        <StackPanel VerticalAlignment="Center">
+          <TextBlock LineHeight="25.6" TextWrapping="Wrap"><Run Text="LIBRARY" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Carmine}" LetterSpacing="0.66"/></TextBlock>
+          <TextBlock Text="Name" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="20" FontWeight="SemiBold" LetterSpacing="-0.3" TextWrapping="Wrap"/>
+        </StackPanel>
+      </StackPanel>
+      <TextBlock Text="Description text." FontSize="14" Foreground="{DynamicResource Vs.Brush.Soft}" LineHeight="21" TextWrapping="Wrap" Grid.Row="1"/>
+      <Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="2" ClipToBounds="True" Grid.Row="2">
+        <Grid ColumnDefinitions="*,*,*">
+          <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,1,0" Padding="12,8" Grid.Column="0">
+            <StackPanel Spacing="2">
+              <TextBlock Text="LICENSE" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LetterSpacing="1.4" TextWrapping="Wrap"/>
+              <TextBlock Text="MIT" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" FontWeight="Medium" LineHeight="14.4" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Border>
+          <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,1,0" Padding="12,8" Grid.Column="1">
+            <StackPanel Spacing="2">
+              <TextBlock Text="VERSION" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LetterSpacing="1.4" TextWrapping="Wrap"/>
+              <TextBlock Text="v1.0.0" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" FontWeight="Medium" LineHeight="14.4" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Border>
+          <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,1,0" Padding="12,8" Grid.Column="2">
+            <StackPanel Spacing="2">
+              <TextBlock Text="SOURCE" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LetterSpacing="1.4" TextWrapping="Wrap"/>
+              <TextBlock Text="Public" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" FontWeight="Medium" LineHeight="14.4" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Border>
+        </Grid>
+      </Border>
+    </Grid>
+  </Border>
+  <TextBlock Text="U-01" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LetterSpacing="1.2" LineHeight="12" TextWrapping="Wrap" vs:Layer.Right="17" vs:Layer.Top="15"/>
+  <Border Opacity="0" vs:Layer.Right="17" vs:Layer.Top="45">
+    <TextBlock Text="Open →" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Carmine}" LineHeight="19.2" TextWrapping="Wrap"/>
+  </Border>
+</vs:Layer>

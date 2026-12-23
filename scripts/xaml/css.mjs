@@ -38,7 +38,7 @@ function splitTop(s, sep) {
 // "a.b[c=d]:hover:not(.e)" -> { tag, cls, attrs, pseudo, not }
 function parseCompound(s) {
   const c = { tag: null, cls: [], attrs: [], pseudo: [], not: [], el: null };
-  const re = /^([a-zA-Z][\w-]*|\*)|\.([\w-]+)|\[([\w-]+)(?:([~|^$*]?=)"?([^\]"]*)"?)?\]|::([\w-]+)|:not\(([^)]*)\)|:([\w-]+)(?:\([^)]*\))?/g;
+  const re = /^([a-zA-Z][\w-]*|\*)|\.([\w-]+)|\[([\w-]+)(?:([~|^$*]?=)"?([^\]"]*)"?)?\]|::([\w-]+)|:not\(([^)]*)\)|:([\w-]+)(\([^)]*\))?/g;
   let m, used = 0;
   while ((m = re.exec(s))) {
     if (m.index !== used) return null;
@@ -48,7 +48,7 @@ function parseCompound(s) {
     else if (m[3]) c.attrs.push({ name: m[3], op: m[4] || null, value: m[5] ?? null });
     else if (m[6]) c.el = m[6];
     else if (m[7] !== undefined) c.not.push(...m[7].split(',').map((x) => parseCompound(x.trim())));
-    else if (m[8]) c.pseudo.push(m[8]);
+    else if (m[8]) c.pseudo.push(m[8] + (m[9] || ''));
   }
   return used === s.length ? c : null;
 }
@@ -56,8 +56,24 @@ function parseCompound(s) {
 // Returns { target, ancestors } where ancestors run from the nearest to the
 // furthest, each with how it relates to the compound below it (' ' or '>').
 // The general sibling combinator (~) is not supported: those rules are skipped.
+// Splits at combinators and spaces outside parentheses (a :has() keeps its own).
+function selectorParts(sel) {
+  const out = [];
+  let depth = 0, cur = '';
+  const flush = () => { if (cur) out.push(cur); cur = ''; };
+  for (const ch of sel.trim()) {
+    if (ch === '(' || ch === '[') depth++;
+    if (ch === ')' || ch === ']') depth--;
+    if (depth === 0 && /\s/.test(ch)) { flush(); continue; }
+    if (depth === 0 && /[>+~]/.test(ch)) { flush(); out.push(ch); continue; }
+    cur += ch;
+  }
+  flush();
+  return out;
+}
+
 function parseSelector(sel) {
-  const parts = sel.trim().replace(/\s*([>+~])\s*/g, ' $1 ').split(/\s+/);
+  const parts = selectorParts(sel);
   if (parts.some((p) => p === '~')) return null;
   const chain = []; // left to right: { compound, comb } where comb links it to its left neighbour
   let comb = ' ';
@@ -103,9 +119,55 @@ function matches(c, el) {
     if (p === 'only-child') { if (el.count !== 1) return false; continue; }
     if (p === 'first-of-type') { if (el.typeIndex !== 0) return false; continue; }
     if (p === 'last-of-type') { if (el.typeIndex == null || el.typeIndex !== el.typeCount - 1) return false; continue; }
+    const has = /^has\((.+)\)$/.exec(p);
+    if (has) { if (!el.node || !hasMatch(has[1], el.node)) return false; continue; }
+    const nth = /^nth-child\((.+)\)$/.exec(p);
+    if (nth) { if (el.index == null || !nthMatch(nth[1], el.index + 1)) return false; continue; }
     if (!el.pseudo.has(p)) return false;
   }
   return !c.not.some((n) => matches(n, el));
+}
+
+// :has(> .a, .b > .c): some descendant (or child, with >) of the element's
+// markup matches. Needs the element's markup node, which the converter passes.
+function hasMatch(arg, node) {
+  const kids = (n) => {
+    const els = (n.children || []).filter((c) => c.tag && c.tag !== '#text');
+    return els.map((c, i) => ({ c, el: { tag: c.tag, cls: new Set((c.attrs?.class || '').split(/\s+/).filter(Boolean)), attrs: c.attrs || {}, pseudo: new Set(), index: i, count: els.length, node: c } }));
+  };
+  const walk = (n, chain, i, childOnly) => {
+    for (const { c, el } of kids(n)) {
+      if (matches(chain[i].compound, el) && (i === chain.length - 1 || walk(c, chain, i + 1, chain[i + 1].comb === '>'))) return true;
+      if (!childOnly && walk(c, chain, i, false)) return true;
+    }
+    return false;
+  };
+  return splitTop(arg, /,/).some((alt) => {
+    const parts = selectorParts(alt);
+    const chain = [];
+    let comb = parts[0] === '>' ? '>' : ' ';
+    for (const x of parts[0] === '>' ? parts.slice(1) : parts) {
+      if (x === '>' || x === '+' || x === '~') { if (x !== '>') return false; comb = x; continue; }
+      const c = parseCompound(x);
+      if (!c) return false;
+      chain.push({ compound: c, comb });
+      comb = ' ';
+    }
+    return chain.length > 0 && walk(node, chain, 0, chain[0].comb === '>');
+  });
+}
+
+// :nth-child(an+b), odd, even.
+function nthMatch(expr, pos) {
+  const e = expr.replace(/\s+/g, '').toLowerCase();
+  if (e === 'odd') return pos % 2 === 1;
+  if (e === 'even') return pos % 2 === 0;
+  const m = /^([+-]?\d*)n([+-]\d+)?$/.exec(e);
+  if (!m) return /^[+-]?\d+$/.test(e) && +e === pos;
+  const a = m[1] === '' || m[1] === '+' ? 1 : m[1] === '-' ? -1 : +m[1], b = +(m[2] || 0);
+  if (a === 0) return pos === b;
+  const n = (pos - b) / a;
+  return Number.isInteger(n) && n >= 0;
 }
 
 // Match the left part of a selector, walking up from the element through
@@ -150,7 +212,7 @@ const toEl = (e) => {
     for (const a of c.attrs) attrs[a.name] = a.value ?? '';
     return { tag: c.tag, cls: new Set(c.cls), attrs, pseudo: new Set() };
   }
-  return { tag: e.tag, el: e.el, cls: new Set(e.cls || []), attrs: { ...(e.attrs || {}) }, pseudo: new Set(e.pseudo || []), index: e.index, count: e.count, typeIndex: e.typeIndex, typeCount: e.typeCount, prev: e.prev ? toEl(e.prev) : null };
+  return { tag: e.tag, el: e.el, node: e.node, cls: new Set(e.cls || []), attrs: { ...(e.attrs || {}) }, pseudo: new Set(e.pseudo || []), index: e.index, count: e.count, typeIndex: e.typeIndex, typeCount: e.typeCount, prev: e.prev ? toEl(e.prev) : null };
 };
 
 // Link a path (root first) into elements with parents, ending at <html data-theme>.
@@ -235,9 +297,37 @@ function expand(prop, value) {
     }
     return out;
   }
+  if (prop === 'inset') {
+    const [t, r, b, l] = sides(value);
+    return [[prop, value], ['top', t], ['right', r], ['bottom', b], ['left', l]];
+  }
+  if (prop === 'border-style') return [[prop, value], ...['top', 'right', 'bottom', 'left'].map((s, i) => [`border-${s}-style`, sides(value)[i]])];
   if (prop === 'border-color') return [[prop, value], ...['top', 'right', 'bottom', 'left'].map((s, i) => [`border-${s}-color`, sides(value)[i]])];
   if (prop === 'border-width') return [[prop, value], ...['top', 'right', 'bottom', 'left'].map((s, i) => [`border-${s}-width`, sides(value)[i]])];
-  if (prop === 'background' && !/url\(|gradient/.test(value)) return [[prop, value], ['background-color', value]];
+  if (prop === 'background' && !/url\(|gradient/.test(value)) return [[prop, value], ['background-color', value], ['background-image', 'none']];
+  if (prop === 'background') {
+    // Layers: <image> [<position> [/ <size>]] [<repeat>], the last one may add a colour.
+    const layers = splitTop(value, /,/).map((l) => l.trim());
+    const img = [], pos = [], size = [], rep = [];
+    let colour = 'transparent';
+    layers.forEach((l, i) => {
+      const parts = splitTop(l, /\s/).filter(Boolean);
+      const fn = parts.findIndex((x) => /gradient\(|url\(/.test(x));
+      img.push(fn >= 0 ? parts[fn] : 'none');
+      const rest = parts.filter((_, k) => k !== fn);
+      const r = rest.filter((x) => /^(no-repeat|repeat|repeat-x|repeat-y|space|round)$/.test(x));
+      rep.push(r.join(' ') || 'repeat');
+      let geo = rest.filter((x) => !r.includes(x));
+      if (i === layers.length - 1) {
+        const c = geo.findIndex((x) => /^(#|rgb|hsl|color-mix|transparent|white|black)/i.test(x));
+        if (c >= 0) { colour = geo[c]; geo = geo.filter((_, k) => k !== c); }
+      }
+      const g = geo.join(' ').split('/');
+      pos.push(g[0].trim() || '0% 0%');
+      size.push((g[1] || '').trim() || 'auto');
+    });
+    return [[prop, value], ['background-color', colour], ['background-image', img.join(',')], ['background-position', pos.join(',')], ['background-size', size.join(',')], ['background-repeat', rep.join(',')]];
+  }
   if (prop === 'font') {
     // [style] [weight] size[/line-height] family
     const m = /^(?:(italic|normal)\s+)?(?:(\d{3}|bold|normal)\s+)?([\d.]+px)(?:\/([\d.]+(?:px)?))?\s+(.+)$/.exec(value.trim());
@@ -358,6 +448,27 @@ export function pseudoElements(target, theme = 'light') {
   );
 }
 
+let frames;
+/** @keyframes by name: [{ at: 0..1, decls: { prop: value } }], the last definition winning, as in CSS. */
+export function keyframes(name) {
+  if (!frames) {
+    frames = {};
+    postcss.parse(fs.readFileSync(path.join(repo, 'css/vaporsoft.css'), 'utf8')).walkAtRules('keyframes', (at) => {
+      if (at.parent.type !== 'root') return;
+      const list = [];
+      at.each((rule) => {
+        if (rule.type !== 'rule') return;
+        const decls = {};
+        rule.each((d) => { if (d.type === 'decl') for (const [p, v] of expand(d.prop, d.value)) decls[p] = v; });
+        for (const sel of rule.selector.split(',').map((x) => x.trim()))
+          list.push({ at: sel === 'from' ? 0 : sel === 'to' ? 1 : parseFloat(sel) / 100, decls });
+      });
+      frames[at.params.trim()] = list.sort((a, b) => a.at - b.at);
+    });
+  }
+  return frames[name] || null;
+}
+
 // The few browser defaults the snippets rely on without restating them.
 const UA = {
   b: [['font-weight', '700']],
@@ -368,6 +479,8 @@ const UA = {
   ul: [['list-style-type', 'disc']],
   ol: [['list-style-type', 'decimal']],
 };
+
+const EM_LENGTHS = /^(width|height|(min|max)-(width|height)|(padding|margin)(-(top|right|bottom|left))?|top|right|bottom|left|gap|row-gap|column-gap|border(-(top|right|bottom|left))?-width|text-indent)$/;
 
 // Properties that pass from parent to child in CSS.
 const INHERITED = new Set(['color', 'font-family', 'font-size', 'font-weight', 'font-style', 'line-height', 'letter-spacing', 'text-transform', 'text-align', 'white-space', 'visibility', 'cursor', 'list-style-type']);
@@ -406,6 +519,13 @@ export function computed(pathIn, { theme = 'light', state = null } = {}) {
     }
     // currentColor in any other property is this element's own colour.
     for (const [p, v] of Object.entries(out)) if (p !== 'color' && /currentcolor/i.test(v) && out.color) out[p] = v.replace(/currentcolor/gi, out.color);
+    // Viewport units at the desktop window (dvh, svh and lvh are vh there).
+    for (const [p, v] of Object.entries(out))
+      if (EM_LENGTHS.test(p) && /[\d.](d|s|l)?v(w|h|min|max)\b/.test(v)) out[p] = evalCalc(v.replace(/(-?[\d.]+)[dsl]?(vw|vh|vmin|vmax)\b/g, (_, n, u) => `${Math.round(n * VIEWPORT[u] * 1000) / 1000}px`));
+    // Lengths in em are the element's own font size, as the browser computes them.
+    const fs = /^([\d.]+)px$/.exec(out['font-size'] || '')?.[1] ?? inherited['font-size']?.match(/^([\d.]+)px$/)?.[1] ?? 16;
+    for (const [p, v] of Object.entries(out))
+      if (EM_LENGTHS.test(p) && /[\d.]em\b/.test(v)) out[p] = v.replace(/(-?[\d.]+)em\b/g, (_, n) => `${Math.round(n * fs * 1000) / 1000}px`);
     inherited = Object.fromEntries(Object.entries(out).filter(([p]) => INHERITED.has(p)));
   }
   return out;

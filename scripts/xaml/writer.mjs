@@ -8,7 +8,10 @@
 //   gap    { Horizontal, Vertical } space between children
 //   style  control style classes, e.g. ['btn', 'p']
 
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+import { avaloniaAnimation, wpfAnimation } from './motion.mjs';
+
+// Line breaks in an attribute (code to copy) are written out, or XAML reads them as spaces.
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/\n/g, '&#10;');
 // A literal value that starts with { would read as a markup extension.
 const literal = (s) => esc(/^\{/.test(s) ? `{}${s}` : s);
 
@@ -58,20 +61,47 @@ function clone(n) {
 }
 
 
-const usesVs = (n) =>
-  Object.keys(n.a || {}).some((k) => k.startsWith('vs:')) || Object.keys(n.slots?.wpf || {}).length > 0 || (n.c || []).some(usesVs);
+const usesVs = (n, fw) =>
+  n.t.startsWith('vs:') || Object.entries(n.a || {}).some(([k, v]) => k.startsWith('vs:') && value(v, fw) != null) || (fw === 'wpf' && Object.keys(n.slots?.wpf || {}).length > 0) || (n.c || []).some((k) => usesVs(k, fw));
+
+// A hard-edged opacity mask that keeps one part of the box (clip-path: inset).
+function maskLines(m, type, fw, pad) {
+  const p = (x, y) => (fw === 'avalonia' ? `${x * 100}%,${y * 100}%` : `${x},${y}`);
+  const [start, end] = m.vertical ? [p(0, 0), p(0, 1)] : [p(0, 0), p(1, 0)];
+  const [a, b] = m.from ? ['#00000000', '#FF000000'] : ['#FF000000', '#00000000'];
+  return [`${pad}  <${type}.OpacityMask>`, `${pad}    <LinearGradientBrush StartPoint="${start}" EndPoint="${end}">`,
+    `${pad}      <GradientStop Color="${a}" Offset="0"/>`, `${pad}      <GradientStop Color="${a}" Offset="${m.at}"/>`,
+    `${pad}      <GradientStop Color="${b}" Offset="${m.at}"/>`, `${pad}      <GradientStop Color="${b}" Offset="1"/>`,
+    `${pad}    </LinearGradientBrush>`, `${pad}  </${type}.OpacityMask>`];
+}
 
 export function write(tree, fw, { xmlns = '' } = {}) {
   const lines = [];
   // WPF snippets that need the design system's attached properties declare their namespace.
-  if (fw === 'wpf' && usesVs(tree)) xmlns = `${xmlns} xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Wpf"`.trim();
+  if (fw === 'wpf' && usesVs(tree, fw)) xmlns = `${xmlns} xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Wpf"`.trim();
+  if (fw === 'avalonia' && usesVs(tree, fw)) xmlns = `${xmlns} xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Avalonia"`.trim();
   const emit = (n, depth, isRoot) => {
     n = clone(n);
     if (fw === 'wpf') wpfGaps(n);
     const pad = '  '.repeat(depth);
     const attrs = [];
     if (isRoot && xmlns) attrs.push(xmlns);
-    if (n.style?.length) attrs.push(fw === 'avalonia' ? `Classes="${n.style.join(' ')}"` : `Style="{StaticResource ${styleKey(n.style)}}"`);
+    // Animations and masks are property elements: <Border.Styles>, <Border.Triggers>, <Border.OpacityMask>.
+    const props = [];
+    let animClass = null;
+    if (n.anim && fw === 'avalonia') { const r = avaloniaAnimation(n.anim, n.t, pad + '  '); animClass = r.cls; props.push(...r.lines); }
+    if (n.anim && fw === 'wpf') {
+      props.push(...wpfAnimation(n.anim, n.t, pad + '  ').lines);
+    }
+    // An animated transform is a TransformGroup the keyframes move; it replaces the static one.
+    if (n.anim?.tracks.some((t) => t.prop === 'RenderTransform')) {
+      delete n.a.RenderTransform;
+      if (fw === 'wpf') n.a.RenderTransformOrigin = '0.5,0.5';
+    }
+    if (n.mask) props.push(...maskLines(n.mask, n.t, fw, pad));
+    const classes = [...(fw === 'avalonia' ? n.style || [] : []), ...(animClass ? [animClass] : [])];
+    if (classes.length) attrs.push(`Classes="${classes.join(' ')}"`);
+    if (fw === 'wpf' && n.style?.length) attrs.push(`Style="{StaticResource ${styleKey(n.style)}}"`);
     if (fw === 'avalonia' && n.gap) {
       if (n.t === 'StackPanel') {
         const g = n.gap[n.a.Orientation === 'Horizontal' ? 'Horizontal' : 'Vertical'];
@@ -110,11 +140,13 @@ export function write(tree, fw, { xmlns = '' } = {}) {
     }
     if (n.content != null) attrs.push(`Content="${literal(n.content)}"`);
     const open = `${pad}<${n.t}${attrs.length ? ' ' + attrs.join(' ') : ''}`;
-    if (inline) {
+    if (inline && !props.length) {
       lines.push(`${open}>${inline}</${n.t}>`);
-    } else if (body.length || n.c?.length || n.slots) {
+    } else if (body.length || n.c?.length || n.slots || props.length || inline) {
       lines.push(open + '>');
       lines.push(...body);
+      lines.push(...props);
+      if (inline) lines.push(`${pad}  ${inline}`);
       // Content slots as property elements: <TextBox.InnerLeftContent>, <vs:Vs.Leading>.
       for (const [prop, child] of Object.entries(n.slots?.[fw] || {})) {
         lines.push(`${pad}  <${prop}>`);

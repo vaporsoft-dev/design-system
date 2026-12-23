@@ -1,0 +1,42 @@
+<StackPanel xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Wpf">
+  <vs:Layer MinHeight="800">
+    <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1" Padding="0,104,0,56">
+      <StackPanel VerticalAlignment="Center" TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
+        <Border Padding="48,0" Width="1240" HorizontalAlignment="Center">
+          <Grid Margin="0,0,0,32">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto"/>
+              <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <TextBlock Text="織" FontFamily="{DynamicResource Vs.Font.Kanji}" FontSize="60" FontWeight="Bold" Foreground="{DynamicResource Vs.Brush.Carmine}" TextWrapping="Wrap" Grid.Column="0" Grid.Row="0" Grid.RowSpan="2" VerticalAlignment="Bottom" Margin="0,0,0,8"/>
+            <TextBlock Text="LABEL" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="12" TextWrapping="Wrap" Grid.Column="1" Grid.Row="0" VerticalAlignment="Bottom" Margin="0,0,0,8" LineStackingStrategy="BlockLineHeight"/>
+            <TextBlock Text="Title" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="46" FontWeight="SemiBold" TextWrapping="Wrap" Grid.Column="1" Grid.Row="1" VerticalAlignment="Bottom"/>
+          </Grid>
+        </Border>
+      </StackPanel>
+    </Border>
+    <Border Padding="48,0" Width="1240" vs:Layer.Left="0" vs:Layer.Right="0" vs:Layer.Top="84">
+      <StackPanel Orientation="Horizontal">
+        <TextBlock FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="12" TextWrapping="Wrap" HorizontalAlignment="Left" LineStackingStrategy="BlockLineHeight"><Run Text="01" FontWeight="SemiBold" Foreground="{DynamicResource Vs.Brush.Carmine}"/><Run Text=" / 02 · TITLE"/></TextBlock>
+      </StackPanel>
+    </Border>
+  </vs:Layer>
+  <StackPanel TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" TextElement.FontFamily="{DynamicResource Vs.Font.Mono}" TextElement.FontSize="10" TextElement.FontWeight="Medium" Height="22" Margin="0,0,0,8">
+      <Border Background="{DynamicResource Vs.Brush.Bg}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="1" Padding="8,2" HorizontalAlignment="Left" Opacity="0" RenderTransform="1,0,0,1,4,0" RenderTransformOrigin="0.5,0.5" VerticalAlignment="Center" Margin="0,0,12,0">
+        <TextBlock Text="01 · TITLE" LineHeight="16" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+      </Border>
+      <Border Background="{DynamicResource Vs.Brush.Carmine}" Width="28" Height="2" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" TextElement.FontFamily="{DynamicResource Vs.Font.Mono}" TextElement.FontSize="10" TextElement.FontWeight="Medium" TextElement.Foreground="{DynamicResource Vs.Brush.Mute}" Height="22">
+      <Border Background="{DynamicResource Vs.Brush.Bg}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="1" Padding="8,2" HorizontalAlignment="Left" Opacity="0" RenderTransform="1,0,0,1,4,0" RenderTransformOrigin="0.5,0.5" VerticalAlignment="Center" Margin="0,0,12,0">
+        <TextBlock Text="02 · TITLE" LineHeight="16" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+      </Border>
+      <Border Background="{DynamicResource Vs.Brush.LineStrong}" Width="14" Height="2" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+    </StackPanel>
+  </StackPanel>
+</StackPanel>

@@ -1,0 +1,15 @@
+<Grid xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Avalonia" RowSpacing="12" RowDefinitions="Auto,Auto" TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
+  <vs:Layer HorizontalAlignment="Center" Grid.Row="0">
+    <StackPanel Spacing="8" Orientation="Horizontal">
+      <Border Background="{DynamicResource Vs.Brush.Well}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="2" Width="40" Height="48" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+      <Border Background="{DynamicResource Vs.Brush.Well}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="2" Width="40" Height="48" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+      <Border Background="{DynamicResource Vs.Brush.Well}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="2" Width="40" Height="48" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+      <Border Background="{DynamicResource Vs.Brush.LineStrong}" Width="12" Height="1" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+      <Border Background="{DynamicResource Vs.Brush.Well}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="2" Width="40" Height="48" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+      <Border Background="{DynamicResource Vs.Brush.Well}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="2" Width="40" Height="48" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+      <Border Background="{DynamicResource Vs.Brush.Well}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="2" Width="40" Height="48" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+    </StackPanel>
+    <TextBox Opacity="0" Background="Transparent" BorderThickness="0" Padding="0" MinHeight="0" MaxLength="6" AutomationProperties.Name="Code" vs:Code.Digits="True" vs:Layer.Left="0" vs:Layer.Right="0" vs:Layer.Top="0" vs:Layer.Bottom="0"/>
+  </vs:Layer>
+  <TextBlock Text="Enter the code" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="16" TextAlignment="Center" VerticalAlignment="Center" Grid.Row="1" HorizontalAlignment="Center"/>
+</Grid>

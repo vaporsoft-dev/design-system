@@ -1,18 +1,20 @@
-<Border Background="{DynamicResource Vs.Brush.CodeBg}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="2" MinHeight="40" ClipToBounds="True">
+<Border xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Wpf" Background="{DynamicResource Vs.Brush.CodeBg}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="2" MinHeight="40" ClipToBounds="True">
   <Grid TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
     <Grid.ColumnDefinitions>
       <ColumnDefinition Width="*"/>
       <ColumnDefinition Width="Auto"/>
     </Grid.ColumnDefinitions>
     <Border Padding="16,0" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="0">
-      <StackPanel HorizontalAlignment="Left" TextElement.FontFamily="{DynamicResource Vs.Font.Mono}" TextElement.FontSize="13" TextElement.Foreground="{DynamicResource Vs.Brush.CodeInk}">
-        <StackPanel Orientation="Horizontal">
-          <TextBlock Text="$" LineHeight="40" Foreground="{DynamicResource Vs.Brush.Carmine}" Margin="0,0,8,0" LineStackingStrategy="BlockLineHeight"/>
-          <TextBlock Text="npm install example" LineHeight="40" LineStackingStrategy="BlockLineHeight"/>
+      <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+        <StackPanel HorizontalAlignment="Left" TextElement.FontFamily="{DynamicResource Vs.Font.Mono}" TextElement.FontSize="13" TextElement.Foreground="{DynamicResource Vs.Brush.CodeInk}">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Text="$" LineHeight="40" Foreground="{DynamicResource Vs.Brush.Carmine}" Margin="0,0,8,0" LineStackingStrategy="BlockLineHeight"/>
+            <TextBlock Text="npm install example" LineHeight="40" LineStackingStrategy="BlockLineHeight"/>
+          </StackPanel>
         </StackPanel>
-      </StackPanel>
+      </ScrollViewer>
     </Border>
-    <Button Style="{StaticResource Vs.cw-btn-cmd}" VerticalAlignment="Center" Grid.Column="1">
+    <Button Style="{StaticResource Vs.cw-btn-cmd}" vs:Copy.Text="npm install example" VerticalAlignment="Center" Grid.Column="1">
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
         <Viewbox Width="13" Height="13" VerticalAlignment="Center" Margin="0,0,8,0">
           <Canvas Width="14" Height="14">
