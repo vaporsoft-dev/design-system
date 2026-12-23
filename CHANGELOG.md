@@ -11,6 +11,7 @@ First release of the Vaporsoft clean-room design system.
 - The icon and glyph sets in light and dark.
 - WPF and Avalonia resources generated from the same tokens, with the snippets converted to XAML.
 - Releases: one hand-set version checked in CI, a `v<version>` tag per release, npm and NuGet published with trusted publishing.
+- MIT license, in the repo and in the npm and NuGet packages.
 
 ## 0.0.0-alpha
 

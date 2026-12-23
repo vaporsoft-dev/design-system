@@ -83,14 +83,17 @@ Publishing turns on per registry once it is set up:
 | npm (`@vaporsoft/design-system`) | Trusted publishing on npmjs.com for `vaporsoft-dev/design-system`, workflow `ci.yml`. No token is stored. npm only takes a trusted publisher on a package that exists, so a `0.0.0-alpha` placeholder is published once by hand (below) |
 | NuGet (`Vaporsoft.DesignSystem.Wpf`, `Vaporsoft.DesignSystem.Avalonia`) | Trusted publishing policy on nuget.org for `vaporsoft-dev/design-system`, workflow `ci.yml`, plus variable `NUGET_USER` = the nuget.org account name. No API key is stored |
 
-First npm publish, once, from your own computer (no token goes in the repo):
+First npm publish, once, from your own computer (no token goes in the repo). One command per line, so it also works in Windows PowerShell 5.1:
 
 ```sh
-npm login                                   # the account that owns the @vaporsoft org
-mkdir vaporsoft-placeholder && cd vaporsoft-placeholder
-npm init -y --scope=@vaporsoft && npm pkg set name=@vaporsoft/design-system version=0.0.0-alpha
+npm login
+mkdir vaporsoft-placeholder
+cd vaporsoft-placeholder
+npm init -y
+npm pkg set "name=@vaporsoft/design-system" "version=0.0.0-alpha"
 npm publish --access public
+npm logout
 ```
 
-Then on npmjs.com open the package > Settings > Trusted Publisher, pick GitHub Actions and enter organization `vaporsoft-dev`, repository `design-system`, workflow `ci.yml`, environment empty. The next release run publishes the real version through the workflow.
+Then on npmjs.com open the package > Settings > Trusted Publisher, pick GitHub Actions and enter organization `vaporsoft-dev`, repository `design-system`, workflow `ci.yml`, environment empty, and allow `npm publish`. A new trusted publisher lapses if nothing is published through it within 2 days, so add it shortly before the first release run, which then publishes the real version as `latest`.
 

@@ -3,6 +3,7 @@
   <PropertyGroup>
     <Version>0.0.1-alpha</Version>
     <Authors>Vaporsoft</Authors>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageProjectUrl>https://vaporsoft-dev.github.io/design-system/</PackageProjectUrl>
     <RepositoryUrl>https://github.com/vaporsoft-dev/design-system</RepositoryUrl>
   </PropertyGroup>

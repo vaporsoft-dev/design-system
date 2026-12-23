@@ -185,7 +185,9 @@ jobs:
             echo "$name@$VERSION is already on npm."
             exit 0
           fi
-          npm publish "$tarball" --access public --provenance
+          # Before 1.0 every version is a prerelease, so name the tag: latest
+          # follows the newest release instead of staying on the placeholder.
+          npm publish "$tarball" --access public --provenance --tag latest
 
   # Release runs only. Publishes with nuget.org trusted publishing, so no API
   # key is stored: set the NUGET_USER variable to the nuget.org account (Vaporsoft)

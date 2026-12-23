@@ -2,6 +2,7 @@
   "name": "@vaporsoft/design-system",
   "version": "0.0.1-alpha",
   "description": "Vaporsoft clean-room design system: tokens, CSS, components, icons and docs, shown in Storybook.",
+  "license": "MIT",
   "type": "module",
   "files": [
     "css",
@@ -43,7 +44,7 @@
   "private": false,
   "repository": {
     "type": "git",
-    "url": "https://github.com/vaporsoft-dev/design-system"
+    "url": "git+https://github.com/vaporsoft-dev/design-system.git"
   },
   "homepage": "https://vaporsoft-dev.github.io/design-system/"
 }
