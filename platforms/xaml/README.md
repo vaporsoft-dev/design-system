@@ -11,7 +11,7 @@ The same design tokens, icons and components as the web system, in XAML. Almost 
 | One-colour glyphs (586) | `Glyphs` | `Glyphs` | `Glyphs` |
 | File, folder, place and app icons (485 per theme) | `Icons.Light`, `Icons.Dark` | `Icons.Light`, `Icons.Dark` | `Icons.Light`, `Icons.Dark` |
 | Control styles: buttons, choices, fields, select, slider, tabs | `Controls` | | `Controls` |
-| Custom window chrome: frame, title bar, caption keys, resize edges | `Chrome` (`Vs.Window` style) | | `Chrome` (`VsWindowFrame` control) |
+| Custom window chrome: frame, title bar, caption keys, resize edges | `Chrome` (`Vs.Window`, `.Mac`, `.Gnome`, `.Studio`, `.Tool` styles) | | `Chrome` (`VsWindowFrame` control) |
 
 Every file name starts with `Vaporsoft.`.
 
@@ -91,7 +91,7 @@ Colours follow the app theme on their own: use `{ThemeResource Vs.Brush.Bg}`. Th
 Draw your own title bar and frame, the way NFTY does, with the parts of the web's WindowChrome component.
 
 - **Avalonia:** include `Vaporsoft.Chrome.axaml` in `Application.Styles` after `Controls`, then put a `VsWindowFrame` in a window and set `DrivesWindow="True"` (or call `VsChrome.Attach(window, frame)`). It turns the system decorations off, moves the window from the bar, resizes it from the edges, maximises on a double-click and runs the caption keys (pin, full screen, collapse, minimise, maximise, close). Slots: `Brand`, `Menu`, `Tabs`, `Center`, `Tools`, `Footer`. Platform styles: `Classes="mac"`, `"gnome"`, `"studio"`, `"tool"`.
-- **WPF:** merge `Vaporsoft.Chrome.xaml` and give the window `Style="{StaticResource Vs.Window}"`. It uses `System.Windows.Shell.WindowChrome`, so moving, snapping and resizing stay native; `vs:VsChrome.Subtitle`, `Mark`, `TitleContent`, `Tools`, `ShowPin` and `ShowFullScreen` fill the bar. Windows style only.
+- **WPF:** merge `Vaporsoft.Chrome.xaml` and give the window one of five styles: `Vs.Window` (Windows), `Vs.Window.Mac`, `Vs.Window.Gnome`, `Vs.Window.Studio` or `Vs.Window.Tool`. They use `System.Windows.Shell.WindowChrome`, so moving, snapping and resizing stay native; `vs:VsChrome.Subtitle`, `Mark`, `TitleContent`, `Tools`, `Tabs` and `PlateId` (Studio), `ShowBack`, `BackCommand` and `MainMenu` (GNOME), and `ShowPin`, `ShowFullScreen`, `ShowCollapse`, `ShowMinimise` and `ShowMaximise` fill the bar. WPF doesn't run on Linux, so `npm run check` checks the chrome's resource keys, template names and `VsChrome` members instead of rendering it.
 
 `components/WindowChrome/README.md` has the full list of parts, properties and states. `npm run check:clip:xaml` renders the Avalonia chrome in every style and state, in light and dark.
 
