@@ -27,7 +27,7 @@
   function flash(el, cls, label, ms) {
     var keep = el.innerHTML, had = el.classList.contains(cls);
     el.classList.add(cls);
-    if (label) { var svg = el.querySelector('svg'); el.innerHTML = (svg ? svg.outerHTML : '') + label; }
+    if (label) { var svg = el.querySelector('svg'); el.innerHTML = (svg ? (cls === 'done' ? CHECK : svg.outerHTML) : '') + label; } // copied shows the check
     clearTimeout(el.__t);
     el.__t = setTimeout(function () { el.innerHTML = keep; if (!had) el.classList.remove(cls); }, ms || 1600);
   }
@@ -113,7 +113,7 @@
       var root = themeRoot(el), choice;
       if (el.matches('button')) choice = THEMES[(THEMES.indexOf(root.getAttribute('data-theme-choice') || root.getAttribute('data-theme') || 'light') + 1) % 3];
       else { var tb = closest(t, 'button[value]'); if (!tb || !el.contains(tb)) return; choice = tb.value; }
-      if (THEMES.indexOf(choice) >= 0) applyTheme(root, choice);
+      if (THEMES.indexOf(choice) >= 0) themeFx(el, t, function () { applyTheme(root, choice); });
       return;
     }
     // Select: open and close, pick an option.
@@ -182,7 +182,7 @@
     }
     // Dismiss banners, notices and toasts.
     if ((el = closest(t, '[aria-label=Dismiss],[aria-label=Close].nt-x'))) {
-      var box = closest(el, '.bnr,.ntc,.toast,.nt,.ntf,.callout'); if (box) { box.style.transition = 'opacity .16s'; box.style.opacity = '0'; setTimeout(function () { box.hidden = true; }, 160); }
+      var box = closest(el, '.bnr,.ntc,.toast,.nt,.ntf,.callout'); if (box && moLeave(box)) return; if (box) { box.style.transition = 'opacity .16s'; box.style.opacity = '0'; setTimeout(function () { box.hidden = true; }, 160); }
       return;
     }
     // Asset card selection boxes.
@@ -381,4 +381,90 @@
     var span = c.scrollHeight - c.clientHeight, h = c.clientHeight / c.scrollHeight * 100;
     th.style.height = h + '%'; th.style.top = (span ? c.scrollTop / span * (100 - h) : 0) + '%';
   }, true);
+  // ==== Motion (v13, 23 Dec 2026) ==========================================
+  // Leave animations for the mo- utilities, button states, number changes,
+  // theme transitions and the showcase replay. Pages can call them through
+  // window.vsMotion: leave(el), enter(el), state(btn, 'busy'|'done'|'error'|null, ms),
+  // number(el, value), replay(el, class).
+  var still = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  function replay(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+  // Plays the element's mo- leave, then hides it. Returns false (and does
+  // nothing) when the element has no mo- class, so callers can fall back.
+  function moLeave(el, then) {
+    if (!el || !/(^|\s)mo-(?!out(\s|$))/.test(el.className)) return false;
+    if (el.hidden || el.classList.contains('mo-out')) return true;
+    var timer;
+    function end(ev) {
+      if (ev && ev.target !== el) return;
+      el.removeEventListener('animationend', end); clearTimeout(timer);
+      el.hidden = true; el.classList.remove('mo-out'); if (then) then(el);
+    }
+    el.addEventListener('animationend', end);
+    timer = setTimeout(end, 700); // in case no animation runs
+    el.classList.add('mo-out');
+    return true;
+  }
+  function moEnter(el) { el.classList.remove('mo-out'); el.hidden = false; }
+  // Busy adds .bz (keep the bz- style class on the button); done and error
+  // set .is-done or .is-err. With ms, the state clears itself.
+  function moState(el, state, ms) {
+    el.classList.remove('is-done', 'is-err');
+    el.classList.toggle('bz', state === 'busy');
+    if (state === 'busy') el.setAttribute('aria-busy', 'true'); else el.removeAttribute('aria-busy');
+    if (state === 'done' || state === 'error') replay(el, state === 'done' ? 'is-done' : 'is-err');
+    clearTimeout(el.__moState);
+    if (ms && state) el.__moState = setTimeout(function () { moState(el, null); }, ms);
+  }
+  // A .mk-num counts to the new value; with sv-roll or sv-flash it swaps and marks the change.
+  function moNumber(el, value) {
+    var to = Number(value), from = parseFloat(el.textContent.replace(/[^\d.-]/g, '')) || 0;
+    cancelAnimationFrame(el.__moRaf);
+    if (el.classList.contains('sv-roll') || el.classList.contains('sv-flash') || still.matches) {
+      el.setAttribute('data-old', el.textContent); el.textContent = String(to); replay(el, 'chg'); return;
+    }
+    var t0 = performance.now();
+    (function step(now) {
+      var k = Math.min(1, (now - t0) / 600); k = 1 - Math.pow(1 - k, 3);
+      el.textContent = String(Math.round(from + (to - from) * k));
+      if (k < 1) el.__moRaf = requestAnimationFrame(step);
+    })(t0);
+  }
+  // Theme switch: its sv-fade, sv-sweep or sv-open class picks the change-over.
+  function themeFx(sw, t, apply) {
+    var fx = ['fade', 'sweep', 'open'].filter(function (n) { return sw.classList.contains('sv-' + n); })[0];
+    if (!fx || still.matches || !doc.startViewTransition) { apply(); return; }
+    var h = doc.documentElement, r = (closest(t, 'button') || sw).getBoundingClientRect();
+    h.setAttribute('data-theme-fx', fx);
+    h.style.setProperty('--tx', Math.round(r.left + r.width / 2) + 'px'); h.style.setProperty('--ty', Math.round(r.top + r.height / 2) + 'px');
+    function done() { h.removeAttribute('data-theme-fx'); h.style.removeProperty('--tx'); h.style.removeProperty('--ty'); }
+    doc.startViewTransition(apply).finished.then(done, done);
+  }
+  // [data-mo-close] on a button closes the nearest element with a mo- class.
+  doc.addEventListener('click', function (e) {
+    var el = closest(e.target, '[data-mo-close]'); if (!el || disabled(el)) return;
+    for (var box = el; box && box !== doc.body; box = box.parentElement) if (moLeave(box)) return;
+  });
+  // Showcase replay, for cards and docs: [data-mo-loop] repeats a change every 2.8 s.
+  //   "leave"         leaves, then enters again
+  //   "swap"          the shown child leaves while the next one enters
+  //   "count:a,b,c"   a .mk-num changes through the values
+  //   any other word  that class comes off for a moment and goes back on (is-done, done, chg)
+  var loopN = 0;
+  setInterval(function () {
+    if (still.matches || doc.hidden) return;
+    loopN++;
+    doc.querySelectorAll('[data-mo-loop]').forEach(function (el) {
+      var v = el.getAttribute('data-mo-loop');
+      if (v === 'leave') moLeave(el, function () { setTimeout(function () { moEnter(el); }, 400); });
+      else if (v === 'swap') {
+        var kids = el.children, cur = -1;
+        for (var i = 0; i < kids.length; i++) if (!kids[i].hidden) cur = i;
+        moEnter(kids[(cur + 1) % kids.length]);
+        if (cur >= 0 && !moLeave(kids[cur])) kids[cur].hidden = true;
+      } else if (v.indexOf('count:') === 0) {
+        var vals = v.slice(6).split(','); moNumber(el.matches('.mk-num') ? el : el.querySelector('.mk-num'), vals[loopN % vals.length]);
+      } else { el.classList.remove(v); setTimeout(function () { el.classList.add(v); }, 600); }
+    });
+  }, 2800);
+  window.vsMotion = { leave: moLeave, enter: moEnter, state: moState, number: moNumber, replay: replay };
 })();
