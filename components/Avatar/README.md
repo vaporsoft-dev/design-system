@@ -9,3 +9,14 @@ Avatars are square (2 px corners), like everything else in the clean room, and l
 - **Groups** sit side by side 2 px apart, never overlapping, so no initials are cut; the last tile counts the rest.
 - **People rows**: 40 px avatar, name and handle, and a role badge on the right.
 - Sizes: 20, 24, 32, 40, 56, 72.
+
+## Styles
+
+Add one class to `.av5`. Sizes, presence, verified and groups work with every style.
+
+| Class | Look | Use |
+| --- | --- | --- |
+| `.av5` | Square tile in a tint chosen from the name | People, the default |
+| `.sv-outline` | Ink initials on panel inside a hairline; ignores the tint | Quiet lists and dense tables |
+| `.sv-mono` | Mono initials | Technical surfaces: commits, logs, the terminal |
+| `.sv-corner` | The loom's carmine square in the top left corner | Team and staff accounts |

@@ -3348,3 +3348,547 @@ button.ta:hover{opacity:1;text-decoration-thickness:2px}
 .otp{position:relative}
 .otp>input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:none;opacity:0;font-size:16px;cursor:text}
 .otp>input:focus{outline:0}
+
+/* ===== 60-styles.css ===== */
+/* ================================================================
+   Style variants (23 Dec 2026)
+   Every component that is not part of the backbone offers styles:
+   the default plus named alternatives. A style is one more class on
+   the component's root, prefixed sv- (for example .toast.sv-paper).
+   Motion styles (sv-mo-*) choose how a component appears or moves;
+   they combine with any look. Each selector starts with the
+   component's own class so the CSS splitter files it with that part.
+   ================================================================ */
+
+/* ---------- Shared motion ----------
+   from-only keyframes: the element animates from this state to its own.
+   Under reduced motion the travelling ones become plain fades. */
+@keyframes sv-k-fade{from{opacity:0}}
+@keyframes sv-k-rise{from{opacity:0;translate:0 8px}}
+@keyframes sv-k-drop{from{opacity:0;translate:0 -6px}}
+@keyframes sv-k-wipe{from{opacity:0;clip-path:inset(-40px 100% -40px -40px)}to{clip-path:inset(-40px)}}
+@keyframes sv-k-unfold{from{opacity:0;clip-path:inset(-40px -40px 100% -40px)}to{clip-path:inset(-40px)}}
+@media (prefers-reduced-motion:reduce){
+  @keyframes sv-k-rise{from{opacity:0}}
+  @keyframes sv-k-drop{from{opacity:0}}
+  @keyframes sv-k-wipe{from{opacity:0}}
+  @keyframes sv-k-unfold{from{opacity:0}}
+}
+
+/* ---------- Styles specimen (showcase only) ---------- */
+.svx{align-self:stretch;display:grid;gap:16px;margin-top:8px;padding-top:16px;border-top:1px solid var(--line-strong);min-width:0}
+.svx-h{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+.svx-k{width:20px;height:20px;flex:none;display:grid;place-items:center;background:var(--carmine-fill);color:var(--on-carmine);font:700 11px/1 var(--font-kanji);border-radius:2px}
+.svx-h .cap{color:var(--ink)}
+.svx-h small{font:12px/1.4 var(--font-body);color:var(--mute)}
+.svx-h .btn{margin-left:auto}
+.svx-g{display:grid;gap:24px;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--svw,240px)),1fr));min-width:0}
+.svx-i{display:grid;gap:12px;align-content:start;justify-items:start;min-width:0}
+.svx-i>.svx-l{justify-self:stretch}
+.svx-l{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;padding-bottom:4px;border-bottom:1px dashed var(--line);font:500 10px/16px var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.svx-l b{color:var(--carmine);font-weight:500}
+.svx-l code{margin-left:auto;font:500 11px/16px var(--font-mono);letter-spacing:0;text-transform:none;color:var(--ink)}
+.svx-i>.svx-f{justify-self:stretch;min-width:0}
+.svx-pad{padding:8px 0}
+.svx-f>*+*,.svx-i>.pgr2-v+.pgr2-h{margin-top:12px}
+.svx-p{margin:0;font-size:14px;line-height:1.6;color:var(--soft)}
+.svx-st{display:grid;gap:16px}
+.svx-st>*+*{margin-top:0}
+.svx-f>.sh{margin:0}
+
+/* ================= Link ================= */
+.lnk.sv-quiet{color:var(--ink);text-decoration-color:var(--line-strong)}
+.lnk.sv-quiet:hover,.lnk.sv-quiet.is-hover{color:var(--carmine);text-decoration-color:currentColor}
+.lnk.sv-mono{font:500 12px/1.4 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;text-underline-offset:5px;text-decoration-color:color-mix(in srgb,var(--carmine) 40%,transparent)}
+.lnk.sv-mono:hover,.lnk.sv-mono.is-hover{text-decoration-color:currentColor;text-decoration-thickness:1px}
+.lnk.sv-mark{--mk:color-mix(in srgb,var(--carmine) 16%,transparent);color:var(--ink);text-decoration:none;background:linear-gradient(var(--mk),var(--mk)) 0 100%/100% 40% no-repeat;box-shadow:inset 0 -1px var(--carmine);transition:background-size var(--dur-quick) var(--ease-out)}
+.lnk.sv-mark:hover,.lnk.sv-mark.is-hover{background-size:100% 100%}
+.navl.sv-tick{display:inline-flex;align-items:center;gap:8px}
+.navl.sv-tick::before{content:"";width:6px;height:6px;flex:none;box-shadow:inset 0 0 0 1px transparent}
+.navl.sv-tick:hover::before,.navl.sv-tick.is-hover::before{box-shadow:inset 0 0 0 1px var(--line-strong)}
+.navl.sv-tick[aria-current]{box-shadow:none}
+.navl.sv-tick[aria-current]::before{background:var(--carmine-fill);box-shadow:none}
+.navl.sv-plate{padding:8px 12px}
+.navl.sv-plate:hover,.navl.sv-plate.is-hover{background:var(--alt)}
+.navl.sv-plate[aria-current]{background:var(--ink);color:var(--bg);box-shadow:none}
+
+/* ================= Kbd ================= */
+.kbd.sv-flat{border-bottom-width:1px;background:var(--well)}
+.kbd.sv-ink{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.kbd.sv-cap{height:28px;min-width:28px;padding:3px 5px;align-items:flex-start;justify-content:flex-start;border-bottom-width:3px;font-size:10px;line-height:1;color:var(--ink)}
+.kbd.sv-text{min-width:0;padding:0 2px;border-color:transparent;background:none;color:var(--ink);box-shadow:inset 0 -1px var(--line-strong)}
+
+/* ================= Divider ================= */
+.dvd.sv-dash{height:0;background:none;border-top:1px dashed var(--line-strong)}
+.dvl.sv-dash::before,.dvl.sv-dash::after{height:0;background:none;border-top:1px dashed var(--line-strong)}
+.dvd.sv-rule{height:2px;background:linear-gradient(var(--carmine),var(--carmine)) 0 0/32px 2px no-repeat,linear-gradient(var(--line),var(--line)) 0 100%/100% 1px no-repeat}
+.dvl.sv-rule::before{flex:0 0 32px;height:2px;background:var(--carmine)}
+.dvd.sv-ticks{height:9px;background:linear-gradient(var(--line-strong),var(--line-strong)) 0 50%/100% 1px no-repeat,linear-gradient(var(--soft),var(--soft)) 0 0/1px 100% no-repeat,linear-gradient(var(--soft),var(--soft)) 100% 0/1px 100% no-repeat}
+.dvl.sv-ticks::before,.dvl.sv-ticks::after{height:9px;background:linear-gradient(var(--line-strong),var(--line-strong)) 0 50%/100% 1px no-repeat}
+.dvl.sv-ticks::before{background:linear-gradient(var(--line-strong),var(--line-strong)) 0 50%/100% 1px no-repeat,linear-gradient(var(--soft),var(--soft)) 0 0/1px 100% no-repeat}
+.dvl.sv-ticks::after{background:linear-gradient(var(--line-strong),var(--line-strong)) 0 50%/100% 1px no-repeat,linear-gradient(var(--soft),var(--soft)) 100% 0/1px 100% no-repeat}
+.dvd.sv-double{height:5px;box-sizing:border-box;background:none;border-block:1px solid var(--line-strong)}
+.dvl.sv-double::before,.dvl.sv-double::after{height:5px;box-sizing:border-box;background:none;border-block:1px solid var(--line-strong)}
+
+/* ================= Tabs ================= */
+.tabs.sv-plate{gap:0;box-shadow:inset 0 -1px var(--line-strong)}
+.tabs.sv-plate button[aria-selected=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+.tabs.sv-plate button[aria-selected=true] .cnt{background:var(--bg);color:var(--ink)}
+.tabs.v.sv-plate{box-shadow:inset 1px 0 var(--line-strong)}
+.tabs.sv-mark button{font:500 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase}
+.tabs.sv-mark button::before{content:"";width:6px;height:6px;flex:none;box-shadow:inset 0 0 0 1px var(--line-strong)}
+.tabs.sv-mark button[aria-selected=true]{box-shadow:none}
+.tabs.sv-mark button[aria-selected=true]::before{background:var(--carmine-fill);box-shadow:none}
+.tabs.sv-crop button{--cm:transparent}
+.tabs.sv-crop button[aria-selected=true]{--cm:var(--carmine);box-shadow:none;background-color:var(--carmine-tint)}
+/* Motion: fade works with every look; grow and wipe draw the underline (default and .v). */
+.tabs.sv-mo-fade button{transition:color var(--dur-base) var(--ease-out),background-color var(--dur-base) var(--ease-out),box-shadow var(--dur-base) var(--ease-out)}
+.tabs.sv-mo-grow button,.tabs.sv-mo-wipe button{position:relative}
+.tabs.sv-mo-grow button[aria-selected=true],.tabs.sv-mo-wipe button[aria-selected=true]{box-shadow:none}
+.tabs.sv-mo-grow button::after,.tabs.sv-mo-wipe button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--carmine);transform:scaleX(0);transition:transform var(--dur-base) var(--ease-out)}
+.tabs.sv-mo-wipe button::after{transform-origin:0 50%}
+.tabs.v.sv-mo-grow button::after,.tabs.v.sv-mo-wipe button::after{right:auto;top:0;width:2px;height:auto;transform:scaleY(0)}
+.tabs.v.sv-mo-wipe button::after{transform-origin:50% 0}
+.tabs.sv-mo-grow button[aria-selected=true]::after,.tabs.sv-mo-wipe button[aria-selected=true]::after,
+.tabs.v.sv-mo-grow button[aria-selected=true]::after,.tabs.v.sv-mo-wipe button[aria-selected=true]::after{transform:none}
+@media (prefers-reduced-motion:reduce){
+  .tabs.sv-mo-grow button::after,.tabs.sv-mo-wipe button::after,.tabs.v.sv-mo-grow button::after,.tabs.v.sv-mo-wipe button::after{transform:none;opacity:0;transition:opacity var(--dur-base) var(--ease-out)}
+  .tabs.sv-mo-grow button[aria-selected=true]::after,.tabs.sv-mo-wipe button[aria-selected=true]::after,
+  .tabs.v.sv-mo-grow button[aria-selected=true]::after,.tabs.v.sv-mo-wipe button[aria-selected=true]::after{opacity:1}
+}
+
+/* ================= Accordion ================= */
+.acc.sv-boxed{border-top:0;display:grid;gap:8px}
+.acc.sv-boxed .acc-i{border:1px solid var(--line-strong);background:var(--panel);padding:0 16px}
+.acc.sv-boxed .acc-i.op{box-shadow:inset 2px 0 var(--carmine)}
+.acc.sv-band{border:1px solid var(--line-strong)}
+.acc.sv-band .acc-i:last-child{border-bottom:0}
+.acc.sv-band .acc-s{padding:0 16px;background:var(--alt)}
+.acc.sv-band .acc-i.op .acc-s{background:var(--panel);box-shadow:inset 0 2px var(--carmine)}
+.acc.sv-band .acc-c{padding:0 16px 16px;background:var(--panel)}
+.acc.sv-index{counter-reset:sv-acc}
+.acc.sv-index .acc-i{counter-increment:sv-acc}
+.acc.sv-index .acc-s{height:40px;font-size:14px}
+.acc.sv-index .acc-s::before{content:counter(sv-acc,decimal-leading-zero);flex:none;width:24px;font:500 11px var(--font-mono);letter-spacing:.06em;color:var(--mute)}
+.acc.sv-index .acc-i.op .acc-s::before{color:var(--carmine)}
+.acc.sv-index .acc-c{padding-left:36px;font-size:13px}
+/* Motion: how a section's content appears when it opens. */
+.acc.sv-mo-fade .acc-i.op .acc-c{animation:sv-k-fade var(--dur-base) var(--ease-out) backwards}
+.acc.sv-mo-drop .acc-i.op .acc-c{animation:sv-k-drop var(--dur-base) var(--ease-out) backwards}
+.acc.sv-mo-unfold .acc-i.op .acc-c{animation:sv-k-unfold var(--dur-slow) var(--ease-std) backwards}
+
+/* ================= Breadcrumb ================= */
+.bc.sv-step .sp2{font-size:0;line-height:0;width:5px;height:5px;margin:0 3px 0 1px;border:solid var(--mute);border-width:1px 1px 0 0;transform:rotate(45deg)}
+.bc.sv-plate{gap:4px 0}
+.bc.sv-plate .sp2{display:none}
+.bc.sv-plate>a,.bc.sv-plate>[aria-current],.bc.sv-plate>.jp{display:inline-flex;align-items:center;height:28px;padding:0 10px;border:1px solid var(--line-strong);margin-right:-1px}
+.bc.sv-plate>a:hover{position:relative;border-color:var(--ink);color:var(--ink)}
+.bc.sv-plate>[aria-current]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.bc.sv-plate>.jp{background:var(--carmine-fill);border-color:var(--carmine-fill);color:var(--on-carmine)}
+.bc.sv-quiet{font:400 13px var(--font-body);letter-spacing:0;text-transform:none}
+.bc.sv-quiet .sp2{color:var(--mute)}
+.bc.sv-quiet .jp{font-size:13px}
+
+/* ================= Stepper ================= */
+.stp.sv-bar{gap:4px}
+.stp.sv-bar li{justify-items:start;text-align:left;gap:4px;padding-top:12px;box-shadow:inset 0 3px var(--line-strong)}
+.stp.sv-bar li::after{content:none}
+.stp.sv-bar b,.stp.sv-bar .dn b,.stp.sv-bar .cu b{width:auto;height:auto;display:block;border:0;background:none;font:500 10px/1.2 var(--font-mono);letter-spacing:.1em;color:var(--mute)}
+.stp.sv-bar .dn{box-shadow:inset 0 3px var(--carmine-fill)}
+.stp.sv-bar .dn b{color:var(--carmine)}
+.stp.sv-bar .cu{box-shadow:inset 0 3px var(--ink)}
+.stp.sv-bar .cu b{color:var(--ink)}
+.stp.sv-outline .dn b{background:var(--panel);border-color:var(--carmine);color:var(--carmine)}
+.stp.sv-outline .cu b{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.stp.sv-inline{flex-wrap:wrap;gap:8px 0}
+.stp.sv-inline li{flex:1 0 auto;display:flex;align-items:center;gap:8px;text-align:left;white-space:nowrap}
+.stp.sv-inline li:last-child{flex:none}
+.stp.sv-inline li::after{position:static;flex:1 1 12px;min-width:12px;height:1px;margin:0 8px 0 4px}
+.stp.sv-inline b{width:20px;height:20px;flex:none;font-size:10px}
+
+/* ================= Pager ================= */
+.pgr2-v.sv-square .pgr2-i i,.pgr2-v.sv-square .pgr2-i.on i{width:6px;height:6px;background:none;box-shadow:inset 0 0 0 1px var(--line-strong)}
+.pgr2-v.sv-square .pgr2-i:hover i{box-shadow:inset 0 0 0 1px var(--ink)}
+.pgr2-v.sv-square .pgr2-i.on i{background:var(--carmine-fill);box-shadow:none}
+.pgr2-h.sv-square .pgr2-s i.on{width:8px}
+.pgr2-v.sv-num .pgr2-i{grid-template-columns:28px 1fr}
+.pgr2-v.sv-num .pgr2-i i{display:none}
+.pgr2-v.sv-num .pgr2-i span{display:grid;place-items:center;width:24px;height:20px;letter-spacing:.04em;box-shadow:inset 0 0 0 1px var(--line)}
+.pgr2-v.sv-num .pgr2-i.on span{background:var(--carmine-fill);color:var(--on-carmine);box-shadow:none}
+.pgr2-h.sv-num .pgr2-s{display:none}
+.pgr2-h.sv-num .pgr2-n{min-width:96px;text-align:center;font-size:12px}
+.pgr2-v.sv-rail{gap:0;box-shadow:inset 1px 0 var(--line-strong)}
+.pgr2-v.sv-rail .pgr2-i{grid-template-columns:24px 1fr;padding-left:16px;transition:box-shadow var(--dur-base) var(--ease-out)}
+.pgr2-v.sv-rail .pgr2-i i{display:none}
+.pgr2-v.sv-rail .pgr2-i:hover{box-shadow:inset 1px 0 var(--ink)}
+.pgr2-v.sv-rail .pgr2-i.on{box-shadow:inset 2px 0 var(--carmine-fill)}
+.pgr2-h.sv-rail .pgr2-s{gap:2px}
+.pgr2-h.sv-rail .pgr2-s i,.pgr2-h.sv-rail .pgr2-s i.on{width:16px;height:2px;border:0;background:var(--line-strong)}
+.pgr2-h.sv-rail .pgr2-s i.on{background:var(--carmine-fill)}
+
+/* ================= Pagination ================= */
+.pgn.sv-plate [aria-current]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.pgn.sv-joined{gap:0}
+.pgn.sv-joined>a,.pgn.sv-joined>span{border-color:var(--line-strong);border-radius:0;margin-left:-1px}
+.pgn.sv-joined>:first-child{margin-left:0}
+.pgn.sv-joined>a:hover{position:relative;border-color:var(--ink)}
+.pgn.sv-joined>[aria-current]{position:relative;background:var(--carmine-tint);border-color:var(--carmine);color:var(--carmine)}
+.pgn.sv-quiet{gap:2px}
+.pgn.sv-quiet>a,.pgn.sv-quiet>span{min-width:28px;border-color:transparent}
+.pgn.sv-quiet>a:hover{border-color:transparent;color:var(--ink);box-shadow:inset 0 -1px var(--line-strong)}
+.pgn.sv-quiet>[aria-current]{border-color:transparent;color:var(--ink);box-shadow:inset 0 -2px var(--carmine)}
+
+/* ================= FilterBar ================= */
+.flt.sv-band{background:var(--alt);border-color:var(--line-strong)}
+.flt.sv-band .iw,.flt.sv-band .chip:not(.on),.flt.sv-band .sel{background:var(--panel)}
+.flt.sv-bare{padding:0 0 8px;border-color:transparent;background:none;box-shadow:inset 0 -1px var(--line)}
+.flt.sv-ink .chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.flt.sv-ink .chip.on button,.flt.sv-ink .chip.on .xb{color:inherit}
+.flt.sv-ink .chip.on:hover{border-color:var(--ink)}
+.flt.sv-ink .clr{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+
+/* ================= SectionHead ================= */
+.sh.sv-rule{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px 12px;padding-top:16px;background:linear-gradient(var(--carmine),var(--carmine)) 0 0/40px 2px no-repeat}
+.sh.sv-rule .jp{grid-row:1;grid-column:1;font-size:16px;line-height:16px}
+.sh.sv-rule .lab{grid-row:1;grid-column:2}
+.sh.sv-rule h2,.sh.sv-rule p{grid-column:1/-1}
+.sh.sv-plate .jp{align-self:stretch;display:grid;place-items:center;min-width:72px;padding:0 10px;box-sizing:border-box;background:var(--carmine-fill);color:var(--on-carmine);font-size:28px;line-height:1}
+.sh.sv-centre{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+.sh.sv-centre .jp{grid-row:auto;font-size:40px;margin-bottom:4px}
+.sh.sv-centre .lab,.sh.sv-centre p{grid-column:auto}
+
+/* ================= StatBlock ================= */
+.stats.sv-plate{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.stats.sv-plate div{border-left-color:color-mix(in srgb,var(--bg) 18%,transparent)}
+.stats.sv-plate b{color:var(--bg)}
+.stats.sv-plate .lab,.stats.sv-plate small{color:color-mix(in srgb,var(--bg) 66%,var(--ink))}
+.stats.sv-edge{gap:16px;border:0;background:none}
+.stats.sv-edge div,.stats.sv-edge div:first-child{padding:4px 0 4px 16px;border-left:2px solid var(--carmine)}
+.stats.sv-crop{gap:8px;border:0;background:none}
+.stats.sv-crop div,.stats.sv-crop div:first-child{border-left:0}
+
+/* ================= LanguageBar ================= */
+.lbar.sv-thin{height:4px;gap:1px;margin:8px 0 12px}
+.lbar.sv-framed{height:20px;padding:3px;gap:3px;box-sizing:border-box;border:1px solid var(--line-strong);background:var(--well)}
+.lbar.sv-mono .l-1,.lleg.sv-mono .l-1{background:var(--ink)}
+.lbar.sv-mono .l-2,.lleg.sv-mono .l-2{background:var(--soft)}
+.lbar.sv-mono .l-3,.lleg.sv-mono .l-3{background:var(--mute)}
+.lbar.sv-mono .l-4,.lleg.sv-mono .l-4{background:var(--line-strong)}
+
+/* ================= SpecChip ================= */
+.spec.sv-ink{background:var(--ink);border-color:var(--ink)}
+.spec.sv-ink>div{border-color:color-mix(in srgb,var(--bg) 18%,transparent)}
+.spec.sv-ink dt,.spec.sv-ink dd.na{color:color-mix(in srgb,var(--bg) 62%,var(--ink))}
+.spec.sv-ink dd{color:var(--bg)}
+.spec.sv-bare{border-color:transparent;background:none}
+.spec.sv-bare>div{padding-block:4px}
+.spec.sv-bare>div:first-child{padding-left:0}
+.spec.sv-edge{box-shadow:inset 0 2px var(--carmine)}
+.spec.sv-edge>div{padding-top:10px}
+.spec.sv-inline>div{flex-direction:row;align-items:baseline;gap:8px}
+
+/* ================= Chart ================= */
+.chart.sv-plate{padding-top:0}
+.chart.sv-plate>:first-child{display:block;margin:0 -16px 12px;padding:8px 16px;background:var(--alt);border-bottom:1px solid var(--line)}
+.chart.sv-grid{border-color:var(--line-strong);background-image:radial-gradient(var(--line) 1px,transparent 1.2px);background-size:12px 12px;background-position:6px 6px}
+.chart.sv-bare{padding:0;border-color:transparent;background:none}
+.chart.sv-crop{border-color:transparent;background-color:transparent}
+
+/* ================= ActivityList ================= */
+.ac5.sv-cards ol{display:grid;gap:8px}
+.ac5.sv-cards ol::before{content:none}
+.ac5.sv-cards .ac5-i{padding:12px;border:1px solid var(--line);background:var(--panel)}
+.ac5.sv-cards .ac5-i.k-release{box-shadow:inset 2px 0 var(--carmine)}
+.ac5.sv-dense ol::before{left:9.5px;top:10px;bottom:10px}
+.ac5.sv-dense .ac5-i{grid-template-columns:20px minmax(0,1fr) auto;gap:8px;padding:4px 0}
+.ac5.sv-dense .ac5-ic{width:20px;height:20px}
+.ac5.sv-dense .ac5-ic .i{width:12px;height:12px}
+.ac5.sv-dense .ac5-ic .seal{--s:20px;font-size:10px}
+.ac5.sv-dense .ac5-b{gap:0;padding-top:0}
+.ac5.sv-dense .ac5-b p{font-size:13px;line-height:20px}
+.ac5.sv-dense .ac5-m{font-size:11px}
+.ac5.sv-dense .ac5-df{padding-top:2px}
+.ac5.sv-ledger ol{border-top:1px solid var(--line)}
+.ac5.sv-ledger ol::before{content:none}
+.ac5.sv-ledger .ac5-i{padding:12px 0;border-bottom:1px solid var(--line)}
+.ac5.sv-ledger .ac5-ic{box-shadow:none;background:none}
+
+/* ================= Timeline ================= */
+.tln.sv-dates{padding-left:0}
+.tln.sv-dates::before{left:113.5px}
+.tln.sv-dates .tli{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:36px;align-items:start}
+.tln.sv-dates .tli::before{left:108px}
+.tln.sv-dates .tli small{grid-column:1;grid-row:1/span 2;margin:0;padding-top:3px;text-align:right}
+.tln.sv-dates .tli b,.tln.sv-dates .tli p{grid-column:2}
+.tln.sv-boxed{gap:8px}
+.tln.sv-boxed .tli{padding:12px 16px;border:1px solid var(--line);background:var(--panel)}
+.tln.sv-boxed .tli::before{left:-26px;top:17px}
+.tln.sv-boxed .tli.on{border-color:var(--line-strong);box-shadow:inset 2px 0 var(--carmine)}
+.tln.sv-dense{gap:8px}
+.tln.sv-dense .tli::before{left:-24px;top:3px;width:7px;height:7px}
+.tln.sv-dense .tli b{font-size:14px}
+.tln.sv-dense .tli small{display:inline;margin:0 0 0 8px}
+.tln.sv-dense .tli p{font-size:12px}
+
+/* ================= Avatar ================= */
+.av5.sv-outline{background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-strong)}
+.av5.sv-mono{font-family:var(--font-mono);font-weight:600;font-size:calc(var(--s)*.32);letter-spacing:.04em}
+.av5.sv-corner::before{content:"";position:absolute;left:0;top:0;width:max(3px,calc(var(--s)*.14));height:max(3px,calc(var(--s)*.14));background:var(--carmine)}
+.av5.t-car.sv-corner::before{background:var(--ink)}
+
+/* ================= Tooltip ================= */
+.tip.sv-paper{background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-strong),var(--shadow-lift)}
+.tip.sv-paper::after{background:var(--panel);box-shadow:1px 1px 0 var(--line-strong)}
+.tip.sv-paper .kbd{border-color:var(--line-strong);color:var(--soft)}
+.tip.sv-carmine{background:var(--carmine-fill);color:var(--on-carmine)}
+.tip.sv-carmine::after{background:var(--carmine-fill)}
+.tip.sv-carmine .kbd{border-color:color-mix(in srgb,var(--on-carmine) 40%,transparent)}
+.tip.sv-label{padding:6px 8px;font:500 10px/1.2 var(--font-mono);letter-spacing:.1em;text-transform:uppercase}
+.tip.sv-label::after{content:none}
+.tip.sv-label .kbd{height:16px;min-width:16px;padding:0 4px;letter-spacing:0}
+.tip.sv-mo-fade{animation:sv-k-fade var(--dur-quick) var(--ease-out) backwards}
+.tip.sv-mo-rise{animation:sv-k-rise var(--dur-base) var(--ease-out) backwards}
+.tip.sv-mo-wipe{animation:sv-k-wipe var(--dur-base) var(--ease-std) backwards}
+
+/* ================= CompareSlider ================= */
+.cmpr.sv-ink .h{background:var(--ink)}
+.cmpr.sv-ink .h::after{border-color:var(--ink);background-image:linear-gradient(var(--ink),var(--ink))}
+.cmpr.sv-ink:hover .h::after{background-color:var(--alt)}
+.cmpr.sv-ink .lb2{background:var(--ink);color:var(--bg)}
+.cmpr.sv-hairline .h{width:1px;margin-left:0}
+.cmpr.sv-hairline .h::after,.cmpr.sv-hairline:hover .h::after{width:10px;height:10px;margin:-5px 0 0 -5px;border:0;background:var(--carmine-fill)}
+.cmpr.sv-hairline .lb2{box-shadow:inset 0 0 0 1px var(--line-strong)}
+.cmpr.sv-tabs .lb2{top:0;bottom:auto;padding:6px 10px;border-bottom:1px solid var(--line-strong)}
+.cmpr.sv-tabs .lb2.l{left:0;border-right:1px solid var(--line-strong)}
+.cmpr.sv-tabs .lb2.r{right:0;border-left:1px solid var(--line-strong)}
+.cmpr.sv-tabs .h::after{top:auto;bottom:0;height:24px;margin:0 0 0 -8px;border-bottom:0}
+
+/* ================= EmptyState ================= */
+.empty.sv-solid{border-style:solid;border-color:var(--line);background:var(--well)}
+.empty.sv-crop{border-color:transparent}
+.empty.sv-row{grid-template-columns:auto minmax(0,1fr);justify-items:start;align-items:start;align-content:start;column-gap:20px;row-gap:4px;text-align:left;border-style:solid;border-color:var(--line)}
+.empty.sv-row .es-k{grid-row:1/span 3;width:56px;height:56px}
+.empty.sv-row .es-k b{font-size:30px}
+.empty.sv-row>:not(.es-k){grid-column:2}
+.empty.sv-row p{max-width:none}
+.empty.sv-row .btn{margin-top:8px}
+
+/* ================= Tag ================= */
+.tag.sv-outline{background:none;border-color:var(--line-strong)}
+.tag.sv-outline:hover,.tag.sv-outline.is-hover{border-color:var(--ink)}
+.tag.sv-outline.on{background:none;border-color:var(--carmine);color:var(--carmine)}
+.tag.sv-bare{gap:2px;padding:0 2px;border-color:transparent;background:none}
+.tag.sv-bare::before{color:var(--carmine)}
+.tag.sv-bare:hover,.tag.sv-bare.is-hover{border-color:transparent;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.tag.sv-bare.on{border-color:transparent;background:none;color:var(--carmine);box-shadow:inset 0 -2px var(--carmine)}
+.tag.sv-edge{padding-left:10px;border-color:var(--line);background:var(--well);box-shadow:inset 2px 0 var(--line-strong);font-family:var(--font-mono);font-size:11px}
+.tag.sv-edge::before{content:none}
+.tag.sv-edge:hover,.tag.sv-edge.is-hover{border-color:var(--line-strong);box-shadow:inset 2px 0 var(--ink)}
+.tag.sv-edge.on{border-color:var(--line);background:var(--carmine-tint);box-shadow:inset 2px 0 var(--carmine);color:var(--carmine)}
+
+/* ================= LanguageChip ================= */
+.lng.sv-chip{height:24px;padding:0 8px;box-sizing:border-box;border:1px solid var(--line-strong);background:var(--panel)}
+.lng.sv-edge{height:24px;padding:0 8px 0 0;box-sizing:border-box;border:1px solid var(--line-strong);background:var(--panel)}
+.lng.sv-edge i{width:3px;height:auto;align-self:stretch;box-shadow:none}
+.lng.sv-split{height:24px;padding-left:8px;box-sizing:border-box;border:1px solid var(--line-strong);background:var(--panel)}
+.lng.sv-split em{align-self:stretch;display:inline-flex;align-items:center;padding:0 8px;border-left:1px solid var(--line-strong);background:var(--well)}
+.lng.sv-split:not(:has(em)){padding-right:8px}
+
+/* ================= PlatformBadge ================= */
+.plat.sv-ink{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.plat.sv-ink .i{color:inherit}
+.plat.sv-ink.plan{background:none;border-color:var(--line-strong);color:var(--mute)}
+.plat.sv-ink.plan .i{color:var(--mute)}
+.plat.sv-bare{padding:0;border-color:transparent}
+.plat.sv-bare.plan{border-width:0 0 1px;border-color:var(--line-strong)}
+.plat.sv-split{gap:8px;padding-left:0}
+.plat.sv-split .i{box-sizing:content-box;align-self:stretch;height:auto;padding:0 6px;background:var(--well);border-right:1px solid var(--line-strong)}
+.plat.sv-split.plan .i{border-right-style:dashed}
+
+/* ================= FeatureCard ================= */
+.fc.sv-edge{padding:16px 0 0;border-width:2px 0 0;border-color:var(--carmine);border-radius:0;background:none}
+.fc.sv-plate .jp{justify-self:start;display:grid;place-items:center;min-width:48px;height:48px;padding:0 8px;box-sizing:border-box;background:var(--carmine-fill);color:var(--on-carmine);font-size:20px}
+.fc.sv-ink{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.fc.sv-ink h4{color:var(--bg)}
+.fc.sv-ink p{color:color-mix(in srgb,var(--bg) 72%,var(--ink))}
+.fc.sv-ink .jp{color:color-mix(in srgb,var(--carmine) 60%,var(--bg))}
+.fc.sv-crop{border-color:transparent;background-color:transparent}
+
+/* ================= MediaCard ================= */
+.mc.sv-overlay{position:relative}
+.mc.sv-overlay .im{border-bottom:0}
+.mc.sv-overlay .mc-f{position:absolute;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--ink) 90%,transparent);color:var(--bg)}
+.mc.sv-overlay .mc-f small{color:color-mix(in srgb,var(--bg) 66%,var(--ink))}
+.mc.sv-overlay .mc-f .ib2{color:var(--bg)}
+.mc.sv-overlay .mc-f .ib2:hover{background:color-mix(in srgb,var(--bg) 14%,transparent);color:var(--bg)}
+.mc.sv-bare{overflow:visible;border-color:transparent;background:none}
+.mc.sv-bare .im{border:1px solid var(--line)}
+.mc.sv-bare .mc-f{padding:8px 0 0}
+.mc.sv-crop{overflow:visible;padding:8px;border-color:transparent;background-color:transparent}
+.mc.sv-crop .im{border:1px solid var(--line)}
+.mc.sv-crop .mc-f{padding:12px 4px 4px}
+
+/* ================= AssetCard ================= */
+.as7.sv-flat{border-color:transparent;background:none}
+.as7.sv-flat .as7-p{border:1px solid var(--line)}
+.as7.sv-flat .as7-b{padding:12px 0 8px}
+.as7.sv-flat .as7-ft{padding:8px 0 0}
+.as7.sv-flat.on{border-color:transparent;box-shadow:none;background:none}
+.as7.sv-flat.on .as7-p{border-color:var(--carmine);box-shadow:inset 0 0 0 1px var(--carmine)}
+.as7.sv-dense .as7-p{padding:28px 6px 6px}
+.as7.sv-dense .as7-fs{gap:6px}
+.as7.sv-dense .as7-b{gap:6px;padding:12px 12px 8px}
+.as7.sv-dense .as7-t h4{font-size:14px}
+.as7.sv-dense .as7-b>p{font-size:12px}
+.as7.sv-dense .as7-m>div{min-height:26px}
+.as7.sv-dense .as7-ft{padding:8px 12px 12px}
+.as7.sv-plate .as7-p{background:var(--ink);border-bottom-color:var(--ink)}
+.as7.sv-plate .as7-f{border-color:color-mix(in srgb,var(--bg) 22%,var(--ink))}
+
+/* ================= ProfileCard ================= */
+.pcd.sv-centre{justify-items:center;text-align:center}
+.pcd.sv-centre .pcd-h{flex-direction:column;gap:8px}
+.pcd.sv-centre .st3{justify-content:center}
+.pcd.sv-centre>:last-child{display:flex;justify-content:center;gap:8px}
+.pcd.sv-band{padding-top:0}
+.pcd.sv-band .pcd-h{justify-self:stretch;margin:0 -20px;padding:16px 20px;background:var(--alt);border-bottom:1px solid var(--line);border-radius:3px 3px 0 0}
+.pcd.sv-edge{box-shadow:inset 2px 0 var(--carmine)}
+.pcd.sv-edge .st3{gap:0}
+.pcd.sv-edge .st3 span{padding:0 12px;border-left:1px solid var(--line)}
+.pcd.sv-edge .st3 span:first-child{padding-left:0;border-left:0}
+.pcd.sv-edge .st3 b{color:var(--carmine)}
+
+/* ================= Callout ================= */
+.co.sv-outline{background:none;border-left-width:1px;border-color:color-mix(in srgb,var(--c) 55%,var(--line))}
+.co.sv-plate{align-items:flex-start}
+.co.sv-plate>span:first-child{flex:none;display:grid;place-items:center;width:28px;height:28px;background:var(--c)}
+.co.sv-plate>span:first-child .i{margin:0;color:var(--bg)}
+.co.sv-quiet{padding:4px 0 4px 16px;border-width:0 0 0 2px;background:none}
+.co.sv-ink{--cx:color-mix(in srgb,var(--c) 60%,var(--bg));background:var(--ink);border-color:var(--ink);border-left-color:var(--cx);color:var(--bg)}
+.co.sv-ink .i,.co.sv-ink b{color:var(--cx)}
+
+/* ================= HoverCard ================= */
+.hcard.sv-flat{box-shadow:none;border-color:var(--ink)}
+.hcard.sv-edge{box-shadow:inset 0 2px var(--carmine),var(--shadow-lift)}
+.hcard.sv-band .pcd-h{margin:-16px -16px 0;padding:12px 16px;background:var(--alt);border-bottom:1px solid var(--line);border-radius:3px 3px 0 0}
+.hcard.sv-mo-fade{animation:sv-k-fade var(--dur-base) var(--ease-out) backwards}
+.hcard.sv-mo-drop{animation:sv-k-drop var(--dur-base) var(--ease-out) backwards}
+.hcard.sv-mo-unfold{animation:sv-k-unfold var(--dur-slow) var(--ease-std) backwards}
+
+/* ================= ProductCard ================= */
+.card.sv-band{padding-top:0}
+.card.sv-band .card-h{margin:0 -16px;padding:16px;background:var(--alt);border-bottom:1px solid var(--line);border-radius:3px 3px 0 0}
+.card.sv-edge{box-shadow:inset 2px 0 var(--carmine)}
+.card.sv-crop{--cm:var(--mute);border-color:transparent;background-color:transparent}
+.card.sv-crop:hover,.card.sv-crop.is-hover{--cm:var(--carmine);border-color:transparent}
+
+/* ================= ReleaseCard ================= */
+.rc.sv-band{padding-top:0}
+.rc.sv-band .rc-h{margin:0 -20px;padding:12px 20px;background:var(--alt);border-bottom:1px solid var(--line);border-radius:3px 3px 0 0}
+.rc.sv-edge{box-shadow:inset 2px 0 var(--carmine)}
+.rc.sv-ledger{max-width:560px;grid-template-columns:112px minmax(0,1fr);column-gap:20px}
+.rc.sv-ledger .rc-h{grid-row:1/span 2;flex-direction:column;align-items:flex-start;align-self:stretch;gap:8px;padding-right:16px;border-right:1px solid var(--line)}
+.rc.sv-ledger .rc-h small{margin-left:0}
+.rc.sv-ledger>:not(.rc-h){grid-column:2}
+@media (max-width:520px){
+  .rc.sv-ledger{grid-template-columns:minmax(0,1fr)}
+  .rc.sv-ledger .rc-h{grid-row:auto;flex-direction:row;align-items:center;padding-right:0;border-right:0}
+  .rc.sv-ledger .rc-h small{margin-left:auto}
+  .rc.sv-ledger>:not(.rc-h){grid-column:auto}
+}
+
+/* ================= TierCard ================= */
+.tier.sv-band{padding-top:0}
+.tier.sv-band>:first-child{margin:0 -20px;padding:12px 20px;background:var(--alt);border-bottom:1px solid var(--line);border-radius:3px 3px 0 0}
+.tier.sv-band.ft2>:first-child{box-shadow:inset 0 3px var(--carmine)}
+.tier.sv-ink{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tier.sv-ink.ft2{border-color:var(--carmine)}
+.tier.sv-ink .cap,.tier.sv-ink .lab,.tier.sv-ink .pr2 small{color:color-mix(in srgb,var(--bg) 62%,var(--ink))}
+.tier.sv-ink ul{color:color-mix(in srgb,var(--bg) 80%,var(--ink))}
+.tier.sv-ink li .i{color:color-mix(in srgb,var(--ok) 60%,var(--bg))}
+.tier.sv-ink .bdg.car{border-color:currentColor;background:none;color:color-mix(in srgb,var(--carmine) 60%,var(--bg))}
+.tier.sv-crop{--cm:var(--mute);border-color:transparent;background-color:transparent}
+.tier.sv-crop.ft2{--cm:var(--carmine)}
+
+/* ================= DownloadRow ================= */
+.dlr.sv-dense{gap:12px;padding:8px 12px}
+.dlr.sv-dense .ft2 .fi9,.dlr.sv-dense .ft2 .fi2{width:32px;height:32px}
+.dlr.sv-dense .dl-t b{font-size:13px}
+.dlr.sv-bare{padding-inline:0;border-color:transparent;border-bottom-color:var(--line);background:none}
+.dlr.sv-edge{border-color:var(--line-strong);box-shadow:inset 2px 0 var(--carmine)}
+.dlr.sv-cell{gap:0;padding:0}
+.dlr.sv-cell .ft2{align-self:stretch;place-items:center;padding:8px;background:var(--well);border-right:1px solid var(--line)}
+.dlr.sv-cell .dl-t{min-width:0;padding:12px 16px}
+.dlr.sv-cell .btn{margin-right:12px}
+
+/* ================= Banner ================= */
+.bnr.sv-solid{background:var(--c);border-color:var(--c);color:var(--bg)}
+.bnr.sv-solid .i,.bnr.sv-solid a,.bnr.sv-solid button{color:var(--bg)}
+.bnr.sv-ink{--cx:color-mix(in srgb,var(--c) 60%,var(--bg));background:var(--ink);border-color:var(--ink);border-left-color:var(--cx);color:var(--bg)}
+.bnr.sv-ink .i,.bnr.sv-ink a{color:var(--cx)}
+.bnr.sv-ink button{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.bnr.sv-quiet{padding-inline:0;border-width:0 0 1px;border-color:var(--line);background:none}
+
+/* ================= Toast and Notice (one element: .toast) ================= */
+.toast.sv-paper{background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-strong),var(--shadow-lift)}
+.toast.sv-paper.ok .i{color:var(--ok)}
+.toast.sv-paper.er .i{color:var(--danger)}
+.toast.sv-edge{--sc:color-mix(in srgb,var(--carmine) 70%,var(--bg));padding-left:19px;box-shadow:inset 3px 0 var(--sc),var(--shadow-lift)}
+.toast.sv-edge.ok{--sc:color-mix(in srgb,var(--ok) 70%,var(--bg))}
+.toast.sv-edge.er{--sc:color-mix(in srgb,var(--danger) 70%,var(--bg))}
+.toast.sv-band{left:0;right:0;bottom:0;justify-content:center;padding:12px 24px;border-radius:0;box-shadow:inset 0 1px color-mix(in srgb,var(--bg) 14%,transparent);transform:translateY(8px);text-align:center}
+.toast.sv-band.on{transform:none}
+/* Motion: how a toast appears. It always leaves with a fade. */
+.toast.sv-mo-fade,.toast.sv-mo-rise,.toast.sv-mo-drop,.toast.sv-mo-wipe{transform:translate(-50%,0);transition:opacity var(--dur-base) var(--ease-out)}
+.toast.sv-band.sv-mo-fade,.toast.sv-band.sv-mo-rise,.toast.sv-band.sv-mo-drop,.toast.sv-band.sv-mo-wipe{transform:none}
+.toast.sv-mo-rise.on{animation:sv-k-rise var(--dur-slow) var(--ease-out)}
+.toast.sv-mo-drop.on{animation:sv-k-drop var(--dur-slow) var(--ease-out)}
+.toast.sv-mo-wipe.on{animation:sv-k-wipe var(--dur-slow) var(--ease-std)}
+
+/* ================= NotificationCentre ================= */
+.ncen.sv-edge .nci.un{background:none;box-shadow:inset 2px 0 var(--carmine)}
+.ncen.sv-edge .nci.un::after{content:none}
+.ncen.sv-dense .pa-h{height:32px}
+.ncen.sv-dense .nci{gap:8px;padding:8px 12px;font-size:13px}
+.ncen.sv-dense .nci .ib{width:24px;height:24px}
+.ncen.sv-dense .nci .ib .i{width:12px;height:12px}
+.ncen.sv-dense .nci p{font-size:12px}
+.ncen.sv-dense .nci.un::after{top:12px;right:12px}
+.ncen.sv-plate .pa-h{background:var(--ink);border-bottom-color:var(--ink);color:var(--bg);border-radius:3px 3px 0 0}
+.ncen.sv-plate .pa-h .lnk,.ncen.sv-plate .pa-h .ib2{color:inherit}
+
+/* ================= UpdatePrompt ================= */
+.upd.sv-edge{box-shadow:inset 0 2px var(--carmine)}
+.upd.sv-band{padding-top:0}
+.upd.sv-band .upd-h{margin:0 -16px;padding:12px 16px;background:var(--alt);border-bottom:1px solid var(--line);border-radius:3px 3px 0 0}
+.upd.sv-ink{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.upd.sv-ink .upd-h small,.upd.sv-ink ul{color:color-mix(in srgb,var(--bg) 66%,var(--ink))}
+.upd.sv-ink .btn.g{color:var(--bg)}
+.upd.sv-ink .btn.g:hover{background:color-mix(in srgb,var(--bg) 12%,transparent)}
+
+/* ================= Popover ================= */
+.pop.sv-flat{box-shadow:none;border-color:var(--ink)}
+.pop.sv-flat::before{border-color:var(--ink)}
+.pop.sv-edge{box-shadow:inset 0 2px var(--carmine),var(--shadow-lift)}
+.pop.sv-edge::before{background:var(--carmine-fill);border-color:var(--carmine-fill)}
+.pop.sv-band b{margin:-16px -16px 0;padding:10px 16px;background:var(--alt);border-bottom:1px solid var(--line)}
+.pop.sv-band::before{background:var(--alt)}
+.pop.sv-ink{background:var(--ink);border-color:var(--ink);color:color-mix(in srgb,var(--bg) 74%,var(--ink))}
+.pop.sv-ink::before{background:var(--ink);border-color:var(--ink)}
+.pop.sv-ink b,.pop.sv-ink .ch{color:var(--bg)}
+.pop.sv-ink .rdo,.pop.sv-ink .cbx{background:transparent;border-color:color-mix(in srgb,var(--bg) 45%,var(--ink))}
+.pop.sv-ink .rdo.on{border-color:var(--carmine-fill)}
+.pop.sv-mo-fade{animation:sv-k-fade var(--dur-base) var(--ease-out) backwards}
+.pop.sv-mo-drop{animation:sv-k-drop var(--dur-base) var(--ease-out) backwards}
+.pop.sv-mo-unfold{animation:sv-k-unfold var(--dur-slow) var(--ease-std) backwards}
+
+/* ================= Crop marks (shared) =================
+   Ten pixel corners in --cm (default mute) in place of a frame. */
+.tabs.sv-crop button,.stats.sv-crop div,.chart.sv-crop,.empty.sv-crop,.fc.sv-crop,.mc.sv-crop,.card.sv-crop,.tier.sv-crop{
+  background-image:linear-gradient(var(--cm,var(--mute)),var(--cm,var(--mute))),linear-gradient(var(--cm,var(--mute)),var(--cm,var(--mute))),
+    linear-gradient(var(--cm,var(--mute)),var(--cm,var(--mute))),linear-gradient(var(--cm,var(--mute)),var(--cm,var(--mute))),
+    linear-gradient(var(--cm,var(--mute)),var(--cm,var(--mute))),linear-gradient(var(--cm,var(--mute)),var(--cm,var(--mute))),
+    linear-gradient(var(--cm,var(--mute)),var(--cm,var(--mute))),linear-gradient(var(--cm,var(--mute)),var(--cm,var(--mute)));
+  background-size:var(--cl,10px) 1px,1px var(--cl,10px),var(--cl,10px) 1px,1px var(--cl,10px),var(--cl,10px) 1px,1px var(--cl,10px),var(--cl,10px) 1px,1px var(--cl,10px);
+  background-position:0 0,0 0,100% 0,100% 0,0 100%,0 100%,100% 100%,100% 100%;background-repeat:no-repeat}
+.tabs.sv-crop button{--cl:8px}

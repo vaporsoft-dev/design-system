@@ -3,5 +3,83 @@
     <div style="position:relative;height:88px;width:100%">
       <div class="toast on" role="status" style="position:absolute;bottom:20px">Copied #a11f31</div>
     </div>
+    <!--svx-->
+    <section class="svx" aria-label="Styles">
+      <div class="svx-h">
+        <span class="svx-k" lang="ja" aria-hidden="true">様</span>
+        <span class="cap">Styles</span>
+        <small>Add one class to <code>.toast</code>. The band spans the bottom of the window.</small>
+      </div>
+      <div class="svx-g" style="--svw:260px">
+        <div class="svx-i">
+          <div class="svx-l"><b>01</b>Ink<code>.toast</code></div>
+          <div class="svx-pad">
+            <div class="toast on" role="status" style="position:static;transform:none;left:auto;bottom:auto;opacity:1">Copied #a11f31</div>
+          </div>
+        </div>
+        <div class="svx-i">
+          <div class="svx-l"><b>02</b>Paper<code>.sv-paper</code></div>
+          <div class="svx-pad">
+            <div class="toast on sv-paper" role="status" style="position:static;transform:none;left:auto;bottom:auto;opacity:1">Copied #a11f31</div>
+          </div>
+        </div>
+        <div class="svx-i">
+          <div class="svx-l"><b>03</b>Carmine edge<code>.sv-edge</code></div>
+          <div class="svx-pad">
+            <div class="toast on sv-edge" role="status" style="position:static;transform:none;left:auto;bottom:auto;opacity:1">Copied #a11f31</div>
+          </div>
+        </div>
+        <div class="svx-i">
+          <div class="svx-l"><b>04</b>Band<code>.sv-band</code></div>
+          <div class="svx-f">
+            <div class="svx-pad">
+              <div class="toast on sv-band" role="status" style="position:static;transform:none;left:auto;bottom:auto;width:100%;opacity:1">Copied #a11f31</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="svx" aria-label="Motion">
+      <div class="svx-h">
+        <span class="svx-k" lang="ja" aria-hidden="true">動</span>
+        <span class="cap">Motion</span>
+        <small>How a toast appears when <code>.on</code> is added. It always leaves with a fade. Combine with any look.</small>
+        <button class="btn sm g" type="button" data-svx-replay>Replay</button>
+      </div>
+      <div class="svx-g" style="--svw:260px">
+        <div class="svx-i">
+          <div class="svx-l"><b>01</b>Rise and fade<code>default</code></div>
+          <div class="svx-pad">
+            <div class="toast on" role="status" style="position:static;transform:none;left:auto;bottom:auto" data-svx-play="on">Copied #a11f31</div>
+          </div>
+        </div>
+        <div class="svx-i">
+          <div class="svx-l"><b>02</b>Fade<code>.sv-mo-fade</code></div>
+          <div class="svx-pad">
+            <div class="toast on sv-mo-fade" role="status" style="position:static;transform:none;left:auto;bottom:auto" data-svx-play="on">Copied #a11f31</div>
+          </div>
+        </div>
+        <div class="svx-i">
+          <div class="svx-l"><b>03</b>Rise<code>.sv-mo-rise</code></div>
+          <div class="svx-pad">
+            <div class="toast on sv-mo-rise" role="status" style="position:static;transform:none;left:auto;bottom:auto" data-svx-play="on">Copied #a11f31</div>
+          </div>
+        </div>
+        <div class="svx-i">
+          <div class="svx-l"><b>04</b>Drop<code>.sv-mo-drop</code></div>
+          <div class="svx-pad">
+            <div class="toast on sv-mo-drop" role="status" style="position:static;transform:none;left:auto;bottom:auto" data-svx-play="on">Copied #a11f31</div>
+          </div>
+        </div>
+        <div class="svx-i">
+          <div class="svx-l"><b>05</b>Wipe<code>.sv-mo-wipe</code></div>
+          <div class="svx-pad">
+            <div class="toast on sv-mo-wipe" role="status" style="position:static;transform:none;left:auto;bottom:auto" data-svx-play="on">Copied #a11f31</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!--/svx-->
   </div>
 </div>
+<script>document.querySelectorAll("[data-svx-replay]").forEach(function(b){if(b.dataset.svxOn)return;b.dataset.svxOn="1";b.addEventListener("click",function(){b.closest(".svx").querySelectorAll("[data-svx-play]").forEach(function(el){if(el.dataset.svxPlay==="on"){el.classList.remove("on");setTimeout(function(){el.classList.add("on")},400)}else el.replaceWith(el.cloneNode(true))})})})</script>

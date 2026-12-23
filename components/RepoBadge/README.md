@@ -11,3 +11,15 @@ Repository badges follow the shields.io shape (a label half and a value half) dr
 | `social` | GitHub's star, fork and watch pair: a button and a count | repository headers |
 
 Value colours carry meaning: jade passing or healthy (coverage 90% and up), amber 70–89%, carmine failing, cobalt for versions and downloads, violet for package feeds, slate for facts like the licence. In Markdown, serve them from shields.io with `style=flat-square`, `labelColor=0D0E12` and the hex of the state.
+
+## Styles
+
+Each style is one class on `.shd`; the value colour (`s-ok`, `s-co` and so on) is a second. The social pair is `.ghs`. See the table above for each style's use.
+
+| Class | Look | Use |
+| --- | --- | --- |
+| `.shd.flat` | Label on the well, value on its state colour | READMEs, the default |
+| `.shd.fsq` | Both halves filled | Dense badge rows |
+| `.shd.ftb` | 28 px, spaced capitals | Hero sections |
+| `.shd.otl` | Hairline in the state colour | Beside headings in docs |
+| `.ghs` | Button and count | Repository headers |

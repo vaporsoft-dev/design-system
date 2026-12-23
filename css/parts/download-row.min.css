@@ -1,1 +1,1 @@
-.dlr{width:100%;display:flex;align-items:center;gap:16px;padding:12px;border:1px solid var(--line);background:var(--panel)}
+.dlr{width:100%;display:flex;align-items:center;gap:16px;padding:12px;border:1px solid var(--line);background:var(--panel)}.dlr.sv-dense{gap:12px;padding:8px 12px}.dlr.sv-bare{padding-inline:0;border-color:transparent;border-bottom-color:var(--line);background:none}.dlr.sv-edge{border-color:var(--line-strong);box-shadow:inset 2px 0 var(--carmine)}.dlr.sv-cell{gap:0;padding:0}
