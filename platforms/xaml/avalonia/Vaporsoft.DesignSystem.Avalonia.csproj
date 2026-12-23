@@ -1,9 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Packs the generated Avalonia resources: dotnet pack -c Release -->
+  <!-- Packs the generated Avalonia resources and the hand-written window chrome: dotnet pack -c Release -->
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <PackageId>Vaporsoft.DesignSystem.Avalonia</PackageId>
-    <Description>Vaporsoft design system for Avalonia: colours, type, spacing, radius, glyphs and icons, generated from the web tokens.</Description>
+    <Description>Vaporsoft design system for Avalonia: colours, type, spacing, radius, glyphs, icons and control styles generated from the web tokens, plus custom window chrome (VsWindowFrame).</Description>
     <PackageTags>vaporsoft;design-system;avalonia;theme;icons</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <Nullable>enable</Nullable>

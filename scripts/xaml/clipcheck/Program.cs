@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.Shapes;
 using Avalonia.Headless;
 using Avalonia.Markup.Xaml;
+using Avalonia.Markup.Xaml.Styling;
 using Avalonia.Media;
 using Avalonia.Styling;
 using Avalonia.Threading;
@@ -15,7 +16,8 @@ using System.Text.RegularExpressions;
 // Vaporsoft resources and styles), renders every components/*/snippet.avalonia.axaml
 // in light and dark, and measures text (by its ink), shapes (with their
 // stroke) and borders against every ancestor that clips. It also catches text
-// that got less room than it needs. Usage:
+// that got less room than it needs. It also renders the hand-written window
+// chrome (VsWindowFrame, Vaporsoft.Chrome.axaml) from chrome-sample.xml. Usage:
 //   dotnet run --project scripts/xaml/clipcheck -- <repo> [screenshot dir] [Name,Name]
 
 class App : Application { }
@@ -38,6 +40,9 @@ static class P
             app.Resources.MergedDictionaries.Add((IResourceProvider)AvaloniaRuntimeXamlLoader.Load(File.ReadAllText(System.IO.Path.Combine(av, f))));
         foreach (var f in new[] { "Vaporsoft.Text.axaml", "Vaporsoft.Controls.axaml" })
             app.Styles.Add((IStyle)AvaloniaRuntimeXamlLoader.Load(File.ReadAllText(System.IO.Path.Combine(av, f))));
+        // The window chrome is compiled into the package, so it is loaded as an app would.
+        _ = typeof(Vaporsoft.VsWindowFrame);
+        app.Styles.Add(new StyleInclude(new Uri("avares://ClipCheck/")) { Source = new Uri("avares://Vaporsoft.DesignSystem.Avalonia/Vaporsoft.Chrome.axaml") });
 
         int count = 0;
         foreach (var dir in Directory.GetDirectories(System.IO.Path.Combine(repo, "components")).OrderBy(d => d))
@@ -61,6 +66,26 @@ static class P
                 var frame = win.CaptureRenderedFrame();
                 if (shots != null && theme == ThemeVariant.Light) frame?.Save(System.IO.Path.Combine(shots, name + ".png"));
                 Walk(name + (theme == ThemeVariant.Dark ? " (dark)" : ""), root);
+                win.Close();
+                count++;
+            }
+        }
+        if (only == null || only.Contains("WindowChrome"))
+        {
+            var sample = File.ReadAllText(System.IO.Path.Combine(AppContext.BaseDirectory, "chrome-sample.xml"));
+            foreach (var theme in new[] { ThemeVariant.Light, ThemeVariant.Dark })
+            {
+                app.RequestedThemeVariant = theme;
+                Control root;
+                try { root = (Control)AvaloniaRuntimeXamlLoader.Load(sample); }
+                catch (Exception e) { found.Add($"WindowChrome: does not load: {e.Message.Split('\n')[0]}"); break; }
+                win = new Window { Width = 1180, Height = 1500, Padding = new Thickness(40), Content = root };
+                if (app.TryGetResource("Vs.Brush.Bg", theme, out var bg)) win.Background = bg as IBrush;
+                win.Show();
+                Dispatcher.UIThread.RunJobs();
+                var frame = win.CaptureRenderedFrame();
+                if (shots != null) frame?.Save(System.IO.Path.Combine(shots, theme == ThemeVariant.Dark ? "WindowChrome-dark.png" : "WindowChrome.png"));
+                Walk("WindowChrome" + (theme == ThemeVariant.Dark ? " (dark)" : ""), root);
                 win.Close();
                 count++;
             }
