@@ -8,10 +8,10 @@ import { viewer } from '../viewer.js';
 export default {
   title: "10 Windows and surfaces/Windows and panes/Sidebar",
   tags: ['!autodocs'],
-  parameters: { layout: 'fullscreen', vaporsoft: {"name":"Sidebar","viewer":true,"section":"WS","kanji":"窓","id":"VS-WS-04","subsection":"10.1"} },
+  parameters: { layout: 'fullscreen', vaporsoft: {"name":"Sidebar","viewer":true,"section":"WS","kanji":"窓","id":"VS-WS-05","subsection":"10.1"} },
 };
 
 export const Preview = {
   name: "Sidebar",
-  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Sidebar","subtitle":"Sections, items, counts and a collapsed rail","id":"VS-WS-04"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Sidebar","subtitle":"Sections, items, counts and a collapsed rail","id":"VS-WS-05"} }, context),
 };

@@ -617,5 +617,9 @@
   "status": "converted",
   "wpf": "components/ViewTypes/snippet.wpf.xaml",
   "avalonia": "components/ViewTypes/snippet.avalonia.axaml"
+ },
+ "WindowChrome": {
+  "status": "web-only",
+  "reason": "The snippet .vw places a ::before with position: absolute."
  }
 }

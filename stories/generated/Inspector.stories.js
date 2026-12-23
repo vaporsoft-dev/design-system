@@ -8,10 +8,10 @@ import { viewer } from '../viewer.js';
 export default {
   title: "10 Windows and surfaces/Windows and panes/Inspector",
   tags: ['!autodocs'],
-  parameters: { layout: 'fullscreen', vaporsoft: {"name":"Inspector","viewer":true,"section":"WS","kanji":"窓","id":"VS-WS-05","subsection":"10.1"} },
+  parameters: { layout: 'fullscreen', vaporsoft: {"name":"Inspector","viewer":true,"section":"WS","kanji":"窓","id":"VS-WS-06","subsection":"10.1"} },
 };
 
 export const Preview = {
   name: "Inspector",
-  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Inspector","subtitle":"Grouped properties for the selected thing","id":"VS-WS-05"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Inspector","subtitle":"Grouped properties for the selected thing","id":"VS-WS-06"} }, context),
 };

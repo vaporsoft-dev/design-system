@@ -1,0 +1,175 @@
+/* ================================================================
+   Window chrome kit (components/WindowChrome)
+   The parts for a custom title bar and frame, on top of the .vw/.vc
+   window chrome in 20-chrome.css: drag region, brand block, menu bar,
+   tabs, search field, square caption keys for every action, resize
+   edges and grip, and the maximised, full screen, unfocused and
+   disabled states. Works in a page (data-vw-drag, data-vw-resize) and
+   as the real window of an Electron, Tauri or WebView2 shell
+   (.vw--shell). Behaviour: the "Window chrome kit" block in
+   js/vaporsoft.js.
+   ================================================================ */
+
+/* ---------- the frame as the host's window ----------
+   .vw--shell fills its host (give html, body and the frame height 100%).
+   The title bar is the OS drag region; controls in it are not. */
+.vw.vw--shell{height:100%;box-shadow:none;--vw-out:0px}
+.vw--shell .vc{-webkit-app-region:drag;app-region:drag}
+.vw--shell .vc :is(button,a,input,select,textarea,label,[role=button],[role=tab],[role=menuitem],[tabindex],.vc-nodrag){-webkit-app-region:no-drag;app-region:no-drag}
+.vw--shell.is-max,.vw--shell.is-full{border-color:transparent}
+.vw.is-full{box-shadow:none;border-color:transparent}
+.vw.is-dragging{box-shadow:var(--shadow-lift),0 0 0 1px var(--carmine-fill);user-select:none}
+.vw[data-vw-resize]{min-width:220px;min-height:120px}
+.vw[data-vw-resize] .vw-body{overflow:auto}
+
+/* ---------- title bar parts ---------- */
+.vc-drag{flex:1 1 0;align-self:stretch;min-width:8px}
+.vc>.vc-t{flex-shrink:0}
+.vc-sep{flex:none;width:1px;height:18px;background:var(--line-strong)}
+.vc-brand{display:flex;align-items:center;gap:8px;flex:none;height:28px;margin:0;padding:0 8px 0 4px;border:0;background:none;color:inherit;font:inherit;cursor:default;
+  transition:background-color var(--dur-quick,.12s) var(--ease-out,ease)}
+.vc-brand:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.vc-brand:focus-visible,.vc-mi:focus-visible,:where(.vc) .vc-k:focus-visible,:where(.vc:not(.vc--studio,.vc--term,.vc--web)) .vc-tab:focus-visible{outline:2px solid var(--focus,var(--carmine));outline-offset:-2px}
+.vc:has(>.vc-brand:first-child){padding-left:6px}
+
+/* menu bar: role=menubar, buttons role=menuitem; the open one has aria-expanded=true */
+.vc-menu{display:flex;align-items:center;align-self:stretch;flex:none;min-width:0}
+.vc-mw{position:relative;display:flex;align-self:stretch}
+.vc-mw>.mnu{position:absolute;left:0;top:100%;z-index:5;margin-top:1px}
+.vc-mi{display:flex;align-items:center;align-self:center;height:28px;margin:0;padding:0 9px;border:0;background:none;color:var(--soft);font:400 12px/1 var(--font-body);white-space:nowrap;cursor:default;
+  transition:background-color var(--dur-quick,.12s) var(--ease-out,ease),color var(--dur-quick,.12s) var(--ease-out,ease)}
+.vc-mi:hover,.vc-mi.is-hover{background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink)}
+.vc-mi[aria-expanded=true]{background:color-mix(in srgb,var(--ink) 12%,transparent);color:var(--ink);box-shadow:inset 0 -2px var(--carmine-fill)}
+.vc-mi u{text-decoration:none}
+.vc-menu:focus-within .vc-mi u,.vc-menu.keys .vc-mi u{text-decoration:underline;text-underline-offset:2px}
+
+/* tabs in the title bar (Windows and plain bars; Studio, Terminal and Browser have their own).
+   The strip scrolls sideways when the tabs outgrow it. */
+:where(.vc:not(.vc--studio,.vc--term,.vc--web)) .vc-tabs{display:flex;align-self:stretch;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+:where(.vc:not(.vc--studio,.vc--term,.vc--web)) .vc-tab{position:relative;display:flex;align-items:center;gap:8px;flex:none;max-width:200px;padding:0 14px;margin:0;border:0;border-right:1px solid var(--line);background:none;
+  color:var(--mute);font:400 12px/1 var(--font-body);white-space:nowrap;cursor:default;transition:background-color var(--dur-quick,.12s) var(--ease-out,ease),color var(--dur-quick,.12s) var(--ease-out,ease)}
+:where(.vc:not(.vc--studio,.vc--term,.vc--web)) .vc-tabs>.vc-tab:first-child{border-left:1px solid var(--line)}
+:where(.vc:not(.vc--studio,.vc--term,.vc--web)) .vc-tab:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 5%,transparent)}
+:where(.vc:not(.vc--studio,.vc--term,.vc--web)) .vc-tab[aria-selected=true]{background:var(--panel);color:var(--ink);box-shadow:inset 0 2px var(--carmine-fill)}
+:where(.vc:not(.vc--studio,.vc--term,.vc--web)) .vc-tab .vc-seal{width:14px;height:14px;font-size:8px}
+:where(.vc:not(.vc--term)) .vc-add{display:grid;place-items:center;flex:none;width:36px;align-self:stretch;margin:0;padding:0;border:0;background:none;color:var(--mute)}
+:where(.vc:not(.vc--term)) .vc-add:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 5%,transparent)}
+:where(.vc:not(.vc--term)) .vc-add svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:square}
+
+/* tool keys in the bar */
+:where(.vc) .vc-k{display:grid;place-items:center;flex:none;width:28px;height:28px;margin:0;padding:0;border:0;background:none;color:var(--soft)}
+:where(.vc) .vc-k:hover{background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink)}
+:where(.vc) .vc-k[aria-pressed=true]{color:var(--carmine)}
+:where(.vc) .vc-k svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter}
+
+/* search / command field: a real input, or a button that opens the command palette */
+.vc-find{display:flex;align-items:center;gap:8px;flex:0 1 320px;min-width:0;height:26px;margin:0 8px;padding:0 4px 0 8px;border:1px solid var(--line-strong);background:var(--well);
+  color:var(--mute);font:400 12px/1 var(--font-body);cursor:text}
+.vc-find:hover{border-color:var(--mute)}
+.vc-find:focus-within{border-color:var(--ink);outline:2px solid var(--focus,var(--carmine));outline-offset:1px}
+.vc-find svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter}
+.vc-find input{flex:1;min-width:0;height:22px;margin:0;padding:0;border:0;background:none;color:var(--ink);font:inherit;outline:0}
+.vc-find input::placeholder{color:var(--mute)}
+.vc-find>span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:16px}
+.vc-find .kbd{height:18px;min-width:18px;padding:0 5px;font-size:10px;border-bottom-width:1px;flex:none}
+button.vc-find{text-align:left;cursor:default}
+
+/* ---------- caption keys: every action ----------
+   data-act: min, max, full, pin, fold, close. A key that toggles holds two
+   glyphs, .vc-g-rest and .vc-g-alt (toggled): Maximise/Restore, Full screen/Exit,
+   Collapse/Expand. */
+.vc-b .vc-g-alt{display:none}
+.vw.is-max .vc-b[data-act=max] .vc-g-rest,.vw.is-full .vc-b[data-act=full] .vc-g-rest,.vw.is-min .vc-b[data-act=fold] .vc-g-rest{display:none}
+.vw.is-max .vc-b[data-act=max] .vc-g-alt,.vw.is-full .vc-b[data-act=full] .vc-g-alt,.vw.is-min .vc-b[data-act=fold] .vc-g-alt{display:block}
+.vw.is-full .vc-b[data-act=max]{display:none}
+.vc-b[aria-pressed=true]{color:var(--carmine)}
+.vc-b:disabled,.vc-b[aria-disabled=true]{color:var(--line-strong);background:none;pointer-events:none}
+.vc--mac .vc-b:disabled,.vc--mac .vc-b[aria-disabled=true]{background:var(--line);border-color:var(--line);color:transparent}
+.vc--studio .vc-b:disabled,.vc--studio .vc-b[aria-disabled=true]{background:#16171c;color:#3a3b44}
+
+/* ---------- resize edges and grip ----------
+   Eight hit areas round the frame; each sends its edge (n, ne, e, se, s, sw, w,
+   nw). They reach 3 px outside an in-page frame, and sit just inside a shell. */
+.vw-edges{position:absolute;inset:0;z-index:3;pointer-events:none}
+.vw-edges>i{position:absolute;pointer-events:auto}
+.vw-edges>[data-edge=n],.vw-edges>[data-edge=s]{left:10px;right:10px;height:6px;cursor:ns-resize}
+.vw-edges>[data-edge=e],.vw-edges>[data-edge=w]{top:10px;bottom:10px;width:6px;cursor:ew-resize}
+.vw-edges>[data-edge=n]{top:var(--vw-out,-3px)}.vw-edges>[data-edge=s]{bottom:var(--vw-out,-3px)}
+.vw-edges>[data-edge=e]{right:var(--vw-out,-3px)}.vw-edges>[data-edge=w]{left:var(--vw-out,-3px)}
+.vw-edges>[data-edge$=e]:not([data-edge=e]),.vw-edges>[data-edge$=w]:not([data-edge=w]){width:12px;height:12px}
+.vw-edges>[data-edge=nw]{left:var(--vw-out,-3px);top:var(--vw-out,-3px);cursor:nwse-resize}
+.vw-edges>[data-edge=ne]{right:var(--vw-out,-3px);top:var(--vw-out,-3px);cursor:nesw-resize}
+.vw-edges>[data-edge=sw]{left:var(--vw-out,-3px);bottom:var(--vw-out,-3px);cursor:nesw-resize}
+.vw-edges>[data-edge=se]{right:var(--vw-out,-3px);bottom:var(--vw-out,-3px);cursor:nwse-resize}
+.vw-edges.show>i{background:color-mix(in srgb,var(--carmine) 22%,transparent);outline:1px dashed var(--carmine);outline-offset:-1px}
+.vw-grip{position:absolute;right:0;bottom:0;z-index:3;width:16px;height:16px;display:grid;place-items:end;padding:0 3px 3px 0;color:var(--mute);cursor:nwse-resize}
+.vw-grip svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:1;stroke-linecap:square}
+.vw.is-max .vw-edges,.vw.is-full .vw-edges,.vw.is-max .vw-grip,.vw.is-full .vw-grip,.vw.is-min .vw-edges,.vw.is-min .vw-grip{display:none}
+
+/* ---------- unfocused ---------- */
+.vw.un .vc-mi,.vw.un .vc-find,.vw.un :where(.vc:not(.vc--gnome)) .vc-k,.vw.un :where(.vc:not(.vc--studio,.vc--term,.vc--web)) .vc-tab{color:var(--mute)}
+.vw.un :where(.vc:not(.vc--studio,.vc--term,.vc--web)) .vc-tab[aria-selected=true]{box-shadow:inset 0 2px var(--line-strong)}
+
+/* ---------- platform touches for the new parts ---------- */
+.vc--mac .vc-find,.vc--gnome .vc-find{flex-basis:260px}
+.vc--gnome .vc-mi{height:32px}
+.vc--studio .vc-mi,.vc--studio .vc-brand{color:#b9b6b0;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em}
+.vc--studio .vc-mi:hover,.vc--studio .vc-mi[aria-expanded=true],.vc--studio .vc-brand:hover{background:#24252c;color:var(--brand-paper)}
+.vc--studio .vc-sep{background:#2c2d35}
+.vc--studio .vc-find{background:#16171c;border-color:#2c2d35;color:#8b8a86}
+.vc--studio .vc-find input{color:var(--brand-paper)}
+.vc--studio .vc-find .kbd{background:none;border-color:#3a3b44;color:#8b8a86}
+.vc--studio .vc-k{color:#b9b6b0}
+.vc--studio .vc-k:hover{background:#24252c;color:var(--brand-paper)}
+.vc--tool .vc-k{width:22px;height:22px}
+.vc--tool .vc-k svg{width:12px;height:12px}
+
+/* ---------- narrow screens: keep the bar to what fits ---------- */
+@media (max-width:640px){
+  .vc-menu,.vc-find .kbd{display:none}
+  .vc-find{flex:0 0 26px;width:26px;padding:0;justify-content:center;margin:0 4px}
+  .vc-find input,.vc-find>span{display:none}
+  :where(.vc:not(.vc--studio,.vc--term,.vc--web)) .vc-tab{padding:0 10px}
+}
+
+/* ---------- showcase only (components/WindowChrome/preview.html) ---------- */
+.vc-b.is-focus{outline:2px solid var(--focus,var(--carmine));outline-offset:-3px}
+.wc-themes{display:grid;gap:24px;align-self:stretch;width:100%}
+.wc-th{background:var(--bg);color:var(--ink);padding:16px 20px 28px;border:1px solid var(--line-strong)}
+.wc-th-l{display:block;margin-bottom:16px;font:500 10px/1.4 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.wc-p{margin:0;padding:14px 16px;font-size:13px;line-height:1.5;color:var(--soft)}
+.wc-cap{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:0 0 8px;font-size:12px;line-height:1.4;color:var(--mute)}
+.wc-cap b{font:500 10px/1.4 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+.wc-stack{display:grid;gap:20px}
+.wc-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 24px;align-items:start}
+.wc-anat{display:grid;grid-template-columns:340px minmax(0,1fr);min-height:230px;flex:1}
+.wc-menu-room{border-right:1px solid var(--line);background:var(--well)}
+.wc-parts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 16px;align-content:start;margin:0;padding:14px 16px;font-size:13px;line-height:1.4}
+.wc-parts dt{display:flex;gap:8px;align-items:baseline;white-space:nowrap}
+.wc-parts dt b{font:600 10px/1.4 var(--font-mono);color:var(--carmine)}
+.wc-parts code{font:500 11px/1.4 var(--font-mono);color:var(--ink)}
+.wc-parts dd{margin:0;color:var(--soft)}
+.wc-scroll{overflow-x:auto}
+.wc-keys{min-width:560px}
+.wc-keys .lbl{gap:8px}
+.wc-keys .lbl code{font:400 10px/1.4 var(--font-mono);letter-spacing:0;text-transform:none;color:var(--mute)}
+.wc-desk{position:relative;height:380px;border:1px solid var(--line-strong);background:var(--well)}
+.wc-desk>.vw{position:absolute}
+.wc-w1{left:24px;top:24px;width:min(440px,calc(100% - 48px));height:220px}
+.wc-w2{left:min(500px,calc(100% - 284px));top:96px;width:260px}
+.wc-host{position:relative;height:320px;padding-top:22px}
+.wc-host-l{position:absolute;left:0;top:0;font:500 10px/1.4 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.wc-host>.vw{height:100%}
+@media (max-width:1100px){.wc-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+  .wc-tiles{grid-template-columns:minmax(0,1fr)}
+  .wc-anat{grid-template-columns:minmax(0,1fr)}
+  .wc-menu-room{display:none}
+  .wc-parts{grid-template-columns:minmax(0,1fr);gap:2px}
+  .wc-parts dd{margin-bottom:8px}
+  .wc-th{padding:12px 12px 20px}
+  .wc-w2{left:24px;top:262px}
+  .wc-desk{height:420px}
+  .wc-th .vc .vc-s,.wc-th .vc:not(.vc--gnome) .vc-k,.wc-th .vc-sep,.wc-th .vw .vc-b[data-act=pin],.wc-th .vw .vc-b[data-act=full]{display:none}
+  .wc-th .vc:not(.vc--mac,.vc--gnome,.vc--studio,.vc--tool) .vc-b{width:34px}
+}
