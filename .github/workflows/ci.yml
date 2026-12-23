@@ -65,7 +65,7 @@ jobs:
       - uses: actions/cache@v5
         with:
           path: ~/.nuget/packages
-          key: nuget-${{ runner.os }}-${{ hashFiles('platforms/xaml/**/*.csproj', 'platforms/xaml/Directory.Build.props') }}
+          key: nuget-${{ runner.os }}-${{ hashFiles('platforms/xaml/**/*.csproj', 'platforms/xaml/Directory.Build.props', 'scripts/xaml/winuicheck/*.csproj') }}
           restore-keys: nuget-${{ runner.os }}-
       # The same check for the Avalonia snippets, rendered headless with the
       # system's fonts (SIL Open Font License, from the Google Fonts repository).
@@ -79,6 +79,10 @@ jobs:
           done
           fc-cache -f > /dev/null
           npm run check:clip:xaml
+      # WinUI 3 XAML needs Windows to compile or render (npm run check reads it);
+      # its C# (VsTitleBar, VsChromeButton, VsChrome) compiles here against the Windows App SDK.
+      - name: Compile the WinUI chrome
+        run: dotnet build scripts/xaml/winuicheck -nologo -v q
       # Same rule as the web package: a push packs into a temp folder that is
       # thrown away, a release run packs into dist/ and keeps it.
       - name: Pack the XAML packages
