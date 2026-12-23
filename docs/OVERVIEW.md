@@ -138,8 +138,8 @@ Status never borrows the brand carmine. `ok` (jade), `warn` (signal amber), `dan
 
 Glyphs and icons each have their own group, one card per category, so the sidebar is the index. Both follow `ICONS.md`, written after reading the icon guides of Apple, Microsoft Fluent, GNOME, IBM Carbon, Lucide and Tabler.
 
-- **Glyphs**: 293 glyphs in 16 categories on the 24 grid. One stroke, square caps, mitred joins, 2 px gaps, square dots and square nodes. Shared parts (page, folder, user, node, arrowhead) are drawn once and reused. `currentColor`, so ink on light and paper on dark.
-- **Files**: 135 types in nine families. A sheet, a fold in the family colour, one glyph from the glyph set and the extension in mono. Three masters: 64, 32 and 16. Each family colour is tuned twice, a deep tone for light and a bright tone for dark.
+- **Glyphs**: 427 glyphs in 16 categories on the 24 grid. One stroke, square caps, mitred joins, 2 px gaps, square dots and square nodes. Shared parts (page, folder, user, node, arrowhead) are drawn once and reused. `currentColor`, so ink on light and paper on dark.
+- **Files**: 135 types in nine families. A sheet, a fold in the family colour, a glyph of its own for every type and the extension in mono. Three masters: 64, 32 and 16. Each family colour is tuned twice, a deep tone for light and a bright tone for dark.
 - **Folders and places**: flat back plate and front panel with one emblem in paper; drives and devices drawn front on in ink with the carmine status square.
 - **Apps**: one master per product (ink plate, product kanji, product colour square) on the macOS, Windows and Linux plates.
 - **Banners** moved to the Brand group.
