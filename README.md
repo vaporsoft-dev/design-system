@@ -50,7 +50,7 @@ Every push to `main` and every pull request runs `.github/workflows/ci.yml`: it 
 
 ### Versions
 
-All packages share one version, `version` in `package.json`, set by hand. `npm run xaml` copies it into the NuGet packages. It follows [Semantic Versioning 2.0.0](https://semver.org): `MAJOR.MINOR.PATCH`, optionally followed by `-alpha`, `-beta` or `-rc` and a number, such as `0.0.1-alpha`, `0.2.0-beta.3` or `1.0.0-rc.1`. Labels go alpha, beta, rc, then the plain release. The repo started at `0.0.0-alpha`.
+All packages share one version, `version` in `package.json`, set by hand. `npm run xaml` copies it into the NuGet packages. It follows [Semantic Versioning 2.0.0](https://semver.org): `MAJOR.MINOR.PATCH`, optionally followed by `-alpha`, `-beta` or `-rc` and a number, such as `0.0.1-alpha`, `0.2.0-beta.3` or `1.0.0-rc.1`. Labels go alpha, beta, rc, then the plain release, and a repeated label is numbered (`1.0.0-beta`, then `1.0.0-beta.2`). The repo started at `0.0.0-alpha`.
 
 - PATCH: fixes only; nothing about how it is used changes.
 - MINOR: new features that break nothing.
@@ -63,9 +63,18 @@ Raise the version in the same commit or pull request as the change, and add its 
 ### Releasing
 
 1. Make sure the version on `main` is the one to release and has its `CHANGELOG.md` section.
-2. Open Actions > CI > Run workflow on `main` and tick **release**. The run tags the commit `v<version>`, publishes the packages to every registry that is set up, and makes the GitHub release (marked as a prerelease for alpha, beta and rc) with the packages attached.
+2. Open Actions > CI > Run workflow on `main` and tick **release**. The run tags the commit `v<version>`, publishes the packages to every registry that is set up, and makes one GitHub release for the tag, titled exactly as the tag (`v0.0.1-alpha`), marked as a prerelease for alpha, beta and rc, with the packages attached.
 
 If a release stops halfway, running it again from the same commit finishes it.
+
+### Repository rules
+
+Set in Settings > Rules > Rulesets. Bypass lists are empty unless noted.
+
+1. **main: no force push or delete.** Default branch: restrict deletions, block force pushes.
+2. **main: pull request with CI.** Default branch: require a pull request (0 approvals) and the `build` status check. Organization admin and Repository admin may bypass, for small fixes pushed straight to `main`.
+3. **Protect version tags.** Tags `v*`: restrict updates, restrict deletions, block force pushes.
+4. **Version tags only.** All tags (`*`): restrict creations, excluding these patterns, so only valid version tags can be made: `v[0-9]*.[0-9]*.[0-9]`, `v[0-9]*.[0-9]*.[0-9][0-9]`, and `v[0-9]*.[0-9]*.[0-9]*-alpha`, `-beta` and `-rc`, each also with `.[0-9]*` after it.
 
 Publishing turns on per registry once it is set up:
 
