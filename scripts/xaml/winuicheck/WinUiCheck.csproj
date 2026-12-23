@@ -1,0 +1,28 @@
+<!-- Compiles the hand-written WinUI 3 chrome (platforms/xaml/winui/*.cs) against the Windows App SDK, on any OS.
+     dotnet build scripts/xaml/winuicheck
+     Only the C# is compiled: the XAML compiler and PRI generation need Windows, so the .xaml files are plain
+     content here and scripts/xaml/check-winui.mjs checks them (well-formed, every resource key defined). -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <UseWinUI>true</UseWinUI>
+    <OutputType>Library</OutputType>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultPageItems>false</EnableDefaultPageItems>
+    <EnableDefaultApplicationDefinition>false</EnableDefaultApplicationDefinition>
+    <AppxGeneratePriEnabled>false</AppxGeneratePriEnabled>
+    <WindowsPackageType>None</WindowsPackageType>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.7.2"/>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../../platforms/xaml/winui/*.cs"/>
+    <Compile Include="Usage.cs"/>
+    <None Include="../../../platforms/xaml/winui/Vaporsoft.Chrome.xaml"/>
+  </ItemGroup>
+</Project>
