@@ -13,6 +13,30 @@
       <Path Data="F1 M4,7 L20,7 L20,21 L4,21 Z M9,10 L9,6 A3,3 0 0 1 15,6 L15,10" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.bank" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,9.5 L3,8 L12,3 L21,8 L21,9.5 Z M5,13 L5,17.5 M9.5,13 L9.5,17.5 M14.5,13 L14.5,17.5 M19,13 L19,17.5 M3,21 L21,21" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.bank-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,9.5 L3,8 L12,3 L21,8 L21,9.5 Z M5,13 L5,17.5 M9.5,13 L9.5,17.5 M14.5,13 L14.5,17.5 M19,13 L19,17.5 M3,21 L21,21" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.banknote" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M2,6 L22,6 L22,18 L2,18 Z M9,12 A3,3 0 1 0 15,12 A3,3 0 1 0 9,12" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+      <Path Data="F1 M4.5,8.5 L6.5,8.5 L6.5,10.5 L4.5,10.5 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M17.5,13.5 L19.5,13.5 L19.5,15.5 L17.5,15.5 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.banknote-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M2,6 L22,6 L22,18 L2,18 Z M9,12 A3,3 0 1 0 15,12 A3,3 0 1 0 9,12" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+      <Path Data="F1 M4.5,8.5 L6.5,8.5 L6.5,10.5 L4.5,10.5 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M17.5,13.5 L19.5,13.5 L19.5,15.5 L17.5,15.5 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.card" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M2,5 L22,5 L22,19 L2,19 Z M2,9.5 L22,9.5 M6,15 L10,15" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -43,6 +67,26 @@
       <Path Data="F1 M3,14 A6,6 0 1 0 15,14 A6,6 0 1 0 3,14 M7.5,12.5 L10.5,12.5 L10.5,15.5 L7.5,15.5 Z M9.2,8.45 A6,6 0 1 1 14.48,15.98" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.dollar" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M17,6.5 L7,6.5 L7,12 L17,12 L17,17.5 L7,17.5 M12,3.5 L12,20.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.dollar-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M17,6.5 L7,6.5 L7,12 L17,12 L17,17.5 L7,17.5 M12,3.5 L12,20.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.euro" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M18,5 L8,5 L8,19 L18,19 M4.5,10 L13,10 M4.5,14 L13,14" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.euro-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M18,5 L8,5 L8,19 L18,19 M4.5,10 L13,10 M4.5,14 L13,14" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.gift" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M3,8 L21,8 L21,12 L3,12 Z M5,12 L19,12 L19,21 L5,21 Z M12,8 L12,21 M12,8 L9,4.5 L7,6.5 L9,8 M12,8 L15,4.5 L17,6.5 L15,8" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -61,6 +105,16 @@
   <ControlTemplate x:Key="Vs.Glyph.percent-16" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M19,5 L5,19 M4.5,4.5 L8.5,4.5 L8.5,8.5 L4.5,8.5 Z M15.5,15.5 L19.5,15.5 L19.5,19.5 L15.5,19.5 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.pound" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M17,6.5 L17,4 L10,4 L10,20 M6.5,12.5 L14,12.5 M5.5,20 L18.5,20" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.pound-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M17,6.5 L17,4 L10,4 L10,20 M6.5,12.5 L14,12.5 M5.5,20 L18.5,20" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.receipt" TargetType="ContentControl">
@@ -93,6 +147,16 @@
       <Path Data="F1 M2,5 L22,5 L22,19 L2,19 Z M2,9 L22,9 M16.5,11.9 A3,3 0 1 1 12.4,13 M13.32,16.42 L12.4,13 L8.99,13.92" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.ticket" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,6 L21,6 L21,10 L19,10 L19,14 L21,14 L21,18 L3,18 L3,14 L5,14 L5,10 L3,10 Z M9,6 L9,8 M9,11 L9,13 M9,16 L9,18" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.ticket-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,6 L21,6 L21,10 L19,10 L19,14 L21,14 L21,18 L3,18 L3,14 L5,14 L5,10 L3,10 Z M9,6 L9,8 M9,11 L9,13 M9,16 L9,18" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.tip" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M3.5,14 A6.5,6.5 0 1 0 16.5,14 A6.5,6.5 0 1 0 3.5,14 M8.5,12.5 L11.5,12.5 L11.5,15.5 L8.5,15.5 Z M19,2.5 L19,9.5 M15.5,6 L22.5,6" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -101,6 +165,16 @@
   <ControlTemplate x:Key="Vs.Glyph.tip-16" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M3.5,14 A6.5,6.5 0 1 0 16.5,14 A6.5,6.5 0 1 0 3.5,14 M8.5,12.5 L11.5,12.5 L11.5,15.5 L8.5,15.5 Z M19,2.5 L19,9.5 M15.5,6 L22.5,6" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.truck" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M2,4.5 L14,4.5 L14,13.25 L2,13.25 Z M14,8 L18.5,8 L21.5,11 L21.5,13.25 L14,13.25 M5,18.75 A2,2 0 1 0 9,18.75 A2,2 0 1 0 5,18.75 M15.5,18.75 A2,2 0 1 0 19.5,18.75 A2,2 0 1 0 15.5,18.75" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.truck-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M2,4.5 L14,4.5 L14,13.25 L2,13.25 Z M14,8 L18.5,8 L21.5,11 L21.5,13.25 L14,13.25 M5,18.75 A2,2 0 1 0 9,18.75 A2,2 0 1 0 5,18.75 M15.5,18.75 A2,2 0 1 0 19.5,18.75 A2,2 0 1 0 15.5,18.75" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.wallet" TargetType="ContentControl">
@@ -161,6 +235,16 @@
       <Path Data="F1 M15,9 L17,9 L17,11 L15,11 Z" Fill="{TemplateBinding Foreground}"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.chats" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,3 L15,3 L15,12 L8,12 L5,15 L5,12 L3,12 Z M18.5,7 L21,7 L21,17 L19,17 L19,20 L16,17 L9,17 L9,15.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.chats-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,3 L15,3 L15,12 L8,12 L5,15 L5,12 L3,12 Z M18.5,7 L21,7 L21,17 L19,17 L19,20 L16,17 L9,17 L9,15.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.forward" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M15,6 L21,12 L15,18 M21,12 L10,12 A6,6 0 0 0 4,18 L4,20" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -189,6 +273,16 @@
   <ControlTemplate x:Key="Vs.Glyph.mail-16" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M2,5 L22,5 L22,19 L2,19 Z M3,6 L12,13 L21,6" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.mail-open" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,9.5 L12,3.5 L21,9.5 L21,20 L3,20 Z M3,9.5 L12,15 L21,9.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.mail-open-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,9.5 L12,3.5 L21,9.5 L21,20 L3,20 Z M3,9.5 L12,15 L21,9.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.megaphone" TargetType="ContentControl">
@@ -221,6 +315,16 @@
       <Path Data="F1 M9,6 A3,3 0 0 1 15,6 L15,11 A3,3 0 0 1 9,11 Z M5,11 A7,7 0 0 0 19,11 M12,18 L12,21 M8,21 L16,21 M3,3 L21,21" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.outbox" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,13 L3,20 L21,20 L21,13 M3,13 L8,13 L9,16 L15,16 L16,13 L21,13 M12,11 L12,3 M8.5,6.5 L12,3 L15.5,6.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.outbox-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,13 L3,20 L21,20 L21,13 M3,13 L8,13 L9,16 L15,16 L16,13 L21,13 M12,11 L12,3 M8.5,6.5 L12,3 L15.5,6.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.phone" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M5,3 L9,3 L11,8 L8.5,9.5 A11,11 0 0 0 14.5,15.5 L16,13 L21,15 L21,19 A2,2 0 0 1 19,21 A16,16 0 0 1 3,5 A2,2 0 0 1 5,3 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -231,6 +335,16 @@
       <Path Data="F1 M5,3 L9,3 L11,8 L8.5,9.5 A11,11 0 0 0 14.5,15.5 L16,13 L21,15 L21,19 A2,2 0 0 1 19,21 A16,16 0 0 1 3,5 A2,2 0 0 1 5,3 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.phone-hang-up" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M2,16.5 L2,13 A14,14 0 0 1 22,13 L22,16.5 L17.5,16.5 L16,13.5 A10,10 0 0 0 8,13.5 L6.5,16.5 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.phone-hang-up-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M2,16.5 L2,13 A14,14 0 0 1 22,13 L22,16.5 L17.5,16.5 L16,13.5 A10,10 0 0 0 8,13.5 L6.5,16.5 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.reply" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M9,6 L3,12 L9,18 M3,12 L14,12 A6,6 0 0 1 20,18 L20,20" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -239,6 +353,16 @@
   <ControlTemplate x:Key="Vs.Glyph.reply-16" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M9,6 L3,12 L9,18 M3,12 L14,12 A6,6 0 0 1 20,18 L20,20" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.reply-all" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M9,6 L3,12 L9,18 M14,6 L8,12 L14,18 M8,12 L16,12 A5,5 0 0 1 21,17 L21,20" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.reply-all-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M9,6 L3,12 L9,18 M14,6 L8,12 L14,18 M8,12 L16,12 A5,5 0 0 1 21,17 L21,20" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.rss" TargetType="ContentControl">
@@ -263,6 +387,16 @@
       <Path Data="F1 M3,4 L21,12 L3,20 L6,12 Z M6,12 L13,12" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.translate" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M2.5,5.5 L11,5.5 M6.75,3 L6.75,5.5 M4.5,9 L10.5,19 M10,9 L3,19 M13,21 L17,9 L21,21 M14.3,17 L19.7,17" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.translate-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M2.5,5.5 L11,5.5 M6.75,3 L6.75,5.5 M4.5,9 L10.5,19 M10,9 L3,19 M13,21 L17,9 L21,21 M14.3,17 L19.7,17" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.video-call" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M2,6 L15,6 L15,18 L2,18 Z M15,10 L22,6 L22,18 L15,14 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -271,6 +405,16 @@
   <ControlTemplate x:Key="Vs.Glyph.video-call-16" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M2,6 L15,6 L15,18 L2,18 Z M15,10 L22,6 L22,18 L15,14 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.voicemail" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M2.5,12 A3.75,3.75 0 1 0 10,12 A3.75,3.75 0 1 0 2.5,12 M14,12 A3.75,3.75 0 1 0 21.5,12 A3.75,3.75 0 1 0 14,12 M6.25,15.75 L17.75,15.75" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.voicemail-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M2.5,12 A3.75,3.75 0 1 0 10,12 A3.75,3.75 0 1 0 2.5,12 M14,12 A3.75,3.75 0 1 0 21.5,12 A3.75,3.75 0 1 0 14,12 M6.25,15.75 L17.75,15.75" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.area-chart" TargetType="ContentControl">
@@ -291,6 +435,50 @@
   <ControlTemplate x:Key="Vs.Glyph.bar-chart-16" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M3,21 L21,21 M5,12 L8,12 L8,21 L5,21 Z M10.5,5 L13.5,5 L13.5,21 L10.5,21 Z M16,9 L19,9 L19,21 L16,21 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.bar-chart-horizontal" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,3 L3,21 M3,5 L12,5 L12,8 L3,8 Z M3,10.5 L19,10.5 L19,13.5 L3,13.5 Z M3,16 L15,16 L15,19 L3,19 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.bar-chart-horizontal-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,3 L3,21 M3,5 L12,5 L12,8 L3,8 Z M3,10.5 L19,10.5 L19,13.5 L3,13.5 Z M3,16 L15,16 L15,19 L3,19 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.calculator" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M4,2.5 L20,2.5 L20,21.5 L4,21.5 Z M7,6 L17,6 L17,9 L7,9 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+      <Path Data="F1 M7,12 L9,12 L9,14 L7,14 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M11,12 L13,12 L13,14 L11,14 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M15,12 L17,12 L17,14 L15,14 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M7,16 L9,16 L9,18 L7,18 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M11,16 L13,16 L13,18 L11,18 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M15,16 L17,16 L17,18 L15,18 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.calculator-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M4,2.5 L20,2.5 L20,21.5 L4,21.5 Z M7,6 L17,6 L17,9 L7,9 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+      <Path Data="F1 M7,12 L9,12 L9,14 L7,14 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M11,12 L13,12 L13,14 L11,14 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M15,12 L17,12 L17,14 L15,14 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M7,16 L9,16 L9,18 L7,18 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M11,16 L13,16 L13,18 L11,18 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M15,16 L17,16 L17,18 L15,18 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.candlestick" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M7.5,3 L7.5,7 M7.5,15 L7.5,21 M5.5,7 L9.5,7 L9.5,15 L5.5,15 Z M16.5,5 L16.5,9 M16.5,17 L16.5,20" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+      <Path Data="F1 M14.5,9 L18.5,9 L18.5,17 L14.5,17 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.candlestick-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M7.5,3 L7.5,7 M7.5,15 L7.5,21 M5.5,7 L9.5,7 L9.5,15 L5.5,15 Z M16.5,5 L16.5,9 M16.5,17 L16.5,20" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+      <Path Data="F1 M14.5,9 L18.5,9 L18.5,17 L14.5,17 Z" Fill="{TemplateBinding Foreground}"/>
     </Canvas></Viewbox>
   </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.donut" TargetType="ContentControl">
@@ -401,6 +589,38 @@
       <Path Data="F1 M18,4 L6,4 L12,12 L6,20 L18,20" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.sort-ascending" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M7,20 L7,4 M3.5,7.5 L7,4 L10.5,7.5 M13,8 L16,8 M13,13 L19,13 M13,18 L21,18" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.sort-ascending-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M7,20 L7,4 M3.5,7.5 L7,4 L10.5,7.5 M13,8 L16,8 M13,13 L19,13 M13,18 L21,18" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.sort-descending" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M7,4 L7,20 M3.5,16.5 L7,20 L10.5,16.5 M13,6 L21,6 M13,11 L19,11 M13,16 L16,16" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.sort-descending-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M7,4 L7,20 M3.5,16.5 L7,20 L10.5,16.5 M13,6 L21,6 M13,11 L19,11 M13,16 L16,16" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.stacked-bar" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,21 L21,21 M5,10 L8,10 L8,21 L5,21 Z M10.5,4 L13.5,4 L13.5,21 L10.5,21 Z M16,13 L19,13 L19,21 L16,21 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+      <Path Data="F1 M5,15.5 L8,15.5 L8,21 L5,21 Z M10.5,12 L13.5,12 L13.5,21 L10.5,21 Z M16,17 L19,17 L19,21 L16,21 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.stacked-bar-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,21 L21,21 M5,10 L8,10 L8,21 L5,21 Z M10.5,4 L13.5,4 L13.5,21 L10.5,21 Z M16,13 L19,13 L19,21 L16,21 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+      <Path Data="F1 M5,15.5 L8,15.5 L8,21 L5,21 Z M10.5,12 L13.5,12 L13.5,21 L10.5,21 Z M16,17 L19,17 L19,21 L16,21 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.table-grid" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M3,4 L21,4 L21,20 L3,20 Z M3,9 L21,9 M3,14.5 L21,14.5 M9,4 L9,20 M15,4 L15,20" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -409,6 +629,16 @@
   <ControlTemplate x:Key="Vs.Glyph.table-grid-16" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M3,4 L21,4 L21,20 L3,20 Z M3,9 L21,9 M3,14.5 L21,14.5 M9,4 L9,20 M15,4 L15,20" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.treemap" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,3 L21,3 L21,21 L3,21 Z M12,3 L12,21 M12,13 L21,13 M3,15 L12,15 M16.5,13 L16.5,21" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.treemap-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,3 L21,3 L21,21 L3,21 Z M12,3 L12,21 M12,13 L21,13 M3,15 L12,15 M16.5,13 L16.5,21" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.trend-down" TargetType="ContentControl">
@@ -449,6 +679,16 @@
   <ControlTemplate x:Key="Vs.Glyph.braces-16" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M8,4 L7,4 A2,2 0 0 0 5,6 L5,10 L3,12 L5,14 L5,18 A2,2 0 0 0 7,20 L8,20 M16,4 L17,4 A2,2 0 0 1 19,6 L19,10 L21,12 L19,14 L19,18 A2,2 0 0 1 17,20 L16,20" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.breakpoint" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M6.5,12 A5.5,5.5 0 1 0 17.5,12 A5.5,5.5 0 1 0 6.5,12" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.breakpoint-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M6.5,12 A5.5,5.5 0 1 0 17.5,12 A5.5,5.5 0 1 0 6.5,12" Fill="{TemplateBinding Foreground}"/>
     </Canvas></Viewbox>
   </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.bug" TargetType="ContentControl">
@@ -501,6 +741,26 @@
       <Path Data="F1 M4,3 L20,3 L20,21 L4,21 Z M12,6.5 L12,12.5 M9,9.5 L15,9.5 M9,16.5 L15,16.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.extension" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M4,8 L9.5,8 L9.5,4.5 L13.5,4.5 L13.5,8 L17,8 L17,12 L20.5,12 L20.5,16 L17,16 L17,20.5 L4,20.5 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.extension-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M4,8 L9.5,8 L9.5,4.5 L13.5,4.5 L13.5,8 L17,8 L17,12 L20.5,12 L20.5,16 L17,16 L17,20.5 L4,20.5 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.flask" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M8,3 L16,3 M9.5,3 L9.5,10 L3.75,20 L20.25,20 L14.5,10 L14.5,3 M6.6,15 L17.4,15" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.flask-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M8,3 L16,3 M9.5,3 L9.5,10 L3.75,20 L20.25,20 L14.5,10 L14.5,3 M6.6,15 L17.4,15" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.function" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M16,4 L14,4 A2,2 0 0 0 12,6 L12,18 A2,2 0 0 1 10,20 L8,20 M8,11 L16,11" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -519,6 +779,18 @@
   <ControlTemplate x:Key="Vs.Glyph.git-tag-16" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M3,3 L11,3 L21,13 L13,21 L3,11 Z M6,6 L9,6 L9,9 L6,9 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.issue" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,12 A9,9 0 1 0 21,12 A9,9 0 1 0 3,12" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+      <Path Data="F1 M10.5,10.5 L13.5,10.5 L13.5,13.5 L10.5,13.5 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.issue-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,12 A9,9 0 1 0 21,12 A9,9 0 1 0 3,12" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+      <Path Data="F1 M10.5,10.5 L13.5,10.5 L13.5,13.5 L10.5,13.5 Z" Fill="{TemplateBinding Foreground}"/>
     </Canvas></Viewbox>
   </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.merge" TargetType="ContentControl">
@@ -565,6 +837,42 @@
       <Path Data="F1 M10.75,7.25 L13.25,7.25 L13.25,9.75 L10.75,9.75 Z" Fill="{TemplateBinding Foreground}"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.step-into" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M12,3 L12,13 M7.5,8.5 L12,13 L16.5,8.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+      <Path Data="F1 M10,16.5 L14,16.5 L14,20.5 L10,20.5 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.step-into-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M12,3 L12,13 M7.5,8.5 L12,13 L16.5,8.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+      <Path Data="F1 M10,16.5 L14,16.5 L14,20.5 L10,20.5 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.step-out" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M12,14 L12,3.5 M7.5,8 L12,3.5 L16.5,8" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+      <Path Data="F1 M10,17 L14,17 L14,21 L10,21 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.step-out-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M12,14 L12,3.5 M7.5,8 L12,3.5 L16.5,8" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+      <Path Data="F1 M10,17 L14,17 L14,21 L10,21 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.step-over" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M5,12 A7,7 0 0 1 19,12 M16.5,9.5 L19,12 L21.5,9.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+      <Path Data="F1 M10,16 L14,16 L14,20 L10,20 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.step-over-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M5,12 A7,7 0 0 1 19,12 M16.5,9.5 L19,12 L21.5,9.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+      <Path Data="F1 M10,16 L14,16 L14,20 L10,20 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.variable" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M6.5,4 C4.5,7 4,9.5 4,12 C4,14.5 4.5,17 6.5,20 M17.5,4 C19.5,7 20,9.5 20,12 C20,14.5 19.5,17 17.5,20 M9,9 L15,15 M15,9 L9,15" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -585,6 +893,30 @@
       <Path Data="F1 M10,3 L14,3 L14,7 L10,7 Z M3,16 L7,16 L7,20 L3,20 Z M17,16 L21,16 L21,20 L17,20 Z M11,7 L6,16 M7,18 L17,18 M18,16 L13,7" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.workflow" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,9.5 L8,9.5 L8,14.5 L3,14.5 Z M16,3 L21,3 L21,8 L16,8 Z M16,16 L21,16 L21,21 L16,21 Z M8,12 L12,12 L12,5.5 L16,5.5 M12,12 L12,18.5 L16,18.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.workflow-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,9.5 L8,9.5 L8,14.5 L3,14.5 Z M16,3 L21,3 L21,8 L16,8 Z M16,16 L21,16 L21,21 L16,21 Z M8,12 L12,12 L12,5.5 L16,5.5 M12,12 L12,18.5 L16,18.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.barcode" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,5 L3,19 M6.5,5 L6.5,19 M17.5,5 L17.5,19 M21,5 L21,19" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+      <Path Data="F1 M9.5,4.25 L12,4.25 L12,19.75 L9.5,19.75 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M13.5,4.25 L15,4.25 L15,19.75 L13.5,19.75 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.barcode-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,5 L3,19 M6.5,5 L6.5,19 M17.5,5 L17.5,19 M21,5 L21,19" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+      <Path Data="F1 M9.5,4.25 L12,4.25 L12,19.75 L9.5,19.75 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M13.5,4.25 L15,4.25 L15,19.75 L13.5,19.75 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.battery" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M2,7 L19,7 L19,17 L2,17 Z M21.5,10 L21.5,14" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -595,6 +927,16 @@
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M2,7 L19,7 L19,17 L2,17 Z M21.5,10 L21.5,14" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
       <Path Data="F1 M5,10 L12,10 L12,14 L5,14 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.battery-charging" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M8,7 L2,7 L2,17 L8.5,17 M15.5,7 L19,7 L19,17 L16,17 M21.5,10 L21.5,14 M13,4 L9.5,12 L14.5,12 L11,20" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.battery-charging-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M8,7 L2,7 L2,17 L8.5,17 M15.5,7 L19,7 L19,17 L16,17 M21.5,10 L21.5,14 M13,4 L9.5,12 L14.5,12 L11,20" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.bluetooth" TargetType="ContentControl">
@@ -671,6 +1013,66 @@
       <Path Data="F1 M2,4 L2,20 M5,6 L22,6 L22,17 L5,17 Z M7.5,11.5 A3,3 0 1 0 13.5,11.5 A3,3 0 1 0 7.5,11.5 M16,9.5 L19,9.5 M16,13.5 L19,13.5 M8,17 L8,20 M12,17 L12,20" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.key-backspace" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M8.5,6 L21,6 L21,18 L8.5,18 L2.5,12 Z M11.5,9 L17.5,15 M17.5,9 L11.5,15" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.key-backspace-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M8.5,6 L21,6 L21,18 L8.5,18 L2.5,12 Z M11.5,9 L17.5,15 M17.5,9 L11.5,15" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.key-command" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M9,9 L9,4.5 L4.5,4.5 L4.5,9 L19.5,9 L19.5,4.5 L15,4.5 L15,19.5 L19.5,19.5 L19.5,15 L4.5,15 L4.5,19.5 L9,19.5 L9,9" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.key-command-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M9,9 L9,4.5 L4.5,4.5 L4.5,9 L19.5,9 L19.5,4.5 L15,4.5 L15,19.5 L19.5,19.5 L19.5,15 L4.5,15 L4.5,19.5 L9,19.5 L9,9" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.key-option" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,6 L8,6 L16,18 L21,18 M14,6 L21,6" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.key-option-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,6 L8,6 L16,18 L21,18 M14,6 L21,6" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.key-return" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M20,4 L20,13 L5,13 M9,9 L5,13 L9,17" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.key-return-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M20,4 L20,13 L5,13 M9,9 L5,13 L9,17" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.key-shift" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M12,3.5 L20,11.5 L16,11.5 L16,20 L8,20 L8,11.5 L4,11.5 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.key-shift-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M12,3.5 L20,11.5 L16,11.5 L16,20 L8,20 L8,11.5 L4,11.5 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.key-tab" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,12 L17,12 M13,8 L17,12 L13,16 M21,6 L21,18" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.key-tab-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,12 L17,12 M13,8 L17,12 L13,16 M21,6 L21,18" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.laptop" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M4,5 L20,5 L20,16 L4,16 Z M2,19 L22,19" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -711,6 +1113,24 @@
       <Path Data="F1 M9,2 L9,7 M15,2 L15,7 M5.5,7 L18.5,7 L18.5,11 A6.5,6.5 0 0 1 5.5,11 Z M12,17.5 L12,22" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.qr-code" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,3 L9,3 L9,9 L3,9 Z M15,3 L21,3 L21,9 L15,9 Z M3,15 L9,15 L9,21 L3,21 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+      <Path Data="F1 M15,15 L17,15 L17,17 L15,17 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M19,15 L21,15 L21,17 L19,17 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M15,19 L17,19 L17,21 L15,21 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M19,19 L21,19 L21,21 L19,21 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.qr-code-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,3 L9,3 L9,9 L3,9 Z M15,3 L21,3 L21,9 L15,9 Z M3,15 L9,15 L9,21 L3,21 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+      <Path Data="F1 M15,15 L17,15 L17,17 L15,17 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M19,15 L21,15 L21,17 L19,17 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M15,19 L17,19 L17,21 L15,21 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M19,19 L21,19 L21,21 L19,21 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.ram" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M2,6 L22,6 L22,16 L2,16 Z M6,16 L6,19 M10,16 L10,19 M14,16 L14,19 M18,16 L18,19" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -727,6 +1147,30 @@
       <Path Data="F1 M16,9 L19,9 L19,13 L16,13 Z" Fill="{TemplateBinding Foreground}"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.router" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M2,13 L22,13 L22,20 L2,20 Z M6,13 L6,5 M18,13 L18,5" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+      <Path Data="F1 M5,15.5 L7,15.5 L7,17.5 L5,17.5 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M9,15.5 L11,15.5 L11,17.5 L9,17.5 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.router-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M2,13 L22,13 L22,20 L2,20 Z M6,13 L6,5 M18,13 L18,5" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+      <Path Data="F1 M5,15.5 L7,15.5 L7,17.5 L5,17.5 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M9,15.5 L11,15.5 L11,17.5 L9,17.5 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.sd-card" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M8,3 L19,3 L19,21 L5,21 L5,6 Z M10,3 L10,7 M13,3 L13,7 M16,3 L16,7" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.sd-card-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M8,3 L19,3 L19,21 L5,21 L5,6 Z M10,3 L10,7 M13,3 L13,7 M16,3 L16,7" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.server" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M3,3 L21,3 L21,11 L3,11 Z M3,13 L21,13 L21,21 L3,21 Z M11,7 L17,7 M11,17 L17,17" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -739,6 +1183,28 @@
       <Path Data="F1 M3,3 L21,3 L21,11 L3,11 Z M3,13 L21,13 L21,21 L3,21 Z M11,7 L17,7 M11,17 L17,17" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
       <Path Data="F1 M6,6 L8,6 L8,8 L6,8 Z" Fill="{TemplateBinding Foreground}"/>
       <Path Data="F1 M6,16 L8,16 L8,18 L6,18 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.signal" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M4,17 L4,20 M9,13 L9,20 M14,9 L14,20 M19,4 L19,20" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.signal-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M4,17 L4,20 M9,13 L9,20 M14,9 L14,20 M19,4 L19,20" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.speaker" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M5,3 L19,3 L19,21 L5,21 Z M8.5,14.5 A3.5,3.5 0 1 0 15.5,14.5 A3.5,3.5 0 1 0 8.5,14.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+      <Path Data="F1 M11,6 L13,6 L13,8 L11,8 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.speaker-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M5,3 L19,3 L19,21 L5,21 Z M8.5,14.5 A3.5,3.5 0 1 0 15.5,14.5 A3.5,3.5 0 1 0 8.5,14.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+      <Path Data="F1 M11,6 L13,6 L13,8 L11,8 Z" Fill="{TemplateBinding Foreground}"/>
     </Canvas></Viewbox>
   </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.tablet" TargetType="ContentControl">
@@ -759,6 +1225,16 @@
   <ControlTemplate x:Key="Vs.Glyph.thermometer-16" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M10,14.3 L10,5 A2,2 0 0 1 14,5 L14,14.3 A4,4 0 1 1 10,14.3 Z M12,9 L12,15.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.tv" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M2,7 L22,7 L22,21 L2,21 Z M8,2.5 L12,6.5 L16,2.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.tv-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M2,7 L22,7 L22,21 L2,21 Z M8,2.5 L12,6.5 L16,2.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.usb" TargetType="ContentControl">
@@ -795,6 +1271,28 @@
       <Path Data="F1 M10.75,17.75 L13.25,17.75 L13.25,20.25 L10.75,20.25 Z" Fill="{TemplateBinding Foreground}"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.wifi-off" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M8.46,15.96 A5,5 0 0 1 15.54,15.96 M4.93,12.43 A10,10 0 0 1 19.07,12.43 M2.77,7.68 A15,15 0 0 1 21.23,7.68 M3,3 L21,21" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+      <Path Data="F1 M10.75,17.75 L13.25,17.75 L13.25,20.25 L10.75,20.25 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.wifi-off-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M8.46,15.96 A5,5 0 0 1 15.54,15.96 M4.93,12.43 A10,10 0 0 1 19.07,12.43 M2.77,7.68 A15,15 0 0 1 21.23,7.68 M3,3 L21,21" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+      <Path Data="F1 M10.75,17.75 L13.25,17.75 L13.25,20.25 L10.75,20.25 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.align-bottom" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,21 L21,21 M7,4.5 L11,4.5 L11,17.5 L7,17.5 Z M14,9.5 L18,9.5 L18,17.5 L14,17.5 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.align-bottom-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,21 L21,21 M7,4.5 L11,4.5 L11,17.5 L7,17.5 Z M14,9.5 L18,9.5 L18,17.5 L14,17.5 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.align-centre" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M3,5 L21,5 M7,10 L17,10 M3,15 L21,15 M7,20 L17,20" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -803,6 +1301,16 @@
   <ControlTemplate x:Key="Vs.Glyph.align-centre-16" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M3,5 L21,5 M7,10 L17,10 M3,15 L21,15 M7,20 L17,20" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.align-justify" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,5 L21,5 M3,10 L21,10 M3,15 L21,15 M3,20 L21,20" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.align-justify-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,5 L21,5 M3,10 L21,10 M3,15 L21,15 M3,20 L21,20" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.align-left" TargetType="ContentControl">
@@ -815,6 +1323,16 @@
       <Path Data="F1 M3,5 L21,5 M3,10 L15,10 M3,15 L21,15 M3,20 L15,20" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.align-middle" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,12 L7,12 M11,12 L14,12 M18,12 L21,12 M7,4.5 L11,4.5 L11,19.5 L7,19.5 Z M14,7.5 L18,7.5 L18,16.5 L14,16.5 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.align-middle-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,12 L7,12 M11,12 L14,12 M18,12 L21,12 M7,4.5 L11,4.5 L11,19.5 L7,19.5 Z M14,7.5 L18,7.5 L18,16.5 L14,16.5 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.align-right" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M3,5 L21,5 M9,10 L21,10 M3,15 L21,15 M9,20 L21,20" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -823,6 +1341,16 @@
   <ControlTemplate x:Key="Vs.Glyph.align-right-16" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M3,5 L21,5 M9,10 L21,10 M3,15 L21,15 M9,20 L21,20" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.align-top" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,3 L21,3 M7,6.5 L11,6.5 L11,19.5 L7,19.5 Z M14,6.5 L18,6.5 L18,14.5 L14,14.5 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.align-top-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,3 L21,3 M7,6.5 L11,6.5 L11,19.5 L7,19.5 Z M14,6.5 L18,6.5 L18,14.5 L14,14.5 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.bold" TargetType="ContentControl">
@@ -845,6 +1373,16 @@
       <Path Data="F1 M20.5,3.5 L13,11 M11,9 L15,13 L13,15 L9,11 Z M9.5,13.5 C7,13.5 6,15 6,17 C6,19 4.5,20.5 3,21 L8.5,21 C11,21 12.5,19.5 12.5,17" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.clear-format" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M4,5 L16,5 M10,5 L10,20 M14.5,14.5 L20.5,20.5 M20.5,14.5 L14.5,20.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.clear-format-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M4,5 L16,5 M10,5 L10,20 M14.5,14.5 L20.5,20.5 M20.5,14.5 L14.5,20.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.crop" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M6,2 L6,18 L22,18 M2,6 L18,6 L18,22" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -853,6 +1391,16 @@
   <ControlTemplate x:Key="Vs.Glyph.crop-16" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M6,2 L6,18 L22,18 M2,6 L18,6 L18,22" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.cursor" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M6,3 L6,18 L9.5,14.5 L12.5,20.5 L15.25,19.25 L12.25,13.25 L17,13.25 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.cursor-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M6,3 L6,18 L9.5,14.5 L12.5,20.5 L15.25,19.25 L12.25,13.25 L17,13.25 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.cut" TargetType="ContentControl">
@@ -885,6 +1433,30 @@
       <Path Data="F1 M8,20 L3,15 L14,4 L21,11 L12,20 Z M8.5,9.5 L15.5,16.5 M12,20 L21,20" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.flip-horizontal" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M9.5,5 L3,19 L9.5,19 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+      <Path Data="F1 M14.5,5 L21,19 L14.5,19 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.flip-horizontal-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M9.5,5 L3,19 L9.5,19 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+      <Path Data="F1 M14.5,5 L21,19 L14.5,19 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.flip-vertical" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M5,9.5 L19,3 L19,9.5 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+      <Path Data="F1 M5,14.5 L19,21 L19,14.5 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.flip-vertical-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M5,9.5 L19,3 L19,9.5 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+      <Path Data="F1 M5,14.5 L19,21 L19,14.5 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.hash" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M10,3 L8,21 M16,3 L14,21 M4,9 L20,9 M3.5,15 L19.5,15" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -893,6 +1465,36 @@
   <ControlTemplate x:Key="Vs.Glyph.hash-16" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M10,3 L8,21 M16,3 L14,21 M4,9 L20,9 M3.5,15 L19.5,15" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.heading" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M4,5 L4,19 M13,5 L13,19 M4,12 L13,12 M17,12 L19.5,10 L19.5,19" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.heading-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M4,5 L4,19 M13,5 L13,19 M4,12 L13,12 M17,12 L19.5,10 L19.5,19" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.highlighter" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M8,14 L16,6 L19.5,9.5 L11.5,17.5 Z M8,14 L6,16 L6,19.5 L9.5,19.5 L11.5,17.5 M14,21 L21,21" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.highlighter-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M8,14 L16,6 L19.5,9.5 L11.5,17.5 Z M8,14 L6,16 L6,19.5 L9.5,19.5 L11.5,17.5 M14,21 L21,21" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.indent" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,5 L21,5 M10,10 L21,10 M10,15 L21,15 M3,20 L21,20 M3,9.5 L6,12.5 L3,15.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.indent-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,5 L21,5 M10,10 L21,10 M10,15 L21,15 M3,20 L21,20 M3,9.5 L6,12.5 L3,15.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.italic" TargetType="ContentControl">
@@ -905,6 +1507,16 @@
       <Path Data="F1 M10,4 L18,4 M6,20 L14,20 M14,4 L10,20" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.list-checks" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M11,6 L21,6 M11,12 L21,12 M11,18 L21,18 M3,6 L5,8 L8.5,4.5 M3,12 L5,14 L8.5,10.5 M3.5,16 L7.5,16 L7.5,20 L3.5,20 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.list-checks-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M11,6 L21,6 M11,12 L21,12 M11,18 L21,18 M3,6 L5,8 L8.5,4.5 M3,12 L5,14 L8.5,10.5 M3.5,16 L7.5,16 L7.5,20 L3.5,20 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.list-ordered" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M10,6 L21,6 M10,12 L21,12 M10,18 L21,18 M3.5,4.5 L5,3.5 L5,8.5 M3,10.5 L6,10.5 L6,12 L3,13.5 L3,14.5 L6,14.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -913,6 +1525,16 @@
   <ControlTemplate x:Key="Vs.Glyph.list-ordered-16" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M10,6 L21,6 M10,12 L21,12 M10,18 L21,18 M3.5,4.5 L5,3.5 L5,8.5 M3,10.5 L6,10.5 L6,12 L3,13.5 L3,14.5 L6,14.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.outdent" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,5 L21,5 M10,10 L21,10 M10,15 L21,15 M3,20 L21,20 M6,9.5 L3,12.5 L6,15.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.outdent-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,5 L21,5 M10,10 L21,10 M10,15 L21,15 M3,20 L21,20 M6,9.5 L3,12.5 L6,15.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.paste" TargetType="ContentControl">
@@ -957,6 +1579,46 @@
       <Path Data="F1 M4,18 L4,12 L7,6 L9.5,6 L7.5,12 L10,12 L10,18 Z M14,18 L14,12 L17,6 L19.5,6 L17.5,12 L20,12 L20,18 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.rotate-ccw" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M20,6.5 L11,6.5 A5.5,5.5 0 0 0 5.5,12 L5.5,16 M3,13.5 L5.5,16 L8,13.5 M10.5,10.5 L20,10.5 L20,20 L10.5,20 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.rotate-ccw-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M20,6.5 L11,6.5 A5.5,5.5 0 0 0 5.5,12 L5.5,16 M3,13.5 L5.5,16 L8,13.5 M10.5,10.5 L20,10.5 L20,20 L10.5,20 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.rotate-cw" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M4,6.5 L13,6.5 A5.5,5.5 0 0 1 18.5,12 L18.5,16 M16,13.5 L18.5,16 L21,13.5 M4,10.5 L13.5,10.5 L13.5,20 L4,20 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.rotate-cw-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M4,6.5 L13,6.5 A5.5,5.5 0 0 1 18.5,12 L18.5,16 M16,13.5 L18.5,16 L21,13.5 M4,10.5 L13.5,10.5 L13.5,20 L4,20 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.select" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,3 L6,3 M9,3 L15,3 M18,3 L21,3 L21,6 M21,9 L21,15 M21,18 L21,21 L18,21 M15,21 L9,21 M6,21 L3,21 L3,18 M3,15 L3,9 M3,6 L3,3" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.select-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,3 L6,3 M9,3 L15,3 M18,3 L21,3 L21,6 M21,9 L21,15 M21,18 L21,21 L18,21 M15,21 L9,21 M6,21 L3,21 L3,18 M3,15 L3,9 M3,6 L3,3" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.shapes" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M12,4 L15.5,10.5 L8.5,10.5 Z M3,14 L10,14 L10,21 L3,21 Z M13.75,17.5 A3.5,3.5 0 1 0 20.75,17.5 A3.5,3.5 0 1 0 13.75,17.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.shapes-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M12,4 L15.5,10.5 L8.5,10.5 Z M3,14 L10,14 L10,21 L3,21 Z M13.75,17.5 A3.5,3.5 0 1 0 20.75,17.5 A3.5,3.5 0 1 0 13.75,17.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.sliders" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M3,6 L21,6 M3,12 L21,12 M3,18 L21,18" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -981,6 +1643,36 @@
   <ControlTemplate x:Key="Vs.Glyph.strike-16" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M16.5,7.5 C16,5.8 14.3,4.5 12,4.5 C9.3,4.5 7.5,6 7.5,8 C7.5,9.2 8.1,10.2 9.5,10.9 M7.5,16.5 C8,18.3 9.7,19.5 12,19.5 C14.7,19.5 16.5,18 16.5,16 M3,12 L21,12" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.subscript" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M4,6 L12,16 M12,6 L4,16 M15,13 L19.5,13 L19.5,17 L15,17 L15,21 L19.5,21" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.subscript-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M4,6 L12,16 M12,6 L4,16 M15,13 L19.5,13 L19.5,17 L15,17 L15,21 L19.5,21" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.superscript" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M4,8 L12,18 M12,8 L4,18 M15,3 L19.5,3 L19.5,7 L15,7 L15,11 L19.5,11" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.superscript-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M4,8 L12,18 M12,8 L4,18 M15,3 L19.5,3 L19.5,7 L15,7 L15,11 L19.5,11" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.text-cursor" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M12,4 L12,20 M8.5,4 L15.5,4 M8.5,20 L15.5,20" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.text-cursor-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M12,4 L12,20 M8.5,4 L15.5,4 M8.5,20 L15.5,20" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.type" TargetType="ContentControl">
@@ -1047,6 +1739,16 @@
       <Path Data="F1 M19.5,11.5 L12,19 A5,5 0 0 1 5,12 L13,4 A3.3,3.3 0 0 1 17.7,8.7 L9.7,16.7 A1.6,1.6 0 0 1 7.4,14.4 L14.7,7.1" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.cloud-download" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M7,15 L17.5,15 A4.5,4.5 0 0 0 18.1,6.04 A6,6 0 0 0 6.6,6.6 A4.2,4.2 0 0 0 7,15 Z M12,10 L12,21.5 M9,18.5 L12,21.5 L15,18.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.cloud-download-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M7,15 L17.5,15 A4.5,4.5 0 0 0 18.1,6.04 A6,6 0 0 0 6.6,6.6 A4.2,4.2 0 0 0 7,15 Z M12,10 L12,21.5 M9,18.5 L12,21.5 L15,18.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.cube" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M12,2.5 L20.5,7 L20.5,17 L12,21.5 L3.5,17 L3.5,7 Z M3.5,7 L12,11.5 L20.5,7 M12,11.5 L12,21.5 M7.75,4.75 L16.25,9.25" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -1077,6 +1779,16 @@
       <Path Data="F1 M3,12 A9,9 0 1 0 21,12 A9,9 0 1 0 3,12 M9.5,12 A2.5,2.5 0 1 0 14.5,12 A2.5,2.5 0 1 0 9.5,12 M12,6.5 A5.5,5.5 0 0 1 17.5,12" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.file-check" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M5,3 L14,3 L19,8 L19,21 L5,21 Z M14,3 L14,8 L19,8 M8.5,14.5 L11,17 L15.5,12.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.file-check-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M5,3 L14,3 L19,8 L19,21 L5,21 Z M14,3 L14,8 L19,8 M8.5,14.5 L11,17 L15.5,12.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.file-code" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M5,3 L14,3 L19,8 L19,21 L5,21 Z M14,3 L14,8 L19,8 M10,11.5 L7.5,14.5 L10,17.5 M14,11.5 L16.5,14.5 L14,17.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -1085,6 +1797,26 @@
   <ControlTemplate x:Key="Vs.Glyph.file-code-16" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M5,3 L14,3 L19,8 L19,21 L5,21 Z M14,3 L14,8 L19,8 M10,11.5 L7.5,14.5 L10,17.5 M14,11.5 L16.5,14.5 L14,17.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.file-download" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M5,3 L14,3 L19,8 L19,21 L5,21 Z M14,3 L14,8 L19,8 M12,10.5 L12,17.5 M9,14.5 L12,17.5 L15,14.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.file-download-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M5,3 L14,3 L19,8 L19,21 L5,21 Z M14,3 L14,8 L19,8 M12,10.5 L12,17.5 M9,14.5 L12,17.5 L15,14.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.file-lock" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M5,3 L14,3 L19,8 L19,21 L5,21 Z M14,3 L14,8 L19,8 M8.5,14 L15.5,14 L15.5,19 L8.5,19 Z M10,14 L10,12.5 A2,2 0 0 1 14,12.5 L14,14" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.file-lock-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M5,3 L14,3 L19,8 L19,21 L5,21 Z M14,3 L14,8 L19,8 M8.5,14 L15.5,14 L15.5,19 L8.5,19 Z M10,14 L10,12.5 A2,2 0 0 1 14,12.5 L14,14" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.file-minus" TargetType="ContentControl">
@@ -1127,6 +1859,26 @@
       <Path Data="F1 M5,3 L14,3 L19,8 L19,21 L5,21 Z M14,3 L14,8 L19,8 M8,12 L16,12 M8,15 L16,15 M8,18 L13,18" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.file-upload" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M5,3 L14,3 L19,8 L19,21 L5,21 Z M14,3 L14,8 L19,8 M12,17.5 L12,10.5 M9,13.5 L12,10.5 L15,13.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.file-upload-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M5,3 L14,3 L19,8 L19,21 L5,21 Z M14,3 L14,8 L19,8 M12,17.5 L12,10.5 M9,13.5 L12,10.5 L15,13.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.file-x" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M5,3 L14,3 L19,8 L19,21 L5,21 Z M14,3 L14,8 L19,8 M9,12 L15,18 M15,12 L9,18" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.file-x-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M5,3 L14,3 L19,8 L19,21 L5,21 Z M14,3 L14,8 L19,8 M9,12 L15,18 M15,12 L9,18" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.files" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M8,3 L16,3 L20,7 L20,18 L8,18 Z M16,3 L16,7 L20,7 M4,7 L4,21 L16,21" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -1135,6 +1887,16 @@
   <ControlTemplate x:Key="Vs.Glyph.files-16" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M8,3 L16,3 L20,7 L20,18 L8,18 Z M16,3 L16,7 L20,7 M4,7 L4,21 L16,21" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.folder-minus" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,5 L9,5 L11,7 L21,7 L21,19 L3,19 Z M9,13 L15,13" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.folder-minus-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,5 L9,5 L11,7 L21,7 L21,19 L3,19 Z M9,13 L15,13" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.folder-open" TargetType="ContentControl">
@@ -1155,6 +1917,26 @@
   <ControlTemplate x:Key="Vs.Glyph.folder-plus-16" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M3,5 L9,5 L11,7 L21,7 L21,19 L3,19 Z M12,10 L12,16 M9,13 L15,13" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.folder-search" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,5 L9,5 L11,7 L21,7 L21,19 L3,19 Z M9,12.5 A2.5,2.5 0 1 0 14,12.5 A2.5,2.5 0 1 0 9,12.5 M13.75,14.25 L16,16.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.folder-search-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,5 L9,5 L11,7 L21,7 L21,19 L3,19 Z M9,12.5 A2.5,2.5 0 1 0 14,12.5 A2.5,2.5 0 1 0 9,12.5 M13.75,14.25 L16,16.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.folder-up" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,5 L9,5 L11,7 L21,7 L21,19 L3,19 Z M12,16.5 L12,10.5 M9,13.5 L12,10.5 L15,13.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.folder-up-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,5 L9,5 L11,7 L21,7 L21,19 L3,19 Z M12,16.5 L12,10.5 M9,13.5 L12,10.5 L15,13.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.hard-drive" TargetType="ContentControl">
@@ -1283,6 +2065,16 @@
       <Path Data="F1 M6,17 L6,11 A6,6 0 0 1 18,11 L18,17 M4,17 L20,17 M10,20.5 L14,20.5 M12,3 L12,5" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.bookmark" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M6,3 L18,3 L18,21 L12,16.5 L6,21 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.bookmark-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M6,3 L18,3 L18,21 L12,16.5 L6,21 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.branch" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M4,2.5 L8,2.5 L8,6.5 L4,6.5 Z M4,17.5 L8,17.5 L8,21.5 L4,21.5 Z M16,4.5 L20,4.5 L20,8.5 L16,8.5 Z M6,6.5 L6,17.5 M18,8.5 L18,10 A4,4 0 0 1 14,14 L10,14 A4,4 0 0 0 6,18" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -1393,6 +2185,16 @@
       <Path Data="F1 M3,12 A9,9 0 1 0 21,12 A9,9 0 1 0 3,12 M9.5,9.5 L14.5,9.5 L14.5,14.5 L9.5,14.5 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.collapse" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,14 L10,14 L10,21 M3,21 L10,14 M21,10 L14,10 L14,3 M21,3 L14,10" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.collapse-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,14 L10,14 L10,21 M3,21 L10,14 M21,10 L14,10 L14,3 M21,3 L14,10" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.commit" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M9,9 L15,9 L15,15 L9,15 Z M2,12 L9,12 M15,12 L22,12" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -1441,6 +2243,26 @@
       <Path Data="F1 M14,11 L16,11 L16,13 L14,13 Z" Fill="{TemplateBinding Foreground}"/>
       <Path Data="F1 M8,17 L10,17 L10,19 L8,19 Z" Fill="{TemplateBinding Foreground}"/>
       <Path Data="F1 M14,17 L16,17 L16,19 L14,19 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.drag-horizontal" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M5,8 L7,8 L7,10 L5,10 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M11,8 L13,8 L13,10 L11,10 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M17,8 L19,8 L19,10 L17,10 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M5,14 L7,14 L7,16 L5,16 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M11,14 L13,14 L13,16 L11,16 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M17,14 L19,14 L19,16 L17,16 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.drag-horizontal-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M5,8 L7,8 L7,10 L5,10 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M11,8 L13,8 L13,10 L11,10 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M17,8 L19,8 L19,10 L17,10 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M5,14 L7,14 L7,16 L5,16 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M11,14 L13,14 L13,16 L11,16 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M17,14 L19,14 L19,16 L17,16 Z" Fill="{TemplateBinding Foreground}"/>
     </Canvas></Viewbox>
   </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.edit" TargetType="ContentControl">
@@ -1625,6 +2447,16 @@
       <Path Data="F1 M12,3 L21,8 L12,13 L3,8 Z M3,12 L12,17 L21,12 M3,16 L12,21 L21,16" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.lightbulb" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M8.84,13 A5.5,5.5 0 1 1 15.16,13 L15.16,17 L8.84,17 Z M10,20.5 L14,20.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.lightbulb-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M8.84,13 A5.5,5.5 0 1 1 15.16,13 L15.16,17 L8.84,17 Z M10,20.5 L14,20.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.link" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M10,14 A4,4 0 0 0 15.66,14 L18.66,11 A4,4 0 0 0 13,5.34 L12,6.34 M14,10 A4,4 0 0 0 8.34,10 L5.34,13 A4,4 0 0 0 11,18.66 L12,17.66" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -1659,6 +2491,26 @@
   <ControlTemplate x:Key="Vs.Glyph.lock-16" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M5,10 L19,10 L19,21 L5,21 Z M8,10 L8,7 A4,4 0 0 1 16,7 L16,10 M12,14 L12,17" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.log-in" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M14,4 L20,4 L20,20 L14,20 M3,12 L14,12 M10,8 L14,12 L10,16" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.log-in-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M14,4 L20,4 L20,20 L14,20 M3,12 L14,12 M10,8 L14,12 L10,16" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.log-out" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M10,4 L4,4 L4,20 L10,20 M9,12 L20,12 M16,8 L20,12 L16,16" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.log-out-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M10,4 L4,4 L4,20 L10,20 M9,12 L20,12 M16,8 L20,12 L16,16" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.menu" TargetType="ContentControl">
@@ -1715,6 +2567,20 @@
       <Path Data="F1 M17.75,10.75 L20.25,10.75 L20.25,13.25 L17.75,13.25 Z" Fill="{TemplateBinding Foreground}"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.more-vertical" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M10.75,3.75 L13.25,3.75 L13.25,6.25 L10.75,6.25 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M10.75,10.75 L13.25,10.75 L13.25,13.25 L10.75,13.25 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M10.75,17.75 L13.25,17.75 L13.25,20.25 L10.75,20.25 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.more-vertical-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M10.75,3.75 L13.25,3.75 L13.25,6.25 L10.75,6.25 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M10.75,10.75 L13.25,10.75 L13.25,13.25 L10.75,13.25 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M10.75,17.75 L13.25,17.75 L13.25,20.25 L10.75,20.25 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.package" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M12,2.5 L20.5,7 L20.5,17 L12,21.5 L3.5,17 L3.5,7 Z M3.5,7 L12,11.5 L20.5,7 M12,11.5 L12,21.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -1753,6 +2619,16 @@
   <ControlTemplate x:Key="Vs.Glyph.plus-16" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M12,4 L12,20 M4,12 L20,12" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.power" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M6.34,7.34 A8,8 0 1 0 17.66,7.34 M12,3 L12,12" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.power-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M6.34,7.34 A8,8 0 1 0 17.66,7.34 M12,3 L12,12" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.question" TargetType="ContentControl">
@@ -1909,6 +2785,28 @@
       <Path Data="F1 M2,4 L22,4 L22,20 L2,20 Z M6,9 L9,12 L6,15 M11,15 L17,15" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.toggle-off" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M2.5,6.5 L21.5,6.5 L21.5,17.5 L2.5,17.5 Z M6,10 L10,10 L10,14 L6,14 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.toggle-off-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M2.5,6.5 L21.5,6.5 L21.5,17.5 L2.5,17.5 Z M6,10 L10,10 L10,14 L6,14 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.toggle-on" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M2.5,6.5 L21.5,6.5 L21.5,17.5 L2.5,17.5 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+      <Path Data="F1 M13.25,9.25 L18.75,9.25 L18.75,14.75 L13.25,14.75 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.toggle-on-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M2.5,6.5 L21.5,6.5 L21.5,17.5 L2.5,17.5 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+      <Path Data="F1 M13.25,9.25 L18.75,9.25 L18.75,14.75 L13.25,14.75 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.trash" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M3,6 L21,6 M9,6 L9,3 L15,3 L15,6 M5.5,6 L6.5,21 L17.5,21 L18.5,6 M10,10 L10,17 M14,10 L14,17" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -1969,6 +2867,32 @@
   <ControlTemplate x:Key="Vs.Glyph.window-16" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M3,4 L21,4 L21,20 L3,20 Z M3,8 L21,8" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.apps" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M4,4 L7,4 L7,7 L4,7 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M10.5,4 L13.5,4 L13.5,7 L10.5,7 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M17,4 L20,4 L20,7 L17,7 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M4,10.5 L7,10.5 L7,13.5 L4,13.5 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M10.5,10.5 L13.5,10.5 L13.5,13.5 L10.5,13.5 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M17,10.5 L20,10.5 L20,13.5 L17,13.5 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M4,17 L7,17 L7,20 L4,20 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M10.5,17 L13.5,17 L13.5,20 L10.5,20 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M17,17 L20,17 L20,20 L17,20 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.apps-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M4,4 L7,4 L7,7 L4,7 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M10.5,4 L13.5,4 L13.5,7 L10.5,7 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M17,4 L20,4 L20,7 L17,7 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M4,10.5 L7,10.5 L7,13.5 L4,13.5 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M10.5,10.5 L13.5,10.5 L13.5,13.5 L10.5,13.5 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M17,10.5 L20,10.5 L20,13.5 L17,13.5 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M4,17 L7,17 L7,20 L4,20 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M10.5,17 L13.5,17 L13.5,20 L10.5,20 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M17,17 L20,17 L20,20 L17,20 Z" Fill="{TemplateBinding Foreground}"/>
     </Canvas></Viewbox>
   </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.columns" TargetType="ContentControl">
@@ -2049,6 +2973,26 @@
       <Path Data="F1 M5,14 L19,14 L19,18 L5,18 Z" Fill="{TemplateBinding Foreground}"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.panel-bottom-close" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,4 L21,4 L21,20 L3,20 Z M3,15 L21,15 M9,7.5 L12,10.5 L15,7.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.panel-bottom-close-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,4 L21,4 L21,20 L3,20 Z M3,15 L21,15 M9,7.5 L12,10.5 L15,7.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.panel-bottom-open" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,4 L21,4 L21,20 L3,20 Z M3,15 L21,15 M9,10.5 L12,7.5 L15,10.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.panel-bottom-open-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,4 L21,4 L21,20 L3,20 Z M3,15 L21,15 M9,10.5 L12,7.5 L15,10.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.panel-left" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M3,4 L21,4 L21,20 L3,20 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -2059,6 +3003,26 @@
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M3,4 L21,4 L21,20 L3,20 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
       <Path Data="F1 M5,6 L9,6 L9,18 L5,18 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.panel-left-close" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,4 L21,4 L21,20 L3,20 Z M9,4 L9,20 M16.5,9 L13.5,12 L16.5,15" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.panel-left-close-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,4 L21,4 L21,20 L3,20 Z M9,4 L9,20 M16.5,9 L13.5,12 L16.5,15" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.panel-left-open" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,4 L21,4 L21,20 L3,20 Z M9,4 L9,20 M13.5,9 L16.5,12 L13.5,15" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.panel-left-open-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,4 L21,4 L21,20 L3,20 Z M9,4 L9,20 M13.5,9 L16.5,12 L13.5,15" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.panel-right" TargetType="ContentControl">
@@ -2073,6 +3037,26 @@
       <Path Data="F1 M15,6 L19,6 L19,18 L15,18 Z" Fill="{TemplateBinding Foreground}"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.panel-right-close" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,4 L21,4 L21,20 L3,20 Z M15,4 L15,20 M7.5,9 L10.5,12 L7.5,15" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.panel-right-close-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,4 L21,4 L21,20 L3,20 Z M15,4 L15,20 M7.5,9 L10.5,12 L7.5,15" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.panel-right-open" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,4 L21,4 L21,20 L3,20 Z M15,4 L15,20 M10.5,9 L7.5,12 L10.5,15" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.panel-right-open-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,4 L21,4 L21,20 L3,20 Z M15,4 L15,20 M10.5,9 L7.5,12 L10.5,15" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.pip" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M2,4 L22,4 L22,20 L2,20 Z M12,12 L19,12 L19,17 L12,17 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -2081,6 +3065,26 @@
   <ControlTemplate x:Key="Vs.Glyph.pip-16" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M2,4 L22,4 L22,20 L2,20 Z M12,12 L19,12 L19,17 L12,17 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.pushpin" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M7.5,3 L16.5,3 M9.5,3 L9.5,9.5 L6,13 L18,13 L14.5,9.5 L14.5,3 M12,13 L12,21" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.pushpin-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M7.5,3 L16.5,3 M9.5,3 L9.5,9.5 L6,13 L18,13 L14.5,9.5 L14.5,3 M12,13 L12,21" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.pushpin-off" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M7.5,3 L16.5,3 M9.5,3 L9.5,9.5 L6,13 L18,13 L14.5,9.5 L14.5,3 M12,13 L12,21 M3,3 L21,21" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.pushpin-off-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M7.5,3 L16.5,3 M9.5,3 L9.5,9.5 L6,13 L18,13 L14.5,9.5 L14.5,3 M12,13 L12,21 M3,3 L21,21" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.resize" TargetType="ContentControl">
@@ -2123,6 +3127,26 @@
       <Path Data="F1 M3,4 L21,4 L21,20 L3,20 Z M12,4 L12,20 M12,12 L21,12" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.snap-layouts" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,4 L10.5,4 L10.5,20 L3,20 Z M14,4 L21,4 L21,10.25 L14,10.25 Z M14,13.75 L21,13.75 L21,20 L14,20 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.snap-layouts-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,4 L10.5,4 L10.5,20 L3,20 Z M14,4 L21,4 L21,10.25 L14,10.25 Z M14,13.75 L21,13.75 L21,20 L14,20 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.tab-new" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,8 L3,4 L11,4 L11,8 M3,8 L21,8 L21,20 L3,20 Z M12,11 L12,17 M9,14 L15,14" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.tab-new-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,8 L3,4 L11,4 L11,8 M3,8 L21,8 L21,20 L3,20 Z M12,11 L12,17 M9,14 L15,14" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.tabs" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M3,20 L3,5 L10,5 L10,9 L21,9 L21,20 L3,20 M10,9 L10,5 L16,5 L16,9" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -2131,6 +3155,26 @@
   <ControlTemplate x:Key="Vs.Glyph.tabs-16" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M3,20 L3,5 L10,5 L10,9 L21,9 L21,20 L3,20 M10,9 L10,5 L16,5 L16,9" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.window-close" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M5,5 L19,19 M19,5 L5,19" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.window-close-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M5,5 L19,19 M19,5 L5,19" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.window-new" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,4 L21,4 L21,20 L3,20 Z M3,8 L21,8 M12,11 L12,17 M9,14 L15,14" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.window-new-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,4 L21,4 L21,20 L3,20 Z M3,8 L21,8 M12,11 L12,17 M9,14 L15,14" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.window-stack" TargetType="ContentControl">
@@ -2153,6 +3197,38 @@
       <Path Data="F1 M3,7 L7,7 L9,4 L15,4 L17,7 L21,7 L21,19 L3,19 Z M8.5,13 A3.5,3.5 0 1 0 15.5,13 A3.5,3.5 0 1 0 8.5,13" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.camera-off" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,7 L7,7 L9,4 L15,4 L17,7 L21,7 L21,19 L3,19 Z M8.5,13 A3.5,3.5 0 1 0 15.5,13 A3.5,3.5 0 1 0 8.5,13 M3,3 L21,21" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.camera-off-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,7 L7,7 L9,4 L15,4 L17,7 L21,7 L21,19 L3,19 Z M8.5,13 A3.5,3.5 0 1 0 15.5,13 A3.5,3.5 0 1 0 8.5,13 M3,3 L21,21" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.captions" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M2,5 L22,5 L22,19 L2,19 Z M10,9.5 L6.5,9.5 L6.5,14.5 L10,14.5 M17.5,9.5 L14,9.5 L14,14.5 L17.5,14.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.captions-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M2,5 L22,5 L22,19 L2,19 Z M10,9.5 L6.5,9.5 L6.5,14.5 L10,14.5 M17.5,9.5 L14,9.5 L14,14.5 L17.5,14.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.cast" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,8 L3,5 L21,5 L21,19 L15,19 M3,12 A7,7 0 0 1 10,19 M3,15.5 A3.5,3.5 0 0 1 6.5,19" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+      <Path Data="F1 M3,18 L5,18 L5,20 L3,20 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.cast-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,8 L3,5 L21,5 L21,19 L15,19 M3,12 A7,7 0 0 1 10,19 M3,15.5 A3.5,3.5 0 0 1 6.5,19" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+      <Path Data="F1 M3,18 L5,18 L5,20 L3,20 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.clapper" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M3,9 L21,9 L21,21 L3,21 Z M3,9 L3,5 L20,3 L21,6.5 Z M8,4.5 L9.5,8 M13,3.9 L14.5,7.4" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -2161,6 +3237,32 @@
   <ControlTemplate x:Key="Vs.Glyph.clapper-16" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M3,9 L21,9 L21,21 L3,21 Z M3,9 L3,5 L20,3 L21,6.5 Z M8,4.5 L9.5,8 M13,3.9 L14.5,7.4" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.eject" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M12,4 L20,14 L4,14 Z M4,19 L20,19" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.eject-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M12,4 L20,14 L4,14 Z M4,19 L20,19" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.equalizer" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M6,3 L6,21 M12,3 L12,21 M18,3 L18,21" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+      <Path Data="F1 M4,13 L8,13 L8,17 L4,17 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M10,5 L14,5 L14,9 L10,9 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M16,15 L20,15 L20,19 L16,19 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.equalizer-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M6,3 L6,21 M12,3 L12,21 M18,3 L18,21" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+      <Path Data="F1 M4,13 L8,13 L8,17 L4,17 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M10,5 L14,5 L14,9 L10,9 Z" Fill="{TemplateBinding Foreground}"/>
+      <Path Data="F1 M16,15 L20,15 L20,19 L16,19 Z" Fill="{TemplateBinding Foreground}"/>
     </Canvas></Viewbox>
   </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.fast-forward" TargetType="ContentControl">
@@ -2225,6 +3327,16 @@
       <Path Data="F1 M9,18 L9,5 L20,3 L20,16 M3,18 A3,3 0 1 0 9,18 A3,3 0 1 0 3,18 M14,16 A3,3 0 1 0 20,16 A3,3 0 1 0 14,16" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.play-circle" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,12 A9,9 0 1 0 21,12 A9,9 0 1 0 3,12 M10,8.5 L10,15.5 L15.5,12 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.play-circle-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,12 A9,9 0 1 0 21,12 A9,9 0 1 0 3,12 M10,8.5 L10,15.5 L15.5,12 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.playlist" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M3,6 L16,6 M3,11 L16,11 M3,16 L10,16 M14,14 L21,17.5 L14,21 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -2255,6 +3367,16 @@
   <ControlTemplate x:Key="Vs.Glyph.repeat-16" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M3,11 L3,9 A3,3 0 0 1 6,6 L21,6 M17.5,9.5 L21,6 L17.5,2.5 M21,13 L21,15 A3,3 0 0 1 18,18 L3,18 M6.5,14.5 L3,18 L6.5,21.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.repeat-one" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,11 L3,9 A3,3 0 0 1 6,6 L21,6 M17.5,9.5 L21,6 L17.5,2.5 M21,13 L21,15 A3,3 0 0 1 18,18 L3,18 M6.5,14.5 L3,18 L6.5,21.5 M11.5,10.25 L13,9 L13,15" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.repeat-one-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,11 L3,9 A3,3 0 0 1 6,6 L21,6 M17.5,9.5 L21,6 L17.5,2.5 M21,13 L21,15 A3,3 0 0 1 18,18 L3,18 M6.5,14.5 L3,18 L6.5,21.5 M11.5,10.25 L13,9 L13,15" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.rewind" TargetType="ContentControl">
@@ -2297,6 +3419,28 @@
       <Path Data="F1 M5,5 L15,12 L5,19 Z M19,5 L19,19" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.stop-circle" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,12 A9,9 0 1 0 21,12 A9,9 0 1 0 3,12" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+      <Path Data="F1 M9,9 L15,9 L15,15 L9,15 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.stop-circle-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,12 A9,9 0 1 0 21,12 A9,9 0 1 0 3,12" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+      <Path Data="F1 M9,9 L15,9 L15,15 L9,15 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.video-off" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M2,6 L15,6 L15,18 L2,18 Z M15,10 L22,6 L22,18 L15,14 Z M3,3 L21,21" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.video-off-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M2,6 L15,6 L15,18 L2,18 Z M15,10 L22,6 L22,18 L15,14 Z M3,3 L21,21" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.volume" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M3,9 L7,9 L12,5 L12,19 L7,15 L3,15 Z M14.89,8.55 A4.5,4.5 0 0 1 14.89,15.45 M17.46,5.49 A8.5,8.5 0 0 1 17.46,18.51" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -2307,6 +3451,16 @@
       <Path Data="F1 M3,9 L7,9 L12,5 L12,19 L7,15 L3,15 Z M14.89,8.55 A4.5,4.5 0 0 1 14.89,15.45 M17.46,5.49 A8.5,8.5 0 0 1 17.46,18.51" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.volume-low" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,9 L7,9 L12,5 L12,19 L7,15 L3,15 Z M14.89,8.55 A4.5,4.5 0 0 1 14.89,15.45" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.volume-low-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,9 L7,9 L12,5 L12,19 L7,15 L3,15 Z M14.89,8.55 A4.5,4.5 0 0 1 14.89,15.45" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.waveform" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M3,10 L3,14 M7,7 L7,17 M11,3 L11,21 M15,8 L15,16 M19,10 L19,14" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -2315,6 +3469,56 @@
   <ControlTemplate x:Key="Vs.Glyph.waveform-16" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M3,10 L3,14 M7,7 L7,17 M11,3 L11,21 M15,8 L15,16 M19,10 L19,14" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.arrow-down" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M12,3 L12,20 M6,14 L12,20 L18,14" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.arrow-down-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M12,3 L12,20 M6,14 L12,20 L18,14" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.arrow-down-left" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M19,5 L5,19 M5,9 L5,19 L15,19" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.arrow-down-left-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M19,5 L5,19 M5,9 L5,19 L15,19" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.arrow-down-right" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M5,5 L19,19 M19,9 L19,19 L9,19" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.arrow-down-right-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M5,5 L19,19 M19,9 L19,19 L9,19" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.arrow-up" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M12,21 L12,4 M6,10 L12,4 L18,10" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.arrow-up-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M12,21 L12,4 M6,10 L12,4 L18,10" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.arrow-up-left" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M19,19 L5,5 M15,5 L5,5 L5,15" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.arrow-up-left-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M19,19 L5,5 M15,5 L5,5 L5,15" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.arrow-up-right" TargetType="ContentControl">
@@ -2335,6 +3539,36 @@
   <ControlTemplate x:Key="Vs.Glyph.arrows-swap-16" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M3,8 L20,8 M16,12 L20,8 L16,4 M21,16 L4,16 M8,12 L4,16 L8,20" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.chevrons-left" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M12,6 L6,12 L12,18 M18,6 L12,12 L18,18" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.chevrons-left-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M12,6 L6,12 L12,18 M18,6 L12,12 L18,18" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.chevrons-right" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M6,6 L12,12 L6,18 M12,6 L18,12 L12,18" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.chevrons-right-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M6,6 L12,12 L6,18 M12,6 L18,12 L12,18" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.chevrons-up-down" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M7,9 L12,4 L17,9 M7,15 L12,20 L17,15" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.chevrons-up-down-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M7,9 L12,4 L17,9 M7,15 L12,20 L17,15" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.compass" TargetType="ContentControl">
@@ -2543,6 +3777,16 @@
       <Path Data="F1 M14,9 L16,9 L16,11 L14,11 Z" Fill="{TemplateBinding Foreground}"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.thumbs-down" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,3 L7,3 L7,14 L3,14 Z M7,14 L11,21 A2,2 0 0 0 14,19 L13,15 L19,15 A2,2 0 0 0 21,12.6 L19.5,5 A2,2 0 0 0 17.5,3.3 L7,3.3" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.thumbs-down-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,3 L7,3 L7,14 L3,14 Z M7,14 L11,21 A2,2 0 0 0 14,19 L13,15 L19,15 A2,2 0 0 0 21,12.6 L19.5,5 A2,2 0 0 0 17.5,3.3 L7,3.3" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.thumbs-up" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M3,10 L7,10 L7,21 L3,21 Z M7,10 L11,3 A2,2 0 0 1 14,5 L13,9 L19,9 A2,2 0 0 1 21,11.4 L19.5,19 A2,2 0 0 1 17.5,20.7 L7,20.7" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -2563,6 +3807,26 @@
       <Path Data="F1 M5.5,7.5 A3.5,3.5 0 1 0 12.5,7.5 A3.5,3.5 0 1 0 5.5,7.5 M2,20 L2,18 A5,5 0 0 1 7,13 L11,13 A5,5 0 0 1 16,18 L16,20 M15,10 L17,12 L21,8" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.user-circle" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,12 A9,9 0 1 0 21,12 A9,9 0 1 0 3,12 M9,9.5 A3,3 0 1 0 15,9.5 A3,3 0 1 0 9,9.5 M6.6,18.2 A6,4.5 0 0 1 17.4,18.2" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.user-circle-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,12 A9,9 0 1 0 21,12 A9,9 0 1 0 3,12 M9,9.5 A3,3 0 1 0 15,9.5 A3,3 0 1 0 9,9.5 M6.6,18.2 A6,4.5 0 0 1 17.4,18.2" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.user-minus" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M5.5,7.5 A3.5,3.5 0 1 0 12.5,7.5 A3.5,3.5 0 1 0 5.5,7.5 M2,20 L2,18 A5,5 0 0 1 7,13 L11,13 A5,5 0 0 1 16,18 L16,20 M16,10 L22,10" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.user-minus-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M5.5,7.5 A3.5,3.5 0 1 0 12.5,7.5 A3.5,3.5 0 1 0 5.5,7.5 M2,20 L2,18 A5,5 0 0 1 7,13 L11,13 A5,5 0 0 1 16,18 L16,20 M16,10 L22,10" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.user-plus" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M5.5,7.5 A3.5,3.5 0 1 0 12.5,7.5 A3.5,3.5 0 1 0 5.5,7.5 M2,20 L2,18 A5,5 0 0 1 7,13 L11,13 A5,5 0 0 1 16,18 L16,20 M19,7 L19,13 M16,10 L22,10" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -2571,6 +3835,16 @@
   <ControlTemplate x:Key="Vs.Glyph.user-plus-16" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M5.5,7.5 A3.5,3.5 0 1 0 12.5,7.5 A3.5,3.5 0 1 0 5.5,7.5 M2,20 L2,18 A5,5 0 0 1 7,13 L11,13 A5,5 0 0 1 16,18 L16,20 M19,7 L19,13 M16,10 L22,10" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.user-x" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M5.5,7.5 A3.5,3.5 0 1 0 12.5,7.5 A3.5,3.5 0 1 0 5.5,7.5 M2,20 L2,18 A5,5 0 0 1 7,13 L11,13 A5,5 0 0 1 16,18 L16,20 M16.5,7.5 L21.5,12.5 M21.5,7.5 L16.5,12.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.user-x-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M5.5,7.5 A3.5,3.5 0 1 0 12.5,7.5 A3.5,3.5 0 1 0 5.5,7.5 M2,20 L2,18 A5,5 0 0 1 7,13 L11,13 A5,5 0 0 1 16,18 L16,20 M16.5,7.5 L21.5,12.5 M21.5,7.5 L16.5,12.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.users" TargetType="ContentControl">
@@ -2613,6 +3887,16 @@
       <Path Data="F1 M3.54,8.92 A9,9 0 0 1 20.46,8.92 M6.09,11.96 A6,6 0 0 1 17.91,11.96 M6,13 L6,14 A8,8 0 0 0 7.2,18.2 M18,13 L18,14.5 M9,13 A3,3 0 0 1 15,13 M9,13 L9,15 A6,6 0 0 0 11,19.5 M15,13 L15,14.5 A9,9 0 0 1 14,18.5 M12,13 L12,17" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.firewall" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,5 L21,5 L21,19 L3,19 Z M3,9.67 L21,9.67 M3,14.33 L21,14.33 M9,5 L9,9.67 M15,5 L15,9.67 M6,9.67 L6,14.33 M12,9.67 L12,14.33 M18,9.67 L18,14.33 M9,14.33 L9,19 M15,14.33 L15,19" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.firewall-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,5 L21,5 L21,19 L3,19 Z M3,9.67 L21,9.67 M3,14.33 L21,14.33 M9,5 L9,9.67 M15,5 L15,9.67 M6,9.67 L6,14.33 M12,9.67 L12,14.33 M18,9.67 L18,14.33 M9,14.33 L9,19 M15,14.33 L15,19" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.key" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M3,16.5 A4.5,4.5 0 1 0 12,16.5 A4.5,4.5 0 1 0 3,16.5 M10.7,13.3 L20,4 M17,7 L20,10 M14,10 L16.5,12.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -2631,6 +3915,16 @@
   <ControlTemplate x:Key="Vs.Glyph.key-square-16" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M3,3 L21,3 L21,21 L3,21 Z M6.5,12 A2.5,2.5 0 1 0 11.5,12 A2.5,2.5 0 1 0 6.5,12 M11.5,12 L17,12 M15,12 L15,15" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.passkey" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M5.5,7.5 A3.5,3.5 0 1 0 12.5,7.5 A3.5,3.5 0 1 0 5.5,7.5 M2,20 L2,18 A5,5 0 0 1 7,13 L11,13 M15,11 A2.5,2.5 0 1 0 20,11 A2.5,2.5 0 1 0 15,11 M17.5,13.5 L17.5,21 M17.5,18 L20,18" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.passkey-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M5.5,7.5 A3.5,3.5 0 1 0 12.5,7.5 A3.5,3.5 0 1 0 5.5,7.5 M2,20 L2,18 A5,5 0 0 1 7,13 L11,13 M15,11 A2.5,2.5 0 1 0 20,11 A2.5,2.5 0 1 0 15,11 M17.5,13.5 L17.5,21 M17.5,18 L20,18" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.password" TargetType="ContentControl">
@@ -2673,6 +3967,18 @@
       <Path Data="F1 M12,3 L20,6 L20,12 C20,16.5 16.5,19.8 12,21 C7.5,19.8 4,16.5 4,12 L4,6 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.shield-alert" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M12,3 L20,6 L20,12 C20,16.5 16.5,19.8 12,21 C7.5,19.8 4,16.5 4,12 L4,6 Z M12,7.5 L12,13" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+      <Path Data="F1 M11,15.5 L13,15.5 L13,17.5 L11,17.5 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.shield-alert-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M12,3 L20,6 L20,12 C20,16.5 16.5,19.8 12,21 C7.5,19.8 4,16.5 4,12 L4,6 Z M12,7.5 L12,13" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+      <Path Data="F1 M11,15.5 L13,15.5 L13,17.5 L11,17.5 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.shield-lock" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M12,3 L20,6 L20,12 C20,16.5 16.5,19.8 12,21 C7.5,19.8 4,16.5 4,12 L4,6 Z M9,11 L15,11 L15,16 L9,16 Z M10,11 L10,9.5 A2,2 0 0 1 14,9.5 L14,11" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -2681,6 +3987,16 @@
   <ControlTemplate x:Key="Vs.Glyph.shield-lock-16" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M12,3 L20,6 L20,12 C20,16.5 16.5,19.8 12,21 C7.5,19.8 4,16.5 4,12 L4,6 Z M9,11 L15,11 L15,16 L9,16 Z M10,11 L10,9.5 A2,2 0 0 1 14,9.5 L14,11" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.shield-off" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M12,3 L20,6 L20,12 C20,16.5 16.5,19.8 12,21 C7.5,19.8 4,16.5 4,12 L4,6 Z M3,3 L21,21" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.shield-off-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M12,3 L20,6 L20,12 C20,16.5 16.5,19.8 12,21 C7.5,19.8 4,16.5 4,12 L4,6 Z M3,3 L21,21" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.signature" TargetType="ContentControl">
@@ -2715,6 +4031,16 @@
       <Path Data="F1 M11,10 L13,10 L13,12 L11,12 Z" Fill="{TemplateBinding Foreground}"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.ban" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,12 A9,9 0 1 0 21,12 A9,9 0 1 0 3,12 M5.64,5.64 L18.36,18.36" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.ban-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,12 A9,9 0 1 0 21,12 A9,9 0 1 0 3,12 M5.64,5.64 L18.36,18.36" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.bell-off" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M8.6,5.6 A6,6 0 0 1 18,11 L18,15 M6,10.5 L6,17 L17,17 M10,20.5 L14,20.5 M3,3 L21,21" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -2723,6 +4049,16 @@
   <ControlTemplate x:Key="Vs.Glyph.bell-off-16" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M8.6,5.6 A6,6 0 0 1 18,11 L18,15 M6,10.5 L6,17 L17,17 M10,20.5 L14,20.5 M3,3 L21,21" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.check-double" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M2.5,12.5 L6.5,16.5 L16,7 M11.5,16.5 L21,7" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.check-double-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M2.5,12.5 L6.5,16.5 L16,7 M11.5,16.5 L21,7" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.check-square" TargetType="ContentControl">
@@ -2743,6 +4079,28 @@
   <ControlTemplate x:Key="Vs.Glyph.circle-dashed-16" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M13.25,3.09 A9,9 0 0 1 17.42,4.81 M19.19,6.58 A9,9 0 0 1 20.91,10.75 M20.91,13.25 A9,9 0 0 1 19.19,17.42 M17.42,19.19 A9,9 0 0 1 13.25,20.91 M10.75,20.91 A9,9 0 0 1 6.58,19.19 M4.81,17.42 A9,9 0 0 1 3.09,13.25 M3.09,10.75 A9,9 0 0 1 4.81,6.58 M6.58,4.81 A9,9 0 0 1 10.75,3.09" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.circle-half" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,12 A9,9 0 1 0 21,12 A9,9 0 1 0 3,12" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+      <Path Data="F1 M12,5.75 A6.25,6.25 0 0 1 12,18.25 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.circle-half-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,12 A9,9 0 1 0 21,12 A9,9 0 1 0 3,12" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+      <Path Data="F1 M12,5.75 A6.25,6.25 0 0 1 12,18.25 Z" Fill="{TemplateBinding Foreground}"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.cloud-off" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M7,19 L17.5,19 A4.5,4.5 0 0 0 18.1,10.04 A6,6 0 0 0 6.6,10.6 A4.2,4.2 0 0 0 7,19 Z M3,3 L21,21" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.cloud-off-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M7,19 L17.5,19 A4.5,4.5 0 0 0 18.1,10.04 A6,6 0 0 0 6.6,10.6 A4.2,4.2 0 0 0 7,19 Z M3,3 L21,21" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.flag" TargetType="ContentControl">
@@ -2785,6 +4143,16 @@
       <Path Data="F1 M8.46,8.46 L5.64,5.64" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4" Opacity="0.25"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.minus-circle" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,12 A9,9 0 1 0 21,12 A9,9 0 1 0 3,12 M7.5,12 L16.5,12" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.minus-circle-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,12 A9,9 0 1 0 21,12 A9,9 0 1 0 3,12 M7.5,12 L16.5,12" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.octagon-alert" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M8,3 L16,3 L21,8 L21,16 L16,21 L8,21 L3,16 L3,8 Z M12,7.5 L12,13" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -2805,6 +4173,16 @@
   <ControlTemplate x:Key="Vs.Glyph.pause-circle-16" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M3,12 A9,9 0 1 0 21,12 A9,9 0 1 0 3,12 M10,8.5 L10,15.5 M14,8.5 L14,15.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.plus-circle" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,12 A9,9 0 1 0 21,12 A9,9 0 1 0 3,12 M12,7.5 L12,16.5 M7.5,12 L16.5,12" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.plus-circle-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,12 A9,9 0 1 0 21,12 A9,9 0 1 0 3,12 M12,7.5 L12,16.5 M7.5,12 L16.5,12" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.pulse" TargetType="ContentControl">
@@ -2887,6 +4265,26 @@
       <Path Data="F1 M3,5 L21,5 L21,21 L3,21 Z M3,10 L21,10 M8,3 L8,7 M16,3 L16,7 M8.5,15 L11,17.5 L15.5,13" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.calendar-plus" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,5 L21,5 L21,21 L3,21 Z M3,10 L21,10 M8,3 L8,7 M16,3 L16,7 M12,12.5 L12,18.5 M9,15.5 L15,15.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.calendar-plus-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,5 L21,5 L21,21 L3,21 Z M3,10 L21,10 M8,3 L8,7 M16,3 L16,7 M12,12.5 L12,18.5 M9,15.5 L15,15.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.calendar-x" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,5 L21,5 L21,21 L3,21 Z M3,10 L21,10 M8,3 L8,7 M16,3 L16,7 M9.5,13 L14.5,18 M14.5,13 L9.5,18" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.calendar-x-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,5 L21,5 L21,21 L3,21 Z M3,10 L21,10 M8,3 L8,7 M16,3 L16,7 M9.5,13 L14.5,18 M14.5,13 L9.5,18" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.cloud" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M7,19 L17.5,19 A4.5,4.5 0 0 0 18.1,10.04 A6,6 0 0 0 6.6,10.6 A4.2,4.2 0 0 0 7,19 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -2905,6 +4303,16 @@
   <ControlTemplate x:Key="Vs.Glyph.droplet-16" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M12,3 C12,3 6,10 6,14.5 A6,6 0 0 0 18,14.5 C18,10 12,3 12,3 Z" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.fog" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M8,12.4 L16.4,12.4 A3.6,3.6 0 0 0 16.88,5.23 A4.8,4.8 0 0 0 7.68,5.68 A3.36,3.36 0 0 0 8,12.4 Z M4,16 L20,16 M7,19.5 L17,19.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.fog-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M8,12.4 L16.4,12.4 A3.6,3.6 0 0 0 16.88,5.23 A4.8,4.8 0 0 0 7.68,5.68 A3.36,3.36 0 0 0 8,12.4 Z M4,16 L20,16 M7,19.5 L17,19.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.history" TargetType="ContentControl">
@@ -2957,6 +4365,16 @@
       <Path Data="F1 M12,12 L12,3 M12,12 L19.79,7.5 M12,12 L19.79,16.5 M12,12 L12,21 M12,12 L4.21,16.5 M12,12 L4.21,7.5 M9.5,3.5 L12,6 L14.5,3.5 M18.11,5.58 L17.2,9 L20.61,9.92 M20.61,14.08 L17.2,15 L18.11,18.42 M14.5,20.5 L12,18 L9.5,20.5 M5.89,18.42 L6.8,15 L3.39,14.08 M3.39,9.92 L6.8,9 L5.89,5.58" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.storm" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M7,15 A4.2,4.2 0 0 1 6.6,6.6 A6,6 0 0 1 18.1,6.04 A4.5,4.5 0 0 1 17.5,15 M13.5,10.5 L11,15.5 L14,15.5 L11.5,21" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.storm-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M7,15 A4.2,4.2 0 0 1 6.6,6.6 A6,6 0 0 1 18.1,6.04 A4.5,4.5 0 0 1 17.5,15 M13.5,10.5 L11,15.5 L14,15.5 L11.5,21" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.sunrise" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M2,18 L22,18 M7,18 A5,5 0 0 1 17,18 M4.5,18 L2.5,18 M6.7,12.7 L5.28,11.28 M12,10.5 L12,8.5 M17.3,12.7 L18.72,11.28 M19.5,18 L21.5,18 M7,21.5 L17,21.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -2967,6 +4385,16 @@
       <Path Data="F1 M2,18 L22,18 M7,18 A5,5 0 0 1 17,18 M4.5,18 L2.5,18 M6.7,12.7 L5.28,11.28 M12,10.5 L12,8.5 M17.3,12.7 L18.72,11.28 M19.5,18 L21.5,18 M7,21.5 L17,21.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.sunset" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M2,18 L22,18 M7,18 A5,5 0 0 1 17,18 M12,2.5 L12,8.5 M9.5,6 L12,8.5 L14.5,6 M4.5,18 L2.5,18 M7,21.5 L17,21.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.sunset-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M2,18 L22,18 M7,18 A5,5 0 0 1 17,18 M12,2.5 L12,8.5 M9.5,6 L12,8.5 L14.5,6 M4.5,18 L2.5,18 M7,21.5 L17,21.5" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.timer" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M4.5,13.5 A7.5,7.5 0 1 0 19.5,13.5 A7.5,7.5 0 1 0 4.5,13.5 M12,13.5 L15,10.5 M9.5,2.5 L14.5,2.5 M12,2.5 L12,6" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
@@ -2975,6 +4403,16 @@
   <ControlTemplate x:Key="Vs.Glyph.timer-16" TargetType="ContentControl">
     <Viewbox><Canvas Width="24" Height="24">
       <Path Data="F1 M4.5,13.5 A7.5,7.5 0 1 0 19.5,13.5 A7.5,7.5 0 1 0 4.5,13.5 M12,13.5 L15,10.5 M9.5,2.5 L14.5,2.5 M12,2.5 L12,6" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.umbrella" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,12 A9,9 0 0 1 21,12 Z M12,12 L12,19 A2,2 0 0 1 8,19" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+    </Canvas></Viewbox>
+  </ControlTemplate>
+  <ControlTemplate x:Key="Vs.Glyph.umbrella-16" TargetType="ContentControl">
+    <Viewbox><Canvas Width="24" Height="24">
+      <Path Data="F1 M3,12 A9,9 0 0 1 21,12 Z M12,12 L12,19 A2,2 0 0 1 8,19" Stroke="{TemplateBinding Foreground}" StrokeThickness="2" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
     </Canvas></Viewbox>
   </ControlTemplate>
   <ControlTemplate x:Key="Vs.Glyph.wind" TargetType="ContentControl">
