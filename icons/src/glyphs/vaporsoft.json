@@ -1,0 +1,12 @@
+{
+  "loom": "<path d=\"M3 4L21 4M3 20L21 20M7 4L7 20M12 4L12 20M17 4L17 20\"/><path d=\"M10.5 10.5h3v3h-3Z\" fill=\"currentColor\" stroke=\"none\"/>",
+  "crop-marks": "<path d=\"M2 7L7 7L7 2M17 2L17 7L22 7M22 17L17 17L17 22M7 22L7 17L2 17\"/>",
+  "registration": "<path d=\"M6 12a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M12 2L12 22M2 12L22 12\"/>",
+  "weave": "<path d=\"M3 3h18v18h-18Z\"/><path d=\"M3.75 3.75h8.25v8.25h-8.25Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M12 12h8.25v8.25h-8.25Z\" fill=\"currentColor\" stroke=\"none\"/>",
+  "plate": "<path d=\"M3 3h18v18h-18ZM7 7L13 7\"/><path d=\"M14 14h3v3h-3Z\" fill=\"currentColor\" stroke=\"none\"/>",
+  "stamp": "<path d=\"M4 4h16v16h-16ZM8 8L16 8M8 8L8 16M12 8L12 16M16 8L16 16\"/>",
+  "specimen": "<path d=\"M3 5h18v14h-18ZM3 9L21 9M6 12h4v4h-4ZM13 12L18 12M13 15L16 15\"/>",
+  "fabric": "<path d=\"M3 7q4.5-3 9 0t9 0M3 12q4.5-3 9 0t9 0M3 17q4.5-3 9 0t9 0\"/>",
+  "kanji-box": "<path d=\"M3 3h18v18h-18ZM7 8L17 8M12 8L12 18M7 13L17 13\"/>",
+  "square-mark": "<path d=\"M9 9h6v6h-6Z\" fill=\"currentColor\" stroke=\"none\"/>"
+}

@@ -291,7 +291,7 @@
   {
    "name": "GlyphRules",
    "title": "02 Icons and glyphs/Rules/Glyph Rules",
-   "subtitle": "How the 293 glyphs are drawn: the grid, the stroke and the checks",
+   "subtitle": "How the 427 glyphs are drawn: the grid, the stroke and the checks",
    "section": "IC",
    "kanji": "印",
    "id": "VS-IC-02",
@@ -303,7 +303,7 @@
   {
    "name": "GlyphsInterface",
    "title": "02 Icons and glyphs/Glyphs/Interface",
-   "subtitle": "Interface: 68 glyphs",
+   "subtitle": "Interface: 78 glyphs",
    "section": "IC",
    "kanji": "印",
    "id": "VS-IC-01",
@@ -320,7 +320,7 @@
   {
    "name": "GlyphsNavigation",
    "title": "02 Icons and glyphs/Glyphs/Navigation",
-   "subtitle": "Navigation: 16 glyphs",
+   "subtitle": "Navigation: 24 glyphs",
    "section": "IC",
    "kanji": "印",
    "id": "VS-IC-02",
@@ -337,7 +337,7 @@
   {
    "name": "GlyphsEditing",
    "title": "02 Icons and glyphs/Glyphs/Editing",
-   "subtitle": "Editing: 22 glyphs",
+   "subtitle": "Editing: 42 glyphs",
    "section": "IC",
    "kanji": "印",
    "id": "VS-IC-03",
@@ -354,7 +354,7 @@
   {
    "name": "GlyphsFiles",
    "title": "02 Icons and glyphs/Glyphs/Files",
-   "subtitle": "Files and storage: 22 glyphs",
+   "subtitle": "Files and storage: 31 glyphs",
    "section": "IC",
    "kanji": "印",
    "id": "VS-IC-04",
@@ -371,7 +371,7 @@
   {
    "name": "GlyphsCommunication",
    "title": "02 Icons and glyphs/Glyphs/Communication",
-   "subtitle": "Communication: 14 glyphs",
+   "subtitle": "Communication: 21 glyphs",
    "section": "IC",
    "kanji": "印",
    "id": "VS-IC-05",
@@ -388,7 +388,7 @@
   {
    "name": "GlyphsMedia",
    "title": "02 Icons and glyphs/Glyphs/Media",
-   "subtitle": "Media: 17 glyphs",
+   "subtitle": "Media: 27 glyphs",
    "section": "IC",
    "kanji": "印",
    "id": "VS-IC-06",
@@ -405,7 +405,7 @@
   {
    "name": "GlyphsDevices",
    "title": "02 Icons and glyphs/Glyphs/Devices",
-   "subtitle": "Devices and hardware: 19 glyphs",
+   "subtitle": "Devices and hardware: 34 glyphs",
    "section": "IC",
    "kanji": "印",
    "id": "VS-IC-07",
@@ -422,7 +422,7 @@
   {
    "name": "GlyphsCharts",
    "title": "02 Icons and glyphs/Glyphs/Charts",
-   "subtitle": "Data and charts: 14 glyphs",
+   "subtitle": "Data and charts: 21 glyphs",
    "section": "IC",
    "kanji": "印",
    "id": "VS-IC-08",
@@ -439,7 +439,7 @@
   {
    "name": "GlyphsDevelopment",
    "title": "02 Icons and glyphs/Glyphs/Development",
-   "subtitle": "Development: 15 glyphs",
+   "subtitle": "Development: 23 glyphs",
    "section": "IC",
    "kanji": "印",
    "id": "VS-IC-09",
@@ -456,7 +456,7 @@
   {
    "name": "GlyphsStatus",
    "title": "02 Icons and glyphs/Glyphs/Status",
-   "subtitle": "Status: 13 glyphs",
+   "subtitle": "Status: 19 glyphs",
    "section": "IC",
    "kanji": "印",
    "id": "VS-IC-10",
@@ -473,7 +473,7 @@
   {
    "name": "GlyphsSecurity",
    "title": "02 Icons and glyphs/Glyphs/Security",
-   "subtitle": "Security: 12 glyphs",
+   "subtitle": "Security: 16 glyphs",
    "section": "IC",
    "kanji": "印",
    "id": "VS-IC-11",
@@ -490,7 +490,7 @@
   {
    "name": "GlyphsCommerce",
    "title": "02 Icons and glyphs/Glyphs/Commerce",
-   "subtitle": "Commerce: 12 glyphs",
+   "subtitle": "Commerce: 19 glyphs",
    "section": "IC",
    "kanji": "印",
    "id": "VS-IC-12",
@@ -507,7 +507,7 @@
   {
    "name": "GlyphsPeople",
    "title": "02 Icons and glyphs/Glyphs/People",
-   "subtitle": "People: 10 glyphs",
+   "subtitle": "People: 14 glyphs",
    "section": "IC",
    "kanji": "印",
    "id": "VS-IC-13",
@@ -524,7 +524,7 @@
   {
    "name": "GlyphsTime",
    "title": "02 Icons and glyphs/Glyphs/Time",
-   "subtitle": "Time and weather: 13 glyphs",
+   "subtitle": "Time and weather: 19 glyphs",
    "section": "IC",
    "kanji": "印",
    "id": "VS-IC-14",
@@ -541,7 +541,7 @@
   {
    "name": "GlyphsLayout",
    "title": "02 Icons and glyphs/Glyphs/Layout",
-   "subtitle": "Layout and windows: 16 glyphs",
+   "subtitle": "Layout and windows: 29 glyphs",
    "section": "IC",
    "kanji": "印",
    "id": "VS-IC-15",

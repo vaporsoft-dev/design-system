@@ -47,9 +47,9 @@ How every Vaporsoft glyph and icon is drawn. Written after reading the icon guid
 | Grid | 64, with a 32 master and a 16 master |
 | Sheet | 40 × 56 (x 12 to 52, y 4 to 60), square corners, 1 px hairline, paper fill |
 | Fold | 12 px, solid family colour, no crease shadow |
-| Centre image | the family glyph from the glyph set, 24 px, in the family colour, centred on the sheet |
+| Centre image | its own glyph for every type, drawn to the glyph rules, 22 px, in the family colour, centred on the sheet. No two types share a glyph; the family is told by colour |
 | Label | extension in mono caps, family colour, 4 characters or fewer, under the glyph |
-| 32 master | sheet, fold, 14 px glyph, no label |
+| 32 master | sheet, fold, the same glyph at 14 px (stroke 2), no label |
 | 16 master | sheet, fold, a 6 × 4 colour bar; no glyph |
 | Colour | nine families, each tuned twice: a deep tone for light and a bright tone for dark |
 
@@ -64,3 +64,27 @@ Removed from the last version because they made the icon busy: the back sheet, t
 ## Light and dark
 
 Every icon ships twice. Glyphs: ink `#07080b` on light, paper `#f2ede6` on dark. File, folder and app icons: the sheet takes the theme's panel colour, the hairline its strong line, and each family colour has a dark-theme tone with the same contrast against the dark sheet.
+
+## Choosing a file glyph
+
+Every file type has its own glyph. The family is told by colour; the glyph tells the type.
+
+- **Languages** show their most characteristic piece of syntax, drawn in strokes on the grid, never a logo, mascot or wordmark: `>>>` for Python, `:=` for Go, `fn` for Rust, `λ` for Haskell, `|>` for Elixir, `<?` for PHP, `#!` for shell scripts.
+- **Formats** show the idea of the format: rows split by commas for CSV, a tab stop for TSV, notebook cells for IPYNB, a checkerboard (transparency) for PNG, a join for SQL, a cassette (tape archive) for TGZ.
+- **Packages** show the thing in their name where that is honest: a wheel for WHL, a cut gem for GEM, a crate, a jar, a puzzle piece for an extension.
+- Every glyph is visibly different from every other at 14 px, the size it has on the 32 master.
+
+## Window chrome
+
+Glyphs for custom title bars and app chrome, all in the same drawing: `minimise`, `maximise`, `restore`, `window-close` (caption size, matches the other three), `pushpin` and `pushpin-off` (keep on top), `fullscreen` and `exit-full`, `expand` and `collapse`, `window-new`, `tab-new`, `snap-layouts`, `panel-left-close` / `-open`, `panel-right-close` / `-open`, `panel-bottom-close` / `-open`, `menu`, `more`, `more-vertical`, `drag`, `drag-horizontal`, `apps` (app menu), `arrow-left`, `arrow-right` (back, forward).
+
+## Sources and builds
+
+The drawings live in source files and the SVGs are built from them, so every change is reproducible:
+
+| Source | Build | Writes |
+| --- | --- | --- |
+| `icons/src/glyphs/<group>.json`: name to inner markup on the 24 grid, in display order | `node scripts/icons/build-glyphs.mjs` | `icons/glyphs/{current,light,dark}/<group>/<name>{,-16}.svg`, the Glyphs* showcases, `icons/index.html` |
+| `icons/src/file-glyphs.json`: family, type, idea and glyph | `node scripts/icons/build-file-icons.mjs` | the centre glyph of `icons/files/{light,dark}/<family>/<type>{,-32}.svg`, the FileIcons* showcases, snippets and notes |
+
+Both take `--check` to fail when a built file is out of date; `npm run check` runs both checks. `npm run icons` runs both builds, and `npm run generate` runs them first, then writes `icons/manifest.json` and the XAML resources from the files. The file-icon build also refreshes every file icon drawn inline in other components (DownloadRow, ReleaseCard, FileDrop and so on).

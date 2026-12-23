@@ -1,0 +1,23 @@
+{
+  "bar-chart": "<path d=\"M3 21L21 21M5 12h3v9h-3ZM10.5 5h3v16h-3ZM16 9h3v12h-3Z\"/>",
+  "line-chart": "<path d=\"M3 3L3 21L21 21M7 16L11 11L14 14L20 6\"/>",
+  "area-chart": "<path d=\"M3 3L3 21L21 21M7 18L7 14L11 10L14 13L20 6L20 18Z\"/>",
+  "pie": "<path d=\"M10.5 5.5A8 8 0 1 0 18.5 13.5H10.5ZM13.5 2.5a8 8 0 0 1 8 8h-8Z\"/>",
+  "donut": "<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M12 8L12 3M15.46 14L19.79 16.5M8.54 14L4.21 16.5\"/>",
+  "scatter": "<path d=\"M3 3L3 21L21 21\"/><path d=\"M6.75 13.75h2.5v2.5h-2.5Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M9.75 8.75h2.5v2.5h-2.5Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M13.75 11.75h2.5v2.5h-2.5Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M16.75 4.75h2.5v2.5h-2.5Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M13.75 16.25h2.5v2.5h-2.5Z\" fill=\"currentColor\" stroke=\"none\"/>",
+  "gauge": "<path d=\"M4.21 18.5A9 9 0 1 1 19.79 18.5M12 14L16 8\"/><path d=\"M10.5 12.5h3v3h-3Z\" fill=\"currentColor\" stroke=\"none\"/>",
+  "trend-up": "<path d=\"M3 17L9 11L13 15L21 7M15 7L21 7L21 13\"/>",
+  "trend-down": "<path d=\"M3 7L9 13L13 9L21 17M15 17L21 17L21 11\"/>",
+  "table-grid": "<path d=\"M3 4h18v16h-18ZM3 9L21 9M3 14.5L21 14.5M9 4L9 20M15 4L15 20\"/>",
+  "funnel": "<path d=\"M3 4h18v4h-18ZM6 10h12v4h-12ZM9 16h6v4h-6Z\"/>",
+  "sigma": "<path d=\"M18 4L6 4L12 12L6 20L18 20\"/>",
+  "heatmap": "<path d=\"M3 3h5v5h-5ZM9.5 3h5v5h-5ZM16 3h5v5h-5ZM3 9.5h5v5h-5ZM16 9.5h5v5h-5ZM3 16h5v5h-5ZM9.5 16h5v5h-5Z\"/><path d=\"M9.5 9.5h5v5h-5Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M16 16h5v5h-5Z\" fill=\"currentColor\" stroke=\"none\"/>",
+  "kpi": "<path d=\"M3 4h18v16h-18ZM7 15L7 16M7 10L10 8L13 10L17 7\"/><path d=\"M10 13h8v3h-8Z\" fill=\"currentColor\" stroke=\"none\"/>",
+  "bar-chart-horizontal": "<path d=\"M3 3L3 21M3 5h9v3h-9ZM3 10.5h16v3h-16ZM3 16h12v3h-12Z\"/>",
+  "stacked-bar": "<path d=\"M3 21L21 21M5 10h3v11h-3ZM10.5 4h3v17h-3ZM16 13h3v8h-3Z\"/><path d=\"M5 15.5h3v5.5h-3ZM10.5 12h3v9h-3ZM16 17h3v4h-3Z\" fill=\"currentColor\" stroke=\"none\"/>",
+  "candlestick": "<path d=\"M7.5 3V7M7.5 15V21M5.5 7h4v8h-4ZM16.5 5V9M16.5 17V20\"/><path d=\"M14.5 9h4v8h-4Z\" fill=\"currentColor\" stroke=\"none\"/>",
+  "treemap": "<path d=\"M3 3h18v18h-18ZM12 3V21M12 13H21M3 15H12M16.5 13V21\"/>",
+  "calculator": "<path d=\"M4 2.5h16v19h-16ZM7 6h10v3h-10Z\"/><path d=\"M7 12h2v2h-2Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M11 12h2v2h-2Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M15 12h2v2h-2Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M7 16h2v2h-2Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M11 16h2v2h-2Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M15 16h2v2h-2Z\" fill=\"currentColor\" stroke=\"none\"/>",
+  "sort-ascending": "<path d=\"M7 20V4M3.5 7.5L7 4L10.5 7.5M13 8H16M13 13H19M13 18H21\"/>",
+  "sort-descending": "<path d=\"M7 4V20M3.5 16.5L7 20L10.5 16.5M13 6H21M13 11H19M13 16H16\"/>"
+}
