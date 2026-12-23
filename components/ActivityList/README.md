@@ -8,3 +8,14 @@ A feed of commits, merges, releases, issues and stars, newest first and grouped 
 - **Compact** form for sidebars: a 6 px square in the event's colour, one line, the age right-aligned.
 
 Write subjects as sentences people can read ("Keep the window position when DPI changes"), not raw commit prefixes.
+
+## Styles
+
+Add one class to `.ac5`. The compact list `.ac5c` is its own form.
+
+| Class | Look | Use |
+| --- | --- | --- |
+| `.ac5` | Type tiles on a hairline spine | Product and profile pages, the default |
+| `.sv-cards` | Each event in a closed frame; releases take a carmine edge | A short feed on a band |
+| `.sv-dense` | 20 px tiles and tighter rows | Sidebars and panels |
+| `.sv-ledger` | No spine or tile frames; hairlines between events | Long histories and audit logs |

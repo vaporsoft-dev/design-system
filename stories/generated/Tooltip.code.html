@@ -1,5 +1,80 @@
 <div class="dual one">
   <div data-theme="">
     <div class="rw" style="gap:24px;padding-top:4px"><span class="tip">Copy install command</span><span class="tip">Command palette <span class="kbd">Ctrl</span><span class="kbd">K</span></span></div>
+    <!--svx-->
+    <section class="svx" aria-label="Styles">
+      <div class="svx-h"><span class="svx-k" lang="ja" aria-hidden="true">様</span><span class="cap">Styles</span><small>Add one class to <code>.tip</code>.</small></div>
+      <div class="svx-g" style="--svw:300px">
+        <div class="svx-i">
+          <div class="svx-l"><b>01</b>Ink<code>.tip</code></div>
+          <div class="rw svx-pad" style="gap:16px">
+            <span class="tip" role="tooltip">Copy install command</span>
+            <span class="tip" role="tooltip">Palette <span class="kbd">Ctrl</span><span class="kbd">K</span></span>
+          </div>
+        </div>
+        <div class="svx-i">
+          <div class="svx-l"><b>02</b>Paper<code>.sv-paper</code></div>
+          <div class="rw svx-pad" style="gap:16px">
+            <span class="tip sv-paper" role="tooltip">Copy install command</span>
+            <span class="tip sv-paper" role="tooltip">Palette <span class="kbd">Ctrl</span><span class="kbd">K</span></span>
+          </div>
+        </div>
+        <div class="svx-i">
+          <div class="svx-l"><b>03</b>Carmine<code>.sv-carmine</code></div>
+          <div class="rw svx-pad" style="gap:16px">
+            <span class="tip sv-carmine" role="tooltip">Copy install command</span>
+            <span class="tip sv-carmine" role="tooltip">Palette <span class="kbd">Ctrl</span><span class="kbd">K</span></span>
+          </div>
+        </div>
+        <div class="svx-i">
+          <div class="svx-l"><b>04</b>Mono label<code>.sv-label</code></div>
+          <div class="rw svx-pad" style="gap:16px">
+            <span class="tip sv-label" role="tooltip">Copy install command</span>
+            <span class="tip sv-label" role="tooltip">Palette <span class="kbd">Ctrl</span><span class="kbd">K</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="svx" aria-label="Motion">
+      <div class="svx-h">
+        <span class="svx-k" lang="ja" aria-hidden="true">動</span>
+        <span class="cap">Motion</span>
+        <small>How a tooltip appears when it is shown. Combine with any look.</small>
+        <button class="btn sm g" type="button" data-svx-replay>Replay</button>
+      </div>
+      <div class="svx-g" style="--svw:300px">
+        <div class="svx-i">
+          <div class="svx-l"><b>01</b>Instant<code>default</code></div>
+          <div class="rw svx-pad" style="gap:16px">
+            <span class="tip" role="tooltip" data-svx-play>Copy install command</span>
+            <span class="tip" role="tooltip" data-svx-play>Palette <span class="kbd">Ctrl</span><span class="kbd">K</span></span>
+          </div>
+        </div>
+        <div class="svx-i">
+          <div class="svx-l"><b>02</b>Fade<code>.sv-mo-fade</code></div>
+          <div class="rw svx-pad" style="gap:16px">
+            <span class="tip sv-mo-fade" role="tooltip" data-svx-play>Copy install command</span>
+            <span class="tip sv-mo-fade" role="tooltip" data-svx-play>Palette <span class="kbd">Ctrl</span><span class="kbd">K</span></span>
+          </div>
+        </div>
+        <div class="svx-i">
+          <div class="svx-l"><b>03</b>Rise<code>.sv-mo-rise</code></div>
+          <div class="rw svx-pad" style="gap:16px">
+            <span class="tip sv-mo-rise" role="tooltip" data-svx-play>Copy install command</span>
+            <span class="tip sv-mo-rise" role="tooltip" data-svx-play>Palette <span class="kbd">Ctrl</span><span class="kbd">K</span></span>
+          </div>
+        </div>
+        <div class="svx-i">
+          <div class="svx-l"><b>04</b>Wipe<code>.sv-mo-wipe</code></div>
+          <div class="rw svx-pad" style="gap:16px">
+            <span class="tip sv-mo-wipe" role="tooltip" data-svx-play>Copy install command</span>
+            <span class="tip sv-mo-wipe" role="tooltip" data-svx-play>Palette <span class="kbd">Ctrl</span><span class="kbd">K</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!--/svx-->
   </div>
 </div>
+<script>document.querySelectorAll("[data-svx-replay]").forEach(function(b){if(b.dataset.svxOn)return;b.dataset.svxOn="1";b.addEventListener("click",function(){b.closest(".svx").querySelectorAll("[data-svx-play]").forEach(function(el){el.replaceWith(el.cloneNode(true))})})})</script>
+<script>document.querySelectorAll("[data-svx-replay]").forEach(function(b){if(b.dataset.svxOn)return;b.dataset.svxOn="1";b.addEventListener("click",function(){b.closest(".svx").querySelectorAll("[data-svx-play]").forEach(function(el){if(el.dataset.svxPlay==="on"){el.classList.remove("on");setTimeout(function(){el.classList.add("on")},400)}else el.replaceWith(el.cloneNode(true))})})})</script>
