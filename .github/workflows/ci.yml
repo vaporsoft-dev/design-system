@@ -1,13 +1,15 @@
 name: CI
 
-# Every push to main builds and checks the design system, test-packs the npm
-# and NuGet packages and redeploys Storybook to GitHub Pages. Packages are kept
-# and published only when someone runs this workflow by hand with "release"
-# ticked. No git tags before 1.0: scripts/version.mjs numbers each commit
-# 0.<minor>.<commit count>.
+# Every push to main and every pull request builds and checks the design
+# system and test-packs the npm and NuGet packages; pushes to main also
+# redeploy Storybook to GitHub Pages. Packages are kept and published only
+# when someone runs this workflow by hand on main with "release" ticked.
+# The version is the one set by hand in package.json; scripts/version.mjs
+# checks it against the versioning rules (see README, Releases).
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
     inputs:
       release:
@@ -18,11 +20,11 @@ on:
 permissions:
   contents: read
 
-# One run at a time, in push order, so versions publish in sequence. A run
-# still waiting is replaced by a newer push, which already contains it.
+# One run at a time per branch, in push order. On main a run still waiting is
+# replaced by a newer push; a pull request's older run is cancelled outright.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -31,15 +33,17 @@ jobs:
       version: ${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0 # version.mjs counts commits
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
       - run: npm ci
+      # Checks the version against the rules. A release run also needs its
+      # CHANGELOG section and refuses a version lower than one on npm or NuGet.
       - id: version
-        run: echo "version=$(node scripts/version.mjs)" >> "$GITHUB_OUTPUT"
+        run: |
+          version=$(node scripts/version.mjs ${{ inputs.release && '--release' || '' }})
+          echo "version=$version" >> "$GITHUB_OUTPUT"
       # Regenerates the stories, CSS and XAML, then builds the site.
       - run: npm run build-storybook
       # Every component is in sections.json once, and generated files are committed.
@@ -55,9 +59,7 @@ jobs:
         run: npm pack --dry-run --silent > /dev/null
       - name: Pack the web package
         if: ${{ inputs.release }}
-        run: |
-          npm version "${{ steps.version.outputs.version }}" --no-git-tag-version
-          mkdir -p dist && npm pack --pack-destination dist
+        run: mkdir -p dist && npm pack --pack-destination dist
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 10.0.x
@@ -95,6 +97,7 @@ jobs:
           done
           ls "$OUT"/*.nupkg
       - uses: actions/upload-pages-artifact@v5
+        if: ${{ github.event_name != 'pull_request' }}
         with:
           path: storybook-static
       # Every package from this release run, one version, in one download.
@@ -107,6 +110,7 @@ jobs:
 
   pages:
     needs: build
+    if: ${{ github.event_name != 'pull_request' }}
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -190,11 +194,12 @@ jobs:
         if: ${{ vars.NUGET_USER != '' }}
         run: dotnet nuget push "dist/*.nupkg" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
 
-  # Off until 1.0: tags and GitHub releases start when package.json says 1.0.0.
-  # From then on each release run gets a v<version> tag and a release with its packages.
+  # Off until 1.0: tags and GitHub releases start with the first final 1.x
+  # version (1.0.0, not 1.0.0-rc.1). From then on each release run gets a
+  # v<version> tag and a release with its packages.
   release:
     needs: [build, npm, nuget]
-    if: ${{ inputs.release && github.ref == 'refs/heads/main' && !startsWith(needs.build.outputs.version, '0.') }}
+    if: ${{ inputs.release && github.ref == 'refs/heads/main' && !startsWith(needs.build.outputs.version, '0.') && !contains(needs.build.outputs.version, '-') }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
