@@ -78,6 +78,8 @@ Every file type has its own glyph. The family is told by colour; the glyph tells
 
 Glyphs for custom title bars and app chrome, all in the same drawing: `minimise`, `maximise`, `restore`, `window-close` (caption size, matches the other three), `pushpin` and `pushpin-off` (keep on top), `fullscreen` and `exit-full`, `expand` and `collapse`, `window-new`, `tab-new`, `snap-layouts`, `panel-left-close` / `-open`, `panel-right-close` / `-open`, `panel-bottom-close` / `-open`, `menu`, `more`, `more-vertical`, `drag`, `drag-horizontal`, `apps` (app menu), `arrow-left`, `arrow-right` (back, forward).
 
+**Off states.** An `-off` glyph keeps the full slash from 3,3 to 21,21 and cuts the object away around it, so a clear gap opens on both sides of the slash and nothing crosses it, even at 16 px (`video-off`, `camera-off`, `pushpin-off`). Where the object would sit across the slash, as the pin does, it is drawn at 45° so the slash cuts it once, through the needle; `pushpin` uses the same 45° drawing.
+
 ## Sources and builds
 
 The drawings live in source files and the SVGs are built from them, so every change is reproducible:
