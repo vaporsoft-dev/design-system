@@ -1,6 +1,6 @@
 {
   "name": "@vaporsoft/design-system",
-  "version": "0.1.0",
+  "version": "0.0.1-alpha",
   "description": "Vaporsoft clean-room design system: tokens, CSS, components, icons and docs, shown in Storybook.",
   "type": "module",
   "files": [
