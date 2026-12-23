@@ -10,3 +10,5 @@ Every product picks **one** set and uses it everywhere, so busy, done, error and
 | Quiet 静 | the label breathes 55–100% | fades in | holds still, colour only | fades in, 160 ms | settings, dense tools |
 
 **Busy links** never wave or wobble. Loom and scan run a short carmine segment along the 1 px underline, ticks add three dots after the text, quiet breathes the text. Busy controls keep their size, and `aria-busy="true"` goes on the control, not on the page.
+
+The sets are the short list. Each type also has its own styles (hover, copy, skeleton, live status, enter and leave, pages); the index is in the Motion notes.

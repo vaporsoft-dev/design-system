@@ -13,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Loader",
-  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Loader","subtitle":"Loom loader, scan line, spinner and caret","id":"VS-DT-03"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Loader","subtitle":"Loom loader, spinner, scan line and caret, each in four styles","id":"VS-DT-03"} }, context),
 };

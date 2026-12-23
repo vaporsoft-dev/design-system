@@ -1,13 +1,65 @@
 <div class="dual one">
   <div data-theme="">
-    <div class="seg" role="group" aria-label="Theme">
-      <button aria-pressed="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M19 12L21 12M16.95 16.95L18.36 18.36M12 19L12 21M7.05 16.95L5.64 18.36M5 12L3 12M7.05 7.05L5.64 5.64M12 5L12 3M16.95 7.05L18.36 5.64"/></svg>Light</button>
-      <button aria-pressed="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M15 3.5A9 9 0 1 0 20.5 15 7 7 0 0 1 15 3.5Z"/></svg>Dark</button>
-      <button aria-pressed="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M3 4h18v12h-18ZM12 16L12 20M8 20L16 20"/></svg>System</button>
-    </div>
-    <div class="rw">
-      <a class="btn sm ic" aria-label="Theme: dark"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M15 3.5A9 9 0 1 0 20.5 15 7 7 0 0 1 15 3.5Z"/></svg></a>
-      <a class="btn sm ic" aria-label="Theme: light"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M19 12L21 12M16.95 16.95L18.36 18.36M12 19L12 21M7.05 16.95L5.64 18.36M5 12L3 12M7.05 7.05L5.64 5.64M12 5L12 3M16.95 7.05L18.36 5.64"/></svg></a>
+    <div class="sgrid" style="--n:1;gap:32px">
+      <div class="spc" style="width:100%">
+        <span class="cap"><b>01</b>Segmented and single button</span>
+        <div class="cl">
+          <div class="seg" role="group" aria-label="Theme">
+            <button aria-pressed="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M19 12L21 12M16.95 16.95L18.36 18.36M12 19L12 21M7.05 16.95L5.64 18.36M5 12L3 12M7.05 7.05L5.64 5.64M12 5L12 3M16.95 7.05L18.36 5.64"/></svg>Light</button>
+            <button aria-pressed="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M15 3.5A9 9 0 1 0 20.5 15 7 7 0 0 1 15 3.5Z"/></svg>Dark</button>
+            <button aria-pressed="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M3 4h18v12h-18ZM12 16L12 20M8 20L16 20"/></svg>System</button>
+          </div>
+          <div class="rw">
+            <a class="btn sm ic" aria-label="Theme: dark"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M15 3.5A9 9 0 1 0 20.5 15 7 7 0 0 1 15 3.5Z"/></svg></a>
+            <a class="btn sm ic" aria-label="Theme: light"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M19 12L21 12M16.95 16.95L18.36 18.36M12 19L12 21M7.05 16.95L5.64 18.36M5 12L3 12M7.05 7.05L5.64 5.64M12 5L12 3M16.95 7.05L18.36 5.64"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="spc" style="width:100%">
+        <span class="cap"><b>02</b>Change-over styles: press one to switch this card</span>
+        <div class="sgrid n2">
+          <div class="mo">
+            <div class="mst">
+              <div class="seg" role="group" aria-label="Theme" data-theme-switch>
+                <button type="button" value="light" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M19 12L21 12M16.95 16.95L18.36 18.36M12 19L12 21M7.05 16.95L5.64 18.36M5 12L3 12M7.05 7.05L5.64 5.64M12 5L12 3M16.95 7.05L18.36 5.64"/></svg>Light</button>
+                <button type="button" value="dark" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M15 3.5A9 9 0 1 0 20.5 15 7 7 0 0 1 15 3.5Z"/></svg>Dark</button>
+                <button type="button" value="system" aria-pressed="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M3 4h18v12h-18ZM12 16L12 20M8 20L16 20"/></svg>System</button>
+              </div>
+            </div>
+            <span class="cap"><span>Instant · default</span><code>[data-theme-switch]</code></span>
+          </div>
+          <div class="mo">
+            <div class="mst">
+              <div class="seg sv-fade" role="group" aria-label="Theme" data-theme-switch>
+                <button type="button" value="light" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M19 12L21 12M16.95 16.95L18.36 18.36M12 19L12 21M7.05 16.95L5.64 18.36M5 12L3 12M7.05 7.05L5.64 5.64M12 5L12 3M16.95 7.05L18.36 5.64"/></svg>Light</button>
+                <button type="button" value="dark" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M15 3.5A9 9 0 1 0 20.5 15 7 7 0 0 1 15 3.5Z"/></svg>Dark</button>
+                <button type="button" value="system" aria-pressed="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M3 4h18v12h-18ZM12 16L12 20M8 20L16 20"/></svg>System</button>
+              </div>
+            </div>
+            <span class="cap"><span>Fade</span><code>.sv-fade</code></span>
+          </div>
+          <div class="mo">
+            <div class="mst">
+              <div class="seg sv-sweep" role="group" aria-label="Theme" data-theme-switch>
+                <button type="button" value="light" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M19 12L21 12M16.95 16.95L18.36 18.36M12 19L12 21M7.05 16.95L5.64 18.36M5 12L3 12M7.05 7.05L5.64 5.64M12 5L12 3M16.95 7.05L18.36 5.64"/></svg>Light</button>
+                <button type="button" value="dark" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M15 3.5A9 9 0 1 0 20.5 15 7 7 0 0 1 15 3.5Z"/></svg>Dark</button>
+                <button type="button" value="system" aria-pressed="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M3 4h18v12h-18ZM12 16L12 20M8 20L16 20"/></svg>System</button>
+              </div>
+            </div>
+            <span class="cap"><span>Sweep</span><code>.sv-sweep</code></span>
+          </div>
+          <div class="mo">
+            <div class="mst">
+              <div class="seg sv-open" role="group" aria-label="Theme" data-theme-switch>
+                <button type="button" value="light" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M19 12L21 12M16.95 16.95L18.36 18.36M12 19L12 21M7.05 16.95L5.64 18.36M5 12L3 12M7.05 7.05L5.64 5.64M12 5L12 3M16.95 7.05L18.36 5.64"/></svg>Light</button>
+                <button type="button" value="dark" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M15 3.5A9 9 0 1 0 20.5 15 7 7 0 0 1 15 3.5Z"/></svg>Dark</button>
+                <button type="button" value="system" aria-pressed="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M3 4h18v12h-18ZM12 16L12 20M8 20L16 20"/></svg>System</button>
+              </div>
+            </div>
+            <span class="cap"><span>Open</span><code>.sv-open</code></span>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </div>

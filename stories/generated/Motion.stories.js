@@ -13,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Motion",
-  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Motion","subtitle":"Five durations, two curves, eight moves you can watch","id":"VS-FD-01"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Motion","subtitle":"Five durations, two curves, the house moves, and sets for enter, leave and pages","id":"VS-FD-01"} }, context),
 };

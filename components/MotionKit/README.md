@@ -22,3 +22,14 @@ More motion in the same grammar as Motion: short distances, square shapes, one c
 | Focus walk | quick · out | the focus ring moves to the next control on Tab |
 
 Every move stops under `prefers-reduced-motion`; state changes then happen at once.
+
+## Number change
+
+| Class | Look | When to use |
+| --- | --- | --- |
+| `.mk-cnt` | an odometer: each digit column rolls to its value | the default for a stat that lands once |
+| `.mk-num` | counts from the old value to the new one in 600 ms | totals and counters that change often |
+| `.mk-num.sv-roll` | the new value rises in as the old one leaves upwards | small counts: unread, items, seats |
+| `.mk-num.sv-flash` | swaps at once and marks the change with a carmine tint and rule | live figures you need to notice |
+
+Change a value with `vsMotion.number(el, 128)`. Use whole numbers; keep units outside the element.

@@ -13,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Skeleton",
-  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Skeleton","subtitle":"Loading shapes that match the content","id":"VS-DT-05"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Skeleton","subtitle":"Loading shapes that match the content, in four styles","id":"VS-DT-05"} }, context),
 };

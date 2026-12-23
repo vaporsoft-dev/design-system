@@ -19,3 +19,11 @@ Pick by what you know. If you know nothing about time, use an indeterminate form
 | Splash | the 仮想 mark over the loom, for app start |
 
 Never spin for more than 10 s without saying what is happening.
+
+## Typing dots
+
+| Class | Look | When to use |
+| --- | --- | --- |
+| `.ld5-dots` | each square hops 3 px once in turn | the default for someone writing |
+| `.ld5-dots.sv-step` | one square is lit at a time, nothing moves | dense chat lists |
+| `.ld5-dots.sv-fade` | the squares brighten in turn | quiet places; it also reads under reduced motion |
