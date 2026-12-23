@@ -2,7 +2,7 @@
 
 Everything you need to draw your own window: the frame, a title bar with a drag region, the brand block, a menu bar, tabs, a search or command field, tool keys, square caption keys for every action, resize edges and a corner grip. It also covers the focused, unfocused, maximised, full screen and disabled states. It builds on the window chrome in AppWindow (`.vw`, `.vc`), so the five platform styles (Windows, macOS square lights, GNOME, Studio, Tool) keep working with every new part.
 
-Use it for desktop-style windows inside a page, for the real window of an Electron, Tauri or WebView2 app, and as the HTML source of the Avalonia and WPF chrome (below). Every corner is square and every window control is a square cell; never circles.
+Use it for desktop-style windows inside a page, for the real window of an Electron, Tauri or WebView2 app, and as the HTML source of the Avalonia, WinUI 3 and WPF chrome (below). Every corner is square and every window control is a square cell; never circles.
 
 ## Parts
 
@@ -133,6 +133,57 @@ The shell's bar has `app-region: drag`, and every button, link, field, label, ta
 - Events: `DragRequested`, `ResizeRequested(WindowEdge, …)` and `ActionRequested(VsWindowAction)`. Or bind `ActionCommand` in a view model and call `VsChrome.Attach(window, frame, captionKeys: false)`.
 - Styles: `Classes="mac"`, `"gnome"`, `"studio"` or `"tool"`. States are pseudo-classes: `:inactive`, `:max`, `:full`, `:pinned`, `:collapsed`.
 - Parts for the slots: `Button.vs-brand` with `ContentControl.vs-seal`, `Button.vs-mi`, `Button.vs-k`, `Border.vs-sep`, `TextBox.iw.vs-find` and `TabStrip.vs-tabs`.
+
+## WinUI 3
+
+`VsTitleBar` (namespace `Vaporsoft`, in `platforms/xaml/winui`) is the bar as a templated control, and `VsChrome.Attach` wires it to a real window with the Windows App SDK's own windowing APIs (1.4 or later; compiled against 2.7.2). Merge `Vaporsoft.Chrome.xaml` after the Theme, Tokens and Glyphs dictionaries and compile `VsTitleBar.cs`, `VsChromeButton.cs` and `VsChrome.cs` with the app.
+
+```xml
+<Window xmlns:vs="using:Vaporsoft">
+  <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+    <vs:VsTitleBar x:Name="TitleBar" Title="Akira" Subtitle="VS-AK-01" Mark="明" Look="Studio" ShowPin="True" ShowFullScreen="True">
+      <vs:VsTitleBar.Tabs>
+        <StackPanel Orientation="Horizontal">
+          <RadioButton Style="{StaticResource Vs.Chrome.Studio.Tab}" GroupName="Docs" Content="SENSORS" IsChecked="True"/>
+          <RadioButton Style="{StaticResource Vs.Chrome.Studio.Tab}" GroupName="Docs" Content="FANS"/>
+        </StackPanel>
+      </vs:VsTitleBar.Tabs>
+      <vs:VsTitleBar.Tools>
+        <vs:VsChromeButton Style="{StaticResource Vs.Chrome.Studio.ToolKey}" Glyph="{ThemeResource Vs.Glyph.bell}" AutomationProperties.Name="Notifications"/>
+      </vs:VsTitleBar.Tools>
+    </vs:VsTitleBar>
+    <!-- the window's content in Grid.Row="1" -->
+  </Grid>
+</Window>
+```
+
+```csharp
+public MainWindow()
+{
+    InitializeComponent();
+    VsChrome.Attach(this, TitleBar);   // dispose the result to unwire
+}
+```
+
+What `Attach` does:
+
+- Turns on `AppWindow.TitleBar.ExtendsContentIntoTitleBar` and hides the system caption buttons with `OverlappedPresenter.SetBorderAndTitleBar(true, false)`: the border, its resize edges and the window shadow stay native. It also asks Windows 11 for square corners (`DWMWA_WINDOW_CORNER_PREFERENCE`); pass `squareCorners: false` to keep the system's.
+- Marks regions with `InputNonClientPointerSource`: the bar is the `Caption` region (move, double-click to maximise, right-click system menu, Aero Snap), the slots and the other keys are `Passthrough`, and the minimise, maximise and close keys are the `Minimize`, `Maximize` and `Close` regions, so Windows 11 shows snap layouts on the maximise key and Windows runs those clicks itself. Their hover and press come back through the source's pointer events and the keys draw them. The regions follow every layout pass and DPI change, and are put back when Windows resets them.
+- Keeps `IsActive` (`Window.Activated`), `IsMaximised` and `IsFullScreen` (`AppWindow.Changed`) and `IsPinned` (`OverlappedPresenter.IsAlwaysOnTop`) in step with the window.
+- Runs the keys: full screen swaps to `AppWindowPresenterKind.FullScreen` and back (also F11 while the bar has the key), pin toggles always-on-top, collapse folds the window to its bar. Keys pressed from the keyboard run through the same code.
+- `VsChrome.Attach(this, TitleBar, VsCaptionKeys.Xaml)` makes every key a plain XAML button that the wiring runs, with no snap layouts.
+
+Properties and parts:
+
+- Looks: `Look="Windows"` (default), `"Mac"`, `"Gnome"`, `"Studio"`, `"Tool"`. Each is its own template (`WindowsTemplate` … `ToolTemplate`, set by the default style), so a look can be restyled on its own. The Mac look has the three plates only; the Tool look has collapse and close only. The GNOME look adds the back plate (`ShowBack`, `BackRequested`) and the main menu plate (`ShowMainMenu`, `MainMenuFlyout`).
+- `Title`, `Subtitle` (the plate id in Studio), `Mark` (the seal's kanji; empty hides it).
+- Slots: `Brand` (replaces the seal and title), `Menu`, `Tabs`, `Center` (centred in the drag area), `Tools`.
+- Keys: `ShowMinimise`, `ShowMaximise` and `ShowClose` (on by default), `ShowPin`, `ShowFullScreen`, `ShowCollapse`. `ActionRequested` reports each press as a `VsWindowAction`.
+- States, as visual state groups in every template: `ActiveStates` (`Active`, `Inactive`), `WindowStates` (`Restored`, `Maximised`, `FullScreen`), `PinStates` (`Unpinned`, `Pinned`; carmine only while the window is in use), `CollapseStates` (`Expanded`, `Collapsed`) and `KeyGroupStates` (`KeysIdle`, `KeysHover`, for the macOS glyphs).
+- Parts for the slots: `VsChromeButton` with `Vs.Chrome.Brand`, `Vs.Chrome.MenuItem`, `Vs.Chrome.ToolKey` (`IsOn` turns it carmine) and `Vs.Chrome.Find`; `ContentControl` with `Vs.Chrome.Seal`; `Rectangle` with `Vs.Chrome.Separator`; `RadioButton` with `Vs.Chrome.Tab`. Each has a `Vs.Chrome.Studio.*` twin for the ink bar. Chrome buttons in the slots go mute with the window, like the keys.
+
+WinUI can't be compiled or rendered off Windows. `npm run check` checks the XAML (`scripts/xaml/check-winui.mjs`: well-formed, every resource key, template binding and state resolves) and CI compiles the C# against the Windows App SDK (`dotnet build scripts/xaml/winuicheck`).
 
 ## WPF
 
