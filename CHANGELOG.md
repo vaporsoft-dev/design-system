@@ -1,8 +1,8 @@
 # Changelog
 
-Every package (npm `@vaporsoft/design-system`, NuGet `Vaporsoft.DesignSystem.Wpf` and `Vaporsoft.DesignSystem.Avalonia`) is released together with one version, the one in `package.json`. Record user-visible changes under **Unreleased**; when releasing, rename it to the version (see README, Releases).
+Every package (npm `@vaporsoft/design-system`, NuGet `Vaporsoft.DesignSystem.Wpf` and `Vaporsoft.DesignSystem.Avalonia`) shares one version, the one in `package.json`, tagged `v<version>` when released. Each change that raises the version adds its lines under that version's heading (see README, Versions).
 
-## Unreleased
+## 0.0.1-alpha
 
 First release of the Vaporsoft clean-room design system.
 
@@ -10,3 +10,8 @@ First release of the Vaporsoft clean-room design system.
 - Every component with a copyable snippet, a bare starter page and commit-pinned links.
 - The icon and glyph sets in light and dark.
 - WPF and Avalonia resources generated from the same tokens, with the snippets converted to XAML.
+- Releases: one hand-set version checked in CI, a `v<version>` tag per release, npm and NuGet published with trusted publishing.
+
+## 0.0.0-alpha
+
+Starting point. Reserves the package name on npm so its trusted publisher can be set.

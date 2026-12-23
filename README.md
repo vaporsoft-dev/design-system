@@ -50,17 +50,22 @@ Every push to `main` and every pull request runs `.github/workflows/ci.yml`: it 
 
 ### Versions
 
-All packages share one version, `version` in `package.json`, set by hand. `npm run xaml` copies it into the NuGet packages. It follows [Semantic Versioning](https://semver.org) with an optional label: `MAJOR.MINOR.PATCH`, then `-alpha`, `-beta` or `-rc` with an optional number, such as `0.0.1-alpha`, `0.2.0-beta.3` or `1.0.0-rc.1`. A tag adds a `v` in front (`v0.0.1-alpha`); the version itself never has one. Raise it in logical steps: the patch for fixes, the minor for new components or features, the major for breaking changes (not before 1.0).
+All packages share one version, `version` in `package.json`, set by hand. `npm run xaml` copies it into the NuGet packages. It follows [Semantic Versioning 2.0.0](https://semver.org): `MAJOR.MINOR.PATCH`, optionally followed by `-alpha`, `-beta` or `-rc` and a number, such as `0.0.1-alpha`, `0.2.0-beta.3` or `1.0.0-rc.1`. Labels go alpha, beta, rc, then the plain release. The repo started at `0.0.0-alpha`.
 
-`scripts/version.mjs` runs in every build and stops it when the version breaks these rules, when `package.json`, `package-lock.json` and the NuGet props disagree, or when `CHANGELOG.md` has neither an **Unreleased** section nor one for the version. A release run also stops when the version has no section of its own or is lower than a version already on npm or NuGet. Publishing the same version again only finishes a release that stopped halfway.
+- PATCH: fixes only; nothing about how it is used changes.
+- MINOR: new features that break nothing.
+- MAJOR: breaking changes. Below 1.0, a breaking change raises MINOR instead.
+
+Raise the version in the same commit or pull request as the change, and add its lines under a `## <version>` heading in `CHANGELOG.md`. Each released version gets one git tag, `v<version>` (always with the v, such as `v0.0.1-alpha`), made on `main` by the release run. Tags are never moved or deleted.
+
+`scripts/version.mjs` runs in every build and stops it when the version breaks these rules, when `package.json`, `package-lock.json` and the NuGet props disagree, or when `CHANGELOG.md` has no section for the version. A release run also stops when tag `v<version>` already points at another commit, or when the version is lower than one on npm or NuGet, or already there without its tag on this commit.
 
 ### Releasing
 
-1. Set the version in `package.json` with `npm version <version> --no-git-tag-version`, run `npm run generate`, and rename **Unreleased** in `CHANGELOG.md` to that version.
-2. Merge that through a pull request into `main`.
-3. Open Actions > CI > Run workflow on `main` and tick **release**. The run packs that commit, publishes it to every registry that is set up, and keeps the packages as one download on the run's page.
+1. Make sure the version on `main` is the one to release and has its `CHANGELOG.md` section.
+2. Open Actions > CI > Run workflow on `main` and tick **release**. The run tags the commit `v<version>`, publishes the packages to every registry that is set up, and makes the GitHub release (marked as a prerelease for alpha, beta and rc) with the packages attached.
 
-Tags and GitHub releases stay off until the first final 1.x version (`1.0.0`, not a `1.0.0` prerelease). From then on every release run also tags its version `v<version>` and makes a release with its packages.
+If a release stops halfway, running it again from the same commit finishes it.
 
 Publishing turns on per registry once it is set up:
 

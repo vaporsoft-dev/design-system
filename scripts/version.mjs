@@ -3,19 +3,23 @@
 // One version for every package: "version" in package.json. npm takes it as
 // is, and scripts/xaml/generate.mjs copies it into
 // platforms/xaml/Directory.Build.props for the NuGet packages. It is set by
-// hand, like akira's, and follows Semantic Versioning with an optional
-// alpha, beta or rc label: 0.0.1-alpha, 0.2.0-beta.3, 1.0.0-rc.1, 1.0.0.
-// Tags carry a v in front (v0.0.1-alpha); the version itself never does.
+// hand and raised with the work that needs it, and follows Semantic
+// Versioning 2.0.0 with an optional alpha, beta or rc label: 0.0.1-alpha,
+// 0.2.0-beta.3, 1.0.0-rc.1, 1.0.0. Its git tag always adds a v in front
+// (v0.0.1-alpha); the version itself never has one.
 //
 //   node scripts/version.mjs            prints the version after checking that
 //                                       it is well formed, that package.json,
 //                                       package-lock.json and the NuGet props
 //                                       agree, and that CHANGELOG.md has a
-//                                       section for it or an Unreleased one.
-//   node scripts/version.mjs --release  also needs a CHANGELOG.md section named
-//                                       after the version, and refuses a version
-//                                       lower than one already on npm or NuGet.
+//                                       section named after it.
+//   node scripts/version.mjs --release  also stops when tag v<version> already
+//                                       points at another commit, or when the
+//                                       version is lower than one on npm or
+//                                       NuGet, or equal to one there without
+//                                       its tag on this commit (a re-run).
 import { readFileSync, readdirSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -41,11 +45,7 @@ if (props !== version) {
 }
 
 const headings = read('CHANGELOG.md').split('\n').filter((l) => l.startsWith('## ')).map((l) => l.slice(3).trim());
-if (release ? !headings.includes(version) : !headings.includes(version) && !headings.includes('Unreleased')) {
-  problems.push(release
-    ? `CHANGELOG.md has no "## ${version}" section; rename Unreleased to the version before releasing`
-    : 'CHANGELOG.md needs an "## Unreleased" section, or one named after the version');
-}
+if (!headings.includes(version)) problems.push(`CHANGELOG.md has no "## ${version}" section; add one with the change that raised the version`);
 
 // Semantic Versioning order: 1.0.0-alpha < 1.0.0-alpha.1 < 1.0.0-beta < 1.0.0-rc.1 < 1.0.0.
 export function compare(a, b) {
@@ -77,6 +77,11 @@ async function published(url, pick) {
 }
 
 if (release && !problems.length) {
+  const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
+  const head = process.env.GITHUB_SHA || git('rev-parse', 'HEAD');
+  const tagged = git('ls-remote', '--tags', 'origin', `refs/tags/v${version}`).split(/\s+/)[0] || null;
+  if (tagged && tagged !== head) problems.push(`tag v${version} already points at ${tagged.slice(0, 7)}; tags never move, so raise the version`);
+  const rerun = tagged === head;
   const nugetIds = readdirSync(join(root, 'platforms/xaml'), { withFileTypes: true })
     .filter((d) => d.isDirectory())
     .flatMap((d) => readdirSync(join(root, 'platforms/xaml', d.name)).filter((f) => f.endsWith('.csproj'))
@@ -89,8 +94,9 @@ if (release && !problems.length) {
   for (const [name, url, pick] of sources) {
     const versions = (await published(url, pick)).filter((v) => RULE.test(v));
     const newest = versions.sort(compare).at(-1);
-    // The same version again is a re-run that finishes a release; lower is a mistake.
     if (newest && compare(version, newest) < 0) problems.push(`${name} ${newest} is already published; ${version} would go backwards`);
+    // The same version again only finishes a release that stopped halfway, from the commit it tagged.
+    else if (!rerun && versions.includes(version)) problems.push(`${name} ${version} is already published; raise the version`);
   }
 }
 
