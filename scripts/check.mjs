@@ -7,6 +7,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { svgBounds } from './svg-bounds.mjs';
+import { wpfChromeProblems } from './xaml/check-wpf-chrome.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const problems = [];
@@ -48,6 +49,9 @@ for (const p of svgs) {
     if (cut.length) problems.push(`${p.slice(root.length + 1)} draws past its viewBox (${cut.map(([side, n]) => `${side} ${n}`).join(', ')}) and is cut off`);
   }
 }
+
+// The hand-written WPF chrome: resource keys, template names and VsChrome members (WPF can't load it on Linux).
+problems.push(...wpfChromeProblems(root));
 
 // Generated files must match what the generator writes from the sources.
 const drift = execFileSync('git', ['status', '--porcelain', '--', 'stories/generated', 'css/vaporsoft.css', 'css/vaporsoft.min.css', 'css/parts',

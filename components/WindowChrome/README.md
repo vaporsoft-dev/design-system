@@ -136,7 +136,15 @@ The shell's bar has `app-region: drag`, and every button, link, field, label, ta
 
 ## WPF
 
-`Vaporsoft.Chrome.xaml` has a `Vs.Window` style built on `System.Windows.Shell.WindowChrome` (36 px caption, 6 px resize border), so moving, double-click maximise, snapping and edge resizing stay native. Merge it after the colours and tokens:
+`Vaporsoft.Chrome.xaml` has a window style for each of the five looks, built on `System.Windows.Shell.WindowChrome`, so moving, double-click maximise, snapping and edge resizing stay native. Merge it after the colours and tokens and give the window one of the styles:
+
+| Style | Look | Caption height |
+| --- | --- | --- |
+| `Vs.Window` | Windows: alt bar, seal, title and subtitle, 46 px caption keys, close turns carmine | 36 |
+| `Vs.Window.Mac` | macOS: three 13 px square plates at the left (close carmine, minimise ink, zoom), glyphs while the pointer is on them, seal and title centred | 36 |
+| `Vs.Window.Gnome` | GNOME: header bar with back and menu plates, title over subtitle in the middle, one square key cluster | 46 |
+| `Vs.Window.Studio` | Vaporsoft Studio: ink bar in both themes, carmine seal, display title in capitals, plate id, tabs, 28 px key cells, pin shown | 42 |
+| `Vs.Window.Tool` | Tool palette: well bar, grip, mono title in capitals, collapse and close | 26 |
 
 ```xml
 <ResourceDictionary Source="pack://application:,,,/Vaporsoft.DesignSystem.Wpf;component/Vaporsoft.Chrome.xaml"/>
@@ -145,9 +153,26 @@ The shell's bar has `app-region: drag`, and every button, link, field, label, ta
         xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Wpf"
         vs:VsChrome.Subtitle="sensors" vs:VsChrome.ShowPin="True" vs:VsChrome.ShowFullScreen="True">
   <vs:VsChrome.TitleContent><Menu>…</Menu></vs:VsChrome.TitleContent>
+
+<Window Style="{StaticResource Vs.Window.Studio}" Title="Akira" vs:VsChrome.Mark="明" vs:VsChrome.PlateId="VS-AK-01">
+  <vs:VsChrome.Tabs>
+    <StackPanel Orientation="Horizontal">
+      <RadioButton Style="{StaticResource Vs.ChromeTab.Studio}" Content="Sensors" Tag="1" IsChecked="True"/>
+      <RadioButton Style="{StaticResource Vs.ChromeTab.Studio}" Content="Fans" Tag="2"/>
+    </StackPanel>
+  </vs:VsChrome.Tabs>
+
+<Window Style="{StaticResource Vs.Window.Gnome}" Title="CRISPR" vs:VsChrome.Subtitle="studio · 4 assets"
+        vs:VsChrome.ShowBack="True" vs:VsChrome.BackCommand="{Binding GoBack}">
+  <vs:VsChrome.MainMenu><ContextMenu><MenuItem Header="Preferences"/></ContextMenu></vs:VsChrome.MainMenu>
 ```
 
-The keys run `VsChrome.MinimiseCommand`, `MaximiseCommand`, `CloseCommand`, `PinCommand` and `FullScreenCommand` (F11), which the style binds on the window. `vs:VsChrome.Mark`, `Subtitle`, `TitleContent` and `Tools` fill the bar, and anything you put there takes clicks (`WindowChrome.IsHitTestVisibleInChrome`). WPF has the Windows style only.
+- Commands (bound on the window by the styles): `VsChrome.MinimiseCommand`, `MaximiseCommand`, `CloseCommand`, `PinCommand`, `FullScreenCommand` (F11), `CollapseCommand` and `MainMenuCommand`.
+- Slots: `vs:VsChrome.Mark` (the seal; empty hides it), `Subtitle`, `TitleContent` (a menu bar or tabs after the title), `Tools` (keys before the caption keys), and for Studio `PlateId` and `Tabs`, for GNOME `ShowBack`, `BackCommand` and `MainMenu` (a ContextMenu; the menu plate shows when it is set). Anything you put in a slot takes clicks (`WindowChrome.IsHitTestVisibleInChrome`).
+- Keys: `ShowPin`, `ShowFullScreen`, `ShowCollapse` (off by default), `ShowMinimise`, `ShowMaximise` (on). Studio turns pin on and Tool turns collapse on and minimise and maximise off; set them on the window to change that. Maximise also hides for `ResizeMode="NoResize"`; `CanResizeWithGrip` draws the corner grip.
+- States: unfocused (`IsActive`), maximised (`WindowState`), full screen (`vs:VsChrome.IsFullScreen`), collapsed (`vs:VsChrome.IsCollapsed`) and pinned (`Topmost`) all show, as on the web.
+- Parts: `Vs.ChromeTab` (square tabs for `TitleContent`) and `Vs.ChromeTab.Studio` (for `Tabs`) are RadioButton styles; `Vs.ChromePlate` is the GNOME plate for app keys in `Tools`; `Vs.Chrome.Seal` is the seal as a ContentControl. `vs:VsChrome.BarTemplate` takes your own bar in the same frame.
+- WPF text has no letter spacing, so the Studio and Tool capitals sit a little tighter than on the web. The Studio crop marks sit outside the frame on the web and are left out of a real window, as in Avalonia.
 
 ## Rules
 

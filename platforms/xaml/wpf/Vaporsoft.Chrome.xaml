@@ -1,36 +1,165 @@
 <!-- Vaporsoft design system: custom window chrome for WPF. Hand-written, not generated:
-     npm run xaml leaves this file and VsChrome.cs alone. The look matches the web kit in
-     components/WindowChrome (the Windows style) and Avalonia's VsWindowFrame.
+     npm run xaml leaves this file and VsChrome.cs alone. The looks match the web kit in
+     components/WindowChrome (css/src/20-chrome.css, 70-chrome.css) and Avalonia's VsWindowFrame.
 
      <Window Style="{StaticResource Vs.Window}" Title="Kata" vs:VsChrome.Subtitle="sensors" vs:VsChrome.ShowFullScreen="True">
      xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Wpf"
 
+     Five looks, one frame:
+       Vs.Window          Windows: 36 px bar, seal, title, 46 px caption keys, close turns carmine
+       Vs.Window.Mac      macOS: three 13 px square plates at the left (close carmine, minimise ink), glyphs on hover, centred title
+       Vs.Window.Gnome    GNOME: 46 px header bar, back and menu plates, centred title and subtitle, one square key cluster
+       Vs.Window.Studio   Vaporsoft Studio: ink bar in both themes, carmine seal, plate id, tabs in the bar, 28 px key cells
+       Vs.Window.Tool     Tool palette: 26 px bar, grip, mono capitals, collapse and close
+     Every style shares Vs.Window.Template (frame, body, maximised padding, collapse, grip) and swaps the
+     title bar through vs:VsChrome.BarTemplate. Windows, GNOME, Studio and Tool share one caption key row
+     (Vs.Chrome.Keys); each bar picks the key look by defining Vs.Chrome.Key in its own resources.
+
      System.Windows.Shell.WindowChrome keeps moving, double-click maximise, snapping and edge resizing
-     native. Everything in the bar that takes clicks sets WindowChrome.IsHitTestVisibleInChrome. -->
+     native. Everything in a bar that takes clicks sets WindowChrome.IsHitTestVisibleInChrome. -->
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:vs="clr-namespace:Vaporsoft">
-  <!-- 12 px caption glyphs, 1 px stroke, square caps: the same paths as the web keys. -->
+  <vs:VsVisible x:Key="Vs.Chrome.Visible"/>
+  <vs:VsUpper x:Key="Vs.Chrome.Upper"/>
+
+  <!-- 12 px caption glyphs, 1 px stroke, square caps: the same paths as the web keys (scripts/chrome.py G12). -->
   <Geometry x:Key="Vs.Chrome.Minimise">M2,6.5 L10,6.5</Geometry>
   <Geometry x:Key="Vs.Chrome.Maximise">M2.5,2.5 L9.5,2.5 L9.5,9.5 L2.5,9.5 Z</Geometry>
   <Geometry x:Key="Vs.Chrome.Restore">M4.5,2.5 L9.5,2.5 L9.5,7.5 M2.5,4.5 L7.5,4.5 L7.5,9.5 L2.5,9.5 Z</Geometry>
+  <Geometry x:Key="Vs.Chrome.Zoom">M6,2.5 L6,9.5 M2.5,6 L9.5,6</Geometry>
   <Geometry x:Key="Vs.Chrome.Close">M2.5,2.5 L9.5,9.5 M9.5,2.5 L2.5,9.5</Geometry>
   <Geometry x:Key="Vs.Chrome.Pin">M4,1.5 L8,1.5 M5,1.5 L5,5.5 L3,7.5 L9,7.5 L7,5.5 L7,1.5 M6,7.5 L6,11</Geometry>
   <Geometry x:Key="Vs.Chrome.FullScreen">M2,5 L2,2 L5,2 M7,2 L10,2 L10,5 M10,7 L10,10 L7,10 M5,10 L2,10 L2,7</Geometry>
   <Geometry x:Key="Vs.Chrome.ExitFullScreen">M4.5,1.5 L4.5,4.5 L1.5,4.5 M7.5,1.5 L7.5,4.5 L10.5,4.5 M10.5,7.5 L7.5,7.5 L7.5,10.5 M1.5,7.5 L4.5,7.5 L4.5,10.5</Geometry>
+  <Geometry x:Key="Vs.Chrome.Collapse">M3,4.5 L6,7.5 L9,4.5</Geometry>
+  <Geometry x:Key="Vs.Chrome.Expand">M3,7.5 L6,4.5 L9,7.5</Geometry>
+  <Geometry x:Key="Vs.Chrome.Grip">M11,4 L4,11 M11,8 L8,11</Geometry>
+  <!-- Tool palette grip: six 1 px squares on a 4 px grid. -->
+  <Geometry x:Key="Vs.Chrome.Dots">M0,0 L1,0 L1,1 L0,1 Z M4,0 L5,0 L5,1 L4,1 Z M0,4 L1,4 L1,5 L0,5 Z M4,4 L5,4 L5,5 L4,5 Z M0,8 L1,8 L1,9 L0,9 Z M4,8 L5,8 L5,9 L4,9 Z</Geometry>
+  <!-- GNOME plate glyphs on the 24 grid (chrome.py G24), drawn at 14 px. -->
+  <Geometry x:Key="Vs.Chrome.Back">M15,5 L8,12 L15,19</Geometry>
+  <Geometry x:Key="Vs.Chrome.Menu">M4,7 L20,7 M4,12 L20,12 M4,17 L20,17</Geometry>
+  <!-- Studio plate id corner marks, 5 px. -->
+  <Geometry x:Key="Vs.Chrome.CornerStart">M0.5,5 L0.5,0.5 L5,0.5</Geometry>
+  <Geometry x:Key="Vs.Chrome.CornerEnd">M0,4.5 L4.5,4.5 L4.5,0</Geometry>
 
+  <!-- The Studio bar is ink in both themes, so its greys are fixed (the same values as the web and Avalonia). -->
+  <SolidColorBrush x:Key="Vs.Chrome.Studio.Cell" Color="#16171C"/>
+  <SolidColorBrush x:Key="Vs.Chrome.Studio.CellHover" Color="#24252C"/>
+  <SolidColorBrush x:Key="Vs.Chrome.Studio.Text" Color="#B9B6B0"/>
+  <SolidColorBrush x:Key="Vs.Chrome.Studio.Mute" Color="#8B8A86"/>
+  <SolidColorBrush x:Key="Vs.Chrome.Studio.Dim" Color="#5B5A57"/>
+  <SolidColorBrush x:Key="Vs.Chrome.Studio.Off" Color="#3A3B44"/>
+  <SolidColorBrush x:Key="Vs.Chrome.Studio.Line" Color="#2C2D35"/>
+  <SolidColorBrush x:Key="Vs.Chrome.Studio.Quiet" Color="#1B1C21"/>
+
+  <Style x:Key="Vs.Chrome.Focus">
+    <Setter Property="Control.Template">
+      <Setter.Value>
+        <ControlTemplate>
+          <Rectangle Margin="1" Stroke="{DynamicResource Vs.Brush.Focus}" StrokeThickness="2" SnapsToDevicePixels="True"/>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ===================== glyphs ===================== -->
   <Style x:Key="Vs.Chrome.Glyph" TargetType="Path">
     <Setter Property="Width" Value="12"/>
     <Setter Property="Height" Value="12"/>
     <Setter Property="Stretch" Value="None"/>
-    <Setter Property="StrokeThickness" Value="1"/>
+    <Setter Property="StrokeThickness" Value="{Binding (vs:VsChrome.GlyphStroke), RelativeSource={RelativeSource Self}}"/>
     <Setter Property="StrokeStartLineCap" Value="Square"/>
     <Setter Property="StrokeEndLineCap" Value="Square"/>
     <Setter Property="StrokeLineJoin" Value="Miter"/>
     <Setter Property="SnapsToDevicePixels" Value="True"/>
     <Setter Property="Stroke" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
   </Style>
+  <!-- Glyphs that follow the window: maximise and restore, full screen and exit, collapse and expand, pinned. -->
+  <Style x:Key="Vs.Chrome.MaxGlyph" TargetType="Path" BasedOn="{StaticResource Vs.Chrome.Glyph}">
+    <Setter Property="Data" Value="{StaticResource Vs.Chrome.Maximise}"/>
+    <Style.Triggers>
+      <DataTrigger Binding="{Binding WindowState, RelativeSource={RelativeSource AncestorType=Window}}" Value="Maximized">
+        <Setter Property="Data" Value="{StaticResource Vs.Chrome.Restore}"/>
+      </DataTrigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="Vs.Chrome.FullGlyph" TargetType="Path" BasedOn="{StaticResource Vs.Chrome.Glyph}">
+    <Setter Property="Data" Value="{StaticResource Vs.Chrome.FullScreen}"/>
+    <Style.Triggers>
+      <DataTrigger Binding="{Binding (vs:VsChrome.IsFullScreen), RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
+        <Setter Property="Data" Value="{StaticResource Vs.Chrome.ExitFullScreen}"/>
+      </DataTrigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="Vs.Chrome.FoldGlyph" TargetType="Path" BasedOn="{StaticResource Vs.Chrome.Glyph}">
+    <Setter Property="Data" Value="{StaticResource Vs.Chrome.Collapse}"/>
+    <Style.Triggers>
+      <DataTrigger Binding="{Binding (vs:VsChrome.IsCollapsed), RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
+        <Setter Property="Data" Value="{StaticResource Vs.Chrome.Expand}"/>
+      </DataTrigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="Vs.Chrome.PinGlyph" TargetType="Path" BasedOn="{StaticResource Vs.Chrome.Glyph}">
+    <Setter Property="Data" Value="{StaticResource Vs.Chrome.Pin}"/>
+    <Style.Triggers>
+      <DataTrigger Binding="{Binding Topmost, RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
+        <Setter Property="Stroke" Value="{DynamicResource Vs.Brush.Carmine}"/>
+      </DataTrigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="Vs.Chrome.PinGlyph.Studio" TargetType="Path" BasedOn="{StaticResource Vs.Chrome.Glyph}">
+    <Setter Property="Data" Value="{StaticResource Vs.Chrome.Pin}"/>
+    <Style.Triggers>
+      <DataTrigger Binding="{Binding Topmost, RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
+        <Setter Property="Stroke" Value="{DynamicResource Vs.Brush.Carmine200}"/>
+      </DataTrigger>
+    </Style.Triggers>
+  </Style>
+  <!-- 24-grid glyphs at 14 px with a 1.5 stroke, as the web's .vc-k svg. -->
+  <Style x:Key="Vs.Chrome.PlateGlyph" TargetType="Path">
+    <Setter Property="Width" Value="24"/>
+    <Setter Property="Height" Value="24"/>
+    <Setter Property="Stretch" Value="None"/>
+    <Setter Property="StrokeThickness" Value="1.5"/>
+    <Setter Property="StrokeStartLineCap" Value="Square"/>
+    <Setter Property="StrokeEndLineCap" Value="Square"/>
+    <Setter Property="StrokeLineJoin" Value="Miter"/>
+    <Setter Property="Stroke" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+    <Setter Property="LayoutTransform">
+      <Setter.Value>
+        <ScaleTransform ScaleX="0.58333" ScaleY="0.58333"/>
+      </Setter.Value>
+    </Setter>
+  </Style>
 
-  <!-- A square caption key: bare glyph, ink wash on hover and press. -->
+  <!-- The app seal: kanji on ink with a carmine dot. Background, Foreground and BorderBrush (the dot) recolour it. -->
+  <Style x:Key="Vs.Chrome.Seal" TargetType="ContentControl">
+    <Setter Property="Width" Value="20"/>
+    <Setter Property="Height" Value="20"/>
+    <Setter Property="Focusable" Value="False"/>
+    <Setter Property="IsTabStop" Value="False"/>
+    <Setter Property="Background" Value="{DynamicResource Vs.Brush.Ink}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Bg}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Carmine}"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Kanji}"/>
+    <Setter Property="FontSize" Value="11"/>
+    <Setter Property="FontWeight" Value="Bold"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ContentControl">
+          <Grid Background="{TemplateBinding Background}">
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            <Border Width="3" Height="3" Margin="0,2,2,0" HorizontalAlignment="Right" VerticalAlignment="Top" Background="{TemplateBinding BorderBrush}"/>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ===================== caption keys ===================== -->
+  <!-- A square caption key: bare glyph, ink wash on hover and press. Tag="close" turns carmine on hover. -->
   <Style x:Key="Vs.CaptionKey" TargetType="Button">
     <Setter Property="Width" Value="46"/>
     <Setter Property="Background" Value="Transparent"/>
@@ -38,19 +167,7 @@
     <Setter Property="BorderThickness" Value="0"/>
     <Setter Property="Focusable" Value="True"/>
     <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
-    <Setter Property="FocusVisualStyle">
-      <Setter.Value>
-        <Style>
-          <Setter Property="Control.Template">
-            <Setter.Value>
-              <ControlTemplate>
-                <Rectangle Margin="1" Stroke="{DynamicResource Vs.Brush.Focus}" StrokeThickness="2" SnapsToDevicePixels="True"/>
-              </ControlTemplate>
-            </Setter.Value>
-          </Setter>
-        </Style>
-      </Setter.Value>
-    </Setter>
+    <Setter Property="FocusVisualStyle" Value="{StaticResource Vs.Chrome.Focus}"/>
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="Button">
@@ -66,6 +183,23 @@
             <Trigger Property="IsPressed" Value="True">
               <Setter TargetName="Wash" Property="Opacity" Value="0.14"/>
             </Trigger>
+            <MultiTrigger>
+              <MultiTrigger.Conditions>
+                <Condition Property="Tag" Value="close"/>
+                <Condition Property="IsMouseOver" Value="True"/>
+              </MultiTrigger.Conditions>
+              <Setter TargetName="Wash" Property="Background" Value="{DynamicResource Vs.Brush.CarmineFill}"/>
+              <Setter TargetName="Wash" Property="Opacity" Value="1"/>
+              <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.OnCarmine}"/>
+            </MultiTrigger>
+            <MultiTrigger>
+              <MultiTrigger.Conditions>
+                <Condition Property="Tag" Value="close"/>
+                <Condition Property="IsPressed" Value="True"/>
+              </MultiTrigger.Conditions>
+              <Setter TargetName="Wash" Property="Background" Value="{DynamicResource Vs.Brush.Carmine500}"/>
+              <Setter TargetName="Wash" Property="Opacity" Value="1"/>
+            </MultiTrigger>
             <Trigger Property="IsEnabled" Value="False">
               <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.LineStrong}"/>
             </Trigger>
@@ -73,9 +207,36 @@
         </ControlTemplate>
       </Setter.Value>
     </Setter>
+    <Style.Triggers>
+      <DataTrigger Binding="{Binding IsActive, RelativeSource={RelativeSource AncestorType=Window}}" Value="False">
+        <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Mute}"/>
+      </DataTrigger>
+    </Style.Triggers>
   </Style>
-  <!-- Close turns carmine. -->
   <Style x:Key="Vs.CaptionKey.Close" TargetType="Button" BasedOn="{StaticResource Vs.CaptionKey}">
+    <Setter Property="Tag" Value="close"/>
+  </Style>
+  <!-- The key row's default look (Windows). A bar restyles it by defining Vs.Chrome.Key in its own resources. -->
+  <Style x:Key="Vs.Chrome.Key" TargetType="Button" BasedOn="{StaticResource Vs.CaptionKey}"/>
+
+  <!-- GNOME: 32 px keys in one cluster; the 1 px gap between them shows the cluster's Line colour. -->
+  <Style x:Key="Vs.CaptionKey.Gnome" TargetType="Button" BasedOn="{StaticResource Vs.CaptionKey}">
+    <Setter Property="Width" Value="32"/>
+    <Setter Property="Margin" Value="1,0,0,0"/>
+    <Setter Property="Background" Value="{DynamicResource Vs.Brush.Panel}"/>
+  </Style>
+
+  <!-- Tool palette: 26 px keys. -->
+  <Style x:Key="Vs.CaptionKey.Tool" TargetType="Button" BasedOn="{StaticResource Vs.CaptionKey}">
+    <Setter Property="Width" Value="26"/>
+  </Style>
+
+  <!-- Studio: 28 px cells on the ink bar, 1 px apart; solid hover, close carmine. -->
+  <Style x:Key="Vs.CaptionKey.Studio" TargetType="Button" BasedOn="{StaticResource Vs.CaptionKey}">
+    <Setter Property="Width" Value="28"/>
+    <Setter Property="Margin" Value="1,0,0,0"/>
+    <Setter Property="Background" Value="{StaticResource Vs.Chrome.Studio.Cell}"/>
+    <Setter Property="Foreground" Value="{StaticResource Vs.Chrome.Studio.Text}"/>
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="Button">
@@ -84,11 +245,161 @@
           </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Cell" Property="Background" Value="{StaticResource Vs.Chrome.Studio.CellHover}"/>
+              <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.BrandPaper}"/>
+            </Trigger>
+            <MultiTrigger>
+              <MultiTrigger.Conditions>
+                <Condition Property="Tag" Value="close"/>
+                <Condition Property="IsMouseOver" Value="True"/>
+              </MultiTrigger.Conditions>
               <Setter TargetName="Cell" Property="Background" Value="{DynamicResource Vs.Brush.CarmineFill}"/>
-              <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.OnCarmine}"/>
+            </MultiTrigger>
+            <MultiTrigger>
+              <MultiTrigger.Conditions>
+                <Condition Property="Tag" Value="close"/>
+                <Condition Property="IsPressed" Value="True"/>
+              </MultiTrigger.Conditions>
+              <Setter TargetName="Cell" Property="Background" Value="{DynamicResource Vs.Brush.Carmine500}"/>
+            </MultiTrigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Foreground" Value="{StaticResource Vs.Chrome.Studio.Off}"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <DataTrigger Binding="{Binding IsActive, RelativeSource={RelativeSource AncestorType=Window}}" Value="False">
+        <Setter Property="Background" Value="{StaticResource Vs.Chrome.Studio.Quiet}"/>
+        <Setter Property="Foreground" Value="{StaticResource Vs.Chrome.Studio.Dim}"/>
+      </DataTrigger>
+    </Style.Triggers>
+  </Style>
+
+  <!-- macOS: 13 px square plates (never circles). Close is carmine, minimise ink, the rest the well colour.
+       The glyphs (9 px, 1.2 stroke) show while the pointer is on the group. Tag names the plate: close, min. -->
+  <Style x:Key="Vs.CaptionKey.Mac" TargetType="Button">
+    <Setter Property="Width" Value="13"/>
+    <Setter Property="Height" Value="13"/>
+    <Setter Property="Margin" Value="0,0,8,0"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+    <Setter Property="Background" Value="{DynamicResource Vs.Brush.Well}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Foreground" Value="Transparent"/>
+    <Setter Property="vs:VsChrome.GlyphStroke" Value="1.2"/>
+    <Setter Property="Focusable" Value="True"/>
+    <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+    <Setter Property="FocusVisualStyle" Value="{StaticResource Vs.Chrome.Focus}"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="True">
+            <Grid>
+              <Border x:Name="Shade" Background="#000000" Opacity="0"/>
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center">
+                <ContentPresenter.LayoutTransform>
+                  <ScaleTransform ScaleX="0.75" ScaleY="0.75"/>
+                </ContentPresenter.LayoutTransform>
+              </ContentPresenter>
+            </Grid>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsPressed" Value="True">
+              <Setter TargetName="Shade" Property="Opacity" Value="0.15"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="Tag" Value="close">
+        <Setter Property="Background" Value="{DynamicResource Vs.Brush.CarmineFill}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.CarmineFill}"/>
+      </Trigger>
+      <Trigger Property="Tag" Value="min">
+        <Setter Property="Background" Value="{DynamicResource Vs.Brush.Ink}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Ink}"/>
+      </Trigger>
+      <!-- pointer on the group: glyphs show -->
+      <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=StackPanel}}" Value="True">
+        <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
+      </DataTrigger>
+      <MultiDataTrigger>
+        <MultiDataTrigger.Conditions>
+          <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=StackPanel}}" Value="True"/>
+          <Condition Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="min"/>
+        </MultiDataTrigger.Conditions>
+        <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Bg}"/>
+      </MultiDataTrigger>
+      <MultiDataTrigger>
+        <MultiDataTrigger.Conditions>
+          <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=StackPanel}}" Value="True"/>
+          <Condition Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="close"/>
+        </MultiDataTrigger.Conditions>
+        <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.OnCarmine}"/>
+      </MultiDataTrigger>
+      <!-- pointer on the plate -->
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="Tag" Value="close"/>
+          <Condition Property="IsMouseOver" Value="True"/>
+        </MultiTrigger.Conditions>
+        <Setter Property="Background" Value="{DynamicResource Vs.Brush.Carmine500}"/>
+      </MultiTrigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="Tag" Value="min"/>
+          <Condition Property="IsMouseOver" Value="True"/>
+        </MultiTrigger.Conditions>
+        <Setter Property="Background" Value="{DynamicResource Vs.Brush.BrandGraphite}"/>
+      </MultiTrigger>
+      <!-- disabled and unfocused: hairline squares, no glyphs -->
+      <Trigger Property="IsEnabled" Value="False">
+        <Setter Property="Background" Value="{DynamicResource Vs.Brush.Line}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Line}"/>
+        <Setter Property="Foreground" Value="Transparent"/>
+      </Trigger>
+      <DataTrigger Binding="{Binding IsActive, RelativeSource={RelativeSource AncestorType=Window}}" Value="False">
+        <Setter Property="Background" Value="{DynamicResource Vs.Brush.Line}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Line}"/>
+        <Setter Property="Foreground" Value="Transparent"/>
+      </DataTrigger>
+    </Style.Triggers>
+  </Style>
+
+  <!-- GNOME header plates (back, main menu, and any app key in Tools): 32 px square, hairline frame, 14 px glyph. -->
+  <Style x:Key="Vs.ChromePlate" TargetType="Button">
+    <Setter Property="Width" Value="32"/>
+    <Setter Property="Height" Value="32"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+    <Setter Property="Background" Value="{DynamicResource Vs.Brush.Panel}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+    <Setter Property="Focusable" Value="True"/>
+    <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+    <Setter Property="FocusVisualStyle" Value="{StaticResource Vs.Chrome.Focus}"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="True">
+            <Grid>
+              <Border x:Name="Wash" Background="{DynamicResource Vs.Brush.Ink}" Opacity="0"/>
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Grid>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Ink}"/>
+              <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
             </Trigger>
             <Trigger Property="IsPressed" Value="True">
-              <Setter TargetName="Cell" Property="Background" Value="{DynamicResource Vs.Brush.Carmine500}"/>
+              <Setter TargetName="Wash" Property="Opacity" Value="0.08"/>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.LineStrong}"/>
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
@@ -96,9 +407,368 @@
     </Setter>
   </Style>
 
-  <!-- The window: frame closed on all sides, carmine rule, 36 px bar, square caption keys. -->
+  <!-- ===================== the caption key rows ===================== -->
+  <!-- Pin, full screen, collapse, minimise, maximise, close: in that order, every look. -->
+  <ControlTemplate x:Key="Vs.Chrome.Keys" TargetType="Control">
+    <StackPanel Orientation="Horizontal">
+      <Button x:Name="PinKey" Style="{DynamicResource Vs.Chrome.Key}" Command="{x:Static vs:VsChrome.PinCommand}" ToolTip="Keep on top" AutomationProperties.Name="Keep on top"
+              Visibility="{Binding (vs:VsChrome.ShowPin), RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Vs.Chrome.Visible}}">
+        <Path Style="{DynamicResource Vs.Chrome.PinGlyph}"/>
+      </Button>
+      <Button x:Name="FullKey" Style="{DynamicResource Vs.Chrome.Key}" Command="{x:Static vs:VsChrome.FullScreenCommand}" ToolTip="Full screen · F11" AutomationProperties.Name="Full screen"
+              Visibility="{Binding (vs:VsChrome.ShowFullScreen), RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Vs.Chrome.Visible}}">
+        <Path Style="{StaticResource Vs.Chrome.FullGlyph}"/>
+      </Button>
+      <Button x:Name="FoldKey" Style="{DynamicResource Vs.Chrome.Key}" Command="{x:Static vs:VsChrome.CollapseCommand}" ToolTip="Collapse" AutomationProperties.Name="Collapse"
+              Visibility="{Binding (vs:VsChrome.ShowCollapse), RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Vs.Chrome.Visible}}">
+        <Path Style="{StaticResource Vs.Chrome.FoldGlyph}"/>
+      </Button>
+      <Button x:Name="MinKey" Style="{DynamicResource Vs.Chrome.Key}" Command="{x:Static vs:VsChrome.MinimiseCommand}" ToolTip="Minimise" AutomationProperties.Name="Minimise"
+              Visibility="{Binding (vs:VsChrome.ShowMinimise), RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Vs.Chrome.Visible}}">
+        <Path Style="{StaticResource Vs.Chrome.Glyph}" Data="{StaticResource Vs.Chrome.Minimise}"/>
+      </Button>
+      <Button x:Name="MaxKey" Style="{DynamicResource Vs.Chrome.Key}" Command="{x:Static vs:VsChrome.MaximiseCommand}" ToolTip="Maximise" AutomationProperties.Name="Maximise">
+        <Path Style="{StaticResource Vs.Chrome.MaxGlyph}"/>
+      </Button>
+      <Button x:Name="CloseKey" Style="{DynamicResource Vs.Chrome.Key}" Tag="close" Command="{x:Static vs:VsChrome.CloseCommand}" ToolTip="Close" AutomationProperties.Name="Close">
+        <Path Style="{StaticResource Vs.Chrome.Glyph}" Data="{StaticResource Vs.Chrome.Close}"/>
+      </Button>
+    </StackPanel>
+    <ControlTemplate.Triggers>
+      <DataTrigger Binding="{Binding Topmost, RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
+        <Setter TargetName="PinKey" Property="AutomationProperties.Name" Value="Stop keeping on top"/>
+      </DataTrigger>
+      <DataTrigger Binding="{Binding (vs:VsChrome.IsFullScreen), RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
+        <Setter TargetName="FullKey" Property="ToolTip" Value="Exit full screen · F11"/>
+        <Setter TargetName="FullKey" Property="AutomationProperties.Name" Value="Exit full screen"/>
+      </DataTrigger>
+      <DataTrigger Binding="{Binding (vs:VsChrome.IsCollapsed), RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
+        <Setter TargetName="FoldKey" Property="ToolTip" Value="Expand"/>
+        <Setter TargetName="FoldKey" Property="AutomationProperties.Name" Value="Expand"/>
+      </DataTrigger>
+      <DataTrigger Binding="{Binding WindowState, RelativeSource={RelativeSource AncestorType=Window}}" Value="Maximized">
+        <Setter TargetName="MaxKey" Property="ToolTip" Value="Restore"/>
+        <Setter TargetName="MaxKey" Property="AutomationProperties.Name" Value="Restore"/>
+      </DataTrigger>
+      <!-- Full screen sets NoResize, so this also hides maximise in full screen. -->
+      <DataTrigger Binding="{Binding ResizeMode, RelativeSource={RelativeSource AncestorType=Window}}" Value="NoResize">
+        <Setter TargetName="MaxKey" Property="Visibility" Value="Collapsed"/>
+      </DataTrigger>
+      <DataTrigger Binding="{Binding (vs:VsChrome.ShowMaximise), RelativeSource={RelativeSource AncestorType=Window}}" Value="False">
+        <Setter TargetName="MaxKey" Property="Visibility" Value="Collapsed"/>
+      </DataTrigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate>
+
+  <!-- macOS leads with close and ends with zoom (a plus), all as plates. -->
+  <ControlTemplate x:Key="Vs.Chrome.Keys.Mac" TargetType="Control">
+    <!-- The gaps take the pointer too, so the glyphs stay up while it moves between plates. -->
+    <StackPanel Orientation="Horizontal" Background="Transparent" WindowChrome.IsHitTestVisibleInChrome="True">
+      <Button x:Name="CloseKey" Style="{StaticResource Vs.CaptionKey.Mac}" Tag="close" Command="{x:Static vs:VsChrome.CloseCommand}" ToolTip="Close" AutomationProperties.Name="Close">
+        <Path Style="{StaticResource Vs.Chrome.Glyph}" Data="{StaticResource Vs.Chrome.Close}"/>
+      </Button>
+      <Button x:Name="PinKey" Style="{StaticResource Vs.CaptionKey.Mac}" Command="{x:Static vs:VsChrome.PinCommand}" ToolTip="Keep on top" AutomationProperties.Name="Keep on top"
+              Visibility="{Binding (vs:VsChrome.ShowPin), RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Vs.Chrome.Visible}}">
+        <Path Style="{StaticResource Vs.Chrome.PinGlyph}"/>
+      </Button>
+      <Button x:Name="FullKey" Style="{StaticResource Vs.CaptionKey.Mac}" Command="{x:Static vs:VsChrome.FullScreenCommand}" ToolTip="Full screen · F11" AutomationProperties.Name="Full screen"
+              Visibility="{Binding (vs:VsChrome.ShowFullScreen), RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Vs.Chrome.Visible}}">
+        <Path Style="{StaticResource Vs.Chrome.FullGlyph}"/>
+      </Button>
+      <Button x:Name="FoldKey" Style="{StaticResource Vs.CaptionKey.Mac}" Command="{x:Static vs:VsChrome.CollapseCommand}" ToolTip="Collapse" AutomationProperties.Name="Collapse"
+              Visibility="{Binding (vs:VsChrome.ShowCollapse), RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Vs.Chrome.Visible}}">
+        <Path Style="{StaticResource Vs.Chrome.FoldGlyph}"/>
+      </Button>
+      <Button x:Name="MinKey" Style="{StaticResource Vs.CaptionKey.Mac}" Tag="min" Command="{x:Static vs:VsChrome.MinimiseCommand}" ToolTip="Minimise" AutomationProperties.Name="Minimise"
+              Visibility="{Binding (vs:VsChrome.ShowMinimise), RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Vs.Chrome.Visible}}">
+        <Path Style="{StaticResource Vs.Chrome.Glyph}" Data="{StaticResource Vs.Chrome.Minimise}"/>
+      </Button>
+      <Button x:Name="MaxKey" Style="{StaticResource Vs.CaptionKey.Mac}" Command="{x:Static vs:VsChrome.MaximiseCommand}" ToolTip="Zoom" AutomationProperties.Name="Zoom">
+        <Path Style="{StaticResource Vs.Chrome.Glyph}" Data="{StaticResource Vs.Chrome.Zoom}"/>
+      </Button>
+    </StackPanel>
+    <ControlTemplate.Triggers>
+      <DataTrigger Binding="{Binding Topmost, RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
+        <Setter TargetName="PinKey" Property="AutomationProperties.Name" Value="Stop keeping on top"/>
+      </DataTrigger>
+      <DataTrigger Binding="{Binding (vs:VsChrome.IsFullScreen), RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
+        <Setter TargetName="FullKey" Property="ToolTip" Value="Exit full screen · F11"/>
+        <Setter TargetName="FullKey" Property="AutomationProperties.Name" Value="Exit full screen"/>
+      </DataTrigger>
+      <DataTrigger Binding="{Binding (vs:VsChrome.IsCollapsed), RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
+        <Setter TargetName="FoldKey" Property="ToolTip" Value="Expand"/>
+        <Setter TargetName="FoldKey" Property="AutomationProperties.Name" Value="Expand"/>
+      </DataTrigger>
+      <DataTrigger Binding="{Binding ResizeMode, RelativeSource={RelativeSource AncestorType=Window}}" Value="NoResize">
+        <Setter TargetName="MaxKey" Property="Visibility" Value="Collapsed"/>
+      </DataTrigger>
+      <DataTrigger Binding="{Binding (vs:VsChrome.ShowMaximise), RelativeSource={RelativeSource AncestorType=Window}}" Value="False">
+        <Setter TargetName="MaxKey" Property="Visibility" Value="Collapsed"/>
+      </DataTrigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate>
+
+  <!-- ===================== title bars ===================== -->
+  <!-- 01 Windows: 36 px bar on the alt ground, seal, title, subtitle, carmine rule. -->
+  <ControlTemplate x:Key="Vs.Chrome.Bar.Windows" TargetType="Control">
+    <Grid>
+      <Border x:Name="Bar" Height="36" Background="{DynamicResource Vs.Brush.Alt}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1">
+        <DockPanel LastChildFill="True">
+          <Control DockPanel.Dock="Right" Template="{StaticResource Vs.Chrome.Keys}" Focusable="False" IsTabStop="False"/>
+          <ContentPresenter DockPanel.Dock="Right" VerticalAlignment="Center" Margin="0,0,4,0" WindowChrome.IsHitTestVisibleInChrome="True"
+                            Content="{Binding (vs:VsChrome.Tools), RelativeSource={RelativeSource AncestorType=Window}}"/>
+          <StackPanel Orientation="Horizontal" Margin="12,0,12,0">
+            <ContentControl x:Name="Seal" Style="{StaticResource Vs.Chrome.Seal}" Margin="0,0,12,0"
+                            Content="{Binding (vs:VsChrome.Mark), RelativeSource={RelativeSource AncestorType=Window}}"
+                            Visibility="{Binding (vs:VsChrome.Mark), RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Vs.Chrome.Visible}}"/>
+            <TextBlock x:Name="TitleText" Text="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}}" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="12" FontWeight="SemiBold"
+                       Foreground="{DynamicResource Vs.Brush.Ink}" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding (vs:VsChrome.Subtitle), RelativeSource={RelativeSource AncestorType=Window}}" Margin="12,0,0,0" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11"
+                       Foreground="{DynamicResource Vs.Brush.Mute}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                       Visibility="{Binding (vs:VsChrome.Subtitle), RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Vs.Chrome.Visible}}"/>
+            <ContentPresenter Margin="12,0,0,0" VerticalAlignment="Stretch" WindowChrome.IsHitTestVisibleInChrome="True"
+                              Content="{Binding (vs:VsChrome.TitleContent), RelativeSource={RelativeSource AncestorType=Window}}"
+                              Visibility="{Binding (vs:VsChrome.TitleContent), RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Vs.Chrome.Visible}}"/>
+          </StackPanel>
+        </DockPanel>
+      </Border>
+      <Border x:Name="Rule" Height="2" Margin="-1,-1,-1,0" VerticalAlignment="Top" Background="{DynamicResource Vs.Brush.CarmineFill}"/>
+    </Grid>
+    <ControlTemplate.Triggers>
+      <!-- Unfocused: the bar drops to the page ground, title to soft, seal to grey, the rule to grey. -->
+      <DataTrigger Binding="{Binding IsActive, RelativeSource={RelativeSource AncestorType=Window}}" Value="False">
+        <Setter TargetName="Bar" Property="Background" Value="{DynamicResource Vs.Brush.Bg}"/>
+        <Setter TargetName="Rule" Property="Background" Value="{DynamicResource Vs.Brush.LineStrong}"/>
+        <Setter TargetName="TitleText" Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+        <Setter TargetName="Seal" Property="Background" Value="{DynamicResource Vs.Brush.LineStrong}"/>
+        <Setter TargetName="Seal" Property="Foreground" Value="{DynamicResource Vs.Brush.Panel}"/>
+        <Setter TargetName="Seal" Property="BorderBrush" Value="{DynamicResource Vs.Brush.Mute}"/>
+      </DataTrigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate>
+
+  <!-- 02 macOS: 36 px bar on the panel, plates at the left, seal and title centred on the whole bar. -->
+  <ControlTemplate x:Key="Vs.Chrome.Bar.Mac" TargetType="Control">
+    <Grid>
+      <Border x:Name="Bar" Height="36" Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1">
+        <Grid>
+          <StackPanel x:Name="Mid" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <ContentControl x:Name="Seal" Style="{StaticResource Vs.Chrome.Seal}" Width="16" Height="16" FontSize="9" Margin="0,0,8,0"
+                            Content="{Binding (vs:VsChrome.Mark), RelativeSource={RelativeSource AncestorType=Window}}"
+                            Visibility="{Binding (vs:VsChrome.Mark), RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Vs.Chrome.Visible}}"/>
+            <TextBlock x:Name="TitleText" Text="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}}" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="12" FontWeight="SemiBold"
+                       Foreground="{DynamicResource Vs.Brush.Ink}" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding (vs:VsChrome.Subtitle), RelativeSource={RelativeSource AncestorType=Window}}" Margin="8,0,0,0" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11"
+                       Foreground="{DynamicResource Vs.Brush.Mute}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                       Visibility="{Binding (vs:VsChrome.Subtitle), RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Vs.Chrome.Visible}}"/>
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="12,0,0,0">
+            <Control Template="{StaticResource Vs.Chrome.Keys.Mac}" VerticalAlignment="Center" Focusable="False" IsTabStop="False"/>
+            <ContentPresenter Margin="4,0,0,0" VerticalAlignment="Stretch" WindowChrome.IsHitTestVisibleInChrome="True"
+                              Content="{Binding (vs:VsChrome.TitleContent), RelativeSource={RelativeSource AncestorType=Window}}"
+                              Visibility="{Binding (vs:VsChrome.TitleContent), RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Vs.Chrome.Visible}}"/>
+          </StackPanel>
+          <ContentPresenter HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,8,0" WindowChrome.IsHitTestVisibleInChrome="True"
+                            Content="{Binding (vs:VsChrome.Tools), RelativeSource={RelativeSource AncestorType=Window}}"/>
+        </Grid>
+      </Border>
+      <Border x:Name="Rule" Height="2" Margin="-1,-1,-1,0" VerticalAlignment="Top" Background="{DynamicResource Vs.Brush.CarmineFill}"/>
+    </Grid>
+    <ControlTemplate.Triggers>
+      <DataTrigger Binding="{Binding IsActive, RelativeSource={RelativeSource AncestorType=Window}}" Value="False">
+        <Setter TargetName="Bar" Property="Background" Value="{DynamicResource Vs.Brush.Bg}"/>
+        <Setter TargetName="Rule" Property="Background" Value="{DynamicResource Vs.Brush.LineStrong}"/>
+        <Setter TargetName="TitleText" Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+        <Setter TargetName="Seal" Property="Background" Value="{DynamicResource Vs.Brush.LineStrong}"/>
+        <Setter TargetName="Seal" Property="Foreground" Value="{DynamicResource Vs.Brush.Panel}"/>
+        <Setter TargetName="Seal" Property="BorderBrush" Value="{DynamicResource Vs.Brush.Mute}"/>
+      </DataTrigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate>
+
+  <!-- 03 GNOME: 46 px header bar; back plate, centred title over subtitle, menu plate, key cluster. -->
+  <ControlTemplate x:Key="Vs.Chrome.Bar.Gnome" TargetType="Control">
+    <Grid>
+      <Grid.Resources>
+        <Style x:Key="Vs.Chrome.Key" TargetType="Button" BasedOn="{StaticResource Vs.CaptionKey.Gnome}"/>
+      </Grid.Resources>
+      <Border x:Name="Bar" Height="46" Padding="8,0,8,0" Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+          </Grid.ColumnDefinitions>
+          <Button Style="{StaticResource Vs.ChromePlate}" Margin="0,0,8,0" ToolTip="Back" AutomationProperties.Name="Back"
+                  Command="{Binding (vs:VsChrome.BackCommand), RelativeSource={RelativeSource AncestorType=Window}}"
+                  Visibility="{Binding (vs:VsChrome.ShowBack), RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Vs.Chrome.Visible}}">
+            <Path Style="{StaticResource Vs.Chrome.PlateGlyph}" Data="{StaticResource Vs.Chrome.Back}"/>
+          </Button>
+          <ContentPresenter Grid.Column="1" Margin="0,0,8,0" VerticalAlignment="Center" WindowChrome.IsHitTestVisibleInChrome="True"
+                            Content="{Binding (vs:VsChrome.TitleContent), RelativeSource={RelativeSource AncestorType=Window}}"
+                            Visibility="{Binding (vs:VsChrome.TitleContent), RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Vs.Chrome.Visible}}"/>
+          <StackPanel Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <TextBlock x:Name="TitleText" Text="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}}" HorizontalAlignment="Center" FontFamily="{DynamicResource Vs.Font.Heading}"
+                       FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource Vs.Brush.Ink}" TextTrimming="CharacterEllipsis"/>
+            <TextBlock Text="{Binding (vs:VsChrome.Subtitle), RelativeSource={RelativeSource AncestorType=Window}}" Margin="0,4,0,0" HorizontalAlignment="Center" FontFamily="{DynamicResource Vs.Font.Mono}"
+                       FontSize="11" Foreground="{DynamicResource Vs.Brush.Mute}" TextTrimming="CharacterEllipsis"
+                       Visibility="{Binding (vs:VsChrome.Subtitle), RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Vs.Chrome.Visible}}"/>
+          </StackPanel>
+          <Button Grid.Column="3" Style="{StaticResource Vs.ChromePlate}" Margin="8,0,0,0" ToolTip="Main menu" AutomationProperties.Name="Main menu"
+                  Command="{x:Static vs:VsChrome.MainMenuCommand}"
+                  Visibility="{Binding (vs:VsChrome.MainMenu), RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Vs.Chrome.Visible}}">
+            <Path Style="{StaticResource Vs.Chrome.PlateGlyph}" Data="{StaticResource Vs.Chrome.Menu}"/>
+          </Button>
+          <ContentPresenter Grid.Column="4" Margin="8,0,0,0" VerticalAlignment="Center" WindowChrome.IsHitTestVisibleInChrome="True"
+                            Content="{Binding (vs:VsChrome.Tools), RelativeSource={RelativeSource AncestorType=Window}}"
+                            Visibility="{Binding (vs:VsChrome.Tools), RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Vs.Chrome.Visible}}"/>
+          <Border Grid.Column="5" Margin="8,0,0,0" Height="32" VerticalAlignment="Center" Background="{DynamicResource Vs.Brush.Line}"
+                  BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" SnapsToDevicePixels="True">
+            <!-- each key keeps 1 px at its left; the first one's sits under the cluster's frame -->
+            <Control Template="{StaticResource Vs.Chrome.Keys}" Margin="-1,0,0,0" Focusable="False" IsTabStop="False"/>
+          </Border>
+        </Grid>
+      </Border>
+      <Border x:Name="Rule" Height="2" Margin="-1,-1,-1,0" VerticalAlignment="Top" Background="{DynamicResource Vs.Brush.CarmineFill}"/>
+    </Grid>
+    <ControlTemplate.Triggers>
+      <DataTrigger Binding="{Binding IsActive, RelativeSource={RelativeSource AncestorType=Window}}" Value="False">
+        <Setter TargetName="Bar" Property="Background" Value="{DynamicResource Vs.Brush.Bg}"/>
+        <Setter TargetName="Rule" Property="Background" Value="{DynamicResource Vs.Brush.LineStrong}"/>
+        <Setter TargetName="TitleText" Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+      </DataTrigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate>
+
+  <!-- 04 Vaporsoft Studio: 42 px ink bar in both themes with a carmine hairline under it (no top rule),
+       carmine seal, display title in capitals, plate id between corner marks, tabs, 28 px key cells. -->
+  <ControlTemplate x:Key="Vs.Chrome.Bar.Studio" TargetType="Control">
+    <Grid>
+      <Grid.Resources>
+        <Style x:Key="Vs.Chrome.Key" TargetType="Button" BasedOn="{StaticResource Vs.CaptionKey.Studio}"/>
+        <Style x:Key="Vs.Chrome.PinGlyph" TargetType="Path" BasedOn="{StaticResource Vs.Chrome.PinGlyph.Studio}"/>
+      </Grid.Resources>
+      <Border x:Name="Bar" Height="42" Background="{DynamicResource Vs.Brush.BrandInk}" BorderBrush="{DynamicResource Vs.Brush.CarmineFill}" BorderThickness="0,0,0,1">
+        <DockPanel LastChildFill="True">
+          <Control DockPanel.Dock="Right" Template="{StaticResource Vs.Chrome.Keys}" Margin="0,7,8,7" Focusable="False" IsTabStop="False"/>
+          <ContentPresenter DockPanel.Dock="Right" VerticalAlignment="Center" Margin="0,0,8,0" WindowChrome.IsHitTestVisibleInChrome="True"
+                            Content="{Binding (vs:VsChrome.Tools), RelativeSource={RelativeSource AncestorType=Window}}"/>
+          <StackPanel Orientation="Horizontal" Margin="14,0,0,0">
+            <ContentControl x:Name="Seal" Style="{StaticResource Vs.Chrome.Seal}" Margin="0,0,14,0" Background="{DynamicResource Vs.Brush.CarmineFill}"
+                            Foreground="{DynamicResource Vs.Brush.BrandPaper}" BorderBrush="{DynamicResource Vs.Brush.BrandPaper}"
+                            Content="{Binding (vs:VsChrome.Mark), RelativeSource={RelativeSource AncestorType=Window}}"
+                            Visibility="{Binding (vs:VsChrome.Mark), RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Vs.Chrome.Visible}}"/>
+            <TextBlock x:Name="TitleText" Text="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Vs.Chrome.Upper}}"
+                       FontFamily="{DynamicResource Vs.Font.Display}" FontSize="12" Foreground="{DynamicResource Vs.Brush.BrandPaper}" VerticalAlignment="Center"/>
+            <Grid Margin="14,0,0,0" VerticalAlignment="Center"
+                  Visibility="{Binding (vs:VsChrome.PlateId), RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Vs.Chrome.Visible}}">
+              <TextBlock Text="{Binding (vs:VsChrome.PlateId), RelativeSource={RelativeSource AncestorType=Window}}" Margin="7,5,7,5" FontFamily="{DynamicResource Vs.Font.Mono}"
+                         FontSize="10" FontWeight="Medium" Foreground="{StaticResource Vs.Chrome.Studio.Mute}"/>
+              <Path Width="5" Height="5" HorizontalAlignment="Left" VerticalAlignment="Top" Stretch="None" StrokeThickness="1" SnapsToDevicePixels="True"
+                    Stroke="{StaticResource Vs.Chrome.Studio.Dim}" Data="{StaticResource Vs.Chrome.CornerStart}"/>
+              <Path Width="5" Height="5" HorizontalAlignment="Right" VerticalAlignment="Bottom" Stretch="None" StrokeThickness="1" SnapsToDevicePixels="True"
+                    Stroke="{StaticResource Vs.Chrome.Studio.Dim}" Data="{StaticResource Vs.Chrome.CornerEnd}"/>
+            </Grid>
+            <ContentPresenter Margin="22,0,0,0" VerticalAlignment="Stretch" WindowChrome.IsHitTestVisibleInChrome="True"
+                              Content="{Binding (vs:VsChrome.Tabs), RelativeSource={RelativeSource AncestorType=Window}}"
+                              Visibility="{Binding (vs:VsChrome.Tabs), RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Vs.Chrome.Visible}}"/>
+            <ContentPresenter Margin="14,0,0,0" VerticalAlignment="Stretch" WindowChrome.IsHitTestVisibleInChrome="True"
+                              Content="{Binding (vs:VsChrome.TitleContent), RelativeSource={RelativeSource AncestorType=Window}}"
+                              Visibility="{Binding (vs:VsChrome.TitleContent), RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Vs.Chrome.Visible}}"/>
+          </StackPanel>
+        </DockPanel>
+      </Border>
+    </Grid>
+    <ControlTemplate.Triggers>
+      <DataTrigger Binding="{Binding IsActive, RelativeSource={RelativeSource AncestorType=Window}}" Value="False">
+        <Setter TargetName="Bar" Property="Background" Value="{StaticResource Vs.Chrome.Studio.Quiet}"/>
+        <Setter TargetName="Bar" Property="BorderBrush" Value="{StaticResource Vs.Chrome.Studio.Line}"/>
+        <Setter TargetName="TitleText" Property="Foreground" Value="{StaticResource Vs.Chrome.Studio.Mute}"/>
+        <Setter TargetName="Seal" Property="Background" Value="{StaticResource Vs.Chrome.Studio.Line}"/>
+      </DataTrigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate>
+
+  <!-- 05 Tool palette: 26 px bar on the well, a 1 px grey rule in every state, grip, mono title in capitals. -->
+  <ControlTemplate x:Key="Vs.Chrome.Bar.Tool" TargetType="Control">
+    <Grid>
+      <Grid.Resources>
+        <Style x:Key="Vs.Chrome.Key" TargetType="Button" BasedOn="{StaticResource Vs.CaptionKey.Tool}"/>
+      </Grid.Resources>
+      <Border x:Name="Bar" Height="26" Background="{DynamicResource Vs.Brush.Well}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1">
+        <DockPanel LastChildFill="True">
+          <Control DockPanel.Dock="Right" Template="{StaticResource Vs.Chrome.Keys}" Focusable="False" IsTabStop="False"/>
+          <ContentPresenter DockPanel.Dock="Right" VerticalAlignment="Center" Margin="0,0,4,0" WindowChrome.IsHitTestVisibleInChrome="True"
+                            Content="{Binding (vs:VsChrome.Tools), RelativeSource={RelativeSource AncestorType=Window}}"/>
+          <StackPanel Orientation="Horizontal" Margin="8,0,8,0">
+            <Path Width="5" Height="9" VerticalAlignment="Center" Fill="{DynamicResource Vs.Brush.Mute}" Data="{StaticResource Vs.Chrome.Dots}" SnapsToDevicePixels="True"/>
+            <TextBlock x:Name="TitleText" Text="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Vs.Chrome.Upper}}" Margin="8,0,0,0"
+                       FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Soft}" VerticalAlignment="Center"
+                       TextTrimming="CharacterEllipsis"/>
+            <ContentPresenter Margin="8,0,0,0" VerticalAlignment="Stretch" WindowChrome.IsHitTestVisibleInChrome="True"
+                              Content="{Binding (vs:VsChrome.TitleContent), RelativeSource={RelativeSource AncestorType=Window}}"
+                              Visibility="{Binding (vs:VsChrome.TitleContent), RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Vs.Chrome.Visible}}"/>
+          </StackPanel>
+        </DockPanel>
+      </Border>
+      <Border Height="1" Margin="-1,-1,-1,0" VerticalAlignment="Top" Background="{DynamicResource Vs.Brush.LineStrong}"/>
+    </Grid>
+    <ControlTemplate.Triggers>
+      <DataTrigger Binding="{Binding IsActive, RelativeSource={RelativeSource AncestorType=Window}}" Value="False">
+        <Setter TargetName="Bar" Property="Background" Value="{DynamicResource Vs.Brush.Bg}"/>
+      </DataTrigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate>
+
+  <!-- ===================== the frame ===================== -->
+  <!-- Closed on all sides; the bar comes from vs:VsChrome.BarTemplate. -->
+  <ControlTemplate x:Key="Vs.Window.Template" TargetType="Window">
+    <Border x:Name="Frame" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Control Focusable="False" IsTabStop="False" Template="{Binding (vs:VsChrome.BarTemplate), RelativeSource={RelativeSource TemplatedParent}}"/>
+        <AdornerDecorator x:Name="Body" Grid.Row="1">
+          <ContentPresenter/>
+        </AdornerDecorator>
+        <!-- ResizeMode="CanResizeWithGrip": a corner grip that resizes through the system. -->
+        <Border x:Name="Grip" Grid.Row="1" Width="16" Height="16" HorizontalAlignment="Right" VerticalAlignment="Bottom" Background="Transparent" Visibility="Collapsed"
+                WindowChrome.IsHitTestVisibleInChrome="True" WindowChrome.ResizeGripDirection="BottomRight">
+          <Path Width="12" Height="12" Margin="0,0,1,1" HorizontalAlignment="Right" VerticalAlignment="Bottom" Stretch="None" Stroke="{DynamicResource Vs.Brush.Mute}" StrokeThickness="1"
+                StrokeStartLineCap="Square" StrokeEndLineCap="Square" Data="{StaticResource Vs.Chrome.Grip}"/>
+        </Border>
+      </Grid>
+    </Border>
+    <ControlTemplate.Triggers>
+      <Trigger Property="ResizeMode" Value="CanResizeWithGrip">
+        <Setter TargetName="Grip" Property="Visibility" Value="Visible"/>
+      </Trigger>
+      <!-- A maximised WPF window reaches past the screen by its resize border: pad it back in. -->
+      <Trigger Property="WindowState" Value="Maximized">
+        <Setter TargetName="Frame" Property="BorderThickness" Value="0"/>
+        <Setter TargetName="Frame" Property="Padding" Value="{x:Static SystemParameters.WindowResizeBorderThickness}"/>
+        <Setter TargetName="Grip" Property="Visibility" Value="Collapsed"/>
+      </Trigger>
+      <Trigger Property="vs:VsChrome.IsFullScreen" Value="True">
+        <Setter TargetName="Frame" Property="Padding" Value="0"/>
+      </Trigger>
+      <Trigger Property="vs:VsChrome.IsCollapsed" Value="True">
+        <Setter TargetName="Body" Property="Visibility" Value="Collapsed"/>
+        <Setter TargetName="Grip" Property="Visibility" Value="Collapsed"/>
+      </Trigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate>
+
+  <!-- ===================== the window styles ===================== -->
+  <!-- 01 Windows (the default). -->
   <Style x:Key="Vs.Window" TargetType="Window">
     <Setter Property="vs:VsChrome.Enable" Value="True"/>
+    <Setter Property="vs:VsChrome.BarTemplate" Value="{StaticResource Vs.Chrome.Bar.Windows}"/>
     <Setter Property="Background" Value="{DynamicResource Vs.Brush.Panel}"/>
     <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
     <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Body}"/>
@@ -107,106 +777,116 @@
         <WindowChrome CaptionHeight="36" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
       </Setter.Value>
     </Setter>
+    <Setter Property="Template" Value="{StaticResource Vs.Window.Template}"/>
+  </Style>
+  <!-- 02 macOS. -->
+  <Style x:Key="Vs.Window.Mac" TargetType="Window" BasedOn="{StaticResource Vs.Window}">
+    <Setter Property="vs:VsChrome.BarTemplate" Value="{StaticResource Vs.Chrome.Bar.Mac}"/>
+  </Style>
+  <!-- 03 GNOME. -->
+  <Style x:Key="Vs.Window.Gnome" TargetType="Window" BasedOn="{StaticResource Vs.Window}">
+    <Setter Property="vs:VsChrome.BarTemplate" Value="{StaticResource Vs.Chrome.Bar.Gnome}"/>
+    <Setter Property="WindowChrome.WindowChrome">
+      <Setter.Value>
+        <WindowChrome CaptionHeight="46" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <!-- 04 Vaporsoft Studio: the pin key shows by default, as on the web. -->
+  <Style x:Key="Vs.Window.Studio" TargetType="Window" BasedOn="{StaticResource Vs.Window}">
+    <Setter Property="vs:VsChrome.BarTemplate" Value="{StaticResource Vs.Chrome.Bar.Studio}"/>
+    <Setter Property="vs:VsChrome.ShowPin" Value="True"/>
+    <Setter Property="WindowChrome.WindowChrome">
+      <Setter.Value>
+        <WindowChrome CaptionHeight="42" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <!-- 05 Tool palette: collapse and close only, no seal. -->
+  <Style x:Key="Vs.Window.Tool" TargetType="Window" BasedOn="{StaticResource Vs.Window}">
+    <Setter Property="vs:VsChrome.BarTemplate" Value="{StaticResource Vs.Chrome.Bar.Tool}"/>
+    <Setter Property="vs:VsChrome.ShowCollapse" Value="True"/>
+    <Setter Property="vs:VsChrome.ShowMinimise" Value="False"/>
+    <Setter Property="vs:VsChrome.ShowMaximise" Value="False"/>
+    <Setter Property="WindowChrome.WindowChrome">
+      <Setter.Value>
+        <WindowChrome CaptionHeight="26" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ===================== tabs for the bar ===================== -->
+  <!-- Square tabs for TitleContent (Windows and plain bars): RadioButtons in a horizontal StackPanel. The selected one joins the page with a carmine top. -->
+  <Style x:Key="Vs.ChromeTab" TargetType="RadioButton">
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Mute}"/>
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Line}"/>
+    <Setter Property="BorderThickness" Value="0,0,1,0"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Body}"/>
+    <Setter Property="FontSize" Value="12"/>
+    <Setter Property="Padding" Value="14,0,14,0"/>
+    <Setter Property="MaxWidth" Value="200"/>
+    <Setter Property="VerticalAlignment" Value="Stretch"/>
+    <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+    <Setter Property="FocusVisualStyle" Value="{StaticResource Vs.Chrome.Focus}"/>
     <Setter Property="Template">
       <Setter.Value>
-        <ControlTemplate TargetType="Window">
-          <Border x:Name="Frame" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1">
+        <ControlTemplate TargetType="RadioButton">
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
             <Grid>
-              <Grid.RowDefinitions>
-                <RowDefinition Height="36"/>
-                <RowDefinition Height="*"/>
-              </Grid.RowDefinitions>
-              <Border x:Name="Bar" Background="{DynamicResource Vs.Brush.Alt}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1">
-                <DockPanel LastChildFill="True">
-                  <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                    <Button x:Name="PinKey" Style="{StaticResource Vs.CaptionKey}" Command="{x:Static vs:VsChrome.PinCommand}" ToolTip="Keep on top" AutomationProperties.Name="Keep on top"
-                            Visibility="Collapsed">
-                      <Path Style="{StaticResource Vs.Chrome.Glyph}" Data="{StaticResource Vs.Chrome.Pin}"/>
-                    </Button>
-                    <Button x:Name="FullKey" Style="{StaticResource Vs.CaptionKey}" Command="{x:Static vs:VsChrome.FullScreenCommand}" ToolTip="Full screen · F11" AutomationProperties.Name="Full screen"
-                            Visibility="Collapsed">
-                      <Grid>
-                        <Path x:Name="FullGlyph" Style="{StaticResource Vs.Chrome.Glyph}" Data="{StaticResource Vs.Chrome.FullScreen}"/>
-                        <Path x:Name="ExitFullGlyph" Style="{StaticResource Vs.Chrome.Glyph}" Data="{StaticResource Vs.Chrome.ExitFullScreen}" Visibility="Collapsed"/>
-                      </Grid>
-                    </Button>
-                    <Button x:Name="MinKey" Style="{StaticResource Vs.CaptionKey}" Command="{x:Static vs:VsChrome.MinimiseCommand}" ToolTip="Minimise" AutomationProperties.Name="Minimise">
-                      <Path Style="{StaticResource Vs.Chrome.Glyph}" Data="{StaticResource Vs.Chrome.Minimise}"/>
-                    </Button>
-                    <Button x:Name="MaxKey" Style="{StaticResource Vs.CaptionKey}" Command="{x:Static vs:VsChrome.MaximiseCommand}" ToolTip="Maximise" AutomationProperties.Name="Maximise">
-                      <Grid>
-                        <Path x:Name="MaxGlyph" Style="{StaticResource Vs.Chrome.Glyph}" Data="{StaticResource Vs.Chrome.Maximise}"/>
-                        <Path x:Name="RestoreGlyph" Style="{StaticResource Vs.Chrome.Glyph}" Data="{StaticResource Vs.Chrome.Restore}" Visibility="Collapsed"/>
-                      </Grid>
-                    </Button>
-                    <Button Style="{StaticResource Vs.CaptionKey.Close}" Command="{x:Static vs:VsChrome.CloseCommand}" ToolTip="Close" AutomationProperties.Name="Close">
-                      <Path Style="{StaticResource Vs.Chrome.Glyph}" Data="{StaticResource Vs.Chrome.Close}"/>
-                    </Button>
-                  </StackPanel>
-                  <ContentPresenter DockPanel.Dock="Right" VerticalAlignment="Center" Margin="0,0,4,0" WindowChrome.IsHitTestVisibleInChrome="True"
-                                    Content="{Binding (vs:VsChrome.Tools), RelativeSource={RelativeSource TemplatedParent}}"/>
-                  <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,12,0">
-                    <Border x:Name="Seal" Width="20" Height="20" Margin="0,0,12,0" Background="{DynamicResource Vs.Brush.Ink}">
-                      <Grid>
-                        <TextBlock x:Name="SealText" Text="{Binding (vs:VsChrome.Mark), RelativeSource={RelativeSource TemplatedParent}}" FontFamily="{DynamicResource Vs.Font.Kanji}"
-                                   FontSize="11" FontWeight="Bold" Foreground="{DynamicResource Vs.Brush.Bg}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        <Border x:Name="SealDot" Width="3" Height="3" Margin="0,2,2,0" HorizontalAlignment="Right" VerticalAlignment="Top" Background="{DynamicResource Vs.Brush.Carmine}"/>
-                      </Grid>
-                    </Border>
-                    <TextBlock x:Name="TitleText" Text="{TemplateBinding Title}" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"/>
-                    <TextBlock Text="{Binding (vs:VsChrome.Subtitle), RelativeSource={RelativeSource TemplatedParent}}" Margin="12,0,0,0" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11"
-                               Foreground="{DynamicResource Vs.Brush.Mute}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
-                    <ContentPresenter Margin="12,0,0,0" VerticalAlignment="Stretch" WindowChrome.IsHitTestVisibleInChrome="True"
-                                      Content="{Binding (vs:VsChrome.TitleContent), RelativeSource={RelativeSource TemplatedParent}}"/>
-                  </StackPanel>
-                </DockPanel>
-              </Border>
-              <Border x:Name="Rule" Height="2" Margin="-1,-1,-1,0" VerticalAlignment="Top" Background="{DynamicResource Vs.Brush.CarmineFill}"/>
-              <AdornerDecorator Grid.Row="1">
-                <ContentPresenter/>
-              </AdornerDecorator>
+              <Border x:Name="Wash" Background="{DynamicResource Vs.Brush.Ink}" Opacity="0"/>
+              <Border x:Name="Top" Height="2" VerticalAlignment="Top" Background="{DynamicResource Vs.Brush.CarmineFill}" Visibility="Collapsed"/>
+              <ContentPresenter Margin="{TemplateBinding Padding}" VerticalAlignment="Center" RecognizesAccessKey="True"/>
             </Grid>
           </Border>
           <ControlTemplate.Triggers>
-            <!-- A maximised WPF window reaches past the screen by its resize border: pad it back in. -->
-            <Trigger Property="WindowState" Value="Maximized">
-              <Setter TargetName="Frame" Property="BorderThickness" Value="0"/>
-              <Setter TargetName="Frame" Property="Padding" Value="{x:Static SystemParameters.WindowResizeBorderThickness}"/>
-              <Setter TargetName="MaxGlyph" Property="Visibility" Value="Collapsed"/>
-              <Setter TargetName="RestoreGlyph" Property="Visibility" Value="Visible"/>
-              <Setter TargetName="MaxKey" Property="ToolTip" Value="Restore"/>
-              <Setter TargetName="MaxKey" Property="AutomationProperties.Name" Value="Restore"/>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Wash" Property="Opacity" Value="0.05"/>
+              <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
             </Trigger>
-            <Trigger Property="vs:VsChrome.IsFullScreen" Value="True">
-              <Setter TargetName="Frame" Property="Padding" Value="0"/>
-              <Setter TargetName="MaxKey" Property="Visibility" Value="Collapsed"/>
-              <Setter TargetName="FullGlyph" Property="Visibility" Value="Collapsed"/>
-              <Setter TargetName="ExitFullGlyph" Property="Visibility" Value="Visible"/>
-              <Setter TargetName="FullKey" Property="AutomationProperties.Name" Value="Exit full screen"/>
+            <Trigger Property="IsChecked" Value="True">
+              <Setter TargetName="Wash" Property="Opacity" Value="0"/>
+              <Setter TargetName="Top" Property="Visibility" Value="Visible"/>
+              <Setter Property="Background" Value="{DynamicResource Vs.Brush.Panel}"/>
+              <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
             </Trigger>
-            <Trigger Property="vs:VsChrome.ShowPin" Value="True">
-              <Setter TargetName="PinKey" Property="Visibility" Value="Visible"/>
+            <DataTrigger Binding="{Binding IsActive, RelativeSource={RelativeSource AncestorType=Window}}" Value="False">
+              <Setter TargetName="Top" Property="Background" Value="{DynamicResource Vs.Brush.LineStrong}"/>
+            </DataTrigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <!-- Studio tabs for vs:VsChrome.Tabs: mono capitals, a carmine underline on the selected one. Tag is the key hint (1, 2, 3). -->
+  <Style x:Key="Vs.ChromeTab.Studio" TargetType="RadioButton">
+    <Setter Property="Foreground" Value="{StaticResource Vs.Chrome.Studio.Mute}"/>
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Mono}"/>
+    <Setter Property="FontSize" Value="11"/>
+    <Setter Property="FontWeight" Value="Medium"/>
+    <Setter Property="Padding" Value="14,0,14,0"/>
+    <Setter Property="VerticalAlignment" Value="Stretch"/>
+    <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+    <Setter Property="FocusVisualStyle" Value="{StaticResource Vs.Chrome.Focus}"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="RadioButton">
+          <Grid Background="{TemplateBinding Background}">
+            <StackPanel Orientation="Horizontal" Margin="{TemplateBinding Padding}" VerticalAlignment="Center">
+              <TextBlock Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Chrome.Upper}}" VerticalAlignment="Center"/>
+              <TextBlock Text="{TemplateBinding Tag}" Margin="8,0,0,0" FontSize="9" Foreground="{StaticResource Vs.Chrome.Studio.Dim}" VerticalAlignment="Center"
+                         Visibility="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Chrome.Visible}}"/>
+            </StackPanel>
+            <Border x:Name="Under" Height="2" Margin="14,0,14,-1" VerticalAlignment="Bottom" Background="{DynamicResource Vs.Brush.CarmineFill}" Visibility="Collapsed"/>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.BrandPaper}"/>
             </Trigger>
-            <Trigger Property="vs:VsChrome.ShowFullScreen" Value="True">
-              <Setter TargetName="FullKey" Property="Visibility" Value="Visible"/>
-            </Trigger>
-            <Trigger Property="Topmost" Value="True">
-              <Setter TargetName="PinKey" Property="Foreground" Value="{DynamicResource Vs.Brush.Carmine}"/>
-            </Trigger>
-            <Trigger Property="vs:VsChrome.Mark" Value="">
-              <Setter TargetName="Seal" Property="Visibility" Value="Collapsed"/>
-            </Trigger>
-            <Trigger Property="ResizeMode" Value="NoResize">
-              <Setter TargetName="MaxKey" Property="Visibility" Value="Collapsed"/>
-            </Trigger>
-            <!-- Unfocused: the bar drops to the page ground, glyphs to mute, the rule to grey. -->
-            <Trigger Property="IsActive" Value="False">
-              <Setter TargetName="Bar" Property="Background" Value="{DynamicResource Vs.Brush.Bg}"/>
-              <Setter TargetName="Rule" Property="Background" Value="{DynamicResource Vs.Brush.LineStrong}"/>
-              <Setter TargetName="TitleText" Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
-              <Setter TargetName="Seal" Property="Background" Value="{DynamicResource Vs.Brush.LineStrong}"/>
-              <Setter TargetName="SealText" Property="Foreground" Value="{DynamicResource Vs.Brush.Panel}"/>
-              <Setter TargetName="SealDot" Property="Background" Value="{DynamicResource Vs.Brush.Mute}"/>
+            <Trigger Property="IsChecked" Value="True">
+              <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.BrandPaper}"/>
+              <Setter TargetName="Under" Property="Visibility" Value="Visible"/>
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>

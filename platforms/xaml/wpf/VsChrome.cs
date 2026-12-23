@@ -1,16 +1,24 @@
+using System;
+using System.Globalization;
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Data;
 using System.Windows.Input;
 
 namespace Vaporsoft
 {
     /// <summary>
-    /// Custom window chrome for WPF, used through the Vs.Window style in Vaporsoft.Chrome.xaml:
+    /// Custom window chrome for WPF, used through the window styles in Vaporsoft.Chrome.xaml:
     ///   &lt;Window Style="{StaticResource Vs.Window}" Title="Kata" vs:VsChrome.Subtitle="sensors"&gt;
-    /// The style sets a System.Windows.Shell.WindowChrome (36 px caption, 6 px resize border, no glass),
-    /// so moving, double-click maximise, snapping and edge resizing stay the system's own. The caption keys
-    /// run the commands below; <see cref="EnableProperty"/>, which the style sets, binds them on the window.
-    /// Attached properties fill the bar: Mark (the seal's kanji), Subtitle, TitleContent (a menu bar or
-    /// tabs after the title), Tools (keys before the caption keys), ShowPin and ShowFullScreen.
+    /// Five looks, as on the web and in Avalonia: Vs.Window (Windows), Vs.Window.Mac, Vs.Window.Gnome,
+    /// Vs.Window.Studio and Vs.Window.Tool. Each sets a System.Windows.Shell.WindowChrome (its own caption
+    /// height, 6 px resize border, no glass), so moving, double-click maximise, snapping and edge resizing
+    /// stay the system's own, and a <see cref="BarTemplateProperty"/> that draws its title bar.
+    /// The caption keys run the commands below; <see cref="EnableProperty"/>, which the styles set, binds them
+    /// on the window. Attached properties fill the bar: Mark (the seal's kanji), Subtitle, TitleContent
+    /// (a menu bar or tabs after the title), Tools (keys before the caption keys), Tabs and PlateId (Studio),
+    /// ShowBack, BackCommand and MainMenu (GNOME), and which caption keys show.
     /// </summary>
     public static class VsChrome
     {
@@ -19,12 +27,23 @@ namespace Vaporsoft
         public static readonly RoutedUICommand CloseCommand = new("Close", "Close", typeof(VsChrome));
         public static readonly RoutedUICommand PinCommand = new("Keep on top", "Pin", typeof(VsChrome));
         public static readonly RoutedUICommand FullScreenCommand = new("Full screen", "FullScreen", typeof(VsChrome), new InputGestureCollection { new KeyGesture(Key.F11) });
+        /// <summary>Folds the window to its title bar and back (tool palettes).</summary>
+        public static readonly RoutedUICommand CollapseCommand = new("Collapse", "Collapse", typeof(VsChrome));
+        /// <summary>Opens <see cref="MainMenuProperty"/> under the key that ran it (the GNOME menu plate).</summary>
+        public static readonly RoutedUICommand MainMenuCommand = new("Main menu", "MainMenu", typeof(VsChrome));
 
         public static readonly DependencyProperty EnableProperty = DependencyProperty.RegisterAttached(
             "Enable", typeof(bool), typeof(VsChrome), new PropertyMetadata(false, OnEnable));
         public static bool GetEnable(DependencyObject o) => (bool)o.GetValue(EnableProperty);
         public static void SetEnable(DependencyObject o, bool value) => o.SetValue(EnableProperty, value);
 
+        /// <summary>The title bar: a ControlTemplate for a Control. The window styles set it; set your own to draw another bar in the same frame.</summary>
+        public static readonly DependencyProperty BarTemplateProperty = DependencyProperty.RegisterAttached(
+            "BarTemplate", typeof(ControlTemplate), typeof(VsChrome), new FrameworkPropertyMetadata(null));
+        public static ControlTemplate? GetBarTemplate(DependencyObject o) => (ControlTemplate?)o.GetValue(BarTemplateProperty);
+        public static void SetBarTemplate(DependencyObject o, ControlTemplate? value) => o.SetValue(BarTemplateProperty, value);
+
+        /// <summary>The kanji in the app seal. Empty hides the seal.</summary>
         public static readonly DependencyProperty MarkProperty = DependencyProperty.RegisterAttached(
             "Mark", typeof(string), typeof(VsChrome), new FrameworkPropertyMetadata("仮"));
         public static string? GetMark(DependencyObject o) => (string?)o.GetValue(MarkProperty);
@@ -35,15 +54,44 @@ namespace Vaporsoft
         public static string? GetSubtitle(DependencyObject o) => (string?)o.GetValue(SubtitleProperty);
         public static void SetSubtitle(DependencyObject o, string? value) => o.SetValue(SubtitleProperty, value);
 
+        /// <summary>The plate id in the Studio bar (for example VS-AK-01), between corner marks.</summary>
+        public static readonly DependencyProperty PlateIdProperty = DependencyProperty.RegisterAttached(
+            "PlateId", typeof(string), typeof(VsChrome), new FrameworkPropertyMetadata(null));
+        public static string? GetPlateId(DependencyObject o) => (string?)o.GetValue(PlateIdProperty);
+        public static void SetPlateId(DependencyObject o, string? value) => o.SetValue(PlateIdProperty, value);
+
         public static readonly DependencyProperty TitleContentProperty = DependencyProperty.RegisterAttached(
             "TitleContent", typeof(object), typeof(VsChrome), new FrameworkPropertyMetadata(null));
         public static object? GetTitleContent(DependencyObject o) => o.GetValue(TitleContentProperty);
         public static void SetTitleContent(DependencyObject o, object? value) => o.SetValue(TitleContentProperty, value);
 
+        /// <summary>Tabs in the Studio bar, after the plate id: RadioButtons with Style="{StaticResource Vs.ChromeTab.Studio}".</summary>
+        public static readonly DependencyProperty TabsProperty = DependencyProperty.RegisterAttached(
+            "Tabs", typeof(object), typeof(VsChrome), new FrameworkPropertyMetadata(null));
+        public static object? GetTabs(DependencyObject o) => o.GetValue(TabsProperty);
+        public static void SetTabs(DependencyObject o, object? value) => o.SetValue(TabsProperty, value);
+
         public static readonly DependencyProperty ToolsProperty = DependencyProperty.RegisterAttached(
             "Tools", typeof(object), typeof(VsChrome), new FrameworkPropertyMetadata(null));
         public static object? GetTools(DependencyObject o) => o.GetValue(ToolsProperty);
         public static void SetTools(DependencyObject o, object? value) => o.SetValue(ToolsProperty, value);
+
+        /// <summary>The GNOME back plate at the left of the bar; it runs <see cref="BackCommandProperty"/>.</summary>
+        public static readonly DependencyProperty ShowBackProperty = DependencyProperty.RegisterAttached(
+            "ShowBack", typeof(bool), typeof(VsChrome), new FrameworkPropertyMetadata(false));
+        public static bool GetShowBack(DependencyObject o) => (bool)o.GetValue(ShowBackProperty);
+        public static void SetShowBack(DependencyObject o, bool value) => o.SetValue(ShowBackProperty, value);
+
+        public static readonly DependencyProperty BackCommandProperty = DependencyProperty.RegisterAttached(
+            "BackCommand", typeof(ICommand), typeof(VsChrome), new FrameworkPropertyMetadata(null));
+        public static ICommand? GetBackCommand(DependencyObject o) => (ICommand?)o.GetValue(BackCommandProperty);
+        public static void SetBackCommand(DependencyObject o, ICommand? value) => o.SetValue(BackCommandProperty, value);
+
+        /// <summary>The GNOME main menu: set it and the menu plate shows, opening this menu under itself.</summary>
+        public static readonly DependencyProperty MainMenuProperty = DependencyProperty.RegisterAttached(
+            "MainMenu", typeof(ContextMenu), typeof(VsChrome), new FrameworkPropertyMetadata(null));
+        public static ContextMenu? GetMainMenu(DependencyObject o) => (ContextMenu?)o.GetValue(MainMenuProperty);
+        public static void SetMainMenu(DependencyObject o, ContextMenu? value) => o.SetValue(MainMenuProperty, value);
 
         public static readonly DependencyProperty ShowPinProperty = DependencyProperty.RegisterAttached(
             "ShowPin", typeof(bool), typeof(VsChrome), new FrameworkPropertyMetadata(false));
@@ -55,15 +103,45 @@ namespace Vaporsoft
         public static bool GetShowFullScreen(DependencyObject o) => (bool)o.GetValue(ShowFullScreenProperty);
         public static void SetShowFullScreen(DependencyObject o, bool value) => o.SetValue(ShowFullScreenProperty, value);
 
-        /// <summary>Set by <see cref="FullScreenCommand"/>; the template shows the exit glyph and hides maximise.</summary>
+        public static readonly DependencyProperty ShowCollapseProperty = DependencyProperty.RegisterAttached(
+            "ShowCollapse", typeof(bool), typeof(VsChrome), new FrameworkPropertyMetadata(false));
+        public static bool GetShowCollapse(DependencyObject o) => (bool)o.GetValue(ShowCollapseProperty);
+        public static void SetShowCollapse(DependencyObject o, bool value) => o.SetValue(ShowCollapseProperty, value);
+
+        public static readonly DependencyProperty ShowMinimiseProperty = DependencyProperty.RegisterAttached(
+            "ShowMinimise", typeof(bool), typeof(VsChrome), new FrameworkPropertyMetadata(true));
+        public static bool GetShowMinimise(DependencyObject o) => (bool)o.GetValue(ShowMinimiseProperty);
+        public static void SetShowMinimise(DependencyObject o, bool value) => o.SetValue(ShowMinimiseProperty, value);
+
+        public static readonly DependencyProperty ShowMaximiseProperty = DependencyProperty.RegisterAttached(
+            "ShowMaximise", typeof(bool), typeof(VsChrome), new FrameworkPropertyMetadata(true));
+        public static bool GetShowMaximise(DependencyObject o) => (bool)o.GetValue(ShowMaximiseProperty);
+        public static void SetShowMaximise(DependencyObject o, bool value) => o.SetValue(ShowMaximiseProperty, value);
+
+        /// <summary>Set by <see cref="FullScreenCommand"/>; the bars show the exit glyph and hide maximise.</summary>
         public static readonly DependencyProperty IsFullScreenProperty = DependencyProperty.RegisterAttached(
             "IsFullScreen", typeof(bool), typeof(VsChrome), new FrameworkPropertyMetadata(false));
         public static bool GetIsFullScreen(DependencyObject o) => (bool)o.GetValue(IsFullScreenProperty);
         public static void SetIsFullScreen(DependencyObject o, bool value) => o.SetValue(IsFullScreenProperty, value);
 
+        /// <summary>Set by <see cref="CollapseCommand"/>; the frame hides the body and the key shows the expand glyph.</summary>
+        public static readonly DependencyProperty IsCollapsedProperty = DependencyProperty.RegisterAttached(
+            "IsCollapsed", typeof(bool), typeof(VsChrome), new FrameworkPropertyMetadata(false));
+        public static bool GetIsCollapsed(DependencyObject o) => (bool)o.GetValue(IsCollapsedProperty);
+        public static void SetIsCollapsed(DependencyObject o, bool value) => o.SetValue(IsCollapsedProperty, value);
+
+        /// <summary>Stroke of the caption glyphs, inherited from the key (the macOS keys draw them at 9 px with a 1.2 stroke, as the web does).</summary>
+        public static readonly DependencyProperty GlyphStrokeProperty = DependencyProperty.RegisterAttached(
+            "GlyphStroke", typeof(double), typeof(VsChrome), new FrameworkPropertyMetadata(1.0, FrameworkPropertyMetadataOptions.Inherits));
+        public static double GetGlyphStroke(DependencyObject o) => (double)o.GetValue(GlyphStrokeProperty);
+        public static void SetGlyphStroke(DependencyObject o, double value) => o.SetValue(GlyphStrokeProperty, value);
+
         private sealed record Before(WindowStyle Style, ResizeMode Resize, WindowState State);
         private static readonly DependencyProperty BeforeProperty = DependencyProperty.RegisterAttached(
             "Before", typeof(Before), typeof(VsChrome), new PropertyMetadata(null));
+        private sealed record Folded(double Height, double MinHeight, SizeToContent Size);
+        private static readonly DependencyProperty FoldedProperty = DependencyProperty.RegisterAttached(
+            "Folded", typeof(Folded), typeof(VsChrome), new PropertyMetadata(null));
 
         private static void OnEnable(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
@@ -71,10 +149,19 @@ namespace Vaporsoft
             w.CommandBindings.Add(new CommandBinding(MinimiseCommand, (_, _) => w.WindowState = WindowState.Minimized));
             w.CommandBindings.Add(new CommandBinding(MaximiseCommand,
                 (_, _) => w.WindowState = w.WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized,
-                (_, a) => a.CanExecute = !GetIsFullScreen(w) && w.ResizeMode is ResizeMode.CanResize or ResizeMode.CanResizeWithGrip));
+                (_, a) => a.CanExecute = !GetIsFullScreen(w) && !GetIsCollapsed(w) && w.ResizeMode is ResizeMode.CanResize or ResizeMode.CanResizeWithGrip));
             w.CommandBindings.Add(new CommandBinding(CloseCommand, (_, _) => w.Close()));
             w.CommandBindings.Add(new CommandBinding(PinCommand, (_, _) => w.Topmost = !w.Topmost));
-            w.CommandBindings.Add(new CommandBinding(FullScreenCommand, (_, _) => ToggleFullScreen(w), (_, a) => a.CanExecute = GetShowFullScreen(w)));
+            w.CommandBindings.Add(new CommandBinding(FullScreenCommand, (_, _) => ToggleFullScreen(w), (_, a) => a.CanExecute = GetShowFullScreen(w) && !GetIsCollapsed(w)));
+            w.CommandBindings.Add(new CommandBinding(CollapseCommand, (_, _) => ToggleCollapse(w),
+                (_, a) => a.CanExecute = w.WindowState == WindowState.Normal && !GetIsFullScreen(w)));
+            w.CommandBindings.Add(new CommandBinding(MainMenuCommand, (_, a) =>
+            {
+                if (GetMainMenu(w) is not { } menu) return;
+                menu.PlacementTarget = a.OriginalSource as UIElement ?? w;
+                menu.Placement = PlacementMode.Bottom;
+                menu.IsOpen = true;
+            }, (_, a) => a.CanExecute = GetMainMenu(w) != null));
         }
 
         /// <summary>Full screen: no frame, no resize, the whole monitor. Again to go back to how it was.</summary>
@@ -96,5 +183,43 @@ namespace Vaporsoft
             w.WindowState = WindowState.Maximized;
             SetIsFullScreen(w, true);
         }
+
+        /// <summary>Folds the window to its title bar (the body hides and the height follows the bar). Again to unfold to the old height.</summary>
+        public static void ToggleCollapse(Window w)
+        {
+            if (w.GetValue(FoldedProperty) is Folded f)
+            {
+                SetIsCollapsed(w, false);
+                w.SizeToContent = f.Size;
+                w.MinHeight = f.MinHeight;
+                if (f.Size is SizeToContent.Manual or SizeToContent.Width) w.Height = f.Height;
+                w.ClearValue(FoldedProperty);
+                return;
+            }
+            w.SetValue(FoldedProperty, new Folded(w.ActualHeight, w.MinHeight, w.SizeToContent));
+            SetIsCollapsed(w, true);
+            w.MinHeight = 0;
+            w.SizeToContent = w.SizeToContent is SizeToContent.Width or SizeToContent.WidthAndHeight ? SizeToContent.WidthAndHeight : SizeToContent.Height;
+        }
+    }
+
+    /// <summary>Visible for true, a non-empty string or any other value; collapsed for false, null and "". Key: Vs.Chrome.Visible.</summary>
+    public sealed class VsVisible : IValueConverter
+    {
+        public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture) => value switch
+        {
+            null => Visibility.Collapsed,
+            bool b => b ? Visibility.Visible : Visibility.Collapsed,
+            string s => s.Length > 0 ? Visibility.Visible : Visibility.Collapsed,
+            _ => Visibility.Visible,
+        };
+        public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) => throw new NotSupportedException();
+    }
+
+    /// <summary>Capitals, for the Studio and Tool titles and Studio tabs (the web's text-transform: uppercase). Key: Vs.Chrome.Upper.</summary>
+    public sealed class VsUpper : IValueConverter
+    {
+        public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture) => (value as string)?.ToUpper(culture) ?? value;
+        public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) => throw new NotSupportedException();
     }
 }
