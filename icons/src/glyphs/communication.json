@@ -1,0 +1,23 @@
+{
+  "mail": "<path d=\"M2 5h20v14h-20ZM3 6L12 13L21 6\"/>",
+  "chat": "<path d=\"M3 4L21 4L21 16L10 16L5 20L5 16L3 16Z\"/>",
+  "chat-dots": "<path d=\"M3 4L21 4L21 16L10 16L5 20L5 16L3 16Z\"/><path d=\"M7 9h2v2h-2Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M11 9h2v2h-2Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M15 9h2v2h-2Z\" fill=\"currentColor\" stroke=\"none\"/>",
+  "at": "<path d=\"M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M16 12v1.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-3.5 7.1\"/>",
+  "phone": "<path d=\"M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z\"/>",
+  "video-call": "<path d=\"M2 6h13v12h-13ZM15 10L22 6L22 18L15 14Z\"/>",
+  "mic": "<path d=\"M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0ZM5 11a7 7 0 0 0 14 0M12 18L12 21M8 21L16 21\"/>",
+  "mic-off": "<path d=\"M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0ZM5 11a7 7 0 0 0 14 0M12 18L12 21M8 21L16 21M3 3L21 21\"/>",
+  "megaphone": "<path d=\"M3 9L7 9L17 4L17 20L7 15L3 15ZM7 9L7 15M7 15L8.5 20.5L11.5 20.5L10.5 16.5M20 10L20 14\"/>",
+  "rss": "<path d=\"M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16\"/><path d=\"M3.75 17.75h2.5v2.5h-2.5Z\" fill=\"currentColor\" stroke=\"none\"/>",
+  "reply": "<path d=\"M9 6L3 12L9 18M3 12h11a6 6 0 0 1 6 6v2\"/>",
+  "forward": "<path d=\"M15 6L21 12L15 18M21 12H10a6 6 0 0 0-6 6v2\"/>",
+  "send-plane": "<path d=\"M3 4L21 12L3 20L6 12ZM6 12L13 12\"/>",
+  "inbox-in": "<path d=\"M8 6L5 6L3 13L3 20L21 20L21 13L19 6L16 6M3 13L8 13L9 16L15 16L16 13L21 13M12 3L12 11M8.5 7.5L12 11L15.5 7.5\"/>",
+  "mail-open": "<path d=\"M3 9.5L12 3.5L21 9.5V20H3ZM3 9.5L12 15L21 9.5\"/>",
+  "reply-all": "<path d=\"M9 6L3 12L9 18M14 6L8 12L14 18M8 12h8a5 5 0 0 1 5 5v3\"/>",
+  "chats": "<path d=\"M3 3H15V12H8L5 15V12H3ZM18.5 7H21V17H19V20L16 17H9V15.5\"/>",
+  "phone-hang-up": "<path d=\"M2 16.5V13A14 14 0 0 1 22 13V16.5H17.5L16 13.5A10 10 0 0 0 8 13.5L6.5 16.5Z\"/>",
+  "translate": "<path d=\"M2.5 5.5H11M6.75 3V5.5M4.5 9L10.5 19M10 9L3 19M13 21L17 9L21 21M14.3 17H19.7\"/>",
+  "voicemail": "<path d=\"M2.5 12a3.75 3.75 0 1 0 7.5 0a3.75 3.75 0 1 0 -7.5 0M14 12a3.75 3.75 0 1 0 7.5 0a3.75 3.75 0 1 0 -7.5 0M6.25 15.75H17.75\"/>",
+  "outbox": "<path d=\"M3 13L3 20L21 20L21 13M3 13L8 13L9 16L15 16L16 13L21 13M12 11L12 3M8.5 6.5L12 3L15.5 6.5\"/>"
+}

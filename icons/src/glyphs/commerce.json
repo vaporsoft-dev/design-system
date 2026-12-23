@@ -1,0 +1,21 @@
+{
+  "cart": "<path d=\"M2 4L5 4L7 15L19 15L21 7.5L5.5 7.5M7 18h3v3h-3ZM16 18h3v3h-3Z\"/>",
+  "bag": "<path d=\"M4 7h16v14h-16ZM9 10V6a3 3 0 0 1 6 0v4\"/>",
+  "card": "<path d=\"M2 5h20v14h-20ZM2 9.5L22 9.5M6 15L10 15\"/>",
+  "wallet": "<path d=\"M3 7h18v13h-18ZM3 7L16 3.5L16 7M15 11h6v5h-6Z\"/><path d=\"M16.5 12.5h2v2h-2Z\" fill=\"currentColor\" stroke=\"none\"/>",
+  "receipt": "<path d=\"M5 2L19 2L19 22L16.7 20.5L14.3 22L12 20.5L9.7 22L7.3 20.5L5 22ZM8 7L16 7M8 11L16 11M8 15L13 15\"/>",
+  "gift": "<path d=\"M3 8h18v4h-18ZM5 12h14v9h-14ZM12 8L12 21M12 8L9 4.5L7 6.5L9 8M12 8L15 4.5L17 6.5L15 8\"/>",
+  "percent": "<path d=\"M19 5L5 19M4.5 4.5h4v4h-4ZM15.5 15.5h4v4h-4Z\"/>",
+  "store": "<path d=\"M3 9L5 4L19 4L21 9M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 12.5L5 20L19 20L19 12.5M10 20L10 15L14 15L14 20\"/>",
+  "subscription": "<path d=\"M2 5h20v14h-20ZM2 9L22 9M16.5 11.9A3 3 0 1 1 12.4 13M13.32 16.42L12.4 13L8.99 13.92\"/>",
+  "yen": "<path d=\"M6 4L12 12L18 4M12 12L12 20M7.5 13L16.5 13M7.5 16.5L16.5 16.5\"/>",
+  "tip": "<path d=\"M3.5 14a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M8.5 12.5h3v3h-3ZM19 2.5L19 9.5M15.5 6L22.5 6\"/>",
+  "coins": "<path d=\"M3 14a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M7.5 12.5h3v3h-3ZM9.2 8.45A6 6 0 1 1 14.48 15.98\"/>",
+  "truck": "<path d=\"M2 4.5h12v8.75h-12ZM14 8H18.5L21.5 11V13.25H14M5 18.75a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M15.5 18.75a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\"/>",
+  "banknote": "<path d=\"M2 6h20v12h-20ZM9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\"/><path d=\"M4.5 8.5h2v2h-2Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M17.5 13.5h2v2h-2Z\" fill=\"currentColor\" stroke=\"none\"/>",
+  "bank": "<path d=\"M3 9.5V8L12 3L21 8V9.5ZM5 13V17.5M9.5 13V17.5M14.5 13V17.5M19 13V17.5M3 21H21\"/>",
+  "ticket": "<path d=\"M3 6H21V10H19V14H21V18H3V14H5V10H3ZM9 6V8M9 11V13M9 16V18\"/>",
+  "dollar": "<path d=\"M17 6.5H7V12H17V17.5H7M12 3.5V20.5\"/>",
+  "euro": "<path d=\"M18 5H8V19H18M4.5 10H13M4.5 14H13\"/>",
+  "pound": "<path d=\"M17 6.5V4H10V20M6.5 12.5H14M5.5 20H18.5\"/>"
+}
