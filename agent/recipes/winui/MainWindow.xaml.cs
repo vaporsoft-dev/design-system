@@ -14,7 +14,7 @@ public sealed class Page(string group, string title, string icon, Func<UIElement
 
 public sealed partial class MainWindow : AppWindow
 {
-    public IReadOnlyList<Page> Pages { get; } =
+    public Page[] Pages { get; } =
     [
         new("System", "Dashboard", "gauge", () => new DashboardPage()),
         new("System", "Devices", "server", () => new ListDetailsPage()),

@@ -6,10 +6,10 @@ namespace Sample;
 /// <summary>What the page shows and changes. Save it where your app keeps its data.</summary>
 public sealed class Settings
 {
-    public IReadOnlyList<string> Languages { get; } = ["English", "Nederlands", "日本語"];
+    public string[] Languages { get; } = ["English", "Nederlands", "日本語"];
     public string Language { get; set; } = "English";
     public bool AutoStart { get; set; } = true;
-    public IReadOnlyList<int> Intervals { get; } = [1, 2, 5, 10, 30, 60];
+    public int[] Intervals { get; } = [1, 2, 5, 10, 30, 60];
     public int Interval { get; set; } = 2;
     public int Unit { get; set; }
     public bool Warn { get; set; } = true;

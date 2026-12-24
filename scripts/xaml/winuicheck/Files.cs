@@ -39,13 +39,13 @@ public partial class App
         drop.Added += (_, e) => added.AddRange(e.Files);
         await Open(drop, 640, 620);
         await Shoot((UIElement)drop.Parent, "FileDrop-empty");
-        drop.Add([at("scan 10.png"), at("notes.pdf"), at("scan 9.png"), at("setup.exe")]);
+        drop.Add(new[] { at("scan 10.png"), at("notes.pdf"), at("scan 9.png"), at("setup.exe") });
         var refused = string.Join("; ", drop.Files.Where(f => f.IsFailed).Select(f => f.Note));
         Expect(refused == "Larger than 2 MB; That file type is not allowed", $"the drop area refuses with \"{refused}\"");
         // What sends a file is seldom on the thread of the window.
         await Task.Run(() => { added[0].Progress = .54; added[1].Fail("The server did not answer"); });
         await Settle();
-        Expect(All<ProgressBar>(drop).Where(Seen).Select(b => b.Value).SequenceEqual([.54]), "a file on its way does not show how far it is");
+        Expect(All<ProgressBar>(drop).Where(Seen).Select(b => b.Value).SequenceEqual(new[] { .54 }), "a file on its way does not show how far it is");
         Expect(TextsOf(drop).Contains("The server did not answer"), "a failed file does not say why");
         await Shoot((UIElement)drop.Parent, "FileDrop");
         var retry = All<Button>(drop).Where(b => b.Name == "Retry" && Seen(b)).ToArray();
@@ -64,10 +64,10 @@ public partial class App
         await Shoot((UIElement)drop.Parent, "FileDrop-disabled");
 
         var one = new FileDrop { Multiple = false };
-        one.Add([at("notes.pdf")]);
-        one.Add([at("setup.exe"), at("notes.pdf")]);
+        one.Add(new[] { at("notes.pdf") });
+        one.Add(new[] { at("setup.exe"), at("notes.pdf") });
         Expect(one.Files is [{ Name: "setup.exe" }], "with one file the new one does not replace the last");
-        one.Add([at("Drafts")]);
+        one.Add(new[] { at("Drafts") });
         Expect(one.Files is [{ Note: "A folder can’t be added" }], "a folder is added as a file");
     }
 
@@ -95,7 +95,7 @@ public partial class App
         await Shoot((UIElement)picker.Parent, "FilePicker");
         Expect(picker.FileName == "\"scan 9.png\" \"scan 10.png\"", $"two selected files are named {picker.FileName}");
         Press(Key("Accept"));
-        Expect(paths.SequenceEqual([at("scan 9.png"), at("scan 10.png")]), $"Open answers {string.Join(", ", paths)}");
+        Expect(paths.SequenceEqual(new[] { at("scan 9.png"), at("scan 10.png") }), $"Open answers {string.Join(", ", paths)}");
 
         Part<TextBox>(picker, "PART_Name").Text = "nothing.png";
         await Settle();
@@ -155,7 +155,7 @@ public partial class App
         list = Part<ListView>(folders, "PART_List");
         Expect(await Until(() => string.Join(", ", list.Items) == "Drafts"), "a picker for folders shows more than folders");
         Press(Part<Button>(folders, "Accept"));
-        Expect(paths.SequenceEqual([folder]), "Choose does not take the open folder");
+        Expect(paths.SequenceEqual(new[] { folder }), "Choose does not take the open folder");
     }
 
     [System.Runtime.InteropServices.DllImport("user32.dll")]
@@ -182,7 +182,7 @@ public partial class App
         picker.FileName = "new";
         await Settle();
         Press(accept);
-        Expect((await answer).SequenceEqual([at("new.pdf")]), $"Save answers {string.Join(", ", await answer)}");
+        Expect((await answer).SequenceEqual(new[] { at("new.pdf") }), $"Save answers {string.Join(", ", await answer)}");
 
         await Settle();
         Expect(IsWindowEnabled(owner), "the owner takes no input after the answer");
