@@ -70,7 +70,7 @@ jobs:
       - uses: actions/cache@v5
         with:
           path: ~/.nuget/packages
-          key: nuget-${{ runner.os }}-${{ hashFiles('platforms/xaml/**/*.csproj', 'platforms/xaml/Directory.Build.props', 'scripts/xaml/winuicheck/*.csproj') }}
+          key: nuget-${{ runner.os }}-${{ hashFiles('platforms/xaml/**/*.csproj', 'platforms/xaml/Directory.Build.props') }}
           restore-keys: nuget-${{ runner.os }}-
       # The same check for the Avalonia snippets, rendered headless with the
       # package's own fonts, then how its controls behave.
@@ -82,10 +82,6 @@ jobs:
         env:
           AVALONIA_TELEMETRY_OPTOUT: 1
         run: npm run check:xaml
-      # WinUI 3 XAML needs Windows to compile or render (npm run check reads it);
-      # its C# (VsTitleBar, VsChromeButton, VsChrome) compiles here against the Windows App SDK.
-      - name: Compile the WinUI chrome
-        run: dotnet build scripts/xaml/winuicheck -nologo -v q
       # Same rule as the web package: a push packs into a temp folder that is
       # thrown away, a release run packs into dist/ and keeps it.
       - name: Pack the XAML packages
@@ -118,8 +114,8 @@ jobs:
           path: dist/
           if-no-files-found: error
 
-  # WPF only runs on Windows: opens every snippet with the package's own
-  # dictionaries, so one that does not load can't be released.
+  # WPF and WinUI 3 only run on Windows: opens every snippet, control and
+  # recipe, so one that does not load can't be released.
   wpf:
     runs-on: windows-latest
     steps:
@@ -127,7 +123,24 @@ jobs:
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 10.0.x
-      - run: dotnet run --project scripts/xaml/wpfcheck -- .
+      - uses: actions/cache@v5
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('platforms/xaml/**/*.csproj', 'scripts/xaml/winuicheck/*.csproj') }}
+          restore-keys: nuget-${{ runner.os }}-
+      - name: Run the WPF controls and snippets
+        run: dotnet run --project scripts/xaml/wpfcheck -- .
+      - name: Build the WPF recipes with the packed package
+        shell: bash
+        run: |
+          out=$(cygpath -m "$RUNNER_TEMP")
+          dotnet pack platforms/xaml/wpf -c Release -o "$out/nupkg" -nologo
+          cp -r agent/recipes/wpf "$out/recipe"
+          dotnet build "$out/recipe" -c Release -nologo -warnaserror "-p:RestoreAdditionalProjectSources=$out/nupkg"
+      - name: Run the WinUI controls and the sample app
+        run: node scripts/xaml/winuicheck/run.mjs
+      - name: Build the WinUI recipes
+        run: dotnet build agent/recipes/winui -nologo -warnaserror
 
   pages:
     needs: [build, wpf]
