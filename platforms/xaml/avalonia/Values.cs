@@ -115,7 +115,7 @@ public partial class RangeSlider
         else SetCurrentValue(EndProperty, Math.Max(value, Math.Min(Start, End)));
     }
 
-    double ValueAt(PointerEventArgs e) => _rail is { Bounds.Width: > 0 } ? Minimum + (Maximum - Minimum) * Math.Clamp(e.GetPosition(_rail).X / _rail.Bounds.Width, 0, 1) : Minimum;
+    double ValueAt(PointerEventArgs e) => _rail is { Bounds.Width: > 0 } ? RangeSums.At(e.GetPosition(_rail).X / _rail.Bounds.Width, Minimum, Maximum) : Minimum;
 
     /// <inheritdoc/>
     protected override void OnPointerPressed(PointerPressedEventArgs e)

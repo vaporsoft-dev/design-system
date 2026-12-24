@@ -1,4 +1,4 @@
-<Border xmlns:vs="urn:vaporsoft" Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="1" Width="300" HorizontalAlignment="Left">
+<Border xmlns:vs="urn:vaporsoft" Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="1">
   <StackPanel TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
     <Border Padding="12">
       <StackPanel>

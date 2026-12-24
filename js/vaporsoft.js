@@ -152,7 +152,7 @@
     }
     // Options in lists, comboboxes and the command palette.
     if ((el = closest(t, '[role=option],.opt,.cb7-i,.cp7-i'))) {
-      if (disabled(el)) return;
+      if (disabled(el) || el.matches('.gal > .gal-t')) return; // Gallery handles its own selection mode.
       var list = closest(el, '[role=listbox],.lb,.cb7,.cp7,.dd') || el.parentElement;
       list.querySelectorAll('[role=option],.opt,.cb7-i,.cp7-i').forEach(function (o) {
         var on = o === el; o.classList.toggle('on', on); o.classList.toggle('hi', on);
@@ -312,6 +312,7 @@
   doc.addEventListener('keydown', function (e) {
     if (e.key !== ' ' && e.key !== 'Enter') return;
     var el = e.target;
+    if (el.matches && el.matches('.gal > .gal-t')) return; // The gallery owns Space and Enter.
     if (!el.matches || el.matches('button,a,input,textarea,select,[contenteditable]')) return;
     if (!el.matches('[role=checkbox],[role=radio],[role=switch],[role=button],[role=tab],[role=option],.acc-s')) return;
     e.preventDefault(); el.click();
@@ -1081,13 +1082,17 @@
   function rangeOf(el) { var t = el.querySelectorAll('.th'), n = function (a, d) { var v = t[0].getAttribute(a); return v == null ? d : +v; }; return { ends: t, min: n('aria-valuemin', 0), max: n('aria-valuemax', 100), start: +t[0].getAttribute('aria-valuenow'), end: +t[1].getAttribute('aria-valuenow') }; }
   function rangeSet(el, start, end) {
     var r = rangeOf(el), pc = function (v) { return r.max > r.min ? Math.max(0, Math.min(100, (v - r.min) / (r.max - r.min) * 100)) : 0; };
+    if (!Number.isFinite(start) || !Number.isFinite(end)) return;
+    var low = Math.min(start, end), high = Math.max(start, end);
+    start = Math.max(r.min, Math.min(r.max, low));
+    end = Math.max(r.min, Math.min(r.max, high));
     r.ends[0].setAttribute('aria-valuenow', start); r.ends[1].setAttribute('aria-valuenow', end);
     el.style.setProperty('--from', pc(start) + '%'); el.style.setProperty('--v', pc(end) - pc(start) + '%');
     if (start !== r.start || end !== r.end) tell(el, 'vs:range', { start: start, end: end });
   }
   function rangePut(el, i, v) {
     var r = rangeOf(el), step = +el.getAttribute('data-step') || 0;
-    if (step) v = +(r.min + Math.round((v - r.min) / step) * step).toFixed(10);
+    if (step > 0 && Number.isFinite(step) && v > r.min && v < r.max) v = +(r.min + Math.round((v - r.min) / step) * step).toFixed(10);
     v = Math.max(r.min, Math.min(r.max, v));
     if (i) rangeSet(el, r.start, Math.max(v, r.start)); else rangeSet(el, Math.min(v, r.end), r.end);
   }
@@ -1095,7 +1100,7 @@
     var el = closest(e.target, '.rng'), take = null; if (!el || disabled(el)) return;
     var from = rangeOf(el);
     follow(el, e, function (x) {
-      var v = from.min + (from.max - from.min) * x, a = Math.abs(v - from.start), b = Math.abs(v - from.end);
+      var v = x === 1 ? from.max : from.min + (from.max - from.min) * x, a = Math.abs(v - from.start), b = Math.abs(v - from.end);
       // The nearer end; when both are at one place the way it goes decides.
       if (take === null) take = a < b ? 0 : a > b ? 1 : v < from.start ? 0 : v > from.end ? 1 : from.start < from.end ? 0 : null;
       if (take === null) return;
@@ -1113,26 +1118,43 @@
 
   // ---- SizeField ----------------------------------------------------------------
   // .szf: the ratio is the one from before the typing, so rounding never adds up.
-  function sizeOf(el) { var f = el.querySelectorAll('input'); return { w: f[0], h: f[1], link: el.querySelector('button').getAttribute('aria-pressed') === 'true', max: +f[0].max || 16384 }; }
-  function sizeKeep(el) { var s = sizeOf(el); if (+s.w.value > 0 && +s.h.value > 0) el.__ratio = s.h.value / s.w.value; }
+  function sizeOf(el) {
+    var f = el.querySelectorAll('input');
+    return { w: f[0], h: f[1], link: el.querySelector('button').getAttribute('aria-pressed') === 'true' };
+  }
+  // Match the desktop controls' nearest-even rounding at exactly half a pixel.
+  function sizeRound(n) { var low = Math.floor(n); return n - low === 0.5 && low % 2 === 0 ? low : Math.round(n); }
+  function sizeLimit(field) { var n = Math.floor(+field.max); return n >= 1 && Number.isFinite(n) ? n : 16384; }
+  function sizeKeep(el) {
+    var s = sizeOf(el);
+    if (+s.w.value > 0 && +s.h.value > 0) {
+      el.__ratio = s.h.value / s.w.value;
+      s.w.__sizeLast = s.w.value; s.h.__sizeLast = s.h.value;
+    }
+  }
   each('szf', sizeKeep);
   doc.addEventListener('input', function (e) {
     var el = closest(e.target, '.szf'); if (!el) return;
-    var s = sizeOf(el), wide = e.target === s.w, side = Math.round(+e.target.value), ratio = wide ? el.__ratio : 1 / el.__ratio; if (!(side >= 1)) return;
-    if (side > s.max) side = s.max;
+    var s = sizeOf(el), field = e.target, wide = field === s.w, other = wide ? s.h : s.w;
+    if (!wide && field !== s.h) return;
+    var side = sizeRound(field.valueAsNumber); if (!Number.isFinite(side) || side < 1) return;
+    side = Math.min(side, sizeLimit(field));
     if (s.link) {
-      if (side * ratio > s.max) side = Math.max(1, Math.round(s.max / ratio));
-      (wide ? s.h : s.w).value = Math.max(1, Math.min(s.max, Math.round(side * ratio)));
+      var ratio = el.__ratio || 1, limit = sizeLimit(other);
+      if (!wide) ratio = 1 / ratio;
+      if (side * ratio > limit) side = Math.max(1, sizeRound(limit / ratio));
+      other.value = Math.max(1, Math.min(limit, sizeRound(side * ratio)));
+      other.__sizeLast = other.value;
     }
-    if (+e.target.value !== side) e.target.value = side;
+    if (+field.value !== side) field.value = side;
+    field.__sizeLast = field.value;
     if (!s.link) sizeKeep(el);
     tell(el, 'vs:size', { width: +s.w.value, height: +s.h.value });
   });
   doc.addEventListener('click', function (e) { var el = closest(e.target, '.szf'); if (el && closest(e.target, 'button')) sizeKeep(el); });
-  // A field that was left empty shows the last size again.
+  // The rounded opposite side cannot always reconstruct the last accepted edit.
   doc.addEventListener('focusout', function (e) {
-    var el = closest(e.target, '.szf'), s = el && sizeOf(el); if (!s || e.target.value >= 1) return;
-    e.target.value = Math.max(1, Math.round(e.target === s.w ? s.h.value / el.__ratio : s.w.value * el.__ratio));
+    var f = e.target; if (closest(f, '.szf input') && !(f.valueAsNumber >= 1)) f.value = f.__sizeLast || 1;
   });
   window.vsSize = { refresh: sizeKeep };
 
@@ -1330,26 +1352,59 @@
   });
 
   // ---- Gallery ------------------------------------------------------------------
-  // .gal: one tile is chosen, and the arrow keys go by the columns that are there now.
-  function galTiles(el) { return Array.prototype.slice.call(el.querySelectorAll('.gal-t')); }
-  function galSelect(el, tile) {
-    galTiles(el).forEach(function (t) { t.setAttribute('aria-selected', t === tile); t.tabIndex = t === tile ? 0 : -1; });
-    tile.focus(); tell(el, 'vs:select', { item: tile });
-  }
+  // Galleries select one item by default. A multiselect listbox moves focus without
+  // discarding other choices; its host owns item identities and the export plan.
   each('gal', function (el) {
-    var tiles = galTiles(el), at = el.querySelector('[aria-selected=true]') || tiles[0];
-    tiles.forEach(function (t) { t.tabIndex = t === at ? 0 : -1; });
-    el.addEventListener('click', function (e) { var t = closest(e.target, '.gal-t'); if (t) galSelect(el, t); });
-    el.addEventListener('dblclick', function (e) { var t = closest(e.target, '.gal-t'); if (t) tell(el, 'vs:open', { item: t }); });
+    var tiles = function () { return Array.from(el.children).filter(function (t) { return t.classList.contains('gal-t'); }); };
+    var available = function (t) { return !t.hidden && !t.hasAttribute('disabled') && t.getAttribute('aria-disabled') !== 'true'; };
+    var multiple = function () { return el.getAttribute('aria-multiselectable') === 'true'; };
+    function tabStop(all, at) {
+      var visible = all.filter(available);
+      if (!at || !visible.includes(at)) at = visible.find(function (t) { return t.tabIndex === 0; }) ||
+        visible.find(function (t) { return t.getAttribute('aria-selected') === 'true'; }) || visible[0];
+      all.forEach(function (t) { var stop = t === at ? 0 : -1; if (t.tabIndex !== stop) t.tabIndex = stop; });
+    }
+    function move(tile, choose) {
+      var all = tiles();
+      if (!all.includes(tile) || !available(tile)) return;
+      tabStop(all, tile);
+      if (choose) {
+        if (multiple()) tile.setAttribute('aria-selected', tile.getAttribute('aria-selected') !== 'true');
+        else all.forEach(function (t) { t.setAttribute('aria-selected', t === tile); });
+      }
+      tile.focus();
+      if (choose) tell(el, 'vs:select', { item: tile });
+    }
+    tabStop(tiles());
+    new MutationObserver(function () { tabStop(tiles()); }).observe(el, {
+      childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'aria-disabled', 'disabled']
+    });
+    el.addEventListener('click', function (e) { var t = closest(e.target, '.gal-t'); if (t) move(t, true); });
+    el.addEventListener('dblclick', function (e) { var t = closest(e.target, '.gal-t'); if (t && t.parentElement === el && available(t)) tell(el, 'vs:open', { item: t }); });
     el.addEventListener('keydown', function (e) {
-      var t = closest(e.target, '.gal-t'), all = galTiles(el), i = all.indexOf(t), wide = 1, last = all.length - 1; if (!t || t !== e.target || e.ctrlKey || e.metaKey || e.altKey) return;
+      var t = closest(e.target, '.gal-t');
+      if (!t || t !== e.target || t.parentElement !== el || !available(t) || e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.key === 'Enter') { e.preventDefault(); tell(el, 'vs:open', { item: t }); return; }
-      while (wide <= last && all[wide].offsetTop === all[0].offsetTop) wide++;
-      // Down from the line before the last goes to its last tile where none is below this one.
-      var down = i + wide <= last ? i + wide : Math.floor(i / wide) < Math.floor(last / wide) ? last : i;
-      var to = { ArrowLeft: i - 1, ArrowRight: i + 1, ArrowUp: i - wide, ArrowDown: down, Home: 0, End: last, ' ': i }[e.key];
-      if (to === undefined) return;
-      e.preventDefault(); if (all[to]) galSelect(el, all[to]);
+      if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End', ' '].includes(e.key)) return;
+      e.preventDefault();
+      var grid = tiles().filter(function (item) { return !item.hidden; }), target;
+      if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+        // Disabled tiles occupy a column; filtered tiles do not. Choose the nearest
+        // available column on the next available row, including a short last row.
+        var wide = 1, i = grid.indexOf(t), step = e.key === 'ArrowUp' ? -1 : 1;
+        while (wide < grid.length && grid[wide].offsetTop === grid[0].offsetTop) wide++;
+        for (var row = Math.floor(i / wide) + step; !target && row >= 0 && row * wide < grid.length; row += step) {
+          var best = Infinity;
+          grid.slice(row * wide, (row + 1) * wide).forEach(function (item, col) {
+            var distance = Math.abs(col - i % wide);
+            if (available(item) && distance < best) { target = item; best = distance; }
+          });
+        }
+      } else {
+        var all = grid.filter(available), at = all.indexOf(t);
+        target = all[{ ArrowLeft: at - 1, ArrowRight: at + 1, Home: 0, End: all.length - 1, ' ': at }[e.key]];
+      }
+      if (target) move(target, e.key === ' ' || !multiple());
     });
   });
 

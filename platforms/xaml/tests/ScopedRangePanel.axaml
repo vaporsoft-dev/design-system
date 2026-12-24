@@ -1,0 +1,14 @@
+<StackPanel xmlns="https://github.com/avaloniaui" xmlns:vs="urn:vaporsoft">
+  <StackPanel.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://Vaporsoft.DesignSystem.Avalonia/Vaporsoft.Theme.axaml"/>
+        <ResourceInclude Source="avares://Vaporsoft.DesignSystem.Avalonia/Vaporsoft.Tokens.axaml"/>
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </StackPanel.Resources>
+  <StackPanel.Styles>
+    <StyleInclude Source="avares://Vaporsoft.DesignSystem.Avalonia/Vaporsoft.Kit.axaml"/>
+  </StackPanel.Styles>
+  <vs:RangeSlider Width="220" Minimum="0" Maximum="100" Start="20" End="80" Step="1"/>
+</StackPanel>
