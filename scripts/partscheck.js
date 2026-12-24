@@ -329,4 +329,34 @@ window.partsCheck = {};
     is('a line does what the key does', [lock.getAttribute('aria-pressed'), more.firstElementChild.getAttribute('aria-expanded')], ['true', 'false']);
     frame.style.width = '1200px'; await wait(); is('and back with more room', [seen('.vc-path'), seen('.vc-more')], [true, false]);
   };
+
+  // Every chrome with every part, as a person sets them in the window explorer of Storybook.
+  parts.WindowExplorer = async (page, is) => {
+    document.head.insertAdjacentHTML('beforeend', '<link rel="stylesheet" href="/stories/window-explorer.css">');
+    const [{ mountExplorer }, { CHROMES, STATES }, { PARTS }, glyphs] = await Promise.all([import('/stories/window-explorer.js'), import('/scripts/windows/chromes.js'), import('/scripts/windows/parts.js'), fetch('/scripts/windows/glyphs.json').then((r) => r.json())]);
+    mountExplorer(page, glyphs);
+    const press = async (name) => { [...page.querySelectorAll('.vwx button')].find((b) => b.textContent === String(name)).click(); await new Promise((r) => setTimeout(r, 60)); };
+    const box = (name) => [...page.querySelectorAll('.vwx-check')].find((l) => l.textContent === name).firstElementChild, stage = page.querySelector('.vwx-stage'), code = page.querySelector('.vwx-code pre');
+    const seen = (el) => !!el && el.offsetWidth > 0, bars = () => [...stage.querySelectorAll('.vw > .vc:not(.vc--spine)')];
+    is('it offers every chrome', page.querySelectorAll('.vwx-seg')[0].children.length, Object.keys(CHROMES).length + 1);
+    await press('All');
+    for (const part of Object.values(PARTS)) is(`${part.name} is on`, box(part.name).checked, true);
+    for (const { name } of Object.values(CHROMES)) {
+      await press(name);
+      is(`${name} writes its code`, code.textContent.includes('<div class="vw'), true);
+      for (const width of [1400, 640, 360]) {
+        await press(width);
+        for (const bar of bars()) {
+          is(`${name} fits in ${width}`, bar.scrollWidth <= bar.clientWidth + 1, true);
+          is(`${name} can be closed at ${width}`, seen(bar.querySelector('[data-act=close]')), true);
+        }
+        const more = seen(stage.querySelector('.vc-more'));
+        for (const part of Object.values(PARTS)) if (!more) is(`${name} shows ${part.name} at ${width}`, seen(stage.querySelector(part.mark)), true);
+      }
+    }
+    await press('None'); await press(960);
+    for (const [cls, [title]] of Object.entries(STATES)) { box(title).click(); is(`${title} shows`, !!stage.querySelector(`.vw.${cls}`) || cls === 'no-side', true); box(title).click(); }
+    await press('Compare'); is('all chromes stand below each other', bars().length, Object.keys(CHROMES).length);
+    await press('Avalonia, WPF, WinUI 3'); is('and write their XAML', code.textContent.split('<vs:AppWindow ').length - 1, Object.keys(CHROMES).length);
+  };
 })(window.partsCheck);

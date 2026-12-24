@@ -101,6 +101,7 @@ sections.forEach(([divider, code, kanji, title, subs], i) => {
     });
   });
   if (code === 'IC') subOrder.splice(1, 0, 'Icon library');
+  if (code === 'WS') subOrder.find((s) => s.includes('Chrome Parts')).push('Window explorer');
   order.push(st, subOrder);
 });
 

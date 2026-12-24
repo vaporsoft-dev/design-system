@@ -1,0 +1,53 @@
+/* The window explorer. Its own controls are quiet, so that the windows stand out. */
+.vwx { min-height: 100vh; display: grid; grid-template: auto minmax(0, 1fr) / 264px minmax(0, 1fr); background: var(--bg); color: var(--ink); font: 400 13px/1.4 var(--font-body); }
+.vwx [hidden] { display: none; }
+.vwx-bar { grid-column: 1 / -1; position: sticky; top: 0; z-index: 30; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 10px 16px; border-bottom: 1px solid var(--line-strong); background: var(--bg); }
+.vwx-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+.vwx-seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line-strong); background: var(--panel); }
+.vwx-seg button { height: 30px; padding: 0 11px; border: 0; border-radius: 0; background: none; color: var(--soft); font: 500 12px/1 var(--font-body); cursor: pointer; }
+.vwx-seg button + button { box-shadow: -1px 0 0 var(--line-strong); }
+.vwx-seg button:hover { color: var(--ink); background: var(--alt); }
+.vwx-seg button[aria-checked="true"] { color: var(--ink); background: linear-gradient(var(--carmine), var(--carmine)) bottom / 100% 2px no-repeat color-mix(in srgb, var(--ink) 7%, var(--panel)); }
+.vwx-btn { height: 26px; padding: 0 9px; border: 1px solid var(--line-strong); border-radius: 0; background: var(--panel); color: var(--ink); font: 500 12px/1 var(--font-body); cursor: pointer; }
+.vwx-btn:hover { border-color: var(--ink); }
+.vwx :is(button, input, select, pre):focus-visible { outline: 2px solid var(--carmine); outline-offset: 1px; }
+
+.vwx-panel { padding: 14px 16px 40px; border-right: 1px solid var(--line-strong); background: var(--panel); }
+.vwx-panel fieldset { margin: 16px 0 0; padding: 10px 0 0; border: 0; border-top: 1px solid var(--line); min-width: 0; }
+.vwx-panel legend { float: left; width: 100%; padding: 0 0 6px; font: 500 11px/1.2 var(--font-mono); color: var(--mute); }
+.vwx-panel legend ~ * { clear: both; }
+.vwx-panel select { width: 100%; height: 32px; padding: 0 8px; border: 1px solid var(--line-strong); border-radius: 0; background: var(--panel); color: var(--ink); font: inherit; }
+.vwx-count { flex: 1; color: var(--mute); font: 400 11px/1 var(--font-mono); }
+.vwx-check { display: flex; align-items: center; gap: 8px; min-height: 28px; cursor: pointer; }
+.vwx-check:hover { color: var(--carmine); }
+.vwx-check input { flex: none; appearance: none; width: 14px; height: 14px; margin: 0; border: 1px solid var(--line-strong); border-radius: 0; background: var(--panel); cursor: pointer; }
+.vwx-check input:checked { border-color: var(--carmine-fill); background: var(--carmine-fill); box-shadow: inset 0 0 0 3px var(--panel); }
+.vwx-options { padding: 0 0 6px 22px; }
+.vwx-range { display: flex; align-items: center; gap: 8px; min-height: 28px; }
+.vwx-range input { flex: 1 1 80px; min-width: 60px; accent-color: var(--carmine-fill); }
+.vwx-range output { min-width: 28px; font: 400 11px/1 var(--font-mono); text-align: right; white-space: nowrap; }
+.vwx-bar .vwx-range { flex: 1 1 200px; max-width: 340px; }
+
+.vwx-main { min-width: 0; display: flex; flex-direction: column; }
+.vwx-stage { flex: 1; display: flex; flex-direction: column; }
+.vwx-pane { flex: 1; padding: 24px 24px 40px; overflow-x: auto; background: var(--bg); color: var(--ink); }
+.vwx-pane + .vwx-pane { border-top: 1px solid var(--line-strong); }
+.vwx-pane figure { margin: 0; }
+.vwx-pane figure + figure { margin-top: 28px; }
+.vwx-pane figcaption { margin: 0 0 10px; font: 500 11px/1.2 var(--font-mono); color: var(--mute); }
+/* Room for the crop marks and the menus of a window. */
+.vwx-w { padding: 12px; margin: -4px; box-sizing: content-box; }
+.vwx-pane figure:last-child .vwx-w { min-height: 340px; }
+
+.vwx-code { border-top: 1px solid var(--line-strong); background: var(--panel); }
+.vwx-code > .vwx-row { justify-content: space-between; padding: 8px 16px; border-bottom: 1px solid var(--line); }
+.vwx-code pre { margin: 0; max-height: 360px; padding: 14px 16px; overflow: auto; font: 400 12px/1.6 var(--font-mono); tab-size: 2; }
+
+@media (max-width: 820px) {
+  .vwx { grid-template: auto auto auto / minmax(0, 1fr); }
+  .vwx-bar { position: static; }
+  .vwx-main { grid-row: 2; }
+  .vwx-panel { grid-row: 3; border: 0; border-top: 1px solid var(--line-strong); }
+  .vwx-pane { padding: 16px; }
+}

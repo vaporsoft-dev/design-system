@@ -30,7 +30,7 @@ try {
     await load();
     wrong.push(...await run(`const wrong = [], page = document.getElementById('page');
       const is = (what, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) wrong.push('${name}: ' + what + ': ' + JSON.stringify(got) + ' instead of ' + JSON.stringify(want)); };
-      page.innerHTML = await (await fetch('/components/${name}/snippet.html')).text();
+      const own = await fetch('/components/${name}/snippet.html'); page.innerHTML = own.ok ? await own.text() : ''; // the window explorer is no component
       await new Promise((r) => setTimeout(r)); // the script sees new components after this
       await window.partsCheck['${name}'](page, is);
       return wrong;`));
@@ -40,7 +40,7 @@ try {
     for (const name of ['FileDrop', 'FilePicker', 'Loader', 'Progress', ...parts]) for (const theme of ['light', 'dark']) for (const width of [900, 390]) {
       await send('Emulation.setDeviceMetricsOverride', { width, height: 800, deviceScaleFactor: 1, mobile: false }, sessionId);
       await load();
-      const height = await run(`document.documentElement.dataset.theme = '${theme}'; page.innerHTML = await (await fetch('/components/${name}/preview.html')).text(); await document.fonts.ready; await new Promise((r) => setTimeout(r, 900)); return document.documentElement.scrollHeight;`);
+      const height = await run(`document.documentElement.dataset.theme = '${theme}'; const own = await fetch('/components/${name}/preview.html'); if (own.ok) page.innerHTML = await own.text(); else await window.partsCheck['${name}'](page, () => {}); await document.fonts.ready; await new Promise((r) => setTimeout(r, 900)); return document.documentElement.scrollHeight;`);
       const { result: { data } } = await send('Page.captureScreenshot', { captureBeyondViewport: true, clip: { x: 0, y: 0, width, height: Math.min(height, 4000), scale: 1 } }, sessionId);
       writeFileSync(join(shots, `${name}-${theme}-${width}.png`), Buffer.from(data, 'base64'));
     }

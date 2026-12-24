@@ -10,6 +10,7 @@ New window chromes, and everything a title bar can hold as parts that fit all of
 - **21 parts** for any chrome: app menu, back and forward, path, plate id, menu bar, tabs, view switcher, command field, read-only switch, other windows, loom progress, alerts, account, side panel, pin to top, full screen, roll up, snap layouts, status line, resize grip and crop marks (web only). On the web they are the classes of `ChromeParts`; in an app they are controls such as `vs:AppMenu` and `vs:LockSwitch` for the `Tools` of `vs:AppWindow`.
 - When a bar gets narrow, the parts leave one by one and what they do moves under a **More** key.
 - The window can **snap** to a half, a third or a quarter of its screen, **roll up** to its title bar and fold its **side panel** away, on all platforms.
+- The **Window explorer** in Storybook shows every chrome with any parts, in every state, at any width and in both themes, alone or beside the others, and writes the code for the web, Avalonia, WPF and WinUI 3. It takes its chromes and parts from the lists that also draw the pages (`scripts/windows`), and a check fails when one is missing or can't be drawn.
 - A chrome can change while the window shows. The title bar of the three app platforms is now one piece of code.
 
 What you have to change:
