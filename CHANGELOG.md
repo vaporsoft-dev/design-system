@@ -9,7 +9,8 @@ New for WPF and WinUI 3:
 - WPF has the controls for whole pages that Avalonia has, with the same names and properties: `vs:AppWindow`, `AppPage`, `Section`, `SettingsRow`, `Sidebar`, `Table`, `DetailList`, `Stat`, `Meter`, `LineChart`, `Segments`, `ThemeSwitch`, `StatusBar`, `EmptyState`, `NotificationList`, `Toast` and the rest. A class of your own that derives from one keeps its look.
 - WPF's own `Menu`, `ContextMenu`, `ToolTip`, `ScrollBar`, `TabControl`, `ListBox`, `ProgressBar`, `Expander`, `PasswordBox`, `ToggleButton` and `Separator` have the look without a style.
 - `vs:Icon.Lead` puts an icon before the text of a WPF button or in a text field, and buttons write their labels in capitals.
-- Recipes for WPF: `agent/recipes/wpf`, a whole sample app.
+- WinUI 3 is now a project to reference, `platforms/xaml/winui/Vaporsoft.DesignSystem.WinUI.csproj`, with one line of setup (`<vs:VaporsoftTheme/>`), its fonts, styles for the plain controls, `vs:Icon` and the same controls for whole pages, except `FilePicker` and `FileDrop`. It is not on NuGet.
+- Recipes for WPF and WinUI 3: `agent/recipes/wpf` and `agent/recipes/winui`, a whole sample app each.
 
 Changed:
 
@@ -19,6 +20,8 @@ Changed:
 
 Fixed:
 
+- Text in WPF and WinUI 3 stands in the middle of its line, as on the web. It stood one or two pixels too low beside a button, a field or an icon.
+- The checks of every platform fail when a button beside a text field is not level with it.
 - The text in a WPF text field starts where its placeholder stood; it stood 14 px too far to the right.
 - The places Desktop and Music in the file picker have an icon.
 
