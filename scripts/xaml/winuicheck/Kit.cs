@@ -112,7 +112,7 @@ public partial class App
     async Task Kit()
     {
         // ---------- the recipes ----------
-        foreach (var (name, page) in new (string, FrameworkElement)[] { ("Dashboard", new Sample.DashboardPage()), ("ListDetails", new Sample.ListDetailsPage()), ("States", new Sample.StatesPage()), ("SignIn", new Sample.SignInPage()), ("Settings", new Sample.SettingsPage()) })
+        foreach (var (name, page) in new (string, FrameworkElement)[] { ("Dashboard", new Sample.DashboardPage()), ("ListDetails", new Sample.ListDetailsPage()), ("States", new Sample.StatesPage()), ("SignIn", new Sample.SignInPage()), ("Editor", new Sample.EditorPage()), ("Settings", new Sample.SettingsPage()) })
         {
             await Open(page, 860, 680, 0);
             var picture = (UIElement)page.Parent;
@@ -160,7 +160,7 @@ public partial class App
             var sidebar = All<Sidebar>(root).First();
             Expect(All<SidebarItem>(sidebar).Count(i => i.StartsGroup) == 2, "the sidebar does not show two groups");
             Expect(All<Sample.DashboardPage>(root).Any(), "the window does not open on its first page");
-            sidebar.SelectedIndex = 4;
+            sidebar.SelectedIndex = 5;
             await Settle();
             Expect(All<Sample.SettingsPage>(root).Any(), "the sidebar does not change the page");
             if (look == WindowLook.System)
