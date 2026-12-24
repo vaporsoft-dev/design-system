@@ -1,0 +1,8 @@
+# The generators write and compare LF. Without this, a Windows checkout gets
+# CRLF, every generated file looks changed and headings are read wrong.
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.ttf binary
+*.otf binary
+*.woff2 binary
