@@ -4,3 +4,17 @@ A text field with a leading search glyph and a trailing shortcut hint (`/` or `C
 
 - **Use it for** finding something in a list, a page or a site.
 - **Not for** narrowing a list by fixed values; use FilterBar.
+
+## Behaviour
+
+With `js/vaporsoft.js`, a field with the class `.srch`:
+
+- shows the clear button while it has text, and the hint while it is empty
+- clears on Esc or on the button, and sends `input`, so a list that filters follows
+- takes the focus when the keys in its hint are pressed anywhere on the page. A hint without Ctrl, Alt or ⌘ does nothing while someone types in another field
+
+For a hint of two keys, write `<span class="kc"><kbd class="kbd">Ctrl</kbd><kbd class="kbd">K</kbd></span>`.
+
+## In apps
+
+`<vs:SearchField Shortcut="Mod K"/>` does the same. `Mod` is Ctrl, and ⌘ on a Mac.

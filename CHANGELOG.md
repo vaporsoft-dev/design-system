@@ -2,6 +2,15 @@
 
 Every package (npm `@vaporsoft-dev/design-system`, NuGet `Vaporsoft.DesignSystem.Wpf` and `Vaporsoft.DesignSystem.Avalonia`) shares one version, the one in `package.json`, tagged `v<version>` when released. Each change that raises the version adds its lines under that version's heading (see README, Versions).
 
+## 0.4.0-alpha
+
+The parts an app had to draw itself, for the web and Avalonia:
+
+- **KeyCaps** (`Kbd` on the web) draws a shortcut from its text, `Ctrl Shift Z` or `Middle drag`, with icons for the mouse, the arrows and the special keys, and reads it out in words.
+- **SearchField** works: its hint gives its place to a clear button, Esc clears, and its shortcut goes to the field from anywhere. On the web add the class `srch` to the field.
+- `Icons.Add("dice", "M4 4h16v16h-16Z")` adds an icon of your own to an Avalonia app, which then works by its name like all others.
+- 15 glyphs: `paint-bucket`, `line`, `rectangle`, `circle`, `triangle`, `checkerboard`, `key-space`, and the buttons and the wheel of the mouse from `mouse-left` to `mouse-scroll-down`.
+
 ## 0.2.0-alpha
 
 New on the web, for Avalonia and for WPF:

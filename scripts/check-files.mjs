@@ -1,5 +1,5 @@
-// npm run check:files: uses FileDrop and FilePicker in headless Chrome as a person does
-// (scripts/filescheck.js) and fails if one answers wrongly. --shots folder keeps pictures of their pages.
+// npm run check:files: uses FileDrop, FilePicker (scripts/filescheck.js) and the parts that need code
+// (scripts/partscheck.js) in headless Chrome as a person does, and fails if one answers wrongly. --shots folder keeps pictures of their pages.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -7,7 +7,7 @@ import { openChrome } from './chrome.mjs';
 
 const at = process.argv.indexOf('--shots'), shots = at > 0 && process.argv[at + 1];
 const { url, send, close } = await openChrome(join(dirname(fileURLToPath(import.meta.url)), '..'));
-let wrong;
+let wrong, parts;
 try {
   const { result: { targetId } } = await send('Target.createTarget', { url: 'about:blank' });
   const { result: { sessionId } } = await send('Target.attachToTarget', { targetId, flatten: true });
@@ -19,15 +19,24 @@ try {
   const load = async () => {
     await send('Page.enable', {}, sessionId);
     await send('Page.navigate', { url: `${url}/scripts/filescheck.html` }, sessionId);
-    for (let i = 0; i < 100 && !(await run('return document.readyState === "complete" && !!window.filesCheck').catch(() => false)); i++) await new Promise((r) => setTimeout(r, 50));
+    for (let i = 0; i < 100 && !(await run('return document.readyState === "complete" && !!window.filesCheck && !!window.partsCheck').catch(() => false)); i++) await new Promise((r) => setTimeout(r, 50));
   };
   await load();
   wrong = await run(`const html = await Promise.all(['FileDrop', 'FilePicker'].map(async (n) => (await fetch('/components/' + n + '/snippet.html')).text()));
     page.innerHTML = html.join('').replace('<dialog class="fpk" open', '<dialog class="fpk"');
     return window.filesCheck();`);
+  parts = await run('return Object.keys(window.partsCheck)');
+  for (const name of parts) {
+    await load();
+    wrong.push(...await run(`const wrong = [], page = document.getElementById('page');
+      const is = (what, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) wrong.push('${name}: ' + what + ': ' + JSON.stringify(got) + ' instead of ' + JSON.stringify(want)); };
+      page.innerHTML = await (await fetch('/components/${name}/snippet.html')).text();
+      await window.partsCheck['${name}'](page, is);
+      return wrong;`));
+  }
   if (shots) {
     mkdirSync(shots, { recursive: true });
-    for (const name of ['FileDrop', 'FilePicker', 'Loader', 'Progress']) for (const theme of ['light', 'dark']) for (const width of [900, 390]) {
+    for (const name of ['FileDrop', 'FilePicker', 'Loader', 'Progress', ...parts]) for (const theme of ['light', 'dark']) for (const width of [900, 390]) {
       await send('Emulation.setDeviceMetricsOverride', { width, height: 800, deviceScaleFactor: 1, mobile: false }, sessionId);
       await load();
       const height = await run(`document.documentElement.dataset.theme = '${theme}'; page.innerHTML = await (await fetch('/components/${name}/preview.html')).text(); await document.fonts.ready; await new Promise((r) => setTimeout(r, 900)); return document.documentElement.scrollHeight;`);
@@ -37,5 +46,5 @@ try {
   }
 } finally { await close(); }
 for (const w of wrong) console.log(`✗ ${w}`);
-console.log(`${wrong.length ? 'FAIL' : 'PASS'}: FileDrop and FilePicker, ${wrong.length} wrong answers.`);
+console.log(`${wrong.length ? 'FAIL' : 'PASS'}: ${['FileDrop', 'FilePicker', ...parts].join(', ')}, ${wrong.length} wrong answers.`);
 process.exit(wrong.length ? 1 : 0);

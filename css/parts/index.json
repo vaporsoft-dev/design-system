@@ -211,7 +211,7 @@
    ]
   },
   "SearchField": {
-   "file": null,
+   "file": "search-field.min.css",
    "needs": [
     "Kbd",
     "TextField"

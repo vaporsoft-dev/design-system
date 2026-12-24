@@ -5,6 +5,12 @@
 - **Use it for** a key or a shortcut in text, in a tooltip or in a menu.
 - **Not for** a list of all shortcuts; use ShortcutSheet.
 
+## Icons on keys
+
+The mouse, the arrows and the special keys are drawn: put the 16 px glyph in the `.kbd`, alone with an `aria-label`, or before a word such as click or drag. The glyphs are `mouse-left`, `mouse-middle`, `mouse-right`, `mouse-scroll`, `arrow-up`, `key-shift`, `key-return`, `key-tab`, `key-backspace` and `key-space`.
+
+In apps `<vs:KeyCaps Text="Ctrl Shift Z"/>` reads the shortcut and draws all of it, and `Look` picks one of the styles below.
+
 ## Styles
 
 Add one class to each `.kbd`.

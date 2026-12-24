@@ -14,8 +14,11 @@ import { styleKey, write as writeXaml } from './writer.mjs';
 const PRESENTATION = 'http://schemas.microsoft.com/winfx/2006/xaml/presentation';
 const X = 'http://schemas.microsoft.com/winfx/2006/xaml';
 
-// Components that are a control on both platforms, because they need code. The snippet is the control.
+// Components that are a control, because they need code. The snippet is the control: on both platforms, or
+// only on those named here, and then the others get the converted markup.
 const AS_CONTROL = {
+  Kbd: { avalonia: '<vs:KeyCaps Text="Ctrl K"/>' },
+  SearchField: { avalonia: '<vs:SearchField Shortcut="/"/>' },
   FileDrop: '<vs:FileDrop Accept="Images: .png .svg; Archives: .zip" MaxSize="50" Hint="PNG, SVG or ZIP, up to 50 MB"/>',
   FilePicker: '<vs:FilePicker Accept="Images: .png .jpg; Documents: .pdf" Multiple="True" Height="480" BorderThickness="1"/>',
 };
@@ -30,9 +33,11 @@ export function buildControls(repo) {
   for (const name of fs.readdirSync(dir).sort()) {
     const snippet = path.join(dir, name, 'snippet.html');
     if (!fs.existsSync(snippet)) continue;
-    if (AS_CONTROL[name]) {
+    const control = typeof AS_CONTROL[name] === 'string' ? { wpf: AS_CONTROL[name], avalonia: AS_CONTROL[name] } : AS_CONTROL[name] || {};
+    const asControl = { wpf: control.wpf && `${control.wpf}\n`, avalonia: control.avalonia && `${control.avalonia.replace(' ', ' xmlns:vs="urn:vaporsoft" ')}\n` };
+    if (asControl.wpf && asControl.avalonia) {
       const wpf = `components/${name}/snippet.wpf.xaml`, avalonia = `components/${name}/snippet.avalonia.axaml`;
-      files.push([wpf, `${AS_CONTROL[name]}\n`], [avalonia, `${AS_CONTROL[name].replace(' ', ' xmlns:vs="urn:vaporsoft" ')}\n`]);
+      files.push([wpf, asControl.wpf], [avalonia, asControl.avalonia]);
       report[name] = { status: 'converted', wpf, avalonia };
       continue;
     }
@@ -41,8 +46,8 @@ export function buildControls(repo) {
     const avFile = `components/${name}/snippet.avalonia.axaml`;
     if (result.status === 'converted') {
       result.uses.forEach((k) => used.add(k));
-      files.push([wpfFile, writeXaml(result.tree, 'wpf')]);
-      files.push([avFile, writeXaml(result.tree, 'avalonia')]);
+      files.push([wpfFile, asControl.wpf || writeXaml(result.tree, 'wpf')]);
+      files.push([avFile, asControl.avalonia || writeXaml(result.tree, 'avalonia')]);
       report[name] = { status: 'converted', wpf: wpfFile, avalonia: avFile };
     } else {
       for (const f of [wpfFile, avFile]) if (fs.existsSync(path.join(repo, f))) fs.rmSync(path.join(repo, f));

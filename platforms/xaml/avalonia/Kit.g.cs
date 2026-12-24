@@ -76,6 +76,21 @@ public enum SortOrder
     Descending,
 }
 
+/// <summary>How the keys of a shortcut are drawn.</summary>
+public enum KeyLook
+{
+    /// <summary>On a frame with a thicker lower edge.</summary>
+    Key,
+    /// <summary>With an even frame, for menus and tables.</summary>
+    Flat,
+    /// <summary>On an ink plate, for a first start and an empty state.</summary>
+    Ink,
+    /// <summary>As a large key with its name in the corner, for a list of shortcuts.</summary>
+    Cap,
+    /// <summary>As text with a line below, for running text.</summary>
+    Text,
+}
+
 /// <summary>An operating system.</summary>
 public enum Platform
 {
@@ -1081,6 +1096,43 @@ public partial class FilePicker : TemplatedControl
     public static readonly StyledProperty<string?> TitleProperty = AvaloniaProperty.Register<FilePicker, string?>(nameof(Title));
     /// <summary>The title of the window that ShowAsync opens, when Open file, Save as or Choose a folder does not say enough.</summary>
     public string? Title { get => GetValue(TitleProperty); set => SetValue(TitleProperty, value); }
+}
+
+/// <summary>A shortcut drawn as keys, with icons for the mouse, the arrows and the special keys.</summary>
+/// <remarks><para>Use: Beside an action, in a hint and in a list of shortcuts.</para><para>Not: In a menu; a MenuItem shows its InputGesture by itself.</para></remarks>
+/// <example><code>
+/// &lt;vs:KeyCaps Text="Ctrl Shift Z"/&gt;
+/// </code></example>
+public partial class KeyCaps : TemplatedControl
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(KeyCaps);
+
+    /// <summary>Defines the <see cref="Text"/> property.</summary>
+    public static readonly StyledProperty<string?> TextProperty = AvaloniaProperty.Register<KeyCaps, string?>(nameof(Text));
+    /// <summary>The shortcut: Ctrl Shift Z, Ctrl+K, Alt ↑↓, ⌘N, Middle drag, Wheel up. Mod is Ctrl, and ⌘ on a Mac. The words or, then and and stand between keys.</summary>
+    public string? Text { get => GetValue(TextProperty); set => SetValue(TextProperty, value); }
+
+    /// <summary>Defines the <see cref="Look"/> property.</summary>
+    public static readonly StyledProperty<KeyLook> LookProperty = AvaloniaProperty.Register<KeyCaps, KeyLook>(nameof(Look));
+    /// <summary>How the keys are drawn.</summary>
+    public KeyLook Look { get => GetValue(LookProperty); set => SetValue(LookProperty, value); }
+}
+
+/// <summary>A field to search with: an icon, its shortcut, a button that clears it, and Esc to clear.</summary>
+/// <remarks><para>Use: Above a list, a tree or a page. Bind Text and filter as it changes.</para><para>Not: For a value of a form; use a TextBox.</para></remarks>
+/// <example><code>
+/// &lt;vs:SearchField Text="{Binding Query}" PlaceholderText="Search recipes" Shortcut="Mod K"/&gt;
+/// </code></example>
+public partial class SearchField : TextBox
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(SearchField);
+
+    /// <summary>Defines the <see cref="Shortcut"/> property.</summary>
+    public static readonly StyledProperty<string?> ShortcutProperty = AvaloniaProperty.Register<SearchField, string?>(nameof(Shortcut));
+    /// <summary>The keys that go to the field from anywhere in the window, such as Mod K or /. Shown in the field while it is empty.</summary>
+    public string? Shortcut { get => GetValue(ShortcutProperty); set => SetValue(ShortcutProperty, value); }
 }
 
 /// <summary>An icon by name, in the colour of the text around it.</summary>

@@ -1,0 +1,27 @@
+// Runs in the page scripts/check-files.mjs opens: one function per component, which gets the snippet of the
+// component in the page, uses it as a person does and tells what went wrong.
+window.partsCheck = {};
+(function (parts) {
+  const key = (el, k, more) => { const e = new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true, ...more }); el.dispatchEvent(e); return e; };
+  const type = (el, text) => { el.value = text; el.dispatchEvent(new Event('input', { bubbles: true })); };
+
+  parts.SearchField = async (page, is) => {
+    const box = page.querySelector('.srch'), field = box.querySelector('input'), hint = box.querySelector('.kbd'), heard = [];
+    box.addEventListener('input', () => heard.push(field.value));
+    key(document.body, '/');
+    is('its key goes to the field', document.activeElement === field, true);
+    is('its key is typed in the field', key(field, '/').defaultPrevented, false);
+    type(field, 'akira');
+    const clear = box.querySelector('.xb');
+    is('with text', [hint.hidden, clear.hidden, clear.getAttribute('aria-label')], [true, false, 'Clear']);
+    clear.click();
+    is('the button clears', [field.value, hint.hidden, clear.hidden, document.activeElement === field], ['', false, true, true]);
+    type(field, 'kata'); key(field, 'Escape');
+    is('Esc clears', field.value, '');
+    is('Esc on an empty field is left to the page', key(field, 'Escape').defaultPrevented, false);
+    is('a list hears it all', heard, ['akira', '', 'kata', '']);
+    const other = document.createElement('input'); page.append(other); other.focus();
+    key(other, '/');
+    is('its key in another field stays there', document.activeElement === other, true);
+  };
+})(window.partsCheck);

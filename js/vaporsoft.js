@@ -895,4 +895,37 @@
     if (n) { e.preventDefault(); pickRow(dlg, n, { shiftKey: e.shiftKey && /Arrow|Home|End/.test(e.key) }); }
   });
   window.vsFiles = { open: pickOpen, size: fileSize };
+
+  // ---- SearchField --------------------------------------------------------------
+  // .iw.srch: what is typed swaps the shortcut hint for a clear button, Esc clears, and the
+  // keys in the hint (/ or Ctrl K) go to the field from anywhere on the page.
+  function searchShow(box) {
+    var inp = box.querySelector('input'), hint = box.querySelectorAll('.kbd,.kc'), x = box.querySelector('.xb'), full = !!inp.value;
+    if (full && !x) { x = make('button', 'xb'); x.type = 'button'; x.setAttribute('aria-label', 'Clear'); x.innerHTML = X; box.append(x); }
+    if (x) x.hidden = !full;
+    hint.forEach(function (k) { k.hidden = full; });
+  }
+  function searchClear(box) {
+    var inp = box.querySelector('input'); inp.value = ''; inp.focus();
+    inp.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+  // The keys of a hint: { key: 'k', ctrl: true }.
+  function searchKeys(box) {
+    var names = Array.prototype.map.call(box.querySelectorAll('.kbd'), function (k) { return k.textContent.trim().toLowerCase(); }), key = names.pop();
+    return key && { key: key, ctrl: names.indexOf('ctrl') >= 0, meta: names.indexOf('\u2318') >= 0, alt: names.indexOf('alt') >= 0 };
+  }
+  doc.addEventListener('input', function (e) { var box = closest(e.target, '.srch'); if (box) searchShow(box); });
+  doc.addEventListener('click', function (e) { var x = closest(e.target, '.srch .xb'); if (x) searchClear(closest(x, '.srch')); });
+  doc.addEventListener('keydown', function (e) {
+    var box = closest(e.target, '.srch');
+    if (box && e.key === 'Escape' && box.querySelector('input').value) { e.preventDefault(); e.stopPropagation(); searchClear(box); return; }
+    if (e.defaultPrevented || !e.key) return;
+    var typing = closest(e.target, 'input,textarea,select,[contenteditable]');
+    Array.prototype.some.call(doc.querySelectorAll('.srch'), function (s) {
+      var k = searchKeys(s), inp = s.querySelector('input');
+      if (!k || k.key !== e.key.toLowerCase() || k.ctrl !== e.ctrlKey || k.meta !== e.metaKey || k.alt !== e.altKey) return false;
+      if (typing && !k.ctrl && !k.meta && !k.alt || inp.disabled || !inp.getClientRects().length || closest(s, '[inert]')) return false;
+      e.preventDefault(); inp.focus(); inp.select(); return true;
+    });
+  });
 })();

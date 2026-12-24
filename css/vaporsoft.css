@@ -4548,3 +4548,18 @@ label.drop{cursor:pointer}
   .fpk-b .iw{flex:1;width:auto;min-width:0}
   .fpk-b .bc{order:1;flex:1 0 100%}
 }
+
+/* ===== 95-parts.css ===== */
+/* ================================================================
+   Parts for apps (24 Dec 2026): keys with icons, the search field.
+   ================================================================ */
+
+/* ---------- Kbd: a drawing beside or instead of the letters ---------- */
+.kbd .i{width:12px;height:12px}
+.kbd:has(.i){gap:3px}
+
+/* ---------- SearchField: the hint gives its place to a clear button ---------- */
+.srch .xb{align-self:stretch}
+.srch .xb:hover{color:var(--ink)}
+.srch .xb:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.srch input::-webkit-search-cancel-button{display:none}

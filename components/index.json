@@ -294,7 +294,7 @@
   {
    "name": "GlyphRules",
    "title": "02 Icons and glyphs/Rules/Glyph Rules",
-   "subtitle": "How the 436 glyphs are drawn: the grid, the stroke and the checks",
+   "subtitle": "How the 451 glyphs are drawn: the grid, the stroke and the checks",
    "section": "IC",
    "kanji": "印",
    "id": "VS-IC-02",
@@ -340,7 +340,7 @@
   {
    "name": "GlyphsEditing",
    "title": "02 Icons and glyphs/Glyphs/Editing",
-   "subtitle": "Editing: 42 glyphs",
+   "subtitle": "Editing: 48 glyphs",
    "section": "IC",
    "kanji": "印",
    "id": "VS-IC-03",
@@ -408,7 +408,7 @@
   {
    "name": "GlyphsDevices",
    "title": "02 Icons and glyphs/Glyphs/Devices",
-   "subtitle": "Devices and hardware: 43 glyphs",
+   "subtitle": "Devices and hardware: 52 glyphs",
    "section": "IC",
    "kanji": "印",
    "id": "VS-IC-07",
@@ -897,7 +897,7 @@
   {
    "name": "Kbd",
    "title": "03 Actions/Links and keys/Kbd",
-   "subtitle": "Single keys and shortcut combinations",
+   "subtitle": "Keys, mouse buttons and shortcut combinations",
    "section": "AC",
    "kanji": "動",
    "id": "VS-AC-02",

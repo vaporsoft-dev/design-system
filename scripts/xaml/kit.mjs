@@ -462,6 +462,25 @@ export const CONTROLS = {
     events: { Accepted: 'Open, Save or Choose was pressed. The paths are in Paths of the event.', Cancelled: 'Cancel or Esc was pressed.' },
     example: `<vs:FilePicker Mode="Save" FileName="report.pdf" Accept="PDF: .pdf"/>`,
   },
+  KeyCaps: {
+    base: 'TemplatedControl', web: 'Kbd',
+    summary: 'A shortcut drawn as keys, with icons for the mouse, the arrows and the special keys.',
+    use: 'Beside an action, in a hint and in a list of shortcuts.',
+    not: 'In a menu; a MenuItem shows its InputGesture by itself.',
+    props: {
+      Text: ['string', null, 'The shortcut: Ctrl Shift Z, Ctrl+K, Alt ↑↓, ⌘N, Middle drag, Wheel up. Mod is Ctrl, and ⌘ on a Mac. The words or, then and and stand between keys.'],
+      Look: [['Key', 'Flat', 'Ink', 'Cap', 'Text'], 'Key', 'How the keys are drawn.'],
+    },
+    example: `<vs:KeyCaps Text="Ctrl Shift Z"/>`,
+  },
+  SearchField: {
+    base: 'TextBox', web: 'SearchField',
+    summary: 'A field to search with: an icon, its shortcut, a button that clears it, and Esc to clear.',
+    use: 'Above a list, a tree or a page. Bind Text and filter as it changes.',
+    not: 'For a value of a form; use a TextBox.',
+    props: { Shortcut: ['string', null, 'The keys that go to the field from anywhere in the window, such as Mod K or /. Shown in the field while it is empty.'] },
+    example: `<vs:SearchField Text="{Binding Query}" PlaceholderText="Search recipes" Shortcut="Mod K"/>`,
+  },
   Icon: {
     base: 'Control', web: 'Glyphs',
     summary: 'An icon by name, in the colour of the text around it.',
@@ -483,6 +502,7 @@ export const ENUMS = {
   'Bar,Segments,Loom': ['MeterLook', 'How a meter is drawn.', ['One bar.', 'A row of segments.', 'Three by three squares.']],
   'None,Ascending,Descending': ['SortOrder', 'How a column is sorted.', ['Not.', 'From low to high.', 'From high to low.']],
   'Open,Save,Folder': ['FilePickerMode', 'What a file picker is for.', null], // in shared/Files.cs
+  'Key,Flat,Ink,Cap,Text': ['KeyLook', 'How the keys of a shortcut are drawn.', ['On a frame with a thicker lower edge.', 'With an even frame, for menus and tables.', 'On an ink plate, for a first start and an empty state.', 'As a large key with its name in the corner, for a list of shortcuts.', 'As text with a line below, for running text.']],
   'Windows,Mac,Linux': ['Platform', 'An operating system.', ['Windows.', 'macOS.', 'Linux.']],
 };
 
@@ -502,9 +522,9 @@ export const PLATFORM_CONTROLS = {
   CheckBox: { web: 'Choice', summary: 'One thing that is on, off or mixed.', use: 'In forms, and for several choices out of a list.', not: 'For a setting that works at once; use ToggleSwitch.', example: '<CheckBox Content="Remember me" IsChecked="{Binding Remember}"/>' },
   RadioButton: { web: 'Choice', summary: 'One choice out of a few, each on a line.', use: 'When every choice needs a sentence.', not: 'For short names; use Segments. For more than about seven; use ComboBox.', example: '<RadioButton GroupName="plan" Content="Every day"/>' },
   TextBox: {
-    web: ['TextField', 'TextArea', 'SearchField'], summary: 'A field for text. With AcceptsReturn="True" it is a text area.', use: 'For names, paths, numbers and search.', not: 'For a value out of a list; use ComboBox.',
-    props: { PlaceholderText: 'What to type, shown while the field is empty.', 'vs:Icon.Lead': 'The name of an icon in the field, such as search.', PasswordChar: 'Hides the text, such as •.' },
-    example: '<TextBox vs:Icon.Lead="search" PlaceholderText="Search processes" Text="{Binding Query}"/>',
+    web: ['TextField', 'TextArea'], summary: 'A field for text. With AcceptsReturn="True" it is a text area.', use: 'For names, paths and numbers.', not: 'For a value out of a list; use ComboBox. To search; use SearchField.',
+    props: { PlaceholderText: 'What to type, shown while the field is empty.', 'vs:Icon.Lead': 'The name of an icon in the field, such as folder.', PasswordChar: 'Hides the text, such as •.' },
+    example: '<TextBox vs:Icon.Lead="folder" PlaceholderText="Folder" Text="{Binding Folder}"/>',
   },
   ComboBox: { web: 'Select', summary: 'One choice out of a list that opens.', use: 'For more than five choices, or long names.', not: 'For two to five short names; use Segments.', example: '<ComboBox ItemsSource="{Binding Intervals}" SelectedItem="{Binding Interval}"/>' },
   Slider: { web: 'Slider', summary: 'A value in a range.', use: 'When the feel matters more than the number.', not: 'For an exact number; use NumericUpDown.', example: '<Slider Minimum="0" Maximum="100" Value="{Binding Volume}"/>' },

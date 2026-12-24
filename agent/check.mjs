@@ -43,15 +43,18 @@ const selectors = Object.values(css.parts).filter((p) => p.file).map(({ file }) 
 export const partsFor = (used) => selectors.filter(([, all]) => all.some((classes) => classes.every((c) => used.has(c)))).map(([file]) => file);
 
 // What js/vaporsoft.js adds to a component while it runs.
-const BY_SCRIPT = { drop: ['upl', 'upr', 'ft2', 'fi9', 'pg', 'ib2', 'btn', 'sm'], fpk: ['loom-ld'] };
+const BY_SCRIPT = { drop: ['upl', 'upr', 'ft2', 'fi9', 'pg', 'ib2', 'btn', 'sm'], fpk: ['loom-ld'], srch: ['xb', 'i'] };
 
 export const usedClasses = (html) => new Set([...html.matchAll(/\sclass="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/).filter(Boolean)).flatMap((c) => [c, ...(BY_SCRIPT[c] || [])]));
 
-/** [[line, message]] for the text of one file. */
-export function check(file, text) {
+/** The names an app gives icons of its own: Icons.Add("dice", …). */
+export const ownIcons = (text) => [...text.matchAll(/\bIcons\.Add\(\s*"([^"]+)"/g)].map((m) => m[1]);
+
+/** [[line, message]] for the text of one file. own: the names of the app's own icons. */
+export function check(file, text, own = []) {
   const found = [];
   const say = (at, message) => found.push([text.slice(0, at).split('\n').length, message]);
-  const icon = (at, name) => { if (!icons().includes(name)) say(at, `there is no icon "${name}"; the closest is "${closest(name)}"`); };
+  const icon = (at, name) => { if (!icons().includes(name) && !own.includes(name)) say(at, `there is no icon "${name}"; the closest is "${closest(name)}"`); };
   text = text.replace(/<!--[\s\S]*?-->/g, (c) => c.replace(/[^\n]/g, ' '));
 
   if (extname(file) === '.html') {
@@ -108,7 +111,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
     for (const f of ['core.min.css', ...partsFor(used)]) console.log(`<link rel="stylesheet" href="node_modules/@vaporsoft-dev/design-system/css/parts/${f}">`);
   } else {
     let count = 0;
-    for (const f of all) for (const [line, message] of check(f, readFileSync(f, 'utf8'))) { count++; console.log(`${f}:${line} ${message}`); }
+    const own = all.filter((f) => extname(f) === '.cs').flatMap((f) => ownIcons(readFileSync(f, 'utf8')));
+    for (const f of all) for (const [line, message] of check(f, readFileSync(f, 'utf8'), own)) { count++; console.log(`${f}:${line} ${message}`); }
     console.log(count ? `${count} to fix in ${all.length} files.` : `${all.length} files, nothing to fix.`);
     process.exit(count ? 1 : 0);
   }

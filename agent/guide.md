@@ -83,6 +83,7 @@ public partial class MainWindow : AppWindow
 - A web component without a control here is in `agent/snippets/<Name>.axaml`, ready to paste.
 - `Toast.Show(this, "Saved")` shows a message from any control.
 - `await FilePicker.ShowAsync(this, new() { Accept = "Images: .png .jpg" })` asks for files and gives their paths. `Mode` also saves or chooses a folder.
+- An icon of your own: `Icons.Add("dice", "M4 4h16v16h-16Z")` when the app starts, then `Kind="dice"` like any other.
 - High contrast follows the computer. To offer it as a setting, set `HighContrast` on the theme.
 - The package carries its fonts. To leave them out, set `<VaporsoftFonts>Latin</VaporsoftFonts>` (no Japanese) or `None` in the project file.
 

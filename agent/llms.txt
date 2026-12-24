@@ -1,4 +1,4 @@
-# Vaporsoft design system 0.2.0-alpha
+# Vaporsoft design system 0.4.0-alpha
 
 > Clean-room look for apps and sites: white or ink grounds, 1 px lines, square corners, mono labels and one carmine accent. Light and dark. Packages for Avalonia, WPF and the web, and resources for WinUI 3.
 
@@ -7,7 +7,7 @@ This file is enough to choose a component. For its properties, allowed values an
 Where the files are:
 
 - npm: `node_modules/@vaporsoft-dev/design-system/agent/`
-- NuGet: `~/.nuget/packages/vaporsoft.designsystem.avalonia/0.2.0-alpha/agent/` (or `vaporsoft.designsystem.wpf`)
+- NuGet: `~/.nuget/packages/vaporsoft.designsystem.avalonia/0.4.0-alpha/agent/` (or `vaporsoft.designsystem.wpf`)
 - Web: https://vaporsoft-dev.github.io/design-system/agent/index.json
 
 ## Rules
@@ -26,7 +26,7 @@ Where the files are:
 Avalonia 12.2 or later in 12, .NET 10. Works with trimming and native AOT.
 
 ```sh
-dotnet add package Vaporsoft.DesignSystem.Avalonia --version 0.2.0-alpha
+dotnet add package Vaporsoft.DesignSystem.Avalonia --version 0.4.0-alpha
 ```
 
 `App.axaml` needs one line and nothing else, no FluentTheme:
@@ -83,6 +83,7 @@ public partial class MainWindow : AppWindow
 - A web component without a control here is in `agent/snippets/<Name>.axaml`, ready to paste.
 - `Toast.Show(this, "Saved")` shows a message from any control.
 - `await FilePicker.ShowAsync(this, new() { Accept = "Images: .png .jpg" })` asks for files and gives their paths. `Mode` also saves or chooses a folder.
+- An icon of your own: `Icons.Add("dice", "M4 4h16v16h-16Z")` when the app starts, then `Kind="dice"` like any other.
 - High contrast follows the computer. To offer it as a setting, set `HighContrast` on the theme.
 - The package carries its fonts. To leave them out, set `<VaporsoftFonts>Latin</VaporsoftFonts>` (no Japanese) or `None` in the project file.
 
@@ -118,6 +119,8 @@ Which control:
 - `vs:Toast`: a short message that passes. After something the user did. In an AppWindow call Toast.Show(this, "Saved").
 - `vs:FileDrop`: a well that takes files by drop or by click, and lists them with their progress. For adding files to something: an upload, an import. Handle Added, then set Progress and call Done or Fail on each file.
 - `vs:FilePicker`: the files of the computer: places, folders, search, sorting and types, to open, save or choose a folder. From code: var paths = await FilePicker.ShowAsync(this, new() { Accept = "Images: .png .jpg" }). It is empty when the person cancels.
+- `vs:KeyCaps`: a shortcut drawn as keys, with icons for the mouse, the arrows and the special keys. Beside an action, in a hint and in a list of shortcuts.
+- `vs:SearchField`: a field to search with: an icon, its shortcut, a button that clears it, and Esc to clear. Above a list, a tree or a page. Bind Text and filter as it changes.
 - `vs:Icon`: an icon by name, in the colour of the text around it. For every icon. Names are in the icon list; file types, folders, places and apps have a prefix: file/pdf, folder/music, place/trash, app/akira-win.
 - `Button`: a button. Its text is shown in capitals. For an action. One primary button per view.
 - `DropDownButton`: a button that opens a menu. For three or more actions that belong together.
@@ -125,7 +128,7 @@ Which control:
 - `ToggleSwitch`: on or off, at once. For a setting that works without saving, in a SettingsRow.
 - `CheckBox`: one thing that is on, off or mixed. In forms, and for several choices out of a list.
 - `RadioButton`: one choice out of a few, each on a line. When every choice needs a sentence.
-- `TextBox`: a field for text. With AcceptsReturn="True" it is a text area. For names, paths, numbers and search.
+- `TextBox`: a field for text. With AcceptsReturn="True" it is a text area. For names, paths and numbers.
 - `ComboBox`: one choice out of a list that opens. For more than five choices, or long names.
 - `Slider`: a value in a range. When the feel matters more than the number.
 - `NumericUpDown`: a number with up and down keys. For an exact number.
@@ -144,7 +147,7 @@ Which control:
 .NET 10 on Windows. Styles, icons and window frames; the page controls of Avalonia (AppPage, Table, SettingsRow, …) are not there yet, so build those from Grid and StackPanel.
 
 ```sh
-dotnet add package Vaporsoft.DesignSystem.Wpf --version 0.2.0-alpha
+dotnet add package Vaporsoft.DesignSystem.Wpf --version 0.4.0-alpha
 ```
 
 ```xml
@@ -347,14 +350,14 @@ Which component:
 
 ## Icons
 
-627 icons, by name, the same on every platform. Find one by a word: `grep -i '"network"' agent/index.json`. 
+642 icons, by name, the same on every platform. Find one by a word: `grep -i '"network"' agent/index.json`. 
 
 - Commerce: bag bank banknote card cart coins dollar euro gift percent pound receipt store subscription ticket tip truck wallet yen
 - Communication: at chat chat-dots chats forward inbox-in mail mail-open megaphone mic mic-off outbox phone phone-hang-up reply reply-all rss send-plane translate video-call voicemail
 - Data and charts: area-chart bar-chart bar-chart-horizontal calculator candlestick donut funnel gauge heatmap kpi line-chart pie scatter sigma sort-ascending sort-descending stacked-bar table-grid treemap trend-down trend-up
 - Development: api braces breakpoint bug cloud-upload container deploy diff extension flask function git-tag issue merge pull-request regex rocket step-into step-out step-over variable webhook workflow
-- Devices and hardware: barcode battery battery-charging bluetooth chip cpu desktop-computer display ethernet-port fan firmware gamepad gpu key-backspace key-command key-option key-return key-shift key-tab laptop linux macos motherboard mouse partition phone-device plug qr-code ram router sd-card server signal speaker storage-volume tablet thermometer tv usb watch wifi wifi-off windows
-- Editing: align-bottom align-centre align-justify align-left align-middle align-right align-top bold brush clear-format crop cursor cut duplicate eraser flip-horizontal flip-vertical hash heading highlighter indent italic list-checks list-ordered outdent paste pen-tool pipette quote rotate-ccw rotate-cw select shapes sliders strike subscript superscript text-cursor type underline unlink wand
+- Devices and hardware: barcode battery battery-charging bluetooth chip cpu desktop-computer display ethernet-port fan firmware gamepad gpu key-backspace key-command key-option key-return key-shift key-space key-tab laptop linux macos motherboard mouse mouse-back mouse-forward mouse-left mouse-middle mouse-right mouse-scroll mouse-scroll-down mouse-scroll-up partition phone-device plug qr-code ram router sd-card server signal speaker storage-volume tablet thermometer tv usb watch wifi wifi-off windows
+- Editing: align-bottom align-centre align-justify align-left align-middle align-right align-top bold brush checkerboard circle clear-format crop cursor cut duplicate eraser flip-horizontal flip-vertical hash heading highlighter indent italic line list-checks list-ordered outdent paint-bucket paste pen-tool pipette quote rectangle rotate-ccw rotate-cw select shapes sliders strike subscript superscript text-cursor triangle type underline unlink wand
 - Files and storage: archive-box attach cloud-download cube database disc file-check file-code file-download file-lock file-minus file-plus file-search file-text file-upload file-x files folder-minus folder-open folder-plus folder-search folder-up hard-drive inbox print save share shortcut slides table zip
 - Interface: arrow-left arrow-right bell bookmark branch calendar check chevron-down chevron-left chevron-right chevron-up clock close code coin collapse commit copy download drag drag-horizontal edit error expand external eye file filter folder fork globe grid heart home image info keyboard layers lightbulb link list lock log-in log-out menu minus monitor moon more more-vertical package pause play plus power question refresh repo search send settings sidebar sort split star stop success sun tag terminal toggle-off toggle-on trash unlock upload user warning window
 - Layout and windows: apps columns dock layout-grid maximise minimise move panel-bottom panel-bottom-close panel-bottom-open panel-left panel-left-close panel-left-open panel-right panel-right-close panel-right-open pip pushpin pushpin-off resize restore rows snap snap-layouts tab-new tabs window-close window-new window-stack
