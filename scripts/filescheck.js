@@ -3,7 +3,7 @@
 window.filesCheck = async function () {
   const wrong = [], pick = document.querySelector('.fpk'), $ = (s) => pick.querySelector(s), all = (s) => [...pick.querySelectorAll(s)];
   const is = (what, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) wrong.push(`${what}: ${JSON.stringify(got)} instead of ${JSON.stringify(want)}`); };
-  const wait = async (what, done) => { for (let i = 0; i < 100; i++) { if (done()) return; await new Promise((r) => setTimeout(r, 10)); } wrong.push(`${what} does not happen`); };
+  const wait = async (what, done) => { for (let i = 0; i < 100; i++) { if (done()) return; await new Promise((r) => setTimeout(r, 10)); } throw new Error([...wrong, `${what} does not happen`].join("; ")); };
   const key = (el, k, more) => el.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true, ...more }));
   const type = (el, text) => { el.value = text; el.dispatchEvent(new Event('input', { bubbles: true })); };
 

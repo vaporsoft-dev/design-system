@@ -877,8 +877,9 @@
     if (e.target === pickField(dlg)) { rowsOf(dlg).forEach(function (r) { pickIs(r, false); }); pickReady(dlg); }
     else { P.query = e.target.value.trim(); pickShow(P); }
   });
-  // Esc closes a modal dialog by itself; its close event answers the page.
-  doc.addEventListener('close', function (e) { if (e.target.matches && e.target.matches('.fpk') && e.target.__pick) pickClose(e.target, []); }, true);
+  // Esc closes a modal dialog by itself; its close event answers the page. The event comes late,
+  // so a dialog that is open again by then belongs to the next question.
+  doc.addEventListener('close', function (e) { if (e.target.matches && e.target.matches('.fpk') && !e.target.open && e.target.__pick) pickClose(e.target, []); }, true);
   doc.addEventListener('keydown', function (e) {
     var dlg = closest(e.target, '.fpk'), row = closest(e.target, '.fpk-r'), P = dlg && dlg.__pick, rows, i, n; if (!dlg) return;
     if (e.key === 'Enter' && e.target === pickField(dlg)) { e.preventDefault(); if (e.target.value.trim()) pickTake(dlg); return; }
