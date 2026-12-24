@@ -40,25 +40,41 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/ja
   '.json': 'application/json', '.woff2': 'font/woff2', '.woff': 'font/woff', '.svg': 'image/svg+xml', '.png': 'image/png' };
 const mount = '/design-system/';
 const fakeNew = built.buildId === built.commit + ':999999999:1' ? built.commit + ':999999999:2' : built.commit + ':999999999:1';
-let active, blocked, marker, markerFails, restore, missing, checks, managerLoads, standaloneLoads;
+let active, blocked, marker, markerFails, restore, missing, checks, managerLoads, standaloneLoads, shells;
+let holdChunk, held = [];
+function releaseHeld() {
+  holdChunk = null;
+  for (const resume of held.splice(0)) resume();
+}
 function reset(folder = current) {
+  releaseHeld();
   active = folder; blocked = new Set(); marker = null; markerFails = false; restore = false;
-  missing = []; checks = 0; managerLoads = 0; standaloneLoads = 0;
+  missing = []; checks = 0; managerLoads = 0; standaloneLoads = 0; shells = [];
 }
 reset();
 const server = createServer(async (req, res) => {
   const u = new URL(req.url, 'http://localhost');
   const rel = decodeURIComponent(u.pathname.slice(mount.length)) || 'index.html';
   const path = resolve(active, rel);
-  const reply = (status, type, body) => { res.writeHead(status, { 'Content-Type': type, 'Cache-Control': 'no-store' }); res.end(body); };
+  // Match Pages' real default cache lifetime, including the iframe shell.
+  // Retired/error responses are not retained so a valid recovery can retry.
+  const reply = (status, type, body) => { res.writeHead(status, { 'Content-Type': type, 'Cache-Control': status === 200 ? 'max-age=600' : 'no-store' }); res.end(body); };
   if (!u.pathname.startsWith(mount) || !path.startsWith(active + sep)) return reply(404, 'text/plain', 'Not found');
   if (rel === 'index.html') managerLoads++;
   if (rel === 'iframe.html') standaloneLoads++;
+  if (rel === 'index.html' || rel === 'iframe.html') shells.push({ rel, search: u.search, folder: active, marker: u.searchParams.get('vs-build') });
   if (rel === 'version.json' && u.searchParams.has('check')) {
     checks++;
     if (markerFails === "network") return res.destroy();
     if (markerFails) return reply(503, 'text/plain', 'Unavailable');
     if (marker !== null) return reply(200, 'application/json', JSON.stringify({ ...built, buildId: marker }));
+  }
+  // Hold a real lazy request across a deployment to exercise the case
+  // where the manager and iframe were already on the exact failing route.
+  if (req.method === 'GET' && holdChunk === basename(path)) {
+    await new Promise(r => held.push(r));
+    missing.push(rel);
+    return reply(404, 'text/plain', 'Retired during deployment');
   }
   try {
     if (blocked.has(basename(path))) throw Error('retired module');
@@ -74,6 +90,15 @@ const base = `http://127.0.0.1:${server.address().port}${mount}`;
 const chrome = await openChrome(current);
 const { send, close } = chrome;
 const storyRoute = e => '/story/' + e.id;
+const expectedMarker = previous !== current ? built.buildId : fakeNew;
+function retire() {
+  if (previous !== current) active = current;
+  else { blocked.add(codeChunk); marker = fakeNew; restore = true; }
+}
+function verifyFreshShell(rel) {
+  assert.ok(shells.some(x => x.rel === rel && x.folder === current && x.marker === expectedMarker),
+    'recovery made a fresh HTTP request for ' + rel + ' with the new build marker');
+}
 const managerUrl = e => base + '?path=' + storyRoute(e) + '&globals=theme:dark';
 const frameUrl = e => base + 'iframe.html?id=' + e.id + '&viewMode=story';
 const fresh = async (url) => {
@@ -122,13 +147,22 @@ try {
   reset(previous);
   let b = await fresh(managerUrl(gallery));
   await b.rendered(gallery);
-  if (previous !== current) active = current;
-  else { blocked.add(codeChunk); marker = fakeNew; restore = true; }
+  // Use the exact target URL Storybook would generate, including globals.
+  // Warm its HTML alone, leaving the target's lazy story chunk unrequested.
+  const oldFrame = await b.evaluate('document.querySelector("iframe").src');
+  const warmUrl = oldFrame.replace(gallery.id, first.id);
+  const warm = () => b.evaluate('(async()=>{ const r=await fetch(' + JSON.stringify(warmUrl) + '); return (await r.text()).length })()');
+  await warm();
+  const warmLoads = standaloneLoads;
+  await warm();
+  assert.equal(standaloneLoads, warmLoads, 'browser genuinely cached the matching iframe HTML');
+  retire();
   await b.navigate(first);
   await b.rendered(first);
   assert.ok(missing.includes('assets/' + oldChunk), 'a retired module actually returned 404');
   assert.ok(checks >= 1, 'the live build marker was requested');
   assert.equal(managerLoads, 2, 'one manager reload, not a loop');
+  verifyFreshShell('index.html'); verifyFreshShell('iframe.html');
   assert.equal(await b.evaluate('new URL(location.href).searchParams.get("path")'), storyRoute(first));
   assert.equal(await b.evaluate('new URL(location.href).searchParams.get("globals")'), 'theme:dark');
   await b.screenshot('storybook-recovered-code');
@@ -144,6 +178,33 @@ try {
   await b.navigate(gallery); await b.rendered(gallery);
   await b.done();
   console.log('Recovered an actual retired chunk; all nine file-icon pages and normal Gallery navigation loaded.');
+
+  // Start directly on the failing story. Both its manager and its iframe
+  // have already requested their old HTML, and the lazy story request is
+  // outstanding when deployment replaces the served directory.
+  for (const embedded of [true, false]) {
+    reset(previous);
+    holdChunk = oldChunk;
+    b = await fresh(embedded ? managerUrl(first) : frameUrl(first));
+    for (let i = 0; i < 100 && !held.length; i++) await new Promise(r => setTimeout(r, 150));
+    assert.ok(held.length, 'old lazy request reached the server');
+    assert.equal(standaloneLoads, 1);
+    retire(); releaseHeld();
+    await b.rendered(first);
+    assert.equal(standaloneLoads, 2, 'new shell fetched on the same iframe route');
+    assert.equal(managerLoads, embedded ? 2 : 0);
+    verifyFreshShell('iframe.html');
+    if (embedded) {
+      verifyFreshShell('index.html');
+      assert.equal(await b.evaluate('new URL(location.href).searchParams.get("path")'), storyRoute(first));
+    } else {
+      assert.equal(await b.evaluate('new URL(location.href).searchParams.get("id")'), first.id);
+      assert.equal(await b.evaluate('new URL(location.href).searchParams.get("viewMode")'), 'story');
+    }
+    await b.screenshot(embedded ? 'storybook-cache-same-manager-route' : 'storybook-cache-same-standalone-route');
+    await b.done();
+  }
+  console.log('PASS: max-age=600 cached target iframe, same-route manager and standalone deployment transitions, new shells confirmed by HTTP request.');
 
   // Do not hide real import failures when the build did not change, or when
   // the version marker cannot be read. If the fresh page still fails, limit
@@ -196,6 +257,7 @@ try {
   await b.done();
   console.log('PASS: same-build, unavailable, network failure and malformed marker, retry guard, evaluation error, standalone route.');
 } finally {
+  releaseHeld();
   await close();
   await new Promise(r => server.close(r));
 }
