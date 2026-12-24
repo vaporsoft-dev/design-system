@@ -2,6 +2,9 @@
 
 A 1 px hairline splits groups. A labelled divider centres a mono caption or a kanji between two lines, for "or" in sign-in and between chapters.
 
+- **Use it for** parting two groups on one surface.
+- **Not for** parting cards or rows, which have lines of their own.
+
 ## Styles
 
 Add one class to `.dvd` or `.dvl`.

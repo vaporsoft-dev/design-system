@@ -1,14 +1,10 @@
 import { Meta, Markdown } from '@storybook/addon-docs/blocks';
-import doc from '../stories/generated/design-guide.md?raw';
+import doc from './DESIGN.md?raw';
 
 <Meta title="Start here/Design" />
-
-{/* DESIGN.md is the whole system in one 1.1 MB file, with the markup of
-    every component. Rendering all of it froze the browser, so this page
-    shows the guide and leaves the component catalogue to the component pages. */}
 
 <Markdown>{doc}</Markdown>
 
 ## Components
 
-Every component has its own page in the sidebar, with its preview, code and notes. The complete file, with the markup of every component in one place, is [docs/DESIGN.md on GitHub](https://github.com/vaporsoft-dev/design-system/blob/main/docs/DESIGN.md) (1.1 MB), for editors, wikis and AI tools.
+Every component has its own page in the sidebar, with its preview, code and notes. For a tool or an AI agent, `agent/index.json` lists them all: what each is for, its classes or properties, and an example.

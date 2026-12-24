@@ -1,4 +1,4 @@
-<StackPanel xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Avalonia" TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
+<StackPanel xmlns:vs="urn:vaporsoft" TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
   <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,1" MinHeight="40">
     <Grid ColumnSpacing="12" ColumnDefinitions="*,Auto">
       <Grid ColumnSpacing="12" ColumnDefinitions="Auto,*" TextElement.FontFamily="{DynamicResource Vs.Font.Mono}" TextElement.FontSize="10" TextElement.FontWeight="Medium" TextElement.Foreground="{DynamicResource Vs.Brush.Mute}" TextElement.LetterSpacing="1.4" VerticalAlignment="Center" Grid.Column="0">

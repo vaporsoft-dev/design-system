@@ -2,6 +2,9 @@
 
 Opens from the bell. Each item has a glyph tile, a title, one line and a mono time; unread items carry a carmine dot and a faint tint. The header has Mark all read; the list groups by day.
 
+- **Use it for** messages that stay until they are read.
+- **Not for** one message that passes; use Toast.
+
 ## Styles
 
 Add one class to `.ncen`.

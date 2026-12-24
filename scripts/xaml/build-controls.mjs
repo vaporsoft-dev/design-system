@@ -6,12 +6,19 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { FAMILIES, HAND_STYLES, extraFamilies, styleSet } from './controls.mjs';
+import { BOX_THEME, FAMILIES, HAND_STYLES, extraFamilies, styleSet } from './controls.mjs';
 import { convertSnippet } from './convert.mjs';
+import { plainThemes, wpfPlain } from './plain.mjs';
 import { styleKey, write as writeXaml } from './writer.mjs';
 
 const PRESENTATION = 'http://schemas.microsoft.com/winfx/2006/xaml/presentation';
 const X = 'http://schemas.microsoft.com/winfx/2006/xaml';
+
+// Components that are a control on both platforms, because they need code. The snippet is the control.
+const AS_CONTROL = {
+  FileDrop: '<vs:FileDrop Accept="Images: .png .svg; Archives: .zip" MaxSize="50" Hint="PNG, SVG or ZIP, up to 50 MB"/>',
+  FilePicker: '<vs:FilePicker Accept="Images: .png .jpg; Documents: .pdf" Multiple="True" Height="480" BorderThickness="1"/>',
+};
 
 export function buildControls(repo) {
   const pkg = JSON.parse(fs.readFileSync(path.join(repo, 'package.json'), 'utf8'));
@@ -23,6 +30,12 @@ export function buildControls(repo) {
   for (const name of fs.readdirSync(dir).sort()) {
     const snippet = path.join(dir, name, 'snippet.html');
     if (!fs.existsSync(snippet)) continue;
+    if (AS_CONTROL[name]) {
+      const wpf = `components/${name}/snippet.wpf.xaml`, avalonia = `components/${name}/snippet.avalonia.axaml`;
+      files.push([wpf, `${AS_CONTROL[name]}\n`], [avalonia, `${AS_CONTROL[name].replace(' ', ' xmlns:vs="urn:vaporsoft" ')}\n`]);
+      report[name] = { status: 'converted', wpf, avalonia };
+      continue;
+    }
     const result = convertSnippet(fs.readFileSync(snippet, 'utf8'), name);
     const wpfFile = `components/${name}/snippet.wpf.xaml`;
     const avFile = `components/${name}/snippet.avalonia.axaml`;
@@ -50,11 +63,12 @@ export function buildControls(repo) {
 
   files.push([
     'platforms/xaml/wpf/Vaporsoft.Controls.xaml',
-    `${head('control styles, used as Style="{StaticResource Vs.btn.p}"')}<ResourceDictionary xmlns="${PRESENTATION}" xmlns:x="${X}" xmlns:vs="clr-namespace:Vaporsoft">\n${sets.map((s) => s.wpf).join('\n')}\n</ResourceDictionary>\n`,
+    `${head('styles for plain controls, and their variants, used as Style="{StaticResource Vs.Button.Primary}"')}<ResourceDictionary xmlns="${PRESENTATION}" xmlns:x="${X}" xmlns:vs="clr-namespace:Vaporsoft">\n${sets.map((s) => s.wpf).join('\n')}\n${wpfPlain(keys)}</ResourceDictionary>\n`,
   ]);
+  const plain = plainThemes(sets.map((s) => s.avalonia).join('\n') + '\n');
   files.push([
     'platforms/xaml/avalonia/Vaporsoft.Controls.axaml',
-    `${head('control styles, used as Classes="btn p"')}<Styles xmlns="https://github.com/avaloniaui" xmlns:x="${X}">\n${sets.map((s) => s.avalonia).join('\n')}\n</Styles>\n`,
+    `${head('buttons, fields, checks, switches, selects and sliders. Variants are classes: Classes="primary small"')}<Styles xmlns="https://github.com/avaloniaui" xmlns:x="${X}" xmlns:vs="using:Vaporsoft">\n  <Styles.Resources>\n${BOX_THEME()}${plain.themes}  </Styles.Resources>\n${plain.styles}</Styles>\n`,
   ]);
 
   files.push(['platforms/xaml/snippets.json', JSON.stringify(report, null, 1) + '\n']);

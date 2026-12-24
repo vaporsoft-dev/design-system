@@ -14,6 +14,11 @@
   "wpf": "components/AppIcons/snippet.wpf.xaml",
   "avalonia": "components/AppIcons/snippet.avalonia.axaml"
  },
+ "AppPage": {
+  "status": "converted",
+  "wpf": "components/AppPage/snippet.wpf.xaml",
+  "avalonia": "components/AppPage/snippet.avalonia.axaml"
+ },
  "AppWindow": {
   "status": "converted",
   "wpf": "components/AppWindow/snippet.wpf.xaml",
@@ -208,6 +213,11 @@
   "status": "converted",
   "wpf": "components/FileIconsSystem/snippet.wpf.xaml",
   "avalonia": "components/FileIconsSystem/snippet.avalonia.axaml"
+ },
+ "FilePicker": {
+  "status": "converted",
+  "wpf": "components/FilePicker/snippet.wpf.xaml",
+  "avalonia": "components/FilePicker/snippet.avalonia.axaml"
  },
  "FilterBar": {
   "status": "converted",
@@ -508,6 +518,11 @@
   "status": "converted",
   "wpf": "components/Select/snippet.wpf.xaml",
   "avalonia": "components/Select/snippet.avalonia.axaml"
+ },
+ "SettingsRow": {
+  "status": "converted",
+  "wpf": "components/SettingsRow/snippet.wpf.xaml",
+  "avalonia": "components/SettingsRow/snippet.avalonia.axaml"
  },
  "ShortcutSheet": {
   "status": "converted",

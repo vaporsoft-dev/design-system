@@ -54,6 +54,8 @@ jobs:
       # several widths and zoom levels. Uses the runner's Chrome.
       - name: Check nothing is clipped
         run: npm run check:clip
+      - name: Use the drop area and the file picker
+        run: npm run check:files
       # Every push proves the package packs; only a release run keeps one.
       - name: Check the web package packs
         if: ${{ !inputs.release }}
@@ -95,6 +97,15 @@ jobs:
             dotnet pack "$proj" -c Release -o "$OUT" -p:Version="$VERSION" -p:ContinuousIntegrationBuild=true -nologo
           done
           ls "$OUT"/*.nupkg
+      # The recipes the guide tells people to copy build against the package
+      # itself, with trimming and native AOT checked, not only against its source.
+      - name: Build the recipes with the packed package
+        env:
+          AVALONIA_TELEMETRY_OPTOUT: 1
+          OUT: ${{ inputs.release && format('{0}/dist', github.workspace) || format('{0}/nupkg', runner.temp) }}
+        run: |
+          cp -r agent/recipes/avalonia "$RUNNER_TEMP/recipe"
+          dotnet build "$RUNNER_TEMP/recipe" -c Release -nologo -warnaserror "-p:RestoreAdditionalProjectSources=$OUT"
       - uses: actions/upload-pages-artifact@v5
         if: ${{ github.event_name != 'pull_request' }}
         with:

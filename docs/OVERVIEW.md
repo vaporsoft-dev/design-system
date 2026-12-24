@@ -53,7 +53,7 @@ Every text pairing above passes 4.5:1 in both themes. Status is never colour alo
 | JetBrains Mono | `font-mono` | Spec keys and values, ids, code. Keys at 9.5 to 10.5px, uppercase, tracked 0.12em to 0.14em. |
 | Noto Sans JP | `font-kanji` | Kanji marks, bold, as on vaporsoft.dev. Weight 700, carmine beside titles. |
 
-All five are free Google Fonts; nothing needs a licence.
+All five are free, under the SIL Open Font License 1.1, and come with the packages.
 
 ## Space, radius and lines
 
@@ -101,7 +101,7 @@ Icon and mark colours: light tiles are `brand-paper` #f2ede6 with `brand-ink` #0
 - **07 Data** (数, `Data`): Tables and lists: Table, List, DetailList, TreeView, ViewTypes; Charts and figures: Chart, ChartKit, StatBlock, LanguageBar, SpecChip, FlowDiagram; Status and progress: StatusIndicator, Progress, Loader, LoaderKit, Skeleton, EmptyState; Activity and people: ActivityList, Timeline, Avatar, Tooltip, CompareSlider
 - **08 Badges and tags** (標, `Badges`): Badges and tags: Badge, Tag, LanguageChip, PlatformBadge, RepoBadge
 - **09 Cards** (札, `Cards`): Content cards: FeatureCard, MediaCard, AssetCard, ProfileCard, Callout, HoverCard; Product and release: ProductCard, ProductLoom, ReleaseCard, TierCard, DownloadRow
-- **10 Windows and surfaces** (窓, `Surfaces`): Windows and panes: AppWindow, Panel, SplitPane, Sidebar, Inspector, Scrollbar; Bars: Toolbar, StatusBar; Overlays: Dialog, Drawer, Popover, Menu, CommandPalette, ShortcutSheet; Messages: Banner, Notice, Toast, NotificationCentre, UpdatePrompt
+- **10 Windows and surfaces** (窓, `Surfaces`): Windows and panes: AppWindow, Panel, SplitPane, Sidebar, Inspector, Scrollbar; Bars: Toolbar, StatusBar; Overlays: Dialog, FilePicker, Drawer, Popover, Menu, CommandPalette, ShortcutSheet; Messages: Banner, Notice, Toast, NotificationCentre, UpdatePrompt
 - **11 Code** (符, `Code`): Code blocks: CodeWindow, InlineCode, DiffView; Shell: Command, Terminal; Documents and data: ReadmeView, DataInspector
 - **12 Layouts and pages** (構, `Layouts`): Page structure: SectionHead, SnapSection; Templates: AppShell, DocsPage, SettingsScreen, ErrorScreen, FirstRun; Product examples: ProductIndex, ReleasePage, KataConsole, NftyExport, SenCreator, SignInFlow
 
@@ -126,7 +126,7 @@ LoaderKit covers eleven ways to show waiting, from the 2 px page rail to the spl
 
 The sterile half: specimen plates with crop marks and a 16 px dot field, mono labels numbered `01 02 03` in carmine, document ids on panels (`PF-01`, `REF 7F2C`, `S-01`) and on every specimen plate (`VS-DT-12`: group code and number), dotted leaders for specs, rulers and dimension lines, a blueprint grid for construction views, and schematic wiring for flows. Every control, dot and selection is square, and so are the gauges: the loom meter fills nine squares where a ring would sit, share bars replace donuts, and the spinner is a turning square.
 
-The Japanese half: a kanji for every section and product, the 明 and 暗 marks that label light and dark, and the hanko **seal**, the one warm gesture, pressed at -4° to mark something final (済 done, 版 released, 検 verified). The **loom loader** walks the logo's carmine square around a 3 × 3 frame.
+The Japanese half: a kanji for every section and product, the 明 and 暗 marks that label light and dark, and the hanko **seal**, the one warm gesture, pressed at -4° to mark something final (済 done, 版 released, 検 verified). The **loom loader** fills a 3 × 3 frame with the logo's carmine, one square at a time in reading order.
 
 Beyond the 23 site kanji, the interface uses a short fixed set: 明 light, 暗 dark, 済 done, 版 release, 検 verified, 新 new, 迷 not found, 断 offline, 壊 crash, 問 question. Add no others without a reason a reader would understand.
 

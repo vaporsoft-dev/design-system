@@ -15,6 +15,7 @@ namespace Vaporsoft
     /// </summary>
     public static class Copy
     {
+        /// <summary>Defines the Text property.</summary>
         public static readonly DependencyProperty TextProperty = DependencyProperty.RegisterAttached(
             "Text", typeof(string), typeof(Copy), new PropertyMetadata(null, (d, e) =>
             {
@@ -22,7 +23,9 @@ namespace Vaporsoft
                 b.Click -= OnClick;
                 if (e.NewValue != null) b.Click += OnClick;
             }));
+        /// <summary>The text a click on the button copies.</summary>
         public static string? GetText(DependencyObject b) => (string?)b.GetValue(TextProperty);
+        /// <summary>The text a click on the button copies.</summary>
         public static void SetText(DependencyObject b, string? v) => b.SetValue(TextProperty, v);
 
         static void OnClick(object sender, RoutedEventArgs e)
@@ -57,6 +60,7 @@ namespace Vaporsoft
     /// </summary>
     public static class Code
     {
+        /// <summary>Defines the Digits property.</summary>
         public static readonly DependencyProperty DigitsProperty = DependencyProperty.RegisterAttached(
             "Digits", typeof(bool), typeof(Code), new PropertyMetadata(false, (d, e) =>
             {
@@ -64,7 +68,9 @@ namespace Vaporsoft
                 t.TextChanged -= OnChanged;
                 if (e.NewValue is true) t.TextChanged += OnChanged;
             }));
+        /// <summary>Whether the text box takes digits only and shows them in its boxes.</summary>
         public static bool GetDigits(DependencyObject t) => (bool)t.GetValue(DigitsProperty);
+        /// <summary>Whether the text box takes digits only and shows them in its boxes.</summary>
         public static void SetDigits(DependencyObject t, bool v) => t.SetValue(DigitsProperty, v);
 
         static void OnChanged(object sender, TextChangedEventArgs e)
@@ -106,6 +112,7 @@ namespace Vaporsoft
     /// </summary>
     public static class Disclosure
     {
+        /// <summary>Defines the IsOpen property.</summary>
         public static readonly DependencyProperty IsOpenProperty = DependencyProperty.RegisterAttached(
             "IsOpen", typeof(bool?), typeof(Disclosure), new PropertyMetadata(null, (d, e) =>
             {
@@ -113,11 +120,16 @@ namespace Vaporsoft
                 if (e.OldValue == null) b.Click += (_, _) => SetIsOpen(b, !(GetIsOpen(b) ?? false));
                 else Apply(b);
             }));
+        /// <summary>Whether the section after the heading is open. Null leaves the control alone.</summary>
         public static bool? GetIsOpen(DependencyObject b) => (bool?)b.GetValue(IsOpenProperty);
+        /// <summary>Whether the section after the heading is open. Null leaves the control alone.</summary>
         public static void SetIsOpen(DependencyObject b, bool? v) => b.SetValue(IsOpenProperty, v);
 
+        /// <summary>Defines the Turn property.</summary>
         public static readonly DependencyProperty TurnProperty = DependencyProperty.RegisterAttached("Turn", typeof(double?), typeof(Disclosure), new PropertyMetadata(null));
+        /// <summary>How many degrees the part turns while its section is open.</summary>
         public static double? GetTurn(DependencyObject c) => (double?)c.GetValue(TurnProperty);
+        /// <summary>How many degrees the part turns while its section is open.</summary>
         public static void SetTurn(DependencyObject c, double? v) => c.SetValue(TurnProperty, v);
 
         static void Apply(ButtonBase b)
@@ -141,6 +153,7 @@ namespace Vaporsoft
     /// </summary>
     public static class Tags
     {
+        /// <summary>Defines the Input property.</summary>
         public static readonly DependencyProperty InputProperty = DependencyProperty.RegisterAttached(
             "Input", typeof(bool), typeof(Tags), new PropertyMetadata(false, (d, e) =>
             {
@@ -159,11 +172,14 @@ namespace Vaporsoft
                     }
                 };
             }));
+        /// <summary>Whether the text box adds a tag on Enter or a comma.</summary>
         public static bool GetInput(DependencyObject t) => (bool)t.GetValue(InputProperty);
+        /// <summary>Whether the text box adds a tag on Enter or a comma.</summary>
         public static void SetInput(DependencyObject t, bool v) => t.SetValue(InputProperty, v);
 
         static ItemsControl? List(TextBox box) => Vs.GetLeading(box) as ItemsControl;
 
+        /// <summary>Adds a tag to the list of a tag field. False when it is empty or already there.</summary>
         public static bool Add(TextBox box, string text)
         {
             text = text.Replace(",", "").Trim();

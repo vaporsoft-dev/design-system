@@ -2,6 +2,9 @@
 
 Full width under the header: a glyph, one sentence, an optional link and a close button. Info indigo, success green, warning gold, danger vermilion. One banner at a time; never for marketing.
 
+- **Use it for** something true for the whole site: an outage, a big release.
+- **Not for** something about one page; use Callout.
+
 ## Styles
 
 Add one class to `.bnr`; `ok`, `wr` and `dg` still set the state.

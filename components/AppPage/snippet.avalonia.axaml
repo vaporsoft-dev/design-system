@@ -1,0 +1,74 @@
+<Border xmlns:vs="urn:vaporsoft" Background="{DynamicResource Vs.Brush.Bg}" Height="800">
+  <Grid RowDefinitions="Auto,Auto,Auto" TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="14" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
+    <Border Background="{DynamicResource Vs.Brush.Alt}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,1,0" Padding="8" Grid.Row="0">
+      <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+        <Grid RowSpacing="1" RowDefinitions="Auto,Auto">
+          <Border Padding="8,0" Height="32" Grid.Row="0">
+            <StackPanel Spacing="12" Orientation="Horizontal" TextElement.FontSize="13" TextElement.Foreground="{DynamicResource Vs.Brush.Soft}">
+              <vs:Icon Kind="home" Foreground="{DynamicResource Vs.Brush.Soft}" VerticalAlignment="Center"/>
+              <TextBlock Text="Home" LineHeight="19.5" TextWrapping="Wrap" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Border>
+          <Border Background="{DynamicResource Vs.Brush.sb-i.Background}" BorderBrush="{DynamicResource Vs.Brush.Carmine}" BorderThickness="2,0,0,0" Padding="8,0" Height="32" Grid.Row="1">
+            <StackPanel Spacing="12" Orientation="Horizontal" TextElement.FontSize="13" TextElement.FontWeight="Medium">
+              <vs:Icon Kind="settings" Foreground="{DynamicResource Vs.Brush.Carmine}" VerticalAlignment="Center"/>
+              <TextBlock Text="Settings" LineHeight="19.5" TextWrapping="Wrap" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Border>
+        </Grid>
+      </ScrollViewer>
+    </Border>
+    <Border Padding="32,24,32,32" Grid.Row="1">
+      <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+        <Grid RowSpacing="24" RowDefinitions="Auto,Auto">
+          <Border BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="0,0,0,1" Padding="0,0,0,16" Grid.Row="0">
+            <Grid ColumnSpacing="24" RowSpacing="8" ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+              <StackPanel Spacing="12" Orientation="Horizontal" TextElement.FontFamily="{DynamicResource Vs.Font.Mono}" TextElement.FontSize="10" TextElement.FontWeight="Medium" TextElement.Foreground="{DynamicResource Vs.Brush.Mute}" TextElement.LetterSpacing="1.2" Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="0" VerticalAlignment="Center">
+                <Border Background="{DynamicResource Vs.Brush.CarmineFill}" Width="20" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center">
+                  <TextBlock Text="設" FontFamily="{DynamicResource Vs.Font.Kanji}" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource Vs.Brush.OnCarmine}" TextWrapping="Wrap" VerticalAlignment="Center" TextAlignment="Center" HorizontalAlignment="Center"/>
+                </Border>
+                <TextBlock Text="02" FontWeight="SemiBold" Foreground="{DynamicResource Vs.Brush.Carmine}" LineHeight="16" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                <TextBlock Text="APP / SETTINGS" LineHeight="16" TextWrapping="Wrap" VerticalAlignment="Center"/>
+              </StackPanel>
+              <TextBlock Text="Settings" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="28" FontWeight="SemiBold" LetterSpacing="-0.56" LineHeight="35" TextWrapping="Wrap" Grid.Column="0" Grid.Row="1" VerticalAlignment="Center"/>
+              <WrapPanel ItemSpacing="8" LineSpacing="8" Orientation="Horizontal" Grid.Column="1" Grid.Row="1" VerticalAlignment="Center">
+                <Button VerticalAlignment="Center" Content="RESET"/>
+              </WrapPanel>
+            </Grid>
+          </Border>
+          <Grid RowSpacing="12" RowDefinitions="Auto,Auto" Grid.Row="1">
+            <vs:Layer MinHeight="24" Grid.Row="0">
+              <Border Background="{DynamicResource Vs.Brush.h2.Edge}" vs:Layer.Left="0" vs:Layer.Right="0" Height="1" vs:Layer.Bottom="0"/>
+              <Border BorderThickness="0,0,0,1" Padding="0,0,0,8">
+                <StackPanel Spacing="12" Orientation="Horizontal" TextElement.FontFamily="{DynamicResource Vs.Font.Mono}" TextElement.FontSize="10" TextElement.FontWeight="Medium" TextElement.Foreground="{DynamicResource Vs.Brush.Mute}" TextElement.LetterSpacing="1.2">
+                  <TextBlock Text="01" FontWeight="SemiBold" Foreground="{DynamicResource Vs.Brush.Carmine}" LineHeight="16" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                  <TextBlock Text="GENERAL" LineHeight="16" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                </StackPanel>
+              </Border>
+            </vs:Layer>
+            <Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" Grid.Row="1">
+              <Border Padding="16,12" MinHeight="64">
+                <Grid ColumnSpacing="24" ColumnDefinitions="*,Auto">
+                  <Grid RowSpacing="2" RowDefinitions="Auto,Auto" VerticalAlignment="Center" Grid.Column="0">
+                    <TextBlock Text="Notifications" FontSize="13" FontWeight="Medium" LineHeight="20.02" TextWrapping="Wrap" Grid.Row="0"/>
+                    <TextBlock Text="Shows a message when work is done." FontSize="12" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="18" TextWrapping="Wrap" Grid.Row="1"/>
+                  </Grid>
+                  <ToggleSwitch IsChecked="True" AutomationProperties.Name="Notifications" VerticalAlignment="Center" Grid.Column="1"/>
+                </Grid>
+              </Border>
+            </Border>
+          </Grid>
+        </Grid>
+      </ScrollViewer>
+    </Border>
+    <Border Background="{DynamicResource Vs.Brush.Alt}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,1,0,0" Padding="12,0" Height="28" Grid.Row="2">
+      <Grid ColumnSpacing="16" ColumnDefinitions="Auto,*,Auto" TextElement.FontFamily="{DynamicResource Vs.Font.Mono}" TextElement.FontSize="11" TextElement.Foreground="{DynamicResource Vs.Brush.Soft}">
+        <StackPanel Spacing="8" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="0">
+          <Border Background="{DynamicResource Vs.Brush.Ok}" Width="6" Height="6" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+          <TextBlock Text="Ready" LineHeight="16.5" VerticalAlignment="Center"/>
+        </StackPanel>
+        <TextBlock Text="1.0.0" LineHeight="16.5" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Column="2"/>
+      </Grid>
+    </Border>
+  </Grid>
+</Border>

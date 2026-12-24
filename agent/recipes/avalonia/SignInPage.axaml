@@ -1,0 +1,25 @@
+<!-- A form: a label above each field, one message for what is wrong, one primary button that Enter presses. -->
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vs="urn:vaporsoft" xmlns:app="using:Sample" x:Class="Sample.SignInPage" x:DataType="app:SignIn">
+  <StackPanel Width="320" VerticalAlignment="Center" Spacing="16">
+    <StackPanel Spacing="4">
+      <TextBlock Classes="h2" Text="Sign in"/>
+      <TextBlock Classes="note" Text="Use the account of your team."/>
+    </StackPanel>
+
+    <StackPanel Spacing="6">
+      <Label Content="Email" Target="Email"/>
+      <TextBox Name="Email" vs:Icon.Lead="mail" PlaceholderText="name@example.com" Text="{Binding Email}"/>
+    </StackPanel>
+    <StackPanel Spacing="6">
+      <Label Content="Password" Target="Password"/>
+      <TextBox Name="Password" vs:Icon.Lead="key" PasswordChar="•" Text="{Binding Password}"/>
+    </StackPanel>
+    <CheckBox Content="Keep me signed in" IsChecked="{Binding Remember}"/>
+
+    <TextBlock Classes="note danger" Text="{Binding Error}" AutomationProperties.LiveSetting="Assertive"
+               IsVisible="{Binding Error, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+    <Button Classes="primary large" Content="Sign in" HorizontalAlignment="Stretch" IsDefault="True" Command="{Binding Submit}"/>
+    <Button Classes="ghost small" Content="Forgot password" HorizontalAlignment="Center"/>
+  </StackPanel>
+</UserControl>

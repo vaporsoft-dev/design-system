@@ -2,6 +2,9 @@
 
 For CRISPR and NFTY results. Two images share one frame; a carmine line with a square grip splits them. Drag or use the arrow keys; label each side in mono. Start at the middle.
 
+- **Use it for** two pictures of the same thing, before and after.
+- **Not for** two different things; put them side by side.
+
 ## Styles
 
 Add one class to `.cmpr`.

@@ -1,5 +1,7 @@
 # Link
 
+- **Use it for** going to another page or place.
+- **Not for** an action that changes something; use Button.
 - **Inline** (`.lnk`): carmine, underlined with a 1 px line offset 3 px; the line thickens on hover.
 - **External**: add `↗` or the external glyph, and `rel="noopener"`.
 - **Navigation** (`.navl`): soft until hovered; the current page gets `aria-current` and a 2 px carmine underline.

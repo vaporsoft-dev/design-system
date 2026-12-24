@@ -1,4 +1,4 @@
-<StackPanel xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Avalonia">
+<StackPanel xmlns:vs="urn:vaporsoft">
   <vs:Layer MinHeight="800">
     <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1" Padding="0,104,0,56">
       <StackPanel VerticalAlignment="Center" TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">

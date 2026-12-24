@@ -2,6 +2,9 @@
 
 Motion shows where something came from, then gets out of the way. Every move below loops live.
 
+- **Use it for** entering, leaving and changing pages.
+- **Not for** motion for its own sake, or motion that keeps someone waiting.
+
 | Token | Time | Use |
 | --- | --- | --- |
 | `dur-instant` | 80 ms | Press, toggle, copy tick |
@@ -12,7 +15,7 @@ Motion shows where something came from, then gets out of the way. Every move bel
 
 Enter on `ease-out` `cubic-bezier(.2,.8,.2,1)`; move on `ease-std` `cubic-bezier(.6,0,.2,1)`. Leave faster than you came. Distances are short: 8 px for rises, 4% for scale. Under `prefers-reduced-motion`, every loop and transition stops and states change instantly.
 
-**Brand moves.** The *seal stamp* (a hanko pressing down at -4°) marks something final: sent, released, verified. The *loom loader* walks the logo's carmine square around a 3 × 3 frame. The *scan line* is the clean-room's indeterminate progress.
+**Brand moves.** The *seal stamp* (a hanko pressing down at -4°) marks something final: sent, released, verified. The *loom loader* fills a 3 × 3 frame with the logo's carmine, one square at a time in reading order. The *scan line* is the clean-room's indeterminate progress.
 
 ## Animation types and their styles
 
@@ -20,7 +23,7 @@ Every kind of motion has a default and at least two more styles. Pick one style 
 
 | Type | Default | Other styles | Lives in |
 | --- | --- | --- | --- |
-| Waiting, length unknown | `.loom-ld` square walks the frame | `.sv-weave`, `.sv-orbit`, `.sv-rows` (orbit, dots, page rail and splash in LoaderKit) | Loader |
+| Waiting, length unknown | `.loom-ld` fills square by square | `.sv-weave`, `.sv-orbit`, `.sv-rows` (orbit, dots, page rail and splash in LoaderKit) | Loader |
 | Busy inside a button | `.spin` turning square | `.spin.sv-quad`, `.sv-fill`, `.sv-dash` | Loader |
 | Busy button | `.bz.bz-loom` | `.bz-scan`, `.bz-tick`, `.bz-fill`, `.bz-quiet` | Button, MotionSets |
 | Determinate bar | `.pbar` | `.sv-rail`, `.sv-seg`, `.sv-tick`, `.sv-frame` | Progress |

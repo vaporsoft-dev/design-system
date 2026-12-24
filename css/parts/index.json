@@ -1,5 +1,5 @@
 {
- "load": "Load core.min.css first, then the parts a page uses in the order listed here.",
+ "load": "Load core.min.css first, then the parts a page uses and the parts those need, in the order listed here. A part without a file needs only core.min.css.",
  "core": "core.min.css",
  "parts": {
   "Logo": {
@@ -40,114 +40,86 @@
   },
   "MotionSets": {
    "file": "motion-sets.min.css",
-   "needs": []
+   "needs": [
+    "Button"
+   ]
   },
   "GlyphsInterface": {
-   "file": "glyphs-interface.min.css",
+   "file": null,
    "needs": []
   },
   "GlyphsNavigation": {
-   "file": "glyphs-navigation.min.css",
-   "needs": [
-    "GlyphsInterface"
-   ]
+   "file": null,
+   "needs": []
   },
   "GlyphsEditing": {
-   "file": "glyphs-editing.min.css",
-   "needs": [
-    "GlyphsInterface"
-   ]
+   "file": null,
+   "needs": []
   },
   "GlyphsFiles": {
-   "file": "glyphs-files.min.css",
-   "needs": [
-    "GlyphsInterface"
-   ]
+   "file": null,
+   "needs": []
   },
   "GlyphsCommunication": {
-   "file": "glyphs-communication.min.css",
-   "needs": [
-    "GlyphsInterface"
-   ]
+   "file": null,
+   "needs": []
   },
   "GlyphsMedia": {
-   "file": "glyphs-media.min.css",
-   "needs": [
-    "GlyphsInterface"
-   ]
+   "file": null,
+   "needs": []
   },
   "GlyphsDevices": {
-   "file": "glyphs-devices.min.css",
-   "needs": [
-    "GlyphsInterface"
-   ]
+   "file": null,
+   "needs": []
   },
   "GlyphsCharts": {
-   "file": "glyphs-charts.min.css",
-   "needs": [
-    "GlyphsInterface"
-   ]
+   "file": null,
+   "needs": []
   },
   "GlyphsDevelopment": {
-   "file": "glyphs-development.min.css",
-   "needs": [
-    "GlyphsInterface"
-   ]
+   "file": null,
+   "needs": []
   },
   "GlyphsStatus": {
-   "file": "glyphs-status.min.css",
-   "needs": [
-    "GlyphsInterface"
-   ]
+   "file": null,
+   "needs": []
   },
   "GlyphsSecurity": {
-   "file": "glyphs-security.min.css",
-   "needs": [
-    "GlyphsInterface"
-   ]
+   "file": null,
+   "needs": []
   },
   "GlyphsCommerce": {
-   "file": "glyphs-commerce.min.css",
-   "needs": [
-    "GlyphsInterface"
-   ]
+   "file": null,
+   "needs": []
   },
   "GlyphsPeople": {
-   "file": "glyphs-people.min.css",
-   "needs": [
-    "GlyphsInterface"
-   ]
+   "file": null,
+   "needs": []
   },
   "GlyphsTime": {
-   "file": "glyphs-time.min.css",
-   "needs": [
-    "GlyphsInterface"
-   ]
+   "file": null,
+   "needs": []
   },
   "GlyphsLayout": {
-   "file": "glyphs-layout.min.css",
-   "needs": [
-    "GlyphsInterface"
-   ]
+   "file": null,
+   "needs": []
   },
   "GlyphsVaporsoft": {
-   "file": "glyphs-vaporsoft.min.css",
-   "needs": [
-    "GlyphsInterface"
-   ]
+   "file": null,
+   "needs": []
   },
   "FileIconsCode": {
    "file": "file-icons-code.min.css",
    "needs": []
   },
   "FileIconsExecutables": {
-   "file": "file-icons-executables.min.css",
+   "file": null,
    "needs": [
     "FileIconsCode"
    ]
   },
   "FileIconsData": {
-   "file": "file-icons-data.min.css",
+   "file": null,
    "needs": [
     "FileIconsCode"
    ]
@@ -159,31 +131,31 @@
    ]
   },
   "FileIconsImages": {
-   "file": "file-icons-images.min.css",
+   "file": null,
    "needs": [
     "FileIconsCode"
    ]
   },
   "FileIconsMedia": {
-   "file": "file-icons-media.min.css",
+   "file": null,
    "needs": [
     "FileIconsCode"
    ]
   },
   "FileIconsArchives": {
-   "file": "file-icons-archives.min.css",
+   "file": null,
    "needs": [
     "FileIconsCode"
    ]
   },
   "FileIconsSystem": {
-   "file": "file-icons-system.min.css",
+   "file": null,
    "needs": [
     "FileIconsCode"
    ]
   },
   "FileIconsSecurity": {
-   "file": "file-icons-security.min.css",
+   "file": null,
    "needs": [
     "FileIconsCode"
    ]
@@ -209,14 +181,12 @@
   "ButtonGroup": {
    "file": "button-group.min.css",
    "needs": [
-    "MotionSets"
+    "Button"
    ]
   },
   "CopyButton": {
    "file": "copy-button.min.css",
-   "needs": [
-    "GlyphsInterface"
-   ]
+   "needs": []
   },
   "Link": {
    "file": "link.min.css",
@@ -228,28 +198,23 @@
   },
   "ThemeToggle": {
    "file": "theme-toggle.min.css",
-   "needs": [
-    "GlyphsInterface"
-   ]
+   "needs": []
   },
   "TextField": {
    "file": "text-field.min.css",
-   "needs": [
-    "SearchField"
-   ]
+   "needs": []
   },
   "TextArea": {
    "file": "text-area.min.css",
    "needs": [
-    "TextField",
-    "SearchField"
+    "TextField"
    ]
   },
   "SearchField": {
-   "file": "search-field.min.css",
+   "file": null,
    "needs": [
-    "GlyphsInterface",
-    "Kbd"
+    "Kbd",
+    "TextField"
    ]
   },
   "CodeInput": {
@@ -258,9 +223,7 @@
   },
   "NumberStepper": {
    "file": "number-stepper.min.css",
-   "needs": [
-    "GlyphsInterface"
-   ]
+   "needs": []
   },
   "Choice": {
    "file": "choice.min.css",
@@ -271,9 +234,7 @@
   "Select": {
    "file": "select.min.css",
    "needs": [
-    "GlyphsInterface",
-    "TextField",
-    "SearchField"
+    "TextField"
    ]
   },
   "Slider": {
@@ -282,23 +243,19 @@
   },
   "DatePicker": {
    "file": "date-picker.min.css",
-   "needs": [
-    "GlyphsInterface"
-   ]
+   "needs": []
   },
   "ColorPicker": {
    "file": "color-picker.min.css",
    "needs": [
-    "SearchField",
+    "TextField",
     "Notice"
    ]
   },
   "TagInput": {
    "file": "tag-input.min.css",
    "needs": [
-    "GlyphsInterface",
-    "TextField",
-    "SearchField"
+    "TextField"
    ]
   },
   "FormSection": {
@@ -306,14 +263,13 @@
    "needs": [
     "KanjiSet",
     "MotionSets",
-    "TextField",
-    "SearchField"
+    "Button",
+    "TextField"
    ]
   },
   "FileDrop": {
    "file": "file-drop.min.css",
    "needs": [
-    "GlyphsInterface",
     "Link"
    ]
   },
@@ -321,7 +277,7 @@
    "file": "header.min.css",
    "needs": [
     "Logo",
-    "MotionSets",
+    "Button",
     "CodeWindow"
    ]
   },
@@ -341,9 +297,7 @@
   },
   "Accordion": {
    "file": "accordion.min.css",
-   "needs": [
-    "GlyphsInterface"
-   ]
+   "needs": []
   },
   "Breadcrumb": {
    "file": "breadcrumb.min.css",
@@ -361,25 +315,19 @@
   },
   "Pagination": {
    "file": "pagination.min.css",
-   "needs": [
-    "GlyphsInterface"
-   ]
+   "needs": []
   },
   "FilterBar": {
    "file": "filter-bar.min.css",
    "needs": [
-    "GlyphsInterface",
-    "SearchField",
-    "Select",
+    "TextField",
     "TagInput",
     "Notice"
    ]
   },
   "Table": {
    "file": "table.min.css",
-   "needs": [
-    "GlyphsInterface"
-   ]
+   "needs": []
   },
   "List": {
    "file": "list.min.css",
@@ -394,14 +342,12 @@
   "TreeView": {
    "file": "tree-view.min.css",
    "needs": [
-    "GlyphsInterface",
     "Accordion"
    ]
   },
   "ViewTypes": {
    "file": "view-types.min.css",
    "needs": [
-    "GlyphsInterface",
     "ThemeToggle"
    ]
   },
@@ -438,7 +384,6 @@
   "StatusIndicator": {
    "file": "status-indicator.min.css",
    "needs": [
-    "SpecChip",
     "Notice"
    ]
   },
@@ -457,13 +402,12 @@
   "EmptyState": {
    "file": "empty-state.min.css",
    "needs": [
-    "MotionSets"
+    "Button"
    ]
   },
   "ActivityList": {
    "file": "activity-list.min.css",
    "needs": [
-    "GlyphsInterface",
     "Avatar"
    ]
   },
@@ -501,9 +445,7 @@
   },
   "PlatformBadge": {
    "file": "platform-badge.min.css",
-   "needs": [
-    "GlyphsInterface"
-   ]
+   "needs": []
   },
   "RepoBadge": {
    "file": "repo-badge.min.css",
@@ -520,7 +462,6 @@
   "MediaCard": {
    "file": "media-card.min.css",
    "needs": [
-    "GlyphsInterface",
     "FileDrop",
     "FeatureCard"
    ]
@@ -529,23 +470,21 @@
    "file": "asset-card.min.css",
    "needs": [
     "MotionSets",
-    "GlyphsInterface",
-    "FileIconsCode"
+    "FileIconsCode",
+    "Button"
    ]
   },
   "ProfileCard": {
    "file": "profile-card.min.css",
    "needs": [
     "MotionSets",
-    "GlyphsInterface",
+    "Button",
     "FeatureCard"
    ]
   },
   "Callout": {
    "file": "callout.min.css",
-   "needs": [
-    "GlyphsInterface"
-   ]
+   "needs": []
   },
   "HoverCard": {
    "file": "hover-card.min.css",
@@ -571,9 +510,8 @@
   "ReleaseCard": {
    "file": "release-card.min.css",
    "needs": [
-    "MotionSets",
-    "GlyphsInterface",
     "FileIconsCode",
+    "Button",
     "Badge",
     "FeatureCard",
     "AssetCard",
@@ -584,8 +522,7 @@
   "TierCard": {
    "file": "tier-card.min.css",
    "needs": [
-    "MotionSets",
-    "GlyphsInterface",
+    "Button",
     "FeatureCard"
    ]
   },
@@ -593,8 +530,8 @@
    "file": "download-row.min.css",
    "needs": [
     "MotionSets",
-    "GlyphsInterface",
     "FileIconsCode",
+    "Button",
     "ReleaseCard"
    ]
   },
@@ -615,7 +552,7 @@
    "file": "panel.min.css",
    "needs": [
     "MotionSets",
-    "GlyphsInterface"
+    "Button"
    ]
   },
   "SplitPane": {
@@ -625,15 +562,12 @@
   "Sidebar": {
    "file": "sidebar.min.css",
    "needs": [
-    "GlyphsInterface",
     "Notice"
    ]
   },
   "Inspector": {
    "file": "inspector.min.css",
    "needs": [
-    "GlyphsInterface",
-    "Choice",
     "Notice"
    ]
   },
@@ -648,14 +582,13 @@
    "file": "toolbar.min.css",
    "needs": [
     "MotionSets",
-    "GlyphsInterface",
+    "Button",
     "Notice"
    ]
   },
   "StatusBar": {
    "file": "status-bar.min.css",
    "needs": [
-    "SpecChip",
     "Notice"
    ]
   },
@@ -663,14 +596,27 @@
    "file": "dialog.min.css",
    "needs": [
     "MotionSets",
-    "GlyphsInterface"
+    "Button"
+   ]
+  },
+  "FilePicker": {
+   "file": "file-picker.min.css",
+   "needs": [
+    "MotionSets",
+    "FileIconsCode",
+    "Button",
+    "TextField",
+    "Select",
+    "Breadcrumb",
+    "Sidebar",
+    "Notice"
    ]
   },
   "Drawer": {
    "file": "drawer.min.css",
    "needs": [
     "MotionSets",
-    "GlyphsInterface",
+    "Button",
     "Panel"
    ]
   },
@@ -681,14 +627,12 @@
   "Menu": {
    "file": "menu.min.css",
    "needs": [
-    "GlyphsInterface",
     "Kbd"
    ]
   },
   "CommandPalette": {
    "file": "command-palette.min.css",
    "needs": [
-    "GlyphsInterface",
     "Kbd",
     "Notice"
    ]
@@ -702,18 +646,14 @@
   },
   "Banner": {
    "file": "banner.min.css",
-   "needs": [
-    "GlyphsInterface"
-   ]
+   "needs": []
   },
   "Notice": {
    "file": "notice.min.css",
-   "needs": [
-    "GlyphsInterface"
-   ]
+   "needs": []
   },
   "Toast": {
-   "file": "toast.min.css",
+   "file": null,
    "needs": [
     "Notice"
    ]
@@ -721,7 +661,6 @@
   "NotificationCentre": {
    "file": "notification-centre.min.css",
    "needs": [
-    "GlyphsInterface",
     "Header",
     "FeatureCard"
    ]
@@ -730,6 +669,7 @@
    "file": "update-prompt.min.css",
    "needs": [
     "MotionSets",
+    "Button",
     "FeatureCard",
     "ProfileCard",
     "HoverCard"
@@ -744,7 +684,7 @@
    "needs": []
   },
   "DiffView": {
-   "file": "diff-view.min.css",
+   "file": null,
    "needs": [
     "CodeWindow"
    ]
@@ -759,7 +699,6 @@
    "file": "terminal.min.css",
    "needs": [
     "MotionSets",
-    "GlyphsInterface",
     "CodeWindow"
    ]
   },
@@ -770,7 +709,6 @@
   "DataInspector": {
    "file": "data-inspector.min.css",
    "needs": [
-    "GlyphsInterface",
     "ChartKit"
    ]
   },
@@ -786,6 +724,22 @@
     "KanjiSet",
     "Header",
     "SectionHead"
+   ]
+  },
+  "AppPage": {
+   "file": "app-page.min.css",
+   "needs": [
+    "Button",
+    "Sidebar",
+    "StatusBar",
+    "Notice",
+    "SettingsRow"
+   ]
+  },
+  "SettingsRow": {
+   "file": "settings-row.min.css",
+   "needs": [
+    "Notice"
    ]
   }
  }

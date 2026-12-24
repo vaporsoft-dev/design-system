@@ -1,4 +1,4 @@
-<Border xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Avalonia" Background="{DynamicResource Vs.Brush.CodeBg}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="4" ClipToBounds="True">
+<Border xmlns:vs="urn:vaporsoft" Background="{DynamicResource Vs.Brush.CodeBg}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="4" ClipToBounds="True">
   <Grid RowDefinitions="Auto,*" TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.CodeInk}">
     <Border Background="{DynamicResource Vs.Brush.CodeBar}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1" Padding="12,0,8,0" Height="38" Grid.Row="0">
       <Grid ColumnSpacing="12" ColumnDefinitions="Auto,Auto,*,Auto,Auto">

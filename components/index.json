@@ -2244,12 +2244,29 @@
    }
   },
   {
+   "name": "FilePicker",
+   "title": "10 Windows and surfaces/Overlays/File Picker",
+   "subtitle": "Open, save and choose a folder: places, search, sorting, types and every empty state",
+   "section": "WS",
+   "kanji": "窓",
+   "id": "VS-WS-02",
+   "subsection": "10.3",
+   "snippet": "components/FilePicker/snippet.html",
+   "preview": "components/FilePicker/preview.html",
+   "readme": "components/FilePicker/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/FilePicker/snippet.wpf.xaml",
+    "avalonia": "components/FilePicker/snippet.avalonia.axaml"
+   }
+  },
+  {
    "name": "Drawer",
    "title": "10 Windows and surfaces/Overlays/Drawer",
    "subtitle": "A side sheet with a header and actions",
    "section": "WS",
    "kanji": "窓",
-   "id": "VS-WS-02",
+   "id": "VS-WS-03",
    "subsection": "10.3",
    "snippet": "components/Drawer/snippet.html",
    "preview": "components/Drawer/preview.html",
@@ -2266,7 +2283,7 @@
    "subtitle": "An anchored panel with a pointer",
    "section": "WS",
    "kanji": "窓",
-   "id": "VS-WS-03",
+   "id": "VS-WS-04",
    "subsection": "10.3",
    "snippet": "components/Popover/snippet.html",
    "preview": "components/Popover/preview.html",
@@ -2283,7 +2300,7 @@
    "subtitle": "Items, glyphs, shortcuts, checks, submenus and danger",
    "section": "WS",
    "kanji": "窓",
-   "id": "VS-WS-04",
+   "id": "VS-WS-05",
    "subsection": "10.3",
    "snippet": "components/Menu/snippet.html",
    "preview": "components/Menu/preview.html",
@@ -2300,7 +2317,7 @@
    "subtitle": "Search everything: grouped results, one clear selection and its shortcuts",
    "section": "WS",
    "kanji": "窓",
-   "id": "VS-WS-05",
+   "id": "VS-WS-06",
    "subsection": "10.3",
    "snippet": "components/CommandPalette/snippet.html",
    "preview": "components/CommandPalette/preview.html",
@@ -2317,7 +2334,7 @@
    "subtitle": "Every keyboard shortcut, grouped",
    "section": "WS",
    "kanji": "窓",
-   "id": "VS-WS-06",
+   "id": "VS-WS-07",
    "subsection": "10.3",
    "snippet": "components/ShortcutSheet/snippet.html",
    "preview": "components/ShortcutSheet/preview.html",
@@ -2719,6 +2736,40 @@
    "snippet": null,
    "preview": "components/SignInFlow/preview.html",
    "readme": "components/SignInFlow/README.md"
+  },
+  {
+   "name": "AppPage",
+   "title": "12 Layouts and pages/App pages/App Page",
+   "subtitle": "Sidebar, page head, sections of rows and a status bar",
+   "section": "LY",
+   "kanji": "構",
+   "id": "VS-LY-01",
+   "subsection": "12.4",
+   "snippet": "components/AppPage/snippet.html",
+   "preview": "components/AppPage/preview.html",
+   "readme": "components/AppPage/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/AppPage/snippet.wpf.xaml",
+    "avalonia": "components/AppPage/snippet.avalonia.axaml"
+   }
+  },
+  {
+   "name": "SettingsRow",
+   "title": "12 Layouts and pages/App pages/Settings Row",
+   "subtitle": "Title and help on the left, one control on the right",
+   "section": "LY",
+   "kanji": "構",
+   "id": "VS-LY-02",
+   "subsection": "12.4",
+   "snippet": "components/SettingsRow/snippet.html",
+   "preview": "components/SettingsRow/preview.html",
+   "readme": "components/SettingsRow/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/SettingsRow/snippet.wpf.xaml",
+    "avalonia": "components/SettingsRow/snippet.avalonia.axaml"
+   }
   }
  ]
 }

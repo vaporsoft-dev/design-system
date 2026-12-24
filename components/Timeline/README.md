@@ -2,6 +2,9 @@
 
 A thin vertical rule with square markers. The newest or current entry is filled carmine. Each entry has a version or title in Space Grotesk, a mono date, and one or two lines of notes.
 
+- **Use it for** releases and versions over time.
+- **Not for** events of one day; use ActivityList.
+
 ## Styles
 
 Add one class to `.tln`.

@@ -1,1 +1,23 @@
-<p>A dashed well that accepts files by drop or by click. While a file is over it, the border turns carmine with the tint. Each file then gets a row: its type badge, name, size and progress; on finish the line says <strong>Done</strong> in green, or the reason it failed in vermilion with a Retry button.</p>
+<p>A dashed well that takes files by drop or by click. While files are over it, the border turns carmine with the tint and the line says what a release does. Each file then gets a row (<code>.upr</code>, in a <code>.upl</code> after the well): its type badge, name, size and progress; on finish the line says <strong>Done</strong> in green, or the reason it failed in vermilion with a Retry button.</p>
+<ul><li><strong>Use it for</strong> uploading files.</li><li><strong>Not for</strong> choosing one file in a form with other fields; use a file input in a TextField. Files the app already knows; use FilePicker.</li></ul>
+<h3>Behaviour</h3>
+<p><code>js/vaporsoft.js</code> runs it. The rules are on the elements:</p>
+<table><thead><tr><th>Where</th><th>What it does</th></tr></thead><tbody><tr><td><code>accept</code> on the input</td><td>The types it takes, as in HTML: <code>.png,.svg</code> or <code>image/*</code>. Another file gets a row that says so.</td></tr><tr><td><code>multiple</code> on the input</td><td>Takes more than one file. Without it a new file replaces the last one.</td></tr><tr><td><code>data-max</code> on the <code>.drop</code></td><td>The largest file, in MB.</td></tr><tr><td><code>aria-disabled="true"</code> on the <code>.drop</code></td><td>Takes nothing.</td></tr></tbody></table>
+<p>The accepted files are in the input, so a form sends them with its other fields and needs no script. To send each file at once, listen to <code>vs:files</code> on the <code>.drop</code>. It comes for new files and again when someone presses Retry:</p>
+<pre><code>drop.addEventListener('vs:files', (e) =&gt; e.detail.files.forEach(async (f) =&gt; {
+  try {
+    await upload(f.file, { signal: f.signal, onProgress: f.progress }); // your request; progress takes 0 to 1
+    f.done();
+  } catch (err) { f.fail(err.message); }
+}));</code></pre>
+<p><code>f.signal</code> is aborted by Cancel and Remove. <code>f.done('Imported')</code> replaces the word Done.</p>
+<p>A file dropped beside the well does not replace the page.</p>
+<h3>Avalonia and WPF</h3>
+<p>The same well is a control, <code>vs:FileDrop</code>. A click on it opens the FilePicker.</p>
+<pre><code>&lt;vs:FileDrop Accept="Images: .png .svg; Archives: .zip" MaxSize="50" Hint="PNG, SVG or ZIP, up to 50 MB" Added="OnAdded"/&gt;</code></pre>
+<pre><code>async void OnAdded(object? sender, FilesAddedEventArgs e)
+{
+    foreach (var file in e.Files)
+        try { await Upload(file.Path, share =&gt; file.Progress = share, file.Cancelled); file.Done(); }
+        catch (HttpRequestException) { file.Fail("The server did not answer"); }
+}</code></pre>

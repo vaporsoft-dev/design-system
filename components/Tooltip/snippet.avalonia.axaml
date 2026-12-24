@@ -1,4 +1,4 @@
-<vs:Layer xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Avalonia" HorizontalAlignment="Left">
+<vs:Layer xmlns:vs="urn:vaporsoft" HorizontalAlignment="Left">
   <Border Background="{DynamicResource Vs.Brush.Ink}" CornerRadius="2" Padding="12,8">
     <TextBlock Text="Label" FontFamily="{DynamicResource Vs.Font.Body}" FontSize="12" FontWeight="Normal" Foreground="{DynamicResource Vs.Brush.Bg}" LineHeight="19.2" VerticalAlignment="Center"/>
   </Border>

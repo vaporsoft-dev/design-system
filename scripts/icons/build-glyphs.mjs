@@ -73,6 +73,7 @@ const inline = (markup, size) => `${open(size, 'currentColor', 'aria-hidden="tru
 export const masters = (value) => (Array.isArray(value) ? value : [value, pixelFit(value)]);
 
 let total = 0;
+const symbols = []; // every glyph in one file: <svg class="i"><use href="icons/glyphs.svg#search-16"/></svg>
 const groups = {};
 // Every drawing a component may hold inline, old and new: markup -> masters.
 const known = new Map();
@@ -89,6 +90,8 @@ for (const group of Object.keys(GROUPS)) {
       put(`icons/glyphs/${set}/${group}/${name}.svg`, fileSvg(name, m24, 24, ink));
       put(`icons/glyphs/${set}/${group}/${name}-16.svg`, fileSvg(name, m16, 16, ink));
     }
+    for (const [id, markup, stroke] of [[name, m24, 1.5], [`${name}-16`, m16, 2]])
+      symbols.push(`<symbol id="${id}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${stroke}" stroke-linecap="square">${markup}</symbol>`);
     total++;
   }
   // Files for names that left the source would linger: report them.
@@ -98,6 +101,8 @@ for (const group of Object.keys(GROUPS)) {
     if (!names.has(n)) throw new Error(`icons/glyphs/*/${group}/${f} has no source drawing in icons/src/glyphs/${group}.json`);
   }
 }
+
+put('icons/glyphs.svg', `<svg xmlns="http://www.w3.org/2000/svg">\n${symbols.join('\n')}\n</svg>\n`);
 
 // Glyphs drawn inline in components: a changed drawing is copied in, so no
 // component keeps an old one. The glyph inside a file icon belongs to

@@ -52,10 +52,17 @@ public sealed class Stage : IDisposable
         Run();
     }
 
-    public void Click(Visual target)
+    public Point Point(Visual target)
     {
         var at = target.TranslatePoint(new Point(target.Bounds.Width / 2, target.Bounds.Height / 2), Window)!.Value;
         Window.MouseMove(at);
+        Run();
+        return at;
+    }
+
+    public void Click(Visual target)
+    {
+        var at = Point(target);
         Window.MouseDown(at, MouseButton.Left);
         Window.MouseUp(at, MouseButton.Left);
         Run();

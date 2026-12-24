@@ -1,6 +1,6 @@
-<Grid xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Avalonia" RowSpacing="8" RowDefinitions="Auto,Auto" TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="14" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}" MaxWidth="340" Width="340" HorizontalAlignment="Left">
+<Grid xmlns:vs="urn:vaporsoft" RowSpacing="8" RowDefinitions="Auto,Auto" TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="14" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}" MaxWidth="340" Width="340" HorizontalAlignment="Left">
   <TextBlock Text="TAGS" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LetterSpacing="1.2" LineHeight="12" TextWrapping="Wrap" Grid.Row="0"/>
-  <TextBox Classes="iw" PlaceholderText="Add a tag" Height="44" vs:Tags.Input="True" Grid.Row="1">
+  <TextBox PlaceholderText="Add a tag" Height="44" vs:Tags.Input="True" Grid.Row="1">
     <TextBox.InnerLeftContent>
       <ItemsControl Margin="12,0,0,0" VerticalAlignment="Center">
         <ItemsControl.ItemsPanel>
@@ -14,7 +14,7 @@
               <StackPanel Spacing="8" Orientation="Horizontal" HorizontalAlignment="Left" TextElement.FontFamily="{DynamicResource Vs.Font.Mono}" TextElement.FontSize="11" TextElement.FontWeight="Medium" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
                 <TextBlock LineHeight="15.4" VerticalAlignment="Center" Text="{Binding}"/>
                 <Button Classes="chip-button" AutomationProperties.Name="Remove tag" HorizontalAlignment="Stretch" VerticalAlignment="Center">
-                  <ContentControl Template="{StaticResource Vs.Glyph.close-16}" Width="16" Height="16" Foreground="{DynamicResource Vs.Brush.Mute}" Focusable="False"/>
+                  <vs:Icon Kind="close" Foreground="{DynamicResource Vs.Brush.Mute}"/>
                 </Button>
               </StackPanel>
             </Border>

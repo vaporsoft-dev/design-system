@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Sign in</title>
+  <!-- ../../../ is the folder of the package. -->
+  <link rel="stylesheet" href="../../../tokens/tokens.css">
+  <link rel="stylesheet" href="../../../css/parts/core.min.css">
+  <link rel="stylesheet" href="../../../css/parts/button.min.css">
+  <link rel="stylesheet" href="../../../css/parts/link.min.css">
+  <link rel="stylesheet" href="../../../css/parts/text-field.min.css">
+  <link rel="stylesheet" href="../../../css/parts/choice.min.css">
+  <link rel="stylesheet" href="../../../css/parts/app-page.min.css">
+  <script src="../../../js/vaporsoft.js" defer></script>
+</head>
+<body>
+  <main class="app-mid">
+    <form class="app-form">
+      <h1>Sign in</h1>
+      <label class="fld">
+        <span class="f-l">Email</span>
+        <span class="iw"><svg class="i" aria-hidden="true"><use href="../../../icons/glyphs.svg#mail-16"/></svg><input type="email" autocomplete="email" placeholder="name@example.com" required></span>
+      </label>
+      <!-- e marks a field with an error; the message says what to do. -->
+      <label class="fld e">
+        <span class="f-l">Password</span>
+        <span class="iw"><svg class="i" aria-hidden="true"><use href="../../../icons/glyphs.svg#key-16"/></svg><input type="password" autocomplete="current-password" aria-invalid="true" aria-describedby="password-error"></span>
+        <span class="f-h" id="password-error">Enter your password.</span>
+      </label>
+      <span class="ch"><span class="cbx on" role="checkbox" aria-checked="true" aria-label="Keep me signed in" tabindex="0"><svg class="i" aria-hidden="true"><use href="../../../icons/glyphs.svg#check-16"/></svg></span>Keep me signed in</span>
+      <button class="btn p" type="submit">Sign in</button>
+      <a class="lnk" href="#">Forgot password</a>
+    </form>
+  </main>
+</body>
+</html>

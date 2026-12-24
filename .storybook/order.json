@@ -263,6 +263,7 @@
   "Overlays",
   [
    "Dialog",
+   "File Picker",
    "Drawer",
    "Popover",
    "Menu",
@@ -322,6 +323,11 @@
    "Nfty Export",
    "Sen Creator",
    "Sign In Flow"
+  ],
+  "App pages",
+  [
+   "App Page",
+   "Settings Row"
   ]
  ]
 ]

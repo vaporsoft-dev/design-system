@@ -2,6 +2,9 @@
 
 A 9 px dot in the language's GitHub colour, the name in mono, and an optional share. Use in product pages, repo cards and trees. These dots are the one place outside the palette where colour comes from elsewhere, because people already know them from GitHub.
 
+- **Use it for** the programming language of a file or a repository.
+- **Not for** other labels; use Tag.
+
 ## Styles
 
 Add one class to each `.lng`.

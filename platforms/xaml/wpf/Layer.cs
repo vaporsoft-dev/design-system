@@ -25,32 +25,57 @@ namespace Vaporsoft
         /// <summary>Width over height (CSS aspect-ratio): the layer takes the height that keeps it. 0 for none.</summary>
         public static readonly DependencyProperty RatioProperty = DependencyProperty.Register(nameof(Ratio), typeof(double), typeof(Layer),
             new FrameworkPropertyMetadata(0.0, FrameworkPropertyMetadataOptions.AffectsMeasure));
+        /// <summary>Width by height, such as 1.6. The layer keeps this shape. 0 takes the size of its content.</summary>
         public double Ratio { get => (double)GetValue(RatioProperty); set => SetValue(RatioProperty, value); }
 
+        /// <summary>Defines the Left property.</summary>
         public static readonly DependencyProperty LeftProperty = Offset("Left");
+        /// <summary>Defines the Top property.</summary>
         public static readonly DependencyProperty TopProperty = Offset("Top");
+        /// <summary>Defines the Right property.</summary>
         public static readonly DependencyProperty RightProperty = Offset("Right");
+        /// <summary>Defines the Bottom property.</summary>
         public static readonly DependencyProperty BottomProperty = Offset("Bottom");
+        /// <summary>Defines the BoxWidth property.</summary>
         public static readonly DependencyProperty BoxWidthProperty = Offset("BoxWidth");
+        /// <summary>Defines the BoxHeight property.</summary>
         public static readonly DependencyProperty BoxHeightProperty = Offset("BoxHeight");
+        /// <summary>Defines the ShiftX property.</summary>
         public static readonly DependencyProperty ShiftXProperty = Offset("ShiftX");
+        /// <summary>Defines the ShiftY property.</summary>
         public static readonly DependencyProperty ShiftYProperty = Offset("ShiftY");
 
+        /// <summary>The distance from the left edge of the layer, such as 12, 50% or 50%+21.</summary>
         public static string? GetLeft(DependencyObject c) => (string?)c.GetValue(LeftProperty);
+        /// <summary>The distance from the left edge of the layer, such as 12, 50% or 50%+21.</summary>
         public static void SetLeft(DependencyObject c, string? v) => c.SetValue(LeftProperty, v);
+        /// <summary>The distance from the top edge.</summary>
         public static string? GetTop(DependencyObject c) => (string?)c.GetValue(TopProperty);
+        /// <summary>The distance from the top edge.</summary>
         public static void SetTop(DependencyObject c, string? v) => c.SetValue(TopProperty, v);
+        /// <summary>The distance from the right edge.</summary>
         public static string? GetRight(DependencyObject c) => (string?)c.GetValue(RightProperty);
+        /// <summary>The distance from the right edge.</summary>
         public static void SetRight(DependencyObject c, string? v) => c.SetValue(RightProperty, v);
+        /// <summary>The distance from the bottom edge.</summary>
         public static string? GetBottom(DependencyObject c) => (string?)c.GetValue(BottomProperty);
+        /// <summary>The distance from the bottom edge.</summary>
         public static void SetBottom(DependencyObject c, string? v) => c.SetValue(BottomProperty, v);
+        /// <summary>The width of the part, in pixels or percent of the layer.</summary>
         public static string? GetBoxWidth(DependencyObject c) => (string?)c.GetValue(BoxWidthProperty);
+        /// <summary>The width of the part, in pixels or percent of the layer.</summary>
         public static void SetBoxWidth(DependencyObject c, string? v) => c.SetValue(BoxWidthProperty, v);
+        /// <summary>The height of the part, in pixels or percent of the layer.</summary>
         public static string? GetBoxHeight(DependencyObject c) => (string?)c.GetValue(BoxHeightProperty);
+        /// <summary>The height of the part, in pixels or percent of the layer.</summary>
         public static void SetBoxHeight(DependencyObject c, string? v) => c.SetValue(BoxHeightProperty, v);
+        /// <summary>Moves the part sideways by a share of its own width.</summary>
         public static string? GetShiftX(DependencyObject c) => (string?)c.GetValue(ShiftXProperty);
+        /// <summary>Moves the part sideways by a share of its own width.</summary>
         public static void SetShiftX(DependencyObject c, string? v) => c.SetValue(ShiftXProperty, v);
+        /// <summary>Moves the part down by a share of its own height.</summary>
         public static string? GetShiftY(DependencyObject c) => (string?)c.GetValue(ShiftYProperty);
+        /// <summary>Moves the part down by a share of its own height.</summary>
         public static void SetShiftY(DependencyObject c, string? v) => c.SetValue(ShiftYProperty, v);
 
         static bool Placed(UIElement c) =>
@@ -76,6 +101,7 @@ namespace Vaporsoft
             return sum;
         }
 
+        /// <inheritdoc/>
         protected override Size MeasureOverride(Size available)
         {
             // A kept ratio fixes the height from the width the parent offers.
@@ -103,6 +129,7 @@ namespace Vaporsoft
             return new Size(w, h);
         }
 
+        /// <inheritdoc/>
         protected override Size ArrangeOverride(Size size)
         {
             foreach (UIElement c in InternalChildren)

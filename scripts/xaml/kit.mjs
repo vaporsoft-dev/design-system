@@ -1,0 +1,529 @@
+// The controls of the WPF and Avalonia packages: the one place that says what
+// each is called, what it is for and which properties it has. From it come
+// the property code with its XML docs (kit-code.mjs) and the index agents read
+// (scripts/agent-index.mjs), so the two can't differ.
+//
+//   web      the component in components/ with the same look
+//   use/not  when to pick the control, and what to pick instead
+//   props    name: [type, default, what it does]. "binding" is a path into an
+//            item of ItemsSource, "brush" a colour, an [array] the allowed values.
+//   content  what goes between the tags
+//   events   name: what happened
+
+export const CONTROLS = {
+  // ---------- whole screens ----------
+  AppWindow: {
+    base: 'Window', web: 'AppWindow',
+    summary: 'The window of an app: title bar, sidebar, page and status bar.',
+    use: 'As the main window of every app. It draws the title bar and shows toasts.',
+    not: 'For a dialog; use a plain Window.',
+    content: 'The page: an AppPage, or a ContentControl bound to the current one.',
+    props: {
+      Mark: ['string', null, 'The kanji on the seal in the title bar.'],
+      Subtitle: ['string', null, 'Small text after the title, such as the document or the version.'],
+      Look: [['System', 'Windows', 'Mac', 'Gnome', 'Studio'], 'System', 'How the title bar looks. System follows the computer; Studio is the ink bar of the Vaporsoft apps.'],
+      Menu: ['object', null, 'What stands after the title, such as a Menu.'],
+      Tabs: ['object', null, 'Tabs in the title bar: a TabStrip.'],
+      Tools: ['controls', null, 'Buttons before the window keys.'],
+      Sidebar: ['object', null, 'What stands left of the page, usually a Sidebar.'],
+      SidebarWidth: ['double', 240, 'The width of the sidebar.'],
+      StatusBar: ['object', null, 'What stands below the page, usually a StatusBar.'],
+    },
+    example: `<vs:AppWindow xmlns="https://github.com/avaloniaui" xmlns:vs="urn:vaporsoft"
+              Title="Sample" Mark="彰" Look="Studio" Width="1200" Height="800">
+  <vs:AppWindow.Sidebar>
+    <vs:Sidebar SelectedIndex="0">
+      <vs:SidebarItem Icon="home" Title="Overview"/>
+      <vs:SidebarItem Icon="settings" Title="Settings"/>
+    </vs:Sidebar>
+  </vs:AppWindow.Sidebar>
+  <vs:AppPage Title="Overview"/>
+</vs:AppWindow>`,
+  },
+  AppPage: {
+    base: 'ItemsControl', web: 'AppPage',
+    summary: 'A page of an app: its head, then its sections below each other, with the right spaces.',
+    use: 'As the root of every screen. It scrolls by itself.',
+    not: 'Inside another AppPage; use Section.',
+    content: 'Sections, tables, charts or any controls, one below the other.',
+    props: {
+      Title: ['string', null, 'The title of the page.'],
+      Kanji: ['string', null, 'One or two kanji for the seal beside the title.'],
+      Number: ['string', null, 'The number of the page in the app, such as 02.'],
+      Path: ['string', null, 'Where the page is, such as Akira / Settings. Shown in capitals.'],
+      DocumentId: ['string', null, 'The document id at the far end of the first line.'],
+      Actions: ['controls', null, 'Buttons or a search field at the end of the title line, beside each other.'],
+      Fill: ['bool', false, 'Gives the last child all the height that is left and stops the page from scrolling. For a Table or a list that scrolls itself.'],
+    },
+    example: `<vs:AppPage Kanji="設" Number="02" Path="Sample / Settings" Title="Settings">
+  <vs:Section Number="01" Title="General">
+    <vs:SettingsRow Title="Start with the computer"><ToggleSwitch/></vs:SettingsRow>
+  </vs:Section>
+</vs:AppPage>`,
+  },
+  PageHeader: {
+    base: 'ItemsControl', web: 'SectionHead',
+    summary: 'The head of a page: seal, number, path, document id, title and actions.',
+    use: 'Only when a screen is not an AppPage.',
+    not: 'Inside an AppPage, which has the same properties.',
+    content: 'The actions at the end of the title line, beside each other.',
+    props: {
+      Title: ['string', null, 'The title.'],
+      Kanji: ['string', null, 'One or two kanji for the seal.'],
+      Number: ['string', null, 'The number, such as 02.'],
+      Path: ['string', null, 'Where the page is. Shown in capitals.'],
+      DocumentId: ['string', null, 'The document id at the far end.'],
+    },
+    example: `<vs:PageHeader Kanji="動" Number="03" Path="Sample / Processes" Title="Processes">
+  <Button Content="Refresh"/>
+</vs:PageHeader>`,
+  },
+  Section: {
+    base: 'ItemsControl', web: 'SectionHead',
+    summary: 'A captioned box of rows: a group of settings, details or anything else.',
+    use: 'To group what belongs together on an AppPage. Draws the box and the lines between the rows.',
+    not: 'Around a Table, or another Section.',
+    content: 'The rows, one below the other: SettingsRow, Detail, or any control.',
+    props: {
+      Number: ['string', null, 'The number of the section on its page, such as 01.'],
+      Title: ['string', null, 'What the section shows. Shown in capitals.'],
+      Actions: ['controls', null, 'What stands at the end of the caption: a TextBlock with a count, or small buttons.'],
+      Note: ['string', null, 'A sentence below the box.'],
+      Boxed: ['bool', true, 'Draws the box and the lines. Turn it off for content with a border of its own.'],
+    },
+    example: `<vs:Section Number="01" Title="Privacy" Note="Nothing leaves this computer.">
+  <vs:SettingsRow Title="Hide command lines" Help="They can hold passwords."><ToggleSwitch IsChecked="True"/></vs:SettingsRow>
+</vs:Section>`,
+  },
+  Caption: {
+    base: 'ItemsControl', web: 'SectionHead',
+    summary: 'A small numbered caption with a line under it.',
+    use: 'Above a Table, a chart or a card that is not in a Section.',
+    not: 'Above a Section, which has a caption of its own.',
+    content: 'What stands at the far end: a TextBlock with a count, or small buttons.',
+    props: {
+      Number: ['string', null, 'The number, such as 01.'],
+      Title: ['string', null, 'What is below. Shown in capitals.'],
+    },
+    example: `<vs:Caption Number="01" Title="Running"/>`,
+  },
+
+  // ---------- settings and details ----------
+  SettingsRow: {
+    base: 'ItemsControl', web: 'SettingsRow',
+    summary: 'One setting: title and help on the left, its control on the right.',
+    use: 'For every setting, inside a Section.',
+    not: 'For a value nobody can change; use Detail.',
+    content: 'The control: a ToggleSwitch, ComboBox, Segments, TextBox or Button. It takes its accessible name from the title. More controls stand beside it, such as a Button or a TextBlock with the unit.',
+    props: {
+      Title: ['string', null, 'What the setting does.'],
+      Help: ['string', null, 'One sentence below the title.'],
+      Icon: ['string', null, 'The name of an icon before the title.'],
+      Details: ['controls', null, 'More rows, shown below when the row is open. The row gets a chevron.'],
+      IsExpanded: ['bool', false, 'Whether the details are open.', 'TwoWay'],
+    },
+    example: `<vs:SettingsRow Title="Folder" Help="New files are saved here.">
+  <TextBox Text="{Binding Folder}" Width="240"/>
+  <Button Content="Choose" Command="{Binding ChooseFolder}"/>
+</vs:SettingsRow>`,
+  },
+  Detail: {
+    base: 'ContentControl', web: 'DetailList',
+    summary: 'One name and its value. Text that does not fit is trimmed and shown in full in a tooltip.',
+    use: 'For facts, in a Section or a DetailList.',
+    not: 'For something that can be changed; use SettingsRow.',
+    content: 'Something else than text as the value, such as a Status.',
+    props: {
+      Title: ['string', null, 'The name of the value.'],
+      Value: ['object', null, 'The value.'],
+      Note: ['string', null, 'An explanation, shown by an info icon after the value.'],
+      Group: ['string', null, 'The heading the row stands under. Set by DetailList.'],
+    },
+    example: `<vs:Detail Title="Processor" Value="8 cores"/>`,
+  },
+  DetailList: {
+    base: 'ItemsControl', web: 'DetailList',
+    summary: 'Names and values from a list, with group headings.',
+    use: 'When the rows come from data. Bind ItemsSource and name the parts of an item.',
+    not: 'For more than one value per row; use Table.',
+    content: 'Detail elements, when the rows are fixed.',
+    props: {
+      TitleBinding: ['binding', null, 'The name of the value.'],
+      ValueBinding: ['binding', null, 'The value.'],
+      NoteBinding: ['binding', null, 'The explanation behind the info icon.'],
+      GroupBinding: ['binding', null, 'The group. A heading appears where it changes.'],
+    },
+    example: `<vs:DetailList ItemsSource="{Binding Details}" TitleBinding="{Binding Name}" ValueBinding="{Binding Value}"/>`,
+  },
+
+  // ---------- lists and choices ----------
+  Sidebar: {
+    base: 'ListBox', web: 'Sidebar',
+    summary: 'The pages of an app: icon, name, a count or summary, and group headings. One is selected.',
+    use: 'For the main navigation, in AppWindow.Sidebar.',
+    not: 'For two to five views of the same thing; use a TabControl.',
+    content: 'SidebarItem elements, when the pages are fixed.',
+    props: {
+      IconBinding: ['binding', null, 'The name of the icon.'],
+      TitleBinding: ['binding', null, 'The name.'],
+      DetailBinding: ['binding', null, 'A count or short summary at the end.'],
+      GroupBinding: ['binding', null, 'The group. A heading appears where it changes.'],
+    },
+    example: `<vs:Sidebar ItemsSource="{Binding Pages}" SelectedItem="{Binding Page}"
+            IconBinding="{Binding Icon}" TitleBinding="{Binding Name}" GroupBinding="{Binding Group}"/>`,
+  },
+  SidebarItem: {
+    base: 'ListBoxItem', web: 'Sidebar',
+    summary: 'One page in a Sidebar.',
+    use: 'Inside a Sidebar with fixed pages.',
+    not: 'On its own.',
+    props: {
+      Icon: ['string', null, 'The name of the icon.'],
+      Title: ['string', null, 'The name of the page.'],
+      Detail: ['string', null, 'A count or short summary at the end.'],
+      Group: ['string', null, 'The group. A heading appears above the first item of each.'],
+    },
+    example: `<vs:SidebarItem Icon="cpu" Title="Processes" Detail="312" Group="System"/>`,
+  },
+  Table: {
+    base: 'TemplatedControl', web: 'Table',
+    summary: 'Rows and columns from a list: sorting by header, selection, keyboard, a header that stays, and only the visible rows drawn.',
+    use: 'For lists with two or more values per row, up to many thousands of rows.',
+    not: 'For names and values; use DetailList.',
+    content: 'The columns.',
+    props: {
+      ItemsSource: ['list', null, 'The rows. An observable list is followed as it changes.'],
+      SelectedItem: ['object', null, 'The selected row.', 'TwoWay'],
+      SortColumn: ['Column', null, 'The column the rows are sorted by.', 'TwoWay'],
+      SortDescending: ['bool', false, 'Sorts from high to low.', 'TwoWay'],
+      RowHeight: ['double', 36, 'The height of a row.'],
+      EmptyTitle: ['string', 'Nothing here', 'What an empty table says.'],
+      EmptyMessage: ['string', null, 'Why it is empty.'],
+    },
+    events: { Activated: 'A row was double-clicked, or Enter was pressed on it.' },
+    example: `<vs:Table ItemsSource="{Binding Processes}" SelectedItem="{Binding Selected}">
+  <vs:Column Title="Name" Binding="{Binding Name}" Width="2*"/>
+  <vs:Column Title="Memory" Binding="{Binding Memory}" Format="{}{0:N0} KB" IsNumber="True" Width="120"/>
+</vs:Table>`,
+  },
+  Column: {
+    base: 'StyledElement', web: 'Table',
+    summary: 'One column of a Table.',
+    use: 'Inside a Table.',
+    not: 'Anywhere else.',
+    props: {
+      Title: ['string', null, 'The header. Shown in capitals.'],
+      Binding: ['binding', null, 'What the cells show, and what the column sorts by.'],
+      SortBinding: ['binding', null, 'What the column sorts by, when that is not what it shows.'],
+      Format: ['string', null, 'How a value is written, such as {}{0:N1} %.'],
+      Width: ['GridLength', '*', 'A number of pixels, or a share of what is left such as 2*. A date with a time needs 120, a number with its unit 100, a state 112.'],
+      MinWidth: ['double', 48, 'The least width of a column with a share.'],
+      IsNumber: ['bool', false, 'Sets the column in digits of one width, against the right edge. The first click sorts from high to low.'],
+      Sort: [['None', 'Ascending', 'Descending'], 'None', 'Sorts the table by this column at first.'],
+      CanSort: ['bool', true, 'Whether a click on the header sorts.'],
+      CellTemplate: ['template', null, 'Something else than text in the cells.'],
+    },
+    example: `<vs:Column Title="Started" Binding="{Binding Started}" Format="{}{0:t}" Width="96"/>`,
+  },
+  Segments: {
+    base: 'ListBox', web: 'ButtonGroup',
+    summary: 'One choice out of two to five, all in view.',
+    use: 'For a mode or a filter, or as the control of a SettingsRow.',
+    not: 'For more than five choices, or long names; use a ComboBox. For pages; use a TabControl.',
+    content: 'Text, or Segment elements with an icon.',
+    props: {
+      IconBinding: ['binding', null, 'The name of the icon.'],
+      TitleBinding: ['binding', null, 'The text.'],
+    },
+    example: `<vs:Segments SelectedIndex="0"><vs:Segment Title="List" Icon="list"/><vs:Segment Title="Grid" Icon="grid"/></vs:Segments>`,
+  },
+  Segment: {
+    base: 'ListBoxItem', web: 'ButtonGroup',
+    summary: 'One choice in Segments.',
+    use: 'Inside Segments.',
+    not: 'On its own.',
+    props: {
+      Icon: ['string', null, 'The name of the icon.'],
+      Title: ['string', null, 'The text. Shown in capitals.'],
+    },
+    example: `<vs:Segment Title="Grid" Icon="grid"/>`,
+  },
+  ThemeSwitch: {
+    base: 'TemplatedControl', web: 'ThemeToggle',
+    summary: 'Light, dark or the theme of the computer. Changes the whole app by itself.',
+    use: 'In the settings of an app, in a SettingsRow.',
+    not: 'As a switch for something else.',
+    props: {
+      Choice: [['System', 'Light', 'Dark'], 'System', 'The chosen theme. Bind it to keep the choice.', 'TwoWay'],
+      ShowText: ['bool', true, 'Shows the names beside the icons.'],
+    },
+    example: `<vs:ThemeSwitch Choice="{Binding Theme}"/>`,
+  },
+
+  // ---------- values ----------
+  Stat: {
+    base: 'ContentControl', web: 'StatBlock',
+    summary: 'One number with its name, unit and change, and room for a chart.',
+    use: 'On a dashboard, two to four beside each other in a UniformGrid.',
+    not: 'For a row of facts; use Detail.',
+    content: 'A LineChart or Meter below the number.',
+    props: {
+      Title: ['string', null, 'The name of the number. Shown in capitals.'],
+      Value: ['object', null, 'The number.'],
+      Unit: ['string', null, 'The unit, small after the number.'],
+      Change: ['string', null, 'How it changed, such as +4 %.'],
+      ChangeKind: [['Neutral', 'Ok', 'Warn', 'Danger', 'Info'], 'Neutral', 'The colour of the change.'],
+      Icon: ['string', null, 'The name of an icon before the title.'],
+    },
+    example: `<vs:Stat Title="Processor" Value="{Binding Load}" Unit="%" Icon="cpu"/>`,
+  },
+  Meter: {
+    base: 'Control', web: 'Progress',
+    summary: 'A share as a bar, a row of segments or the three by three loom.',
+    use: 'For how full or busy something is. Turns to the warning colours by itself.',
+    not: 'For work that finishes; use a ProgressBar.',
+    props: {
+      Value: ['double', 0, 'The value.'],
+      Minimum: ['double', 0, 'The lowest value.'],
+      Maximum: ['double', 100, 'The highest value.'],
+      Look: [['Bar', 'Segments', 'Loom'], 'Bar', 'How it is drawn.'],
+      Count: ['int', 20, 'The number of segments.'],
+      WarnAt: ['double', 'NaN', 'From this value on the meter has the warning colour.'],
+      DangerAt: ['double', 'NaN', 'From this value on the meter has the danger colour.'],
+      Fill: ['brush', null, 'The colour of the used part.'],
+      Track: ['brush', null, 'The colour of the rest.'],
+    },
+    example: `<vs:Meter Value="{Binding DiskUse}" WarnAt="80" DangerAt="95" Look="Segments"/>`,
+  },
+  LineChart: {
+    base: 'Control', web: 'ChartKit',
+    summary: 'One to four lines over time, with a grid and numbers. Cheap to redraw every second.',
+    use: 'For live values. Give each LineSeries an observable list and add to it.',
+    not: 'For parts of a whole, or fewer than about ten values.',
+    content: 'The LineSeries.',
+    props: {
+      Minimum: ['double', 0, 'The value at the bottom.'],
+      Maximum: ['double', 100, 'The value at the top. NaN fits the highest value.'],
+      Capacity: ['int', 0, 'How many values fit across. With fewer the line grows from the right. 0 fits what there is.'],
+      GridLines: ['int', 4, 'The number of steps between the bottom and the top.'],
+      Format: ['string', '{0:0}', 'How the numbers at the grid are written.'],
+      Labels: ['string', null, 'Texts below the chart from left to right, parted by commas, such as -60 s, -30 s, now.'],
+      ShowAxis: ['bool', true, 'Shows the grid, the numbers and the labels. Turn it off for a small line in a Stat.'],
+    },
+    example: `<vs:LineChart Labels="-60 s, -30 s, now" Capacity="60" Height="200">
+  <vs:LineSeries Title="Processor" Values="{Binding Load}"/>
+</vs:LineChart>`,
+  },
+  LineSeries: {
+    base: 'StyledElement', web: 'ChartKit',
+    summary: 'One line of a LineChart.',
+    use: 'Inside a LineChart.',
+    not: 'Anywhere else.',
+    props: {
+      Title: ['string', null, 'The name of the line.'],
+      Values: ['numbers', null, 'The values, oldest first. NaN leaves a gap. An observable list is followed as it changes.'],
+      Stroke: ['brush', null, 'The colour. By default the chart colours in order.'],
+    },
+    example: `<vs:LineSeries Title="Memory" Values="{Binding Memory}"/>`,
+  },
+  SpecChip: {
+    base: 'ContentControl', web: 'SpecChip',
+    summary: 'A small name over its value, for a row of facts.',
+    use: 'Two to six beside each other in a horizontal StackPanel.',
+    not: 'For a list of facts; use Detail.',
+    content: 'Something else than text as the value.',
+    props: { Title: ['string', null, 'The name. Shown in capitals.'], Value: ['object', null, 'The value.'] },
+    example: `<vs:SpecChip Title="Version" Value="1.4.1"/>`,
+  },
+
+  // ---------- states and messages ----------
+  Status: {
+    base: 'ContentControl', web: 'StatusIndicator',
+    summary: 'A coloured dot with a word.',
+    use: 'For the state of a device, a service or a row.',
+    not: 'As decoration. The word is needed: colour alone does not reach everyone.',
+    content: 'The word.',
+    props: { Kind: [['Neutral', 'Ok', 'Warn', 'Danger', 'Info'], 'Neutral', 'The colour.'] },
+    example: `<vs:Status Kind="Ok">Running</vs:Status>`,
+  },
+  StatusBar: {
+    base: 'ItemsControl', web: 'StatusBar',
+    summary: 'The line at the bottom of a window.',
+    use: 'In AppWindow.StatusBar, for state that is always true: connection, counts, version.',
+    not: 'For a message that passes; use a toast.',
+    content: 'Status elements or text, from the left.',
+    props: { End: ['object', null, 'What stands at the far end.'] },
+    example: `<vs:StatusBar End="1.4.1"><vs:Status Kind="Ok">Connected</vs:Status><TextBlock Text="312 processes"/></vs:StatusBar>`,
+  },
+  PlatformBadge: {
+    base: 'TemplatedControl', web: 'PlatformBadge',
+    summary: 'The mark and name of an operating system.',
+    use: 'Where something works on some systems only.',
+    not: 'For anything else than a system; use Status or SpecChip.',
+    props: { Platform: [['Windows', 'Mac', 'Linux'], 'Windows', 'The system.'] },
+    example: `<vs:PlatformBadge Platform="Linux"/>`,
+  },
+  Seal: {
+    base: 'TemplatedControl', web: 'Seal',
+    summary: 'A tilted carmine stamp with a kanji.',
+    use: 'Once on a page at most, to sign it: an about page, a certificate.',
+    not: 'As an icon or a button.',
+    props: { Kanji: ['string', '彰', 'One kanji.'] },
+    example: `<vs:Seal Kanji="彰"/>`,
+  },
+  EmptyState: {
+    base: 'ContentControl', web: 'EmptyState',
+    summary: 'Says why there is nothing to show, and what to do.',
+    use: 'In place of an empty list, page or search result, and for an error that stops a page.',
+    not: 'While something loads; use a ProgressBar.',
+    content: 'One button that leads on.',
+    props: {
+      Kanji: ['string', '空', 'The kanji of the state: 空 empty, 無 nothing found, 断 error.'],
+      Title: ['string', null, 'What is missing.'],
+      Message: ['string', null, 'Why, and what helps.'],
+    },
+    example: `<vs:EmptyState Title="No alerts" Message="Alerts appear here when a value passes its limit.">
+  <Button Content="Set limits"/>
+</vs:EmptyState>`,
+  },
+  NotificationList: {
+    base: 'ItemsControl', web: 'NotificationCentre',
+    summary: 'Messages from a list, with an unread mark, a button that marks all as read, and an empty state.',
+    use: 'For messages that stay until they are read.',
+    not: 'For one message that passes; use a toast.',
+    content: 'Notification elements, when the messages are fixed.',
+    props: {
+      Title: ['string', 'Notifications', 'The head of the list.'],
+      TitleBinding: ['binding', null, 'The title of a message.'],
+      MessageBinding: ['binding', null, 'The text of a message.'],
+      TimeBinding: ['binding', null, 'When it came.'],
+      KindBinding: ['binding', null, 'Its kind: Neutral, Ok, Warn, Danger or Info.'],
+      IsReadBinding: ['binding', null, 'Whether it was read. Written back when all are marked.'],
+      EmptyText: ['string', 'You have read everything.', 'What the list says without messages.'],
+    },
+    example: `<vs:NotificationList ItemsSource="{Binding Messages}" TitleBinding="{Binding Title}"
+                     TimeBinding="{Binding Time}" IsReadBinding="{Binding IsRead}"/>`,
+  },
+  Notification: {
+    base: 'TemplatedControl', web: 'NotificationCentre',
+    summary: 'One message in a NotificationList.',
+    use: 'Inside a NotificationList with fixed messages.',
+    not: 'As a toast.',
+    props: {
+      Title: ['string', null, 'The title.'],
+      Message: ['string', null, 'The text.'],
+      Time: ['object', null, 'When it came.'],
+      Kind: [['Neutral', 'Ok', 'Warn', 'Danger', 'Info'], 'Neutral', 'The colour of its icon.'],
+      IsRead: ['bool', false, 'Whether it was read. Unread messages have a carmine mark.', 'TwoWay'],
+    },
+    example: `<vs:Notification Title="Update installed" Time="09:12" Kind="Ok"/>`,
+  },
+  Toast: {
+    base: 'TemplatedControl', web: 'Toast',
+    summary: 'A short message that passes.',
+    use: 'After something the user did. In an AppWindow call Toast.Show(this, "Saved").',
+    not: 'For anything that needs an answer.',
+    props: {
+      Title: ['string', null, 'What happened.'],
+      Message: ['string', null, 'More, in one sentence.'],
+      Kind: [['Neutral', 'Ok', 'Warn', 'Danger', 'Info'], 'Neutral', 'The colour of its icon.'],
+    },
+    example: `<vs:Toast Title="Saved" Kind="Ok"/>`,
+  },
+
+  // ---------- files ----------
+  FileDrop: {
+    base: 'TemplatedControl', web: 'FileDrop',
+    summary: 'A well that takes files by drop or by click, and lists them with their progress.',
+    use: 'For adding files to something: an upload, an import. Handle Added, then set Progress and call Done or Fail on each file.',
+    not: 'For one path in a form; use a TextBox with a button that shows a FilePicker.',
+    props: {
+      Accept: ['string', null, 'The types it takes, such as Images: .png .jpg; Archives: .zip. All when it is not set.'],
+      MaxSize: ['double', 'NaN', 'The largest file, in megabytes.'],
+      Multiple: ['bool', true, 'Takes more than one file. Without it a new file replaces the last one.'],
+      Hint: ['string', null, 'A line below, such as PNG, SVG or ZIP, up to 50 MB.'],
+    },
+    events: { Added: 'Files were added, or Retry was pressed on one. The files are in Files of the event.' },
+    example: `<vs:FileDrop Accept="Images: .png .svg; Archives: .zip" MaxSize="50" Hint="PNG, SVG or ZIP, up to 50 MB"/>`,
+  },
+  FilePicker: {
+    base: 'TemplatedControl', web: 'FilePicker',
+    summary: 'The files of the computer: places, folders, search, sorting and types, to open, save or choose a folder.',
+    use: 'From code: var paths = await FilePicker.ShowAsync(this, new() { Accept = "Images: .png .jpg" }). It is empty when the person cancels.',
+    not: 'For files dropped onto the app; use FileDrop. In a browser or on a phone, which have a picker of their own; use the StorageProvider.',
+    props: {
+      Mode: [['Open', 'Save', 'Folder'], 'Open', 'What it is for.'],
+      Path: ['string', null, 'The folder it is in. Starts in the home folder.', 'TwoWay'],
+      Accept: ['string', null, 'The types to choose from, such as Images: .png .jpg; Documents: .pdf. In Save the first one is added to a name without it.'],
+      Multiple: ['bool', false, 'Whether more than one file can be opened.'],
+      FileName: ['string', null, 'The name in the field: what to save as.', 'TwoWay'],
+      Title: ['string', null, 'The title of the window that ShowAsync opens, when Open file, Save as or Choose a folder does not say enough.'],
+    },
+    events: { Accepted: 'Open, Save or Choose was pressed. The paths are in Paths of the event.', Cancelled: 'Cancel or Esc was pressed.' },
+    example: `<vs:FilePicker Mode="Save" FileName="report.pdf" Accept="PDF: .pdf"/>`,
+  },
+  Icon: {
+    base: 'Control', web: 'Glyphs',
+    summary: 'An icon by name, in the colour of the text around it.',
+    use: 'For every icon. Names are in the icon list; file types, folders, places and apps have a prefix: file/pdf, folder/music, place/trash, app/akira-win.',
+    not: 'For a picture; use Image.',
+    props: {
+      Kind: ['string', null, 'The name of the icon, such as search. An unknown name draws a crossed box and writes the closest name to the log.'],
+      Size: ['double', 16, 'Its width and height. Up to 20 it uses the drawing made for 16 pixels.'],
+    },
+    example: `<vs:Icon Kind="search"/>`,
+  },
+};
+
+// Allowed values used by more than one property become one enum.
+export const ENUMS = {
+  'Neutral,Ok,Warn,Danger,Info': ['StatusKind', 'What a state means.', ['Nothing special.', 'Good or done.', 'Needs attention.', 'Wrong or failed.', 'Worth knowing.']],
+  'System,Windows,Mac,Gnome,Studio': ['WindowLook', 'How a title bar looks.', ['Like the computer the app runs on.', 'Like Windows.', 'Like macOS.', 'Like GNOME.', 'The ink bar of the Vaporsoft apps.']],
+  'System,Light,Dark': ['ThemeChoice', 'The theme of an app.', ['The theme of the computer.', 'Always light.', 'Always dark.']],
+  'Bar,Segments,Loom': ['MeterLook', 'How a meter is drawn.', ['One bar.', 'A row of segments.', 'Three by three squares.']],
+  'None,Ascending,Descending': ['SortOrder', 'How a column is sorted.', ['Not.', 'From low to high.', 'From high to low.']],
+  'Open,Save,Folder': ['FilePickerMode', 'What a file picker is for.', null], // in shared/Files.cs
+  'Windows,Mac,Linux': ['Platform', 'An operating system.', ['Windows.', 'macOS.', 'Linux.']],
+};
+
+// Avalonia's own controls that the theme styles. Only what is special here is
+// listed: everything else works as Avalonia documents it.
+//   classes  name: what it does, set as Classes="primary small"
+export const PLATFORM_CONTROLS = {
+  Button: {
+    web: 'Button', summary: 'A button. Its text is shown in capitals.', use: 'For an action. One primary button per view.', not: 'For going to a page; use Sidebar. For one choice out of a few; use Segments.',
+    classes: { primary: 'The one main action of the view.', ghost: 'No frame, for small actions in rows and bars.', outline: 'A second brand action beside a primary one.', ink: 'The main action on a photo or a carmine ground.', danger: 'Cannot be undone.', 'danger-quiet': 'A quieter button for the same.', small: '28 high.', large: '40 high.' },
+    props: { 'vs:Icon.Lead': 'The name of an icon before the text. With only an icon the button is square; give it a ToolTip.Tip, which is also its accessible name.' },
+    example: '<Button Classes="primary" vs:Icon.Lead="save" Content="Save" Command="{Binding Save}"/>',
+  },
+  DropDownButton: { summary: 'A button that opens a menu.', use: 'For three or more actions that belong together.', not: 'For choosing a value; use ComboBox.', classes: 'Button', example: '<DropDownButton Content="Export"><DropDownButton.Flyout><MenuFlyout><MenuItem Header="PNG" Icon="image"/></MenuFlyout></DropDownButton.Flyout></DropDownButton>' },
+  ToggleButton: { summary: 'A button that stays down.', use: 'In toolbars, for a mode such as bold.', not: 'For a setting; use ToggleSwitch.', classes: 'Button', example: '<ToggleButton vs:Icon.Lead="pushpin" ToolTip.Tip="Keep on top" IsChecked="{Binding Pinned}"/>' },
+  ToggleSwitch: { web: 'Choice', summary: 'On or off, at once.', use: 'For a setting that works without saving, in a SettingsRow.', not: 'In a form with a save button; use CheckBox.', example: '<ToggleSwitch IsChecked="{Binding AutoStart}"/>' },
+  CheckBox: { web: 'Choice', summary: 'One thing that is on, off or mixed.', use: 'In forms, and for several choices out of a list.', not: 'For a setting that works at once; use ToggleSwitch.', example: '<CheckBox Content="Remember me" IsChecked="{Binding Remember}"/>' },
+  RadioButton: { web: 'Choice', summary: 'One choice out of a few, each on a line.', use: 'When every choice needs a sentence.', not: 'For short names; use Segments. For more than about seven; use ComboBox.', example: '<RadioButton GroupName="plan" Content="Every day"/>' },
+  TextBox: {
+    web: ['TextField', 'TextArea', 'SearchField'], summary: 'A field for text. With AcceptsReturn="True" it is a text area.', use: 'For names, paths, numbers and search.', not: 'For a value out of a list; use ComboBox.',
+    props: { PlaceholderText: 'What to type, shown while the field is empty.', 'vs:Icon.Lead': 'The name of an icon in the field, such as search.', PasswordChar: 'Hides the text, such as •.' },
+    example: '<TextBox vs:Icon.Lead="search" PlaceholderText="Search processes" Text="{Binding Query}"/>',
+  },
+  ComboBox: { web: 'Select', summary: 'One choice out of a list that opens.', use: 'For more than five choices, or long names.', not: 'For two to five short names; use Segments.', example: '<ComboBox ItemsSource="{Binding Intervals}" SelectedItem="{Binding Interval}"/>' },
+  Slider: { web: 'Slider', summary: 'A value in a range.', use: 'When the feel matters more than the number.', not: 'For an exact number; use NumericUpDown.', example: '<Slider Minimum="0" Maximum="100" Value="{Binding Volume}"/>' },
+  NumericUpDown: { web: 'NumberStepper', summary: 'A number with up and down keys.', use: 'For an exact number.', not: 'For text; use TextBox.', example: '<NumericUpDown Value="{Binding Seconds}" Minimum="1" Maximum="60"/>' },
+  TabControl: { web: 'Tabs', summary: 'Two to six views of the same thing.', use: 'Inside a page.', not: 'For the pages of an app; use Sidebar.', example: '<TabControl><TabItem Header="Overview"/><TabItem Header="Files"/></TabControl>' },
+  ListBox: { web: 'List', summary: 'A list of simple rows with a selection.', use: 'For one text per row.', not: 'For values to compare; use Table.', example: '<ListBox ItemsSource="{Binding Names}" SelectedItem="{Binding Name}"/>' },
+  Expander: { web: 'Accordion', summary: 'A box that opens.', use: 'For something few people need.', not: 'In settings; use SettingsRow.Details.', example: '<Expander Header="Advanced"><TextBlock Classes="body" Text="More"/></Expander>' },
+  ProgressBar: { web: 'Progress', summary: 'Work that ends.', use: 'While something loads or runs. Without a measure set IsIndeterminate.', not: 'For how full something is; use Meter.', example: '<ProgressBar Value="{Binding Percent}"/>' },
+  Menu: { web: 'Menu', summary: 'The menus of a window.', use: 'In AppWindow.Menu.', not: 'For the actions of one thing; use ContextMenu.', example: '<Menu><MenuItem Header="_File"><MenuItem Header="_Open" Icon="folder-open" InputGesture="Ctrl+O"/><Separator/><MenuItem Header="_Quit"/></MenuItem></Menu>' },
+  ContextMenu: { web: 'Menu', summary: 'The actions of a thing, by right click.', use: 'On rows and tiles. The same actions must be elsewhere too.', not: 'As the only way to an action.', example: '<Border.ContextMenu><ContextMenu><MenuItem Header="Copy" Icon="copy"/><MenuItem Header="Delete" Icon="trash" Classes="danger"/></ContextMenu></Border.ContextMenu>' },
+  MenuItem: { web: 'Menu', summary: 'One line of a menu.', use: 'In Menu, ContextMenu and MenuFlyout.', not: 'On its own.', classes: { danger: 'Cannot be undone.' }, props: { Icon: 'The name of an icon.', InputGesture: 'The shortcut, such as Ctrl+S.', ToggleType: 'CheckBox or Radio, for a line with a mark.' }, example: '<MenuItem Header="Copy" Icon="copy" InputGesture="Ctrl+C"/>' },
+  ToolTip: { web: 'Tooltip', summary: 'A short name or hint on hover and focus.', use: 'ToolTip.Tip on every button with only an icon.', not: 'For anything people must read.', example: '<Button vs:Icon.Lead="refresh" ToolTip.Tip="Refresh"/>' },
+  TextBlock: {
+    summary: 'Text. A class sets its style, a second one its colour.', use: 'For all text. Never set a font, a size or a colour by hand.', not: 'For a page title; use AppPage.',
+    classes: {
+      h1: 'Large title, on a start page.', h2: 'Title.', h3: 'Small title, above a group.', lead: 'An opening sentence.', body: 'Running text.', small: 'Small running text.', row: 'The main text of a row, 13 px.', note: 'Help under it, 12 px.', key: 'The name of a value, 10 px mono. Use vs:Capitals.Text to show it in capitals.', value: 'A value, 12 px mono.', mono: 'Code and paths.',
+      strong: 'Heavier.', ink: 'The main text colour.', soft: 'A softer one.', mute: 'The quietest.', carmine: 'The brand colour.', ok: 'Good.', warn: 'Needs attention.', danger: 'Wrong.', info: 'Worth knowing.', invert: 'On an ink ground.',
+    },
+    props: { 'vs:Capitals.Text': 'The text, shown in the capitals of the language.', 'vs:Trim.Tip': 'With TextTrimming: shows cut text in full in a tooltip.' },
+    example: '<TextBlock Classes="value ok" Text="Running"/>',
+  },
+};

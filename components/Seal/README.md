@@ -2,6 +2,9 @@
 
 The one warm gesture in a sterile system. A seal is a 2 px carmine square with an inner hairline, turned -4°, holding one or two kanji. It marks something final, never something in progress.
 
+- **Use it for** a final state, once on a view: done, released, verified.
+- **Not for** a state that changes; use StatusIndicator.
+
 | Seal | Reads | Use |
 | --- | --- | --- |
 | 済 | sumi, done | A send, an export, a payment that went through |

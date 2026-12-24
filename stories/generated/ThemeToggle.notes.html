@@ -1,4 +1,5 @@
 <p>A three-way segmented control. Put <code>data-theme-switch</code> on the group and <code>value="light"</code>, <code>"dark"</code> or <code>"system"</code> on its buttons, and <code>js/vaporsoft.js</code> does the rest: it sets <code>data-theme</code> on <code>&lt;html&gt;</code> (or on the nearest wrapper with its own <code>data-theme</code>), remembers the choice for the page, and while <strong>System</strong> is picked it follows the device's light or dark setting as it changes. The button pressed in the markup is the default until someone picks another.</p>
+<ul><li><strong>Use it for</strong> choosing light, dark or the theme of the system.</li><li><strong>Not for</strong> other settings; use Choice.</li></ul>
 <p>In a tight header, use one icon button with <code>data-theme-switch</code> and no value: it cycles light → dark → system and keeps the current state in its <code>aria-label</code>.</p>
 <h3>Change-over styles</h3>
 <p>Put the class on the element with <code>data-theme-switch</code>. They use the browser's View Transitions; where it has none, and under reduced motion, the change is instant.</p>

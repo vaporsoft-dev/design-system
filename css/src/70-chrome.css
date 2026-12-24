@@ -72,6 +72,7 @@
 .vc-find input::placeholder{color:var(--mute)}
 .vc-find>span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:16px}
 .vc-find .kbd{height:18px;min-width:18px;padding:0 5px;font-size:10px;border-bottom-width:1px;flex:none}
+label.vc-find{letter-spacing:.12em;text-transform:uppercase}
 button.vc-find{text-align:left;cursor:default}
 
 /* ---------- caption keys: every action ----------

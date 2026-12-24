@@ -269,6 +269,17 @@ function boxTemplateWpf(indent, radius, targetType) {
     `${indent}</Setter>`,
   ];
 }
+// The theme that all buttons share: the ring and the box.
+export const BOX_THEME = () => [
+  '    <ControlTheme x:Key="Vs.Box" TargetType="Button">',
+  '      <Setter Property="HorizontalContentAlignment" Value="Center"/>',
+  '      <Setter Property="VerticalContentAlignment" Value="Center"/>',
+  '      <Setter Property="Cursor" Value="Hand"/>',
+  ...FOCUS_AV('      '),
+  ...boxTemplateAv('      '),
+  '    </ControlTheme>',
+].join('\n') + '\n';
+
 function boxTemplateAv(indent) {
   return [
     `${indent}<Setter Property="Template">`,
@@ -279,6 +290,18 @@ function boxTemplateAv(indent) {
     `${indent}  </ControlTemplate>`,
     `${indent}</Setter>`,
   ];
+}
+
+// A box with a label in capitals and an icon before it: vs:Icon.Lead="plus".
+function labelTemplateAv(indent) {
+  const box = boxTemplateAv(indent);
+  const at = box.findIndex((l) => l.includes('<ContentPresenter'));
+  box.splice(at, 1,
+    `${indent}      <DockPanel HorizontalSpacing="8" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">`,
+    `${indent}        <vs:Icon Kind="{TemplateBinding vs:Icon.Lead}" VerticalAlignment="Center" IsVisible="{TemplateBinding vs:Icon.Lead, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>`,
+    `${indent}        <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content, Converter={x:Static vs:Capitals.Converter}}" ContentTemplate="{TemplateBinding ContentTemplate}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True" IsVisible="{TemplateBinding Content, Converter={x:Static ObjectConverters.IsNotNull}}"/>`,
+    `${indent}      </DockPanel>`);
+  return box;
 }
 
 const button = {
@@ -307,12 +330,8 @@ const button = {
   avBase() {
     return [
       `  <Style Selector=":is(Button).btn">`,
-      `    <Setter Property="HorizontalContentAlignment" Value="Center"/>`,
-      `    <Setter Property="VerticalContentAlignment" Value="Center"/>`,
-      `    <Setter Property="Cursor" Value="Hand"/>`,
       `    <Setter Property="CornerRadius" Value="${fmt(px(computed([{ tag: 'button', cls: ['btn'] }])['border-radius']) ?? 0)}"/>`,
-      ...FOCUS_AV('    '),
-      ...boxTemplateAv('    '),
+      ...labelTemplateAv('    '),
       `  </Style>`,
     ];
   },
@@ -384,12 +403,9 @@ function familyFor(n, path) {
     ],
     avBase: () => [
       `  <Style Selector=":is(Button).${name}">`,
-      `    <Setter Property="HorizontalContentAlignment" Value="${align(base)}"/>`,
-      `    <Setter Property="VerticalContentAlignment" Value="Center"/>`,
-      `    <Setter Property="Cursor" Value="Hand"/>`,
+      '    <Setter Property="Theme" Value="{StaticResource Vs.Box}"/>',
+      ...(align(base) === 'Center' ? [] : [`    <Setter Property="HorizontalContentAlignment" Value="${align(base)}"/>`]),
       `    <Setter Property="CornerRadius" Value="${radius}"/>`,
-      ...FOCUS_AV('    '),
-      ...boxTemplateAv('    '),
       `  </Style>`,
     ],
   };
@@ -646,6 +662,8 @@ function choiceStyles() {
     '        <Grid ColumnDefinitions="Auto,*" Background="{TemplateBinding Background}">',
     `          ${track((n) => `Name="${n}"`, 'ColumnDefinitions="*,*"')}`,
     `          ${labelAv}`,
+    '          <!-- ToggleSwitch asks for these two parts. The track above draws the switch. -->',
+    '          <Panel Name="PART_SwitchKnob" IsVisible="False"/><Panel Name="PART_MovingKnobs" IsVisible="False"/>',
     '        </Grid>', '      </ControlTemplate>', '    </Setter>', '  </Style>',
     ...paintAv(':pointerover', hoverC), ...paintAv(':checked', onC, onKnob), ...paintAv(':checked:pointerover', hoverOnC),
     '  <Style Selector="CheckBox.swi:checked /template/ Border#Fill"><Setter Property="Grid.Column" Value="0"/></Style>',
@@ -701,7 +719,10 @@ function fieldStyles() {
       '    <Setter Property="Template">', '      <ControlTemplate>',
       '        <Border Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">',
       '          <Grid ColumnDefinitions="Auto,*,Auto">',
-      '            <ContentPresenter Content="{TemplateBinding InnerLeftContent}" VerticalAlignment="Center"/>',
+      '            <StackPanel Orientation="Horizontal">',
+      '              <vs:Icon Kind="{TemplateBinding vs:Icon.Lead}" Margin="12,0,-4,0" VerticalAlignment="Center" Foreground="{DynamicResource Vs.Brush.Mute}" IsVisible="{TemplateBinding vs:Icon.Lead, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>',
+      '              <ContentPresenter Content="{TemplateBinding InnerLeftContent}" VerticalAlignment="Center"/>',
+      '            </StackPanel>',
       '            <ScrollViewer Name="PART_ScrollViewer" Grid.Column="1" Margin="{TemplateBinding Padding}" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">',
       '              <Panel>',
       '                <TextBlock Name="PART_Placeholder" Text="{TemplateBinding PlaceholderText}" Foreground="{TemplateBinding PlaceholderForeground}" IsVisible="{TemplateBinding Text, Converter={x:Static StringConverters.IsNullOrEmpty}}" TextWrapping="{TemplateBinding TextWrapping}"/>',
@@ -747,7 +768,7 @@ function selectStyles() {
   const chevFg = brushOf(chev, 'color', 'sel.Chevron');
   const hoverBd = brushOf(hover, 'border-top-color', 'sel.Hover.Border'), focusBd = brushOf(focus, 'border-top-color', 'sel.Focus.Border');
   const itemHoverBg = brushOf(itemHover, 'background-color', 'opt.Hover.Background'), itemOnBg = brushOf(itemOn, 'background-color', 'opt.On.Background'), itemOnFg = brushOf(itemOn, 'color', 'opt.On.Text');
-  const chevron = (caps) => `<Path Grid.Column="1" Width="16" Height="16" ${glyph16('chevron-down')} Stroke="${chevFg}" ${caps} IsHitTestVisible="False"/>`;
+  const chevron = (caps) => `<Path Grid.Column="1" Margin="8,0,0,0" Width="16" Height="16" ${glyph16('chevron-down')} Stroke="${chevFg}" ${caps} IsHitTestVisible="False"/>`;
   const wpf = [
     `  <Style x:Key="Vs.sel.item" TargetType="ComboBoxItem">`, ...setterLines(itemSetters, '    '),
     `    <Setter Property="vs:Vs.CornerRadius" Value="${ir}"/>`,
@@ -788,7 +809,8 @@ function selectStyles() {
     '    <Setter Property="Template">', '      <ControlTemplate>', '        <Panel>',
     '          <Border Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">',
     '            <Grid ColumnDefinitions="*,Auto">',
-    '              <ContentControl Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding ItemTemplate}" VerticalAlignment="Center"/>',
+    '              <TextBlock Text="{TemplateBinding PlaceholderText}" Foreground="{DynamicResource Vs.Brush.Mute}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" IsVisible="{TemplateBinding SelectionBoxItem, Converter={x:Static ObjectConverters.IsNull}}"/>',
+    '              <ContentControl Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" VerticalAlignment="Center" Focusable="False"/>',
     `              ${chevron('StrokeLineCap="Square"')}`,
     '            </Grid>', '          </Border>',
     '          <Popup Name="PART_Popup" IsOpen="{TemplateBinding IsDropDownOpen, Mode=TwoWay}" PlacementTarget="Bd" Placement="BottomEdgeAlignedLeft" VerticalOffset="4" IsLightDismissEnabled="True" InheritsTransform="True" MinWidth="{Binding Bounds.Width, RelativeSource={RelativeSource TemplatedParent}}">',
@@ -856,7 +878,7 @@ function sliderStyles() {
   // The thumb's centre sits on the value, overhanging the ends by half its
   // width, as on the web: the track runs half a thumb past each end.
   const knob = (name) => [
-    `<Border ${name}="Ring" Margin="-${fmt(ringW)}" CornerRadius="${fmt(+r + ringW)}" Background="${ringBrush}" Opacity="0"/>`,
+    `<Border ${name}="Ring" Margin="-${fmt(ringW)}" CornerRadius="${fmt(+r + ringW)}" ${name === 'Name' ? 'Background="{TemplateBinding Background}"' : `Background="${ringBrush}" Opacity="0"`}/>`,
     `<Border Background="${knobBg}" BorderBrush="${knobBd}" BorderThickness="${bw}" CornerRadius="${r}"/>`,
   ];
   const wpf = [
@@ -902,9 +924,9 @@ function sliderStyles() {
     '              <RepeatButton Name="Rest" Focusable="False" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"><RepeatButton.Template><ControlTemplate><Border Background="Transparent"/></ControlTemplate></RepeatButton.Template></RepeatButton>',
     '            </Track.IncreaseButton>',
     // The theme's Thumb clips to its box, which would hide the hover ring around the knob.
-    `            <Thumb Name="Knob" Width="${fmt(size)}" Height="${fmt(size)}" ClipToBounds="False"><Thumb.Template><ControlTemplate><Panel>${knob('Name').join('')}</Panel></ControlTemplate></Thumb.Template></Thumb>`,
+    `            <Thumb Name="Knob" Width="${fmt(size)}" Height="${fmt(size)}" ClipToBounds="False" Background="Transparent"><Thumb.Template><ControlTemplate><Panel>${knob('Name').join('')}</Panel></ControlTemplate></Thumb.Template></Thumb>`,
     '          </Track>', '        </Grid>', '      </ControlTemplate>', '    </Setter>', '  </Style>',
-    '  <Style Selector="Slider.sld:pointerover /template/ Thumb#Knob /template/ Border#Ring"><Setter Property="Opacity" Value="1"/></Style>',
+    `  <Style Selector="Slider.sld:pointerover /template/ Thumb#Knob"><Setter Property="Background" Value="${ringBrush}"/></Style>`,
     '  <Style Selector="Slider.sld:disabled"><Setter Property="Opacity" Value="0.4"/></Style>',
   ];
   return { wpf: wpf.join('\n'), avalonia: av.join('\n') };
