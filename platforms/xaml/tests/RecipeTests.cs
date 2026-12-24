@@ -17,7 +17,7 @@ namespace Vaporsoft.Tests;
 public class RecipeTests
 {
     /// <summary>Collects what Avalonia and the kit complain about: bindings that find nothing and unknown icons.</summary>
-    sealed class Complaints : ILogSink, IDisposable
+    internal sealed class Complaints : ILogSink, IDisposable
     {
         readonly ILogSink? _before = Logger.Sink;
         public List<string> All { get; } = [];
@@ -32,7 +32,7 @@ public class RecipeTests
     }
 
     // VAPORSOFT_SHOTS=folder keeps the pictures.
-    static void Keep(Window window, string name)
+    internal static void Keep(Window window, string name)
     {
         AvaloniaHeadlessPlatform.ForceRenderTimerTick(2);
         using var frame = window.CaptureRenderedFrame()!;

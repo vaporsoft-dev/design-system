@@ -1011,6 +1011,78 @@ public partial class Toast : TemplatedControl
     public StatusKind Kind { get => GetValue(KindProperty); set => SetValue(KindProperty, value); }
 }
 
+/// <summary>A well that takes files by drop or by click, and lists them with their progress.</summary>
+/// <remarks><para>Use: For adding files to something: an upload, an import. Handle Added, then set Progress and call Done or Fail on each file.</para><para>Not: For one path in a form; use a TextBox with a button that shows a FilePicker.</para></remarks>
+/// <example><code>
+/// &lt;vs:FileDrop Accept="Images: .png .svg; Archives: .zip" MaxSize="50" Hint="PNG, SVG or ZIP, up to 50 MB"/&gt;
+/// </code></example>
+public partial class FileDrop : TemplatedControl
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(FileDrop);
+
+    /// <summary>Defines the <see cref="Accept"/> property.</summary>
+    public static readonly StyledProperty<string?> AcceptProperty = AvaloniaProperty.Register<FileDrop, string?>(nameof(Accept));
+    /// <summary>The types it takes, such as Images: .png .jpg; Archives: .zip. All when it is not set.</summary>
+    public string? Accept { get => GetValue(AcceptProperty); set => SetValue(AcceptProperty, value); }
+
+    /// <summary>Defines the <see cref="MaxSize"/> property.</summary>
+    public static readonly StyledProperty<double> MaxSizeProperty = AvaloniaProperty.Register<FileDrop, double>(nameof(MaxSize), double.NaN);
+    /// <summary>The largest file, in megabytes.</summary>
+    public double MaxSize { get => GetValue(MaxSizeProperty); set => SetValue(MaxSizeProperty, value); }
+
+    /// <summary>Defines the <see cref="Multiple"/> property.</summary>
+    public static readonly StyledProperty<bool> MultipleProperty = AvaloniaProperty.Register<FileDrop, bool>(nameof(Multiple), true);
+    /// <summary>Takes more than one file. Without it a new file replaces the last one.</summary>
+    public bool Multiple { get => GetValue(MultipleProperty); set => SetValue(MultipleProperty, value); }
+
+    /// <summary>Defines the <see cref="Hint"/> property.</summary>
+    public static readonly StyledProperty<string?> HintProperty = AvaloniaProperty.Register<FileDrop, string?>(nameof(Hint));
+    /// <summary>A line below, such as PNG, SVG or ZIP, up to 50 MB.</summary>
+    public string? Hint { get => GetValue(HintProperty); set => SetValue(HintProperty, value); }
+}
+
+/// <summary>The files of the computer: places, folders, search, sorting and types, to open, save or choose a folder.</summary>
+/// <remarks><para>Use: From code: var paths = await FilePicker.ShowAsync(this, new() { Accept = "Images: .png .jpg" }). It is empty when the person cancels.</para><para>Not: For files dropped onto the app; use FileDrop. In a browser or on a phone, which have a picker of their own; use the StorageProvider.</para></remarks>
+/// <example><code>
+/// &lt;vs:FilePicker Mode="Save" FileName="report.pdf" Accept="PDF: .pdf"/&gt;
+/// </code></example>
+public partial class FilePicker : TemplatedControl
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(FilePicker);
+
+    /// <summary>Defines the <see cref="Mode"/> property.</summary>
+    public static readonly StyledProperty<FilePickerMode> ModeProperty = AvaloniaProperty.Register<FilePicker, FilePickerMode>(nameof(Mode));
+    /// <summary>What it is for.</summary>
+    public FilePickerMode Mode { get => GetValue(ModeProperty); set => SetValue(ModeProperty, value); }
+
+    /// <summary>Defines the <see cref="Path"/> property.</summary>
+    public static readonly StyledProperty<string?> PathProperty = AvaloniaProperty.Register<FilePicker, string?>(nameof(Path), defaultBindingMode: BindingMode.TwoWay);
+    /// <summary>The folder it is in. Starts in the home folder.</summary>
+    public string? Path { get => GetValue(PathProperty); set => SetValue(PathProperty, value); }
+
+    /// <summary>Defines the <see cref="Accept"/> property.</summary>
+    public static readonly StyledProperty<string?> AcceptProperty = AvaloniaProperty.Register<FilePicker, string?>(nameof(Accept));
+    /// <summary>The types to choose from, such as Images: .png .jpg; Documents: .pdf. In Save the first one is added to a name without it.</summary>
+    public string? Accept { get => GetValue(AcceptProperty); set => SetValue(AcceptProperty, value); }
+
+    /// <summary>Defines the <see cref="Multiple"/> property.</summary>
+    public static readonly StyledProperty<bool> MultipleProperty = AvaloniaProperty.Register<FilePicker, bool>(nameof(Multiple));
+    /// <summary>Whether more than one file can be opened.</summary>
+    public bool Multiple { get => GetValue(MultipleProperty); set => SetValue(MultipleProperty, value); }
+
+    /// <summary>Defines the <see cref="FileName"/> property.</summary>
+    public static readonly StyledProperty<string?> FileNameProperty = AvaloniaProperty.Register<FilePicker, string?>(nameof(FileName), defaultBindingMode: BindingMode.TwoWay);
+    /// <summary>The name in the field: what to save as.</summary>
+    public string? FileName { get => GetValue(FileNameProperty); set => SetValue(FileNameProperty, value); }
+
+    /// <summary>Defines the <see cref="Title"/> property.</summary>
+    public static readonly StyledProperty<string?> TitleProperty = AvaloniaProperty.Register<FilePicker, string?>(nameof(Title));
+    /// <summary>The title of the window that ShowAsync opens, when Open file, Save as or Choose a folder does not say enough.</summary>
+    public string? Title { get => GetValue(TitleProperty); set => SetValue(TitleProperty, value); }
+}
+
 /// <summary>An icon by name, in the colour of the text around it.</summary>
 /// <remarks><para>Use: For every icon. Names are in the icon list; file types, folders, places and apps have a prefix: file/pdf, folder/music, place/trash, app/akira-win.</para><para>Not: For a picture; use Image.</para></remarks>
 /// <example><code>

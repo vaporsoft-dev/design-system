@@ -8,10 +8,10 @@ import { viewer } from '../viewer.js';
 export default {
   title: "10 Windows and surfaces/Overlays/Command Palette",
   tags: ['!autodocs'],
-  parameters: { layout: 'fullscreen', vaporsoft: {"name":"CommandPalette","viewer":true,"section":"WS","kanji":"窓","id":"VS-WS-05","subsection":"10.3"} },
+  parameters: { layout: 'fullscreen', vaporsoft: {"name":"CommandPalette","viewer":true,"section":"WS","kanji":"窓","id":"VS-WS-06","subsection":"10.3"} },
 };
 
 export const Preview = {
   name: "Command Palette",
-  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Command Palette","subtitle":"Search everything: grouped results, one clear selection and its shortcuts","id":"VS-WS-05"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Command Palette","subtitle":"Search everything: grouped results, one clear selection and its shortcuts","id":"VS-WS-06"} }, context),
 };

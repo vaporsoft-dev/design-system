@@ -54,6 +54,8 @@ jobs:
       # several widths and zoom levels. Uses the runner's Chrome.
       - name: Check nothing is clipped
         run: npm run check:clip
+      - name: Use the drop area and the file picker
+        run: npm run check:files
       # Every push proves the package packs; only a release run keeps one.
       - name: Check the web package packs
         if: ${{ !inputs.release }}

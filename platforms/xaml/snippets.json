@@ -214,6 +214,11 @@
   "wpf": "components/FileIconsSystem/snippet.wpf.xaml",
   "avalonia": "components/FileIconsSystem/snippet.avalonia.axaml"
  },
+ "FilePicker": {
+  "status": "converted",
+  "wpf": "components/FilePicker/snippet.wpf.xaml",
+  "avalonia": "components/FilePicker/snippet.avalonia.axaml"
+ },
  "FilterBar": {
   "status": "converted",
   "wpf": "components/FilterBar/snippet.wpf.xaml",

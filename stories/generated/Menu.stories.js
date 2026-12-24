@@ -8,10 +8,10 @@ import { viewer } from '../viewer.js';
 export default {
   title: "10 Windows and surfaces/Overlays/Menu",
   tags: ['!autodocs'],
-  parameters: { layout: 'fullscreen', vaporsoft: {"name":"Menu","viewer":true,"section":"WS","kanji":"窓","id":"VS-WS-04","subsection":"10.3"} },
+  parameters: { layout: 'fullscreen', vaporsoft: {"name":"Menu","viewer":true,"section":"WS","kanji":"窓","id":"VS-WS-05","subsection":"10.3"} },
 };
 
 export const Preview = {
   name: "Menu",
-  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Menu","subtitle":"Items, glyphs, shortcuts, checks, submenus and danger","id":"VS-WS-04"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Menu","subtitle":"Items, glyphs, shortcuts, checks, submenus and danger","id":"VS-WS-05"} }, context),
 };

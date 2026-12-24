@@ -173,15 +173,17 @@ export function animationOf(cs, path, size, kind) {
       const parsed = list.map((f) => ({ at: f.at, ops: parseTransform(f.value, size).ops }));
       tracks.push({ prop: 'RenderTransform', frames: parsed.map((f) => ({ at: f.at, value: avTransform(f.ops), ops: f.ops })) });
     } else if (p === 'background' || p === 'background-color') {
-      // Two colours: the element keeps the one it spends the most time in;
-      // the other is a layer over it that shows when the CSS shows it.
+      // Two colours: the element keeps its own, or the one it spends the most
+      // time in; the other is a layer over it that shows when the CSS shows it.
       const bg = (theme) => cs[theme]['background-color'];
       const keys = list.map((f) => (f.own ? brushKey(bg('light'), bg('dark'), `${kind}.Anim`) : brushKey(valueIn(path, p, f.value, 'light'), valueIn(path, p, f.value, 'dark'), `${kind}.Anim`)));
       const distinct = [...new Set(keys)];
       if (distinct.length > 2 || keys.includes(undefined)) throw new WebOnly('animates its background through more than two colours');
       if (distinct.length === 2) {
         const time = (k) => list.reduce((s, f, i) => s + (keys[i] === k && i < list.length - 1 ? list[i + 1].at - f.at : 0), 0);
-        const [base, top] = time(distinct[0]) >= time(distinct[1]) ? distinct : [distinct[1], distinct[0]];
+        const rest = brushKey(bg('light'), bg('dark'), `${kind}.Anim`);
+        const base = distinct.includes(rest) ? rest : distinct.reduce((a, b) => (time(a) >= time(b) ? a : b));
+        const top = distinct.find((k) => k !== base);
         colourLayer = { base, top, frames: list.map((f, i) => ({ at: f.at, value: keys[i] === top ? '1' : '0' })) };
       }
     } else throw new WebOnly(`animates ${p}, which the XAML can't match`);
