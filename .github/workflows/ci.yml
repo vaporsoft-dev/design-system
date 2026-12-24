@@ -49,6 +49,10 @@ jobs:
       - run: npm run build-storybook
       # Every component is in sections.json once, and generated files are committed.
       - run: npm run check
+      # Actually load the production lazy modules under the Pages subdirectory,
+      # including a stale tab spanning a deployment.
+      - name: Check Storybook deployment recovery and icon pages
+        run: npm run check:deployment
       # Nothing in a component, a component page or a docs page is cut off:
       # text, borders, focus rings, shadows and icons, light and dark, at
       # several widths and zoom levels. Uses the runner's Chrome.
