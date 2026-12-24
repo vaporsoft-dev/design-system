@@ -22,10 +22,10 @@
   <Grid RowDefinitions="Auto,Auto,Auto" TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
     <Grid Grid.Row="0">
       <vs:Layer>
-        <Border Background="{DynamicResource Vs.Brush.empty.Edge}" vs:Layer.Left="0" vs:Layer.Right="0" Height="1" vs:Layer.Top="0"/>
-        <Border Background="{DynamicResource Vs.Brush.empty.Edge2}" vs:Layer.Top="0" vs:Layer.Bottom="0" Width="1" vs:Layer.Right="0"/>
-        <Border Background="{DynamicResource Vs.Brush.empty.Edge}" vs:Layer.Left="0" vs:Layer.Right="0" Height="1" vs:Layer.Bottom="0"/>
-        <Border Background="{DynamicResource Vs.Brush.empty.Edge2}" vs:Layer.Top="0" vs:Layer.Bottom="0" Width="1" vs:Layer.Left="0"/>
+        <Border Background="{DynamicResource Vs.Brush.h2.Edge}" vs:Layer.Left="0" vs:Layer.Right="0" Height="1" vs:Layer.Top="0"/>
+        <Border Background="{DynamicResource Vs.Brush.empty.Edge}" vs:Layer.Top="0" vs:Layer.Bottom="0" Width="1" vs:Layer.Right="0"/>
+        <Border Background="{DynamicResource Vs.Brush.h2.Edge}" vs:Layer.Left="0" vs:Layer.Right="0" Height="1" vs:Layer.Bottom="0"/>
+        <Border Background="{DynamicResource Vs.Brush.empty.Edge}" vs:Layer.Top="0" vs:Layer.Bottom="0" Width="1" vs:Layer.Left="0"/>
         <Border BorderThickness="1" CornerRadius="4" Padding="16">
           <Grid RowSpacing="12" RowDefinitions="Auto,*">
             <StackPanel Spacing="16" Orientation="Horizontal" Grid.Row="0">

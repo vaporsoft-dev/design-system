@@ -1,0 +1,9 @@
+<Border Padding="16,12" MinHeight="64">
+  <Grid ColumnSpacing="24" ColumnDefinitions="*,Auto" TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
+    <Grid RowSpacing="2" RowDefinitions="Auto,Auto" VerticalAlignment="Center" Grid.Column="0">
+      <TextBlock Text="Notifications" FontSize="13" FontWeight="Medium" LineHeight="20.02" TextWrapping="Wrap" Grid.Row="0"/>
+      <TextBlock Text="Shows a message when work is done." FontSize="12" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="18" TextWrapping="Wrap" Grid.Row="1"/>
+    </Grid>
+    <ToggleSwitch IsChecked="True" AutomationProperties.Name="Notifications" VerticalAlignment="Center" Grid.Column="1"/>
+  </Grid>
+</Border>

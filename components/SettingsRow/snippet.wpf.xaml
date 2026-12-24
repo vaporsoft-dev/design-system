@@ -1,0 +1,17 @@
+<Border Padding="16,12" MinHeight="64">
+  <Grid TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*"/>
+      <ColumnDefinition Width="Auto"/>
+    </Grid.ColumnDefinitions>
+    <Grid VerticalAlignment="Center" Grid.Column="0" Margin="0,0,24,0">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+      </Grid.RowDefinitions>
+      <TextBlock Text="Notifications" FontSize="13" FontWeight="Medium" LineHeight="20.02" TextWrapping="Wrap" Grid.Row="0" Margin="0,0,0,2" LineStackingStrategy="BlockLineHeight"/>
+      <TextBlock Text="Shows a message when work is done." FontSize="12" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="18" TextWrapping="Wrap" Grid.Row="1" LineStackingStrategy="BlockLineHeight"/>
+    </Grid>
+    <CheckBox Style="{StaticResource Vs.swi}" IsChecked="True" AutomationProperties.Name="Notifications" VerticalAlignment="Center" Grid.Column="1"/>
+  </Grid>
+</Border>

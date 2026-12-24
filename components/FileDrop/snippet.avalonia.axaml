@@ -6,9 +6,9 @@
   <Border Background="{DynamicResource Vs.Brush.Well}" BorderThickness="1.5" CornerRadius="2" Padding="24">
     <Grid RowSpacing="8" RowDefinitions="Auto,Auto" TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="14" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Soft}">
       <vs:Icon Kind="upload" Size="24" Foreground="{DynamicResource Vs.Brush.Soft}" Grid.Row="0" HorizontalAlignment="Center"/>
-      <StackPanel Grid.Row="1" HorizontalAlignment="Center">
+      <StackPanel Orientation="Horizontal" Grid.Row="1" HorizontalAlignment="Center">
         <TextBlock Text="Drop files here or" LineHeight="22.4" TextWrapping="Wrap" TextAlignment="Center"/>
-        <TextBlock Text="BROWSE" FontFamily="{DynamicResource Vs.Font.Mono}" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Carmine}" LetterSpacing="1.68" TextDecorations="Underline" LineHeight="22.4" TextWrapping="Wrap" TextAlignment="Center"/>
+        <TextBlock Foreground="{DynamicResource Vs.Brush.Carmine}" TextDecorations="Underline" LineHeight="22.4" TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Left" Margin="4,0,0,0"><Run Text="browse"/></TextBlock>
       </StackPanel>
     </Grid>
   </Border>
