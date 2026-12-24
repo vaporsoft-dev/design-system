@@ -32,6 +32,7 @@ public partial class Gallery
     // The GridView of WinUI 3 makes only the tiles in view by itself. It gets the size and the place of the tiles from here.
     partial void Made()
     {
+        Loaded += (_, _) => InvalidateMeasure();
         DoubleTapped += (_, e) => Activate(e.OriginalSource);
         PreviewKeyDown += (_, e) => { if (e.Key == VirtualKey.Enter && Held.Nothing) e.Handled = Activate(e.OriginalSource); };
     }
@@ -61,13 +62,21 @@ public partial class Gallery
     /// <inheritdoc/>
     protected override Size MeasureOverride(Size availableSize)
     {
-        if (ItemsPanelRoot is ItemsWrapGrid panel && !double.IsInfinity(availableSize.Width))
-        {
-            var fit = Tiles.Fit(Math.Max(0, availableSize.Width - Padding.Left - Padding.Right - BorderThickness.Left - BorderThickness.Right), TileWidth, Spacing, Stretch);
-            (panel.ItemWidth, panel.ItemHeight, panel.MaximumRowsOrColumns) = (Math.Floor(fit.Width + Spacing), TileHeight + Spacing, fit.Columns);
-            panel.Margin = new(fit.Left - Spacing / 2, -Spacing / 2, -Spacing / 2, -Spacing / 2);
-        }
-        return base.MeasureOverride(availableSize);
+        Fit(availableSize.Width);
+        var size = base.MeasureOverride(availableSize);
+        // The first time, the panel is there only now.
+        return Fit(availableSize.Width) ? base.MeasureOverride(availableSize) : size;
+    }
+
+    // Gives the panel the size of the tiles, and says whether that is a new one.
+    bool Fit(double width)
+    {
+        if (ItemsPanelRoot is not ItemsWrapGrid panel || double.IsInfinity(width)) return false;
+        var fit = Tiles.Fit(Math.Max(0, width - Padding.Left - Padding.Right - BorderThickness.Left - BorderThickness.Right), TileWidth, Spacing, Stretch);
+        var (wide, high, margin) = (Math.Floor(fit.Width + Spacing), TileHeight + Spacing, new Thickness(fit.Left - Spacing / 2, -Spacing / 2, -Spacing / 2, -Spacing / 2));
+        if (panel.ItemWidth == wide && panel.ItemHeight == high && panel.MaximumRowsOrColumns == fit.Columns && panel.Margin == margin) return false;
+        (panel.ItemWidth, panel.ItemHeight, panel.MaximumRowsOrColumns, panel.Margin) = (wide, high, fit.Columns, margin);
+        return true;
     }
 #else
     partial void Made()

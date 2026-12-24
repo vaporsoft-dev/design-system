@@ -26,25 +26,24 @@ public static class Icons
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(name);
 #if WINUI
-        var all = VaporsoftTheme.OfApp?.Glyphs;
+        var app = VaporsoftTheme.OfApp;
 #else
-        var all = Application.Current?.Resources;
+        var app = Application.Current?.Resources;
 #endif
-        if (all == null) throw new InvalidOperationException("Add an icon after the app has its VaporsoftTheme.");
+        if (app == null) throw new InvalidOperationException("Add an icon after the app has its VaporsoftTheme.");
         var key = $"Vs.Glyph.{name}";
-#if WINUI
-        var taken = all.ContainsKey(key);
-#else
-        var taken = all.Contains(key);
-#endif
-        if (taken) throw new ArgumentException($"There is an icon named \"{name}\" already.", nameof(name));
         if (lines == null && fill == null) throw new ArgumentException("An icon needs lines or a fill.", nameof(lines));
         // A template reads its drawing only when it shows, so a wrong one is found here.
         foreach (var path in new[] { lines, fill }) if (path != null) Read($"<Path xmlns=\"{Presentation}\" Data=\"{Data(path)}\"/>");
         // The same drawing with the stroke of each size, as the icons of the package have.
         var (thin, thick) = (Make(lines, fill, "1.5"), Make(lines, fill, "2"));
-        all[key] = thin;
-        all[key + "-16"] = thick;
+#if WINUI
+        var added = app.Add(key, thin) && app.Add(key + "-16", thick);
+#else
+        var added = !app.Contains(key);
+        if (added) (app[key], app[key + "-16"]) = (thin, thick);
+#endif
+        if (!added) throw new ArgumentException($"There is an icon named \"{name}\" already.", nameof(name));
     }
 
     const string Presentation = "http://schemas.microsoft.com/winfx/2006/xaml/presentation";

@@ -185,7 +185,8 @@ public partial class App
                 {
                     // A window is no element here, so its example is only built by the recipe.
                     if (example.Name == "vs:AppWindow") continue;
-                    var xaml = example.Value.GetString()!;
+                    // Some say their names themselves, as the root of a file does.
+                    var xaml = System.Text.RegularExpressions.Regex.Replace(example.Value.GetString()!, " xmlns(:\\w+)?=\"[^\"]*\"", "");
                     xaml = xaml.Insert(xaml.IndexOfAny([' ', '>', '/', '\n'], 1), " " + Names);
                     if (XamlReader.Load(xaml) is UIElement element) { await Open(element, 700, 420); await Shoot((UIElement)((FrameworkElement)element).Parent, "example-" + example.Name[3..]); }
                 }
