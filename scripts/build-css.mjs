@@ -112,6 +112,7 @@ function split(full, order) {
   walk(ast, []);
 
   // Serialise a bucket, rebuilding @media wrappers and keeping order.
+  // Parts sit one folder deeper, so their font links do too.
   const emit = (items) => {
     const out = postcss.root();
     let open = [], openNodes = [];
@@ -126,7 +127,7 @@ function split(full, order) {
       }
       (openNodes[openNodes.length - 1] || out).append(node.type === 'rule' ? node : node.clone());
     }
-    return out.toString();
+    return out.toString().replaceAll('url("../fonts/', 'url("../../fonts/');
   };
 
   const dir = join(root, 'css/parts');

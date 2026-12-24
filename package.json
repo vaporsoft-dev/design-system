@@ -1,8 +1,8 @@
 {
   "name": "@vaporsoft-dev/design-system",
-  "version": "0.0.2-alpha",
+  "version": "0.0.3-alpha",
   "description": "Vaporsoft clean-room design system: tokens, CSS, components, icons and docs, shown in Storybook.",
-  "license": "MIT",
+  "license": "(MIT AND OFL-1.1)",
   "type": "module",
   "files": [
     "css",
@@ -10,6 +10,7 @@
     "components",
     "icons",
     "docs",
+    "fonts",
     "js"
   ],
   "exports": {
@@ -21,17 +22,20 @@
     "./js": "./js/vaporsoft.js"
   },
   "scripts": {
-    "generate": "node scripts/icons/build-glyphs.mjs && node scripts/icons/build-file-icons.mjs && node scripts/generate-stories.mjs && node scripts/xaml/generate.mjs",
+    "generate": "node scripts/icons/build-glyphs.mjs && node scripts/icons/build-file-icons.mjs && node scripts/icons/build-app-icons.mjs && node scripts/generate-stories.mjs && node scripts/xaml/generate.mjs",
     "xaml": "node scripts/xaml/generate.mjs",
-    "icons": "node scripts/icons/build-glyphs.mjs && node scripts/icons/build-file-icons.mjs",
+    "icons": "node scripts/icons/build-glyphs.mjs && node scripts/icons/build-file-icons.mjs && node scripts/icons/build-app-icons.mjs",
+    "fonts": "node scripts/fonts/build-fonts.mjs",
     "xaml:outline": "node scripts/xaml/outline-text.mjs",
     "build:css": "node scripts/build-css.mjs",
     "storybook": "node scripts/generate-stories.mjs && node scripts/xaml/generate.mjs && storybook dev -p 6006",
     "build-storybook": "node scripts/generate-stories.mjs && node scripts/xaml/generate.mjs && storybook build -o storybook-static",
-    "check": "node scripts/check.mjs && node scripts/check-snippets.mjs && node scripts/icons/build-glyphs.mjs --check && node scripts/icons/build-file-icons.mjs --check && node scripts/xaml/check-winui.mjs",
+    "check": "node scripts/check.mjs && node scripts/check-snippets.mjs && node scripts/icons/build-glyphs.mjs --check && node scripts/icons/build-file-icons.mjs --check && node scripts/icons/build-app-icons.mjs --check && node scripts/xaml/check-winui.mjs",
     "check:winui": "node scripts/xaml/check-winui.mjs && dotnet build scripts/xaml/winuicheck -nologo -v q",
     "check:clip": "node scripts/check-clip.mjs",
-    "check:clip:xaml": "dotnet run --project scripts/xaml/clipcheck -- ."
+    "check:clip:xaml": "dotnet run --project scripts/xaml/clipcheck -- .",
+    "check:xaml": "dotnet run --project platforms/xaml/tests -- -noLogo",
+    "check:wpf": "dotnet run --project scripts/xaml/wpfcheck -- ."
   },
   "devDependencies": {
     "@storybook/addon-docs": "^11.1.0",
@@ -39,6 +43,7 @@
     "esbuild": "^0.28.2",
     "postcss": "^8.5.35",
     "storybook": "^11.1.0",
+    "subset-font": "^2.10.0",
     "vite": "^8.4.5"
   },
   "private": false,

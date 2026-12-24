@@ -11,14 +11,17 @@
   "move": "<path d=\"M12 2L12 22M2 12L22 12M15 5L12 2L9 5M9 19L12 22L15 19M5 9L2 12L5 15M19 15L22 12L19 9\"/>",
   "resize": "<path d=\"M21 6L6 21M21 11L11 21M21 16L16 21\"/>",
   "snap": "<path d=\"M3 4h18v16h-18ZM12 4L12 20M12 12L21 12\"/>",
-  "tabs": "<path d=\"M3 20L3 5L10 5L10 9L21 9L21 20L3 20M10 9L10 5L16 5L16 9\"/>",
+  "tabs": "<path d=\"M3 4h18v16h-18ZM10 4V9H21M15.5 4V9\"/>",
   "maximise": "<path d=\"M4 4h16v16h-16Z\"/>",
   "minimise": "<path d=\"M5 12L19 12\"/>",
   "restore": "<path d=\"M4 8h12v12h-12ZM8 8L8 4L20 4L20 16L16 16\"/>",
   "window-close": "<path d=\"M5 5L19 19M19 5L5 19\"/>",
   "window-new": "<path d=\"M3 4h18v16h-18ZM3 8H21M12 11V17M9 14H15\"/>",
   "pushpin": "<path d=\"M17.25 2.25L21.75 6.75M18.25 3.25L15.25 6.25L11 6L18 13L17.75 8.75L20.75 5.75M14.5 9.5L5 19\"/>",
-  "pushpin-off": ["<path d=\"M17.25 2.25L21.75 6.75M18.25 3.25L15.25 6.25L11 6L18 13L17.75 8.75L20.75 5.75M9.25 14.75L5 19M3 3L21 21\"/>", "<path d=\"M17.25 2.25L21.75 6.75M18.25 3.25L15.25 6.25L11 6L18 13L17.75 8.75L20.75 5.75M9 15L5 19M3 3L21 21\"/>"],
+  "pushpin-off": [
+    "<path d=\"M17.25 2.25L21.75 6.75M18.25 3.25L15.25 6.25L11 6L18 13L17.75 8.75L20.75 5.75M9.25 14.75L5 19M3 3L21 21\"/>",
+    "<path d=\"M17.25 2.25L21.75 6.75M18.25 3.25L15.25 6.25L11 6L18 13L17.75 8.75L20.75 5.75M9 15L5 19M3 3L21 21\"/>"
+  ],
   "snap-layouts": "<path d=\"M3 4h7.5v16h-7.5ZM14 4h7v6.25h-7ZM14 13.75h7v6.25h-7Z\"/>",
   "panel-left-close": "<path d=\"M3 4h18v16h-18ZM9 4V20M16.5 9L13.5 12L16.5 15\"/>",
   "panel-left-open": "<path d=\"M3 4h18v16h-18ZM9 4V20M13.5 9L16.5 12L13.5 15\"/>",
@@ -26,6 +29,6 @@
   "panel-right-open": "<path d=\"M3 4h18v16h-18ZM15 4V20M10.5 9L7.5 12L10.5 15\"/>",
   "panel-bottom-close": "<path d=\"M3 4h18v16h-18ZM3 15H21M9 7.5L12 10.5L15 7.5\"/>",
   "panel-bottom-open": "<path d=\"M3 4h18v16h-18ZM3 15H21M9 10.5L12 7.5L15 10.5\"/>",
-  "tab-new": "<path d=\"M3 8V4H11V8M3 8H21V20H3ZM12 11V17M9 14H15\"/>",
+  "tab-new": "<path d=\"M3 4h18v16h-18ZM10 4V9H21M12 12.5V16.5M10 14.5H14\"/>",
   "apps": "<path d=\"M4 4h3v3h-3Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M10.5 4h3v3h-3Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M17 4h3v3h-3Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M4 10.5h3v3h-3Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M10.5 10.5h3v3h-3Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M17 10.5h3v3h-3Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M4 17h3v3h-3Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M10.5 17h3v3h-3Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M17 17h3v3h-3Z\" fill=\"currentColor\" stroke=\"none\"/>"
 }

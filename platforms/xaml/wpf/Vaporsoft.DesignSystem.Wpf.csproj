@@ -12,5 +12,8 @@
   </PropertyGroup>
   <ItemGroup>
     <None Include="../README.md" Pack="true" PackagePath="/" />
+    <!-- The fonts, one folder per family, with their licences next to the package's own. -->
+    <Resource Include="../fonts/**/*.ttf" Link="Fonts/%(RecursiveDir)%(Filename)%(Extension)" />
+    <None Include="../fonts/**/OFL.txt" Pack="true" PackagePath="fonts" Visible="false" />
   </ItemGroup>
 </Project>

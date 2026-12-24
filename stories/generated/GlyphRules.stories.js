@@ -12,5 +12,5 @@ export default {
 
 export const Preview = {
   name: "Glyph Rules",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Glyph Rules","subtitle":"How the 427 glyphs are drawn: the grid, the stroke and the checks","id":"VS-IC-02"} }, context),
+  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Glyph Rules","subtitle":"How the 436 glyphs are drawn: the grid, the stroke and the checks","id":"VS-IC-02"} }, context),
 };

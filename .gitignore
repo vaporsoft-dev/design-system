@@ -4,5 +4,10 @@ storybook-static/
 .DS_Store
 dist/
 build/
-bin/
-obj/
+# .NET build output. Not a plain bin/: icons/files/*/bin holds the program icons.
+/platforms/**/bin/
+/platforms/**/obj/
+/scripts/**/bin/
+/scripts/**/obj/
+/samples/**/bin/
+/samples/**/obj/

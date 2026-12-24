@@ -71,17 +71,15 @@ jobs:
           key: nuget-${{ runner.os }}-${{ hashFiles('platforms/xaml/**/*.csproj', 'platforms/xaml/Directory.Build.props', 'scripts/xaml/winuicheck/*.csproj') }}
           restore-keys: nuget-${{ runner.os }}-
       # The same check for the Avalonia snippets, rendered headless with the
-      # system's fonts (SIL Open Font License, from the Google Fonts repository).
+      # package's own fonts, then how its controls behave.
       - name: Check nothing is clipped in Avalonia
         env:
           AVALONIA_TELEMETRY_OPTOUT: 1
-        run: |
-          mkdir -p ~/.fonts
-          for f in spacegrotesk/SpaceGrotesk%5Bwght%5D inter/Inter%5Bopsz,wght%5D jetbrainsmono/JetBrainsMono%5Bwght%5D michroma/Michroma-Regular notosansjp/NotoSansJP%5Bwght%5D; do
-            curl -sfL -o ~/.fonts/"$(basename "$f" | sed 's/%5B.*//')".ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/$f.ttf"
-          done
-          fc-cache -f > /dev/null
-          npm run check:clip:xaml
+        run: npm run check:clip:xaml
+      - name: Test the Avalonia controls
+        env:
+          AVALONIA_TELEMETRY_OPTOUT: 1
+        run: npm run check:xaml
       # WinUI 3 XAML needs Windows to compile or render (npm run check reads it);
       # its C# (VsTitleBar, VsChromeButton, VsChrome) compiles here against the Windows App SDK.
       - name: Compile the WinUI chrome
@@ -93,7 +91,7 @@ jobs:
           VERSION: ${{ steps.version.outputs.version }}
           OUT: ${{ inputs.release && 'dist' || format('{0}/nupkg', runner.temp) }}
         run: |
-          for proj in platforms/xaml/*/*.csproj; do
+          for proj in platforms/xaml/{wpf,avalonia}/*.csproj; do
             dotnet pack "$proj" -c Release -o "$OUT" -p:Version="$VERSION" -p:ContinuousIntegrationBuild=true -nologo
           done
           ls "$OUT"/*.nupkg
@@ -109,8 +107,19 @@ jobs:
           path: dist/
           if-no-files-found: error
 
+  # WPF only runs on Windows: opens every snippet with the package's own
+  # dictionaries, so one that does not load can't be released.
+  wpf:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet run --project scripts/xaml/wpfcheck -- .
+
   pages:
-    needs: build
+    needs: [build, wpf]
     if: ${{ github.event_name != 'pull_request' }}
     runs-on: ubuntu-latest
     permissions:
@@ -128,7 +137,7 @@ jobs:
   # tag is never moved or deleted: if v<version> already points elsewhere, the
   # version check in build has stopped the run. On a re-run it already points here.
   tag:
-    needs: build
+    needs: [build, wpf]
     if: ${{ inputs.release && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     permissions:

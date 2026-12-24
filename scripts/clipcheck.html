@@ -26,6 +26,8 @@ const base = new URL('.', location.href).href;
 const params = new URLSearchParams(location.search);
 const only = params.get('only');
 const names = params.get('names') ? new Set(params.get('names').split(',')) : null;
+// ?shard=2/6 runs every sixth job from the second on; npm run check:clip opens one page per shard.
+const [shard, shards] = (params.get('shard') || '1/1').split('/').map(Number);
 const fresh = `?t=${Date.now()}`;
 const get = (f) => fetch(base + f + fresh).then((r) => r.json());
 const [previews, index, allow] = await Promise.all([get('clip-previews.json'), get('index.json'), get('clip-allow.json')]);
@@ -125,19 +127,21 @@ if (!only || only === 'components') for (const name of Object.keys(previews)) if
 if (!only || only === 'stories') for (const e of entries.filter((e) => e.type === 'story')) if (!names || names.has(componentOf(e))) for (const run of STORY_RUNS) storyJobs.push(() => story(e, run));
 if (!only || only === 'docs') for (const e of entries.filter((e) => e.type === 'docs')) if (!names || names.has(e.title.split('/').pop())) for (const run of DOCS_RUNS) jobs.push(() => docs(e, run));
 
+const mine = (_, i) => i % shards === shard - 1;
+const [queue, storyQueue] = [jobs.filter(mine), storyJobs.filter(mine)];
 const started = performance.now();
 const summary = document.getElementById('summary');
 let done = 0;
-const total = jobs.length + storyJobs.length;
-async function worker(queue) {
-  while (queue.length) {
-    const job = queue.shift();
+const total = queue.length + storyQueue.length;
+async function worker(list) {
+  while (list.length) {
+    const job = list.shift();
     try { await job(); } catch (e) { results.errors.push(String(e && e.message || e)); }
     done++;
     summary.textContent = `Running… ${done} of ${total}`;
   }
 }
-await Promise.all([...Array(PARALLEL)].map(() => worker(jobs)).concat(worker(storyJobs)));
+await Promise.all([...Array(PARALLEL)].map(() => worker(queue)).concat(worker(storyQueue)));
 results.ms = Math.round(performance.now() - started);
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;');

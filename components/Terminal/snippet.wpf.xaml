@@ -44,7 +44,7 @@
         <StackPanel TextElement.FontFamily="{DynamicResource Vs.Font.Mono}" TextElement.FontSize="13">
           <StackPanel>
             <Border Padding="0,0,16,0">
-              <StackPanel>
+              <StackPanel Orientation="Horizontal">
                 <Border Width="18" HorizontalAlignment="Left" Opacity="0.7"/>
                 <StackPanel Orientation="Horizontal">
                   <TextBlock Text="12:00:01" LineHeight="22.1" Foreground="{DynamicResource Vs.Brush.CodeComment}" Margin="0,0,12,0" LineStackingStrategy="BlockLineHeight"/>
@@ -54,7 +54,7 @@
               </StackPanel>
             </Border>
             <Border Padding="0,0,16,0">
-              <StackPanel>
+              <StackPanel Orientation="Horizontal">
                 <Border Width="18" HorizontalAlignment="Left" Opacity="0.7"/>
                 <StackPanel Orientation="Horizontal">
                   <TextBlock Text="12:00:02" LineHeight="22.1" Foreground="{DynamicResource Vs.Brush.CodeComment}" Margin="0,0,12,0" LineStackingStrategy="BlockLineHeight"/>

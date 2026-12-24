@@ -393,7 +393,7 @@ class Converter {
         // (a prompt sign set off from the command) becomes its own TextBlock.
         if (runs.some((r) => r.margin) && /nowrap|^pre$/.test(parentCs.get('white-space') || '')) {
           const c = runs.filter((r) => r.text).map((r) => ({ t: 'TextBlock', a: { ...textBlockProps(parentCs), ...r.a, ...(r.margin ? { Margin: `${fmt(r.margin[0])},0,${fmt(r.margin[1])},0` } : {}) }, runs: [{ text: r.text, a: {} }] }));
-          out.push({ node: { t: 'StackPanel', a: { Orientation: 'Horizontal' }, c }, cs: null, lead, trail });
+          out.push({ node: { t: 'StackPanel', a: { Orientation: 'Horizontal' }, c }, cs: null, inline: true, lead, trail });
         } else if (runs.some((r) => r.text)) out.push({ text: true, runs, a: textBlockProps(parentCs), lead, trail });
       }
       runs = null;
@@ -522,7 +522,7 @@ class Converter {
     const inlineBoxes = !isFlex && items.length > 1 && items.every((it) => it.cs && /^inline/.test(it.cs.get('display')));
     // Text beside inline boxes (a gutter, then the line) shares one line.
     // An <svg> is inline too, unless the stylesheet makes it a block.
-    const inlineItem = (it) => (it.cs ? /^inline/.test(it.cs.get('display')) : it.entry?.tag === 'svg' && !/block|flex|grid/.test(styleOf([...(it.path || []), it.entry]).get('display') || ''));
+    const inlineItem = (it) => it.inline || (it.cs ? /^inline/.test(it.cs.get('display')) : it.entry?.tag === 'svg' && !/block|flex|grid/.test(styleOf([...(it.path || []), it.entry]).get('display') || ''));
     const inlineMix = !isFlex && !inlineBoxes && items.length > 1 && items.some((it) => it.text) && items.every((it) => it.text || inlineItem(it));
     if (inlineMix) {
       const space = Math.round((px(cs.get('font-size')) ?? 16) * 0.27);

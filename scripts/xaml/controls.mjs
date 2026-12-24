@@ -11,6 +11,8 @@ import { brushKey, fontKey, fontWeight } from './resources.mjs';
 import { styleKey } from './writer.mjs';
 import { WebOnly } from './errors.mjs';
 import { styleOf, JS_STATES } from './convert.mjs';
+import { readFileSync } from 'node:fs';
+import { absolutize, transformSegs, toXamlPath } from './svg.mjs';
 
 const fmt = (n) => String(Math.round(n * 100) / 100);
 const PAGE_PATH_EARLY = [{ tag: 'html' }, { tag: 'body' }];
@@ -236,7 +238,16 @@ const FOCUS_WPF = (indent) => [
   `${indent}  </Setter.Value>`,
   `${indent}</Setter>`,
 ];
+// A 16 px glyph drawn inside a control template, so the control needs no icon
+// dictionary: a Path in pixels, to centre in a 16 px square.
+function glyph16(name, group = 'interface') {
+  const svg = readFileSync(new URL(`../../icons/glyphs/current/${group}/${name}-16.svg`, import.meta.url), 'utf8');
+  const segs = [...svg.matchAll(/ d="([^"]*)"/g)].flatMap(([, d]) => absolutize(d));
+  return `Data="${toXamlPath(transformSegs(segs, { a: 16 / 24, d: 16 / 24 }))}" StrokeThickness="1.33"`;
+}
+// The ring sits outside the control, and Avalonia clips it with the control.
 const FOCUS_AV = (indent) => [
+  `${indent}<Setter Property="ClipToBounds" Value="False"/>`,
   `${indent}<Setter Property="FocusAdorner">`,
   `${indent}  <FocusAdornerTemplate>`,
   `${indent}    <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>`,
@@ -324,7 +335,10 @@ function familyFor(n, path) {
   const cls = classes(n).filter((k) => k !== 'on' && k !== 'dis');
   const parent = path.at(-2);
   const where = parent?.cls?.length ? parent.cls.join('-') : parent?.tag || 'x';
-  const base0 = cls.length ? cls.join('-') : `${where}-${n.attrs.role || n.tag}`;
+  const classed = cls.length ? cls.join('-') : `${where}-${n.attrs.role || n.tag}`;
+  // A button that only looks like a control with a style of its own (a select
+  // in a filter bar) can't share that control's key.
+  const base0 = ['cbx', 'rdo', 'swi', 'iw', 'sel', 'sld'].includes(classed) ? `${classed}-button` : classed;
   const context = path.slice(0, -1).map(({ tag, cls: c, attrs }) => ({ tag, cls: c, attrs }));
   const self = (checked) => ({ tag: n.tag, cls: checked ? [...cls, 'on'] : cls, attrs: { ...n.attrs, ...(checked ? CHECKED_ATTRS : UNCHECKED_ATTRS) } });
   const base = computed([...PAGE_PATH_EARLY, ...context, self(false)]);
@@ -531,6 +545,14 @@ function choiceStyles() {
   const rowSetters = [['Foreground', brushOf(row, 'color', 'ch.Text')], ...textSetters(row), ['MinHeight', line], ['Cursor', 'Hand'], ['Background', 'Transparent']];
   const wpf = [], av = [];
 
+  // A control with no label is only its box: no gap beside it.
+  const labelWpf = `<ContentPresenter x:Name="Label" Grid.Column="1" Margin="${gap},0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True"/>`;
+  const labelAv = `<ContentPresenter Name="PART_ContentPresenter" Grid.Column="1" Margin="${gap},0,0,0" VerticalAlignment="Center" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" IsVisible="{TemplateBinding Content, Converter={x:Static ObjectConverters.IsNotNull}}"/>`;
+  const noLabelWpf = '            <Trigger Property="HasContent" Value="False"><Setter TargetName="Label" Property="Visibility" Value="Collapsed"/></Trigger>';
+  // The keyboard focus ring goes around the box, 2 px outside it, not around the row.
+  const focusWpf = (w, h) => FOCUS_WPF('    ').map((l) => l.replace('<Rectangle Margin="-4"', `<Rectangle Width="${+w + 8}" Height="${+h + 8}" Margin="-4,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center"`));
+  const focusAv = (w, h) => FOCUS_AV('    ').map((l) => l.replace('<Border Margin="-4"', `<Border Width="${+w + 8}" Height="${+h + 8}" Margin="-4,-4,0,-4" HorizontalAlignment="Left" VerticalAlignment="Center"`));
+
   const box = (kind, wpfType) => {
     const off = both([{ tag: 'span', cls: ['ch'] }, { tag: 'span', cls: [kind] }]);
     const on = both([{ tag: 'span', cls: ['ch'] }, { tag: 'span', cls: [kind, 'on'] }]);
@@ -541,38 +563,51 @@ function choiceStyles() {
     const offBg = brushOf(off, 'background-color', `${kind}.Background`), offBd = brushOf(off, 'border-top-color', `${kind}.Border`);
     const onBg = brushOf(on, 'background-color', `${kind}.On.Background`), onBd = brushOf(on, 'border-top-color', `${kind}.On.Border`);
     const hoverBd = brushOf(hover, 'border-top-color', `${kind}.Hover.Border`);
-    // The radio's dot is its ::after when checked.
-    let dot = null;
-    if (kind === 'rdo') {
+    // The mark: a radio's dot (its ::after), or a checkbox's check and, for
+    // the third state, its bar.
+    const marks = [];
+    if (round) {
       const d = both([{ tag: 'span', cls: ['ch'] }, { tag: 'span', cls: ['rdo', 'on'] }, { tag: 'span', cls: ['rdo', 'on'], el: 'after' }]);
-      dot = { size: fmt(px(d.L.width) ?? 8), brush: brushOf(d, 'background-color', 'rdo.Dot') };
+      const size = fmt(px(d.L.width) ?? 8);
+      marks.push(['Dot', `<Ellipse NAME Width="${size}" Height="${size}" Fill="${brushOf(d, 'background-color', 'rdo.Dot')}" HIDDEN/>`]);
+    } else {
+      const m = both([{ tag: 'span', cls: ['ch'] }, { tag: 'span', cls: ['cbx', 'mid'] }, { tag: 'span', cls: ['cbx', 'mid'], el: 'after' }]);
+      marks.push(['Check', `<Path NAME Width="16" Height="16" ${glyph16('check')} Stroke="${brushOf(on, 'color', 'cbx.On.Mark')}" CAPS HIDDEN/>`]);
+      marks.push(['Bar', `<Rectangle NAME Width="${fmt(px(m.L.width) ?? 8)}" Height="${fmt(px(m.L.height) ?? 2)}" Fill="${brushOf(m, 'background-color', 'cbx.Mid.Mark')}" HIDDEN/>`]);
     }
-    const shape = (named) =>
-      round
-        ? `<Grid Width="${w}" Height="${h}" VerticalAlignment="Center"><Ellipse ${named('Box')} Fill="${offBg}" Stroke="${offBd}" StrokeThickness="${bw}"/><Ellipse ${named('Dot')} Width="${dot.size}" Height="${dot.size}" Fill="${dot.brush}" ${'OPACITY0'}/></Grid>`
-        : `<Border ${named('Box')} Width="${w}" Height="${h}" CornerRadius="${r}" BorderThickness="${bw}" Background="${offBg}" BorderBrush="${offBd}" VerticalAlignment="Center"/>`;
+    const face = round
+      ? `<Ellipse NAME Fill="${offBg}" Stroke="${offBd}" StrokeThickness="${bw}"/>`
+      : `<Border NAME CornerRadius="${r}" BorderThickness="${bw}" Background="${offBg}" BorderBrush="${offBd}"/>`;
+    const shape = (named, hidden, caps) =>
+      `<Grid Width="${w}" Height="${h}" VerticalAlignment="Center">${[['Box', face], ...marks].map(([n, xml]) => xml.replace('NAME', named(n)).replace('HIDDEN', hidden).replace('CAPS', caps)).join('')}</Grid>`;
     const name = kind;
+    const boxEl = round ? 'Ellipse' : 'Border';
     const fill = round ? 'Fill' : 'Background', stroke = round ? 'Stroke' : 'BorderBrush';
+    const filled = (target) => `<Setter TargetName="Box" Property="${fill}" Value="${onBg}"/><Setter TargetName="Box" Property="${stroke}" Value="${onBd}"/><Setter TargetName="${target}" Property="Visibility" Value="Visible"/>`;
     // WPF
-    wpf.push(`  <Style x:Key="Vs.${name}" TargetType="${wpfType}">`, ...setterLines(rowSetters, '    '), '    <Setter Property="Template">', '      <Setter.Value>', `        <ControlTemplate TargetType="${wpfType}">`,
-      `          <StackPanel Orientation="Horizontal" Background="{TemplateBinding Background}">`,
-      `            ${shape((n) => `x:Name="${n}"`).replace('OPACITY0', 'Visibility="Collapsed"')}`,
-      `            <ContentPresenter Margin="${gap},0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True"/>`,
-      '          </StackPanel>', '          <ControlTemplate.Triggers>',
+    wpf.push(`  <Style x:Key="Vs.${name}" TargetType="${wpfType}">`, ...setterLines(rowSetters, '    '), ...focusWpf(w, h), '    <Setter Property="Template">', '      <Setter.Value>', `        <ControlTemplate TargetType="${wpfType}">`,
+      '          <Grid Background="{TemplateBinding Background}">',
+      '            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>',
+      `            ${shape((n) => `x:Name="${n}"`, 'Visibility="Collapsed"', 'StrokeStartLineCap="Square" StrokeEndLineCap="Square"')}`,
+      `            ${labelWpf}`,
+      '          </Grid>', '          <ControlTemplate.Triggers>', noLabelWpf,
       `            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="${stroke}" Value="${hoverBd}"/></Trigger>`,
-      `            <Trigger Property="IsChecked" Value="True"><Setter TargetName="Box" Property="${fill}" Value="${onBg}"/><Setter TargetName="Box" Property="${stroke}" Value="${onBd}"/>${dot ? '<Setter TargetName="Dot" Property="Visibility" Value="Visible"/>' : ''}</Trigger>`,
+      `            <Trigger Property="IsChecked" Value="True">${filled(marks[0][0])}</Trigger>`,
+      ...(marks[1] ? [`            <Trigger Property="IsChecked" Value="{x:Null}">${filled(marks[1][0])}</Trigger>`] : []),
       `            <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="${dis}"/></Trigger>`,
       '          </ControlTemplate.Triggers>', '        </ControlTemplate>', '      </Setter.Value>', '    </Setter>', '  </Style>');
     // Avalonia
     const sel = `${wpfType}.${name}`;
-    av.push(`  <Style Selector="${sel}">`, ...setterLines(rowSetters, '    '), '    <Setter Property="Template">', '      <ControlTemplate>',
-      `        <StackPanel Orientation="Horizontal" Background="{TemplateBinding Background}">`,
-      `          ${shape((n) => `Name="${n}"`).replace('OPACITY0', 'IsVisible="False"')}`,
-      `          <ContentPresenter Name="PART_ContentPresenter" Margin="${gap},0,0,0" VerticalAlignment="Center" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"/>`,
-      '        </StackPanel>', '      </ControlTemplate>', '    </Setter>', '  </Style>',
-      `  <Style Selector="${sel}:pointerover /template/ ${round ? 'Ellipse' : 'Border'}#Box"><Setter Property="${stroke}" Value="${hoverBd}"/></Style>`,
-      `  <Style Selector="${sel}:checked /template/ ${round ? 'Ellipse' : 'Border'}#Box"><Setter Property="${fill}" Value="${onBg}"/><Setter Property="${stroke}" Value="${onBd}"/></Style>`,
-      ...(dot ? [`  <Style Selector="${sel}:checked /template/ Ellipse#Dot"><Setter Property="IsVisible" Value="True"/></Style>`] : []),
+    const states = marks.map(([mark], i) => [i ? ':indeterminate' : ':checked', mark]);
+    av.push(`  <Style Selector="${sel}">`, ...setterLines(rowSetters, '    '), ...focusAv(w, h), '    <Setter Property="Template">', '      <ControlTemplate>',
+      '        <Grid ColumnDefinitions="Auto,*" Background="{TemplateBinding Background}">',
+      `          ${shape((n) => `Name="${n}"`, 'IsVisible="False"', 'StrokeLineCap="Square"')}`,
+      `          ${labelAv}`,
+      '        </Grid>', '      </ControlTemplate>', '    </Setter>', '  </Style>',
+      `  <Style Selector="${sel}:pointerover /template/ ${boxEl}#Box"><Setter Property="${stroke}" Value="${hoverBd}"/></Style>`,
+      ...states.flatMap(([state, mark]) => [
+        `  <Style Selector="${sel}${state} /template/ ${boxEl}#Box"><Setter Property="${fill}" Value="${onBg}"/><Setter Property="${stroke}" Value="${onBd}"/></Style>`,
+        `  <Style Selector="${sel}${state} /template/ ${/^<(\w+)/.exec(marks.find(([m]) => m === mark)[1])[1]}#${mark}"><Setter Property="IsVisible" Value="True"/></Style>`]),
       `  <Style Selector="${sel}:disabled"><Setter Property="Opacity" Value="${dis}"/></Style>`);
   };
   box('cbx', 'CheckBox');
@@ -588,23 +623,32 @@ function choiceStyles() {
   const knobOf = (cls, name) => brushOf(both([{ tag: 'span', cls: ['ch'] }, { tag: 'span', cls }, { tag: 'span', cls, el: 'after' }]), 'background-color', name);
   const knob = knobOf(['swi'], 'swi.Knob'), onKnob = knobOf(['swi', 'on'], 'swi.On.Knob');
   const offC = ringOf(off, 'swi.Track'), onC = ringOf(on, 'swi.On.Track');
+  const hoverC = ringOf(both([{ tag: 'span', cls: ['ch', 'is-hover'] }, { tag: 'span', cls: ['swi'] }]), 'swi.Hover.Track');
+  const hoverOnC = ringOf(both([{ tag: 'span', cls: ['ch', 'is-hover'] }, { tag: 'span', cls: ['swi', 'on'] }]), 'swi.On.Hover.Track');
   const track = (named, hide) =>
     `<Border ${named('Track')} Width="${w}" Height="${h}" CornerRadius="${r}" BorderThickness="${frame}" BorderBrush="${offC}" Background="${knob}" VerticalAlignment="Center"><Grid ${hide}><Border ${named('Fill')} Grid.Column="1" Background="${offC}"/></Grid></Border>`;
-  wpf.push('  <Style x:Key="Vs.swi" TargetType="CheckBox">', ...setterLines(rowSetters, '    '), '    <Setter Property="Template">', '      <Setter.Value>', '        <ControlTemplate TargetType="CheckBox">',
-    '          <StackPanel Orientation="Horizontal" Background="{TemplateBinding Background}">',
+  const paint = (edge, knobC) => `<Setter TargetName="Track" Property="BorderBrush" Value="${edge}"/><Setter TargetName="Fill" Property="Background" Value="${edge}"/>${knobC ? `<Setter TargetName="Track" Property="Background" Value="${knobC}"/>` : ''}`;
+  wpf.push('  <Style x:Key="Vs.swi" TargetType="CheckBox">', ...setterLines(rowSetters, '    '), ...focusWpf(w, h), '    <Setter Property="Template">', '      <Setter.Value>', '        <ControlTemplate TargetType="CheckBox">',
+    '          <Grid Background="{TemplateBinding Background}">',
+    '            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>',
     `            ${track((n) => `x:Name="${n}"`, '').replace('<Grid >', '<Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>')}`,
-    `            <ContentPresenter Margin="${gap},0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True"/>`,
-    '          </StackPanel>', '          <ControlTemplate.Triggers>',
-    `            <Trigger Property="IsChecked" Value="True"><Setter TargetName="Fill" Property="Grid.Column" Value="0"/><Setter TargetName="Fill" Property="Background" Value="${onC}"/><Setter TargetName="Track" Property="BorderBrush" Value="${onC}"/><Setter TargetName="Track" Property="Background" Value="${onKnob}"/></Trigger>`,
+    `            ${labelWpf}`,
+    '          </Grid>', '          <ControlTemplate.Triggers>', noLabelWpf,
+    `            <Trigger Property="IsMouseOver" Value="True">${paint(hoverC)}</Trigger>`,
+    `            <Trigger Property="IsChecked" Value="True"><Setter TargetName="Fill" Property="Grid.Column" Value="0"/>${paint(onC, onKnob)}</Trigger>`,
+    `            <MultiTrigger><MultiTrigger.Conditions><Condition Property="IsChecked" Value="True"/><Condition Property="IsMouseOver" Value="True"/></MultiTrigger.Conditions>${paint(hoverOnC)}</MultiTrigger>`,
     `            <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="${dis}"/></Trigger>`,
     '          </ControlTemplate.Triggers>', '        </ControlTemplate>', '      </Setter.Value>', '    </Setter>', '  </Style>');
-  av.push('  <Style Selector="CheckBox.swi">', ...setterLines(rowSetters, '    '), '    <Setter Property="Template">', '      <ControlTemplate>',
-    '        <StackPanel Orientation="Horizontal" Background="{TemplateBinding Background}">',
-    `          ${track((n) => `Name="${n}"`, 'ColumnDefinitions="*,*"').replace('<Grid ColumnDefinitions', '<Grid ColumnDefinitions')}`,
-    `          <ContentPresenter Name="PART_ContentPresenter" Margin="${gap},0,0,0" VerticalAlignment="Center" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"/>`,
-    '        </StackPanel>', '      </ControlTemplate>', '    </Setter>', '  </Style>',
-    `  <Style Selector="CheckBox.swi:checked /template/ Border#Fill"><Setter Property="Grid.Column" Value="0"/><Setter Property="Background" Value="${onC}"/></Style>`,
-    `  <Style Selector="CheckBox.swi:checked /template/ Border#Track"><Setter Property="BorderBrush" Value="${onC}"/><Setter Property="Background" Value="${onKnob}"/></Style>`,
+  const paintAv = (state, edge, knobC = '') => [
+    `  <Style Selector="CheckBox.swi${state} /template/ Border#Fill"><Setter Property="Background" Value="${edge}"/></Style>`,
+    `  <Style Selector="CheckBox.swi${state} /template/ Border#Track"><Setter Property="BorderBrush" Value="${edge}"/>${knobC && `<Setter Property="Background" Value="${knobC}"/>`}</Style>`];
+  av.push('  <Style Selector="CheckBox.swi">', ...setterLines(rowSetters, '    '), ...focusAv(w, h), '    <Setter Property="Template">', '      <ControlTemplate>',
+    '        <Grid ColumnDefinitions="Auto,*" Background="{TemplateBinding Background}">',
+    `          ${track((n) => `Name="${n}"`, 'ColumnDefinitions="*,*"')}`,
+    `          ${labelAv}`,
+    '        </Grid>', '      </ControlTemplate>', '    </Setter>', '  </Style>',
+    ...paintAv(':pointerover', hoverC), ...paintAv(':checked', onC, onKnob), ...paintAv(':checked:pointerover', hoverOnC),
+    '  <Style Selector="CheckBox.swi:checked /template/ Border#Fill"><Setter Property="Grid.Column" Value="0"/></Style>',
     `  <Style Selector="CheckBox.swi:disabled"><Setter Property="Opacity" Value="${dis}"/></Style>`);
   return { wpf: wpf.join('\n'), avalonia: av.join('\n') };
 }
@@ -703,7 +747,7 @@ function selectStyles() {
   const chevFg = brushOf(chev, 'color', 'sel.Chevron');
   const hoverBd = brushOf(hover, 'border-top-color', 'sel.Hover.Border'), focusBd = brushOf(focus, 'border-top-color', 'sel.Focus.Border');
   const itemHoverBg = brushOf(itemHover, 'background-color', 'opt.Hover.Background'), itemOnBg = brushOf(itemOn, 'background-color', 'opt.On.Background'), itemOnFg = brushOf(itemOn, 'color', 'opt.On.Text');
-  const chevron = '{DynamicResource Vs.Glyph.chevron-down-16}';
+  const chevron = (caps) => `<Path Grid.Column="1" Width="16" Height="16" ${glyph16('chevron-down')} Stroke="${chevFg}" ${caps} IsHitTestVisible="False"/>`;
   const wpf = [
     `  <Style x:Key="Vs.sel.item" TargetType="ComboBoxItem">`, ...setterLines(itemSetters, '    '),
     `    <Setter Property="vs:Vs.CornerRadius" Value="${ir}"/>`,
@@ -723,7 +767,7 @@ function selectStyles() {
     '            <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding vs:Vs.CornerRadius}" Padding="{TemplateBinding Padding}">',
     '              <Grid>', '                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>',
     '                <ContentPresenter Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" VerticalAlignment="Center" IsHitTestVisible="False"/>',
-    `                <ContentControl Grid.Column="1" Template="${chevron}" Width="16" Height="16" Foreground="${chevFg}" Focusable="False" IsHitTestVisible="False"/>`,
+    `                ${chevron('StrokeStartLineCap="Square" StrokeEndLineCap="Square"')}`,
     '              </Grid>', '            </Border>',
     '            <ToggleButton Focusable="False" ClickMode="Press" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">',
     '              <ToggleButton.Template><ControlTemplate TargetType="ToggleButton"><Border Background="Transparent"/></ControlTemplate></ToggleButton.Template>',
@@ -739,13 +783,13 @@ function selectStyles() {
     '          </ControlTemplate.Triggers>', '        </ControlTemplate>', '      </Setter.Value>', '    </Setter>', '  </Style>',
   ];
   const av = [
-    '  <Style Selector="ComboBox.sel">', ...setterLines([...faceSetters, ['CornerRadius', r]], '    '),
+    '  <Style Selector="ComboBox.sel">', ...setterLines([...faceSetters, ['CornerRadius', r], ['VerticalAlignment', 'Center']], '    '),
     ...FOCUS_AV('    '),
     '    <Setter Property="Template">', '      <ControlTemplate>', '        <Panel>',
     '          <Border Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">',
     '            <Grid ColumnDefinitions="*,Auto">',
     '              <ContentControl Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding ItemTemplate}" VerticalAlignment="Center"/>',
-    `              <ContentControl Grid.Column="1" Template="${chevron}" Width="16" Height="16" Foreground="${chevFg}" Focusable="False"/>`,
+    `              ${chevron('StrokeLineCap="Square"')}`,
     '            </Grid>', '          </Border>',
     '          <Popup Name="PART_Popup" IsOpen="{TemplateBinding IsDropDownOpen, Mode=TwoWay}" PlacementTarget="Bd" Placement="BottomEdgeAlignedLeft" VerticalOffset="4" IsLightDismissEnabled="True" InheritsTransform="True" MinWidth="{Binding Bounds.Width, RelativeSource={RelativeSource TemplatedParent}}">',
     `            <Border Background="${listBg}" BorderBrush="${listBd}" BorderThickness="${listBw}" CornerRadius="${lr}" Padding="${listPad}" BoxShadow="{DynamicResource Vs.Shadow.Lift}">`,
@@ -759,6 +803,8 @@ function selectStyles() {
     '        <Border Name="Bd" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">',
     '          <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" VerticalAlignment="Center"/>',
     '        </Border>', '      </ControlTemplate>', '    </Setter>', '  </Style>',
+    // Fluent colours the presenter of an item by state; the row's own Border does that here.
+    `  <Style Selector="${[':pointerover', ':pressed', ':selected', ':disabled'].map((st) => `ComboBox.sel ComboBoxItem${st} /template/ ContentPresenter`).join(', ')}"><Setter Property="Background" Value="Transparent"/></Style>`,
     `  <Style Selector="ComboBox.sel ComboBoxItem:pointerover /template/ Border#Bd"><Setter Property="Background" Value="${itemHoverBg}"/></Style>`,
     `  <Style Selector="ComboBox.sel ComboBoxItem:selected /template/ Border#Bd"><Setter Property="Background" Value="${itemOnBg}"/></Style>`,
     `  <Style Selector="ComboBox.sel ComboBoxItem:selected"><Setter Property="Foreground" Value="${itemOnFg}"/></Style>`,

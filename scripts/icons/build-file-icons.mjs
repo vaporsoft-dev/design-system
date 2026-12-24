@@ -9,9 +9,10 @@
 // shared. Drawn to docs/ICONS.md (24 grid, square caps, mitred joins, 2 px
 // gaps, square dots); fills use currentColor, which takes the family colour.
 //
-// Only the glyph inside the sheet changes. The sheet, fold, label, family
-// colours and the 16 px master (which has no glyph) are left exactly as they
-// are. Rewrites:
+// Only the glyph inside the sheet changes. The sheet, fold, family colours and
+// the 16 px master (which has no glyph) are left exactly as they are. The label
+// is text in a page, which has the font, and an outline in the icon files,
+// which must not depend on one. Rewrites:
 //   icons/files/{light,dark}/<family>/<ext>.svg and <ext>-32.svg
 //   every components/*/preview.html and snippet.html that draws a 64 grid
 //   file icon inline (FileIcons*, IconRules, DownloadRow, ReleaseCard, ...)
@@ -19,6 +20,7 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { outlineText } from './outline.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const check = process.argv.includes('--check');
@@ -64,7 +66,7 @@ function put(rel, text) {
 const ICON = /(<svg class="fi9[^"]*"([^>]*)>\s*(?:<path[^>]*\/>\s*){2}<svg [^>]*viewBox="0 0 24 24"[^>]*>)([\s\S]*?)(\s*<\/svg>)(\s*<text[^>]*>([A-Z0-9]+)<\/text>)?/g;
 const byLabel = new Map();
 for (const [ext, { fam }] of glyph) {
-  const label = readFileSync(join(root, `icons/files/light/${fam}/${ext}.svg`), 'utf8').match(/>([A-Z0-9]+)<\/text>/)[1];
+  const label = readFileSync(join(root, `icons/files/light/${fam}/${ext}.svg`), 'utf8').match(/aria-label="([A-Z0-9]+) file"/)[1];
   byLabel.set(label, ext);
 }
 // Snippets put each element on its own line; their nested <svg> takes the
@@ -93,7 +95,7 @@ for (const [ext, { fam, d }] of glyph) {
     for (const size of ['', '-32']) {
       const rel = `icons/files/${theme}/${fam}/${ext}${size}.svg`;
       const text = readFileSync(join(root, rel), 'utf8');
-      const next = text.replace(/(<svg x="[^"]*" y="[^"]*" width="[^"]*" height="[^"]*" viewBox="0 0 24 24"[^>]*>)[\s\S]*?(<\/svg>)/, `$1${d}$2`);
+      const next = outlineText(text).replace(/(<svg x="[^"]*" y="[^"]*" width="[^"]*" height="[^"]*" viewBox="0 0 24 24"[^>]*>)[\s\S]*?(<\/svg>)/, `$1${d}$2`);
       if (next === text && !text.includes(d)) throw new Error(`${rel}: no glyph found to replace`);
       put(rel, next);
     }

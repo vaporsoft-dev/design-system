@@ -142,7 +142,7 @@ The shell's bar has `app-region: drag`, and every button, link, field, label, ta
 <Window xmlns:vs="using:Vaporsoft">
   <Grid>
     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
-    <vs:VsTitleBar x:Name="TitleBar" Title="Akira" Subtitle="VS-AK-01" Mark="明" Look="Studio" ShowPin="True" ShowFullScreen="True">
+    <vs:VsTitleBar x:Name="TitleBar" Title="Akira" Subtitle="VS-AK-01" Mark="彰" Look="Studio" ShowPin="True" ShowFullScreen="True">
       <vs:VsTitleBar.Tabs>
         <StackPanel Orientation="Horizontal">
           <RadioButton Style="{StaticResource Vs.Chrome.Studio.Tab}" GroupName="Docs" Content="SENSORS" IsChecked="True"/>
@@ -205,7 +205,7 @@ WinUI can't be compiled or rendered off Windows. `npm run check` checks the XAML
         vs:VsChrome.Subtitle="sensors" vs:VsChrome.ShowPin="True" vs:VsChrome.ShowFullScreen="True">
   <vs:VsChrome.TitleContent><Menu>…</Menu></vs:VsChrome.TitleContent>
 
-<Window Style="{StaticResource Vs.Window.Studio}" Title="Akira" vs:VsChrome.Mark="明" vs:VsChrome.PlateId="VS-AK-01">
+<Window Style="{StaticResource Vs.Window.Studio}" Title="Akira" vs:VsChrome.Mark="彰" vs:VsChrome.PlateId="VS-AK-01">
   <vs:VsChrome.Tabs>
     <StackPanel Orientation="Horizontal">
       <RadioButton Style="{StaticResource Vs.ChromeTab.Studio}" Content="Sensors" Tag="1" IsChecked="True"/>
