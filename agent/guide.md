@@ -165,7 +165,7 @@ Which component:
 
 ## Icons
 
-{{iconCount}} icons, by name, the same on every platform. Find one by a word: `grep -i '"network"' agent/index.json`. An unknown name draws a crossed box on Avalonia and WPF, and the log names the closest one.
+{{iconCount}} icons, by name, the same on every platform. Find one by a word: `grep -i '"network"' agent/index.json`. 
 
 {{icons}}
 
@@ -173,7 +173,7 @@ File types are `file/pdf`, folders `folder/music`, places `place/trash`: {{other
 
 ## Check your work
 
-1. Run `npx vaporsoft-check <folder>` (without the npm package: `npx -p @vaporsoft-dev/design-system vaporsoft-check <folder>`). It reads `.html`, `.axaml` and `.xaml` files and names every unknown icon and class, missing stylesheet, and font, colour or corner that is set by hand.
+1. Run `npx vaporsoft-check <folder>` (without the npm package: `npx -p @vaporsoft-dev/design-system vaporsoft-check <folder>`). It reads `.html`, `.axaml`, `.xaml` and `.cs` files and names every unknown icon and class, missing stylesheet, and font, colour or corner that is set by hand.
 2. Build. The compiler checks the properties, allowed values and bindings of Avalonia and WPF.
 3. Look at the page in light and in dark, at the smallest size the window allows.
-4. Search the log for `Vaporsoft:`: an unknown icon is reported there.
+4. An unknown icon is a crossed box. The log names it and the closest one: search for `Vaporsoft:` (on Avalonia with `LogToTrace()` in `Program.cs`).

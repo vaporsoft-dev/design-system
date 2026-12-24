@@ -13,8 +13,9 @@
   </vs:Section>
 
   <vs:Section Number="02" Title="Measuring" Note="Measuring more often uses more power.">
-    <vs:SettingsRow Title="Interval" Help="Seconds between two readings.">
+    <vs:SettingsRow Title="Interval" Help="The time between two readings.">
       <NumericUpDown Value="{Binding Interval}" Minimum="1" Maximum="60" MinWidth="120"/>
+      <TextBlock Classes="note" Text="seconds"/>
     </vs:SettingsRow>
     <vs:SettingsRow Title="Temperature">
       <vs:Segments SelectedIndex="{Binding Unit}"><vs:Segment Title="°C"/><vs:Segment Title="°F"/></vs:Segments>
@@ -22,10 +23,8 @@
     <vs:SettingsRow Title="Warn me" Help="Shows a message when a value passes its limit.">
       <ToggleSwitch IsChecked="{Binding Warn}"/>
       <vs:SettingsRow.Details>
-        <StackPanel>
-          <vs:SettingsRow Title="Memory"><Slider Value="{Binding MemoryLimit}" Minimum="50" Maximum="100" Width="200"/></vs:SettingsRow>
-          <vs:SettingsRow Title="Disk"><Slider Value="{Binding DiskLimit}" Minimum="50" Maximum="100" Width="200"/></vs:SettingsRow>
-        </StackPanel>
+        <vs:SettingsRow Title="Memory"><Slider Value="{Binding MemoryLimit}" Minimum="50" Maximum="100" Width="200"/></vs:SettingsRow>
+        <vs:SettingsRow Title="Disk"><Slider Value="{Binding DiskLimit}" Minimum="50" Maximum="100" Width="200"/></vs:SettingsRow>
       </vs:SettingsRow.Details>
     </vs:SettingsRow>
   </vs:Section>

@@ -167,6 +167,44 @@ public sealed class PageStack : Panel
     }
 }
 
+/// <summary>Children beside each other, each in the middle of the line.</summary>
+public sealed class Beside : Panel
+{
+    /// <summary>Defines the <see cref="Spacing"/> property.</summary>
+    public static readonly StyledProperty<double> SpacingProperty = AvaloniaProperty.Register<Beside, double>(nameof(Spacing), 8);
+    /// <summary>The space between the children.</summary>
+    public double Spacing { get => GetValue(SpacingProperty); set => SetValue(SpacingProperty, value); }
+
+    static Beside() => AffectsMeasure<Beside>(SpacingProperty);
+
+    /// <inheritdoc/>
+    protected override Size MeasureOverride(Size availableSize)
+    {
+        double width = 0, height = 0;
+        foreach (var child in Children.Where(c => c.IsVisible))
+        {
+            if (width > 0) width += Spacing;
+            child.Measure(availableSize.WithWidth(Math.Max(0, availableSize.Width - width)));
+            width += child.DesiredSize.Width;
+            height = Math.Max(height, child.DesiredSize.Height);
+        }
+        return new(width, height);
+    }
+
+    /// <inheritdoc/>
+    protected override Size ArrangeOverride(Size finalSize)
+    {
+        double left = 0;
+        foreach (var child in Children.Where(c => c.IsVisible))
+        {
+            var size = child.DesiredSize;
+            child.Arrange(new(left, Math.Round((finalSize.Height - size.Height) / 2), size.Width, size.Height));
+            left += size.Width + Spacing;
+        }
+        return finalSize;
+    }
+}
+
 [PseudoClasses(":bare")]
 public partial class PageHeader
 {
@@ -217,14 +255,16 @@ public partial class SettingsRow
         IsExpandedProperty.Changed.AddClassHandler<SettingsRow>((r, _) => r.PseudoClasses.Set(":expanded", r.IsExpanded));
         TitleProperty.Changed.AddClassHandler<SettingsRow>((r, _) => r.NameControl());
         HelpProperty.Changed.AddClassHandler<SettingsRow>((r, _) => r.NameControl());
-        ContentProperty.Changed.AddClassHandler<SettingsRow>((r, _) => r.NameControl());
         FocusableProperty.OverrideDefaultValue<SettingsRow>(false);
     }
+
+    /// <summary>Makes a row.</summary>
+    public SettingsRow() => Items.CollectionChanged += (_, _) => NameControl();
 
     // A screen reader says the title when the control gets the focus.
     void NameControl()
     {
-        if (Content is not Control control) return;
+        if (Items.OfType<Control>().FirstOrDefault(c => c is not TextBlock) is not { } control) return;
         if (!control.IsSet(AutomationProperties.NameProperty)) control[!AutomationProperties.NameProperty] = this[!TitleProperty];
         if (!control.IsSet(AutomationProperties.HelpTextProperty)) control[!AutomationProperties.HelpTextProperty] = this[!HelpProperty];
     }

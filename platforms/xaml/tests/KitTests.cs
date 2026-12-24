@@ -206,7 +206,7 @@ public class KitTests
     public void A_settings_row_names_its_control_and_opens()
     {
         var toggle = new ToggleSwitch();
-        var row = new SettingsRow { Title = "Start with the computer", Help = "In the tray", Content = toggle, Details = "More" };
+        var row = new SettingsRow { Title = "Start with the computer", Help = "In the tray", Items = { toggle }, Details = { new TextBlock { Text = "More" } } };
         using var stage = new Stage(new Section { Items = { row } });
         Assert.Equal("Start with the computer", AutomationProperties.GetName(toggle));
         Assert.Equal("In the tray", AutomationProperties.GetHelpText(toggle));
@@ -214,6 +214,32 @@ public class KitTests
         stage.Click(row.GetVisualDescendants().OfType<ToggleButton>().Single(b => b.Name == "Toggle"));
         Assert.True(row.IsExpanded);
         Assert.Contains("More", Texts(row));
+    }
+
+    [AvaloniaFact]
+    public void A_settings_row_holds_controls_beside_each_other()
+    {
+        var folder = new TextBox { Width = 200 };
+        var choose = new Button { Content = "Choose" };
+        var row = new SettingsRow { Title = "Folder", Items = { folder, choose, new TextBlock { Text = "days" } } };
+        using var stage = new Stage(new Section { Items = { row } });
+        Rect field = stage.Bounds(folder), button = stage.Bounds(choose);
+        Assert.Equal(field.Right + 8, button.Left);
+        Assert.Equal(field.Center.Y, button.Center.Y);
+        Assert.Equal("Folder", AutomationProperties.GetName(folder));
+        Assert.Null(AutomationProperties.GetName(choose));
+    }
+
+    [AvaloniaTheory, InlineData(""), InlineData("small"), InlineData("large"), InlineData("ghost"), InlineData("danger-quiet"), InlineData("ghost small")]
+    public void An_icon_alone_is_in_the_middle_of_its_button(string classes)
+    {
+        var button = new Button { HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Left, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Top };
+        button.Classes.AddRange(classes.Split(' ', StringSplitOptions.RemoveEmptyEntries));
+        Icon.SetLead(button, "trash");
+        using var stage = new Stage(button);
+        Rect box = stage.Bounds(button), icon = stage.Bounds(button.GetVisualDescendants().OfType<Icon>().Single());
+        Assert.Equal(box.Width, box.Height);
+        Assert.Equal(box.Center, icon.Center);
     }
 
     [AvaloniaTheory, InlineData(50, "Vs.Brush.CarmineFill"), InlineData(80, "Vs.Brush.Warn"), InlineData(96, "Vs.Brush.Danger")]

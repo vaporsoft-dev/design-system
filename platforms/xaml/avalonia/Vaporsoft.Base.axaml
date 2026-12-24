@@ -442,4 +442,7 @@
   <!-- :not() makes this stronger than the size in the template. -->
   <Style Selector="ButtonSpinner /template/ PathIcon:not(.wide)"><Setter Property="Width" Value="10"/><Setter Property="Height" Value="5"/></Style>
   <Style Selector="MenuFlyoutPresenter Separator, ContextMenu Separator, MenuItem Separator"><Setter Property="Margin" Value="8,4"/></Style>
+
+  <!-- An icon alone stands in the middle: no space for a text that is not there. -->
+  <Style Selector=":is(Button):icon-only /template/ DockPanel"><Setter Property="HorizontalSpacing" Value="0"/></Style>
 </Styles>

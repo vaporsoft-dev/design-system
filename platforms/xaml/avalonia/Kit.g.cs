@@ -132,9 +132,9 @@ public partial class AppWindow : Window
     public object? Tabs { get => GetValue(TabsProperty); set => SetValue(TabsProperty, value); }
 
     /// <summary>Defines the <see cref="Tools"/> property.</summary>
-    public static readonly StyledProperty<object?> ToolsProperty = AvaloniaProperty.Register<AppWindow, object?>(nameof(Tools));
+    public static readonly DirectProperty<AppWindow, Controls> ToolsProperty = AvaloniaProperty.RegisterDirect<AppWindow, Controls>(nameof(Tools), o => o.Tools);
     /// <summary>Buttons before the window keys.</summary>
-    public object? Tools { get => GetValue(ToolsProperty); set => SetValue(ToolsProperty, value); }
+    public Controls Tools { get; } = [];
 
     /// <summary>Defines the <see cref="Sidebar"/> property.</summary>
     public static readonly StyledProperty<object?> SidebarProperty = AvaloniaProperty.Register<AppWindow, object?>(nameof(Sidebar));
@@ -192,9 +192,9 @@ public partial class AppPage : ItemsControl
     public string? DocumentId { get => GetValue(DocumentIdProperty); set => SetValue(DocumentIdProperty, value); }
 
     /// <summary>Defines the <see cref="Actions"/> property.</summary>
-    public static readonly StyledProperty<object?> ActionsProperty = AvaloniaProperty.Register<AppPage, object?>(nameof(Actions));
-    /// <summary>Buttons or a search field at the end of the title line.</summary>
-    public object? Actions { get => GetValue(ActionsProperty); set => SetValue(ActionsProperty, value); }
+    public static readonly DirectProperty<AppPage, Controls> ActionsProperty = AvaloniaProperty.RegisterDirect<AppPage, Controls>(nameof(Actions), o => o.Actions);
+    /// <summary>Buttons or a search field at the end of the title line, beside each other.</summary>
+    public Controls Actions { get; } = [];
 
     /// <summary>Defines the <see cref="Fill"/> property.</summary>
     public static readonly StyledProperty<bool> FillProperty = AvaloniaProperty.Register<AppPage, bool>(nameof(Fill));
@@ -203,13 +203,13 @@ public partial class AppPage : ItemsControl
 }
 
 /// <summary>The head of a page: seal, number, path, document id, title and actions.</summary>
-/// <remarks><para>Use: Only when a screen is not an AppPage.</para><para>Not: Inside an AppPage, which has the same properties.</para><para>Content: The actions at the end of the title line.</para></remarks>
+/// <remarks><para>Use: Only when a screen is not an AppPage.</para><para>Not: Inside an AppPage, which has the same properties.</para><para>Content: The actions at the end of the title line, beside each other.</para></remarks>
 /// <example><code>
 /// &lt;vs:PageHeader Kanji="動" Number="03" Path="Sample / Processes" Title="Processes"&gt;
 ///   &lt;Button Content="Refresh"/&gt;
 /// &lt;/vs:PageHeader&gt;
 /// </code></example>
-public partial class PageHeader : ContentControl
+public partial class PageHeader : ItemsControl
 {
     /// <summary>A class of your own that derives from this one keeps its look.</summary>
     protected override Type StyleKeyOverride => typeof(PageHeader);
@@ -263,9 +263,9 @@ public partial class Section : ItemsControl
     public string? Title { get => GetValue(TitleProperty); set => SetValue(TitleProperty, value); }
 
     /// <summary>Defines the <see cref="Actions"/> property.</summary>
-    public static readonly StyledProperty<object?> ActionsProperty = AvaloniaProperty.Register<Section, object?>(nameof(Actions));
-    /// <summary>What stands at the end of the caption: a count or a small button.</summary>
-    public object? Actions { get => GetValue(ActionsProperty); set => SetValue(ActionsProperty, value); }
+    public static readonly DirectProperty<Section, Controls> ActionsProperty = AvaloniaProperty.RegisterDirect<Section, Controls>(nameof(Actions), o => o.Actions);
+    /// <summary>What stands at the end of the caption: a TextBlock with a count, or small buttons.</summary>
+    public Controls Actions { get; } = [];
 
     /// <summary>Defines the <see cref="Note"/> property.</summary>
     public static readonly StyledProperty<string?> NoteProperty = AvaloniaProperty.Register<Section, string?>(nameof(Note));
@@ -279,11 +279,11 @@ public partial class Section : ItemsControl
 }
 
 /// <summary>A small numbered caption with a line under it.</summary>
-/// <remarks><para>Use: Above a Table, a chart or a card that is not in a Section.</para><para>Not: Above a Section, which has a caption of its own.</para><para>Content: What stands at the far end: a count or a small button.</para></remarks>
+/// <remarks><para>Use: Above a Table, a chart or a card that is not in a Section.</para><para>Not: Above a Section, which has a caption of its own.</para><para>Content: What stands at the far end: a TextBlock with a count, or small buttons.</para></remarks>
 /// <example><code>
 /// &lt;vs:Caption Number="01" Title="Running"/&gt;
 /// </code></example>
-public partial class Caption : ContentControl
+public partial class Caption : ItemsControl
 {
     /// <summary>A class of your own that derives from this one keeps its look.</summary>
     protected override Type StyleKeyOverride => typeof(Caption);
@@ -300,11 +300,14 @@ public partial class Caption : ContentControl
 }
 
 /// <summary>One setting: title and help on the left, its control on the right.</summary>
-/// <remarks><para>Use: For every setting, inside a Section.</para><para>Not: For a value nobody can change; use Detail.</para><para>Content: The control: a ToggleSwitch, ComboBox, Segments, TextBox or Button. It takes its accessible name from the title.</para></remarks>
+/// <remarks><para>Use: For every setting, inside a Section.</para><para>Not: For a value nobody can change; use Detail.</para><para>Content: The control: a ToggleSwitch, ComboBox, Segments, TextBox or Button. It takes its accessible name from the title. More controls stand beside it, such as a Button or a TextBlock with the unit.</para></remarks>
 /// <example><code>
-/// &lt;vs:SettingsRow Title="Theme" Help="System follows the computer."&gt;&lt;vs:ThemeSwitch/&gt;&lt;/vs:SettingsRow&gt;
+/// &lt;vs:SettingsRow Title="Folder" Help="New files are saved here."&gt;
+///   &lt;TextBox Text="{Binding Folder}" Width="240"/&gt;
+///   &lt;Button Content="Choose" Command="{Binding ChooseFolder}"/&gt;
+/// &lt;/vs:SettingsRow&gt;
 /// </code></example>
-public partial class SettingsRow : ContentControl
+public partial class SettingsRow : ItemsControl
 {
     /// <summary>A class of your own that derives from this one keeps its look.</summary>
     protected override Type StyleKeyOverride => typeof(SettingsRow);
@@ -325,9 +328,9 @@ public partial class SettingsRow : ContentControl
     public string? Icon { get => GetValue(IconProperty); set => SetValue(IconProperty, value); }
 
     /// <summary>Defines the <see cref="Details"/> property.</summary>
-    public static readonly StyledProperty<object?> DetailsProperty = AvaloniaProperty.Register<SettingsRow, object?>(nameof(Details));
-    /// <summary>More, shown below when the row is open. The row gets a chevron.</summary>
-    public object? Details { get => GetValue(DetailsProperty); set => SetValue(DetailsProperty, value); }
+    public static readonly DirectProperty<SettingsRow, Controls> DetailsProperty = AvaloniaProperty.RegisterDirect<SettingsRow, Controls>(nameof(Details), o => o.Details);
+    /// <summary>More rows, shown below when the row is open. The row gets a chevron.</summary>
+    public Controls Details { get; } = [];
 
     /// <summary>Defines the <see cref="IsExpanded"/> property.</summary>
     public static readonly StyledProperty<bool> IsExpandedProperty = AvaloniaProperty.Register<SettingsRow, bool>(nameof(IsExpanded), defaultBindingMode: BindingMode.TwoWay);
@@ -531,7 +534,7 @@ public partial class Column : StyledElement
 
     /// <summary>Defines the <see cref="Width"/> property.</summary>
     public static readonly StyledProperty<GridLength> WidthProperty = AvaloniaProperty.Register<Column, GridLength>(nameof(Width), new GridLength(1, GridUnitType.Star));
-    /// <summary>A number of pixels, or a share of what is left such as 2*.</summary>
+    /// <summary>A number of pixels, or a share of what is left such as 2*. A date with a time needs 120, a number with its unit 100, a state 112.</summary>
     public GridLength Width { get => GetValue(WidthProperty); set => SetValue(WidthProperty, value); }
 
     /// <summary>Defines the <see cref="MinWidth"/> property.</summary>

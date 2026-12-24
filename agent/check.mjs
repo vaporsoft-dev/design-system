@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Checks pages made with the Vaporsoft design system and says what to change:
-//   npx vaporsoft-check src            every .html, .axaml and .xaml file below a folder
+//   npx vaporsoft-check src            every .html, .axaml, .xaml and .cs file below a folder
 //   npx vaporsoft-check page.html --css    the stylesheets the page needs, as <link> lines
 // It finds icons and classes that do not exist, stylesheets that are not loaded,
 // and fonts, sizes, colours and corners that are set by hand.
@@ -72,6 +72,8 @@ export function check(file, text) {
       const bad = m[1].match(/(?:^|;)\s*(font[\w-]*|(?:background-)?color|border-radius)\s*:\s*(?!var\()/);
       if (bad) say(m.index, `${bad[1]} is set by hand; use a class or a variable`);
     }
+  } else if (extname(file) === '.cs') {
+    for (const m of text.matchAll(/\b(?:Icon\s*=|icon\s*:|SetLead\([^,"]+,)\s*"([^"]+)"/g)) icon(m.index, m[1]);
   } else {
     for (const m of text.matchAll(/<(?:\w+:)?(Icon)\b[^>]*?\sKind="([^"{]+)"/g)) icon(m.index, m[2]);
     for (const m of text.matchAll(/\s(?:\w+:Icon\.Lead|Icon)="([^"{]+)"/g)) icon(m.index, m[1]);
@@ -90,7 +92,7 @@ export function check(file, text) {
 function files(path) {
   if (!statSync(path).isDirectory()) return [path];
   return readdirSync(path, { withFileTypes: true }).filter((e) => !/^(node_modules|bin|obj|dist|\..*)$/.test(e.name))
-    .flatMap((e) => (e.isDirectory() ? files(join(path, e.name)) : /\.(html|a?xaml)$/.test(e.name) ? [join(path, e.name)] : []));
+    .flatMap((e) => (e.isDirectory() ? files(join(path, e.name)) : /\.(html|a?xaml|cs)$/.test(e.name) ? [join(path, e.name)] : []));
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1]) || /vaporsoft-check/.test(process.argv[1] || '')) {

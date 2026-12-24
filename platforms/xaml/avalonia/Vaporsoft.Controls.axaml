@@ -462,7 +462,7 @@
               <Grid ColumnDefinitions="*,Auto">
                 <TextBlock Text="{TemplateBinding PlaceholderText}" Foreground="{DynamicResource Vs.Brush.Mute}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" IsVisible="{TemplateBinding SelectionBoxItem, Converter={x:Static ObjectConverters.IsNull}}"/>
                 <ContentControl Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" VerticalAlignment="Center" Focusable="False"/>
-                <Path Grid.Column="1" Width="16" Height="16" Data="F1 M4,6 L8,10 L12,6" StrokeThickness="1.33" Stroke="{DynamicResource Vs.Brush.Mute}" StrokeLineCap="Square" IsHitTestVisible="False"/>
+                <Path Grid.Column="1" Margin="8,0,0,0" Width="16" Height="16" Data="F1 M4,6 L8,10 L12,6" StrokeThickness="1.33" Stroke="{DynamicResource Vs.Brush.Mute}" StrokeLineCap="Square" IsHitTestVisible="False"/>
               </Grid>
             </Border>
             <Popup Name="PART_Popup" IsOpen="{TemplateBinding IsDropDownOpen, Mode=TwoWay}" PlacementTarget="Bd" Placement="BottomEdgeAlignedLeft" VerticalOffset="4" IsLightDismissEnabled="True" InheritsTransform="True" MinWidth="{Binding Bounds.Width, RelativeSource={RelativeSource TemplatedParent}}">

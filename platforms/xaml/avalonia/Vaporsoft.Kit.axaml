@@ -15,7 +15,10 @@
         <ControlTemplate>
           <VisualLayerManager Name="PART_VisualLayerManager">
             <vs:VsWindowFrame Name="PART_Frame" DrivesWindow="True" Background="{TemplateBinding Background}" Title="{TemplateBinding Title}" Subtitle="{TemplateBinding Subtitle}"
-                              Mark="{TemplateBinding Mark}" Menu="{TemplateBinding Menu}" Tabs="{TemplateBinding Tabs}" Tools="{TemplateBinding Tools}" Footer="{TemplateBinding StatusBar}">
+                              Mark="{TemplateBinding Mark}" Menu="{TemplateBinding Menu}" Tabs="{TemplateBinding Tabs}" Footer="{TemplateBinding StatusBar}">
+              <vs:VsWindowFrame.Tools>
+                <ItemsControl ItemsSource="{TemplateBinding Tools}" Focusable="False"><ItemsControl.ItemsPanel><ItemsPanelTemplate><vs:Beside Spacing="0"/></ItemsPanelTemplate></ItemsControl.ItemsPanel></ItemsControl>
+              </vs:VsWindowFrame.Tools>
               <Grid ColumnDefinitions="Auto,*">
                 <Border Width="{TemplateBinding SidebarWidth}" Background="{DynamicResource Vs.Brush.Alt}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,1,0"
                         IsVisible="{TemplateBinding Sidebar, Converter={x:Static ObjectConverters.IsNotNull}}">
@@ -39,7 +42,7 @@
           <ScrollViewer Name="Scroll" HorizontalScrollBarVisibility="Disabled" Background="{TemplateBinding Background}">
             <DockPanel Margin="{TemplateBinding Padding}">
               <vs:PageHeader DockPanel.Dock="Top" Margin="0,0,0,24" Title="{TemplateBinding Title}" Kanji="{TemplateBinding Kanji}" Number="{TemplateBinding Number}" Path="{TemplateBinding Path}"
-                             DocumentId="{TemplateBinding DocumentId}" Content="{TemplateBinding Actions}" IsVisible="{TemplateBinding Title, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+                             DocumentId="{TemplateBinding DocumentId}" ItemsSource="{TemplateBinding Actions}" IsVisible="{TemplateBinding Title, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
               <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}"/>
             </DockPanel>
           </ScrollViewer>
@@ -50,6 +53,7 @@
 
     <ControlTheme x:Key="{x:Type vs:PageHeader}" TargetType="vs:PageHeader">
       <Setter Property="Focusable" Value="False"/>
+      <Setter Property="ItemsPanel"><ItemsPanelTemplate><vs:Beside/></ItemsPanelTemplate></Setter>
       <Setter Property="Template">
         <ControlTemplate>
           <Border BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="0,0,0,1" Padding="0,0,0,16">
@@ -63,7 +67,7 @@
                 <TextBlock Classes="key" vs:Capitals.Text="{TemplateBinding Path}" TextTrimming="CharacterEllipsis"/>
               </DockPanel>
               <DockPanel HorizontalSpacing="24">
-                <ContentPresenter DockPanel.Dock="Right" Content="{TemplateBinding Content}" VerticalAlignment="Center"/>
+                <ItemsPresenter Name="PART_ItemsPresenter" DockPanel.Dock="Right" ItemsPanel="{TemplateBinding ItemsPanel}" VerticalAlignment="Center"/>
                 <TextBlock Classes="h2" Text="{TemplateBinding Title}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" vs:Trim.Tip="True" AutomationProperties.HeadingLevel="1"/>
               </DockPanel>
             </StackPanel>
@@ -75,12 +79,14 @@
 
     <ControlTheme x:Key="{x:Type vs:Caption}" TargetType="vs:Caption">
       <Setter Property="Focusable" Value="False"/>
+      <Setter Property="ItemsPanel"><ItemsPanelTemplate><vs:Beside/></ItemsPanelTemplate></Setter>
       <Setter Property="Template">
         <ControlTemplate>
           <Border BorderBrush="{DynamicResource Vs.Brush.figcaption.Edge}" BorderThickness="0,0,0,1" Padding="0,0,0,8">
             <DockPanel HorizontalSpacing="12" MinHeight="24">
               <TextBlock Classes="key strong carmine" Text="{TemplateBinding Number}" IsVisible="{TemplateBinding Number, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
-              <ContentPresenter DockPanel.Dock="Right" Content="{TemplateBinding Content}" VerticalAlignment="Center" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" Foreground="{DynamicResource Vs.Brush.Mute}"/>
+              <ItemsPresenter Name="PART_ItemsPresenter" DockPanel.Dock="Right" ItemsPanel="{TemplateBinding ItemsPanel}" VerticalAlignment="Center"
+                              TextElement.FontFamily="{DynamicResource Vs.Font.Mono}" TextElement.FontSize="11" TextElement.Foreground="{DynamicResource Vs.Brush.Mute}"/>
               <TextBlock Classes="key" vs:Capitals.Text="{TemplateBinding Title}" TextTrimming="CharacterEllipsis" AutomationProperties.HeadingLevel="2"/>
             </DockPanel>
           </Border>
@@ -97,7 +103,7 @@
       <Setter Property="Template">
         <ControlTemplate>
           <StackPanel Spacing="12">
-            <vs:Caption Number="{TemplateBinding Number}" Title="{TemplateBinding Title}" Content="{TemplateBinding Actions}" IsVisible="{TemplateBinding Title, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+            <vs:Caption Number="{TemplateBinding Number}" Title="{TemplateBinding Title}" ItemsSource="{TemplateBinding Actions}" IsVisible="{TemplateBinding Title, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
             <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
               <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}"/>
             </Border>
@@ -114,6 +120,7 @@
 
     <!-- ===================== settings and details ===================== -->
     <ControlTheme x:Key="{x:Type vs:SettingsRow}" TargetType="vs:SettingsRow">
+      <Setter Property="ItemsPanel"><ItemsPanelTemplate><vs:Beside/></ItemsPanelTemplate></Setter>
       <Setter Property="Padding" Value="16,12"/>
       <Setter Property="MinHeight" Value="64"/>
       <Setter Property="Template">
@@ -126,15 +133,15 @@
                   <TextBlock Classes="row" Text="{TemplateBinding Title}" AutomationProperties.AccessibilityView="Raw"/>
                   <TextBlock Classes="note" Text="{TemplateBinding Help}" AutomationProperties.AccessibilityView="Raw" IsVisible="{TemplateBinding Help, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
                 </StackPanel>
-                <ContentPresenter Name="PART_ContentPresenter" Grid.Column="2" Margin="24,0,0,0" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" VerticalAlignment="Center"/>
+                <ItemsPresenter Name="PART_ItemsPresenter" Grid.Column="2" Margin="24,0,0,0" ItemsPanel="{TemplateBinding ItemsPanel}" VerticalAlignment="Center"/>
                 <ToggleButton Name="Toggle" Grid.Column="3" Classes="ghost icon small" Margin="12,0,0,0" IsChecked="{TemplateBinding IsExpanded, Mode=TwoWay}" AutomationProperties.Name="{TemplateBinding Title}"
-                              IsVisible="{TemplateBinding Details, Converter={x:Static ObjectConverters.IsNotNull}}">
+                              IsVisible="{Binding Details.Count, RelativeSource={RelativeSource TemplatedParent}}">
                   <vs:Icon Kind="chevron-down"/>
                 </ToggleButton>
               </Grid>
             </Border>
             <Border Name="More" IsVisible="False" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,1,0,0" Background="{DynamicResource Vs.Brush.Alt}" Padding="{TemplateBinding Padding}">
-              <ContentPresenter Content="{TemplateBinding Details}" FontSize="13"/>
+              <ItemsControl ItemsSource="{TemplateBinding Details}" Focusable="False"/>
             </Border>
           </StackPanel>
         </ControlTemplate>
@@ -326,6 +333,8 @@
       <Setter Property="VerticalAlignment" Value="Center"/>
       <Setter Property="ClipToBounds" Value="False"/>
       <Setter Property="SelectionMode" Value="AlwaysSelected"/>
+      <!-- All of them are in view; scrolling to the selected one would move the page. -->
+      <Setter Property="AutoScrollToSelectedItem" Value="False"/>
       <Setter Property="ItemsPanel"><ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate></Setter>
       <Setter Property="Template">
         <ControlTemplate>

@@ -768,7 +768,7 @@ function selectStyles() {
   const chevFg = brushOf(chev, 'color', 'sel.Chevron');
   const hoverBd = brushOf(hover, 'border-top-color', 'sel.Hover.Border'), focusBd = brushOf(focus, 'border-top-color', 'sel.Focus.Border');
   const itemHoverBg = brushOf(itemHover, 'background-color', 'opt.Hover.Background'), itemOnBg = brushOf(itemOn, 'background-color', 'opt.On.Background'), itemOnFg = brushOf(itemOn, 'color', 'opt.On.Text');
-  const chevron = (caps) => `<Path Grid.Column="1" Width="16" Height="16" ${glyph16('chevron-down')} Stroke="${chevFg}" ${caps} IsHitTestVisible="False"/>`;
+  const chevron = (caps) => `<Path Grid.Column="1" Margin="8,0,0,0" Width="16" Height="16" ${glyph16('chevron-down')} Stroke="${chevFg}" ${caps} IsHitTestVisible="False"/>`;
   const wpf = [
     `  <Style x:Key="Vs.sel.item" TargetType="ComboBoxItem">`, ...setterLines(itemSetters, '    '),
     `    <Setter Property="vs:Vs.CornerRadius" Value="${ir}"/>`,

@@ -963,7 +963,7 @@
               <Grid>
                 <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                 <ContentPresenter Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" VerticalAlignment="Center" IsHitTestVisible="False"/>
-                <Path Grid.Column="1" Width="16" Height="16" Data="F1 M4,6 L8,10 L12,6" StrokeThickness="1.33" Stroke="{DynamicResource Vs.Brush.Mute}" StrokeStartLineCap="Square" StrokeEndLineCap="Square" IsHitTestVisible="False"/>
+                <Path Grid.Column="1" Margin="8,0,0,0" Width="16" Height="16" Data="F1 M4,6 L8,10 L12,6" StrokeThickness="1.33" Stroke="{DynamicResource Vs.Brush.Mute}" StrokeStartLineCap="Square" StrokeEndLineCap="Square" IsHitTestVisible="False"/>
               </Grid>
             </Border>
             <ToggleButton Focusable="False" ClickMode="Press" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">

@@ -57,6 +57,7 @@ public class RecipeTests
             pages.SelectedItem = page;
             Stage.Run();
             Assert.True(page.View.IsEffectivelyVisible, $"{page.Title} is not shown");
+            Assert.All(page.View.GetVisualDescendants().OfType<ScrollViewer>(), s => Assert.Equal(0, s.Offset.Y));
             Keep(window, $"{page.Title}-{theme}-{width}");
         }
         window.Close();

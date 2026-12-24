@@ -24,7 +24,7 @@ export const CONTROLS = {
       Look: [['System', 'Windows', 'Mac', 'Gnome', 'Studio'], 'System', 'How the title bar looks. System follows the computer; Studio is the ink bar of the Vaporsoft apps.'],
       Menu: ['object', null, 'What stands after the title, such as a Menu.'],
       Tabs: ['object', null, 'Tabs in the title bar: a TabStrip.'],
-      Tools: ['object', null, 'Buttons before the window keys.'],
+      Tools: ['controls', null, 'Buttons before the window keys.'],
       Sidebar: ['object', null, 'What stands left of the page, usually a Sidebar.'],
       SidebarWidth: ['double', 240, 'The width of the sidebar.'],
       StatusBar: ['object', null, 'What stands below the page, usually a StatusBar.'],
@@ -52,7 +52,7 @@ export const CONTROLS = {
       Number: ['string', null, 'The number of the page in the app, such as 02.'],
       Path: ['string', null, 'Where the page is, such as Akira / Settings. Shown in capitals.'],
       DocumentId: ['string', null, 'The document id at the far end of the first line.'],
-      Actions: ['object', null, 'Buttons or a search field at the end of the title line.'],
+      Actions: ['controls', null, 'Buttons or a search field at the end of the title line, beside each other.'],
       Fill: ['bool', false, 'Gives the last child all the height that is left and stops the page from scrolling. For a Table or a list that scrolls itself.'],
     },
     example: `<vs:AppPage Kanji="設" Number="02" Path="Sample / Settings" Title="Settings">
@@ -62,11 +62,11 @@ export const CONTROLS = {
 </vs:AppPage>`,
   },
   PageHeader: {
-    base: 'ContentControl', web: 'SectionHead',
+    base: 'ItemsControl', web: 'SectionHead',
     summary: 'The head of a page: seal, number, path, document id, title and actions.',
     use: 'Only when a screen is not an AppPage.',
     not: 'Inside an AppPage, which has the same properties.',
-    content: 'The actions at the end of the title line.',
+    content: 'The actions at the end of the title line, beside each other.',
     props: {
       Title: ['string', null, 'The title.'],
       Kanji: ['string', null, 'One or two kanji for the seal.'],
@@ -87,7 +87,7 @@ export const CONTROLS = {
     props: {
       Number: ['string', null, 'The number of the section on its page, such as 01.'],
       Title: ['string', null, 'What the section shows. Shown in capitals.'],
-      Actions: ['object', null, 'What stands at the end of the caption: a count or a small button.'],
+      Actions: ['controls', null, 'What stands at the end of the caption: a TextBlock with a count, or small buttons.'],
       Note: ['string', null, 'A sentence below the box.'],
       Boxed: ['bool', true, 'Draws the box and the lines. Turn it off for content with a border of its own.'],
     },
@@ -96,11 +96,11 @@ export const CONTROLS = {
 </vs:Section>`,
   },
   Caption: {
-    base: 'ContentControl', web: 'SectionHead',
+    base: 'ItemsControl', web: 'SectionHead',
     summary: 'A small numbered caption with a line under it.',
     use: 'Above a Table, a chart or a card that is not in a Section.',
     not: 'Above a Section, which has a caption of its own.',
-    content: 'What stands at the far end: a count or a small button.',
+    content: 'What stands at the far end: a TextBlock with a count, or small buttons.',
     props: {
       Number: ['string', null, 'The number, such as 01.'],
       Title: ['string', null, 'What is below. Shown in capitals.'],
@@ -110,19 +110,22 @@ export const CONTROLS = {
 
   // ---------- settings and details ----------
   SettingsRow: {
-    base: 'ContentControl', web: 'SettingsRow',
+    base: 'ItemsControl', web: 'SettingsRow',
     summary: 'One setting: title and help on the left, its control on the right.',
     use: 'For every setting, inside a Section.',
     not: 'For a value nobody can change; use Detail.',
-    content: 'The control: a ToggleSwitch, ComboBox, Segments, TextBox or Button. It takes its accessible name from the title.',
+    content: 'The control: a ToggleSwitch, ComboBox, Segments, TextBox or Button. It takes its accessible name from the title. More controls stand beside it, such as a Button or a TextBlock with the unit.',
     props: {
       Title: ['string', null, 'What the setting does.'],
       Help: ['string', null, 'One sentence below the title.'],
       Icon: ['string', null, 'The name of an icon before the title.'],
-      Details: ['object', null, 'More, shown below when the row is open. The row gets a chevron.'],
+      Details: ['controls', null, 'More rows, shown below when the row is open. The row gets a chevron.'],
       IsExpanded: ['bool', false, 'Whether the details are open.', 'TwoWay'],
     },
-    example: `<vs:SettingsRow Title="Theme" Help="System follows the computer."><vs:ThemeSwitch/></vs:SettingsRow>`,
+    example: `<vs:SettingsRow Title="Folder" Help="New files are saved here.">
+  <TextBox Text="{Binding Folder}" Width="240"/>
+  <Button Content="Choose" Command="{Binding ChooseFolder}"/>
+</vs:SettingsRow>`,
   },
   Detail: {
     base: 'ContentControl', web: 'DetailList',
@@ -213,7 +216,7 @@ export const CONTROLS = {
       Binding: ['binding', null, 'What the cells show, and what the column sorts by.'],
       SortBinding: ['binding', null, 'What the column sorts by, when that is not what it shows.'],
       Format: ['string', null, 'How a value is written, such as {}{0:N1} %.'],
-      Width: ['GridLength', '*', 'A number of pixels, or a share of what is left such as 2*.'],
+      Width: ['GridLength', '*', 'A number of pixels, or a share of what is left such as 2*. A date with a time needs 120, a number with its unit 100, a state 112.'],
       MinWidth: ['double', 48, 'The least width of a column with a share.'],
       IsNumber: ['bool', false, 'Sets the column in digits of one width, against the right edge. The first click sorts from high to low.'],
       Sort: [['None', 'Ascending', 'Descending'], 'None', 'Sorts the table by this column at first.'],
