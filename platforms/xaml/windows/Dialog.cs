@@ -396,6 +396,8 @@ sealed partial class DialogLayer : Grid
             _child = null;
         }
 
+        // What a page hands down, such as the window it is in, reaches the dialog by this way.
+        protected override System.Collections.IEnumerator LogicalChildren => (_child == null ? [] : new[] { _child }).GetEnumerator();
         protected override int VisualChildrenCount => _child == null ? 0 : 1;
         protected override Visual GetVisualChild(int index) => _child!;
         protected override Size MeasureOverride(Size constraint)

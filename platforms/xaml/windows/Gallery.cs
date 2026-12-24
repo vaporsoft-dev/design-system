@@ -187,13 +187,12 @@ public sealed class GalleryPanel : VirtualizingPanel, IScrollInfo
             using (make.StartAt(start, GeneratorDirection.Forward, true))
                 for (var i = from; i < to; i++, next++)
                 {
-                    var tile = (UIElement)make.GenerateNext(out var isNew);
-                    if (isNew)
-                    {
-                        if (next >= children.Count) AddInternalChild(tile);
-                        else InsertInternalChild(next, tile);
-                        make.PrepareItemContainer(tile);
-                    }
+                    var tile = (UIElement)make.GenerateNext(out _);
+                    if (next < children.Count && children[next] == tile) continue;
+                    // New, or one that showed another item before and is used again.
+                    if (next >= children.Count) AddInternalChild(tile);
+                    else InsertInternalChild(next, tile);
+                    make.PrepareItemContainer(tile);
                 }
         }
         foreach (UIElement tile in children) tile.Measure(new(Fit.Width, owner.TileHeight));

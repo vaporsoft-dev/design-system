@@ -140,11 +140,15 @@ jobs:
           dotnet pack platforms/xaml/wpf -c Release -o "$out/nupkg" -nologo
           cp -r agent/recipes/wpf "$out/recipe"
           dotnet build "$out/recipe" -c Release -nologo -warnaserror "-p:RestoreAdditionalProjectSources=$out/nupkg"
+      # Also when WPF fails, so that one run shows what is wrong in both.
       - name: Pack the WinUI package
+        id: winui
+        if: ${{ !cancelled() }}
         run: dotnet pack platforms/xaml/winui -c Release -o dist -p:ContinuousIntegrationBuild=true -nologo
       # From the package, not the source: one that lacks its resources builds
       # into an app that does not start.
       - name: Run the WinUI controls and the sample app from the package
+        if: ${{ !cancelled() && steps.winui.outcome == 'success' }}
         run: node scripts/xaml/winuicheck/run.mjs --package dist
       - name: Build the WinUI recipes with the packed package
         shell: bash

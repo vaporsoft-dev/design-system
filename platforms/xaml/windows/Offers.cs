@@ -323,7 +323,7 @@ public sealed class LockedBody : Decorator
 #if WINUI
         FrameworkElementAutomationPeer.FromElement(this)?.RaiseAutomationEvent(AutomationEvents.StructureChanged);
 #else
-        UIElementAutomationPeer.FromElement(this)?.InvalidatePeer();
+        UIElementAutomationPeer.FromElement(this)?.ResetChildrenCache();
 #endif
     }
 

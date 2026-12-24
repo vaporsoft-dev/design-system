@@ -877,6 +877,7 @@
     </Setter>
   </Style>
   <Style TargetType="vs:ToolGroup">
+    <Setter Property="Foreground" Value="{ThemeResource Vs.Brush.Ink}"/>
     <Setter Property="IsTabStop" Value="False"/>
     <Setter Property="ItemsPanel"><Setter.Value><ItemsPanelTemplate><vs:ToolRow/></ItemsPanelTemplate></Setter.Value></Setter>
     <Setter Property="Template">
@@ -1119,6 +1120,7 @@
 
   <!-- ===================== 3D view ===================== -->
   <Style TargetType="vs:ViewFrame">
+    <Setter Property="Foreground" Value="{ThemeResource Vs.Brush.Ink}"/>
     <Setter Property="Background" Value="{ThemeResource Vs.Brush.Well}"/>
     <Setter Property="BorderBrush" Value="{ThemeResource Vs.Brush.LineStrong}"/>
     <Setter Property="BorderThickness" Value="1"/>
@@ -1405,6 +1407,7 @@
   </Style>
 
   <Style TargetType="vs:LockedContent">
+    <Setter Property="Foreground" Value="{ThemeResource Vs.Brush.Ink}"/>
     <Setter Property="IsTabStop" Value="False"/>
     <Setter Property="Background" Value="{ThemeResource Vs.Brush.Panel}"/>
     <Setter Property="BorderBrush" Value="{ThemeResource Vs.Brush.LineStrong}"/>

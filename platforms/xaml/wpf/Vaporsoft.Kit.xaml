@@ -739,6 +739,7 @@
     </Setter>
   </Style>
   <Style TargetType="{x:Type vs:ToolGroup}">
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
     <Setter Property="Focusable" Value="False"/>
     <Setter Property="ItemsPanel"><Setter.Value><ItemsPanelTemplate><vs:ToolRow/></ItemsPanelTemplate></Setter.Value></Setter>
     <Setter Property="Template">
@@ -943,6 +944,7 @@
 
   <!-- ===================== 3D view ===================== -->
   <Style TargetType="{x:Type vs:ViewFrame}">
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
     <Setter Property="Background" Value="{DynamicResource Vs.Brush.Well}"/>
     <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
     <Setter Property="BorderThickness" Value="1"/>
@@ -1195,6 +1197,7 @@
   </Style>
 
   <Style TargetType="{x:Type vs:LockedContent}">
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
     <Setter Property="Focusable" Value="False"/>
     <Setter Property="Background" Value="{DynamicResource Vs.Brush.Panel}"/>
     <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
