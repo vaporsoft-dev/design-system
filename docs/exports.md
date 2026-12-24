@@ -22,5 +22,5 @@ Point Claude at this design system by name ("use the Vaporsoft clean-room design
 ## Building a site from it
 
 1. Load `tokens.css`, then `vaporsoft-components.css`.
-2. Add the Google Fonts link (Michroma, Space Grotesk, Inter, JetBrains Mono, Noto Sans JP).
+2. Keep the `fonts` folder next to the `css` folder: the stylesheet loads the fonts from it.
 3. Use the markup in each component card. The preview page shows them all assembled.

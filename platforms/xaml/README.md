@@ -28,7 +28,9 @@ Every file name starts with `Vaporsoft.`.
 
 ## Fonts
 
-The type uses Michroma, Space Grotesk, Inter, JetBrains Mono and Noto Sans JP, all under the SIL Open Font License. Add the font files to your app and override the five `Vs.Font.*` keys with your font URIs, for example `pack://application:,,,/Fonts/#Inter` in WPF or `avares://MyApp/Assets/Fonts#Inter` in Avalonia. Without them, text falls back to Segoe UI and Cascadia Mono.
+The type uses Michroma, Space Grotesk, Inter, JetBrains Mono and Noto Sans JP. The WPF and Avalonia packages carry them, and the five `Vs.Font.*` keys already point at them: there is nothing to add. Each family has its own folder, so an app loads only the families it shows. In WinUI 3, add the files in `platforms/xaml/fonts` to your app and override the five keys with their URIs, for example `ms-appx:///Fonts/Inter-Regular.ttf#Inter`.
+
+The files hold Latin, Greek and Cyrillic, and for Noto Sans JP kana and the 2,965 kanji of JIS level 1. Other characters come from the system's fonts. All five are under the SIL Open Font License 1.1; the licences are in each package's `fonts` folder. `scripts/fonts/build-fonts.mjs` builds the files.
 
 Icon labels (PDF, EPUB and the app kanji) are drawn as shapes, so icons look the same with or without the fonts.
 

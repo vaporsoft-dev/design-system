@@ -2,6 +2,17 @@
 
 Every package (npm `@vaporsoft-dev/design-system`, NuGet `Vaporsoft.DesignSystem.Wpf` and `Vaporsoft.DesignSystem.Avalonia`) shares one version, the one in `package.json`, tagged `v<version>` when released. Each change that raises the version adds its lines under that version's heading (see README, Versions).
 
+## 0.0.3-alpha
+
+- The fonts are in the packages. WPF and Avalonia apps get Michroma, Space Grotesk, Inter, JetBrains Mono and Noto Sans JP (kana and the 2,965 kanji of JIS level 1) with nothing to set up, and the stylesheet loads them from the npm package's `fonts` folder instead of Google Fonts. If you copy the CSS files by hand, copy `fonts` next to `css` as well. The fonts are under the SIL Open Font License 1.1.
+- Check boxes on WPF and Avalonia draw their check mark and have a mixed state. Check boxes, radio buttons and switches show the design system's focus ring around the box, and keep no gap when they have no label.
+- The Avalonia select no longer paints a second background behind the selected item, and sits in the middle of its row.
+- Tabs in a Studio title bar on Avalonia use the ink bar's own colours in both themes.
+- Glyphs are sharp at 16 px: 65 were redrawn, and each has its own 16 px drawing on the pixel grid.
+- New glyphs: `motherboard`, `firmware`, `desktop-computer`, `partition`, `storage-volume`, `ethernet-port`, `windows`, `macos` and `linux`.
+- App and tray icons as `.png` and `.ico` files in `icons/apps`. Akira's mark is 彰.
+- The checks run on Windows and macOS as well as Linux.
+
 ## 0.0.2-alpha
 
 - Fixed the release run's npm step, which read the package file's path as a GitHub repository. This is the first full version on npm; 0.0.1-alpha is on NuGet only.

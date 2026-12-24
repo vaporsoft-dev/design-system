@@ -407,5 +407,18 @@
   <Style Selector="vs|VsWindowFrame.studio Button /template/ Border#Wash"><Setter Property="Background" Value="{DynamicResource Vs.Brush.BrandPaper}"/></Style>
   <Style Selector="vs|VsWindowFrame.studio Border.vs-sep"><Setter Property="Background" Value="#2C2D35"/></Style>
   <Style Selector="vs|VsWindowFrame.studio TextBox.iw.vs-find"><Setter Property="Background" Value="#16171C"/><Setter Property="BorderBrush" Value="#2C2D35"/><Setter Property="Foreground" Value="{DynamicResource Vs.Brush.BrandPaper}"/></Style>
+  <!-- Tabs on the ink bar, as in css/src/20-chrome.css: mono, no separators, a carmine underline on the selected one. -->
+  <Style Selector="vs|VsWindowFrame.studio TabStrip.vs-tabs TabStripItem">
+    <Setter Property="Foreground" Value="#8B8A86"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Mono}"/>
+    <Setter Property="FontSize" Value="11"/>
+    <Setter Property="FontWeight" Value="Medium"/>
+    <Setter Property="LetterSpacing" Value="1.1"/>
+  </Style>
+  <Style Selector="vs|VsWindowFrame.studio TabStrip.vs-tabs TabStripItem:pointerover, vs|VsWindowFrame.studio TabStrip.vs-tabs TabStripItem:selected"><Setter Property="Foreground" Value="{DynamicResource Vs.Brush.BrandPaper}"/></Style>
+  <Style Selector="vs|VsWindowFrame.studio TabStrip.vs-tabs TabStripItem /template/ Border#Tab"><Setter Property="BorderThickness" Value="0"/></Style>
+  <Style Selector="vs|VsWindowFrame.studio TabStrip.vs-tabs TabStripItem:selected /template/ Border#Tab"><Setter Property="Background" Value="Transparent"/></Style>
+  <Style Selector="vs|VsWindowFrame.studio TabStrip.vs-tabs TabStripItem /template/ Border#Top"><Setter Property="VerticalAlignment" Value="Bottom"/><Setter Property="Margin" Value="14,0,14,0"/></Style>
+  <Style Selector="vs|VsWindowFrame.studio:inactive TabStrip.vs-tabs TabStripItem /template/ Border#Top"><Setter Property="Background" Value="#5B5A57"/></Style>
   <Style Selector="vs|VsWindowFrame:inactive Button.vs-mi, vs|VsWindowFrame:inactive Button.vs-k"><Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Mute}"/></Style>
 </Styles>
