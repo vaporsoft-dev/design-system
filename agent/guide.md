@@ -1,6 +1,6 @@
 # Vaporsoft design system {{version}}
 
-> Clean-room look for apps and sites: white or ink grounds, 1 px lines, square corners, mono labels and one carmine accent. Light and dark. Packages for Avalonia, WPF and the web, and a project for WinUI 3.
+> Clean-room look for apps and sites: white or ink grounds, 1 px lines, square corners, mono labels and one carmine accent. Light and dark. Packages for Avalonia, WPF, WinUI 3 and the web.
 
 This file is enough to choose a component. For its properties, allowed values and an example, look it up in `agent/index.json`: one component per line, so `grep '"name":"Table"' agent/index.json` gives all there is to know. Whole screens to start from are in `agent/recipes`, in a folder for each platform: settings, a list with details, a dashboard, sign-in, and the empty, loading and error states. Start from the closest one; it already looks right.
 
@@ -119,10 +119,10 @@ dotnet add package Vaporsoft.DesignSystem.Wpf --version {{version}}
 
 ## WinUI 3
 
-Windows App SDK 1.4 or later, .NET 10. The controls are those of the Avalonia list above, with the same names and properties, except `FilePicker` and `FileDrop`. There is no package: copy `platforms/xaml` from the repository and reference its project.
+Windows App SDK 1.4 or later, .NET 10. The controls are those of the Avalonia list above, with the same names and properties.
 
-```xml
-<ProjectReference Include="../design-system/platforms/xaml/winui/Vaporsoft.DesignSystem.WinUI.csproj" />
+```sh
+dotnet add package Vaporsoft.DesignSystem.WinUI
 ```
 
 - `App.xaml` needs `<vs:VaporsoftTheme/>` in `Application.Resources` and nothing else, no `XamlControlsResources`. In WinUI, `xmlns:vs="using:Vaporsoft"`.
@@ -131,6 +131,7 @@ Windows App SDK 1.4 or later, .NET 10. The controls are those of the Avalonia li
 - Variants are styles: `Style="{StaticResource Vs.Button.Primary}"`, the same names as in WPF. A switch is a `ToggleSwitch`, several lines are `Vs.TextArea`.
 - Text: `Style="{StaticResource Vs.Text.Note}"`. Colours: `{ThemeResource Vs.Brush.Ink}`.
 - Icons: `<vs:Icon Kind="search"/>`, and `vs:Icon.Lead="search"` on a button or a text field.
+- Files: `<vs:FileDrop Added="OnAdded"/>` takes dropped files, and `await FilePicker.ShowAsync(this, new() { Accept = "Images: .png .jpg" })`, from a window or a page, asks for them. Both as in Avalonia.
 
 ## Web
 

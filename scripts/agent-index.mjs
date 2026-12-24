@@ -86,13 +86,12 @@ const glyphs = manifest.filter((i) => i.set === 'Glyphs');
 const icons = Object.fromEntries(manifest.map((i) => [i.name, [i.group.toLowerCase(), ...(words[i.name] || [])].join(', ')]));
 
 // ---------- WPF and WinUI 3 ----------
-// WinUI 3 has no file controls yet.
 const styles = [...read('platforms/xaml/wpf/Vaporsoft.Controls.xaml').matchAll(/x:Key="(Vs\.(?:Button|CheckBox|RadioButton|Switch|TextBox|TextArea|ComboBox|Slider)[\w.-]*)" TargetType="(\w+)"/g)].map(([, k]) => k);
 // The vs: controls are the same as in Avalonia; only what stands around them is written differently.
 const examples = (platform, without = []) => Object.fromEntries(Object.entries(CONTROLS).filter(([name]) => !without.includes(name)).map(([name, c]) => [`vs:${name}`, dialect(platform, c.example)]));
 const wpf = { examples: examples('wpf'), styles, snippets: Object.fromEntries(components.filter((c) => c.xaml?.wpf).map((c) => [c.name, `agent/snippets/${c.name}.xaml`])) };
 const winuiStyles = ['Controls', 'Base'].flatMap((f) => [...read(`platforms/xaml/winui/Vaporsoft.${f}.xaml`).matchAll(/<Style x:Key="(Vs\.[\w.-]+)"/g)].map(([, k]) => k));
-const winui = { examples: examples('winui', ['FileDrop', 'FilePicker']), styles: winuiStyles };
+const winui = { examples: examples('winui'), styles: winuiStyles };
 
 // ---------- write ----------
 const lines = (items) => items.map((i) => JSON.stringify(i)).join(',\n');
@@ -148,7 +147,7 @@ const guide = read('agent/guide.md').replace(/\{\{(\w+)\}\}/g, (all, k) => { if 
 writeFileSync(join(root, 'agent/llms.txt'), guide);
 
 // The projects of the recipes ask for this version of the package.
-for (const sample of ['agent/recipes/avalonia/Sample.csproj', 'agent/recipes/wpf/Sample.csproj'])
+for (const sample of ['agent/recipes/avalonia/Sample.csproj', 'agent/recipes/wpf/Sample.csproj', 'agent/recipes/winui/Sample.csproj'])
   writeFileSync(join(root, sample), read(sample).replace(/(Include="Vaporsoft\.DesignSystem\.\w+" Version=")[^"]*/, `$1${version}`));
 
 // Storybook serves them at /llms.txt and /agent/.

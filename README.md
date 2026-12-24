@@ -21,7 +21,7 @@ The clean-room design system behind [vaporsoft.dev](https://vaporsoft.dev): toke
 
 ## Use it
 
-**Avalonia:** `dotnet add package Vaporsoft.DesignSystem.Avalonia`, then `<vs:VaporsoftTheme/>` in `Application.Styles`. **WPF:** `Vaporsoft.DesignSystem.Wpf`, the same line in `Application.Resources`. **WinUI 3:** reference the project in `platforms/xaml/winui`. All in [platforms/xaml/README.md](platforms/xaml/README.md).
+**Avalonia:** `dotnet add package Vaporsoft.DesignSystem.Avalonia`, then `<vs:VaporsoftTheme/>` in `Application.Styles`. **WPF:** `Vaporsoft.DesignSystem.Wpf`, the same line in `Application.Resources`. **WinUI 3:** `Vaporsoft.DesignSystem.WinUI`, the same line in `Application.Resources`. All in [platforms/xaml/README.md](platforms/xaml/README.md).
 
 **Web:** `npm install @vaporsoft-dev/design-system`, or pin a version on a CDN:
 
@@ -98,7 +98,7 @@ Publishing turns on per registry once it is set up:
 | Registry | Set up |
 | --- | --- |
 | npm (`@vaporsoft-dev/design-system`) | Trusted publishing on npmjs.com for `vaporsoft-dev/design-system`, workflow `ci.yml`. No token is stored. npm only takes a trusted publisher on a package that exists, so a `0.0.0-alpha` placeholder is published once by hand (below) |
-| NuGet (`Vaporsoft.DesignSystem.Wpf`, `Vaporsoft.DesignSystem.Avalonia`) | Trusted publishing policy on nuget.org for `vaporsoft-dev/design-system`, workflow `ci.yml`, plus variable `NUGET_USER` = the nuget.org account name. No API key is stored |
+| NuGet (`Vaporsoft.DesignSystem.Wpf`, `Vaporsoft.DesignSystem.WinUI`, `Vaporsoft.DesignSystem.Avalonia`) | Trusted publishing policy on nuget.org for `vaporsoft-dev/design-system`, workflow `ci.yml`, plus variable `NUGET_USER` = the nuget.org account name. No API key is stored. The policy must allow new packages and cover the name of each |
 
 First npm publish, once, from your own computer (no token goes in the repo). One command per line, so it also works in Windows PowerShell 5.1:
 

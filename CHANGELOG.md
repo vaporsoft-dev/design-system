@@ -1,6 +1,6 @@
 # Changelog
 
-Every package (npm `@vaporsoft-dev/design-system`, NuGet `Vaporsoft.DesignSystem.Wpf` and `Vaporsoft.DesignSystem.Avalonia`) shares one version, the one in `package.json`, tagged `v<version>` when released. Each change that raises the version adds its lines under that version's heading (see README, Versions).
+Every package (npm `@vaporsoft-dev/design-system`, NuGet `Vaporsoft.DesignSystem.Wpf`, `Vaporsoft.DesignSystem.WinUI` and `Vaporsoft.DesignSystem.Avalonia`) shares one version, the one in `package.json`, tagged `v<version>` when released. Each change that raises the version adds its lines under that version's heading (see README, Versions).
 
 ## 0.3.0-alpha
 
@@ -9,7 +9,8 @@ New for WPF and WinUI 3:
 - WPF has the controls for whole pages that Avalonia has, with the same names and properties: `vs:AppWindow`, `AppPage`, `Section`, `SettingsRow`, `Sidebar`, `Table`, `DetailList`, `Stat`, `Meter`, `LineChart`, `Segments`, `ThemeSwitch`, `StatusBar`, `EmptyState`, `NotificationList`, `Toast` and the rest. A class of your own that derives from one keeps its look.
 - WPF's own `Menu`, `ContextMenu`, `ToolTip`, `ScrollBar`, `TabControl`, `ListBox`, `ProgressBar`, `Expander`, `PasswordBox`, `ToggleButton` and `Separator` have the look without a style.
 - `vs:Icon.Lead` puts an icon before the text of a WPF button or in a text field, and buttons write their labels in capitals.
-- WinUI 3 is now a project to reference, `platforms/xaml/winui/Vaporsoft.DesignSystem.WinUI.csproj`, with one line of setup (`<vs:VaporsoftTheme/>`), its fonts, styles for the plain controls, `vs:Icon` and the same controls for whole pages, except `FilePicker` and `FileDrop`. It is not on NuGet.
+- WinUI 3 has a NuGet package, `Vaporsoft.DesignSystem.WinUI`, with one line of setup (`<vs:VaporsoftTheme/>`), its fonts, styles for the plain controls, `vs:Icon` and the same controls for whole pages.
+- `FilePicker` and `FileDrop` for WinUI 3, as in Avalonia and WPF: `await FilePicker.ShowAsync(this)` opens files, saves under a name or chooses a folder, and `vs:FileDrop` takes dropped files and shows the progress of each.
 - Recipes for WPF and WinUI 3: `agent/recipes/wpf` and `agent/recipes/winui`, a whole sample app each.
 
 Changed:
