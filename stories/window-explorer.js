@@ -65,7 +65,7 @@ export function mountExplorer(host, glyphs, { theme } = {}) {
   const field = (title, ...inner) => el('fieldset', {}, el('legend', {}, title), ...inner);
   const act = (label, run) => el('button', { type: 'button', className: 'vwx-btn', onclick: () => { run(); update(); } }, label);
 
-  const app = el('select', { ariaLabel: 'App', onchange: () => { state.app = app.value; update(); } }, el('option', { value: '' }, 'The one of the chrome'), ...Object.entries(APPS).map(([key, a]) => el('option', { value: key }, a.name)));
+  const app = el('select', { ariaLabel: 'App', onchange: () => { state.app = app.value; update(); } }, el('option', { value: '' }, 'Its usual app'), ...Object.entries(APPS).map(([key, a]) => el('option', { value: key }, a.name)));
   marks.push(() => { app.value = state.app; });
   const count = el('span', { className: 'vwx-count' });
   const first = () => (state.chrome === ALL ? Object.keys(CHROMES)[0] : state.chrome);
