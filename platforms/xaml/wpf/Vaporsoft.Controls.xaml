@@ -1751,7 +1751,7 @@
       </Trigger>
     </Style.Triggers>
   </Style>
-  <Style x:Key="Vs.ib2-tbar" TargetType="ButtonBase">
+  <Style x:Key="Vs.ib2-tg" TargetType="ButtonBase">
     <Setter Property="BorderBrush" Value="Transparent"/>
     <Setter Property="BorderThickness" Value="1"/>
     <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>

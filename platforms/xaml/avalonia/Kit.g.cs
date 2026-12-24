@@ -1124,6 +1124,43 @@ public partial class Dialog : ContentControl
     public bool ClosesOutside { get => GetValue(ClosesOutsideProperty); set => SetValue(ClosesOutsideProperty, value); }
 }
 
+/// <summary>A bar of tools in groups. When it gets narrow, whole groups move to the next line.</summary>
+/// <remarks><para>Use: For the tools for the content below it. Give it a name with AutomationProperties.Name.</para><para>Not: For the actions of a page; use AppPage.Actions.</para><para>Content: ToolGroup elements.</para></remarks>
+/// <example><code>
+/// &lt;vs:Toolbar AutomationProperties.Name="Drawing"&gt;
+///   &lt;vs:ToolGroup&gt;&lt;ToggleButton vs:Icon.Lead="brush" ToolTip.Tip="Brush"/&gt;&lt;ToggleButton vs:Icon.Lead="eraser" ToolTip.Tip="Eraser"/&gt;&lt;/vs:ToolGroup&gt;
+///   &lt;vs:ToolGroup Stretch="True" MaxWidth="320"&gt;&lt;TextBlock Classes="note" Text="Size"/&gt;&lt;Slider Minimum="1" Maximum="64"/&gt;&lt;/vs:ToolGroup&gt;
+///   &lt;vs:ToolGroup AtEnd="True"&gt;&lt;Button Classes="primary" Content="Save"/&gt;&lt;/vs:ToolGroup&gt;
+/// &lt;/vs:Toolbar&gt;
+/// </code></example>
+public partial class Toolbar : ItemsControl
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(Toolbar);
+
+}
+
+/// <summary>Tools that belong together in a Toolbar. They stay on one line.</summary>
+/// <remarks><para>Use: In a Toolbar, one for each kind of tool.</para><para>Not: For one choice out of a few with names; use Segments, which can stand in a group.</para><para>Content: Buttons and toggle buttons with an icon, a slider, a field, a short text.</para></remarks>
+/// <example><code>
+/// &lt;vs:ToolGroup&gt;&lt;Button vs:Icon.Lead="undo" ToolTip.Tip="Undo"/&gt;&lt;Button vs:Icon.Lead="redo" ToolTip.Tip="Redo"/&gt;&lt;/vs:ToolGroup&gt;
+/// </code></example>
+public partial class ToolGroup : ItemsControl
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(ToolGroup);
+
+    /// <summary>Defines the <see cref="Stretch"/> property.</summary>
+    public static readonly StyledProperty<bool> StretchProperty = AvaloniaProperty.Register<ToolGroup, bool>(nameof(Stretch));
+    /// <summary>Takes the space that is left on its line, up to its MaxWidth. The last tool in it gets wider. One on a line.</summary>
+    public bool Stretch { get => GetValue(StretchProperty); set => SetValue(StretchProperty, value); }
+
+    /// <summary>Defines the <see cref="AtEnd"/> property.</summary>
+    public static readonly StyledProperty<bool> AtEndProperty = AvaloniaProperty.Register<ToolGroup, bool>(nameof(AtEnd));
+    /// <summary>Stands at the far end of its line, with the groups after it.</summary>
+    public bool AtEnd { get => GetValue(AtEndProperty); set => SetValue(AtEndProperty, value); }
+}
+
 /// <summary>The files of the computer: places, folders, search, sorting and types, to open, save or choose a folder.</summary>
 /// <remarks><para>Use: From code: var paths = await FilePicker.ShowAsync(this, new() { Accept = "Images: .png .jpg" }). It is empty when the person cancels.</para><para>Not: For files dropped onto the app; use FileDrop. In a browser or on a phone, which have a picker of their own; use the StorageProvider.</para></remarks>
 /// <example><code>

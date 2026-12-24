@@ -1,24 +1,35 @@
-<Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="1" Padding="8,0" Height="48">
+<Border xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Wpf" Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="1" Padding="8,7" MinHeight="48">
   <Grid>
     <Grid.ColumnDefinitions>
-      <ColumnDefinition Width="Auto"/>
-      <ColumnDefinition Width="Auto"/>
       <ColumnDefinition Width="Auto"/>
       <ColumnDefinition Width="Auto"/>
       <ColumnDefinition Width="*"/>
       <ColumnDefinition Width="Auto"/>
     </Grid.ColumnDefinitions>
-    <ToggleButton Style="{StaticResource Vs.ib2-tbar}" IsChecked="True" AutomationProperties.Name="Select" VerticalAlignment="Center" Grid.Column="0" Margin="0,0,4,0">
-      <ContentControl Template="{StaticResource Vs.Glyph.arrow-right-16}" Width="16" Height="16" Foreground="{DynamicResource Vs.Brush.Carmine}" Focusable="False"/>
-    </ToggleButton>
-    <ToggleButton Style="{StaticResource Vs.ib2-tbar}" AutomationProperties.Name="Crop" VerticalAlignment="Center" Grid.Column="1" Margin="0,0,4,0">
-      <ContentControl Template="{StaticResource Vs.Glyph.expand-16}" Width="16" Height="16" Foreground="{DynamicResource Vs.Brush.Soft}" Focusable="False"/>
-    </ToggleButton>
-    <Border Background="{DynamicResource Vs.Brush.Line}" Width="1" Height="24" HorizontalAlignment="Left" Margin="4,0,8,0" VerticalAlignment="Center" Grid.Column="2"/>
-    <Button Style="{StaticResource Vs.ib2-tbar}" AutomationProperties.Name="Undo" VerticalAlignment="Center" Grid.Column="3">
-      <ContentControl Template="{StaticResource Vs.Glyph.refresh-16}" Width="16" Height="16" Foreground="{DynamicResource Vs.Brush.Soft}" Focusable="False"/>
-    </Button>
-    <Border HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="4" Margin="0,0,4,0"/>
-    <Button Style="{StaticResource Vs.btn.p.sm}" VerticalAlignment="Center" Grid.Column="5" Content="SAVE"/>
+    <vs:Layer VerticalAlignment="Center" Grid.Column="0" Margin="0,0,17,0">
+      <StackPanel Orientation="Horizontal">
+        <ToggleButton Style="{StaticResource Vs.ib2-tg}" IsChecked="True" AutomationProperties.Name="Select" VerticalAlignment="Center" Margin="0,0,4,0">
+          <ContentControl Template="{StaticResource Vs.Glyph.arrow-right-16}" Width="16" Height="16" Foreground="{DynamicResource Vs.Brush.Carmine}" Focusable="False"/>
+        </ToggleButton>
+        <ToggleButton Style="{StaticResource Vs.ib2-tg}" AutomationProperties.Name="Crop" VerticalAlignment="Center">
+          <ContentControl Template="{StaticResource Vs.Glyph.expand-16}" Width="16" Height="16" Foreground="{DynamicResource Vs.Brush.Soft}" Focusable="False"/>
+        </ToggleButton>
+      </StackPanel>
+      <Border Background="{DynamicResource Vs.Brush.Line}" Width="1" Height="24" vs:Layer.Left="-9" vs:Layer.Top="50%-12"/>
+    </vs:Layer>
+    <vs:Layer VerticalAlignment="Center" Grid.Column="1">
+      <StackPanel Orientation="Horizontal">
+        <Button Style="{StaticResource Vs.ib2-tg}" AutomationProperties.Name="Undo" VerticalAlignment="Center">
+          <ContentControl Template="{StaticResource Vs.Glyph.refresh-16}" Width="16" Height="16" Foreground="{DynamicResource Vs.Brush.Soft}" Focusable="False"/>
+        </Button>
+      </StackPanel>
+      <Border Background="{DynamicResource Vs.Brush.Line}" Width="1" Height="24" vs:Layer.Left="-9" vs:Layer.Top="50%-12"/>
+    </vs:Layer>
+    <vs:Layer VerticalAlignment="Center" Grid.Column="3">
+      <StackPanel Orientation="Horizontal">
+        <Button Style="{StaticResource Vs.btn.p.sm}" VerticalAlignment="Center" Content="SAVE"/>
+      </StackPanel>
+      <Border Background="{DynamicResource Vs.Brush.Line}" Width="1" Height="24" vs:Layer.Left="-9" vs:Layer.Top="50%-12"/>
+    </vs:Layer>
   </Grid>
 </Border>

@@ -58,4 +58,18 @@ window.partsCheck = {};
     vsDialog.close(one, 7);
     is('an answer from code', await fourth, '7');
   };
+
+  parts.Toolbar = async (page, is) => {
+    const all = [...page.querySelectorAll('button')], at = () => all.indexOf(document.activeElement);
+    all[0].focus();
+    const go = (k) => { key(document.activeElement, k); return at(); };
+    is('the keys go from button to button', ['ArrowRight', 'ArrowRight', 'ArrowLeft', 'End', 'ArrowRight', 'Home', 'ArrowLeft'].map(go), [1, 2, 1, 3, 3, 0, 0]);
+    all[1].click();
+    is('one tool of a group is on', all.slice(0, 2).map((b) => b.getAttribute('aria-pressed')), ['false', 'true']);
+    const bar = page.querySelector('.tbar'), top = () => all.map((b) => Math.round(b.getBoundingClientRect().top));
+    if (!bar.getBoundingClientRect().width) return; // no layout to look at
+    is('one line when it fits', new Set(top()).size, 1);
+    bar.style.width = '150px';
+    is('a group is never split', [top()[0] === top()[1], bar.scrollWidth <= bar.clientWidth], [true, true]);
+  };
 })(window.partsCheck);

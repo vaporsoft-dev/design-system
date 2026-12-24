@@ -956,4 +956,14 @@
   // The press, not the click, which also lands here when a selection in the dialog ends outside.
   doc.addEventListener('pointerdown', function (e) { if (e.target.__outside && dialogs.indexOf(e.target) >= 0) dialogLeave(e.target); });
   window.vsDialog = { open: dialogOpen, close: function (dlg, answer) { dlg.close(answer == null ? '' : String(answer)); } };
+
+  // ---- Toolbar ------------------------------------------------------------------
+  // Left, Right, Home and End go from button to button. Fields and sliders keep these keys.
+  doc.addEventListener('keydown', function (e) {
+    var bar = closest(e.target, '.tbar'), step = { ArrowLeft: -1, ArrowRight: 1, Home: -1e9, End: 1e9 }[e.key];
+    if (!bar || !step || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || !closest(e.target, 'button,a')) return;
+    var all = Array.prototype.filter.call(bar.querySelectorAll('button,a[href],input,select'), function (b) { return !b.disabled && b.getClientRects().length; });
+    var to = all[Math.max(0, Math.min(all.length - 1, all.indexOf(closest(e.target, 'button,a')) + step))];
+    e.preventDefault(); to.focus();
+  });
 })();

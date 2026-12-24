@@ -2195,7 +2195,7 @@
   {
    "name": "Toolbar",
    "title": "10 Windows and surfaces/Bars/Toolbar",
-   "subtitle": "Tool groups, toggles and an overflow menu",
+   "subtitle": "Tool groups that move to the next line together",
    "section": "WS",
    "kanji": "窓",
    "id": "VS-WS-01",

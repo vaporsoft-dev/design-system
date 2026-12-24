@@ -468,6 +468,31 @@ export const CONTROLS = {
   <vs:Dialog.Actions><Button Content="Cancel" IsCancel="True"/><Button Content="Rename" Classes="primary" IsDefault="True"/></vs:Dialog.Actions>
 </vs:Dialog>`,
   },
+  Toolbar: {
+    base: 'ItemsControl', web: 'Toolbar',
+    summary: 'A bar of tools in groups. When it gets narrow, whole groups move to the next line.',
+    use: 'For the tools for the content below it. Give it a name with AutomationProperties.Name.',
+    not: 'For the actions of a page; use AppPage.Actions.',
+    content: 'ToolGroup elements.',
+    props: {},
+    example: `<vs:Toolbar AutomationProperties.Name="Drawing">
+  <vs:ToolGroup><ToggleButton vs:Icon.Lead="brush" ToolTip.Tip="Brush"/><ToggleButton vs:Icon.Lead="eraser" ToolTip.Tip="Eraser"/></vs:ToolGroup>
+  <vs:ToolGroup Stretch="True" MaxWidth="320"><TextBlock Classes="note" Text="Size"/><Slider Minimum="1" Maximum="64"/></vs:ToolGroup>
+  <vs:ToolGroup AtEnd="True"><Button Classes="primary" Content="Save"/></vs:ToolGroup>
+</vs:Toolbar>`,
+  },
+  ToolGroup: {
+    base: 'ItemsControl', web: 'Toolbar',
+    summary: 'Tools that belong together in a Toolbar. They stay on one line.',
+    use: 'In a Toolbar, one for each kind of tool.',
+    not: 'For one choice out of a few with names; use Segments, which can stand in a group.',
+    content: 'Buttons and toggle buttons with an icon, a slider, a field, a short text.',
+    props: {
+      Stretch: ['bool', false, 'Takes the space that is left on its line, up to its MaxWidth. The last tool in it gets wider. One on a line.'],
+      AtEnd: ['bool', false, 'Stands at the far end of its line, with the groups after it.'],
+    },
+    example: `<vs:ToolGroup><Button vs:Icon.Lead="undo" ToolTip.Tip="Undo"/><Button vs:Icon.Lead="redo" ToolTip.Tip="Redo"/></vs:ToolGroup>`,
+  },
   FilePicker: {
     base: 'TemplatedControl', web: 'FilePicker',
     summary: 'The files of the computer: places, folders, search, sorting and types, to open, save or choose a folder.',

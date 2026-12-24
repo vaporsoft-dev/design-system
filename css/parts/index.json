@@ -709,7 +709,8 @@
   "DataInspector": {
    "file": "data-inspector.min.css",
    "needs": [
-    "ChartKit"
+    "ChartKit",
+    "Toolbar"
    ]
   },
   "SectionHead": {

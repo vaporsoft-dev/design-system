@@ -688,6 +688,38 @@
       <Style Selector="^:bare /template/ Border#Foot"><Setter Property="IsVisible" Value="False"/></Style>
     </ControlTheme>
 
+    <!-- ===================== toolbar ===================== -->
+    <ControlTheme x:Key="{x:Type vs:Toolbar}" TargetType="vs:Toolbar">
+      <Setter Property="Focusable" Value="False"/>
+      <Setter Property="Background" Value="{DynamicResource Vs.Brush.Panel}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Line}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="8,7"/>
+      <Setter Property="AutomationProperties.ControlTypeOverride" Value="ToolBar"/>
+      <Setter Property="ItemsPanel"><ItemsPanelTemplate><vs:ToolStrip/></ItemsPanelTemplate></Setter>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+            <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}"/>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+    <ControlTheme x:Key="{x:Type vs:ToolGroup}" TargetType="vs:ToolGroup">
+      <Setter Property="Focusable" Value="False"/>
+      <Setter Property="ClipToBounds" Value="False"/>
+      <Setter Property="ItemsPanel"><ItemsPanelTemplate><vs:ToolRow/></ItemsPanelTemplate></Setter>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel>
+            <Border Name="Hair" Width="1" Height="24" Margin="-9,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" Background="{DynamicResource Vs.Brush.Line}" IsVisible="False"/>
+            <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}"/>
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:next /template/ Border#Hair"><Setter Property="IsVisible" Value="True"/></Style>
+    </ControlTheme>
+
     <!-- ===================== files ===================== -->
     <ControlTheme x:Key="Vs.FileDrop.Well" TargetType="Button">
       <Setter Property="Background" Value="{DynamicResource Vs.Brush.Well}"/>

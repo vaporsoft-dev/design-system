@@ -82,6 +82,7 @@ public partial class MainWindow : AppWindow
 - Set `x:DataType` on the window or page for compiled bindings.
 - A web component without a control here is in `agent/snippets/<Name>.axaml`, ready to paste.
 - `Toast.Show(this, "Saved")` shows a message from any control.
+- Tools for the content below: `<vs:Toolbar>` with a `<vs:ToolGroup>` for each kind of tool. Groups wrap whole; `Stretch` fills the line, `AtEnd` goes to its far end.
 - `if (await Dialog.ConfirmAsync(this, "Delete 3 exports?", "You can’t undo this.", "Delete 3 files", danger: true))` asks for a yes. For a form: `await Dialog.ShowAsync<string>(this, dialog)`, which waits until `dialog.Close(name)`. A button with `IsCancel` closes by itself.
 - `await FilePicker.ShowAsync(this, new() { Accept = "Images: .png .jpg" })` asks for files and gives their paths. `Mode` also saves or chooses a folder.
 - An icon of your own: `Icons.Add("dice", "M4 4h16v16h-16Z")` when the app starts, then `Kind="dice"` like any other.
@@ -120,6 +121,8 @@ Which control:
 - `vs:Toast`: a short message that passes. After something the user did. In an AppWindow call Toast.Show(this, "Saved").
 - `vs:FileDrop`: a well that takes files by drop or by click, and lists them with their progress. For adding files to something: an upload, an import. Handle Added, then set Progress and call Done or Fail on each file.
 - `vs:Dialog`: a question or a form over the dimmed page of the window. Dialogs can stack. For a decision that stops everything else. From code: if (await Dialog.ConfirmAsync(this, "Delete 3 exports?", "You can’t undo this.", "Delete 3 files", danger: true)). For a form: var name = await Dialog.ShowAsync<string>(this, dialog), which waits until dialog.Close(name).
+- `vs:Toolbar`: a bar of tools in groups. When it gets narrow, whole groups move to the next line. For the tools for the content below it. Give it a name with AutomationProperties.Name.
+- `vs:ToolGroup`: tools that belong together in a Toolbar. They stay on one line. In a Toolbar, one for each kind of tool.
 - `vs:FilePicker`: the files of the computer: places, folders, search, sorting and types, to open, save or choose a folder. From code: var paths = await FilePicker.ShowAsync(this, new() { Accept = "Images: .png .jpg" }). It is empty when the person cancels.
 - `vs:KeyCaps`: a shortcut drawn as keys, with icons for the mouse, the arrows and the special keys. Beside an action, in a hint and in a list of shortcuts.
 - `vs:SearchField`: a field to search with: an icon, its shortcut, a button that clears it, and Esc to clear. Above a list, a tree or a page. Bind Text and filter as it changes.

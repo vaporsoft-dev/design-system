@@ -1,12 +1,18 @@
-<Border Background="{DynamicResource Vs.Brush.CodeBg}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="1" Padding="12,8">
+<Border xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Wpf" Background="{DynamicResource Vs.Brush.CodeBg}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="1" Padding="12,8">
   <StackPanel TextElement.FontFamily="{DynamicResource Vs.Font.Mono}" TextElement.FontSize="12" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.CodeInk}">
     <StackPanel Orientation="Horizontal">
-      <TextBlock Text="▾" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="22.8" Width="16" HorizontalAlignment="Left" LineStackingStrategy="BlockLineHeight"/>
+      <vs:Layer Width="16" HorizontalAlignment="Left">
+        <TextBlock Text="▾" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="22.8" LineStackingStrategy="BlockLineHeight"/>
+        <Border Background="{DynamicResource Vs.Brush.Line}" Width="1" Height="24" vs:Layer.Left="-9" vs:Layer.Top="50%-12"/>
+      </vs:Layer>
       <TextBlock Text="{}{" LineHeight="22.8" LineStackingStrategy="BlockLineHeight"/>
     </StackPanel>
     <Border Padding="16,0,0,0">
       <StackPanel Orientation="Horizontal">
-        <Border Width="16" HorizontalAlignment="Left"/>
+        <vs:Layer Width="16" HorizontalAlignment="Left">
+          <Border/>
+          <Border Background="{DynamicResource Vs.Brush.Line}" Width="1" Height="24" vs:Layer.Left="-9" vs:Layer.Top="50%-12"/>
+        </vs:Layer>
         <TextBlock LineHeight="22.8" LineStackingStrategy="BlockLineHeight"><Run Text="&quot;name&quot;" Foreground="{DynamicResource Vs.Brush.CodeType}"/><Run Text=": "/><Run Text="&quot;value&quot;" Foreground="{DynamicResource Vs.Brush.CodeString}"/><Run Text=","/></TextBlock>
         <Border HorizontalAlignment="Left" Opacity="0">
           <StackPanel HorizontalAlignment="Left">
@@ -17,7 +23,10 @@
     </Border>
     <Border Padding="16,0,0,0">
       <StackPanel Orientation="Horizontal">
-        <Border Width="16" HorizontalAlignment="Left"/>
+        <vs:Layer Width="16" HorizontalAlignment="Left">
+          <Border/>
+          <Border Background="{DynamicResource Vs.Brush.Line}" Width="1" Height="24" vs:Layer.Left="-9" vs:Layer.Top="50%-12"/>
+        </vs:Layer>
         <TextBlock LineHeight="22.8" LineStackingStrategy="BlockLineHeight"><Run Text="&quot;enabled&quot;" Foreground="{DynamicResource Vs.Brush.CodeType}"/><Run Text=": "/><Run Text="true" Foreground="{DynamicResource Vs.Brush.CodeKeyword}"/></TextBlock>
         <Border HorizontalAlignment="Left" Opacity="0">
           <StackPanel HorizontalAlignment="Left">
@@ -27,7 +36,10 @@
       </StackPanel>
     </Border>
     <StackPanel Orientation="Horizontal">
-      <Border Width="16" HorizontalAlignment="Left"/>
+      <vs:Layer Width="16" HorizontalAlignment="Left">
+        <Border/>
+        <Border Background="{DynamicResource Vs.Brush.Line}" Width="1" Height="24" vs:Layer.Left="-9" vs:Layer.Top="50%-12"/>
+      </vs:Layer>
       <TextBlock Text="}" LineHeight="22.8" LineStackingStrategy="BlockLineHeight"/>
     </StackPanel>
   </StackPanel>

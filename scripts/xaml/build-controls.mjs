@@ -25,6 +25,18 @@ const AS_CONTROL = {
     <Button Content="Save" Classes="primary" IsDefault="True"/>
   </vs:Dialog.Actions>
 </vs:Dialog>` },
+  Toolbar: { avalonia: `<vs:Toolbar AutomationProperties.Name="Tools">
+  <vs:ToolGroup>
+    <ToggleButton vs:Icon.Lead="cursor" ToolTip.Tip="Select" IsChecked="True"/>
+    <ToggleButton vs:Icon.Lead="crop" ToolTip.Tip="Crop"/>
+  </vs:ToolGroup>
+  <vs:ToolGroup>
+    <Button Classes="ghost" vs:Icon.Lead="undo" ToolTip.Tip="Undo"/>
+  </vs:ToolGroup>
+  <vs:ToolGroup AtEnd="True">
+    <Button Classes="primary" Content="Save"/>
+  </vs:ToolGroup>
+</vs:Toolbar>` },
   FileDrop: '<vs:FileDrop Accept="Images: .png .svg; Archives: .zip" MaxSize="50" Hint="PNG, SVG or ZIP, up to 50 MB"/>',
   FilePicker: '<vs:FilePicker Accept="Images: .png .jpg; Documents: .pdf" Multiple="True" Height="480" BorderThickness="1"/>',
 };
