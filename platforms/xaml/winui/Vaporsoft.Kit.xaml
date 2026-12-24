@@ -62,6 +62,15 @@
   <Style TargetType="vs:WindowList" BasedOn="{StaticResource Vs.Chrome.Key}"/>
   <Style TargetType="vs:AlertKey" BasedOn="{StaticResource Vs.Chrome.Key}"/>
   <Style TargetType="vs:AccountKey" BasedOn="{StaticResource Vs.Chrome.Key}"/>
+  <!-- These draw themselves. They are named here because XAML that is read while an app runs only knows what the XAML of the package names. -->
+  <Style TargetType="vs:VsTitleBar"/>
+  <Style TargetType="vs:LoomProgress"/>
+  <Style TargetType="vs:PlateId"/>
+  <Style TargetType="vs:HistoryKeys"/>
+  <Style TargetType="vs:ChromeGroup"/>
+  <Style TargetType="vs:PathBar"/>
+  <Style TargetType="vs:ViewSwitcher"/>
+  <Style TargetType="vs:ChromeTabs"/>
 
   <!-- ===================== page ===================== -->
   <Style TargetType="vs:AppPage">
