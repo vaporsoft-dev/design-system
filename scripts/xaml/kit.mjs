@@ -223,7 +223,7 @@ export const CONTROLS = {
     example: `<vs:Column Title="Started" Binding="{Binding Started}" Format="{}{0:t}" Width="96"/>`,
   },
   Segments: {
-    base: 'ListBox', web: 'Segmented',
+    base: 'ListBox', web: 'ButtonGroup',
     summary: 'One choice out of two to five, all in view.',
     use: 'For a mode or a filter, or as the control of a SettingsRow.',
     not: 'For more than five choices, or long names; use a ComboBox. For pages; use a TabControl.',
@@ -235,7 +235,7 @@ export const CONTROLS = {
     example: `<vs:Segments SelectedIndex="0"><vs:Segment Title="List" Icon="list"/><vs:Segment Title="Grid" Icon="grid"/></vs:Segments>`,
   },
   Segment: {
-    base: 'ListBoxItem', web: 'Segmented',
+    base: 'ListBoxItem', web: 'ButtonGroup',
     summary: 'One choice in Segments.',
     use: 'Inside Segments.',
     not: 'On its own.',
@@ -384,7 +384,7 @@ export const CONTROLS = {
 </vs:EmptyState>`,
   },
   NotificationList: {
-    base: 'ItemsControl', web: 'NotificationList',
+    base: 'ItemsControl', web: 'NotificationCentre',
     summary: 'Messages from a list, with an unread mark, a button that marks all as read, and an empty state.',
     use: 'For messages that stay until they are read.',
     not: 'For one message that passes; use a toast.',
@@ -402,7 +402,7 @@ export const CONTROLS = {
                      TimeBinding="{Binding Time}" IsReadBinding="{Binding IsRead}"/>`,
   },
   Notification: {
-    base: 'TemplatedControl', web: 'NotificationList',
+    base: 'TemplatedControl', web: 'NotificationCentre',
     summary: 'One message in a NotificationList.',
     use: 'Inside a NotificationList with fixed messages.',
     not: 'As a toast.',

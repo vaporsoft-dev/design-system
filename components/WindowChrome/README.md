@@ -2,6 +2,9 @@
 
 Everything you need to draw your own window: the frame, a title bar with a drag region, the brand block, a menu bar, tabs, a search or command field, tool keys, square caption keys for every action, resize edges and a corner grip. It also covers the focused, unfocused, maximised, full screen and disabled states. It builds on the window chrome in AppWindow (`.vw`, `.vc`), so the five platform styles (Windows, macOS square lights, GNOME, Studio, Tool) keep working with every new part.
 
+- **Use it for** the title bar and frame of a real desktop app.
+- **Not for** a picture of a window on a page; use AppWindow.
+
 Use it for desktop-style windows inside a page, for the real window of an Electron, Tauri or WebView2 app, and as the HTML source of the Avalonia, WinUI 3 and WPF chrome (below). Every corner is square and every window control is a square cell; never circles.
 
 ## Parts

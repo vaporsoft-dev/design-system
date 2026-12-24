@@ -57,3 +57,20 @@ export function plainThemes(styles) {
   }
   return { themes: themes.join(''), styles: markers.join('') + styles };
 }
+
+const WPF_NAMES = { 'Vs.cbx': ['CheckBox', 'CheckBox'], 'Vs.rdo': ['RadioButton', 'RadioButton'], 'Vs.swi': ['Switch', 'CheckBox'], 'Vs.iw': ['TextBox', 'TextBox'], 'Vs.iw.area': ['TextArea', 'TextBox'], 'Vs.sel': ['ComboBox', 'ComboBox'], 'Vs.sel.item': ['ComboBoxItem', 'ComboBoxItem'], 'Vs.sld': ['Slider', 'Slider'] };
+const pascal = (name) => name.replace(/(^|-)(.)/g, (m, dash, c) => c.toUpperCase());
+
+/** The keys of the WPF styles -> styles for plain controls, and readable names such as Vs.Button.Primary. */
+export function wpfPlain(keys) {
+  const out = [];
+  const plain = (type, key) => out.push(`  <Style TargetType="${type}" BasedOn="{StaticResource ${key}}"/>`);
+  for (const key of keys) {
+    const [, , ...variants] = key.split('.');
+    const [name, type] = WPF_NAMES[key] || (/^Vs\.btn(\.|$)/.test(key) ? [['Button', ...variants.map((v) => pascal(VARIANTS[v] || v))].join('.'), 'ButtonBase'] : []);
+    if (!name) continue;
+    out.push(`  <Style x:Key="Vs.${name}" TargetType="${type}" BasedOn="{StaticResource ${key}}"/>`);
+    if (type === 'ButtonBase' ? name === 'Button' : name === type) plain(type === 'ButtonBase' ? 'Button' : type, key);
+  }
+  return `  <!-- Controls without a style of their own, and readable names for the styles. -->\n${out.join('\n')}\n`;
+}

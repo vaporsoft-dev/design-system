@@ -2,6 +2,9 @@
 
 Charts share one hand: hairline grids, mono 9 px labels, square markers, flat fills, no rounded bars, no gradients except the single 16% area wash under the lead series. Carmine is the series that matters; cobalt the comparison; slate the rest. Jade and amber appear only when the data is good or bad news.
 
+- **Use it for** a chart with axes, a legend and labels.
+- **Not for** one number; use StatBlock.
+
 | Kind | Use it for | Rule |
 | --- | --- | --- |
 | Line + area | one trend against another | lead series in carmine with a wash; forecast dashed after a hairline marked FORECAST |

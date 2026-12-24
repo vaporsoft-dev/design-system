@@ -2,6 +2,9 @@
 
 Every desktop window shares the 仮 app mark, the type scale and the status bar. The title bar and its controls follow the platform, so each app feels native while still being Vaporsoft.
 
+- **Use it for** showing an app on a web page, in the window of its system.
+- **Not for** the frame of a real app; use WindowChrome.
+
 | Design | Bar | Controls | Content shown |
 | --- | --- | --- | --- |
 | Windows 11 | 40 px caption on the band colour; app name in body type, document in mute | three 46 × 40 cells with bare 12 px glyphs; hover 8% ink, pressed 14%; Close carmine | NFTY: command bar, nav rail with counts, library grid |

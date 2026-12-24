@@ -2,6 +2,9 @@
 
 Motion shows where something came from, then gets out of the way. Every move below loops live.
 
+- **Use it for** entering, leaving and changing pages.
+- **Not for** motion for its own sake, or motion that keeps someone waiting.
+
 | Token | Time | Use |
 | --- | --- | --- |
 | `dur-instant` | 80 ms | Press, toggle, copy tick |

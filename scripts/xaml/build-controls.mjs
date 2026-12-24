@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { BOX_THEME, FAMILIES, HAND_STYLES, extraFamilies, styleSet } from './controls.mjs';
 import { convertSnippet } from './convert.mjs';
-import { plainThemes } from './plain.mjs';
+import { plainThemes, wpfPlain } from './plain.mjs';
 import { styleKey, write as writeXaml } from './writer.mjs';
 
 const PRESENTATION = 'http://schemas.microsoft.com/winfx/2006/xaml/presentation';
@@ -51,7 +51,7 @@ export function buildControls(repo) {
 
   files.push([
     'platforms/xaml/wpf/Vaporsoft.Controls.xaml',
-    `${head('control styles, used as Style="{StaticResource Vs.btn.p}"')}<ResourceDictionary xmlns="${PRESENTATION}" xmlns:x="${X}" xmlns:vs="clr-namespace:Vaporsoft">\n${sets.map((s) => s.wpf).join('\n')}\n</ResourceDictionary>\n`,
+    `${head('styles for plain controls, and their variants, used as Style="{StaticResource Vs.Button.Primary}"')}<ResourceDictionary xmlns="${PRESENTATION}" xmlns:x="${X}" xmlns:vs="clr-namespace:Vaporsoft">\n${sets.map((s) => s.wpf).join('\n')}\n${wpfPlain(keys)}</ResourceDictionary>\n`,
   ]);
   const plain = plainThemes(sets.map((s) => s.avalonia).join('\n') + '\n');
   files.push([

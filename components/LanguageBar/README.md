@@ -2,6 +2,9 @@
 
 A product's languages from GitHub: one bar split by share, then a legend with the percentage and size. Segments step through the carmine ramp by lightness (`carmine-fill`, `carmine-200`, `carmine-50`, `carmine-700`), and the legend always names each one.
 
+- **Use it for** the languages of a repository.
+- **Not for** other shares; use the share bar in Chart.
+
 ## Styles
 
 Add one class to `.lbar`; give the legend `.lleg` the same class for the ink ramp.

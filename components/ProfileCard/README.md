@@ -2,6 +2,9 @@
 
 A creator on Sen: avatar, name, mono handle, three counts and two actions. Tip is the primary action, with the heart; Follow is secondary. Never show earnings on a public card.
 
+- **Use it for** a person with numbers and a follow button.
+- **Not for** a small mention; use Avatar.
+
 ## Styles
 
 Add one class to `.pcd`.

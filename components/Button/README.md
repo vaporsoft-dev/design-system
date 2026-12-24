@@ -2,6 +2,9 @@
 
 Square buttons (2 px corners) with uppercase Space Grotesk labels and a 1 px hairline.
 
+- **Use it for** an action on this page.
+- **Not for** going to another page; use Link.
+
 | Role | Class | Use |
 | --- | --- | --- |
 | Primary | `.btn.p` | carmine fill: the one thing to do on this view |

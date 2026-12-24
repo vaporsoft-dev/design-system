@@ -2,6 +2,8 @@
 
 Four ways to say "working".
 
+- **Use it for** a short wait without a measure.
+- **Not for** content that is coming in; use Skeleton.
 - **Loom loader** `.loom-ld`: the logo's carmine square walks a 3 × 3 frame. For waits over a second with no known length: opening a library, connecting.
 - **Scan line** `.scan`: a 2 px track with a carmine sweep. Indeterminate progress under a label.
 - **Spinner** `.spin`: 14 px, inside buttons only.

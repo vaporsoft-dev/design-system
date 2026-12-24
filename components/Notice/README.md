@@ -2,6 +2,9 @@
 
 Toasts confirm what just happened in one line, bottom centre, for 4 s (errors stay until dismissed). They may carry one action such as Undo. For page-wide news use the Banner.
 
+- **Use it for** a result that needs an action, such as undo or retry.
+- **Not for** a simple confirmation; use Toast.
+
 ## Styles
 
 Notices are toasts: add one class to `.toast`. The motion styles are listed on Toast.

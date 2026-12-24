@@ -1,0 +1,133 @@
+using System;
+using System.Diagnostics;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Markup;
+using System.Windows.Media;
+using System.Windows.Shapes;
+using Microsoft.Win32;
+
+[assembly: XmlnsDefinition("urn:vaporsoft", "Vaporsoft")]
+[assembly: XmlnsPrefix("urn:vaporsoft", "vs")]
+
+namespace Vaporsoft
+{
+    /// <summary>The theme of an app.</summary>
+    public enum ThemeChoice
+    {
+        /// <summary>The theme of the computer.</summary>
+        System,
+        /// <summary>Always light.</summary>
+        Light,
+        /// <summary>Always dark.</summary>
+        Dark,
+    }
+
+    /// <summary>
+    /// The whole design system in one line. In App.xaml:
+    /// <code>&lt;Application.Resources&gt;&lt;vs:VaporsoftTheme/&gt;&lt;/Application.Resources&gt;</code>
+    /// with <c>xmlns:vs="urn:vaporsoft"</c>. It holds the colours, text styles, icons, control styles and window chrome.
+    /// Set <see cref="Choice"/> at any time to change the theme of the running app.
+    /// </summary>
+    public class VaporsoftTheme : ResourceDictionary
+    {
+        const int Colors = 0, Icons = 1;
+        ThemeChoice _choice;
+
+        /// <summary>Makes the dictionary, in the theme of the computer.</summary>
+        public VaporsoftTheme()
+        {
+            var theme = Current;
+            foreach (var name in new[] { $"Colors.{theme}", $"Icons.{theme}", "Tokens", "Glyphs", "Controls", "Chrome" })
+                MergedDictionaries.Add(new ResourceDictionary { Source = File(name) });
+            SystemEvents.UserPreferenceChanged += (_, e) =>
+            {
+                if (e.Category == UserPreferenceCategory.General && _choice == ThemeChoice.System) Application.Current?.Dispatcher.BeginInvoke(Apply);
+            };
+        }
+
+        /// <summary>Light, dark or the theme of the computer, which is the default.</summary>
+        public ThemeChoice Choice
+        {
+            get => _choice;
+            set { _choice = value; Apply(); }
+        }
+
+        string Current => _choice switch
+        {
+            ThemeChoice.Light => "Light",
+            ThemeChoice.Dark => "Dark",
+            _ => Registry.GetValue(@"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize", "AppsUseLightTheme", 1) is 0 ? "Dark" : "Light",
+        };
+
+        void Apply()
+        {
+            var colors = File($"Colors.{Current}");
+            if (MergedDictionaries[Colors].Source == colors) return;
+            MergedDictionaries[Colors] = new ResourceDictionary { Source = colors };
+            MergedDictionaries[Icons] = new ResourceDictionary { Source = File($"Icons.{Current}") };
+        }
+
+        static Uri File(string name) => new($"pack://application:,,,/Vaporsoft.DesignSystem.Wpf;component/Vaporsoft.{name}.xaml");
+    }
+
+    /// <summary>
+    /// An icon by name, in the colour of the text around it: <c>&lt;vs:Icon Kind="search"/&gt;</c>.
+    /// File types, folders, places and apps have a prefix: file/pdf, folder/music, place/trash, app/akira-win.
+    /// </summary>
+    public class Icon : ContentControl
+    {
+        /// <summary>Defines the <see cref="Kind"/> property.</summary>
+        public static readonly DependencyProperty KindProperty = DependencyProperty.Register(
+            nameof(Kind), typeof(string), typeof(Icon), new FrameworkPropertyMetadata(null, (d, _) => ((Icon)d).Load()));
+
+        /// <summary>Defines the <see cref="Size"/> property.</summary>
+        public static readonly DependencyProperty SizeProperty = DependencyProperty.Register(
+            nameof(Size), typeof(double), typeof(Icon), new FrameworkPropertyMetadata(16.0, (d, _) => ((Icon)d).Load()));
+
+        static Icon()
+        {
+            FocusableProperty.OverrideMetadata(typeof(Icon), new FrameworkPropertyMetadata(false));
+            VerticalAlignmentProperty.OverrideMetadata(typeof(Icon), new FrameworkPropertyMetadata(VerticalAlignment.Center));
+        }
+
+        /// <summary>Makes an icon without a name.</summary>
+        public Icon()
+        {
+            Load();
+            Loaded += (_, _) => Check();
+        }
+
+        /// <summary>The name of the icon, such as search. An unknown name draws a crossed box and writes a message to the trace output.</summary>
+        public string? Kind { get => (string?)GetValue(KindProperty); set => SetValue(KindProperty, value); }
+
+        /// <summary>Its width and height. Up to 20 it uses the drawing made for 16 pixels.</summary>
+        public double Size { get => (double)GetValue(SizeProperty); set => SetValue(SizeProperty, value); }
+
+        void Load()
+        {
+            Width = Height = Size;
+            if (string.IsNullOrEmpty(Kind)) ClearValue(TemplateProperty);
+            else SetResourceReference(TemplateProperty, Key(Kind!, Size));
+        }
+
+        static string Key(string kind, double size)
+        {
+            var slash = kind.IndexOf('/');
+            var set = slash < 0 ? "Glyph" : char.ToUpperInvariant(kind[0]) + kind[1..slash];
+            var small = size <= 20 && set is not ("Folder" or "Place") ? "-16" : set == "File" && size <= 40 ? "-32" : "";
+            return $"Vs.{set}.{kind[(slash + 1)..]}{small}";
+        }
+
+        void Check()
+        {
+            if (string.IsNullOrEmpty(Kind) || TryFindResource(Key(Kind!, Size)) != null) return;
+            Trace.TraceWarning($"Vaporsoft: there is no icon named \"{Kind}\". The names are in agent/index.json of the package.");
+            var box = new FrameworkElementFactory(typeof(Path));
+            box.SetValue(Path.DataProperty, Geometry.Parse("M0.5,0.5 H15.5 V15.5 H0.5 Z L15.5,15.5 M15.5,0.5 L0.5,15.5"));
+            box.SetValue(Shape.StretchProperty, Stretch.Uniform);
+            box.SetValue(Shape.StrokeProperty, new TemplateBindingExtension(ForegroundProperty));
+            Template = new ControlTemplate(typeof(Icon)) { VisualTree = box };
+        }
+    }
+}
