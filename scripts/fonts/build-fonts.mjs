@@ -39,6 +39,11 @@ const jisRows = (first, last) => {
 };
 const KANJI = jisRows(1, 1) + jisRows(4, 5) + jisRows(16, 47);
 
+// Kept besides the basic names: the licence (13, 14), and the family and weight
+// (16, 17) that WPF groups weights by. STAT goes: it describes the variable font
+// each file was cut from, and WPF would take the weight from it, not the file.
+const NAMES = [13, 14, 16, 17];
+
 const FONTS = [
   { family: 'Michroma', pkg: 'michroma', text: TEXT, weights: { '400Regular': 'Regular' } },
   { family: 'SpaceGrotesk', pkg: 'space-grotesk', text: TEXT, weights: { '500Medium': 'Medium', '600SemiBold': 'SemiBold' } },
@@ -62,7 +67,7 @@ await Promise.all(FONTS.map(async ({ family, pkg, text, weights }) => {
   for (const [weight, name] of Object.entries(weights)) {
     const folder = path.join(from, pkg, weight);
     const source = fs.readFileSync(path.join(folder, fs.readdirSync(folder).find((f) => f.endsWith('.ttf'))));
-    const [ttf, woff2] = await Promise.all(['truetype', 'woff2'].map((targetFormat) => subsetFont(source, text, { targetFormat })));
+    const [ttf, woff2] = await Promise.all(['truetype', 'woff2'].map((targetFormat) => subsetFont(source, text, { targetFormat, preserveNameIds: NAMES, dropTables: ['STAT'] })));
     fs.writeFileSync(path.join(dir, `${family}-${name}.ttf`), ttf);
     fs.writeFileSync(path.join(webDir, `${family}-${name}.woff2`), woff2);
     console.log(`${family}-${name}: ${kb(source)} -> ttf ${kb(ttf)}, woff2 ${kb(woff2)}`);
