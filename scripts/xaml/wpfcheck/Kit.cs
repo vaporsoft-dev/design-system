@@ -58,7 +58,7 @@ static partial class Program
             at.Close();
         }
 
-        foreach (var look in new[] { WindowLook.System, WindowLook.Mac, WindowLook.Gnome, WindowLook.Studio })
+        foreach (var look in Enum.GetValues<WindowLook>())
         {
             var window = new Sample.MainWindow { Look = look, Left = -20000, Top = -20000, ShowInTaskbar = false, ShowActivated = false, Tools = { new Button { Style = (Style)Application.Current.FindResource("Vs.Button.Ghost.Small"), Content = "Help" } } };
             window.Show();
@@ -66,6 +66,7 @@ static partial class Program
             if (!All<Sidebar>(window).Any(s => s.IsVisible) || !All<Vaporsoft.StatusBar>(window).Any(s => s.IsVisible)) yield return $"the {look} window has no sidebar or status bar";
             var sidebar = All<Sidebar>(window).First();
             if (All<SidebarItem>(sidebar).Count(i => i.StartsGroup) != 2) yield return "the sidebar does not show two groups";
+            if (All<VsSpine>(window).Any(s => s.IsVisible) != (look == WindowLook.Selvedge)) yield return $"the {look} window: the spine shows in the wrong chrome";
             sidebar.SelectedIndex = 5;
             Settle(window);
             if (!All<Sample.SettingsPage>(window).Any()) yield return "the sidebar does not change the page";
@@ -77,6 +78,15 @@ static partial class Program
             }
             foreach (var u in Unreadable(window)) yield return $"the {look} window: {u}";
             Shoot(window, shots, $"kit-Window-{look}-{theme}");
+            window.IsSidebarOpen = false;
+            Settle(window);
+            if (All<Sidebar>(window).Any(s => s.IsVisible)) yield return $"the sidebar of the {look} window does not fold away";
+            VsChrome.ToggleCollapse(window);
+            Settle(window);
+            if (window.ActualHeight > 60) yield return $"the {look} window rolls up to {window.ActualHeight}";
+            VsChrome.ToggleCollapse(window);
+            Settle(window);
+            if (window.ActualHeight < 300) yield return $"the {look} window does not roll down again";
             foreach (var c in Said($"window {look}")) yield return c;
             window.Close();
         }

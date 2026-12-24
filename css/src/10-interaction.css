@@ -127,5 +127,3 @@ dl>div:hover .dl-ed,.dl-ed:focus-visible{opacity:1}
 .cbx:not(.on):not(.mid):hover,.rdo:not(.on):hover{border-color:var(--ink)}
 .cbx.on:hover,.cbx.mid:hover,.rdo.on:hover{filter:brightness(1.12)}
 button.ta:hover{opacity:1;text-decoration-thickness:2px}
-.vc--mac .vc-b:not([data-act=close]):not([data-act=min]):hover{border-color:var(--ink)}
-.vc--mac .vc-b[data-act=min]:hover{border-color:var(--brand-graphite)}

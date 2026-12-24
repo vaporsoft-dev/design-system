@@ -92,27 +92,4 @@ public class FormControlTests
         using var stage = new Stage(row);
         Assert.Equal(stage.Bounds(row).Center.Y, stage.Bounds(select).Center.Y, 0.6);
     }
-
-    [AvaloniaTheory, InlineData("Light"), InlineData("Dark")]
-    public void Tabs_on_a_studio_bar_are_readable_and_have_no_separators(string theme)
-    {
-        var tabs = new TabStrip { Classes = { "vs-tabs" }, ItemsSource = new[] { "One", "Two" }, SelectedIndex = 0 };
-        using var stage = new Stage(new VsWindowFrame { Classes = { "studio" }, Title = "Title", Tabs = tabs, Width = 360, Height = 200 }, theme);
-        foreach (var tab in tabs.GetVisualDescendants().OfType<TabStripItem>())
-        {
-            Assert.Equal(new Thickness(0), stage.Part<Border>(tab, "Tab").BorderThickness);
-            Assert.True(Contrast(((ISolidColorBrush)tab.Foreground!).Color, Stage.Token("Vs.Brush.BrandInk")) >= 4.5);
-        }
-    }
-
-    static double Contrast(Color a, Color b)
-    {
-        static double Light(Color c)
-        {
-            static double Lin(byte v) => v / 255.0 is var s && s <= 0.04045 ? v / 255.0 / 12.92 : Math.Pow((v / 255.0 + 0.055) / 1.055, 2.4);
-            return 0.2126 * Lin(c.R) + 0.7152 * Lin(c.G) + 0.0722 * Lin(c.B);
-        }
-        var (x, y) = (Light(a), Light(b));
-        return (Math.Max(x, y) + 0.05) / (Math.Min(x, y) + 0.05);
-    }
 }

@@ -2,6 +2,22 @@
      What each control is for and which properties it has is in scripts/xaml/kit.mjs; what they do is in ../windows. -->
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:vs="clr-namespace:Vaporsoft">
+  <!-- ===================== the keys of a title bar ===================== -->
+  <!-- ChromeKey draws itself into its face. -->
+  <Style TargetType="{x:Type vs:ChromeKey}">
+    <Setter Property="Padding" Value="0"/>
+    <Setter Property="FocusVisualStyle" Value="{DynamicResource Vs.Focus.Inside}"/>
+    <Setter Property="Template">
+      <Setter.Value><ControlTemplate TargetType="vs:ChromeKey"><Border x:Name="PART_Face" Background="Transparent"/></ControlTemplate></Setter.Value>
+    </Setter>
+  </Style>
+  <Style TargetType="{x:Type vs:AppMenu}" BasedOn="{StaticResource {x:Type vs:ChromeKey}}"/>
+  <Style TargetType="{x:Type vs:CommandField}" BasedOn="{StaticResource {x:Type vs:ChromeKey}}"/>
+  <Style TargetType="{x:Type vs:LockSwitch}" BasedOn="{StaticResource {x:Type vs:ChromeKey}}"/>
+  <Style TargetType="{x:Type vs:WindowList}" BasedOn="{StaticResource {x:Type vs:ChromeKey}}"/>
+  <Style TargetType="{x:Type vs:AlertKey}" BasedOn="{StaticResource {x:Type vs:ChromeKey}}"/>
+  <Style TargetType="{x:Type vs:AccountKey}" BasedOn="{StaticResource {x:Type vs:ChromeKey}}"/>
+
   <!-- ===================== page ===================== -->
   <Style TargetType="{x:Type vs:AppPage}">
     <Setter Property="Focusable" Value="False"/>

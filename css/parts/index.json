@@ -595,13 +595,22 @@
    "file": "app-window.min.css",
    "needs": [
     "WindowChrome",
+    "ChromeParts",
     "Notice"
    ]
   },
   "WindowChrome": {
    "file": "window-chrome.min.css",
    "needs": [
-    "AppWindow"
+    "AppWindow",
+    "ChromeParts"
+   ]
+  },
+  "ChromeParts": {
+   "file": "chrome-parts.min.css",
+   "needs": [
+    "WindowChrome",
+    "Menu"
    ]
   },
   "Panel": {

@@ -31,13 +31,15 @@ const DIALECTS = {
     .replace(/<ToggleSwitch/g, '<CheckBox Style="{StaticResource Vs.Switch}"')
     .replace(/ PlaceholderText=/g, ' vs:Vs.Placeholder=')
     .replace(SEARCH, '$1, UpdateSourceTrigger=PropertyChanged}')
-    .replace(/ ToolTip\.Tip=/g, ' ToolTip='),
+    .replace(/ ToolTip\.Tip=/g, ' ToolTip=')
+    .replace(/<(\/?)MenuFlyout>/g, '<$1ContextMenu>'),
   winui: (xaml) => common(xaml)
     .replace('xmlns:vs="urn:vaporsoft"', 'xmlns:vs="using:Vaporsoft"')
     .replace(/(<ToggleSwitch[^>]*?) IsChecked=/g, '$1 IsOn=')
     // The buttons of WinUI know no Enter and Esc, and it has no GridSplitter.
     .replace(/ (IsCancel|IsDefault)=/g, ' vs:Dialog.$1=')
     .replace(/<GridSplitter/g, '<vs:GridSplitter')
+    .replace(/<MenuItem Header=/g, '<MenuFlyoutItem Text=')
     .replace(/ ToolTip\.Tip=/g, ' ToolTipService.ToolTip=')
     // A binding goes one way unless it says otherwise.
     .replace(/ (Text|IsOn|SelectedItem|Choice|Zoom|Start|End|PixelWidth|PixelHeight|Color)="\{Binding (\w+)\}"/g, ' $1="{Binding $2, Mode=TwoWay}"')

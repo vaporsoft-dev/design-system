@@ -1,16 +1,19 @@
 # AppWindow
 
-Every desktop window shares the 仮 app mark, the type scale and the status bar. The title bar and its controls follow the platform, so each app feels native while still being Vaporsoft.
+A picture of a whole app window: frame, title bar, something in it, status line. Every design shares the kanji mark, the type and the square corners.
 
 - **Use it for** showing an app on a web page, in the window of its system.
 - **Not for** the frame of a real app; use WindowChrome.
 
-| Design | Bar | Controls | Content shown |
-| --- | --- | --- | --- |
-| Windows 11 | 40 px caption on the band colour; app name in body type, document in mute | three 46 × 40 cells with bare 12 px glyphs; hover 8% ink, pressed 14%; Close carmine | NFTY: command bar, nav rail with counts, library grid |
-| macOS | no separate bar: the 12 px square lights sit in the sidebar, the toolbar carries the title | carmine, amber and jade lights, glyphs on hover | Kata: sidebar groups, live sensor readouts |
-| Linux (GNOME) | 46 px header bar, title and subtitle centred | back and menu plates; 24 px square control plates on a 7% ink wash | CRISPR: a boxed file list with type badges |
-| Studio | 44 px panel bar with tabs and the document id | one framed group: pin, minimise, maximise, close | Akira: device list and a dense detail list |
-| Tool | 28 px, mono capitals | collapse and close | an inspector palette |
+| Design | Class | Content shown |
+| --- | --- | --- |
+| Plate, for Windows | `vc--plate` | NFTY: nav with counts, library grid |
+| Shoji, for macOS | `vc--shoji` | Kata: sidebar groups up through the bar, live sensor readouts |
+| Perch, for Linux | `vc--perch` | CRISPR: pages in the bar, a boxed file list with type badges |
+| Selvedge, our own | `vc--selvedge` with `vc--spine` | Akira: pages on the spine, a device list and a dense detail list |
+| Studio, our own | `vc--studio` | Akira with tabs, plate id and crop marks |
+| Tool palette | `vc--tool` | an inspector; dashed when it floats (`.float`) |
+| Dialog | `vc--dlg` | a question with its answers |
+| Terminal, Browser | `vc--term`, `vc--web` | a shell session, a page with its address bar |
 
-Unfocused windows drop the bar to the page ground and the glyphs to mute; macOS lights become empty hairline squares. Never mix platform styles in one app.
+`.un` on the frame shows a window that is not in use: the bar drops to the page ground, the glyphs go mute and the carmine goes grey. The chromes and their sizes are in WindowChrome, the parts of their bars in ChromeParts. Never mix chromes in one picture of one app.

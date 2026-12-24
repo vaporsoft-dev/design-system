@@ -372,4 +372,59 @@ window.partsCheck = {};
     vsLock.set(el, false); is('open it does', [takes(), el.classList.contains('is-locked')], [true, false]);
     secret.focus(); vsLock.set(el, true); is('locked again the focus is gone', document.activeElement === secret, false);
   };
+
+  parts.ChromeParts = async (page, is) => {
+    const bar = page.querySelector('.vc'), more = bar.querySelector('.vc-more'), $ = (s) => bar.querySelector(s), heard = [], wait = () => new Promise((r) => setTimeout(r, 60)), frame = document.createElement('div');
+    frame.className = 'vw'; frame.setAttribute('data-vw-resize', ''); bar.before(frame); frame.append(bar);
+    frame.insertAdjacentHTML('beforeend', '<div class="vw-body"><div data-vw-side>Side</div></div>');
+    bar.querySelector('.vc-ctl').insertAdjacentHTML('beforebegin', '<button class="vc-k" type="button" aria-label="Side panel" data-vw-panel aria-pressed="true"></button><div class="vc-mw"><button class="vc-b" type="button" data-act="snap" aria-label="Snap layouts" aria-haspopup="menu" aria-expanded="false"></button><div class="mnu vc-snap at-end" role="menu"><div><button type="button" role="menuitem" aria-label="Left half" style="--x:0;--y:0;--w:.5;--h:1"></button><button type="button" role="menuitem" aria-label="Right half" style="--x:.5;--y:0;--w:.5;--h:1"></button></div></div></div>');
+    frame.addEventListener('vs:window', (e) => { heard.push([e.detail.action, e.detail.zone]); e.preventDefault(); });
+    const lock = $('.vc-tk'); lock.click(); is('the switch turns', lock.getAttribute('aria-pressed'), 'true'); lock.click();
+    const side = $('[data-vw-panel]'); side.click(); is('the side panel goes', [side.getAttribute('aria-pressed'), frame.classList.contains('no-side')], ['false', true]); side.click();
+    const snap = $('[data-act=snap]'), at = () => document.activeElement.getAttribute('aria-label');
+    snap.focus(); key(snap, 'ArrowDown'); is('a menu opens from the keyboard', [snap.getAttribute('aria-expanded'), at()], ['true', 'Left half']);
+    key(document.activeElement, 'ArrowDown'); is('the arrows move in it', at(), 'Right half');
+    key(document.activeElement, 'Escape'); is('Escape closes it', [snap.getAttribute('aria-expanded'), at()], ['false', 'Snap layouts']);
+    snap.click(); document.activeElement.blur(); bar.querySelectorAll('.vc-snap button')[1].click();
+    is('a place is sent', [heard.pop(), snap.getAttribute('aria-expanded')], [['snap', { x: 0.5, y: 0, w: 0.5, h: 1 }], 'false']);
+    if (!bar.clientWidth) return;
+    const seen = (s) => [...bar.querySelectorAll(s)].some((el) => el.offsetWidth > 0), fits = () => bar.scrollWidth <= bar.clientWidth + 1;
+    frame.style.width = '1200px'; await wait(); is('with room all parts show', [seen('.vc-loom'), seen('.vc-path'), seen('.vc-more')], [true, true, false]);
+    for (const width of [700, 480, 340, 260]) { frame.style.width = width + 'px'; await wait(); is('it fits in ' + width, [fits(), seen('[data-act=close]')], [true, true]); }
+    is('the rest is under More', seen('.vc-more'), true);
+    more.firstElementChild.click(); const lines = [...more.querySelectorAll('.mi')], line = lines.find((l) => l.textContent === 'Read-only');
+    is('each once', lines.length, new Set(lines.map((l) => l.textContent)).size); line.click();
+    is('a line does what the key does', [lock.getAttribute('aria-pressed'), more.firstElementChild.getAttribute('aria-expanded')], ['true', 'false']);
+    frame.style.width = '1200px'; await wait(); is('and back with more room', [seen('.vc-path'), seen('.vc-more')], [true, false]);
+  };
+
+  // Every chrome with every part, as a person sets them in the window explorer of Storybook.
+  parts.WindowExplorer = async (page, is) => {
+    document.head.insertAdjacentHTML('beforeend', '<link rel="stylesheet" href="/stories/window-explorer.css">');
+    const [{ mountExplorer }, { CHROMES, STATES }, { PARTS }, glyphs] = await Promise.all([import('/stories/window-explorer.js'), import('/scripts/windows/chromes.js'), import('/scripts/windows/parts.js'), fetch('/scripts/windows/glyphs.json').then((r) => r.json())]);
+    mountExplorer(page, glyphs);
+    const press = async (name) => { [...page.querySelectorAll('.vwx button')].find((b) => b.textContent === String(name)).click(); await new Promise((r) => setTimeout(r, 60)); };
+    const box = (name, state) => [...page.querySelectorAll('.vwx-check')].filter((l) => l.textContent === name).at(state ? -1 : 0).firstElementChild, stage = page.querySelector('.vwx-stage'), code = page.querySelector('.vwx-code pre');
+    const seen = (el) => !!el && el.offsetWidth > 0, bars = () => [...stage.querySelectorAll('.vw > .vc:not(.vc--spine)')];
+    is('it offers every chrome', page.querySelectorAll('.vwx-seg')[0].children.length, Object.keys(CHROMES).length + 1);
+    await press('All');
+    for (const part of Object.values(PARTS)) is(`${part.name} is on`, box(part.name).checked, true);
+    for (const { name } of Object.values(CHROMES)) {
+      await press(name);
+      is(`${name} writes its code`, code.textContent.includes('<div class="vw'), true);
+      for (const width of [1400, 640, 360]) {
+        await press(width);
+        for (const bar of bars()) {
+          is(`${name} fits in ${width}`, bar.scrollWidth <= bar.clientWidth + 1, true);
+          is(`${name} can be closed at ${width}`, seen(bar.querySelector('[data-act=close]')), true);
+        }
+        const more = seen(stage.querySelector('.vc-more'));
+        for (const part of Object.values(PARTS)) if (!more) is(`${name} shows ${part.name} at ${width}`, seen(stage.querySelector(part.mark)), true);
+      }
+    }
+    await press('None'); await press(960);
+    for (const [cls, [title]] of Object.entries(STATES)) { box(title, true).click(); is(`${title} shows`, !!stage.querySelector(`.vw.${cls}`) || cls === 'no-side', true); box(title, true).click(); }
+    await press('Compare'); is('all chromes stand below each other', bars().length, Object.keys(CHROMES).length);
+    await press('Avalonia, WPF, WinUI 3'); is('and write their XAML', code.textContent.split('<vs:AppWindow ').length - 1, Object.keys(CHROMES).length);
+  };
 })(window.partsCheck);

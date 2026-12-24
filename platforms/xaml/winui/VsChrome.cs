@@ -34,13 +34,13 @@ namespace Vaporsoft
     /// caption buttons go (<c>OverlappedPresenter.SetBorderAndTitleBar(true, false)</c>; the border, its resize edges and
     /// the window shadow stay native);</item>
     /// <item><c>InputNonClientPointerSource</c> marks the bar as the Caption region (move, double-click to maximise, the
-    /// system menu on right-click, Aero Snap), the slots and the other keys as Passthrough, and the minimise, maximise and
+    /// system menu on right-click, Aero Snap), the parts and the other keys as Passthrough, and the minimise, maximise and
     /// close keys as the Minimize, Maximize and Close regions, so Windows 11 shows snap layouts on the maximise key;</item>
     /// <item>the regions follow every layout pass, DPI change and the system's own resets;</item>
     /// <item>focus (<c>Window.Activated</c>), maximised and full screen (<c>AppWindow.Changed</c>) and pin
     /// (<c>OverlappedPresenter.IsAlwaysOnTop</c>) are kept in step with the bar;</item>
     /// <item>the keys run: full screen swaps to <c>AppWindowPresenterKind.FullScreen</c> and back (also F11), pin toggles
-    /// always-on-top, collapse folds the window to its bar.</item>
+    /// always-on-top, collapse folds the window to its bar, and snap gives it a place on its screen.</item>
     /// </list>
     /// <code>VsChrome.Attach(this, TitleBar);   // in the window's constructor, after InitializeComponent()</code>
     /// Dispose the result to unwire. Requires Windows App SDK 1.4 or later (InputNonClientPointerSource); built against 2.7.
@@ -96,7 +96,7 @@ namespace Vaporsoft
                 _window.Closed += OnClosed;
                 _app.Changed += OnAppWindowChanged;
                 _bar.ActionRequested += OnAction;
-                _bar.PartsChanged += OnLayout;
+                _bar.Placed += UpdateRegions;
                 _bar.LayoutUpdated += OnLayout;
                 _bar.Loaded += OnBarLoaded;
                 if (_bar.XamlRoot != null) _bar.XamlRoot.Changed += OnXamlRootChanged;
@@ -125,7 +125,7 @@ namespace Vaporsoft
                 _window.Closed -= OnClosed;
                 _app.Changed -= OnAppWindowChanged;
                 _bar.ActionRequested -= OnAction;
-                _bar.PartsChanged -= OnLayout;
+                _bar.Placed -= UpdateRegions;
                 _bar.LayoutUpdated -= OnLayout;
                 _bar.Loaded -= OnBarLoaded;
                 if (_bar.XamlRoot != null) _bar.XamlRoot.Changed -= OnXamlRootChanged;
@@ -179,9 +179,9 @@ namespace Vaporsoft
             // The window is going: unhook, but leave its regions alone.
             private void OnClosed(object sender, WindowEventArgs e) => Unwire(clearRegions: false);
 
-            private void OnAction(object? sender, VsWindowAction action)
+            private void OnAction(object? sender, VsWindowRequest request)
             {
-                switch (action)
+                switch (request.Action)
                 {
                     case VsWindowAction.Minimise: _overlapped?.Minimize(); break;
                     case VsWindowAction.Maximise:
@@ -196,7 +196,17 @@ namespace Vaporsoft
                         break;
                     case VsWindowAction.FullScreen: ToggleFullScreen(); break;
                     case VsWindowAction.Collapse: ToggleCollapse(); break;
+                    case VsWindowAction.Snap when request.Zone is { } zone: Snap(zone); break;
                 }
+            }
+
+            /// <summary>A place on the screen that the window is on, without the taskbar.</summary>
+            private void Snap(Rect zone)
+            {
+                if (IsFullScreen) return;
+                _overlapped?.Restore();
+                var area = DisplayArea.GetFromWindowId(_app.Id, DisplayAreaFallback.Nearest).WorkArea;
+                _app.MoveAndResize(new RectInt32(area.X + (int)(zone.X * area.Width), area.Y + (int)(zone.Y * area.Height), (int)Math.Round(zone.Width * area.Width), (int)Math.Round(zone.Height * area.Height)));
             }
 
             private void ToggleFullScreen()
@@ -239,18 +249,17 @@ namespace Vaporsoft
 
             // ---------- non-client hover and press on the keys Windows owns ----------
 
-            private static VsChromeKey KeyOf(NonClientRegionKind kind) => kind switch
+            private static ChromeRole RoleOf(NonClientRegionKind kind) => kind switch
             {
-                NonClientRegionKind.Minimize => VsChromeKey.Minimise,
-                NonClientRegionKind.Maximize => VsChromeKey.Maximise,
-                NonClientRegionKind.Close => VsChromeKey.Close,
-                _ => VsChromeKey.None,
+                NonClientRegionKind.Minimize => ChromeRole.Minimise,
+                NonClientRegionKind.Maximize => ChromeRole.Maximise,
+                NonClientRegionKind.Close => ChromeRole.Close,
+                _ => ChromeRole.More,
             };
 
             private void Pointer(NonClientRegionKind kind, bool over, bool pressed)
             {
-                var key = KeyOf(kind);
-                if (key != VsChromeKey.None) _bar.SetNonClientPointer(key, over, pressed);
+                if (RoleOf(kind) is not ChromeRole.More and var role) _bar.KeyOf(role)?.Point(over, pressed);
             }
 
             private void OnNonClientEntered(InputNonClientPointerSource s, NonClientPointerEventArgs e) => Pointer(e.RegionKind, true, false);
@@ -290,7 +299,7 @@ namespace Vaporsoft
                 var full = IsFullScreen;
 
                 // The whole bar moves the window (not in full screen); everything that takes clicks is cut out of it.
-                var caption = full ? Array.Empty<RectInt32>() : Rects(scale, _bar);
+                var caption = full ? Array.Empty<RectInt32>() : _bar.Spine is { } spine ? Rects(scale, _bar, spine) : Rects(scale, _bar);
                 var native = new Dictionary<NonClientRegionKind, RectInt32[]>
                 {
                     [NonClientRegionKind.Minimize] = Array.Empty<RectInt32>(),
@@ -298,18 +307,19 @@ namespace Vaporsoft
                     [NonClientRegionKind.Close] = Array.Empty<RectInt32>(),
                 };
                 var passthrough = new List<FrameworkElement>();
-                foreach (var part in _bar.InteractiveParts)
+                foreach (var (role, part) in _bar.Pressable)
                 {
-                    var kind = part is VsChromeButton b ? b.Key switch
+                    var kind = role switch
                     {
-                        VsChromeKey.Minimise => NonClientRegionKind.Minimize,
-                        VsChromeKey.Maximise => NonClientRegionKind.Maximize,
-                        VsChromeKey.Close => NonClientRegionKind.Close,
+                        ChromeRole.Minimise => NonClientRegionKind.Minimize,
+                        ChromeRole.Maximise => NonClientRegionKind.Maximize,
+                        ChromeRole.Close => NonClientRegionKind.Close,
                         _ => NonClientRegionKind.Passthrough,
-                    } : NonClientRegionKind.Passthrough;
+                    };
                     if (kind != NonClientRegionKind.Passthrough && _mode == VsCaptionKeys.Native) native[kind] = Rects(scale, part);
                     else passthrough.Add(part);
                 }
+                if (_bar.Spine is { } column) passthrough.AddRange(column.Pressable);
 
                 Apply(NonClientRegionKind.Caption, caption);
                 Apply(NonClientRegionKind.Passthrough, Rects(scale, passthrough.ToArray()));

@@ -1,6 +1,6 @@
 {
   "name": "@vaporsoft-dev/design-system",
-  "version": "0.5.1-alpha",
+  "version": "0.6.0-alpha",
   "description": "Vaporsoft clean-room design system: tokens, CSS, components and icons for apps and sites, light and dark, with a guide and an index for AI agents.",
   "license": "(MIT AND OFL-1.1)",
   "type": "module",
@@ -51,14 +51,15 @@
     "./package.json": "./package.json"
   },
   "scripts": {
-    "generate": "node scripts/icons/build-glyphs.mjs && node scripts/icons/build-file-icons.mjs && node scripts/icons/build-folder-icons.mjs && node scripts/icons/build-app-icons.mjs && node scripts/generate-stories.mjs && node scripts/xaml/generate.mjs && node scripts/agent-index.mjs",
+    "generate": "node scripts/icons/build-glyphs.mjs && node scripts/icons/build-file-icons.mjs && node scripts/icons/build-folder-icons.mjs && node scripts/icons/build-app-icons.mjs && node scripts/windows/build.mjs && node scripts/generate-stories.mjs && node scripts/xaml/generate.mjs && node scripts/agent-index.mjs",
+    "windows": "node scripts/windows/build.mjs",
     "xaml": "node scripts/xaml/generate.mjs",
     "icons": "node scripts/icons/build-glyphs.mjs && node scripts/icons/build-file-icons.mjs && node scripts/icons/build-folder-icons.mjs && node scripts/icons/build-app-icons.mjs",
     "fonts": "node scripts/fonts/build-fonts.mjs",
     "xaml:outline": "node scripts/xaml/outline-text.mjs",
     "build:css": "node scripts/build-css.mjs",
-    "storybook": "node scripts/generate-stories.mjs && node scripts/xaml/generate.mjs && node scripts/agent-index.mjs && storybook dev -p 6006",
-    "build-storybook": "node scripts/generate-stories.mjs && node scripts/xaml/generate.mjs && node scripts/agent-index.mjs && storybook build -o storybook-static",
+    "storybook": "node scripts/windows/build.mjs && node scripts/generate-stories.mjs && node scripts/xaml/generate.mjs && node scripts/agent-index.mjs && storybook dev -p 6006",
+    "build-storybook": "node scripts/windows/build.mjs && node scripts/generate-stories.mjs && node scripts/xaml/generate.mjs && node scripts/agent-index.mjs && storybook build -o storybook-static",
     "agent": "node scripts/agent-index.mjs",
     "check": "node scripts/check.mjs && node scripts/check-snippets.mjs && node agent/check.mjs agent/recipes && node scripts/icons/build-glyphs.mjs --check && node scripts/icons/build-file-icons.mjs --check && node scripts/icons/build-folder-icons.mjs --check && node scripts/icons/build-app-icons.mjs --check && node scripts/xaml/check-winui.mjs",
     "check:winui": "node scripts/xaml/check-winui.mjs && node scripts/xaml/winuicheck/run.mjs",

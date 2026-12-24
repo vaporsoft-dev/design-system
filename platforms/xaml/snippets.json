@@ -84,6 +84,11 @@
   "wpf": "components/ChoiceCards/snippet.wpf.xaml",
   "avalonia": "components/ChoiceCards/snippet.avalonia.axaml"
  },
+ "ChromeParts": {
+  "status": "converted",
+  "wpf": "components/ChromeParts/snippet.wpf.xaml",
+  "avalonia": "components/ChromeParts/snippet.avalonia.axaml"
+ },
  "CodeInput": {
   "status": "converted",
   "wpf": "components/CodeInput/snippet.wpf.xaml",

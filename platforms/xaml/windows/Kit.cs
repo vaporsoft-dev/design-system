@@ -100,8 +100,10 @@ internal static class Kit
     public static IEnumerator Children(DependencyObject owner, IEnumerator? own, object?[] held)
     {
         while (own?.MoveNext() == true) yield return own.Current;
-        foreach (var o in held) if (o is DependencyObject child && LogicalTreeHelper.GetParent(child) == owner) yield return child;
+        foreach (var o in held) if (IsOf(o, owner)) yield return o;
     }
+    public static bool IsOf(object? o, DependencyObject owner) => o is DependencyObject child && LogicalTreeHelper.GetParent(child) == owner;
+    public static bool IsFree(object? o) => o is DependencyObject child && LogicalTreeHelper.GetParent(child) == null;
 #endif
 }
 

@@ -8,10 +8,10 @@ import { viewer } from '../viewer.js';
 export default {
   title: "10 Windows and surfaces/Windows and panes/Scrollbar",
   tags: ['!autodocs'],
-  parameters: { layout: 'fullscreen', vaporsoft: {"name":"Scrollbar","viewer":true,"section":"WS","kanji":"窓","id":"VS-WS-07","subsection":"10.1"} },
+  parameters: { layout: 'fullscreen', vaporsoft: {"name":"Scrollbar","viewer":true,"section":"WS","kanji":"窓","id":"VS-WS-08","subsection":"10.1"} },
 };
 
 export const Preview = {
   name: "Scrollbar",
-  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Scrollbar","subtitle":"A thin bar that fits both themes","id":"VS-WS-07"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Scrollbar","subtitle":"A thin bar that fits both themes","id":"VS-WS-08"} }, context),
 };

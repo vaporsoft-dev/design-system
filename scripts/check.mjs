@@ -7,6 +7,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { svgBounds } from './svg-bounds.mjs';
+import { windowProblems } from './windows/check.mjs';
 import { wpfChromeProblems } from './xaml/check-wpf-chrome.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -60,9 +61,12 @@ for (const [word, names] of Object.entries(JSON.parse(readFileSync(join(root, 'i
 // The hand-written WPF chrome: resource keys, template names and VsChrome members (WPF can't load it on Linux).
 problems.push(...wpfChromeProblems(root));
 
+// Every chrome and part of a window is in the window explorer, in the CSS and in the apps, and can be drawn.
+problems.push(...windowProblems(root));
+
 // Generated files must match what the generator writes from the sources.
 const drift = execFileSync('git', ['status', '--porcelain', '--', 'stories/generated', 'css/vaporsoft.css', 'css/vaporsoft.min.css', 'css/parts',
-  'components', '.storybook/order.json', 'icons/manifest.json', 'platforms/xaml'], { cwd: root, encoding: 'utf8' }).trim();
+  'components', '.storybook/order.json', 'icons/manifest.json', 'platforms/xaml', 'scripts/windows'], { cwd: root, encoding: 'utf8' }).trim();
 if (drift) problems.push(`generated files are out of date; run npm run generate and commit:\n${drift}`);
 
 if (problems.length) {

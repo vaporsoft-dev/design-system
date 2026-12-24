@@ -7,6 +7,7 @@
     <Description>Vaporsoft design system for Avalonia 12: one line, vs:VaporsoftTheme, styles the controls of Avalonia, and the kit adds the rest: app window, page, sidebar, settings rows, detail list, sortable table, charts, meters, menus, notifications, a file picker, a drop area for files and every icon by name. Light and dark.</Description>
     <PackageTags>vaporsoft;design-system;avalonia;theme;controls;icons</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <DefineConstants>$(DefineConstants);AVALONIA</DefineConstants>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>

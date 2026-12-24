@@ -19,22 +19,58 @@
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="vs:WindowFrame">
-          <Grid Background="{TemplateBinding Background}">
-            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-            <!-- A presenter without content shows that of the control, the page, a second time. So an empty one is not there. -->
-            <ContentPresenter Content="{TemplateBinding Bar}" Visibility="{Binding Bar, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"/>
-            <vs:DockPanel Grid.Row="1">
-              <Border Width="{TemplateBinding SidebarWidth}" BorderBrush="{ThemeResource Vs.Brush.Line}" BorderThickness="0,0,1,0" Background="{ThemeResource Vs.Brush.Alt}" Visibility="{Binding Sidebar, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}">
-                <ContentPresenter Content="{TemplateBinding Sidebar}"/>
-              </Border>
-              <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
-            </vs:DockPanel>
-            <ContentPresenter Grid.Row="2" Content="{TemplateBinding StatusBar}" Visibility="{Binding StatusBar, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"/>
-          </Grid>
+          <Border x:Name="PART_Frame" Background="{TemplateBinding Background}">
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+              <vs:VsSpine x:Name="PART_Spine" Grid.RowSpan="3"/>
+              <!-- A presenter without content shows that of the control, the page, a second time. So an empty one is not there. -->
+              <ContentPresenter Grid.Column="1" Content="{TemplateBinding Bar}" Visibility="{Binding Bar, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"/>
+              <vs:DockPanel Grid.Row="1" Grid.Column="1">
+                <Border x:Name="PART_Side" Width="{TemplateBinding SidebarWidth}" BorderBrush="{ThemeResource Vs.Brush.Line}" BorderThickness="0,0,1,0" Background="{ThemeResource Vs.Brush.Alt}">
+                  <ContentPresenter Content="{TemplateBinding Sidebar}"/>
+                </Border>
+                <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+              </vs:DockPanel>
+              <ContentPresenter Grid.Row="2" Grid.Column="1" Content="{TemplateBinding StatusBar}" Visibility="{Binding StatusBar, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"/>
+            </Grid>
+          </Border>
         </ControlTemplate>
       </Setter.Value>
     </Setter>
   </Style>
+
+  <!-- ===================== the keys of a title bar ===================== -->
+  <!-- ChromeKey draws itself into its face. -->
+  <Style x:Key="Vs.Chrome.Key" TargetType="vs:ChromeKey">
+    <Setter Property="MinWidth" Value="0"/>
+    <Setter Property="MinHeight" Value="0"/>
+    <Setter Property="Padding" Value="0"/>
+    <Setter Property="UseSystemFocusVisuals" Value="True"/>
+    <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource Vs.Brush.Focus}"/>
+    <Setter Property="FocusVisualPrimaryThickness" Value="2"/>
+    <Setter Property="FocusVisualSecondaryThickness" Value="0"/>
+    <Setter Property="FocusVisualMargin" Value="0"/>
+    <Setter Property="Template">
+      <Setter.Value><ControlTemplate TargetType="vs:ChromeKey"><Border x:Name="PART_Face" Background="Transparent"/></ControlTemplate></Setter.Value>
+    </Setter>
+  </Style>
+  <Style TargetType="vs:ChromeKey" BasedOn="{StaticResource Vs.Chrome.Key}"/>
+  <Style TargetType="vs:AppMenu" BasedOn="{StaticResource Vs.Chrome.Key}"/>
+  <Style TargetType="vs:CommandField" BasedOn="{StaticResource Vs.Chrome.Key}"/>
+  <Style TargetType="vs:LockSwitch" BasedOn="{StaticResource Vs.Chrome.Key}"/>
+  <Style TargetType="vs:WindowList" BasedOn="{StaticResource Vs.Chrome.Key}"/>
+  <Style TargetType="vs:AlertKey" BasedOn="{StaticResource Vs.Chrome.Key}"/>
+  <Style TargetType="vs:AccountKey" BasedOn="{StaticResource Vs.Chrome.Key}"/>
+  <!-- These draw themselves. They are named here because XAML that is read while an app runs only knows what the XAML of the package names. -->
+  <Style TargetType="vs:VsTitleBar"/>
+  <Style TargetType="vs:LoomProgress"/>
+  <Style TargetType="vs:PlateId"/>
+  <Style TargetType="vs:HistoryKeys"/>
+  <Style TargetType="vs:ChromeGroup"/>
+  <Style TargetType="vs:PathBar"/>
+  <Style TargetType="vs:ViewSwitcher"/>
+  <Style TargetType="vs:ChromeTabs"/>
 
   <!-- ===================== page ===================== -->
   <Style TargetType="vs:AppPage">
