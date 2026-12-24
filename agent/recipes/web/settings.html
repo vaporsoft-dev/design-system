@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Settings</title>
+  <!-- ../../../ is the folder of the package. -->
+  <link rel="stylesheet" href="../../../tokens/tokens.css">
+  <link rel="stylesheet" href="../../../css/parts/core.min.css">
+  <link rel="stylesheet" href="../../../css/parts/button.min.css">
+  <link rel="stylesheet" href="../../../css/parts/theme-toggle.min.css">
+  <link rel="stylesheet" href="../../../css/parts/text-field.min.css">
+  <link rel="stylesheet" href="../../../css/parts/sidebar.min.css">
+  <link rel="stylesheet" href="../../../css/parts/status-bar.min.css">
+  <link rel="stylesheet" href="../../../css/parts/notice.min.css">
+  <link rel="stylesheet" href="../../../css/parts/app-page.min.css">
+  <link rel="stylesheet" href="../../../css/parts/settings-row.min.css">
+  <script src="../../../js/vaporsoft.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <nav class="sb" aria-label="Pages">
+      <a class="sb-i" href="dashboard.html"><svg class="i" aria-hidden="true"><use href="../../../icons/glyphs.svg#gauge-16"/></svg>Dashboard</a>
+      <a class="sb-i" href="list-details.html"><svg class="i" aria-hidden="true"><use href="../../../icons/glyphs.svg#server-16"/></svg>Devices</a>
+      <a class="sb-i" href="states.html"><svg class="i" aria-hidden="true"><use href="../../../icons/glyphs.svg#layers-16"/></svg>States</a>
+      <a class="sb-i on" href="settings.html" aria-current="page"><svg class="i" aria-hidden="true"><use href="../../../icons/glyphs.svg#settings-16"/></svg>Settings</a>
+    </nav>
+    <main class="app-page">
+      <header class="app-head">
+        <p class="app-id"><b lang="ja" aria-hidden="true">設</b><i>04</i>Sample / Settings</p>
+        <h1>Settings</h1>
+      </header>
+      <section class="app-sec">
+        <h2><i>01</i>General</h2>
+        <div class="app-box">
+          <div class="set">
+            <div><b>Theme</b><small>System follows the computer.</small></div>
+            <div class="seg" role="group" aria-label="Theme" data-theme-switch>
+              <button type="button" value="system" aria-pressed="false">System</button>
+              <button type="button" value="light" aria-pressed="true">Light</button>
+              <button type="button" value="dark" aria-pressed="false">Dark</button>
+            </div>
+          </div>
+          <div class="set">
+            <div><b>Start with the computer</b><small>Opens in the background when you sign in.</small></div>
+            <span class="swi on" role="switch" aria-checked="true" aria-label="Start with the computer" tabindex="0"></span>
+          </div>
+          <div class="set">
+            <div><b>Folder</b><small>New files are saved here.</small></div>
+            <span class="iw"><input type="text" value="Documents" aria-label="Folder"></span>
+          </div>
+        </div>
+      </section>
+      <section class="app-sec">
+        <h2><i>02</i>Messages</h2>
+        <div class="app-box">
+          <div class="set">
+            <div><b>Warn me</b><small>Shows a message when a value passes its limit.</small></div>
+            <span class="swi on" role="switch" aria-checked="true" aria-label="Warn me" tabindex="0"></span>
+          </div>
+          <div class="set">
+            <div><b>Weekly summary</b></div>
+            <span class="swi" role="switch" aria-checked="false" aria-label="Weekly summary" tabindex="0"></span>
+          </div>
+        </div>
+        <p>Messages stay on this computer.</p>
+      </section>
+      <section class="app-sec">
+        <h2><i>03</i>Data</h2>
+        <div class="app-box">
+          <div class="set">
+            <div><b>Export</b><small>All readings, as one file.</small></div>
+            <button class="btn sm" type="button">Export</button>
+          </div>
+          <div class="set">
+            <div><b>Delete all readings</b><small>This cannot be undone.</small></div>
+            <button class="btn sm dq" type="button">Delete</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="sbar"><span><i class="dot ok"></i>Connected</span><span class="r">1.0.0</span></footer>
+  </div>
+</body>
+</html>

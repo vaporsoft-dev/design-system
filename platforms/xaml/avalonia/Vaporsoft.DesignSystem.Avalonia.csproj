@@ -12,6 +12,7 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <IsAotCompatible>true</IsAotCompatible>
+    <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);PackAgentFiles</TargetsForTfmSpecificContentInPackage>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
   </PropertyGroup>
   <ItemGroup>
@@ -26,4 +27,14 @@
     <None Include="bin/fonts/Vaporsoft.Fonts.dll;bin/fonts/Vaporsoft.Fonts.Japanese.dll" Pack="true" PackagePath="buildTransitive/fonts" Visible="false" />
     <None Include="../fonts/**/OFL.txt" Pack="true" PackagePath="fonts" Visible="false" />
   </ItemGroup>
+  <!-- For AI agents: the guide, the index, whole screens to start from, and the components that are not controls.
+       In a target, because Avalonia takes every .axaml file in the project for its own. -->
+  <Target Name="PackAgentFiles">
+    <ItemGroup>
+      <AgentSnippet Include="../../../components/**/snippet.avalonia.axaml" />
+      <TfmSpecificPackageFile Include="../../../agent/llms.txt;../../../agent/index.json" PackagePath="agent" />
+      <TfmSpecificPackageFile Include="../../../agent/recipes/avalonia/*" PackagePath="agent/recipes/avalonia" />
+      <TfmSpecificPackageFile Include="@(AgentSnippet)" PackagePath="agent/snippets/$([System.String]::Copy('%(RecursiveDir)').Trim('/\')).axaml" />
+    </ItemGroup>
+  </Target>
 </Project>

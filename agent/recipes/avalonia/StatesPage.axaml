@@ -1,0 +1,26 @@
+<!-- The states around a list: loading, empty, nothing found and failed. Each one says what to do next. -->
+<vs:AppPage xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:vs="urn:vaporsoft" x:Class="Sample.StatesPage"
+            Kanji="空" Number="03" Path="Sample / States" Title="States" Fill="True">
+  <vs:AppPage.Actions>
+    <vs:Segments Name="State" SelectedIndex="0">
+      <vs:Segment Title="Loading"/><vs:Segment Title="Empty"/><vs:Segment Title="Not found"/><vs:Segment Title="Failed"/>
+    </vs:Segments>
+  </vs:AppPage.Actions>
+
+  <Carousel SelectedIndex="{Binding #State.SelectedIndex}">
+    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="280" Spacing="12">
+      <TextBlock Classes="row" Text="Reading the devices" HorizontalAlignment="Center"/>
+      <ProgressBar IsIndeterminate="True"/>
+    </StackPanel>
+    <vs:EmptyState Kanji="空" Title="No devices yet" Message="Add the first one to see how busy it is.">
+      <Button Classes="primary" vs:Icon.Lead="plus" Content="Add a device"/>
+    </vs:EmptyState>
+    <vs:EmptyState Kanji="無" Title="Nothing found" Message="No device has that name. Try fewer letters.">
+      <Button Content="Clear the search"/>
+    </vs:EmptyState>
+    <vs:EmptyState Kanji="断" Title="The server does not answer" Message="Check the network, then try again. Your work is saved on this computer.">
+      <Button vs:Icon.Lead="refresh" Content="Try again"/>
+    </vs:EmptyState>
+  </Carousel>
+</vs:AppPage>

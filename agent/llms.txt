@@ -1,0 +1,370 @@
+# Vaporsoft design system 0.1.0-alpha
+
+> Clean-room look for apps and sites: white or ink grounds, 1 px lines, square corners, mono labels and one carmine accent. Light and dark. Packages for Avalonia, WPF and the web, and resources for WinUI 3.
+
+This file is enough to choose a component. For its properties, allowed values and an example, look it up in `agent/index.json`: one component per line, so `grep '"name":"Table"' agent/index.json` gives all there is to know. Whole screens to start from are in `agent/recipes/avalonia` and `agent/recipes/web`: settings, a list with details, a dashboard, sign-in, and the empty, loading and error states. Start from the closest one; it already looks right.
+
+Where the files are:
+
+- npm: `node_modules/@vaporsoft-dev/design-system/agent/`
+- NuGet: `~/.nuget/packages/vaporsoft.designsystem.avalonia/0.1.0-alpha/agent/` (or `vaporsoft.designsystem.wpf`)
+- Web: https://vaporsoft-dev.github.io/design-system/agent/index.json
+
+## Rules
+
+1. Use a component before you draw one. Never set a font, a font size, a colour or a corner by hand: every one has a name.
+2. One primary button per view. Carmine marks one thing, never decoration.
+3. Sentence case in the source. Labels and buttons become capitals by themselves.
+4. A colour never stands alone: put a word beside it.
+5. An icon that is a button needs a tooltip or an accessible name.
+6. Every list needs an empty state, every error says what to do next.
+7. No rounded pills, shadows on panels, gradients, or orange, yellow, green and blue as decoration.
+8. Space in steps of 4: 8 inside a group, 16 between rows of controls, 24 to 32 between sections.
+
+## Avalonia
+
+Avalonia 12.2 or later in 12, .NET 10. Works with trimming and native AOT.
+
+```sh
+dotnet add package Vaporsoft.DesignSystem.Avalonia --version 0.1.0-alpha
+```
+
+`App.axaml` needs one line and nothing else, no FluentTheme:
+
+```xml
+<Application xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vs="urn:vaporsoft" x:Class="Sample.App" RequestedThemeVariant="Default">
+  <Application.Styles>
+    <vs:VaporsoftTheme/>
+  </Application.Styles>
+</Application>
+```
+
+The main window is a `vs:AppWindow`, and every screen is a `vs:AppPage`. Their classes derive from `AppWindow` and `AppPage`:
+
+```xml
+<vs:AppWindow xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:vs="urn:vaporsoft" xmlns:app="using:Sample" x:Class="Sample.MainWindow" x:DataType="app:MainWindow"
+              Title="Sample" Mark="彩" Width="1100" Height="720" MinWidth="960" MinHeight="560">
+  <vs:AppWindow.Sidebar>
+    <vs:Sidebar ItemsSource="{Binding Pages}" SelectedIndex="0" Name="Navigation"
+                IconBinding="{Binding Icon}" TitleBinding="{Binding Title}"/>
+  </vs:AppWindow.Sidebar>
+  <ContentControl Content="{Binding #Navigation.((app:Page)SelectedItem)?.View}"/>
+</vs:AppWindow>
+```
+
+```csharp
+public sealed record Page(string Title, string Icon, Control View);
+
+public partial class MainWindow : AppWindow
+{
+    public IReadOnlyList<Page> Pages { get; } = [new("Settings", "settings", new SettingsPage())];
+    public MainWindow() { DataContext = this; InitializeComponent(); }
+}
+```
+
+```xml
+<vs:AppPage xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:vs="urn:vaporsoft" x:Class="Sample.SettingsPage" Title="Settings">
+  <vs:Section Number="01" Title="General">
+    <vs:SettingsRow Title="Theme" Help="System follows the computer."><vs:ThemeSwitch/></vs:SettingsRow>
+    <vs:SettingsRow Title="Start with the computer"><ToggleSwitch/></vs:SettingsRow>
+  </vs:Section>
+</vs:AppPage>
+```
+
+- An `AppPage` scrolls and has its margins. Put sections straight into it, no ScrollViewer and no Margin. Set `Fill="True"` when the last thing on the page, such as a `Table`, scrolls by itself.
+- Plain controls (`Button`, `TextBox`, `CheckBox`, …) already have the look. Variants are classes: `Classes="primary small"`.
+- Text gets its style and colour from classes: `<TextBlock Classes="note" Text="…"/>`, `Classes="value ok"`.
+- Colours, when you draw something yourself: `{DynamicResource Vs.Brush.Ink}`. The names: `Bg`, `Alt`, `Panel`, `Well`, `Ink`, `Soft`, `Mute`, `Line`, `LineStrong`, `Carmine`, `CarmineFill`, `CarmineTint`, `OnCarmine`, `Ok`, `Warn`, `OkTint`, `WarnTint`, `Danger`, `DangerTint`, `Info`, `InfoTint`, `Focus`, `Overlay`, `CodeBg`, `CodeBar`, `CodeInk`, `CodeKeyword`, `CodeString`, `CodeType`, `CodeNumber`, `CodeComment`, `CodeFunc`, `DiffAdd`, `DiffDel`.
+- Lists take `ItemsSource` and name the parts of an item with `…Binding` properties. No templates needed.
+- Set `x:DataType` on the window or page for compiled bindings.
+- A web component without a control here is in `agent/snippets/<Name>.axaml`, ready to paste.
+- `Toast.Show(this, "Saved")` shows a message from any control.
+- The package carries its fonts. To leave them out, set `<VaporsoftFonts>Latin</VaporsoftFonts>` (no Japanese) or `None` in the project file.
+
+Which control:
+
+- `vs:AppWindow`: the window of an app: title bar, sidebar, page and status bar. As the main window of every app. It draws the title bar and shows toasts.
+- `vs:AppPage`: a page of an app: its head, then its sections below each other, with the right spaces. As the root of every screen. It scrolls by itself.
+- `vs:PageHeader`: the head of a page: seal, number, path, document id, title and actions. Only when a screen is not an AppPage.
+- `vs:Section`: a captioned box of rows: a group of settings, details or anything else. To group what belongs together on an AppPage. Draws the box and the lines between the rows.
+- `vs:Caption`: a small numbered caption with a line under it. Above a Table, a chart or a card that is not in a Section.
+- `vs:SettingsRow`: one setting: title and help on the left, its control on the right. For every setting, inside a Section.
+- `vs:Detail`: one name and its value. Text that does not fit is trimmed and shown in full in a tooltip. For facts, in a Section or a DetailList.
+- `vs:DetailList`: names and values from a list, with group headings. When the rows come from data. Bind ItemsSource and name the parts of an item.
+- `vs:Sidebar`: the pages of an app: icon, name, a count or summary, and group headings. One is selected. For the main navigation, in AppWindow.Sidebar.
+- `vs:SidebarItem`: one page in a Sidebar. Inside a Sidebar with fixed pages.
+- `vs:Table`: rows and columns from a list: sorting by header, selection, keyboard, a header that stays, and only the visible rows drawn. For lists with two or more values per row, up to many thousands of rows.
+- `vs:Column`: one column of a Table. Inside a Table.
+- `vs:Segments`: one choice out of two to five, all in view. For a mode or a filter, or as the control of a SettingsRow.
+- `vs:Segment`: one choice in Segments. Inside Segments.
+- `vs:ThemeSwitch`: light, dark or the theme of the computer. Changes the whole app by itself. In the settings of an app, in a SettingsRow.
+- `vs:Stat`: one number with its name, unit and change, and room for a chart. On a dashboard, two to four beside each other in a UniformGrid.
+- `vs:Meter`: a share as a bar, a row of segments or the three by three loom. For how full or busy something is. Turns to the warning colours by itself.
+- `vs:LineChart`: one to four lines over time, with a grid and numbers. Cheap to redraw every second. For live values. Give each LineSeries an observable list and add to it.
+- `vs:LineSeries`: one line of a LineChart. Inside a LineChart.
+- `vs:SpecChip`: a small name over its value, for a row of facts. Two to six beside each other in a horizontal StackPanel.
+- `vs:Status`: a coloured dot with a word. For the state of a device, a service or a row.
+- `vs:StatusBar`: the line at the bottom of a window. In AppWindow.StatusBar, for state that is always true: connection, counts, version.
+- `vs:PlatformBadge`: the mark and name of an operating system. Where something works on some systems only.
+- `vs:Seal`: a tilted carmine stamp with a kanji. Once on a page at most, to sign it: an about page, a certificate.
+- `vs:EmptyState`: says why there is nothing to show, and what to do. In place of an empty list, page or search result, and for an error that stops a page.
+- `vs:NotificationList`: messages from a list, with an unread mark, a button that marks all as read, and an empty state. For messages that stay until they are read.
+- `vs:Notification`: one message in a NotificationList. Inside a NotificationList with fixed messages.
+- `vs:Toast`: a short message that passes. After something the user did. In an AppWindow call Toast.Show(this, "Saved").
+- `vs:Icon`: an icon by name, in the colour of the text around it. For every icon. Names are in the icon list; file types, folders, places and apps have a prefix: file/pdf, folder/music, place/trash, app/akira-win.
+- `Button`: a button. Its text is shown in capitals. For an action. One primary button per view.
+- `DropDownButton`: a button that opens a menu. For three or more actions that belong together.
+- `ToggleButton`: a button that stays down. In toolbars, for a mode such as bold.
+- `ToggleSwitch`: on or off, at once. For a setting that works without saving, in a SettingsRow.
+- `CheckBox`: one thing that is on, off or mixed. In forms, and for several choices out of a list.
+- `RadioButton`: one choice out of a few, each on a line. When every choice needs a sentence.
+- `TextBox`: a field for text. With AcceptsReturn="True" it is a text area. For names, paths, numbers and search.
+- `ComboBox`: one choice out of a list that opens. For more than five choices, or long names.
+- `Slider`: a value in a range. When the feel matters more than the number.
+- `NumericUpDown`: a number with up and down keys. For an exact number.
+- `TabControl`: two to six views of the same thing. Inside a page.
+- `ListBox`: a list of simple rows with a selection. For one text per row.
+- `Expander`: a box that opens. For something few people need.
+- `ProgressBar`: work that ends. While something loads or runs. Without a measure set IsIndeterminate.
+- `Menu`: the menus of a window. In AppWindow.Menu.
+- `ContextMenu`: the actions of a thing, by right click. On rows and tiles. The same actions must be elsewhere too.
+- `MenuItem`: one line of a menu. In Menu, ContextMenu and MenuFlyout.
+- `ToolTip`: a short name or hint on hover and focus. ToolTip.Tip on every button with only an icon.
+- `TextBlock`: text. A class sets its style, a second one its colour. For all text. Never set a font, a size or a colour by hand.
+
+## WPF
+
+.NET 10 on Windows. Styles, icons and window frames; the page controls of Avalonia (AppPage, Table, SettingsRow, …) are not there yet, so build those from Grid and StackPanel.
+
+```sh
+dotnet add package Vaporsoft.DesignSystem.Wpf --version 0.1.0-alpha
+```
+
+```xml
+<Application x:Class="Sample.App" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:vs="urn:vaporsoft" StartupUri="MainWindow.xaml">
+  <Application.Resources>
+    <vs:VaporsoftTheme/>
+  </Application.Resources>
+</Application>
+```
+
+- Give every window a frame, which also sets its colours and font: `Style="{DynamicResource Vs.Window}"` (or `Vs.Window.Mac`, `.Gnome`, `.Studio`, `.Tool`).
+- Change the theme with `((VaporsoftTheme)Application.Current.Resources).Choice = ThemeChoice.Dark;`.
+- Plain controls have the look. Variants are styles: `Style="{StaticResource Vs.Button.Primary}"`, also `Ghost`, `Outline`, `Ink`, `Danger`, `DangerQuiet`, each with `.Small`, `.Large` and `.Icon`; `Vs.Switch` for a CheckBox and `Vs.TextArea` for a TextBox.
+- Text: `Style="{StaticResource Vs.Text.H2}"`, also `H1`, `H3`, `Lead`, `Body`, `Small`, `Row`, `Note`, `Key`, `Value`, `Mono`.
+- Icons: `<vs:Icon Kind="search"/>`. In a text field: `vs:Vs.Leading` and `vs:Vs.Placeholder`.
+- Other components: `agent/snippets/<Name>.xaml` in the package, ready to paste.
+
+## WinUI 3
+
+Windows App SDK 1.4 or later. There is no package: copy `platforms/xaml/winui` from the repository and merge `Vaporsoft.Theme.xaml`, `Vaporsoft.Tokens.xaml` and `Vaporsoft.Glyphs.xaml`. It has colours, text styles, icons and the title bar `VsTitleBar`. There are no control styles.
+
+## Web
+
+Plain HTML and CSS, no framework. Chrome and Edge 111, Safari 16.2, Firefox 121, or later.
+
+```sh
+npm install @vaporsoft-dev/design-system
+```
+
+```html
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <link rel="stylesheet" href="node_modules/@vaporsoft-dev/design-system/tokens/tokens.css">
+  <link rel="stylesheet" href="node_modules/@vaporsoft-dev/design-system/css/parts/core.min.css">
+  <link rel="stylesheet" href="node_modules/@vaporsoft-dev/design-system/css/parts/button.min.css">
+  <link rel="stylesheet" href="node_modules/@vaporsoft-dev/design-system/css/parts/app-page.min.css">
+  <link rel="stylesheet" href="node_modules/@vaporsoft-dev/design-system/css/parts/settings-row.min.css">
+  <script src="node_modules/@vaporsoft-dev/design-system/js/vaporsoft.js" defer></script>
+</head>
+<body>
+  <main class="app-page">
+    <header class="app-head"><h1>Settings</h1></header>
+    <section class="app-sec">
+      <h2><i>01</i>Data</h2>
+      <div class="app-box">
+        <div class="set"><div><b>Export</b><small>As one file.</small></div><button class="btn" type="button">Export</button></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
+```
+
+- A page of an app is `app-page`; `app` puts a sidebar and a status bar around it. See AppPage and SettingsRow in the index, and `agent/recipes/web`.
+- Copy the `html` of a component from the index and change the text. Do not invent classes: the ones that exist are in `classes`, and `variants` shows how they combine.
+- Each component lists its stylesheets in `css`: load `core.min.css` first, then those. Or write the page and let the check print the lines: `npx vaporsoft-check page.html --css`. `css/vaporsoft.min.css` holds everything (351 KB, 62 KB compressed) if you do not want to choose.
+- `data-theme` is `light` or `dark`, on `<html>` or on any wrapper.
+- Colours, when you draw something yourself: `var(--ink)`. The names are the same as for XAML, in lower case with dashes: `--line-strong`.
+- The script makes controls respond. It needs no setup, also for content added later.
+- An icon by name: `<svg class="i" aria-hidden="true"><use href="node_modules/@vaporsoft-dev/design-system/icons/glyphs.svg#search-16"/></svg>`. Leave out `-16` above 20 px. The file must come from the same site as the page.
+
+Which component:
+
+**Foundations**
+- Logo: the brand in a header, a footer, an about page or a README.
+- ProductMark: one product or section of the family.
+- Seal: a final state, once on a view: done, released, verified.
+- Motifs: quiet detail on specimen and landing pages: crop marks, rulers, leaders.
+- Swatch: showing a colour with its name and value.
+- KanjiSet: choosing the kanji of a section, a state or a product.
+- Divider: parting two groups on one surface.
+- Motion: entering, leaving and changing pages.
+- MotionSets: giving busy, done and error one manner across a product.
+
+**Icons and glyphs**
+- FolderIcons: folders in a file list or a tree.
+- PlaceIcons: drives and places in a file picker or a sidebar of files.
+- AppIcons: the icon of a Vaporsoft app.
+
+**Actions**
+- Button: an action on this page.
+- ButtonGroup: two to five related actions, or one choice out of a few.
+- CopyButton: copying a value or a code block with one click.
+- Link: going to another page or place.
+- Kbd: a key or a shortcut in text, in a tooltip or in a menu.
+- ThemeToggle: choosing light, dark or the theme of the system.
+
+**Forms**
+- TextField: one line of text, with its label and hint.
+- TextArea: text of more than one line.
+- SearchField: finding something in a list, a page or a site.
+- CodeInput: a one-time code of six digits.
+- NumberStepper: a small number that is changed by one or two.
+- Choice: turning one thing on (switch), several of a list (checkbox) or one of a few (radio).
+- Select: one or more out of more than about five options.
+- Slider: a value where the feel matters more than the number, such as volume.
+- DatePicker: a day, a time or a range of days.
+- ColorPicker: a free colour.
+- TagInput: a short list of words a person makes up.
+- FormSection: a group of fields under one heading, with an error summary.
+- FileDrop: uploading files.
+
+**Navigation**
+- Header: the top of every page of a site.
+- Footer: the end of every page of a site.
+- TableOfContents: a long page with headings.
+- Tabs: two to six views of the same thing.
+- Accordion: sections of which people need one or two.
+- Breadcrumb: showing where a page sits, from the third level on.
+- Stepper: a task of three to six steps in a fixed order.
+- Pager: moving between full-screen sections.
+- Pagination: a list too long for one page, where people come back to a page.
+- FilterBar: narrowing a list by its values, with search and sort above it.
+
+**Data**
+- Table: comparing rows by two or more values.
+- List: rows with one main text each.
+- DetailList: facts about one thing: names and values.
+- TreeView: files, or other things inside things.
+- ViewTypes: switching one set of things between list, grid and table.
+- Chart: a small line, bar or share inside a card or a row.
+- ChartKit: a chart with axes, a legend and labels.
+- StatBlock: two to four numbers that sum up a page.
+- LanguageBar: the languages of a repository.
+- SpecChip: two to six short facts in a row or on a card.
+- FlowDiagram: how the parts of a system fit together.
+- StatusIndicator: the state of a device, a service or a row, with a word.
+- Progress: work that ends, or how much of something is used.
+- Loader: a short wait without a measure.
+- Skeleton: content that loads in a known shape.
+- EmptyState: a list, page or search without a result, with the next step.
+- ActivityList: what happened, by day.
+- Timeline: releases and versions over time.
+- Avatar: a person, a group or an account.
+- Tooltip: naming an icon button, or the full text of a cut one.
+- CompareSlider: two pictures of the same thing, before and after.
+
+**Badges and tags**
+- Badge: a fixed meaning: new, beta, stable, deprecated.
+- Tag: topics and filters that can be picked or removed.
+- LanguageChip: the programming language of a file or a repository.
+- PlatformBadge: the systems something runs on.
+- RepoBadge: the head of a README on GitHub.
+
+**Cards**
+- FeatureCard: three to six things a product does, in a grid.
+- MediaCard: a picture, video or render with its actions.
+- AssetCard: a logo or brand file to preview and download.
+- ProfileCard: a person with numbers and a follow button.
+- Callout: a note, tip or warning inside text.
+- HoverCard: a preview of a person or repository under a link.
+- ProductCard: one product in an index of products.
+- ProductLoom: the whole family of products in one picture.
+- ReleaseCard: one version with its notes and files.
+- TierCard: two to four plans with a price.
+- DownloadRow: the files of a release, one per system.
+
+**Windows and surfaces**
+- AppWindow: showing an app on a web page, in the window of its system.
+- WindowChrome: the title bar and frame of a real desktop app.
+- Panel: a group of content with a title in an app.
+- SplitPane: two or three areas whose widths people change.
+- Sidebar: the main navigation of an app or of docs.
+- Inspector: the properties of the selected thing.
+- Scrollbar: any box that scrolls.
+- Toolbar: the tools for the content below it.
+- StatusBar: state that is always true, at the bottom of an app.
+- Dialog: a decision that stops everything else.
+- Drawer: details or a form beside the page it belongs to.
+- Popover: a few controls that belong to one button.
+- Menu: a list of actions for a button or a thing.
+- CommandPalette: reaching every page and action from the keyboard.
+- ShortcutSheet: all shortcuts of an app.
+- Banner: something true for the whole site: an outage, a big release.
+- Notice: a result that needs an action, such as undo or retry.
+- Toast: confirming in one line that something worked.
+- NotificationCentre: messages that stay until they are read.
+- UpdatePrompt: a new version of an app.
+
+**Code**
+- CodeWindow: a block of code with a file name.
+- InlineCode: a name, a path or a value in a sentence.
+- DiffView: what changed between two versions of a text.
+- Command: one command to copy.
+- Terminal: the output of a program as it runs.
+- ReadmeView: long text from Markdown.
+- DataInspector: JSON that people look into.
+
+**Layouts and pages**
+- SectionHead: the start of each section of a site or landing page.
+- SnapSection: landing pages of full-screen sections.
+- AppPage: every screen of an app.
+- SettingsRow: every setting of an app, inside a section of an AppPage.
+
+## Icons
+
+627 icons, by name, the same on every platform. Find one by a word: `grep -i '"network"' agent/index.json`. An unknown name draws a crossed box on Avalonia and WPF, and the log names the closest one.
+
+- Commerce: bag bank banknote card cart coins dollar euro gift percent pound receipt store subscription ticket tip truck wallet yen
+- Communication: at chat chat-dots chats forward inbox-in mail mail-open megaphone mic mic-off outbox phone phone-hang-up reply reply-all rss send-plane translate video-call voicemail
+- Data and charts: area-chart bar-chart bar-chart-horizontal calculator candlestick donut funnel gauge heatmap kpi line-chart pie scatter sigma sort-ascending sort-descending stacked-bar table-grid treemap trend-down trend-up
+- Development: api braces breakpoint bug cloud-upload container deploy diff extension flask function git-tag issue merge pull-request regex rocket step-into step-out step-over variable webhook workflow
+- Devices and hardware: barcode battery battery-charging bluetooth chip cpu desktop-computer display ethernet-port fan firmware gamepad gpu key-backspace key-command key-option key-return key-shift key-tab laptop linux macos motherboard mouse partition phone-device plug qr-code ram router sd-card server signal speaker storage-volume tablet thermometer tv usb watch wifi wifi-off windows
+- Editing: align-bottom align-centre align-justify align-left align-middle align-right align-top bold brush clear-format crop cursor cut duplicate eraser flip-horizontal flip-vertical hash heading highlighter indent italic list-checks list-ordered outdent paste pen-tool pipette quote rotate-ccw rotate-cw select shapes sliders strike subscript superscript text-cursor type underline unlink wand
+- Files and storage: archive-box attach cloud-download cube database disc file-check file-code file-download file-lock file-minus file-plus file-search file-text file-upload file-x files folder-minus folder-open folder-plus folder-search folder-up hard-drive inbox print save share shortcut slides table zip
+- Interface: arrow-left arrow-right bell bookmark branch calendar check chevron-down chevron-left chevron-right chevron-up clock close code coin collapse commit copy download drag drag-horizontal edit error expand external eye file filter folder fork globe grid heart home image info keyboard layers lightbulb link list lock log-in log-out menu minus monitor moon more more-vertical package pause play plus power question refresh repo search send settings sidebar sort split star stop success sun tag terminal toggle-off toggle-on trash unlock upload user warning window
+- Layout and windows: apps columns dock layout-grid maximise minimise move panel-bottom panel-bottom-close panel-bottom-open panel-left panel-left-close panel-left-open panel-right panel-right-close panel-right-open pip pushpin pushpin-off resize restore rows snap snap-layouts tab-new tabs window-close window-new window-stack
+- Media: camera camera-off captions cast clapper eject equalizer fast-forward film gallery headphones mute note play-circle playlist record repeat repeat-one rewind shuffle skip-back skip-forward stop-circle video-off volume volume-low waveform
+- Navigation: arrow-down arrow-down-left arrow-down-right arrow-up arrow-up-left arrow-up-right arrows-swap chevrons-left chevrons-right chevrons-up-down compass exit-full first fullscreen last map navigate pin redo route target undo zoom-in zoom-out
+- People: contact crown hand id-badge org smile thumbs-down thumbs-up user-check user-circle user-minus user-plus user-x users
+- Security: certificate eye-off fingerprint firewall key key-square passkey password scan-face shield shield-alert shield-lock shield-off signature user-lock vault
+- Status: ban bell-off check-double check-square circle-dashed circle-half cloud-off flag live loader minus-circle octagon-alert pause-circle plus-circle pulse shield-check sparkle sync x-square
+- Time and weather: alarm bolt calendar-check calendar-plus calendar-x cloud droplet fog history hourglass moon-stars rain snow storm sunrise sunset timer umbrella wind
+- Vaporsoft: crop-marks fabric kanji-box loom plate registration specimen square-mark stamp weave
+
+File types are `file/pdf`, folders `folder/music`, places `place/trash`: folder/archive folder/cloud folder/code folder/data folder/documents folder/downloads folder/exports folder/folder-empty folder/folder-open folder/folder folder/locked folder/music folder/pictures folder/projects folder/repository folder/shared folder/videos folder/wallpapers place/applications place/cloud place/computer place/desktop place/documents place/downloads place/hard-drive place/home place/network place/sd-card place/ssd place/trash-full place/trash place/usb-drive.
+
+## Check your work
+
+1. Run `npx vaporsoft-check <folder>` (without the npm package: `npx -p @vaporsoft-dev/design-system vaporsoft-check <folder>`). It reads `.html`, `.axaml` and `.xaml` files and names every unknown icon and class, missing stylesheet, and font, colour or corner that is set by hand.
+2. Build. The compiler checks the properties, allowed values and bindings of Avalonia and WPF.
+3. Look at the page in light and in dark, at the smallest size the window allows.
+4. Search the log for `Vaporsoft:`: an unknown icon is reported there.

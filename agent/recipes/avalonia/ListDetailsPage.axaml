@@ -1,0 +1,42 @@
+<!-- A list with a search field, and the selected row beside it. Fill gives the list the height that is left. -->
+<vs:AppPage xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:vs="urn:vaporsoft" xmlns:app="using:Sample" x:Class="Sample.ListDetailsPage" x:DataType="app:Devices"
+            Kanji="機" Number="02" Path="Sample / Devices" Title="Devices" Fill="True">
+  <vs:AppPage.Actions>
+    <StackPanel Orientation="Horizontal" Spacing="8">
+      <TextBox vs:Icon.Lead="search" PlaceholderText="Search devices" Text="{Binding Query}" Width="220"/>
+      <Button Classes="primary" vs:Icon.Lead="plus" Content="Add"/>
+    </StackPanel>
+  </vs:AppPage.Actions>
+
+  <Grid ColumnDefinitions="*,280" ColumnSpacing="24">
+    <vs:Table ItemsSource="{Binding Shown}" SelectedItem="{Binding Selected}"
+              EmptyTitle="Nothing found" EmptyMessage="No device has that name. Try fewer letters.">
+      <vs:Column Title="Name" Binding="{Binding Name}" Width="*"/>
+      <vs:Column Title="State" SortBinding="{Binding State}" Width="104">
+        <vs:Column.CellTemplate>
+          <DataTemplate x:DataType="app:Device"><vs:Status Kind="{Binding Kind}" Content="{Binding State}"/></DataTemplate>
+        </vs:Column.CellTemplate>
+      </vs:Column>
+      <vs:Column Title="Memory" Binding="{Binding Memory}" Format="{}{0:N0} MB" IsNumber="True" Width="100"/>
+    </vs:Table>
+
+    <Panel Grid.Column="1">
+      <vs:EmptyState Title="No device selected" Message="Choose one to see its details."
+                     IsVisible="{Binding Selected, Converter={x:Static ObjectConverters.IsNull}}"/>
+      <StackPanel Spacing="16" DataContext="{Binding Selected}" IsVisible="{Binding Converter={x:Static ObjectConverters.IsNotNull}}">
+        <vs:Section Title="{Binding Name}">
+          <vs:Section.Actions><vs:Status Kind="{Binding Kind}" Content="{Binding State}"/></vs:Section.Actions>
+          <vs:Detail Title="Address" Value="{Binding Address}"/>
+          <vs:Detail Title="System" Value="{Binding System}"/>
+          <vs:Detail Title="Memory" Value="{Binding Memory, StringFormat={}{0:N0} MB}"/>
+          <vs:Detail Title="Last seen" Value="{Binding LastSeen}"/>
+        </vs:Section>
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <Button vs:Icon.Lead="refresh" Content="Restart"/>
+          <Button Classes="ghost" vs:Icon.Lead="trash" ToolTip.Tip="Remove"/>
+        </StackPanel>
+      </StackPanel>
+    </Panel>
+  </Grid>
+</vs:AppPage>

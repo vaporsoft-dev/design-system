@@ -1,0 +1,7 @@
+<!-- One line gives every control the look. No FluentTheme and no styles of your own. -->
+<Application xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vs="urn:vaporsoft" x:Class="Sample.App" RequestedThemeVariant="Default">
+  <Application.Styles>
+    <vs:VaporsoftTheme/>
+  </Application.Styles>
+</Application>
