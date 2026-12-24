@@ -116,7 +116,7 @@ public partial class App : Application
             return ((FrameworkElement)up).ActualHeight;
         }
         var whole = All<FrameworkElement>(root).Where(e => (Field(e) || e is ButtonBase and not (CheckBox or RadioButton)) && Seen(e) && Whole(e)).ToArray();
-        return Level.Faults([.. whole.Where(Field).Select(At)], whole.Where(e => e is ButtonBase).Select(At), Row);
+        return Level.Faults(whole.Where(Field).Select(At).ToArray(), whole.Where(e => e is ButtonBase).Select(At), Row);
     }
 
     async Task Shoot(UIElement element, string name, nint window = 0)
