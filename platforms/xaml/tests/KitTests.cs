@@ -404,7 +404,7 @@ public class KitTests
         Stage.Run();
         Assert.True(help.IsEffectivelyVisible && help.Bounds.Width > 0);
         Assert.True(((ISolidColorBrush)help.Foreground!).Color.R > 128);
-        window.Look = WindowLook.Windows;
+        window.Look = WindowLook.Plate;
         Stage.Run();
         Assert.True(((ISolidColorBrush)help.Foreground!).Color.R < 128);
         window.Close();

@@ -13,6 +13,8 @@
 //   content  what goes between the tags
 //   events   name: what happened
 
+const LOOKS = ['System', 'Plate', 'Shoji', 'Perch', 'Selvedge', 'Studio', 'Tool'];
+
 export const CONTROLS = {
   // ---------- whole screens ----------
   AppWindow: {
@@ -24,16 +26,26 @@ export const CONTROLS = {
     props: {
       Mark: ['string', null, 'The kanji on the seal in the title bar.'],
       Subtitle: ['string', null, 'Small text after the title, such as the document or the version.'],
-      Look: [['System', 'Windows', 'Mac', 'Gnome', 'Studio'], 'System', 'How the title bar looks. System follows the computer; Studio is the ink bar of the Vaporsoft apps.'],
-      Menu: ['slot', null, 'What stands after the title, such as a Menu.'],
-      Tabs: ['slot', null, 'Tabs in the title bar: a TabStrip.'],
-      Tools: ['controls', null, 'Buttons before the window keys.'],
+      Look: [LOOKS, 'System', 'The chrome of the window. System follows the computer: Plate on Windows, Shoji on macOS and Perch on Linux.'],
+      Menu: ['slot', null, 'A menu bar in the title bar.'],
+      Tools: ['controls', null, 'What stands in the title bar. A part, such as AppMenu, PathBar or AlertKey, goes to its own place in every chrome. Other controls stand before the window keys.'],
+      ShowPin: ['bool', false, 'Shows the key that keeps the window on top.'],
+      ShowFullScreen: ['bool', false, 'Shows the key for full screen. F11 does the same.'],
+      ShowCollapse: ['bool', false, 'Shows the key that rolls the window up to its title bar.'],
+      ShowSnap: ['bool', false, 'Shows the key with places on the screen for the window.'],
+      ShowPanelKey: ['bool', false, 'Shows the key that folds the sidebar away.'],
+      IsSidebarOpen: ['bool', true, 'Whether the sidebar shows.', 'TwoWay'],
       Sidebar: ['slot', null, 'What stands left of the page, usually a Sidebar.'],
       SidebarWidth: ['double', 240, 'The width of the sidebar.'],
       StatusBar: ['slot', null, 'What stands below the page, usually a StatusBar.'],
     },
     example: `<vs:AppWindow xmlns="https://github.com/avaloniaui" xmlns:vs="urn:vaporsoft"
-              Title="Sample" Mark="彰" Look="Studio" Width="1200" Height="800">
+              Title="Sample" Mark="彰" ShowPanelKey="True" Width="1200" Height="800">
+  <vs:AppWindow.Tools>
+    <vs:HistoryKeys CanGoBack="True"/>
+    <vs:CommandField Text="Search or run a command"/>
+    <vs:AlertKey Count="3"/>
+  </vs:AppWindow.Tools>
   <vs:AppWindow.Sidebar>
     <vs:Sidebar SelectedIndex="0">
       <vs:SidebarItem Icon="home" Title="Overview"/>
@@ -42,6 +54,179 @@ export const CONTROLS = {
   </vs:AppWindow.Sidebar>
   <vs:AppPage Title="Overview"/>
 </vs:AppWindow>`,
+  },
+  // ---------- the title bar and what you add to it (behaviour in shared/VsTitleBar.cs and shared/ChromeParts.cs) ----------
+  VsTitleBar: {
+    base: 'Panel', web: 'WindowChrome',
+    summary: 'The title bar of a window, in one of six chromes.',
+    use: 'In a window that is not an AppWindow.',
+    not: 'In an AppWindow, which has one and the same properties.',
+    props: {
+      Look: [LOOKS, 'System', 'The chrome.'],
+      Title: ['string', null, 'The name of the app or of the document.'],
+      Subtitle: ['string', null, 'Small text after the title. A PathBar takes its place.'],
+      Mark: ['string', '仮', 'The kanji on the seal. Empty hides the seal.'],
+      Menu: ['slot', null, 'A menu bar.'],
+      Center: ['slot', null, 'A field of your own in the middle of the free space.'],
+      Tools: ['controls', null, 'The parts of the bar, and controls of your own before the window keys.'],
+      ShowMinimise: ['bool', true, 'Shows the minimise key.'],
+      ShowMaximise: ['bool', true, 'Shows the maximise key.'],
+      ShowClose: ['bool', true, 'Shows the close key.'],
+      ShowPin: ['bool', false, 'Shows the key that keeps the window on top.'],
+      ShowFullScreen: ['bool', false, 'Shows the key for full screen.'],
+      ShowCollapse: ['bool', false, 'Shows the key that rolls the window up. The Tool chrome always has it.'],
+      ShowSnap: ['bool', false, 'Shows the key with places on the screen for the window.'],
+      ShowPanelKey: ['bool', false, 'Shows the key that folds the sidebar away.'],
+      IsActive: ['bool', true, 'Whether the window is in use.'],
+      IsMaximised: ['bool', false, 'Whether the window is maximised.'],
+      IsFullScreen: ['bool', false, 'Whether the window fills the screen.'],
+      IsPinned: ['bool', false, 'Whether the window stays on top.'],
+      IsCollapsed: ['bool', false, 'Whether the window is rolled up to this bar.'],
+      SidebarWidth: ['double', 0, 'The width of the sidebar below, or 0 for none. The Shoji chrome runs it up through the bar.'],
+      IsSidebarOpen: ['bool', true, 'Whether the sidebar shows.', 'TwoWay'],
+    },
+    events: { ActionRequested: 'A window key, or a place on the screen, was chosen.' },
+    example: `<vs:VsTitleBar Look="Plate" Title="Sample" Mark="彰" ShowPin="True">
+  <vs:VsTitleBar.Tools>
+    <vs:LockSwitch/>
+    <vs:AlertKey Count="3"/>
+  </vs:VsTitleBar.Tools>
+</vs:VsTitleBar>`,
+  },
+  ChromeKey: {
+    base: 'Button', web: 'ChromeParts',
+    summary: 'A key in the title bar, with an icon, a text or both.',
+    use: 'In AppWindow.Tools, for an action that every page has.',
+    not: 'On a page; use Button.',
+    props: {
+      Icon: ['string', null, 'The name of an icon.'],
+      Text: ['string', null, 'The text. A key with only an icon is square; give it a tooltip.'],
+      Hint: ['string', null, 'The shortcut, such as Ctrl K.'],
+      Count: ['int', 0, 'A number: beside a text, in the corner of a square key. 0 shows none.'],
+      IsOn: ['bool', false, 'Whether what it switches is on.'],
+      Menu: ['flyout', null, 'A menu that it opens.'],
+    },
+    example: '<vs:ChromeKey Icon="settings" Text="Settings"/>',
+  },
+  AppMenu: {
+    base: 'ChromeKey', web: 'ChromeParts',
+    summary: 'The mark and name of the app as one key, with an arrow because it opens a menu.',
+    use: 'In AppWindow.Tools, for what belongs to the whole app: settings, updates, about. It takes the place of the seal and the title.',
+    not: 'For a menu bar with File and Edit; use AppWindow.Menu.',
+    props: { Mark: ['string', null, 'The kanji on the seal. The mark of the window when it is not set.'] },
+    example: '<vs:AppMenu><vs:AppMenu.Menu><MenuFlyout><MenuItem Header="Settings"/><MenuItem Header="About Sample"/></MenuFlyout></vs:AppMenu.Menu></vs:AppMenu>',
+  },
+  CommandField: {
+    base: 'ChromeKey', web: 'ChromeParts',
+    summary: 'A field in the title bar that opens the command palette or a search.',
+    use: 'In AppWindow.Tools, when an app has many commands. Handle Click or bind Command.',
+    not: 'To type in; use SearchField on the page.',
+    props: {},
+    example: '<vs:CommandField Text="Search or run a command" Hint="Ctrl K"/>',
+  },
+  LockSwitch: {
+    base: 'ChromeKey', web: 'ChromeParts',
+    summary: 'Shows whether the document can be edited, and is the switch for it.',
+    use: 'In AppWindow.Tools, for a document that opens read-only.',
+    not: 'For a setting; use ToggleSwitch.',
+    props: { IsEditing: ['bool', false, 'Whether the document can be edited.', 'TwoWay'] },
+    example: '<vs:LockSwitch/>',
+  },
+  WindowList: {
+    base: 'ChromeKey', web: 'ChromeParts',
+    summary: 'Counts the other windows of the app and brings one forward. It fills itself, and hides while there are none.',
+    use: 'In AppWindow.Tools, when an app can have more windows.',
+    not: 'For documents in one window; use ChromeTabs.',
+    props: {},
+    example: '<vs:WindowList/>',
+  },
+  AlertKey: {
+    base: 'ChromeKey', web: 'ChromeParts',
+    summary: 'A bell with the number of new messages in Count.',
+    use: 'In AppWindow.Tools, to open the notifications.',
+    not: 'For the messages themselves; use NotificationList.',
+    props: {},
+    example: '<vs:AlertKey Count="3"/>',
+  },
+  AccountKey: {
+    base: 'ChromeKey', web: 'ChromeParts',
+    summary: 'Who is signed in, as a square tile with two letters.',
+    use: 'In AppWindow.Tools, with a Menu for the account.',
+    not: 'For a person in a list; use a Seal or a picture.',
+    props: { Initials: ['string', null, 'One or two letters.'] },
+    example: '<vs:AccountKey Initials="CA"/>',
+  },
+  LoomProgress: {
+    base: 'Panel', web: 'ChromeParts',
+    summary: 'Work in the background as nine squares that fill one after the other.',
+    use: 'In AppWindow.Tools, for work that goes on while you change pages.',
+    not: 'On a page; use Meter with the look Loom.',
+    props: {
+      Value: ['double', 0, 'How much is done, from 0 to 100.'],
+      Text: ['string', null, 'The text beside it. Without one it is the percentage.'],
+    },
+    example: '<vs:LoomProgress Value="62"/>',
+  },
+  PlateId: {
+    base: 'Panel', web: 'ChromeParts',
+    summary: 'A document number between two corner marks.',
+    use: 'In AppWindow.Tools, when documents have a number.',
+    not: 'For the version of the app; use the status bar.',
+    props: { Text: ['string', null, 'The number, such as VS-AK-01.'] },
+    example: '<vs:PlateId Text="VS-AK-01"/>',
+  },
+  HistoryKeys: {
+    base: 'Panel', web: 'ChromeParts',
+    summary: 'Back and forward through where you have been.',
+    use: 'In AppWindow.Tools, when pages open from each other.',
+    not: 'For undo and redo; use a Toolbar.',
+    props: {
+      CanGoBack: ['bool', false, 'Whether there is a page to go back to.'],
+      CanGoForward: ['bool', false, 'Whether there is a page to go forward to.'],
+    },
+    events: { Back: 'Back was pressed.', Forward: 'Forward was pressed.' },
+    example: '<vs:HistoryKeys CanGoBack="True"/>',
+  },
+  ChromeGroup: {
+    base: 'Panel', web: 'ChromeParts',
+    summary: 'Keys that belong together. PathBar, ViewSwitcher and ChromeTabs are made of it.',
+    use: 'Through one of those.',
+    not: 'By itself.',
+    content: 'ChromeKeys, or set ItemsSource.',
+    props: {
+      ItemsSource: ['list', null, 'What the keys are for. The text of a key is the text of its item.'],
+      SelectedIndex: ['int', 0, 'The number of the selected key, from 0.', 'TwoWay'],
+    },
+    events: { Selected: 'A key was chosen. SelectedIndex has its number.' },
+    example: '<vs:ChromeGroup><vs:ChromeKey Text="One"/><vs:ChromeKey Text="Two"/></vs:ChromeGroup>',
+  },
+  PathBar: {
+    base: 'ChromeGroup', web: 'ChromeParts',
+    summary: 'Where you are, as steps that you can press. The last one is the page you are on.',
+    use: 'In AppWindow.Tools, when pages or folders lie inside each other.',
+    not: 'For the main pages; use Sidebar or ViewSwitcher.',
+    content: 'ChromeKeys with a Text, or set ItemsSource.',
+    props: {},
+    example: '<vs:PathBar><vs:ChromeKey Text="Studio"/><vs:ChromeKey Text="Exports"/></vs:PathBar>',
+  },
+  ViewSwitcher: {
+    base: 'ChromeGroup', web: 'ChromeParts',
+    summary: 'The two to five main pages of an app, in the title bar.',
+    use: 'In AppWindow.Tools of an app without a sidebar.',
+    not: 'For more than five pages; use Sidebar.',
+    content: 'ChromeKeys with an Icon and a Text. The texts hide when the window gets narrow.',
+    props: {},
+    example: '<vs:ViewSwitcher SelectedIndex="0"><vs:ChromeKey Icon="grid" Text="Library"/><vs:ChromeKey Icon="layers" Text="Recipes"/></vs:ViewSwitcher>',
+  },
+  ChromeTabs: {
+    base: 'ChromeGroup', web: 'ChromeParts',
+    summary: 'Open documents in the title bar, with a key for a new one.',
+    use: 'In AppWindow.Tools, when one window holds several documents.',
+    not: 'For views of one thing on a page; use TabControl.',
+    content: 'ChromeKeys with a Text, or set ItemsSource.',
+    props: { ShowAdd: ['bool', false, 'Shows the key for a new document.'] },
+    events: { Added: 'The key for a new document was pressed.' },
+    example: '<vs:ChromeTabs ShowAdd="True"><vs:ChromeKey Text="Chest"/><vs:ChromeKey Text="Lantern"/></vs:ChromeTabs>',
   },
   AppPage: {
     base: 'ItemsControl', web: 'AppPage',
@@ -757,7 +942,7 @@ export const CONTROLS = {
 // Allowed values used by more than one property become one enum.
 export const ENUMS = {
   'Neutral,Ok,Warn,Danger,Info': ['StatusKind', 'What a state means.', ['Nothing special.', 'Good or done.', 'Needs attention.', 'Wrong or failed.', 'Worth knowing.']],
-  'System,Windows,Mac,Gnome,Studio': ['WindowLook', 'How a title bar looks.', ['Like the computer the app runs on.', 'Like Windows.', 'Like macOS.', 'Like GNOME.', 'The ink bar of the Vaporsoft apps.']],
+  'System,Plate,Shoji,Perch,Selvedge,Studio,Tool': ['WindowLook', 'The chrome of a window.', ['The one for the computer the app runs on: Plate, Shoji or Perch.', 'For Windows: cells split by hairlines, and a carmine frame.', 'For macOS: the sidebar runs up through the bar and holds three square lights.', 'For Linux: one tall bar with the pages in the middle.', 'Our own: a dark spine down the left with the name and the pages.', 'Our own: an ink bar in both themes.', 'For a small palette: a low bar that rolls up.']],
   'System,Light,Dark': ['ThemeChoice', 'The theme of an app.', ['The theme of the computer.', 'Always light.', 'Always dark.']],
   'Bar,Segments,Loom': ['MeterLook', 'How a meter is drawn.', ['One bar.', 'A row of segments.', 'Three by three squares.']],
   'None,Ascending,Descending': ['SortOrder', 'How a column is sorted.', ['Not.', 'From low to high.', 'From high to low.']],

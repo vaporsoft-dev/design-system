@@ -1,24 +1,24 @@
 using System;
 using System.Globalization;
+using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Input;
+using System.Windows.Interop;
+using System.Windows.Shell;
 
 namespace Vaporsoft
 {
     /// <summary>
     /// Custom window chrome for WPF, used through the window styles in Vaporsoft.Chrome.xaml:
     ///   &lt;Window Style="{StaticResource Vs.Window}" Title="Kata" vs:VsChrome.Subtitle="sensors"&gt;
-    /// Five looks, as on the web and in Avalonia: Vs.Window (Windows), Vs.Window.Mac, Vs.Window.Gnome,
-    /// Vs.Window.Studio and Vs.Window.Tool. Each sets a System.Windows.Shell.WindowChrome (its own caption
-    /// height, 6 px resize border, no glass), so moving, double-click maximise, snapping and edge resizing
-    /// stay the system's own, and a <see cref="BarTemplateProperty"/> that draws its title bar.
-    /// The caption keys run the commands below; <see cref="EnableProperty"/>, which the styles set, binds them
-    /// on the window. Attached properties fill the bar: Mark (the seal's kanji), Subtitle, TitleContent
-    /// (a menu bar or tabs after the title), Tools (keys before the caption keys), Tabs and PlateId (Studio),
-    /// ShowBack, BackCommand and MainMenu (GNOME), and which caption keys show.
+    /// Six chromes, as on the web and in Avalonia: Vs.Window (Plate), Vs.Window.Shoji, Vs.Window.Perch,
+    /// Vs.Window.Selvedge, Vs.Window.Studio and Vs.Window.Tool, which only set <see cref="LookProperty"/>.
+    /// The bar is a <see cref="VsTitleBar"/>. A System.Windows.Shell.WindowChrome keeps moving, double-click maximise,
+    /// snapping and edge resizing the system's own. The keys run the commands below; <see cref="EnableProperty"/>,
+    /// which the styles set, binds them on the window. The attached properties fill the bar:
+    ///   &lt;vs:VsChrome.Tools&gt;&lt;vs:AppMenu Menu="…"/&gt;&lt;vs:LockSwitch/&gt;&lt;/vs:VsChrome.Tools&gt;
     /// </summary>
     public static class VsChrome
     {
@@ -34,184 +34,156 @@ namespace Vaporsoft
         public static readonly RoutedUICommand FullScreenCommand = new("Full screen", "FullScreen", typeof(VsChrome), new InputGestureCollection { new KeyGesture(Key.F11) });
         /// <summary>Folds the window to its title bar and back (tool palettes).</summary>
         public static readonly RoutedUICommand CollapseCommand = new("Collapse", "Collapse", typeof(VsChrome));
-        /// <summary>Opens <see cref="MainMenuProperty"/> under the key that ran it (the GNOME menu plate).</summary>
-        public static readonly RoutedUICommand MainMenuCommand = new("Main menu", "MainMenu", typeof(VsChrome));
+        /// <summary>Puts the window in a place on its screen: the parameter is a Rect in shares of the screen without the taskbar.</summary>
+        public static readonly RoutedUICommand SnapCommand = new("Snap", "Snap", typeof(VsChrome));
+
+        static DependencyProperty Of<T>(string name, object? value, PropertyChangedCallback? changed = null) => Of<T>(name, value, FrameworkPropertyMetadataOptions.None, changed);
+        static DependencyProperty Of<T>(string name, object? value, FrameworkPropertyMetadataOptions options, PropertyChangedCallback? changed = null) =>
+            DependencyProperty.RegisterAttached(name, typeof(T), typeof(VsChrome), new FrameworkPropertyMetadata(value, options, changed));
 
         /// <summary>Defines the Enable property.</summary>
-        public static readonly DependencyProperty EnableProperty = DependencyProperty.RegisterAttached(
-            "Enable", typeof(bool), typeof(VsChrome), new PropertyMetadata(false, OnEnable));
-        /// <summary>Whether the window runs the commands of the caption keys. The Vs.Window styles set it.</summary>
+        public static readonly DependencyProperty EnableProperty = Of<bool>("Enable", false, OnEnable);
+        /// <summary>Whether the window runs the commands of its keys and moves by its bar. The Vs.Window styles set it.</summary>
         public static bool GetEnable(DependencyObject o) => (bool)o.GetValue(EnableProperty);
-        /// <summary>Whether the window runs the commands of the caption keys. The Vs.Window styles set it.</summary>
+        /// <summary>Whether the window runs the commands of its keys and moves by its bar. The Vs.Window styles set it.</summary>
         public static void SetEnable(DependencyObject o, bool value) => o.SetValue(EnableProperty, value);
 
-        /// <summary>The title bar: a ControlTemplate for a Control. The window styles set it; set your own to draw another bar in the same frame.</summary>
-        public static readonly DependencyProperty BarTemplateProperty = DependencyProperty.RegisterAttached(
-            "BarTemplate", typeof(ControlTemplate), typeof(VsChrome), new FrameworkPropertyMetadata(null));
-        /// <summary>The template of the title bar, set by each Vs.Window style.</summary>
-        public static ControlTemplate? GetBarTemplate(DependencyObject o) => (ControlTemplate?)o.GetValue(BarTemplateProperty);
-        /// <summary>The template of the title bar, set by each Vs.Window style.</summary>
-        public static void SetBarTemplate(DependencyObject o, ControlTemplate? value) => o.SetValue(BarTemplateProperty, value);
+        /// <summary>Defines the Look property.</summary>
+        public static readonly DependencyProperty LookProperty = Of<WindowLook>("Look", WindowLook.System, OnLook);
+        /// <summary>The chrome. System is the one of the computer, which is Plate here.</summary>
+        public static WindowLook GetLook(DependencyObject o) => (WindowLook)o.GetValue(LookProperty);
+        /// <summary>The chrome. System is the one of the computer, which is Plate here.</summary>
+        public static void SetLook(DependencyObject o, WindowLook value) => o.SetValue(LookProperty, value);
 
-        /// <summary>The kanji in the app seal. Empty hides the seal.</summary>
-        public static readonly DependencyProperty MarkProperty = DependencyProperty.RegisterAttached(
-            "Mark", typeof(string), typeof(VsChrome), new FrameworkPropertyMetadata("仮"));
-        /// <summary>The kanji on the seal.</summary>
+        /// <summary>Defines the Mark property.</summary>
+        public static readonly DependencyProperty MarkProperty = Of<string>("Mark", "仮");
+        /// <summary>The kanji on the seal. Empty hides the seal.</summary>
         public static string? GetMark(DependencyObject o) => (string?)o.GetValue(MarkProperty);
-        /// <summary>The kanji on the seal.</summary>
+        /// <summary>The kanji on the seal. Empty hides the seal.</summary>
         public static void SetMark(DependencyObject o, string? value) => o.SetValue(MarkProperty, value);
 
         /// <summary>Defines the Subtitle property.</summary>
-        public static readonly DependencyProperty SubtitleProperty = DependencyProperty.RegisterAttached(
-            "Subtitle", typeof(string), typeof(VsChrome), new FrameworkPropertyMetadata(null));
+        public static readonly DependencyProperty SubtitleProperty = Of<string>("Subtitle", null);
         /// <summary>Small text after the title.</summary>
         public static string? GetSubtitle(DependencyObject o) => (string?)o.GetValue(SubtitleProperty);
         /// <summary>Small text after the title.</summary>
         public static void SetSubtitle(DependencyObject o, string? value) => o.SetValue(SubtitleProperty, value);
 
-        /// <summary>The plate id in the Studio bar (for example VS-AK-01), between corner marks.</summary>
-        public static readonly DependencyProperty PlateIdProperty = DependencyProperty.RegisterAttached(
-            "PlateId", typeof(string), typeof(VsChrome), new FrameworkPropertyMetadata(null));
-        /// <summary>The document id in the Studio title bar.</summary>
-        public static string? GetPlateId(DependencyObject o) => (string?)o.GetValue(PlateIdProperty);
-        /// <summary>The document id in the Studio title bar.</summary>
-        public static void SetPlateId(DependencyObject o, string? value) => o.SetValue(PlateIdProperty, value);
+        /// <summary>Defines the Menu property.</summary>
+        public static readonly DependencyProperty MenuProperty = Of<object>("Menu", null);
+        /// <summary>A menu bar after the title.</summary>
+        public static object? GetMenu(DependencyObject o) => (object?)o.GetValue(MenuProperty);
+        /// <summary>A menu bar after the title.</summary>
+        public static void SetMenu(DependencyObject o, object? value) => o.SetValue(MenuProperty, value);
 
-        /// <summary>Defines the TitleContent property.</summary>
-        public static readonly DependencyProperty TitleContentProperty = DependencyProperty.RegisterAttached(
-            "TitleContent", typeof(object), typeof(VsChrome), new FrameworkPropertyMetadata(null));
-        /// <summary>What stands in place of the title.</summary>
-        public static object? GetTitleContent(DependencyObject o) => o.GetValue(TitleContentProperty);
-        /// <summary>What stands in place of the title.</summary>
-        public static void SetTitleContent(DependencyObject o, object? value) => o.SetValue(TitleContentProperty, value);
+        /// <summary>Defines the Center property.</summary>
+        public static readonly DependencyProperty CenterProperty = Of<object>("Center", null);
+        /// <summary>A field of your own in the middle of the bar.</summary>
+        public static object? GetCenter(DependencyObject o) => (object?)o.GetValue(CenterProperty);
+        /// <summary>A field of your own in the middle of the bar.</summary>
+        public static void SetCenter(DependencyObject o, object? value) => o.SetValue(CenterProperty, value);
 
+        /// <summary>Defines the Sidebar property.</summary>
+        public static readonly DependencyProperty SidebarProperty = Of<object>("Sidebar", null);
         /// <summary>What stands left of the content of the window, in a column of its own.</summary>
-        public static readonly DependencyProperty SidebarProperty = DependencyProperty.RegisterAttached(
-            "Sidebar", typeof(object), typeof(VsChrome), new FrameworkPropertyMetadata(null));
-        /// <summary>What stands left of the content of the window, in a column of its own.</summary>
-        public static object? GetSidebar(DependencyObject o) => o.GetValue(SidebarProperty);
+        public static object? GetSidebar(DependencyObject o) => (object?)o.GetValue(SidebarProperty);
         /// <summary>What stands left of the content of the window, in a column of its own.</summary>
         public static void SetSidebar(DependencyObject o, object? value) => o.SetValue(SidebarProperty, value);
 
-        /// <summary>The width of the sidebar.</summary>
-        public static readonly DependencyProperty SidebarWidthProperty = DependencyProperty.RegisterAttached(
-            "SidebarWidth", typeof(double), typeof(VsChrome), new FrameworkPropertyMetadata(240.0));
+        /// <summary>Defines the SidebarWidth property.</summary>
+        public static readonly DependencyProperty SidebarWidthProperty = Of<double>("SidebarWidth", 240.0);
         /// <summary>The width of the sidebar.</summary>
         public static double GetSidebarWidth(DependencyObject o) => (double)o.GetValue(SidebarWidthProperty);
         /// <summary>The width of the sidebar.</summary>
         public static void SetSidebarWidth(DependencyObject o, double value) => o.SetValue(SidebarWidthProperty, value);
 
+        /// <summary>Defines the IsSidebarOpen property.</summary>
+        public static readonly DependencyProperty IsSidebarOpenProperty = Of<bool>("IsSidebarOpen", true, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault);
+        /// <summary>Whether the sidebar shows.</summary>
+        public static bool GetIsSidebarOpen(DependencyObject o) => (bool)o.GetValue(IsSidebarOpenProperty);
+        /// <summary>Whether the sidebar shows.</summary>
+        public static void SetIsSidebarOpen(DependencyObject o, bool value) => o.SetValue(IsSidebarOpenProperty, value);
+
+        /// <summary>Defines the Footer property.</summary>
+        public static readonly DependencyProperty FooterProperty = Of<object>("Footer", null);
         /// <summary>What stands below the content, such as a StatusBar.</summary>
-        public static readonly DependencyProperty FooterProperty = DependencyProperty.RegisterAttached(
-            "Footer", typeof(object), typeof(VsChrome), new FrameworkPropertyMetadata(null));
-        /// <summary>What stands below the content, such as a StatusBar.</summary>
-        public static object? GetFooter(DependencyObject o) => o.GetValue(FooterProperty);
+        public static object? GetFooter(DependencyObject o) => (object?)o.GetValue(FooterProperty);
         /// <summary>What stands below the content, such as a StatusBar.</summary>
         public static void SetFooter(DependencyObject o, object? value) => o.SetValue(FooterProperty, value);
 
-        /// <summary>Tabs in the bar: RadioButtons with Style="{StaticResource Vs.ChromeTab}", or Vs.ChromeTab.Studio in the Studio bar.</summary>
-        public static readonly DependencyProperty TabsProperty = DependencyProperty.RegisterAttached(
-            "Tabs", typeof(object), typeof(VsChrome), new FrameworkPropertyMetadata(null));
-        /// <summary>Tabs in the title bar.</summary>
-        public static object? GetTabs(DependencyObject o) => o.GetValue(TabsProperty);
-        /// <summary>Tabs in the title bar.</summary>
-        public static void SetTabs(DependencyObject o, object? value) => o.SetValue(TabsProperty, value);
-
-        /// <summary>Defines the Tools property.</summary>
-        public static readonly DependencyProperty ToolsProperty = DependencyProperty.RegisterAttached(
-            "Tools", typeof(object), typeof(VsChrome), new FrameworkPropertyMetadata(null));
-        /// <summary>Buttons before the caption keys.</summary>
-        public static object? GetTools(DependencyObject o) => o.GetValue(ToolsProperty);
-        /// <summary>Buttons before the caption keys.</summary>
-        public static void SetTools(DependencyObject o, object? value) => o.SetValue(ToolsProperty, value);
-
-        /// <summary>The GNOME back plate at the left of the bar; it runs <see cref="BackCommandProperty"/>.</summary>
-        public static readonly DependencyProperty ShowBackProperty = DependencyProperty.RegisterAttached(
-            "ShowBack", typeof(bool), typeof(VsChrome), new FrameworkPropertyMetadata(false));
-        /// <summary>Shows the back key of the GNOME title bar.</summary>
-        public static bool GetShowBack(DependencyObject o) => (bool)o.GetValue(ShowBackProperty);
-        /// <summary>Shows the back key of the GNOME title bar.</summary>
-        public static void SetShowBack(DependencyObject o, bool value) => o.SetValue(ShowBackProperty, value);
-
-        /// <summary>Defines the BackCommand property.</summary>
-        public static readonly DependencyProperty BackCommandProperty = DependencyProperty.RegisterAttached(
-            "BackCommand", typeof(ICommand), typeof(VsChrome), new FrameworkPropertyMetadata(null));
-        /// <summary>What the back key runs.</summary>
-        public static ICommand? GetBackCommand(DependencyObject o) => (ICommand?)o.GetValue(BackCommandProperty);
-        /// <summary>What the back key runs.</summary>
-        public static void SetBackCommand(DependencyObject o, ICommand? value) => o.SetValue(BackCommandProperty, value);
-
-        /// <summary>The GNOME main menu: set it and the menu plate shows, opening this menu under itself.</summary>
-        public static readonly DependencyProperty MainMenuProperty = DependencyProperty.RegisterAttached(
-            "MainMenu", typeof(ContextMenu), typeof(VsChrome), new FrameworkPropertyMetadata(null));
-        /// <summary>The menu of the GNOME title bar.</summary>
-        public static ContextMenu? GetMainMenu(DependencyObject o) => (ContextMenu?)o.GetValue(MainMenuProperty);
-        /// <summary>The menu of the GNOME title bar.</summary>
-        public static void SetMainMenu(DependencyObject o, ContextMenu? value) => o.SetValue(MainMenuProperty, value);
-
         /// <summary>Defines the ShowPin property.</summary>
-        public static readonly DependencyProperty ShowPinProperty = DependencyProperty.RegisterAttached(
-            "ShowPin", typeof(bool), typeof(VsChrome), new FrameworkPropertyMetadata(false));
+        public static readonly DependencyProperty ShowPinProperty = Of<bool>("ShowPin", false);
         /// <summary>Shows the key that keeps the window on top.</summary>
         public static bool GetShowPin(DependencyObject o) => (bool)o.GetValue(ShowPinProperty);
         /// <summary>Shows the key that keeps the window on top.</summary>
         public static void SetShowPin(DependencyObject o, bool value) => o.SetValue(ShowPinProperty, value);
 
         /// <summary>Defines the ShowFullScreen property.</summary>
-        public static readonly DependencyProperty ShowFullScreenProperty = DependencyProperty.RegisterAttached(
-            "ShowFullScreen", typeof(bool), typeof(VsChrome), new FrameworkPropertyMetadata(false));
+        public static readonly DependencyProperty ShowFullScreenProperty = Of<bool>("ShowFullScreen", false);
         /// <summary>Shows the full screen key.</summary>
         public static bool GetShowFullScreen(DependencyObject o) => (bool)o.GetValue(ShowFullScreenProperty);
         /// <summary>Shows the full screen key.</summary>
         public static void SetShowFullScreen(DependencyObject o, bool value) => o.SetValue(ShowFullScreenProperty, value);
 
         /// <summary>Defines the ShowCollapse property.</summary>
-        public static readonly DependencyProperty ShowCollapseProperty = DependencyProperty.RegisterAttached(
-            "ShowCollapse", typeof(bool), typeof(VsChrome), new FrameworkPropertyMetadata(false));
-        /// <summary>Shows the key that folds the window to its title bar.</summary>
+        public static readonly DependencyProperty ShowCollapseProperty = Of<bool>("ShowCollapse", false);
+        /// <summary>Shows the key that rolls the window up. The Tool chrome always has it.</summary>
         public static bool GetShowCollapse(DependencyObject o) => (bool)o.GetValue(ShowCollapseProperty);
-        /// <summary>Shows the key that folds the window to its title bar.</summary>
+        /// <summary>Shows the key that rolls the window up. The Tool chrome always has it.</summary>
         public static void SetShowCollapse(DependencyObject o, bool value) => o.SetValue(ShowCollapseProperty, value);
 
+        /// <summary>Defines the ShowSnap property.</summary>
+        public static readonly DependencyProperty ShowSnapProperty = Of<bool>("ShowSnap", false);
+        /// <summary>Shows the key with places on the screen for the window.</summary>
+        public static bool GetShowSnap(DependencyObject o) => (bool)o.GetValue(ShowSnapProperty);
+        /// <summary>Shows the key with places on the screen for the window.</summary>
+        public static void SetShowSnap(DependencyObject o, bool value) => o.SetValue(ShowSnapProperty, value);
+
+        /// <summary>Defines the ShowPanelKey property.</summary>
+        public static readonly DependencyProperty ShowPanelKeyProperty = Of<bool>("ShowPanelKey", false);
+        /// <summary>Shows the key that folds the sidebar away.</summary>
+        public static bool GetShowPanelKey(DependencyObject o) => (bool)o.GetValue(ShowPanelKeyProperty);
+        /// <summary>Shows the key that folds the sidebar away.</summary>
+        public static void SetShowPanelKey(DependencyObject o, bool value) => o.SetValue(ShowPanelKeyProperty, value);
+
         /// <summary>Defines the ShowMinimise property.</summary>
-        public static readonly DependencyProperty ShowMinimiseProperty = DependencyProperty.RegisterAttached(
-            "ShowMinimise", typeof(bool), typeof(VsChrome), new FrameworkPropertyMetadata(true));
+        public static readonly DependencyProperty ShowMinimiseProperty = Of<bool>("ShowMinimise", true);
         /// <summary>Shows the minimise key.</summary>
         public static bool GetShowMinimise(DependencyObject o) => (bool)o.GetValue(ShowMinimiseProperty);
         /// <summary>Shows the minimise key.</summary>
         public static void SetShowMinimise(DependencyObject o, bool value) => o.SetValue(ShowMinimiseProperty, value);
 
         /// <summary>Defines the ShowMaximise property.</summary>
-        public static readonly DependencyProperty ShowMaximiseProperty = DependencyProperty.RegisterAttached(
-            "ShowMaximise", typeof(bool), typeof(VsChrome), new FrameworkPropertyMetadata(true));
+        public static readonly DependencyProperty ShowMaximiseProperty = Of<bool>("ShowMaximise", true);
         /// <summary>Shows the maximise key.</summary>
         public static bool GetShowMaximise(DependencyObject o) => (bool)o.GetValue(ShowMaximiseProperty);
         /// <summary>Shows the maximise key.</summary>
         public static void SetShowMaximise(DependencyObject o, bool value) => o.SetValue(ShowMaximiseProperty, value);
 
-        /// <summary>Set by <see cref="FullScreenCommand"/>; the bars show the exit glyph and hide maximise.</summary>
-        public static readonly DependencyProperty IsFullScreenProperty = DependencyProperty.RegisterAttached(
-            "IsFullScreen", typeof(bool), typeof(VsChrome), new FrameworkPropertyMetadata(false));
-        /// <summary>Whether the window fills the screen.</summary>
+        /// <summary>Defines the IsFullScreen property.</summary>
+        public static readonly DependencyProperty IsFullScreenProperty = Of<bool>("IsFullScreen", false);
+        /// <summary>Whether the window fills the screen. FullScreenCommand sets it.</summary>
         public static bool GetIsFullScreen(DependencyObject o) => (bool)o.GetValue(IsFullScreenProperty);
-        /// <summary>Whether the window fills the screen.</summary>
+        /// <summary>Whether the window fills the screen. FullScreenCommand sets it.</summary>
         public static void SetIsFullScreen(DependencyObject o, bool value) => o.SetValue(IsFullScreenProperty, value);
 
-        /// <summary>Set by <see cref="CollapseCommand"/>; the frame hides the body and the key shows the expand glyph.</summary>
-        public static readonly DependencyProperty IsCollapsedProperty = DependencyProperty.RegisterAttached(
-            "IsCollapsed", typeof(bool), typeof(VsChrome), new FrameworkPropertyMetadata(false));
-        /// <summary>Whether the window is folded to its title bar.</summary>
+        /// <summary>Defines the IsCollapsed property.</summary>
+        public static readonly DependencyProperty IsCollapsedProperty = Of<bool>("IsCollapsed", false);
+        /// <summary>Whether the window is rolled up to its title bar. CollapseCommand sets it.</summary>
         public static bool GetIsCollapsed(DependencyObject o) => (bool)o.GetValue(IsCollapsedProperty);
-        /// <summary>Whether the window is folded to its title bar.</summary>
+        /// <summary>Whether the window is rolled up to its title bar. CollapseCommand sets it.</summary>
         public static void SetIsCollapsed(DependencyObject o, bool value) => o.SetValue(IsCollapsedProperty, value);
 
-        /// <summary>Stroke of the caption glyphs, inherited from the key (the macOS keys draw them at 9 px with a 1.2 stroke, as the web does).</summary>
-        public static readonly DependencyProperty GlyphStrokeProperty = DependencyProperty.RegisterAttached(
-            "GlyphStroke", typeof(double), typeof(VsChrome), new FrameworkPropertyMetadata(1.0, FrameworkPropertyMetadataOptions.Inherits));
-        /// <summary>The thickness of the lines in a caption key.</summary>
-        public static double GetGlyphStroke(DependencyObject o) => (double)o.GetValue(GlyphStrokeProperty);
-        /// <summary>The thickness of the lines in a caption key.</summary>
-        public static void SetGlyphStroke(DependencyObject o, double value) => o.SetValue(GlyphStrokeProperty, value);
+        // Not called ToolsProperty: then XAML asks GetTools for the list and adds to it.
+        static readonly DependencyProperty ListProperty = Of<ControlList>("ToolList", null);
+        /// <summary>The parts of the bar, such as an AppMenu or a LockSwitch, and controls of your own before the window keys.</summary>
+        public static ControlList GetTools(DependencyObject o)
+        {
+            if (o.GetValue(ListProperty) is ControlList list) return list;
+            o.SetValue(ListProperty, list = new(_ => { }, _ => { }));
+            return list;
+        }
+        internal static void ShareTools(Window window, ControlList tools) => window.SetValue(ListProperty, tools);
 
         private sealed record Before(WindowStyle Style, ResizeMode Resize, WindowState State);
         private static readonly DependencyProperty BeforeProperty = DependencyProperty.RegisterAttached(
@@ -229,17 +201,44 @@ namespace Vaporsoft
                 (_, a) => a.CanExecute = !GetIsFullScreen(w) && !GetIsCollapsed(w) && w.ResizeMode is ResizeMode.CanResize or ResizeMode.CanResizeWithGrip));
             w.CommandBindings.Add(new CommandBinding(CloseCommand, (_, _) => w.Close()));
             w.CommandBindings.Add(new CommandBinding(PinCommand, (_, _) => w.Topmost = !w.Topmost));
-            w.CommandBindings.Add(new CommandBinding(FullScreenCommand, (_, _) => ToggleFullScreen(w), (_, a) => a.CanExecute = GetShowFullScreen(w) && !GetIsCollapsed(w)));
+            w.CommandBindings.Add(new CommandBinding(FullScreenCommand, (_, _) => ToggleFullScreen(w), (_, a) => a.CanExecute = (GetShowFullScreen(w) || GetIsFullScreen(w)) && !GetIsCollapsed(w)));
             w.CommandBindings.Add(new CommandBinding(CollapseCommand, (_, _) => ToggleCollapse(w),
                 (_, a) => a.CanExecute = w.WindowState == WindowState.Normal && !GetIsFullScreen(w)));
-            w.CommandBindings.Add(new CommandBinding(MainMenuCommand, (_, a) =>
-            {
-                if (GetMainMenu(w) is not { } menu) return;
-                menu.PlacementTarget = a.OriginalSource as UIElement ?? w;
-                menu.Placement = PlacementMode.Bottom;
-                menu.IsOpen = true;
-            }, (_, a) => a.CanExecute = GetMainMenu(w) != null));
+            w.CommandBindings.Add(new CommandBinding(SnapCommand, (_, a) => { if (a.Parameter is Rect zone) Snap(w, zone); },
+                (_, a) => a.CanExecute = !GetIsFullScreen(w) && !GetIsCollapsed(w) && w.ResizeMode is ResizeMode.CanResize or ResizeMode.CanResizeWithGrip));
+            Caption(w);
         }
+
+        private static void OnLook(DependencyObject d, DependencyPropertyChangedEventArgs e) { if (d is Window w && GetEnable(w)) Caption(w); }
+
+        // Moving, double-click, snapping and resizing stay the system's own: it only has to know how high the bar is.
+        private static void Caption(Window w) => w.SetCurrentValue(WindowChrome.WindowChromeProperty, new WindowChrome
+        {
+            CaptionHeight = ChromeLook.For(GetLook(w)).Height, ResizeBorderThickness = new Thickness(6), GlassFrameThickness = new Thickness(0), CornerRadius = new CornerRadius(0), UseAeroCaptionButtons = false,
+        });
+
+        /// <summary>Puts the window in a place on the screen that it is on, in shares of that screen without the taskbar.</summary>
+        public static void Snap(Window w, Rect zone)
+        {
+            var hwnd = new WindowInteropHelper(w).Handle;
+            var screen = new MonitorInfo { Size = Marshal.SizeOf<MonitorInfo>() };
+            if (hwnd == 0 || !GetMonitorInfo(MonitorFromWindow(hwnd, 2), ref screen)) return;
+            w.WindowState = WindowState.Normal;
+            var (x, y, width, height) = (screen.Left, screen.Top, screen.Right - screen.Left, screen.Bottom - screen.Top);
+            SetWindowPos(hwnd, 0, x + (int)(zone.X * width), y + (int)(zone.Y * height), (int)Math.Round(zone.Width * width), (int)Math.Round(zone.Height * height), 0x14); // in the same order, without the focus
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct MonitorInfo
+        {
+            public int Size;
+            readonly int _left, _top, _right, _bottom; // the whole screen
+            public int Left, Top, Right, Bottom;       // without the taskbar
+            readonly int _flags;
+        }
+        [DllImport("user32.dll")] private static extern nint MonitorFromWindow(nint hwnd, int flags);
+        [DllImport("user32.dll", EntryPoint = "GetMonitorInfoW")] private static extern bool GetMonitorInfo(nint monitor, ref MonitorInfo info);
+        [DllImport("user32.dll")] private static extern bool SetWindowPos(nint hwnd, nint after, int x, int y, int width, int height, int flags);
 
         /// <summary>Full screen: no frame, no resize, the whole monitor. Again to go back to how it was.</summary>
         public static void ToggleFullScreen(Window w)
@@ -295,12 +294,47 @@ namespace Vaporsoft
         public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) => throw new NotSupportedException();
     }
 
-    /// <summary>Capitals, for the Studio and Tool titles and Studio tabs (the web's text-transform: uppercase). Key: Vs.Chrome.Upper.</summary>
+    /// <summary>Capitals, the text-transform: uppercase of the web. Key: Vs.Files.Upper.</summary>
     public sealed class VsUpper : IValueConverter
     {
         /// <inheritdoc/>
         public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture) => (value as string)?.ToUpper(culture) ?? value;
         /// <inheritdoc/>
         public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) => throw new NotSupportedException();
+    }
+
+    // The bar in the template of a window: it takes the spine and the tools of the window, and asks it by its commands.
+    public partial class VsTitleBar
+    {
+        Window? _window;
+
+        partial void Join()
+        {
+            if (_window != null || TemplatedParent is not Window window) return;
+            _window = window;
+            var tools = VsChrome.GetTools(window);
+            void Share() { Tools.Clear(); foreach (var tool in tools) Tools.Add(tool); }
+            tools.CollectionChanged += (_, _) => Share();
+            Share();
+            if (window.Template.FindName("PART_Frame", window) is Border frame) frame.BorderBrush = Skin[Hue.Frame];
+            if (window.Template.FindName("PART_Spine", window) is not VsSpine spine) return;
+            Spine = spine;
+            spine.MouseLeftButtonDown += (_, e) =>
+            {
+                if (e.ClickCount == 2) VsChrome.MaximiseCommand.Execute(null, this);
+                else if (window.WindowState == WindowState.Normal) window.DragMove();
+            };
+        }
+
+        partial void Run(VsWindowAction action, Rect? zone) => (action switch
+        {
+            VsWindowAction.Minimise => VsChrome.MinimiseCommand,
+            VsWindowAction.Close => VsChrome.CloseCommand,
+            VsWindowAction.Pin => VsChrome.PinCommand,
+            VsWindowAction.FullScreen => VsChrome.FullScreenCommand,
+            VsWindowAction.Collapse => VsChrome.CollapseCommand,
+            VsWindowAction.Snap => VsChrome.SnapCommand,
+            _ => VsChrome.MaximiseCommand,
+        }).Execute(zone, this);
     }
 }

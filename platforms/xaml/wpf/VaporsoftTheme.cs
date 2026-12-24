@@ -80,6 +80,9 @@ namespace Vaporsoft
             }
         }
 
+        /// <summary>The colours of the app changed.</summary>
+        internal static event Action? Recoloured;
+
         /// <summary>The theme in the resources of the running app, or null.</summary>
         public static VaporsoftTheme? OfApp => Find(Application.Current?.Resources);
 
@@ -103,6 +106,7 @@ namespace Vaporsoft
             MergedDictionaries[Colors] = new ResourceDictionary { Source = colors };
             MergedDictionaries[Icons] = new ResourceDictionary { Source = File($"Icons.{Current}") };
             HighContrast = HighContrast;
+            Recoloured?.Invoke();
         }
 
         /// <summary>The colours of one theme, for a part that keeps them in both.</summary>

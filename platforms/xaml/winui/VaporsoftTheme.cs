@@ -61,7 +61,7 @@ public sealed partial class VaporsoftTheme : ResourceDictionary
         MergedDictionaries.Add(_glyphs);
         MergedDictionaries.Add(_own);
         MergedDictionaries.Add(new ResourceDictionary { ThemeDictionaries = { ["Light"] = _light, ["Default"] = _dark } });
-        foreach (var name in new[] { "Controls", "Base", "Chrome" }) MergedDictionaries.Add(File(name));
+        foreach (var name in new[] { "Controls", "Base" }) MergedDictionaries.Add(File(name));
     }
 
     /// <summary>Light, dark or the theme of the computer, which is the default. It reaches every <see cref="AppWindow"/>, and other windows given to <see cref="Follow"/>.</summary>
@@ -74,8 +74,16 @@ public sealed partial class VaporsoftTheme : ResourceDictionary
             foreach (var open in Windows.ToArray())
                 if (open.TryGetTarget(out var window)) Dress(window);
                 else Windows.Remove(open);
+            Recoloured?.Invoke();
         }
     }
+
+    /// <summary>The colours of the app changed.</summary>
+    internal static event Action? Recoloured;
+    /// <summary>The windows of the app that follow its theme.</summary>
+    internal static IEnumerable<Window> Open => Windows.ToArray().Select(w => w.TryGetTarget(out var window) ? window : null).OfType<Window>();
+    /// <summary>The theme of the app itself, for what is in no window yet.</summary>
+    internal static ElementTheme Shown => (OfApp?.Choice, Application.Current?.RequestedTheme) is (ThemeChoice.Dark, _) or (ThemeChoice.System or null, ApplicationTheme.Dark) ? ElementTheme.Dark : ElementTheme.Light;
 
     /// <summary>The theme in the resources of the running app, or null.</summary>
     public static VaporsoftTheme? OfApp => field ??= Find(Application.Current?.Resources);

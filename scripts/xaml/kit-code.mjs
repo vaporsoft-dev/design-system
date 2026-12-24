@@ -66,6 +66,8 @@ function control(name, c) {
 // ---------- WPF and WinUI 3: dependency properties ----------
 // Written by hand there: Icon beside the theme, the file controls in Files.cs.
 const BY_HAND = { wpf: ['Icon', 'FileDrop', 'FilePicker'], winui: ['Icon', 'FileDrop', 'FilePicker', 'AppWindow'] };
+// A panel has no template, and so no style of its own to find.
+const isPanel = (base) => base === 'Panel' || CONTROLS[base]?.base === 'Panel';
 const PLATFORMS = {
   wpf: {
     using: ['System', 'System.Collections', 'System.Collections.Generic', 'System.Windows', 'System.Windows.Controls', 'System.Windows.Data', 'System.Windows.Media', 'System.Windows.Media.Imaging'],
@@ -75,9 +77,10 @@ const PLATFORMS = {
     bases: { TemplatedControl: 'Control', Control: 'FrameworkElement', StyledElement: 'FrameworkContentElement' },
     binding: 'BindingBase?',
     meta: (value, flags, changed) => `new FrameworkPropertyMetadata(${[value, flags, changed].filter(Boolean).join(', ')})`,
-    controls: 'new(AddLogicalChild, RemoveLogicalChild)',
+    // What the bar of a window holds can be a child of the window already.
+    controls: 'new(o => { if (Kit.IsFree(o)) AddLogicalChild(o); }, o => { if (Kit.IsOf(o, this)) RemoveLogicalChild(o); })',
     flags: (base, mode) => [mode === 'TwoWay' && 'FrameworkPropertyMetadataOptions.BindsTwoWayByDefault', base === 'Control' && 'FrameworkPropertyMetadataOptions.AffectsRender'].filter(Boolean).join(' | '),
-    made: (name, base) => (['StyledElement', 'Window'].includes(base) ? '' : `    static ${name}() => DefaultStyleKeyProperty.OverrideMetadata(typeof(${name}), new FrameworkPropertyMetadata(typeof(${name})));\n\n`) +
+    made: (name, base) => (['StyledElement', 'Window'].includes(base) || isPanel(base) ? '' : `    static ${name}() => DefaultStyleKeyProperty.OverrideMetadata(typeof(${name}), new FrameworkPropertyMetadata(typeof(${name})));\n\n`) +
       `    /// <summary>Makes one with every property at its default.</summary>\n    public ${name}() => Made();\n\n`,
   },
   winui: {
@@ -91,7 +94,7 @@ const PLATFORMS = {
     controls: '[]',
     flags: () => '',
     made: (name, base) => `    /// <summary>Makes one with every property at its default.</summary>\n    public ${name}()\n    {\n` +
-      (base === 'StyledElement' ? '' : `        DefaultStyleKey = typeof(${name});\n`) + '        Made();\n    }\n\n',
+      (base === 'StyledElement' || isPanel(base) ? '' : `        DefaultStyleKey = typeof(${name});\n`) + '        Made();\n    }\n\n',
   },
 };
 const WINDOWS_TYPES = { ...TYPES, brush: 'Brush?', template: 'DataTemplate?', slot: 'object?' };

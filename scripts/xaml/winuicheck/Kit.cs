@@ -151,7 +151,7 @@ public partial class App
         await Show(new Vaporsoft.AppWindow { Title = "Plain", Page = new TextBlock { Text = "Only a page" } }, 600, 400);
         Expect(TextsOf(_last!.Content).Count(t => t == "Only a page") == 1, "a window without a sidebar and status bar does not show its page once");
 
-        foreach (var look in new[] { WindowLook.System, WindowLook.Mac, WindowLook.Gnome, WindowLook.Studio })
+        foreach (var look in Enum.GetValues<WindowLook>())
         {
             var window = new Sample.MainWindow { Look = look, Tools = { (UIElement)XamlReader.Load($"<Button {Names} Style='{{StaticResource Vs.Button.Ghost.Small}}' Content='Help'/>") } };
             await Show(window, 1100, 720);
@@ -174,7 +174,11 @@ public partial class App
             // The Studio bar is ink in both themes, so what stands in it is light in both.
             if (look == WindowLook.Studio)
                 Expect(All<TextBlock>(root).FirstOrDefault(t => string.Equals(t.Text, "Help", StringComparison.OrdinalIgnoreCase))?.Foreground is Microsoft.UI.Xaml.Media.SolidColorBrush { Color.R: > 128 }, "a button in the Studio bar is dark on dark");
+            Expect(All<VsSpine>(root).Any(Seen) == (look == WindowLook.Selvedge), $"the {look} window: the spine shows in the wrong chrome");
             await Shoot(root, $"Window-{look}");
+            window.IsSidebarOpen = false;
+            await Settle();
+            Expect(!All<Sidebar>(root).Any(Seen), $"the sidebar of the {look} window does not fold away");
         }
 
         // ---------- the examples ----------

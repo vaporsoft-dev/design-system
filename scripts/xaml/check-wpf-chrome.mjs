@@ -9,7 +9,7 @@ import { join } from 'node:path';
 export function wpfChromeProblems(root) {
   const dir = join(root, 'platforms/xaml/wpf');
   const read = (f) => readFileSync(join(dir, f), 'utf8');
-  const cs = readdirSync(dir).filter((f) => f.endsWith('.cs')).map(read).join('\n');
+  const cs = [dir, join(dir, '../shared'), join(dir, '../windows')].flatMap((d) => readdirSync(d).filter((f) => f.endsWith('.cs')).map((f) => readFileSync(join(d, f), 'utf8'))).join('\n');
   return ['Vaporsoft.Chrome.xaml', 'Vaporsoft.Files.xaml'].flatMap((file) => problemsOf(file, read, cs));
 }
 
@@ -40,13 +40,13 @@ function problemsOf(file, read, cs) {
     for (const m of t[0].matchAll(/(?:TargetName|SourceName)="([^"]+)"/g))
       if (!names.has(m[1])) say(t.index + m.index, `TargetName ${m[1]} is not an element of this template`);
   }
-  const attached = new Set([...cs.matchAll(/RegisterAttached\(\s*"(\w+)"/g)].map((m) => m[1]));
+  const attached = new Set([...cs.matchAll(/RegisterAttached\(\s*"(\w+)"|DependencyProperty \w+Property = Of<\w+>\("(\w+)"/g)].map((m) => m[1] ?? m[2]));
   for (const m of xaml.matchAll(/vs:VsChrome\.(\w+)/g)) {
     const n = m[1];
     const isStatic = /x:Static\s+$/.test(xaml.slice(Math.max(0, m.index - 10), m.index));
     if (isStatic ? !new RegExp(`public static readonly \\w+ ${n}\\b`).test(cs) : !attached.has(n)) say(m.index, `VsChrome.${n} is in no C# file`);
   }
   for (const m of xaml.matchAll(/<vs:(\w+)\b/g))
-    if (!new RegExp(`public (static |sealed |partial )?class ${m[1]}\\b`).test(cs)) say(m.index, `class ${m[1]} is in no C# file`);
+    if (!new RegExp(`public (static |sealed )?(partial )?class ${m[1]}\\b`).test(cs)) say(m.index, `class ${m[1]} is in no C# file`);
   return problems;
 }

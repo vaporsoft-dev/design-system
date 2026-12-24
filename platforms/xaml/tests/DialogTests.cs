@@ -162,7 +162,7 @@ public class DialogTests
         var clicked = 0;
         var tool = new Button { Content = "Tool" };
         tool.Click += (_, _) => clicked++;
-        var window = new AppWindow { Title = "App", Width = 700, Height = 400, Content = new Border(), Tools = { tool }, Look = WindowLook.Windows };
+        var window = new AppWindow { Title = "App", Width = 700, Height = 400, Content = new Border(), Tools = { tool }, Look = WindowLook.Plate };
         window.Show();
         Stage.Run();
         var (first, second) = (Named("First"), Named("Second"));

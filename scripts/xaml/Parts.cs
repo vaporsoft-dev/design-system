@@ -1,4 +1,4 @@
-// The parts for whole apps (dialog, toolbar, pixel canvas, gallery, value fields, cards, table extras): each one opens
+// The parts for whole apps (dialog, toolbar, title bars, pixel canvas, gallery, value fields, cards, table extras): each one opens
 // and does what it says. WPF and WinUI 3 share these checks; their rules without a window are in platforms/xaml/tests.
 using System.Collections.ObjectModel;
 #if WINUI
@@ -63,7 +63,7 @@ sealed class Parts(Stage stage)
 
     public async Task Run()
     {
-        foreach (var (name, check) in new (string, Func<Task>)[] { ("Dialog", Dialogs), ("Toolbar", Tools), ("PixelCanvas", Canvas), ("RangeSlider", Range), ("SizeField", Sizes), ("ColorPicker", Colours), ("Gallery", Pictures), ("ViewFrame", Views), ("ChoiceCards", Choices), ("PackageCard", Packages), ("CompareView", Compare), ("TipPanel", Tips), ("LockedContent", Locked), ("KeyCaps and SearchField", Keys), ("TreeView and GridSplitter", Trees), ("Table", Tables), ("Icons", OwnIcons) })
+        foreach (var (name, check) in new (string, Func<Task>)[] { ("Dialog", Dialogs), ("Toolbar", Tools), ("PixelCanvas", Canvas), ("RangeSlider", Range), ("SizeField", Sizes), ("ColorPicker", Colours), ("Gallery", Pictures), ("ViewFrame", Views), ("ChoiceCards", Choices), ("PackageCard", Packages), ("CompareView", Compare), ("TipPanel", Tips), ("LockedContent", Locked), ("KeyCaps and SearchField", Keys), ("TreeView and GridSplitter", Trees), ("Table", Tables), ("Icons", OwnIcons), ("VsTitleBar", Bars) })
             try { await check(); }
             catch (Exception e) { stage.Fault($"{name}: {e}"); }
     }
@@ -204,6 +204,70 @@ sealed class Parts(Stage stage)
         await stage.Shoot("Dialog-confirm");
         await Press(All<Button>(stage.Top(button)).Single(b => b.Content as string == "Delete 3 files"));
         Expect(await Until(() => sure.IsCompleted) && sure.Result, "a question is not answered with yes");
+    }
+
+    // The six chromes, each with every part: all of it fits, and what does not moves under the More key.
+    async Task Bars()
+    {
+        static FrameworkElement[] Every() =>
+        [
+            new AppMenu(), new HistoryKeys { CanGoBack = true }, new PathBar { ItemsSource = new[] { "Studio", "Exports" } }, new PlateId { Text = "VS-AK-01" }, new ViewSwitcher { ItemsSource = new[] { "Sensors", "Fans" } },
+            new CommandField { Hint = "Ctrl K" }, new LoomProgress { Value = 62 }, new LockSwitch(), new AlertKey { Count = 3 }, new AccountKey { Initials = "CA" }, new Button { Content = "Help" },
+        ];
+        static VsTitleBar Bar(WindowLook look, double width, IEnumerable<FrameworkElement> parts, bool active = true)
+        {
+            var bar = new VsTitleBar { Look = look, Title = "Akira", Subtitle = "cpu.package", Mark = "彰", Width = width, HorizontalAlignment = HorizontalAlignment.Left, Margin = new(0, 0, 0, 12), ShowPin = true, ShowFullScreen = true, ShowSnap = true, IsActive = active };
+            foreach (var part in parts) bar.Tools.Add(part);
+            return bar;
+        }
+        string[] Names(VsTitleBar bar) => [.. All<ChromeKey>(bar).Where(stage.Seen).Select(AutomationProperties.GetName)];
+        void Fits(VsTitleBar bar, string where)
+        {
+            var last = 0.0;
+            foreach (var part in All<ChromeKey>(bar).Where(stage.Seen).Select(k => (Name: AutomationProperties.GetName(k), At: At(k, bar))).OrderBy(p => p.At.X))
+            {
+                Expect(part.At.X >= last - .6 && part.At.Right <= bar.ActualWidth + .6, $"{where}: {part.Name} lies at {part.At.X:0} to {part.At.Right:0}, over what ends at {last:0} in {bar.ActualWidth:0}");
+                last = part.At.Right;
+            }
+        }
+
+        foreach (var look in Enum.GetValues<WindowLook>().Where(l => l != WindowLook.System))
+        {
+            var held = Every();
+            VsTitleBar plain = Bar(look, 600, []), wide = Bar(look, 1500, Every()), narrow = Bar(look, 420, held), away = Bar(look, 700, Every(), false);
+            var tabs = new ChromeTabs { ShowAdd = true, Children = { new ChromeKey { Text = "Chest" }, new ChromeKey { Text = "Strongbox" } }, SelectedIndex = 1 };
+            var named = Bar(look, 900, [new AppMenu(), tabs, new LockSwitch { IsEditing = true }]);
+            var sheet = new StackPanel { Width = 1500, RenderTransform = new ScaleTransform { ScaleX = .62, ScaleY = .62 }, Children = { plain, wide, narrow, away, named } };
+            await stage.Open(new Canvas { Children = { sheet } }, 960, 360);
+            await stage.Settle();
+            foreach (var (bar, where) in new[] { (plain, "alone"), (wide, "wide"), (narrow, "narrow"), (away, "not in use"), (named, "with tabs") }) Fits(bar, $"the {look} bar {where}");
+            foreach (var name in new[] { "Akira menu", "Back", "Forward", "Sensors", "Fans", "Read-only", "Alerts, 3 new", "Account", "Snap layouts", "Keep on top", "Full screen", "Close" })
+                Expect(Names(wide).Contains(name), $"the {look} bar has no {name}: {string.Join(", ", Names(wide))}");
+            Expect(!Names(wide).Contains("More") && Names(narrow).Contains("More") && Names(narrow).Contains("Close"), $"the {look} bar: More stands in the wrong bar, or the narrow one can't be closed: {string.Join(", ", Names(narrow))}");
+            Expect(TextsOf(wide).Contains("Help"), $"the {look} bar does not show a button of the app");
+            Expect(Names(named) is var order && Array.IndexOf(order, "New") >= 0, $"the {look} bar has no key for a new tab");
+
+            // The keys do what they say.
+            await stage.Shoot($"TitleBar-{look}");
+            var lockKey = All<LockSwitch>(wide).Single();
+            await Press(lockKey);
+            Expect(lockKey.IsEditing && Names(wide).Contains("Editing"), $"the {look} bar: the read-only switch does not switch");
+            VsWindowRequest? asked = null;
+            wide.ActionRequested += (_, request) => asked = request;
+            await Press(All<ChromeKey>(wide).Single(k => AutomationProperties.GetName(k) == "Keep on top"));
+            Expect(asked?.Action == VsWindowAction.Pin, $"the {look} bar asks for {asked?.Action} instead of the pin");
+            await Press(All<ChromeKey>(tabs).Single(k => AutomationProperties.GetName(k) == "Chest"));
+            Same(0, tabs.SelectedIndex, $"the {look} bar: the chosen tab");
+            // Wide again: everything comes back.
+            narrow.Width = 1500;
+            await stage.Settle();
+            Expect(!Names(narrow).Contains("More") && Names(narrow).Contains("Account"), $"the {look} bar does not take its parts back: {string.Join(", ", Names(narrow))}");
+            // And the chrome can change while it shows.
+            narrow.Look = look == WindowLook.Plate ? WindowLook.Perch : WindowLook.Plate;
+            await stage.Settle();
+            Expect(Names(narrow).Contains("Account"), $"the {look} bar loses its parts in another chrome");
+            Fits(narrow, $"the {look} bar in another chrome");
+        }
     }
 
     async Task Tools()

@@ -29,19 +29,23 @@ public enum StatusKind
     Info,
 }
 
-/// <summary>How a title bar looks.</summary>
+/// <summary>The chrome of a window.</summary>
 public enum WindowLook
 {
-    /// <summary>Like the computer the app runs on.</summary>
+    /// <summary>The one for the computer the app runs on: Plate, Shoji or Perch.</summary>
     System,
-    /// <summary>Like Windows.</summary>
-    Windows,
-    /// <summary>Like macOS.</summary>
-    Mac,
-    /// <summary>Like GNOME.</summary>
-    Gnome,
-    /// <summary>The ink bar of the Vaporsoft apps.</summary>
+    /// <summary>For Windows: cells split by hairlines, and a carmine frame.</summary>
+    Plate,
+    /// <summary>For macOS: the sidebar runs up through the bar and holds three square lights.</summary>
+    Shoji,
+    /// <summary>For Linux: one tall bar with the pages in the middle.</summary>
+    Perch,
+    /// <summary>Our own: a dark spine down the left with the name and the pages.</summary>
+    Selvedge,
+    /// <summary>Our own: an ink bar in both themes.</summary>
     Studio,
+    /// <summary>For a small palette: a low bar that rolls up.</summary>
+    Tool,
 }
 
 /// <summary>The theme of an app.</summary>
@@ -138,6 +142,524 @@ public enum Platform
     Mac,
     /// <summary>Linux.</summary>
     Linux,
+}
+
+/// <summary>The title bar of a window, in one of six chromes.</summary>
+/// <remarks><para>Use: In a window that is not an AppWindow.</para><para>Not: In an AppWindow, which has one and the same properties.</para></remarks>
+/// <example><code>
+/// &lt;vs:VsTitleBar Look="Plate" Title="Sample" Mark="彰" ShowPin="True"&gt;
+///   &lt;vs:VsTitleBar.Tools&gt;
+///     &lt;vs:LockSwitch/&gt;
+///     &lt;vs:AlertKey Count="3"/&gt;
+///   &lt;/vs:VsTitleBar.Tools&gt;
+/// &lt;/vs:VsTitleBar&gt;
+/// </code></example>
+public partial class VsTitleBar : Panel
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public VsTitleBar()
+    {
+        Made();
+    }
+
+    partial void Made();
+    partial void Changed(DependencyPropertyChangedEventArgs e);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((VsTitleBar)o).Changed(e);
+
+    /// <summary>Defines the <see cref="Look"/> property.</summary>
+    public static readonly DependencyProperty LookProperty = DependencyProperty.Register(
+        nameof(Look), typeof(WindowLook), typeof(VsTitleBar), new PropertyMetadata(WindowLook.System, OnChanged));
+    /// <summary>The chrome.</summary>
+    public WindowLook Look { get => (WindowLook)GetValue(LookProperty); set => SetValue(LookProperty, value); }
+
+    /// <summary>Defines the <see cref="Title"/> property.</summary>
+    public static readonly DependencyProperty TitleProperty = DependencyProperty.Register(
+        nameof(Title), typeof(string), typeof(VsTitleBar), new PropertyMetadata(null, OnChanged));
+    /// <summary>The name of the app or of the document.</summary>
+    public string? Title { get => (string?)GetValue(TitleProperty); set => SetValue(TitleProperty, value); }
+
+    /// <summary>Defines the <see cref="Subtitle"/> property.</summary>
+    public static readonly DependencyProperty SubtitleProperty = DependencyProperty.Register(
+        nameof(Subtitle), typeof(string), typeof(VsTitleBar), new PropertyMetadata(null, OnChanged));
+    /// <summary>Small text after the title. A PathBar takes its place.</summary>
+    public string? Subtitle { get => (string?)GetValue(SubtitleProperty); set => SetValue(SubtitleProperty, value); }
+
+    /// <summary>Defines the <see cref="Mark"/> property.</summary>
+    public static readonly DependencyProperty MarkProperty = DependencyProperty.Register(
+        nameof(Mark), typeof(string), typeof(VsTitleBar), new PropertyMetadata("仮", OnChanged));
+    /// <summary>The kanji on the seal. Empty hides the seal.</summary>
+    public string? Mark { get => (string?)GetValue(MarkProperty); set => SetValue(MarkProperty, value); }
+
+    /// <summary>Defines the <see cref="Menu"/> property.</summary>
+    public static readonly DependencyProperty MenuProperty = DependencyProperty.Register(
+        nameof(Menu), typeof(object), typeof(VsTitleBar), new PropertyMetadata(null, OnChanged));
+    /// <summary>A menu bar.</summary>
+    public object? Menu { get => (object?)GetValue(MenuProperty); set => SetValue(MenuProperty, value); }
+
+    /// <summary>Defines the <see cref="Center"/> property.</summary>
+    public static readonly DependencyProperty CenterProperty = DependencyProperty.Register(
+        nameof(Center), typeof(object), typeof(VsTitleBar), new PropertyMetadata(null, OnChanged));
+    /// <summary>A field of your own in the middle of the free space.</summary>
+    public object? Center { get => (object?)GetValue(CenterProperty); set => SetValue(CenterProperty, value); }
+
+    /// <summary>The parts of the bar, and controls of your own before the window keys.</summary>
+    public ControlList Tools => field ??= [];
+
+    /// <summary>Defines the <see cref="ShowMinimise"/> property.</summary>
+    public static readonly DependencyProperty ShowMinimiseProperty = DependencyProperty.Register(
+        nameof(ShowMinimise), typeof(bool), typeof(VsTitleBar), new PropertyMetadata(true, OnChanged));
+    /// <summary>Shows the minimise key.</summary>
+    public bool ShowMinimise { get => (bool)GetValue(ShowMinimiseProperty); set => SetValue(ShowMinimiseProperty, value); }
+
+    /// <summary>Defines the <see cref="ShowMaximise"/> property.</summary>
+    public static readonly DependencyProperty ShowMaximiseProperty = DependencyProperty.Register(
+        nameof(ShowMaximise), typeof(bool), typeof(VsTitleBar), new PropertyMetadata(true, OnChanged));
+    /// <summary>Shows the maximise key.</summary>
+    public bool ShowMaximise { get => (bool)GetValue(ShowMaximiseProperty); set => SetValue(ShowMaximiseProperty, value); }
+
+    /// <summary>Defines the <see cref="ShowClose"/> property.</summary>
+    public static readonly DependencyProperty ShowCloseProperty = DependencyProperty.Register(
+        nameof(ShowClose), typeof(bool), typeof(VsTitleBar), new PropertyMetadata(true, OnChanged));
+    /// <summary>Shows the close key.</summary>
+    public bool ShowClose { get => (bool)GetValue(ShowCloseProperty); set => SetValue(ShowCloseProperty, value); }
+
+    /// <summary>Defines the <see cref="ShowPin"/> property.</summary>
+    public static readonly DependencyProperty ShowPinProperty = DependencyProperty.Register(
+        nameof(ShowPin), typeof(bool), typeof(VsTitleBar), new PropertyMetadata(false, OnChanged));
+    /// <summary>Shows the key that keeps the window on top.</summary>
+    public bool ShowPin { get => (bool)GetValue(ShowPinProperty); set => SetValue(ShowPinProperty, value); }
+
+    /// <summary>Defines the <see cref="ShowFullScreen"/> property.</summary>
+    public static readonly DependencyProperty ShowFullScreenProperty = DependencyProperty.Register(
+        nameof(ShowFullScreen), typeof(bool), typeof(VsTitleBar), new PropertyMetadata(false, OnChanged));
+    /// <summary>Shows the key for full screen.</summary>
+    public bool ShowFullScreen { get => (bool)GetValue(ShowFullScreenProperty); set => SetValue(ShowFullScreenProperty, value); }
+
+    /// <summary>Defines the <see cref="ShowCollapse"/> property.</summary>
+    public static readonly DependencyProperty ShowCollapseProperty = DependencyProperty.Register(
+        nameof(ShowCollapse), typeof(bool), typeof(VsTitleBar), new PropertyMetadata(false, OnChanged));
+    /// <summary>Shows the key that rolls the window up. The Tool chrome always has it.</summary>
+    public bool ShowCollapse { get => (bool)GetValue(ShowCollapseProperty); set => SetValue(ShowCollapseProperty, value); }
+
+    /// <summary>Defines the <see cref="ShowSnap"/> property.</summary>
+    public static readonly DependencyProperty ShowSnapProperty = DependencyProperty.Register(
+        nameof(ShowSnap), typeof(bool), typeof(VsTitleBar), new PropertyMetadata(false, OnChanged));
+    /// <summary>Shows the key with places on the screen for the window.</summary>
+    public bool ShowSnap { get => (bool)GetValue(ShowSnapProperty); set => SetValue(ShowSnapProperty, value); }
+
+    /// <summary>Defines the <see cref="ShowPanelKey"/> property.</summary>
+    public static readonly DependencyProperty ShowPanelKeyProperty = DependencyProperty.Register(
+        nameof(ShowPanelKey), typeof(bool), typeof(VsTitleBar), new PropertyMetadata(false, OnChanged));
+    /// <summary>Shows the key that folds the sidebar away.</summary>
+    public bool ShowPanelKey { get => (bool)GetValue(ShowPanelKeyProperty); set => SetValue(ShowPanelKeyProperty, value); }
+
+    /// <summary>Defines the <see cref="IsActive"/> property.</summary>
+    public static readonly DependencyProperty IsActiveProperty = DependencyProperty.Register(
+        nameof(IsActive), typeof(bool), typeof(VsTitleBar), new PropertyMetadata(true, OnChanged));
+    /// <summary>Whether the window is in use.</summary>
+    public bool IsActive { get => (bool)GetValue(IsActiveProperty); set => SetValue(IsActiveProperty, value); }
+
+    /// <summary>Defines the <see cref="IsMaximised"/> property.</summary>
+    public static readonly DependencyProperty IsMaximisedProperty = DependencyProperty.Register(
+        nameof(IsMaximised), typeof(bool), typeof(VsTitleBar), new PropertyMetadata(false, OnChanged));
+    /// <summary>Whether the window is maximised.</summary>
+    public bool IsMaximised { get => (bool)GetValue(IsMaximisedProperty); set => SetValue(IsMaximisedProperty, value); }
+
+    /// <summary>Defines the <see cref="IsFullScreen"/> property.</summary>
+    public static readonly DependencyProperty IsFullScreenProperty = DependencyProperty.Register(
+        nameof(IsFullScreen), typeof(bool), typeof(VsTitleBar), new PropertyMetadata(false, OnChanged));
+    /// <summary>Whether the window fills the screen.</summary>
+    public bool IsFullScreen { get => (bool)GetValue(IsFullScreenProperty); set => SetValue(IsFullScreenProperty, value); }
+
+    /// <summary>Defines the <see cref="IsPinned"/> property.</summary>
+    public static readonly DependencyProperty IsPinnedProperty = DependencyProperty.Register(
+        nameof(IsPinned), typeof(bool), typeof(VsTitleBar), new PropertyMetadata(false, OnChanged));
+    /// <summary>Whether the window stays on top.</summary>
+    public bool IsPinned { get => (bool)GetValue(IsPinnedProperty); set => SetValue(IsPinnedProperty, value); }
+
+    /// <summary>Defines the <see cref="IsCollapsed"/> property.</summary>
+    public static readonly DependencyProperty IsCollapsedProperty = DependencyProperty.Register(
+        nameof(IsCollapsed), typeof(bool), typeof(VsTitleBar), new PropertyMetadata(false, OnChanged));
+    /// <summary>Whether the window is rolled up to this bar.</summary>
+    public bool IsCollapsed { get => (bool)GetValue(IsCollapsedProperty); set => SetValue(IsCollapsedProperty, value); }
+
+    /// <summary>Defines the <see cref="SidebarWidth"/> property.</summary>
+    public static readonly DependencyProperty SidebarWidthProperty = DependencyProperty.Register(
+        nameof(SidebarWidth), typeof(double), typeof(VsTitleBar), new PropertyMetadata(0.0, OnChanged));
+    /// <summary>The width of the sidebar below, or 0 for none. The Shoji chrome runs it up through the bar.</summary>
+    public double SidebarWidth { get => (double)GetValue(SidebarWidthProperty); set => SetValue(SidebarWidthProperty, value); }
+
+    /// <summary>Defines the <see cref="IsSidebarOpen"/> property.</summary>
+    public static readonly DependencyProperty IsSidebarOpenProperty = DependencyProperty.Register(
+        nameof(IsSidebarOpen), typeof(bool), typeof(VsTitleBar), new PropertyMetadata(true, OnChanged));
+    /// <summary>Whether the sidebar shows.</summary>
+    public bool IsSidebarOpen { get => (bool)GetValue(IsSidebarOpenProperty); set => SetValue(IsSidebarOpenProperty, value); }
+}
+
+/// <summary>A key in the title bar, with an icon, a text or both.</summary>
+/// <remarks><para>Use: In AppWindow.Tools, for an action that every page has.</para><para>Not: On a page; use Button.</para></remarks>
+/// <example><code>
+/// &lt;vs:ChromeKey Icon="settings" Text="Settings"/&gt;
+/// </code></example>
+public partial class ChromeKey : Button
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public ChromeKey()
+    {
+        DefaultStyleKey = typeof(ChromeKey);
+        Made();
+    }
+
+    partial void Made();
+    partial void Changed(DependencyPropertyChangedEventArgs e);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((ChromeKey)o).Changed(e);
+
+    /// <summary>Defines the <see cref="Icon"/> property.</summary>
+    public static readonly DependencyProperty IconProperty = DependencyProperty.Register(
+        nameof(Icon), typeof(string), typeof(ChromeKey), new PropertyMetadata(null, OnChanged));
+    /// <summary>The name of an icon.</summary>
+    public string? Icon { get => (string?)GetValue(IconProperty); set => SetValue(IconProperty, value); }
+
+    /// <summary>Defines the <see cref="Text"/> property.</summary>
+    public static readonly DependencyProperty TextProperty = DependencyProperty.Register(
+        nameof(Text), typeof(string), typeof(ChromeKey), new PropertyMetadata(null, OnChanged));
+    /// <summary>The text. A key with only an icon is square; give it a tooltip.</summary>
+    public string? Text { get => (string?)GetValue(TextProperty); set => SetValue(TextProperty, value); }
+
+    /// <summary>Defines the <see cref="Hint"/> property.</summary>
+    public static readonly DependencyProperty HintProperty = DependencyProperty.Register(
+        nameof(Hint), typeof(string), typeof(ChromeKey), new PropertyMetadata(null, OnChanged));
+    /// <summary>The shortcut, such as Ctrl K.</summary>
+    public string? Hint { get => (string?)GetValue(HintProperty); set => SetValue(HintProperty, value); }
+
+    /// <summary>Defines the <see cref="Count"/> property.</summary>
+    public static readonly DependencyProperty CountProperty = DependencyProperty.Register(
+        nameof(Count), typeof(int), typeof(ChromeKey), new PropertyMetadata(0, OnChanged));
+    /// <summary>A number: beside a text, in the corner of a square key. 0 shows none.</summary>
+    public int Count { get => (int)GetValue(CountProperty); set => SetValue(CountProperty, value); }
+
+    /// <summary>Defines the <see cref="IsOn"/> property.</summary>
+    public static readonly DependencyProperty IsOnProperty = DependencyProperty.Register(
+        nameof(IsOn), typeof(bool), typeof(ChromeKey), new PropertyMetadata(false, OnChanged));
+    /// <summary>Whether what it switches is on.</summary>
+    public bool IsOn { get => (bool)GetValue(IsOnProperty); set => SetValue(IsOnProperty, value); }
+
+    /// <summary>Defines the <see cref="Menu"/> property.</summary>
+    public static readonly DependencyProperty MenuProperty = DependencyProperty.Register(
+        nameof(Menu), typeof(FlyoutBase), typeof(ChromeKey), new PropertyMetadata(null, OnChanged));
+    /// <summary>A menu that it opens.</summary>
+    public FlyoutBase? Menu { get => (FlyoutBase?)GetValue(MenuProperty); set => SetValue(MenuProperty, value); }
+}
+
+/// <summary>The mark and name of the app as one key, with an arrow because it opens a menu.</summary>
+/// <remarks><para>Use: In AppWindow.Tools, for what belongs to the whole app: settings, updates, about. It takes the place of the seal and the title.</para><para>Not: For a menu bar with File and Edit; use AppWindow.Menu.</para></remarks>
+/// <example><code>
+/// &lt;vs:AppMenu&gt;&lt;vs:AppMenu.Menu&gt;&lt;MenuFlyout&gt;&lt;MenuItem Header="Settings"/&gt;&lt;MenuItem Header="About Sample"/&gt;&lt;/MenuFlyout&gt;&lt;/vs:AppMenu.Menu&gt;&lt;/vs:AppMenu&gt;
+/// </code></example>
+public partial class AppMenu : ChromeKey
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public AppMenu()
+    {
+        DefaultStyleKey = typeof(AppMenu);
+        Made();
+    }
+
+    partial void Made();
+    partial void Changed(DependencyPropertyChangedEventArgs e);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((AppMenu)o).Changed(e);
+
+    /// <summary>Defines the <see cref="Mark"/> property.</summary>
+    public static readonly DependencyProperty MarkProperty = DependencyProperty.Register(
+        nameof(Mark), typeof(string), typeof(AppMenu), new PropertyMetadata(null, OnChanged));
+    /// <summary>The kanji on the seal. The mark of the window when it is not set.</summary>
+    public string? Mark { get => (string?)GetValue(MarkProperty); set => SetValue(MarkProperty, value); }
+}
+
+/// <summary>A field in the title bar that opens the command palette or a search.</summary>
+/// <remarks><para>Use: In AppWindow.Tools, when an app has many commands. Handle Click or bind Command.</para><para>Not: To type in; use SearchField on the page.</para></remarks>
+/// <example><code>
+/// &lt;vs:CommandField Text="Search or run a command" Hint="Ctrl K"/&gt;
+/// </code></example>
+public partial class CommandField : ChromeKey
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public CommandField()
+    {
+        DefaultStyleKey = typeof(CommandField);
+        Made();
+    }
+
+    partial void Made();
+    partial void Changed(DependencyPropertyChangedEventArgs e);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((CommandField)o).Changed(e);
+
+}
+
+/// <summary>Shows whether the document can be edited, and is the switch for it.</summary>
+/// <remarks><para>Use: In AppWindow.Tools, for a document that opens read-only.</para><para>Not: For a setting; use ToggleSwitch.</para></remarks>
+/// <example><code>
+/// &lt;vs:LockSwitch/&gt;
+/// </code></example>
+public partial class LockSwitch : ChromeKey
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public LockSwitch()
+    {
+        DefaultStyleKey = typeof(LockSwitch);
+        Made();
+    }
+
+    partial void Made();
+    partial void Changed(DependencyPropertyChangedEventArgs e);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((LockSwitch)o).Changed(e);
+
+    /// <summary>Defines the <see cref="IsEditing"/> property.</summary>
+    public static readonly DependencyProperty IsEditingProperty = DependencyProperty.Register(
+        nameof(IsEditing), typeof(bool), typeof(LockSwitch), new PropertyMetadata(false, OnChanged));
+    /// <summary>Whether the document can be edited.</summary>
+    public bool IsEditing { get => (bool)GetValue(IsEditingProperty); set => SetValue(IsEditingProperty, value); }
+}
+
+/// <summary>Counts the other windows of the app and brings one forward. It fills itself, and hides while there are none.</summary>
+/// <remarks><para>Use: In AppWindow.Tools, when an app can have more windows.</para><para>Not: For documents in one window; use ChromeTabs.</para></remarks>
+/// <example><code>
+/// &lt;vs:WindowList/&gt;
+/// </code></example>
+public partial class WindowList : ChromeKey
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public WindowList()
+    {
+        DefaultStyleKey = typeof(WindowList);
+        Made();
+    }
+
+    partial void Made();
+    partial void Changed(DependencyPropertyChangedEventArgs e);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((WindowList)o).Changed(e);
+
+}
+
+/// <summary>A bell with the number of new messages in Count.</summary>
+/// <remarks><para>Use: In AppWindow.Tools, to open the notifications.</para><para>Not: For the messages themselves; use NotificationList.</para></remarks>
+/// <example><code>
+/// &lt;vs:AlertKey Count="3"/&gt;
+/// </code></example>
+public partial class AlertKey : ChromeKey
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public AlertKey()
+    {
+        DefaultStyleKey = typeof(AlertKey);
+        Made();
+    }
+
+    partial void Made();
+    partial void Changed(DependencyPropertyChangedEventArgs e);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((AlertKey)o).Changed(e);
+
+}
+
+/// <summary>Who is signed in, as a square tile with two letters.</summary>
+/// <remarks><para>Use: In AppWindow.Tools, with a Menu for the account.</para><para>Not: For a person in a list; use a Seal or a picture.</para></remarks>
+/// <example><code>
+/// &lt;vs:AccountKey Initials="CA"/&gt;
+/// </code></example>
+public partial class AccountKey : ChromeKey
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public AccountKey()
+    {
+        DefaultStyleKey = typeof(AccountKey);
+        Made();
+    }
+
+    partial void Made();
+    partial void Changed(DependencyPropertyChangedEventArgs e);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((AccountKey)o).Changed(e);
+
+    /// <summary>Defines the <see cref="Initials"/> property.</summary>
+    public static readonly DependencyProperty InitialsProperty = DependencyProperty.Register(
+        nameof(Initials), typeof(string), typeof(AccountKey), new PropertyMetadata(null, OnChanged));
+    /// <summary>One or two letters.</summary>
+    public string? Initials { get => (string?)GetValue(InitialsProperty); set => SetValue(InitialsProperty, value); }
+}
+
+/// <summary>Work in the background as nine squares that fill one after the other.</summary>
+/// <remarks><para>Use: In AppWindow.Tools, for work that goes on while you change pages.</para><para>Not: On a page; use Meter with the look Loom.</para></remarks>
+/// <example><code>
+/// &lt;vs:LoomProgress Value="62"/&gt;
+/// </code></example>
+public partial class LoomProgress : Panel
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public LoomProgress()
+    {
+        Made();
+    }
+
+    partial void Made();
+    partial void Changed(DependencyPropertyChangedEventArgs e);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((LoomProgress)o).Changed(e);
+
+    /// <summary>Defines the <see cref="Value"/> property.</summary>
+    public static readonly DependencyProperty ValueProperty = DependencyProperty.Register(
+        nameof(Value), typeof(double), typeof(LoomProgress), new PropertyMetadata(0.0, OnChanged));
+    /// <summary>How much is done, from 0 to 100.</summary>
+    public double Value { get => (double)GetValue(ValueProperty); set => SetValue(ValueProperty, value); }
+
+    /// <summary>Defines the <see cref="Text"/> property.</summary>
+    public static readonly DependencyProperty TextProperty = DependencyProperty.Register(
+        nameof(Text), typeof(string), typeof(LoomProgress), new PropertyMetadata(null, OnChanged));
+    /// <summary>The text beside it. Without one it is the percentage.</summary>
+    public string? Text { get => (string?)GetValue(TextProperty); set => SetValue(TextProperty, value); }
+}
+
+/// <summary>A document number between two corner marks.</summary>
+/// <remarks><para>Use: In AppWindow.Tools, when documents have a number.</para><para>Not: For the version of the app; use the status bar.</para></remarks>
+/// <example><code>
+/// &lt;vs:PlateId Text="VS-AK-01"/&gt;
+/// </code></example>
+public partial class PlateId : Panel
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public PlateId()
+    {
+        Made();
+    }
+
+    partial void Made();
+    partial void Changed(DependencyPropertyChangedEventArgs e);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((PlateId)o).Changed(e);
+
+    /// <summary>Defines the <see cref="Text"/> property.</summary>
+    public static readonly DependencyProperty TextProperty = DependencyProperty.Register(
+        nameof(Text), typeof(string), typeof(PlateId), new PropertyMetadata(null, OnChanged));
+    /// <summary>The number, such as VS-AK-01.</summary>
+    public string? Text { get => (string?)GetValue(TextProperty); set => SetValue(TextProperty, value); }
+}
+
+/// <summary>Back and forward through where you have been.</summary>
+/// <remarks><para>Use: In AppWindow.Tools, when pages open from each other.</para><para>Not: For undo and redo; use a Toolbar.</para></remarks>
+/// <example><code>
+/// &lt;vs:HistoryKeys CanGoBack="True"/&gt;
+/// </code></example>
+public partial class HistoryKeys : Panel
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public HistoryKeys()
+    {
+        Made();
+    }
+
+    partial void Made();
+    partial void Changed(DependencyPropertyChangedEventArgs e);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((HistoryKeys)o).Changed(e);
+
+    /// <summary>Defines the <see cref="CanGoBack"/> property.</summary>
+    public static readonly DependencyProperty CanGoBackProperty = DependencyProperty.Register(
+        nameof(CanGoBack), typeof(bool), typeof(HistoryKeys), new PropertyMetadata(false, OnChanged));
+    /// <summary>Whether there is a page to go back to.</summary>
+    public bool CanGoBack { get => (bool)GetValue(CanGoBackProperty); set => SetValue(CanGoBackProperty, value); }
+
+    /// <summary>Defines the <see cref="CanGoForward"/> property.</summary>
+    public static readonly DependencyProperty CanGoForwardProperty = DependencyProperty.Register(
+        nameof(CanGoForward), typeof(bool), typeof(HistoryKeys), new PropertyMetadata(false, OnChanged));
+    /// <summary>Whether there is a page to go forward to.</summary>
+    public bool CanGoForward { get => (bool)GetValue(CanGoForwardProperty); set => SetValue(CanGoForwardProperty, value); }
+}
+
+/// <summary>Keys that belong together. PathBar, ViewSwitcher and ChromeTabs are made of it.</summary>
+/// <remarks><para>Use: Through one of those.</para><para>Not: By itself.</para><para>Content: ChromeKeys, or set ItemsSource.</para></remarks>
+/// <example><code>
+/// &lt;vs:ChromeGroup&gt;&lt;vs:ChromeKey Text="One"/&gt;&lt;vs:ChromeKey Text="Two"/&gt;&lt;/vs:ChromeGroup&gt;
+/// </code></example>
+public partial class ChromeGroup : Panel
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public ChromeGroup()
+    {
+        Made();
+    }
+
+    partial void Made();
+    partial void Changed(DependencyPropertyChangedEventArgs e);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((ChromeGroup)o).Changed(e);
+
+    /// <summary>Defines the <see cref="ItemsSource"/> property.</summary>
+    public static readonly DependencyProperty ItemsSourceProperty = DependencyProperty.Register(
+        nameof(ItemsSource), typeof(IEnumerable), typeof(ChromeGroup), new PropertyMetadata(null, OnChanged));
+    /// <summary>What the keys are for. The text of a key is the text of its item.</summary>
+    public IEnumerable? ItemsSource { get => (IEnumerable?)GetValue(ItemsSourceProperty); set => SetValue(ItemsSourceProperty, value); }
+
+    /// <summary>Defines the <see cref="SelectedIndex"/> property.</summary>
+    public static readonly DependencyProperty SelectedIndexProperty = DependencyProperty.Register(
+        nameof(SelectedIndex), typeof(int), typeof(ChromeGroup), new PropertyMetadata(0, OnChanged));
+    /// <summary>The number of the selected key, from 0.</summary>
+    public int SelectedIndex { get => (int)GetValue(SelectedIndexProperty); set => SetValue(SelectedIndexProperty, value); }
+}
+
+/// <summary>Where you are, as steps that you can press. The last one is the page you are on.</summary>
+/// <remarks><para>Use: In AppWindow.Tools, when pages or folders lie inside each other.</para><para>Not: For the main pages; use Sidebar or ViewSwitcher.</para><para>Content: ChromeKeys with a Text, or set ItemsSource.</para></remarks>
+/// <example><code>
+/// &lt;vs:PathBar&gt;&lt;vs:ChromeKey Text="Studio"/&gt;&lt;vs:ChromeKey Text="Exports"/&gt;&lt;/vs:PathBar&gt;
+/// </code></example>
+public partial class PathBar : ChromeGroup
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public PathBar()
+    {
+        Made();
+    }
+
+    partial void Made();
+    partial void Changed(DependencyPropertyChangedEventArgs e);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((PathBar)o).Changed(e);
+
+}
+
+/// <summary>The two to five main pages of an app, in the title bar.</summary>
+/// <remarks><para>Use: In AppWindow.Tools of an app without a sidebar.</para><para>Not: For more than five pages; use Sidebar.</para><para>Content: ChromeKeys with an Icon and a Text. The texts hide when the window gets narrow.</para></remarks>
+/// <example><code>
+/// &lt;vs:ViewSwitcher SelectedIndex="0"&gt;&lt;vs:ChromeKey Icon="grid" Text="Library"/&gt;&lt;vs:ChromeKey Icon="layers" Text="Recipes"/&gt;&lt;/vs:ViewSwitcher&gt;
+/// </code></example>
+public partial class ViewSwitcher : ChromeGroup
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public ViewSwitcher()
+    {
+        Made();
+    }
+
+    partial void Made();
+    partial void Changed(DependencyPropertyChangedEventArgs e);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((ViewSwitcher)o).Changed(e);
+
+}
+
+/// <summary>Open documents in the title bar, with a key for a new one.</summary>
+/// <remarks><para>Use: In AppWindow.Tools, when one window holds several documents.</para><para>Not: For views of one thing on a page; use TabControl.</para><para>Content: ChromeKeys with a Text, or set ItemsSource.</para></remarks>
+/// <example><code>
+/// &lt;vs:ChromeTabs ShowAdd="True"&gt;&lt;vs:ChromeKey Text="Chest"/&gt;&lt;vs:ChromeKey Text="Lantern"/&gt;&lt;/vs:ChromeTabs&gt;
+/// </code></example>
+public partial class ChromeTabs : ChromeGroup
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public ChromeTabs()
+    {
+        Made();
+    }
+
+    partial void Made();
+    partial void Changed(DependencyPropertyChangedEventArgs e);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((ChromeTabs)o).Changed(e);
+
+    /// <summary>Defines the <see cref="ShowAdd"/> property.</summary>
+    public static readonly DependencyProperty ShowAddProperty = DependencyProperty.Register(
+        nameof(ShowAdd), typeof(bool), typeof(ChromeTabs), new PropertyMetadata(false, OnChanged));
+    /// <summary>Shows the key for a new document.</summary>
+    public bool ShowAdd { get => (bool)GetValue(ShowAddProperty); set => SetValue(ShowAddProperty, value); }
 }
 
 /// <summary>A page of an app: its head, then its sections below each other, with the right spaces.</summary>

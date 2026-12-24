@@ -29,19 +29,23 @@ public enum StatusKind
     Info,
 }
 
-/// <summary>How a title bar looks.</summary>
+/// <summary>The chrome of a window.</summary>
 public enum WindowLook
 {
-    /// <summary>Like the computer the app runs on.</summary>
+    /// <summary>The one for the computer the app runs on: Plate, Shoji or Perch.</summary>
     System,
-    /// <summary>Like Windows.</summary>
-    Windows,
-    /// <summary>Like macOS.</summary>
-    Mac,
-    /// <summary>Like GNOME.</summary>
-    Gnome,
-    /// <summary>The ink bar of the Vaporsoft apps.</summary>
+    /// <summary>For Windows: cells split by hairlines, and a carmine frame.</summary>
+    Plate,
+    /// <summary>For macOS: the sidebar runs up through the bar and holds three square lights.</summary>
+    Shoji,
+    /// <summary>For Linux: one tall bar with the pages in the middle.</summary>
+    Perch,
+    /// <summary>Our own: a dark spine down the left with the name and the pages.</summary>
+    Selvedge,
+    /// <summary>Our own: an ink bar in both themes.</summary>
     Studio,
+    /// <summary>For a small palette: a low bar that rolls up.</summary>
+    Tool,
 }
 
 /// <summary>The theme of an app.</summary>
@@ -144,7 +148,12 @@ public enum Platform
 /// <remarks><para>Use: As the main window of every app. It draws the title bar and shows toasts.</para><para>Not: For a dialog; use Dialog.</para><para>Content: The page: an AppPage, or a ContentControl bound to the current one.</para></remarks>
 /// <example><code>
 /// &lt;vs:AppWindow xmlns="https://github.com/avaloniaui" xmlns:vs="urn:vaporsoft"
-///               Title="Sample" Mark="彰" Look="Studio" Width="1200" Height="800"&gt;
+///               Title="Sample" Mark="彰" ShowPanelKey="True" Width="1200" Height="800"&gt;
+///   &lt;vs:AppWindow.Tools&gt;
+///     &lt;vs:HistoryKeys CanGoBack="True"/&gt;
+///     &lt;vs:CommandField Text="Search or run a command"/&gt;
+///     &lt;vs:AlertKey Count="3"/&gt;
+///   &lt;/vs:AppWindow.Tools&gt;
 ///   &lt;vs:AppWindow.Sidebar&gt;
 ///     &lt;vs:Sidebar SelectedIndex="0"&gt;
 ///       &lt;vs:SidebarItem Icon="home" Title="Overview"/&gt;
@@ -171,23 +180,48 @@ public partial class AppWindow : Window
 
     /// <summary>Defines the <see cref="Look"/> property.</summary>
     public static readonly StyledProperty<WindowLook> LookProperty = AvaloniaProperty.Register<AppWindow, WindowLook>(nameof(Look));
-    /// <summary>How the title bar looks. System follows the computer; Studio is the ink bar of the Vaporsoft apps.</summary>
+    /// <summary>The chrome of the window. System follows the computer: Plate on Windows, Shoji on macOS and Perch on Linux.</summary>
     public WindowLook Look { get => GetValue(LookProperty); set => SetValue(LookProperty, value); }
 
     /// <summary>Defines the <see cref="Menu"/> property.</summary>
     public static readonly StyledProperty<object?> MenuProperty = AvaloniaProperty.Register<AppWindow, object?>(nameof(Menu));
-    /// <summary>What stands after the title, such as a Menu.</summary>
+    /// <summary>A menu bar in the title bar.</summary>
     public object? Menu { get => GetValue(MenuProperty); set => SetValue(MenuProperty, value); }
-
-    /// <summary>Defines the <see cref="Tabs"/> property.</summary>
-    public static readonly StyledProperty<object?> TabsProperty = AvaloniaProperty.Register<AppWindow, object?>(nameof(Tabs));
-    /// <summary>Tabs in the title bar: a TabStrip.</summary>
-    public object? Tabs { get => GetValue(TabsProperty); set => SetValue(TabsProperty, value); }
 
     /// <summary>Defines the <see cref="Tools"/> property.</summary>
     public static readonly DirectProperty<AppWindow, Controls> ToolsProperty = AvaloniaProperty.RegisterDirect<AppWindow, Controls>(nameof(Tools), o => o.Tools);
-    /// <summary>Buttons before the window keys.</summary>
+    /// <summary>What stands in the title bar. A part, such as AppMenu, PathBar or AlertKey, goes to its own place in every chrome. Other controls stand before the window keys.</summary>
     public Controls Tools { get; } = [];
+
+    /// <summary>Defines the <see cref="ShowPin"/> property.</summary>
+    public static readonly StyledProperty<bool> ShowPinProperty = AvaloniaProperty.Register<AppWindow, bool>(nameof(ShowPin));
+    /// <summary>Shows the key that keeps the window on top.</summary>
+    public bool ShowPin { get => GetValue(ShowPinProperty); set => SetValue(ShowPinProperty, value); }
+
+    /// <summary>Defines the <see cref="ShowFullScreen"/> property.</summary>
+    public static readonly StyledProperty<bool> ShowFullScreenProperty = AvaloniaProperty.Register<AppWindow, bool>(nameof(ShowFullScreen));
+    /// <summary>Shows the key for full screen. F11 does the same.</summary>
+    public bool ShowFullScreen { get => GetValue(ShowFullScreenProperty); set => SetValue(ShowFullScreenProperty, value); }
+
+    /// <summary>Defines the <see cref="ShowCollapse"/> property.</summary>
+    public static readonly StyledProperty<bool> ShowCollapseProperty = AvaloniaProperty.Register<AppWindow, bool>(nameof(ShowCollapse));
+    /// <summary>Shows the key that rolls the window up to its title bar.</summary>
+    public bool ShowCollapse { get => GetValue(ShowCollapseProperty); set => SetValue(ShowCollapseProperty, value); }
+
+    /// <summary>Defines the <see cref="ShowSnap"/> property.</summary>
+    public static readonly StyledProperty<bool> ShowSnapProperty = AvaloniaProperty.Register<AppWindow, bool>(nameof(ShowSnap));
+    /// <summary>Shows the key with places on the screen for the window.</summary>
+    public bool ShowSnap { get => GetValue(ShowSnapProperty); set => SetValue(ShowSnapProperty, value); }
+
+    /// <summary>Defines the <see cref="ShowPanelKey"/> property.</summary>
+    public static readonly StyledProperty<bool> ShowPanelKeyProperty = AvaloniaProperty.Register<AppWindow, bool>(nameof(ShowPanelKey));
+    /// <summary>Shows the key that folds the sidebar away.</summary>
+    public bool ShowPanelKey { get => GetValue(ShowPanelKeyProperty); set => SetValue(ShowPanelKeyProperty, value); }
+
+    /// <summary>Defines the <see cref="IsSidebarOpen"/> property.</summary>
+    public static readonly StyledProperty<bool> IsSidebarOpenProperty = AvaloniaProperty.Register<AppWindow, bool>(nameof(IsSidebarOpen), true, defaultBindingMode: BindingMode.TwoWay);
+    /// <summary>Whether the sidebar shows.</summary>
+    public bool IsSidebarOpen { get => GetValue(IsSidebarOpenProperty); set => SetValue(IsSidebarOpenProperty, value); }
 
     /// <summary>Defines the <see cref="Sidebar"/> property.</summary>
     public static readonly StyledProperty<object?> SidebarProperty = AvaloniaProperty.Register<AppWindow, object?>(nameof(Sidebar));
@@ -203,6 +237,376 @@ public partial class AppWindow : Window
     public static readonly StyledProperty<object?> StatusBarProperty = AvaloniaProperty.Register<AppWindow, object?>(nameof(StatusBar));
     /// <summary>What stands below the page, usually a StatusBar.</summary>
     public object? StatusBar { get => GetValue(StatusBarProperty); set => SetValue(StatusBarProperty, value); }
+}
+
+/// <summary>The title bar of a window, in one of six chromes.</summary>
+/// <remarks><para>Use: In a window that is not an AppWindow.</para><para>Not: In an AppWindow, which has one and the same properties.</para></remarks>
+/// <example><code>
+/// &lt;vs:VsTitleBar Look="Plate" Title="Sample" Mark="彰" ShowPin="True"&gt;
+///   &lt;vs:VsTitleBar.Tools&gt;
+///     &lt;vs:LockSwitch/&gt;
+///     &lt;vs:AlertKey Count="3"/&gt;
+///   &lt;/vs:VsTitleBar.Tools&gt;
+/// &lt;/vs:VsTitleBar&gt;
+/// </code></example>
+public partial class VsTitleBar : Panel
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(VsTitleBar);
+
+    /// <summary>Defines the <see cref="Look"/> property.</summary>
+    public static readonly StyledProperty<WindowLook> LookProperty = AvaloniaProperty.Register<VsTitleBar, WindowLook>(nameof(Look));
+    /// <summary>The chrome.</summary>
+    public WindowLook Look { get => GetValue(LookProperty); set => SetValue(LookProperty, value); }
+
+    /// <summary>Defines the <see cref="Title"/> property.</summary>
+    public static readonly StyledProperty<string?> TitleProperty = AvaloniaProperty.Register<VsTitleBar, string?>(nameof(Title));
+    /// <summary>The name of the app or of the document.</summary>
+    public string? Title { get => GetValue(TitleProperty); set => SetValue(TitleProperty, value); }
+
+    /// <summary>Defines the <see cref="Subtitle"/> property.</summary>
+    public static readonly StyledProperty<string?> SubtitleProperty = AvaloniaProperty.Register<VsTitleBar, string?>(nameof(Subtitle));
+    /// <summary>Small text after the title. A PathBar takes its place.</summary>
+    public string? Subtitle { get => GetValue(SubtitleProperty); set => SetValue(SubtitleProperty, value); }
+
+    /// <summary>Defines the <see cref="Mark"/> property.</summary>
+    public static readonly StyledProperty<string?> MarkProperty = AvaloniaProperty.Register<VsTitleBar, string?>(nameof(Mark), "仮");
+    /// <summary>The kanji on the seal. Empty hides the seal.</summary>
+    public string? Mark { get => GetValue(MarkProperty); set => SetValue(MarkProperty, value); }
+
+    /// <summary>Defines the <see cref="Menu"/> property.</summary>
+    public static readonly StyledProperty<object?> MenuProperty = AvaloniaProperty.Register<VsTitleBar, object?>(nameof(Menu));
+    /// <summary>A menu bar.</summary>
+    public object? Menu { get => GetValue(MenuProperty); set => SetValue(MenuProperty, value); }
+
+    /// <summary>Defines the <see cref="Center"/> property.</summary>
+    public static readonly StyledProperty<object?> CenterProperty = AvaloniaProperty.Register<VsTitleBar, object?>(nameof(Center));
+    /// <summary>A field of your own in the middle of the free space.</summary>
+    public object? Center { get => GetValue(CenterProperty); set => SetValue(CenterProperty, value); }
+
+    /// <summary>Defines the <see cref="Tools"/> property.</summary>
+    public static readonly DirectProperty<VsTitleBar, Controls> ToolsProperty = AvaloniaProperty.RegisterDirect<VsTitleBar, Controls>(nameof(Tools), o => o.Tools);
+    /// <summary>The parts of the bar, and controls of your own before the window keys.</summary>
+    public Controls Tools { get; } = [];
+
+    /// <summary>Defines the <see cref="ShowMinimise"/> property.</summary>
+    public static readonly StyledProperty<bool> ShowMinimiseProperty = AvaloniaProperty.Register<VsTitleBar, bool>(nameof(ShowMinimise), true);
+    /// <summary>Shows the minimise key.</summary>
+    public bool ShowMinimise { get => GetValue(ShowMinimiseProperty); set => SetValue(ShowMinimiseProperty, value); }
+
+    /// <summary>Defines the <see cref="ShowMaximise"/> property.</summary>
+    public static readonly StyledProperty<bool> ShowMaximiseProperty = AvaloniaProperty.Register<VsTitleBar, bool>(nameof(ShowMaximise), true);
+    /// <summary>Shows the maximise key.</summary>
+    public bool ShowMaximise { get => GetValue(ShowMaximiseProperty); set => SetValue(ShowMaximiseProperty, value); }
+
+    /// <summary>Defines the <see cref="ShowClose"/> property.</summary>
+    public static readonly StyledProperty<bool> ShowCloseProperty = AvaloniaProperty.Register<VsTitleBar, bool>(nameof(ShowClose), true);
+    /// <summary>Shows the close key.</summary>
+    public bool ShowClose { get => GetValue(ShowCloseProperty); set => SetValue(ShowCloseProperty, value); }
+
+    /// <summary>Defines the <see cref="ShowPin"/> property.</summary>
+    public static readonly StyledProperty<bool> ShowPinProperty = AvaloniaProperty.Register<VsTitleBar, bool>(nameof(ShowPin));
+    /// <summary>Shows the key that keeps the window on top.</summary>
+    public bool ShowPin { get => GetValue(ShowPinProperty); set => SetValue(ShowPinProperty, value); }
+
+    /// <summary>Defines the <see cref="ShowFullScreen"/> property.</summary>
+    public static readonly StyledProperty<bool> ShowFullScreenProperty = AvaloniaProperty.Register<VsTitleBar, bool>(nameof(ShowFullScreen));
+    /// <summary>Shows the key for full screen.</summary>
+    public bool ShowFullScreen { get => GetValue(ShowFullScreenProperty); set => SetValue(ShowFullScreenProperty, value); }
+
+    /// <summary>Defines the <see cref="ShowCollapse"/> property.</summary>
+    public static readonly StyledProperty<bool> ShowCollapseProperty = AvaloniaProperty.Register<VsTitleBar, bool>(nameof(ShowCollapse));
+    /// <summary>Shows the key that rolls the window up. The Tool chrome always has it.</summary>
+    public bool ShowCollapse { get => GetValue(ShowCollapseProperty); set => SetValue(ShowCollapseProperty, value); }
+
+    /// <summary>Defines the <see cref="ShowSnap"/> property.</summary>
+    public static readonly StyledProperty<bool> ShowSnapProperty = AvaloniaProperty.Register<VsTitleBar, bool>(nameof(ShowSnap));
+    /// <summary>Shows the key with places on the screen for the window.</summary>
+    public bool ShowSnap { get => GetValue(ShowSnapProperty); set => SetValue(ShowSnapProperty, value); }
+
+    /// <summary>Defines the <see cref="ShowPanelKey"/> property.</summary>
+    public static readonly StyledProperty<bool> ShowPanelKeyProperty = AvaloniaProperty.Register<VsTitleBar, bool>(nameof(ShowPanelKey));
+    /// <summary>Shows the key that folds the sidebar away.</summary>
+    public bool ShowPanelKey { get => GetValue(ShowPanelKeyProperty); set => SetValue(ShowPanelKeyProperty, value); }
+
+    /// <summary>Defines the <see cref="IsActive"/> property.</summary>
+    public static readonly StyledProperty<bool> IsActiveProperty = AvaloniaProperty.Register<VsTitleBar, bool>(nameof(IsActive), true);
+    /// <summary>Whether the window is in use.</summary>
+    public bool IsActive { get => GetValue(IsActiveProperty); set => SetValue(IsActiveProperty, value); }
+
+    /// <summary>Defines the <see cref="IsMaximised"/> property.</summary>
+    public static readonly StyledProperty<bool> IsMaximisedProperty = AvaloniaProperty.Register<VsTitleBar, bool>(nameof(IsMaximised));
+    /// <summary>Whether the window is maximised.</summary>
+    public bool IsMaximised { get => GetValue(IsMaximisedProperty); set => SetValue(IsMaximisedProperty, value); }
+
+    /// <summary>Defines the <see cref="IsFullScreen"/> property.</summary>
+    public static readonly StyledProperty<bool> IsFullScreenProperty = AvaloniaProperty.Register<VsTitleBar, bool>(nameof(IsFullScreen));
+    /// <summary>Whether the window fills the screen.</summary>
+    public bool IsFullScreen { get => GetValue(IsFullScreenProperty); set => SetValue(IsFullScreenProperty, value); }
+
+    /// <summary>Defines the <see cref="IsPinned"/> property.</summary>
+    public static readonly StyledProperty<bool> IsPinnedProperty = AvaloniaProperty.Register<VsTitleBar, bool>(nameof(IsPinned));
+    /// <summary>Whether the window stays on top.</summary>
+    public bool IsPinned { get => GetValue(IsPinnedProperty); set => SetValue(IsPinnedProperty, value); }
+
+    /// <summary>Defines the <see cref="IsCollapsed"/> property.</summary>
+    public static readonly StyledProperty<bool> IsCollapsedProperty = AvaloniaProperty.Register<VsTitleBar, bool>(nameof(IsCollapsed));
+    /// <summary>Whether the window is rolled up to this bar.</summary>
+    public bool IsCollapsed { get => GetValue(IsCollapsedProperty); set => SetValue(IsCollapsedProperty, value); }
+
+    /// <summary>Defines the <see cref="SidebarWidth"/> property.</summary>
+    public static readonly StyledProperty<double> SidebarWidthProperty = AvaloniaProperty.Register<VsTitleBar, double>(nameof(SidebarWidth));
+    /// <summary>The width of the sidebar below, or 0 for none. The Shoji chrome runs it up through the bar.</summary>
+    public double SidebarWidth { get => GetValue(SidebarWidthProperty); set => SetValue(SidebarWidthProperty, value); }
+
+    /// <summary>Defines the <see cref="IsSidebarOpen"/> property.</summary>
+    public static readonly StyledProperty<bool> IsSidebarOpenProperty = AvaloniaProperty.Register<VsTitleBar, bool>(nameof(IsSidebarOpen), true, defaultBindingMode: BindingMode.TwoWay);
+    /// <summary>Whether the sidebar shows.</summary>
+    public bool IsSidebarOpen { get => GetValue(IsSidebarOpenProperty); set => SetValue(IsSidebarOpenProperty, value); }
+}
+
+/// <summary>A key in the title bar, with an icon, a text or both.</summary>
+/// <remarks><para>Use: In AppWindow.Tools, for an action that every page has.</para><para>Not: On a page; use Button.</para></remarks>
+/// <example><code>
+/// &lt;vs:ChromeKey Icon="settings" Text="Settings"/&gt;
+/// </code></example>
+public partial class ChromeKey : Button
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(ChromeKey);
+
+    /// <summary>Defines the <see cref="Icon"/> property.</summary>
+    public static readonly StyledProperty<string?> IconProperty = AvaloniaProperty.Register<ChromeKey, string?>(nameof(Icon));
+    /// <summary>The name of an icon.</summary>
+    public string? Icon { get => GetValue(IconProperty); set => SetValue(IconProperty, value); }
+
+    /// <summary>Defines the <see cref="Text"/> property.</summary>
+    public static readonly StyledProperty<string?> TextProperty = AvaloniaProperty.Register<ChromeKey, string?>(nameof(Text));
+    /// <summary>The text. A key with only an icon is square; give it a tooltip.</summary>
+    public string? Text { get => GetValue(TextProperty); set => SetValue(TextProperty, value); }
+
+    /// <summary>Defines the <see cref="Hint"/> property.</summary>
+    public static readonly StyledProperty<string?> HintProperty = AvaloniaProperty.Register<ChromeKey, string?>(nameof(Hint));
+    /// <summary>The shortcut, such as Ctrl K.</summary>
+    public string? Hint { get => GetValue(HintProperty); set => SetValue(HintProperty, value); }
+
+    /// <summary>Defines the <see cref="Count"/> property.</summary>
+    public static readonly StyledProperty<int> CountProperty = AvaloniaProperty.Register<ChromeKey, int>(nameof(Count));
+    /// <summary>A number: beside a text, in the corner of a square key. 0 shows none.</summary>
+    public int Count { get => GetValue(CountProperty); set => SetValue(CountProperty, value); }
+
+    /// <summary>Defines the <see cref="IsOn"/> property.</summary>
+    public static readonly StyledProperty<bool> IsOnProperty = AvaloniaProperty.Register<ChromeKey, bool>(nameof(IsOn));
+    /// <summary>Whether what it switches is on.</summary>
+    public bool IsOn { get => GetValue(IsOnProperty); set => SetValue(IsOnProperty, value); }
+
+    /// <summary>Defines the <see cref="Menu"/> property.</summary>
+    public static readonly StyledProperty<FlyoutBase?> MenuProperty = AvaloniaProperty.Register<ChromeKey, FlyoutBase?>(nameof(Menu));
+    /// <summary>A menu that it opens.</summary>
+    public FlyoutBase? Menu { get => GetValue(MenuProperty); set => SetValue(MenuProperty, value); }
+}
+
+/// <summary>The mark and name of the app as one key, with an arrow because it opens a menu.</summary>
+/// <remarks><para>Use: In AppWindow.Tools, for what belongs to the whole app: settings, updates, about. It takes the place of the seal and the title.</para><para>Not: For a menu bar with File and Edit; use AppWindow.Menu.</para></remarks>
+/// <example><code>
+/// &lt;vs:AppMenu&gt;&lt;vs:AppMenu.Menu&gt;&lt;MenuFlyout&gt;&lt;MenuItem Header="Settings"/&gt;&lt;MenuItem Header="About Sample"/&gt;&lt;/MenuFlyout&gt;&lt;/vs:AppMenu.Menu&gt;&lt;/vs:AppMenu&gt;
+/// </code></example>
+public partial class AppMenu : ChromeKey
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(AppMenu);
+
+    /// <summary>Defines the <see cref="Mark"/> property.</summary>
+    public static readonly StyledProperty<string?> MarkProperty = AvaloniaProperty.Register<AppMenu, string?>(nameof(Mark));
+    /// <summary>The kanji on the seal. The mark of the window when it is not set.</summary>
+    public string? Mark { get => GetValue(MarkProperty); set => SetValue(MarkProperty, value); }
+}
+
+/// <summary>A field in the title bar that opens the command palette or a search.</summary>
+/// <remarks><para>Use: In AppWindow.Tools, when an app has many commands. Handle Click or bind Command.</para><para>Not: To type in; use SearchField on the page.</para></remarks>
+/// <example><code>
+/// &lt;vs:CommandField Text="Search or run a command" Hint="Ctrl K"/&gt;
+/// </code></example>
+public partial class CommandField : ChromeKey
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(CommandField);
+
+}
+
+/// <summary>Shows whether the document can be edited, and is the switch for it.</summary>
+/// <remarks><para>Use: In AppWindow.Tools, for a document that opens read-only.</para><para>Not: For a setting; use ToggleSwitch.</para></remarks>
+/// <example><code>
+/// &lt;vs:LockSwitch/&gt;
+/// </code></example>
+public partial class LockSwitch : ChromeKey
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(LockSwitch);
+
+    /// <summary>Defines the <see cref="IsEditing"/> property.</summary>
+    public static readonly StyledProperty<bool> IsEditingProperty = AvaloniaProperty.Register<LockSwitch, bool>(nameof(IsEditing), defaultBindingMode: BindingMode.TwoWay);
+    /// <summary>Whether the document can be edited.</summary>
+    public bool IsEditing { get => GetValue(IsEditingProperty); set => SetValue(IsEditingProperty, value); }
+}
+
+/// <summary>Counts the other windows of the app and brings one forward. It fills itself, and hides while there are none.</summary>
+/// <remarks><para>Use: In AppWindow.Tools, when an app can have more windows.</para><para>Not: For documents in one window; use ChromeTabs.</para></remarks>
+/// <example><code>
+/// &lt;vs:WindowList/&gt;
+/// </code></example>
+public partial class WindowList : ChromeKey
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(WindowList);
+
+}
+
+/// <summary>A bell with the number of new messages in Count.</summary>
+/// <remarks><para>Use: In AppWindow.Tools, to open the notifications.</para><para>Not: For the messages themselves; use NotificationList.</para></remarks>
+/// <example><code>
+/// &lt;vs:AlertKey Count="3"/&gt;
+/// </code></example>
+public partial class AlertKey : ChromeKey
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(AlertKey);
+
+}
+
+/// <summary>Who is signed in, as a square tile with two letters.</summary>
+/// <remarks><para>Use: In AppWindow.Tools, with a Menu for the account.</para><para>Not: For a person in a list; use a Seal or a picture.</para></remarks>
+/// <example><code>
+/// &lt;vs:AccountKey Initials="CA"/&gt;
+/// </code></example>
+public partial class AccountKey : ChromeKey
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(AccountKey);
+
+    /// <summary>Defines the <see cref="Initials"/> property.</summary>
+    public static readonly StyledProperty<string?> InitialsProperty = AvaloniaProperty.Register<AccountKey, string?>(nameof(Initials));
+    /// <summary>One or two letters.</summary>
+    public string? Initials { get => GetValue(InitialsProperty); set => SetValue(InitialsProperty, value); }
+}
+
+/// <summary>Work in the background as nine squares that fill one after the other.</summary>
+/// <remarks><para>Use: In AppWindow.Tools, for work that goes on while you change pages.</para><para>Not: On a page; use Meter with the look Loom.</para></remarks>
+/// <example><code>
+/// &lt;vs:LoomProgress Value="62"/&gt;
+/// </code></example>
+public partial class LoomProgress : Panel
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(LoomProgress);
+
+    /// <summary>Defines the <see cref="Value"/> property.</summary>
+    public static readonly StyledProperty<double> ValueProperty = AvaloniaProperty.Register<LoomProgress, double>(nameof(Value));
+    /// <summary>How much is done, from 0 to 100.</summary>
+    public double Value { get => GetValue(ValueProperty); set => SetValue(ValueProperty, value); }
+
+    /// <summary>Defines the <see cref="Text"/> property.</summary>
+    public static readonly StyledProperty<string?> TextProperty = AvaloniaProperty.Register<LoomProgress, string?>(nameof(Text));
+    /// <summary>The text beside it. Without one it is the percentage.</summary>
+    public string? Text { get => GetValue(TextProperty); set => SetValue(TextProperty, value); }
+}
+
+/// <summary>A document number between two corner marks.</summary>
+/// <remarks><para>Use: In AppWindow.Tools, when documents have a number.</para><para>Not: For the version of the app; use the status bar.</para></remarks>
+/// <example><code>
+/// &lt;vs:PlateId Text="VS-AK-01"/&gt;
+/// </code></example>
+public partial class PlateId : Panel
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(PlateId);
+
+    /// <summary>Defines the <see cref="Text"/> property.</summary>
+    public static readonly StyledProperty<string?> TextProperty = AvaloniaProperty.Register<PlateId, string?>(nameof(Text));
+    /// <summary>The number, such as VS-AK-01.</summary>
+    public string? Text { get => GetValue(TextProperty); set => SetValue(TextProperty, value); }
+}
+
+/// <summary>Back and forward through where you have been.</summary>
+/// <remarks><para>Use: In AppWindow.Tools, when pages open from each other.</para><para>Not: For undo and redo; use a Toolbar.</para></remarks>
+/// <example><code>
+/// &lt;vs:HistoryKeys CanGoBack="True"/&gt;
+/// </code></example>
+public partial class HistoryKeys : Panel
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(HistoryKeys);
+
+    /// <summary>Defines the <see cref="CanGoBack"/> property.</summary>
+    public static readonly StyledProperty<bool> CanGoBackProperty = AvaloniaProperty.Register<HistoryKeys, bool>(nameof(CanGoBack));
+    /// <summary>Whether there is a page to go back to.</summary>
+    public bool CanGoBack { get => GetValue(CanGoBackProperty); set => SetValue(CanGoBackProperty, value); }
+
+    /// <summary>Defines the <see cref="CanGoForward"/> property.</summary>
+    public static readonly StyledProperty<bool> CanGoForwardProperty = AvaloniaProperty.Register<HistoryKeys, bool>(nameof(CanGoForward));
+    /// <summary>Whether there is a page to go forward to.</summary>
+    public bool CanGoForward { get => GetValue(CanGoForwardProperty); set => SetValue(CanGoForwardProperty, value); }
+}
+
+/// <summary>Keys that belong together. PathBar, ViewSwitcher and ChromeTabs are made of it.</summary>
+/// <remarks><para>Use: Through one of those.</para><para>Not: By itself.</para><para>Content: ChromeKeys, or set ItemsSource.</para></remarks>
+/// <example><code>
+/// &lt;vs:ChromeGroup&gt;&lt;vs:ChromeKey Text="One"/&gt;&lt;vs:ChromeKey Text="Two"/&gt;&lt;/vs:ChromeGroup&gt;
+/// </code></example>
+public partial class ChromeGroup : Panel
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(ChromeGroup);
+
+    /// <summary>Defines the <see cref="ItemsSource"/> property.</summary>
+    public static readonly StyledProperty<IEnumerable?> ItemsSourceProperty = AvaloniaProperty.Register<ChromeGroup, IEnumerable?>(nameof(ItemsSource));
+    /// <summary>What the keys are for. The text of a key is the text of its item.</summary>
+    public IEnumerable? ItemsSource { get => GetValue(ItemsSourceProperty); set => SetValue(ItemsSourceProperty, value); }
+
+    /// <summary>Defines the <see cref="SelectedIndex"/> property.</summary>
+    public static readonly StyledProperty<int> SelectedIndexProperty = AvaloniaProperty.Register<ChromeGroup, int>(nameof(SelectedIndex), defaultBindingMode: BindingMode.TwoWay);
+    /// <summary>The number of the selected key, from 0.</summary>
+    public int SelectedIndex { get => GetValue(SelectedIndexProperty); set => SetValue(SelectedIndexProperty, value); }
+}
+
+/// <summary>Where you are, as steps that you can press. The last one is the page you are on.</summary>
+/// <remarks><para>Use: In AppWindow.Tools, when pages or folders lie inside each other.</para><para>Not: For the main pages; use Sidebar or ViewSwitcher.</para><para>Content: ChromeKeys with a Text, or set ItemsSource.</para></remarks>
+/// <example><code>
+/// &lt;vs:PathBar&gt;&lt;vs:ChromeKey Text="Studio"/&gt;&lt;vs:ChromeKey Text="Exports"/&gt;&lt;/vs:PathBar&gt;
+/// </code></example>
+public partial class PathBar : ChromeGroup
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(PathBar);
+
+}
+
+/// <summary>The two to five main pages of an app, in the title bar.</summary>
+/// <remarks><para>Use: In AppWindow.Tools of an app without a sidebar.</para><para>Not: For more than five pages; use Sidebar.</para><para>Content: ChromeKeys with an Icon and a Text. The texts hide when the window gets narrow.</para></remarks>
+/// <example><code>
+/// &lt;vs:ViewSwitcher SelectedIndex="0"&gt;&lt;vs:ChromeKey Icon="grid" Text="Library"/&gt;&lt;vs:ChromeKey Icon="layers" Text="Recipes"/&gt;&lt;/vs:ViewSwitcher&gt;
+/// </code></example>
+public partial class ViewSwitcher : ChromeGroup
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(ViewSwitcher);
+
+}
+
+/// <summary>Open documents in the title bar, with a key for a new one.</summary>
+/// <remarks><para>Use: In AppWindow.Tools, when one window holds several documents.</para><para>Not: For views of one thing on a page; use TabControl.</para><para>Content: ChromeKeys with a Text, or set ItemsSource.</para></remarks>
+/// <example><code>
+/// &lt;vs:ChromeTabs ShowAdd="True"&gt;&lt;vs:ChromeKey Text="Chest"/&gt;&lt;vs:ChromeKey Text="Lantern"/&gt;&lt;/vs:ChromeTabs&gt;
+/// </code></example>
+public partial class ChromeTabs : ChromeGroup
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(ChromeTabs);
+
+    /// <summary>Defines the <see cref="ShowAdd"/> property.</summary>
+    public static readonly StyledProperty<bool> ShowAddProperty = AvaloniaProperty.Register<ChromeTabs, bool>(nameof(ShowAdd));
+    /// <summary>Shows the key for a new document.</summary>
+    public bool ShowAdd { get => GetValue(ShowAddProperty); set => SetValue(ShowAddProperty, value); }
 }
 
 /// <summary>A page of an app: its head, then its sections below each other, with the right spaces.</summary>
