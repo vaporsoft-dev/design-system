@@ -4,6 +4,10 @@ Every package (npm `@vaporsoft-dev/design-system`, NuGet `Vaporsoft.DesignSystem
 
 ## 0.5.0-alpha
 
+Prepared 2026-12-24.
+
+The existing latest stable framework pins were verified: Avalonia 12.2.2 and WinUI / Windows App SDK 2.7.2. Validation used .NET SDK 10.0.405. Window chrome, titlebars, window frames and drag behavior are excluded; the scoped adoption example is not an NFTY global theme migration.
+
 - **RangeSlider:** Home and End, dragging and accessibility can reach exact bounds even when the last step is smaller; web API writes are ordered, limited to the bounds and rejected if non-finite.
 - **SizeField:** the web fields preserve the last accepted size on an empty edit, round half pixels to nearest even and honor independent field limits without accumulating aspect-ratio rounding.
 - **Inspector:** responsive property rails; the opt-in Avalonia read-only Detail theme and MetadataInspector recipe keep component context and exact selectable field names and values, including long text. The host supplies approved facts.
