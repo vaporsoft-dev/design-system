@@ -13,6 +13,9 @@ function buttonStyle(classes) {
   return `Style="{StaticResource Vs.Button.${parts.map(pascal).join('.')}}"`;
 }
 
+// The text of a field reaches the app when the focus leaves it, unless its binding says otherwise. A search is for now.
+const SEARCH = /(<vs:SearchField[^>]*? Text="\{Binding \w+[^}]*)\}/g;
+
 // ColumnDefinitions="*,Auto" -> <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
 const gridColumns = (sizes) => `<Grid.ColumnDefinitions>${sizes.split(',').map((s) => (s === '*' ? '<ColumnDefinition/>' : `<ColumnDefinition Width="${s}"/>`)).join('')}</Grid.ColumnDefinitions>`;
 
@@ -27,6 +30,7 @@ const DIALECTS = {
   wpf: (xaml) => common(xaml)
     .replace(/<ToggleSwitch/g, '<CheckBox Style="{StaticResource Vs.Switch}"')
     .replace(/ PlaceholderText=/g, ' vs:Vs.Placeholder=')
+    .replace(SEARCH, '$1, UpdateSourceTrigger=PropertyChanged}')
     .replace(/ ToolTip\.Tip=/g, ' ToolTip='),
   winui: (xaml) => common(xaml)
     .replace('xmlns:vs="urn:vaporsoft"', 'xmlns:vs="using:Vaporsoft"')
@@ -37,6 +41,7 @@ const DIALECTS = {
     .replace(/ ToolTip\.Tip=/g, ' ToolTipService.ToolTip=')
     // A binding goes one way unless it says otherwise.
     .replace(/ (Text|IsOn|SelectedItem|Choice|Zoom|Start|End|PixelWidth|PixelHeight|Color)="\{Binding (\w+)\}"/g, ' $1="{Binding $2, Mode=TwoWay}"')
+    .replace(SEARCH, '$1, UpdateSourceTrigger=PropertyChanged}')
     // A window has no size of its own; it is set in code.
     .replace(/(<vs:AppWindow[^>]*?) Width="\d+" Height="\d+"/, '$1'),
 };

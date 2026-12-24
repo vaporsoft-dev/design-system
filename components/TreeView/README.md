@@ -11,4 +11,4 @@ For repositories in Kata and project files in NFTY. Mono 12.5 px rows, 16 px ind
 
 ## In apps
 
-Avalonia's `TreeView` has this look. `vs:Icon.Lead` on a `TreeViewItem` is the icon before its text.
+The `TreeView` of Avalonia, WPF and WinUI 3 has this look. In Avalonia and WPF `vs:Icon.Lead` on a `TreeViewItem` is the icon before its text.

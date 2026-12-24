@@ -11,4 +11,4 @@ With `js/vaporsoft.js` the handle moves by mouse, finger and keys. The element s
 
 ## In apps
 
-Avalonia's `GridSplitter` has this look, between columns and between rows.
+The `GridSplitter` of Avalonia and WPF has this look, between columns and between rows. WinUI 3 has none of its own, so there it is `vs:GridSplitter`.

@@ -2160,7 +2160,7 @@ public partial class KeyCaps : Control
 /// <summary>A field to search with: an icon, its shortcut, a button that clears it, and Esc to clear.</summary>
 /// <remarks><para>Use: Above a list, a tree or a page. Bind Text and filter as it changes.</para><para>Not: For a value of a form; use a TextBox.</para></remarks>
 /// <example><code>
-/// &lt;vs:SearchField Text="{Binding Query, Mode=TwoWay}" PlaceholderText="Search recipes" Shortcut="Mod K"/&gt;
+/// &lt;vs:SearchField Text="{Binding Query, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="Search recipes" Shortcut="Mod K"/&gt;
 /// </code></example>
 public partial class SearchField : TextBox
 {

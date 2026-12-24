@@ -126,6 +126,7 @@ dotnet add package Vaporsoft.DesignSystem.Wpf --version {{version}}
 - Text: `Style="{StaticResource Vs.Text.H2}"`, also `H1`, `H3`, `Lead`, `Body`, `Small`, `Row`, `Note`, `Key`, `Value`, `Mono`.
 - Icons: `<vs:Icon Kind="search"/>`. Before the text of a button or in a text field: `vs:Icon.Lead="search"`. The placeholder of a field: `vs:Vs.Placeholder`.
 - Files: `<vs:FileDrop Added="OnAdded"/>` takes dropped files, and `await FilePicker.ShowAsync(this, new() { Accept = "Images: .png .jpg" })` asks for them. Both as in Avalonia.
+- Tools, pictures, dialogs and the other parts for the content are used as in Avalonia. A `RowMenu` is a `ContextMenu`, and the picture of a `PixelCanvas` a `BitmapSource`. WPF has no `PipsPager`.
 - Other components: `agent/snippets/<Name>.xaml` in the package, ready to paste.
 
 ## WinUI 3
@@ -143,6 +144,8 @@ dotnet add package Vaporsoft.DesignSystem.WinUI
 - Text: `Style="{StaticResource Vs.Text.Note}"`. Colours: `{ThemeResource Vs.Brush.Ink}`.
 - Icons: `<vs:Icon Kind="search"/>`, and `vs:Icon.Lead="search"` on a button or a text field.
 - Files: `<vs:FileDrop Added="OnAdded"/>` takes dropped files, and `await FilePicker.ShowAsync(this, new() { Accept = "Images: .png .jpg" })`, from a window or a page, asks for them. Both as in Avalonia.
+- Tools, pictures, dialogs and the other parts for the content are used as in Avalonia, but for a few names: the buttons of a dialog say `vs:Dialog.IsCancel` and `vs:Dialog.IsDefault`, a bar between two panes is a `vs:GridSplitter`, and the picture of a `PixelCanvas` is a `WriteableBitmap`.
+- An order that people change: `vs:Reorder.IsEnabled="True"` on a ListView or a Table, and `Reorder.AddMovedHandler(list, Move)` in the code. A TreeView has `CanReorderItems` of its own.
 
 ## Web
 

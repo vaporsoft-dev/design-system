@@ -4,28 +4,28 @@ Every package (npm `@vaporsoft-dev/design-system`, NuGet `Vaporsoft.DesignSystem
 
 ## 0.4.0-alpha
 
-The parts an app had to draw itself, for the web and Avalonia:
+The parts an app had to draw itself, for the web, Avalonia, WPF and WinUI 3. The names and properties are the same in the last three.
 
 - **KeyCaps** (`Kbd` on the web) draws a shortcut from its text, `Ctrl Shift Z` or `Middle drag`, with icons for the mouse, the arrows and the special keys, and reads it out in words.
 - **SearchField** works: its hint gives its place to a clear button, Esc clears, and its shortcut goes to the field from anywhere. On the web add the class `srch` to the field.
-- **Dialog** asks a question or shows a form over the dimmed page and waits for the answer: `await Dialog.ConfirmAsync(…)` or `ShowAsync` in Avalonia, `vsDialog.open(dialog)` on the web. Dialogs stack, keep the focus inside and give it back, scroll in a small window, and come in four widths. On the web the snippet is now a `<dialog>`.
-- **Toolbar** holds its tools in groups that move to the next line together when the bar gets narrow. One group can stretch, another stands at the end, and the arrow keys go from button to button. `<vs:Toolbar>` with `<vs:ToolGroup>` in Avalonia, `.tg` on the web.
+- **Dialog** asks a question or shows a form over the dimmed page and waits for the answer: `await Dialog.ConfirmAsync(…)` or `ShowAsync` in an app, `vsDialog.open(dialog)` on the web. Dialogs stack, keep the focus inside and give it back, scroll in a small window, and come in four widths. On the web the snippet is now a `<dialog>`.
+- **Toolbar** holds its tools in groups that move to the next line together when the bar gets narrow. One group can stretch, another stands at the end, and the arrow keys go from button to button. `<vs:Toolbar>` with `<vs:ToolGroup>` in an app, `.tg` on the web.
 - **PixelCanvas** shows a small picture pixel by pixel: zoom at the pointer, pan, a grid, a checkerboard or a plain backdrop, and layers. It tells the app which pixel is under the pointer and when a stroke starts, moves, ends or is cancelled. The new `editor` recipe draws on one.
-- **Gallery** shows pictures in as many columns as fit. In Avalonia only the tiles in view exist, so ten thousand are as fast as ten. The arrow keys go by the lines, and the chosen tile stays chosen when the width or the list changes.
+- **Gallery** shows pictures in as many columns as fit. In an app only the tiles in view exist, so ten thousand are as fast as ten. The arrow keys go by the lines, and the chosen tile stays chosen when the width or the list changes.
 - **CompareView** puts two sets of values side by side and finds what was changed, added and removed, whatever the order. A switch hides the rest.
 - **TipPanel** takes a set or an own amount with a message, and lets no wrong amount out. **LockedContent** covers something with the reason and the way to open it, out of reach for keys and screen readers.
 - **ChoiceCards** offers two to four choices as cards with a name and a sentence, and **PackageCard** shows what a package holds before it goes out, in pages that follow the width.
 - **ViewFrame** goes around a 3D view: a drag turns the model, the wheel zooms at the pointer, buttons show its sides, and a turntable turns it by itself. It holds the angles, and your view draws them.
-- **Reorder** lets people put the rows of a list, a tree or a table in another order: by dragging, by a grip, or with Alt+Up and Alt+Down. In Avalonia it is `vs:Reorder.IsEnabled` on a ListBox, a TreeView or a Table; on the web `data-reorder`.
+- **Reorder** lets people put the rows of a list, a tree or a table in another order: by dragging, by a grip, or with Alt+Up and Alt+Down. In an app it is `vs:Reorder.IsEnabled` on a list, a tree or a Table; on the web `data-reorder`. The tree of WinUI 3 has `CanReorderItems` of its own.
 - Trees and split panes work on the web: opening, selecting and moving by mouse and keys.
 - **Table** has a menu per row with `RowMenu`, a share bar behind the rows with `RowShare`, and columns that can be hidden with `IsVisible` or say how they first sort with `FirstSort`.
 - **RangeSlider** has two ends on one track that never cross. A ramp of colours can show in its track, and in that of a plain slider with `vs:SliderTrack.Brush` or the class `track`.
 - **SizeField** is a width and a height with a link that keeps their ratio, from 1 to 16,384.
 - **ColorPicker** works: a square, a hue strip, a hex field, and colours to keep or take out. On the web its saved colours are now buttons.
-- `Icons.Add("dice", "M4 4h16v16h-16Z")` adds an icon of your own to an Avalonia app, which then works by its name like all others.
+- `Icons.Add("dice", "M4 4h16v16h-16Z")` adds an icon of your own to an app, which then works by its name like all others.
 - 15 glyphs: `paint-bucket`, `line`, `rectangle`, `circle`, `triangle`, `checkerboard`, `key-space`, and the buttons and the wheel of the mouse from `mouse-left` to `mouse-scroll-down`.
 
-New look in Avalonia: `TreeView`, `GridSplitter` and `PipsPager` have the look of the design system. To keep the old one, set `Theme` on the control.
+New look: `TreeView` on all three, `GridSplitter` in Avalonia and WPF, and `PipsPager` in Avalonia and WinUI 3 have the look of the design system. To keep the old one, set `Theme` on the control in Avalonia, or `Style` in the other two. WinUI 3 has no splitter, so its package brings `vs:GridSplitter`.
 
 ## 0.3.0-alpha
 

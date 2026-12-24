@@ -18,4 +18,4 @@ Add one class to `.pgr2-v` or `.pgr2-h`.
 
 ## In apps
 
-Avalonia's `PipsPager` has this look: `<PipsPager NumberOfPages="5" SelectedPageIndex="{Binding Page}"/>`.
+The `PipsPager` of Avalonia and WinUI 3 has this look: `<PipsPager NumberOfPages="5" SelectedPageIndex="{Binding Page}"/>`. WPF has none.
