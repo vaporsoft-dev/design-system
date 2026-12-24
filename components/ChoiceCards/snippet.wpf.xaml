@@ -1,0 +1,1 @@
+<StackPanel><RadioButton GroupName="start" IsChecked="True" Content="Blank"/><RadioButton GroupName="start" Content="From a picture" Margin="0,8,0,0"/></StackPanel>

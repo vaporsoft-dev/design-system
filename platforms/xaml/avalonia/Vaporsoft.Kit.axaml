@@ -929,6 +929,97 @@
       <Style Selector="^:panning /template/ Panel#PART_View"><Setter Property="Cursor" Value="SizeAll"/></Style>
     </ControlTheme>
 
+    <!-- ===================== choice and package cards ===================== -->
+    <ControlTheme x:Key="{x:Type vs:ChoiceCards}" TargetType="vs:ChoiceCards">
+      <Setter Property="ClipToBounds" Value="False"/>
+      <Setter Property="KeyboardNavigation.TabNavigation" Value="Once"/>
+      <Setter Property="ItemsPanel"><ItemsPanelTemplate><vs:CardPanel ClipToBounds="False" MinCardWidth="{Binding $parent[vs:ChoiceCards].MinCardWidth}"/></ItemsPanelTemplate></Setter>
+      <Setter Property="Template"><ControlTemplate><ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" ClipToBounds="False"/></ControlTemplate></Setter>
+    </ControlTheme>
+    <ControlTheme x:Key="{x:Type vs:ChoiceCard}" TargetType="vs:ChoiceCard">
+      <Setter Property="Background" Value="{DynamicResource Vs.Brush.Panel}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
+      <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
+      <Setter Property="CornerRadius" Value="2"/>
+      <Setter Property="Padding" Value="16"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="ClipToBounds" Value="False"/>
+      <Setter Property="FocusAdorner"><FocusAdornerTemplate><Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}" CornerRadius="2"/></FocusAdornerTemplate></Setter>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel>
+            <Border Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+              <StackPanel Spacing="4">
+                <DockPanel HorizontalSpacing="8">
+                  <Border Name="Ring" DockPanel.Dock="Right" Width="16" Height="16" CornerRadius="8" BorderThickness="1" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" VerticalAlignment="Top">
+                    <Ellipse Name="Dot" Width="8" Height="8" Fill="{DynamicResource Vs.Brush.CarmineFill}" IsVisible="False"/>
+                  </Border>
+                  <vs:Icon Name="Glyph" Kind="{TemplateBinding Icon}" VerticalAlignment="Center" IsVisible="{TemplateBinding Icon, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+                  <TextBlock Text="{TemplateBinding Title}" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="14" FontWeight="Medium" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                </DockPanel>
+                <TextBlock Text="{TemplateBinding Text}" FontSize="12" LineHeight="18" Foreground="{DynamicResource Vs.Brush.Soft}" TextWrapping="Wrap" IsVisible="{TemplateBinding Text, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+              </StackPanel>
+            </Border>
+            <Border Name="Edge" IsHitTestVisible="False" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="{TemplateBinding CornerRadius}"/>
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover, ^:selected"><Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Carmine}"/></Style>
+      <Style Selector="^:selected /template/ Border#Edge"><Setter Property="BorderThickness" Value="2"/></Style>
+      <Style Selector="^:selected /template/ Border#Ring"><Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Carmine}"/></Style>
+      <Style Selector="^:selected /template/ Ellipse#Dot"><Setter Property="IsVisible" Value="True"/></Style>
+      <Style Selector="^:selected /template/ vs|Icon#Glyph"><Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Carmine}"/></Style>
+      <Style Selector="^:disabled"><Setter Property="Opacity" Value="0.4"/></Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type vs:PackageCard}" TargetType="vs:PackageCard">
+      <Setter Property="Background" Value="{DynamicResource Vs.Brush.Panel}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
+      <Setter Property="ItemsPanel"><ItemsPanelTemplate><vs:CardPanel Spacing="16" LineSpacing="0" MinCardWidth="{Binding $parent[vs:PackageCard].MinPartWidth}" Lines="{Binding $parent[vs:PackageCard].Lines}"/></ItemsPanelTemplate></Setter>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+            <Grid RowDefinitions="Auto,Auto,*">
+              <Border Background="{DynamicResource Vs.Brush.Well}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1" Padding="12,0" Height="40">
+                <DockPanel HorizontalSpacing="12">
+                  <vs:Icon Kind="archive-box" VerticalAlignment="Center" Foreground="{DynamicResource Vs.Brush.Carmine}"/>
+                  <TextBlock Name="SizeText" DockPanel.Dock="Right" Text="{TemplateBinding Size}" ToolTip.Tip="{TemplateBinding SizeTip}" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" Foreground="{DynamicResource Vs.Brush.Soft}" VerticalAlignment="Center"/>
+                  <StackPanel Name="Pager" DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" IsVisible="False">
+                    <Button Name="PART_Back" Classes="ghost small" vs:Icon.Lead="chevron-left" ToolTip.Tip="Previous parts"/>
+                    <TextBlock Name="PART_Page" MinWidth="32" TextAlignment="Center" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" Foreground="{DynamicResource Vs.Brush.Mute}" VerticalAlignment="Center"/>
+                    <Button Name="PART_Next" Classes="ghost small" vs:Icon.Lead="chevron-right" ToolTip.Tip="More parts"/>
+                  </StackPanel>
+                  <TextBlock Text="{TemplateBinding Title}" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" FontWeight="Medium" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" vs:Trim.Tip="True"/>
+                </DockPanel>
+              </Border>
+              <ItemsPresenter Name="PART_ItemsPresenter" Grid.Row="1" Margin="8" ItemsPanel="{TemplateBinding ItemsPanel}"/>
+              <Border Name="Foot" Grid.Row="2" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,1,0,0" Padding="12" IsVisible="False">
+                <ContentPresenter Content="{TemplateBinding Footer}" TextElement.FontSize="12" TextElement.Foreground="{DynamicResource Vs.Brush.Soft}"/>
+              </Border>
+            </Grid>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pages /template/ StackPanel#Pager"><Setter Property="IsVisible" Value="True"/></Style>
+      <Style Selector="^:footer /template/ Border#Foot"><Setter Property="IsVisible" Value="True"/></Style>
+      <Style Selector="^[IsPending=True] /template/ TextBlock#SizeText"><Setter Property="Opacity" Value="0.6"/></Style>
+    </ControlTheme>
+    <ControlTheme x:Key="{x:Type vs:PackagePart}" TargetType="vs:PackagePart">
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Background="Transparent" Height="28" Padding="4,0">
+            <DockPanel HorizontalSpacing="8">
+              <vs:Icon Kind="{TemplateBinding ShownIcon}" VerticalAlignment="Center" Foreground="{DynamicResource Vs.Brush.Mute}" IsVisible="{TemplateBinding ShownIcon, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+              <TextBlock DockPanel.Dock="Right" Text="{TemplateBinding Detail}" MaxWidth="96" TextTrimming="CharacterEllipsis" vs:Trim.Tip="True" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" Foreground="{DynamicResource Vs.Brush.Mute}" VerticalAlignment="Center"/>
+              <TextBlock Text="{TemplateBinding Title}" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" Foreground="{DynamicResource Vs.Brush.Ink}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" vs:Trim.Tip="True"/>
+            </DockPanel>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+
     <!-- ===================== files ===================== -->
     <ControlTheme x:Key="Vs.FileDrop.Well" TargetType="Button">
       <Setter Property="Background" Value="{DynamicResource Vs.Brush.Well}"/>

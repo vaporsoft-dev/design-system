@@ -2165,6 +2165,40 @@
    }
   },
   {
+   "name": "ChoiceCards",
+   "title": "09 Cards/Choices, packages and offers/Choice Cards",
+   "subtitle": "Two to four ways to start, as cards",
+   "section": "CD",
+   "kanji": "札",
+   "id": "VS-CD-01",
+   "subsection": "09.3",
+   "snippet": "components/ChoiceCards/snippet.html",
+   "preview": "components/ChoiceCards/preview.html",
+   "readme": "components/ChoiceCards/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/ChoiceCards/snippet.wpf.xaml",
+    "avalonia": "components/ChoiceCards/snippet.avalonia.axaml"
+   }
+  },
+  {
+   "name": "PackageCard",
+   "title": "09 Cards/Choices, packages and offers/Package Card",
+   "subtitle": "What a package holds, before it goes out",
+   "section": "CD",
+   "kanji": "札",
+   "id": "VS-CD-02",
+   "subsection": "09.3",
+   "snippet": "components/PackageCard/snippet.html",
+   "preview": "components/PackageCard/preview.html",
+   "readme": "components/PackageCard/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/PackageCard/snippet.wpf.xaml",
+    "avalonia": "components/PackageCard/snippet.avalonia.axaml"
+   }
+  },
+  {
    "name": "Surfaces",
    "title": "10 Windows and surfaces/Overview",
    "subtitle": "Section 10: Windows, panes, bars, overlays and messages.",

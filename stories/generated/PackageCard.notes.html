@@ -1,0 +1,6 @@
+<p>What a package holds: its name, its size, and a part for each kind of file with its count. Below them there is room for a note.</p>
+<ul><li><strong>Use it for</strong> showing what goes out before an export or an upload.</li><li><strong>Not for</strong> files to choose from; use Table. A file to download; use DownloadRow.</li></ul>
+<h3>Behaviour</h3>
+<p>With <code>js/vaporsoft.js</code> a part gets the icon of its type: a name that ends in <code>/</code> is a folder. <code>data-lines</code> says how many lines of parts show at once. With more, two buttons in the head go through the pages, and how many there are follows the width. A card without <code>data-lines</code> shows all. <code>aria-busy="true"</code> on the size says that it is not known for sure yet.</p>
+<h3>In apps</h3>
+<p><code>&lt;vs:PackageCard Title="cards.zip" Size="4.2 MB"&gt;</code> with <code>&lt;vs:PackagePart Title="cards/" Detail="120"/&gt;</code> in it, or with an <code>ItemsSource</code> and <code>TitleBinding</code> and <code>DetailBinding</code>. <code>Lines</code> is how many lines show at once, and <code>Footer</code> the note.</p>

@@ -568,6 +568,14 @@
     "ReleaseCard"
    ]
   },
+  "ChoiceCards": {
+   "file": "choice-cards.min.css",
+   "needs": []
+  },
+  "PackageCard": {
+   "file": "package-card.min.css",
+   "needs": []
+  },
   "AppWindow": {
    "file": "app-window.min.css",
    "needs": [

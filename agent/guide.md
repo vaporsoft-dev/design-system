@@ -86,6 +86,7 @@ public partial class MainWindow : AppWindow
 - A small picture to draw on or look at closely: `<vs:PixelCanvas Source="{Binding Picture}" StrokeStarted="…" StrokeMoved="…"/>`. Draw into your bitmap and call `Refresh()`. See the recipe `EditorPage`.
 - Many pictures: `<vs:Gallery ItemsSource="…" TileWidth="120" TileHeight="144">` with an `ItemTemplate`, never a WrapPanel in a ScrollViewer.
 - A 3D model: `<vs:ViewFrame Yaw="…" Pitch="…" ViewChanged="…">` around the control that draws it.
+- A few choices that need a sentence: `<vs:ChoiceCards>`. What an export holds: `<vs:PackageCard>`.
 - An order that people change: `vs:Reorder.IsEnabled="True" vs:Reorder.Moved="Move"` on a ListBox, a TreeView or a Table, and `list.Move(e.From, e.To)` in the method.
 - The menu of a table row: `<vs:Table.RowMenu><MenuFlyout>…` with bindings to the item of the row.
 - From and to on one track: `<vs:RangeSlider Start="…" End="…"/>`. A picture size: `<vs:SizeField PixelWidth="…" PixelHeight="…"/>`. Any color: `<vs:ColorPicker Color="…"/>`.

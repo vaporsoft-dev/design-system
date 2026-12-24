@@ -1417,4 +1417,34 @@
   // After the click has pressed the button of the turntable.
   doc.addEventListener('click', function (e) { var b = closest(e.target, '[data-view]'), el = closest(b, '.vwf'), name = b && b.getAttribute('data-view'); if (!el) return; if (name === 'turn') camTurn(el, b.getAttribute('aria-pressed') === 'true'); else camLook(el, name); });
   window.vsView = { set: camSet, get: function (el) { return Object.assign({}, el.__cam); }, turn: camTurn };
+
+  // ---- PackageCard --------------------------------------------------------------
+  // .pkc: an icon for each part, and with data-lines pages of them that follow the width.
+  function pkgShow(el, page) {
+    var list = el.querySelector('.pkc-p'), all = Array.prototype.slice.call(list.children), lines = +el.getAttribute('data-lines') || 0, g = el.querySelector('.pkc-g');
+    var size = lines * (getComputedStyle(list).gridTemplateColumns.split(' ').length || 1) || all.length || 1, pages = Math.max(1, Math.ceil(all.length / size));
+    page = el.__page = Math.max(0, Math.min(pages - 1, page));
+    all.forEach(function (li, i) { li.hidden = i < page * size || i >= (page + 1) * size; });
+    // The last page keeps the height of a full one, so that nothing below it moves.
+    list.style.minHeight = pages > 1 ? lines * 28 + 16 + 'px' : ''; list.style.alignContent = 'start'; list.style.boxSizing = 'border-box';
+    if (!g && pages > 1) {
+      g = make('span', 'pkc-g'); g.innerHTML = '<button class="ib2" type="button" aria-label="Previous parts">' + icon('M15 6L9 12L15 18') + '</button><i></i><button class="ib2" type="button" aria-label="More parts">' + icon('M9 6L15 12L9 18') + '</button>';
+      el.querySelector('.pkc-h b').after(g);
+      g.firstChild.addEventListener('click', function () { pkgShow(el, el.__page - 1); }); g.lastChild.addEventListener('click', function () { pkgShow(el, el.__page + 1); });
+    }
+    if (g) { g.hidden = pages < 2; g.querySelector('i').textContent = page + 1 + ' / ' + pages; g.firstChild.disabled = !page; g.lastChild.disabled = page === pages - 1; }
+  }
+  each('pkc', function (el) {
+    var list = el.querySelector('.pkc-p'); if (!list) return;
+    function fill() {
+      Array.prototype.forEach.call(list.children, function (li) {
+        var name = (li.querySelector('span') || li).textContent; if (li.querySelector('svg')) return;
+        if (/\/$/.test(name)) li.insertAdjacentHTML('afterbegin', DIR); else if (extOf(name)) li.insertAdjacentHTML('afterbegin', fileIcon(name, true));
+        li.title = li.title || name;
+      });
+      pkgShow(el, el.__page || 0);
+    }
+    fill(); new MutationObserver(fill).observe(list, { childList: true });
+    if (window.ResizeObserver) new ResizeObserver(function () { pkgShow(el, el.__page); }).observe(el);
+  });
 })();

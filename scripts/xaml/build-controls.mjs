@@ -42,6 +42,16 @@ const AS_CONTROL = {
   SplitPane: { avalonia: '<Grid ColumnDefinitions="*,Auto,1.4*" Height="150"><TextBlock Classes="value" Text="Start" Margin="12"/><GridSplitter Grid.Column="1" AutomationProperties.Name="Width of the first pane"/><TextBlock Grid.Column="2" Classes="value" Text="End" Margin="12"/></Grid>' },
   Gallery: { wpf: '<ListBox SelectedIndex="1" ScrollViewer.HorizontalScrollBarVisibility="Disabled"><ListBox.ItemsPanel><ItemsPanelTemplate><WrapPanel ItemWidth="96" ItemHeight="96"/></ItemsPanelTemplate></ListBox.ItemsPanel><ListBoxItem>Cup</ListBoxItem><ListBoxItem>Leaf</ListBoxItem><ListBoxItem>Moon</ListBoxItem></ListBox>', avalonia: '<vs:Gallery TileWidth="96" TileHeight="96" SelectedIndex="1"><ListBoxItem>Cup</ListBoxItem><ListBoxItem>Leaf</ListBoxItem><ListBoxItem>Moon</ListBoxItem></vs:Gallery>' },
   ViewFrame: { wpf: '<Border Height="280" BorderThickness="1" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" Background="{DynamicResource Vs.Brush.Well}"><Viewport3D/></Border>', avalonia: '<vs:ViewFrame Yaw="30" Pitch="20" Height="280" HorizontalContentAlignment="Center"><vs:Icon Kind="cube" Size="96" VerticalAlignment="Center"/></vs:ViewFrame>' },
+  ChoiceCards: { wpf: '<StackPanel><RadioButton GroupName="start" IsChecked="True" Content="Blank"/><RadioButton GroupName="start" Content="From a picture" Margin="0,8,0,0"/></StackPanel>', avalonia: `<vs:ChoiceCards SelectedIndex="0">
+  <vs:ChoiceCard Title="Blank" Text="Start with nothing." Icon="file"/>
+  <vs:ChoiceCard Title="From a picture" Text="Take its size and its colors." Icon="image"/>
+</vs:ChoiceCards>` },
+  PackageCard: { avalonia: `<vs:PackageCard Title="cards.zip" Size="4.2 MB" Footer="Pictures stay as they are.">
+  <vs:PackagePart Title="cards/" Detail="120"/>
+  <vs:PackagePart Title="rarity.csv" Detail="1"/>
+  <vs:PackagePart Title="set.json" Detail="1"/>
+  <vs:PackagePart Title="cover.png" Detail="1"/>
+</vs:PackageCard>` },
   Reorder: { avalonia: '<ListBox vs:Reorder.IsEnabled="True"><ListBoxItem>Background</ListBoxItem><ListBoxItem>Body</ListBoxItem><ListBoxItem>Hat</ListBoxItem></ListBox>' },
   RangeSlider: { avalonia: '<vs:RangeSlider Start="20" End="60"/>' },
   SizeField: { avalonia: '<vs:SizeField PixelWidth="64" PixelHeight="48"/>' },

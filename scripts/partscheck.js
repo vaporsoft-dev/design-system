@@ -247,4 +247,28 @@ window.partsCheck = {};
     el.style.display = 'none'; const was = look()[0]; await new Promise((done) => setTimeout(done, 100)); if (el.ownerDocument.defaultView.chrome || !/jsdom/.test(navigator.userAgent)) is('hidden it stands still', Math.abs(look()[0] - was) < 1, true); el.style.display = '';
     turn.click(); is('and off', turn.getAttribute('aria-pressed'), 'false');
   };
+
+  parts.ChoiceCards = async (page, is) => {
+    const el = page.querySelector('.chc'), [a, b] = el.querySelectorAll('input');
+    b.click(); is('one at a time', [a.checked, b.checked], [false, true]);
+    el.querySelector('label').click(); is('the whole card chooses', [a.checked, b.checked], [true, false]);
+    el.style.width = '200px'; const [x, y] = [...el.children].map((c) => c.getBoundingClientRect());
+    if (x.width) is('below each other with less room', [x.left === y.left, x.width], [true, 200]);
+  };
+
+  parts.PackageCard = async (page, is) => {
+    const el = page.querySelector('.pkc'), list = el.querySelector('.pkc-p'), seen = () => [...list.children].filter((li) => !li.hidden).map((li) => li.querySelector('span').textContent), wait = () => new Promise((r) => setTimeout(r, 40));
+    list.innerHTML = Array.from({ length: 11 }, (_, i) => `<li><span>${i}.png</span><small>1</small></li>`).join(''); await wait();
+    is('each part has an icon', list.querySelectorAll('li>svg').length, 11);
+    for (const width of [220, 420, 700, 1000]) {
+      el.style.width = width + 'px'; await wait();
+      const all = [], back = el.querySelector('.pkc-g .ib2'), next = el.querySelector('.pkc-g .ib2:last-child');
+      while (back && !back.disabled) back.click();
+      all.push(...seen()); for (let i = 0; next && !next.disabled && i < 20; i++) { next.click(); all.push(...seen()); }
+      is('all parts once at ' + width, all, Array.from({ length: 11 }, (_, i) => i + '.png'));
+      if (next) is('and it counts them', el.querySelector('.pkc-g i').textContent.split(' / ').map(Number).every((n, i, both) => n === both[0]), true);
+    }
+    while (list.children.length > 2) list.lastChild.remove(); await wait();
+    is('few parts have no pages', [seen().length, el.querySelector('.pkc-g').hidden], [2, true]);
+  };
 })(window.partsCheck);

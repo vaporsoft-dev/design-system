@@ -79,6 +79,11 @@
   "wpf": "components/Choice/snippet.wpf.xaml",
   "avalonia": "components/Choice/snippet.avalonia.axaml"
  },
+ "ChoiceCards": {
+  "status": "converted",
+  "wpf": "components/ChoiceCards/snippet.wpf.xaml",
+  "avalonia": "components/ChoiceCards/snippet.avalonia.axaml"
+ },
  "CodeInput": {
   "status": "converted",
   "wpf": "components/CodeInput/snippet.wpf.xaml",
@@ -428,6 +433,11 @@
   "status": "converted",
   "wpf": "components/NumberStepper/snippet.wpf.xaml",
   "avalonia": "components/NumberStepper/snippet.avalonia.axaml"
+ },
+ "PackageCard": {
+  "status": "converted",
+  "wpf": "components/PackageCard/snippet.wpf.xaml",
+  "avalonia": "components/PackageCard/snippet.avalonia.axaml"
  },
  "Pager": {
   "status": "converted",

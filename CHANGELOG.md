@@ -12,6 +12,7 @@ The parts an app had to draw itself, for the web and Avalonia:
 - **Toolbar** holds its tools in groups that move to the next line together when the bar gets narrow. One group can stretch, another stands at the end, and the arrow keys go from button to button. `<vs:Toolbar>` with `<vs:ToolGroup>` in Avalonia, `.tg` on the web.
 - **PixelCanvas** shows a small picture pixel by pixel: zoom at the pointer, pan, a grid, a checkerboard or a plain backdrop, and layers. It tells the app which pixel is under the pointer and when a stroke starts, moves, ends or is cancelled. The new `editor` recipe draws on one.
 - **Gallery** shows pictures in as many columns as fit. In Avalonia only the tiles in view exist, so ten thousand are as fast as ten. The arrow keys go by the lines, and the chosen tile stays chosen when the width or the list changes.
+- **ChoiceCards** offers two to four choices as cards with a name and a sentence, and **PackageCard** shows what a package holds before it goes out, in pages that follow the width.
 - **ViewFrame** goes around a 3D view: a drag turns the model, the wheel zooms at the pointer, buttons show its sides, and a turntable turns it by itself. It holds the angles, and your view draws them.
 - **Reorder** lets people put the rows of a list, a tree or a table in another order: by dragging, by a grip, or with Alt+Up and Alt+Down. In Avalonia it is `vs:Reorder.IsEnabled` on a ListBox, a TreeView or a Table; on the web `data-reorder`.
 - Trees and split panes work on the web: opening, selecting and moving by mouse and keys.

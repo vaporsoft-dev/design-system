@@ -1353,6 +1353,144 @@ public partial class ViewFrame : ContentControl
     public bool ShowTools { get => GetValue(ShowToolsProperty); set => SetValue(ShowToolsProperty, value); }
 }
 
+/// <summary>Two to four ways to do something as cards, one of them chosen.</summary>
+/// <remarks><para>Use: When each choice needs a name and a sentence, such as the presets of an export.</para><para>Not: For short names; use Segments. For more than about four; use RadioButton.</para><para>Content: ChoiceCard elements, or items with the bindings.</para></remarks>
+/// <example><code>
+/// &lt;vs:ChoiceCards SelectedIndex="0"&gt;&lt;vs:ChoiceCard Title="Blank" Text="Start with nothing." Icon="file"/&gt;&lt;vs:ChoiceCard Title="From a picture" Text="Take its size and colors." Icon="image"/&gt;&lt;/vs:ChoiceCards&gt;
+/// </code></example>
+public partial class ChoiceCards : ListBox
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(ChoiceCards);
+
+    /// <summary>The name of a choice.</summary>
+    [AssignBinding, InheritDataTypeFromItems(nameof(ItemsSource))]
+    public BindingBase? TitleBinding { get; set; }
+
+    /// <summary>What it does.</summary>
+    [AssignBinding, InheritDataTypeFromItems(nameof(ItemsSource))]
+    public BindingBase? TextBinding { get; set; }
+
+    /// <summary>The name of its icon.</summary>
+    [AssignBinding, InheritDataTypeFromItems(nameof(ItemsSource))]
+    public BindingBase? IconBinding { get; set; }
+
+    /// <summary>Defines the <see cref="MinCardWidth"/> property.</summary>
+    public static readonly StyledProperty<double> MinCardWidthProperty = AvaloniaProperty.Register<ChoiceCards, double>(nameof(MinCardWidth), 160);
+    /// <summary>The least width of a card. With less room they stand below each other.</summary>
+    public double MinCardWidth { get => GetValue(MinCardWidthProperty); set => SetValue(MinCardWidthProperty, value); }
+}
+
+/// <summary>One choice of ChoiceCards.</summary>
+/// <remarks><para>Use: Inside ChoiceCards.</para><para>Not: Anywhere else.</para></remarks>
+/// <example><code>
+/// &lt;vs:ChoiceCard Title="Blank" Text="Start with nothing." Icon="file"/&gt;
+/// </code></example>
+public partial class ChoiceCard : ListBoxItem
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(ChoiceCard);
+
+    /// <summary>Defines the <see cref="Title"/> property.</summary>
+    public static readonly StyledProperty<string?> TitleProperty = AvaloniaProperty.Register<ChoiceCard, string?>(nameof(Title));
+    /// <summary>Its name.</summary>
+    public string? Title { get => GetValue(TitleProperty); set => SetValue(TitleProperty, value); }
+
+    /// <summary>Defines the <see cref="Text"/> property.</summary>
+    public static readonly StyledProperty<string?> TextProperty = AvaloniaProperty.Register<ChoiceCard, string?>(nameof(Text));
+    /// <summary>What it does, in a sentence.</summary>
+    public string? Text { get => GetValue(TextProperty); set => SetValue(TextProperty, value); }
+
+    /// <summary>Defines the <see cref="Icon"/> property.</summary>
+    public static readonly StyledProperty<string?> IconProperty = AvaloniaProperty.Register<ChoiceCard, string?>(nameof(Icon));
+    /// <summary>The name of its icon.</summary>
+    public string? Icon { get => GetValue(IconProperty); set => SetValue(IconProperty, value); }
+}
+
+/// <summary>What a package holds: its name, its size, and a part for each kind of file with its count.</summary>
+/// <remarks><para>Use: Before an export or an upload, so that people see what goes out.</para><para>Not: For files to choose from; use Table.</para><para>Content: PackagePart elements, or items with the bindings.</para></remarks>
+/// <example><code>
+/// &lt;vs:PackageCard Title="cards.zip" Size="4.2 MB"&gt;&lt;vs:PackagePart Title="cards/" Detail="120"/&gt;&lt;vs:PackagePart Title="rarity.csv" Detail="1"/&gt;&lt;/vs:PackageCard&gt;
+/// </code></example>
+public partial class PackageCard : ItemsControl
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(PackageCard);
+
+    /// <summary>Defines the <see cref="Title"/> property.</summary>
+    public static readonly StyledProperty<string?> TitleProperty = AvaloniaProperty.Register<PackageCard, string?>(nameof(Title));
+    /// <summary>The name of the package.</summary>
+    public string? Title { get => GetValue(TitleProperty); set => SetValue(TitleProperty, value); }
+
+    /// <summary>Defines the <see cref="Size"/> property.</summary>
+    public static readonly StyledProperty<string?> SizeProperty = AvaloniaProperty.Register<PackageCard, string?>(nameof(Size));
+    /// <summary>How large it is.</summary>
+    public string? Size { get => GetValue(SizeProperty); set => SetValue(SizeProperty, value); }
+
+    /// <summary>Defines the <see cref="SizeTip"/> property.</summary>
+    public static readonly StyledProperty<string?> SizeTipProperty = AvaloniaProperty.Register<PackageCard, string?>(nameof(SizeTip));
+    /// <summary>How the size came about, in a tooltip.</summary>
+    public string? SizeTip { get => GetValue(SizeTipProperty); set => SetValue(SizeTipProperty, value); }
+
+    /// <summary>Defines the <see cref="IsPending"/> property.</summary>
+    public static readonly StyledProperty<bool> IsPendingProperty = AvaloniaProperty.Register<PackageCard, bool>(nameof(IsPending));
+    /// <summary>The size is not known for sure yet.</summary>
+    public bool IsPending { get => GetValue(IsPendingProperty); set => SetValue(IsPendingProperty, value); }
+
+    /// <summary>The name of a part.</summary>
+    [AssignBinding, InheritDataTypeFromItems(nameof(ItemsSource))]
+    public BindingBase? TitleBinding { get; set; }
+
+    /// <summary>Its count.</summary>
+    [AssignBinding, InheritDataTypeFromItems(nameof(ItemsSource))]
+    public BindingBase? DetailBinding { get; set; }
+
+    /// <summary>The name of its icon.</summary>
+    [AssignBinding, InheritDataTypeFromItems(nameof(ItemsSource))]
+    public BindingBase? IconBinding { get; set; }
+
+    /// <summary>Defines the <see cref="Lines"/> property.</summary>
+    public static readonly StyledProperty<int> LinesProperty = AvaloniaProperty.Register<PackageCard, int>(nameof(Lines), 2);
+    /// <summary>How many lines of parts a page has. 0 shows all.</summary>
+    public int Lines { get => GetValue(LinesProperty); set => SetValue(LinesProperty, value); }
+
+    /// <summary>Defines the <see cref="MinPartWidth"/> property.</summary>
+    public static readonly StyledProperty<double> MinPartWidthProperty = AvaloniaProperty.Register<PackageCard, double>(nameof(MinPartWidth), 160);
+    /// <summary>The least width of a part.</summary>
+    public double MinPartWidth { get => GetValue(MinPartWidthProperty); set => SetValue(MinPartWidthProperty, value); }
+
+    /// <summary>Defines the <see cref="Footer"/> property.</summary>
+    public static readonly StyledProperty<object?> FooterProperty = AvaloniaProperty.Register<PackageCard, object?>(nameof(Footer));
+    /// <summary>What stands below the parts, such as a note.</summary>
+    public object? Footer { get => GetValue(FooterProperty); set => SetValue(FooterProperty, value); }
+}
+
+/// <summary>One kind of file in a PackageCard.</summary>
+/// <remarks><para>Use: Inside a PackageCard.</para><para>Not: Anywhere else.</para></remarks>
+/// <example><code>
+/// &lt;vs:PackagePart Title="cards/" Detail="120"/&gt;
+/// </code></example>
+public partial class PackagePart : TemplatedControl
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(PackagePart);
+
+    /// <summary>Defines the <see cref="Title"/> property.</summary>
+    public static readonly StyledProperty<string?> TitleProperty = AvaloniaProperty.Register<PackagePart, string?>(nameof(Title));
+    /// <summary>Its name. One that ends in / is a folder, one with an extension gets the icon of its type.</summary>
+    public string? Title { get => GetValue(TitleProperty); set => SetValue(TitleProperty, value); }
+
+    /// <summary>Defines the <see cref="Detail"/> property.</summary>
+    public static readonly StyledProperty<string?> DetailProperty = AvaloniaProperty.Register<PackagePart, string?>(nameof(Detail));
+    /// <summary>Its count.</summary>
+    public string? Detail { get => GetValue(DetailProperty); set => SetValue(DetailProperty, value); }
+
+    /// <summary>Defines the <see cref="Icon"/> property.</summary>
+    public static readonly StyledProperty<string?> IconProperty = AvaloniaProperty.Register<PackagePart, string?>(nameof(Icon));
+    /// <summary>The name of another icon.</summary>
+    public string? Icon { get => GetValue(IconProperty); set => SetValue(IconProperty, value); }
+}
+
 /// <summary>Two values on one track: from and to.</summary>
 /// <remarks><para>Use: For a range where the feel matters more than the numbers, such as the brightness that a mark may have.</para><para>Not: For one value; use Slider. For two dates; use DatePicker twice.</para></remarks>
 /// <example><code>
