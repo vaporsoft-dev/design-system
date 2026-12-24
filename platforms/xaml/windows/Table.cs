@@ -365,7 +365,7 @@ public partial class Table
         else if (!header && width != _rowWidth) { _rowWidth = width; _header?.InvalidateMeasure(); }
         if (width == _laidOut) return _edges;
         _laidOut = width;
-        return _edges = Numbers.Edges(width, [.. Columns.Select(c => (c.Width.IsAbsolute ? c.Width.Value : double.NaN, c.Width.IsStar ? Math.Max(0.01, c.Width.Value) : 1, c.MinWidth))]);
+        return _edges = Numbers.Edges(width, Columns.Select(c => (c.Width.IsAbsolute ? c.Width.Value : double.NaN, c.Width.IsStar ? Math.Max(0.01, c.Width.Value) : 1, c.MinWidth)).ToArray());
     }
 }
 

@@ -282,7 +282,7 @@ public partial class FilePicker : Control, FileButton.IOwner
         _name = GetTemplateChild("PART_Name") as TextBox;
         _list = GetTemplateChild("PART_List") as ListView;
         if (_list == null) return;
-        _list.SelectionChanged += (_, _) => _browser.Select([.. _list.SelectedItems.OfType<FileEntry>()]);
+        _list.SelectionChanged += (_, _) => _browser.Select(_list.SelectedItems.OfType<FileEntry>().ToArray());
         _list.DoubleTapped += (_, e) => { if (EntryAt(e.OriginalSource) is { } entry) Enter(entry); };
         // Before the list, which would only select the row.
         _list.PreviewKeyDown += (_, e) =>
