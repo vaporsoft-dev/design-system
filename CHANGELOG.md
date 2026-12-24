@@ -2,6 +2,19 @@
 
 Every package (npm `@vaporsoft-dev/design-system`, NuGet `Vaporsoft.DesignSystem.Wpf` and `Vaporsoft.DesignSystem.Avalonia`) shares one version, the one in `package.json`, tagged `v<version>` when released. Each change that raises the version adds its lines under that version's heading (see README, Versions).
 
+## 0.2.0-alpha
+
+New on the web, for Avalonia and for WPF:
+
+- **FilePicker**, a dialog to open files, save under a name or choose a folder: places, the way to the open folder, search, sorting, file types, keyboard, and a question before it replaces a file. On the web `vsFiles.open(dialog, { read })` shows what your app lists; in Avalonia and WPF `await FilePicker.ShowAsync(this)` shows the disk.
+- **FileDrop** works: it takes files by drop or by click, refuses wrong types and sizes, and lists each file with its progress, Cancel and Retry. On the web the files are in the input and in the event `vs:files`; in Avalonia and WPF it is the control `vs:FileDrop`.
+
+Changed:
+
+- The loom fills one square at a time, left to right and row by row: each goes from 1% to 100% carmine before the next one starts, and full squares stay. That holds for the loader, the loom of Motion, and the loom of Progress and `Meter`.
+- The loom of Progress takes its value from `--v`, as the other bars do. Its classes `on` and `pt` are gone.
+- A Select sends `change` when its choice changes.
+
 ## 0.1.0-alpha
 
 An app can now be built from the package alone, by a person or an AI agent.

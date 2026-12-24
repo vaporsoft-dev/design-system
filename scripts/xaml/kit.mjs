@@ -430,6 +430,38 @@ export const CONTROLS = {
     },
     example: `<vs:Toast Title="Saved" Kind="Ok"/>`,
   },
+
+  // ---------- files ----------
+  FileDrop: {
+    base: 'TemplatedControl', web: 'FileDrop',
+    summary: 'A well that takes files by drop or by click, and lists them with their progress.',
+    use: 'For adding files to something: an upload, an import. Handle Added, then set Progress and call Done or Fail on each file.',
+    not: 'For one path in a form; use a TextBox with a button that shows a FilePicker.',
+    props: {
+      Accept: ['string', null, 'The types it takes, such as Images: .png .jpg; Archives: .zip. All when it is not set.'],
+      MaxSize: ['double', 'NaN', 'The largest file, in megabytes.'],
+      Multiple: ['bool', true, 'Takes more than one file. Without it a new file replaces the last one.'],
+      Hint: ['string', null, 'A line below, such as PNG, SVG or ZIP, up to 50 MB.'],
+    },
+    events: { Added: 'Files were added, or Retry was pressed on one. The files are in Files of the event.' },
+    example: `<vs:FileDrop Accept="Images: .png .svg; Archives: .zip" MaxSize="50" Hint="PNG, SVG or ZIP, up to 50 MB"/>`,
+  },
+  FilePicker: {
+    base: 'TemplatedControl', web: 'FilePicker',
+    summary: 'The files of the computer: places, folders, search, sorting and types, to open, save or choose a folder.',
+    use: 'From code: var paths = await FilePicker.ShowAsync(this, new() { Accept = "Images: .png .jpg" }). It is empty when the person cancels.',
+    not: 'For files dropped onto the app; use FileDrop. In a browser or on a phone, which have a picker of their own; use the StorageProvider.',
+    props: {
+      Mode: [['Open', 'Save', 'Folder'], 'Open', 'What it is for.'],
+      Path: ['string', null, 'The folder it is in. Starts in the home folder.', 'TwoWay'],
+      Accept: ['string', null, 'The types to choose from, such as Images: .png .jpg; Documents: .pdf. In Save the first one is added to a name without it.'],
+      Multiple: ['bool', false, 'Whether more than one file can be opened.'],
+      FileName: ['string', null, 'The name in the field: what to save as.', 'TwoWay'],
+      Title: ['string', null, 'The title of the window that ShowAsync opens, when Open file, Save as or Choose a folder does not say enough.'],
+    },
+    events: { Accepted: 'Open, Save or Choose was pressed. The paths are in Paths of the event.', Cancelled: 'Cancel or Esc was pressed.' },
+    example: `<vs:FilePicker Mode="Save" FileName="report.pdf" Accept="PDF: .pdf"/>`,
+  },
   Icon: {
     base: 'Control', web: 'Glyphs',
     summary: 'An icon by name, in the colour of the text around it.',
@@ -450,6 +482,7 @@ export const ENUMS = {
   'System,Light,Dark': ['ThemeChoice', 'The theme of an app.', ['The theme of the computer.', 'Always light.', 'Always dark.']],
   'Bar,Segments,Loom': ['MeterLook', 'How a meter is drawn.', ['One bar.', 'A row of segments.', 'Three by three squares.']],
   'None,Ascending,Descending': ['SortOrder', 'How a column is sorted.', ['Not.', 'From low to high.', 'From high to low.']],
+  'Open,Save,Folder': ['FilePickerMode', 'What a file picker is for.', null], // in shared/Files.cs
   'Windows,Mac,Linux': ['Platform', 'An operating system.', ['Windows.', 'macOS.', 'Linux.']],
 };
 

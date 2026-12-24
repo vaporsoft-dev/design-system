@@ -61,7 +61,11 @@ public partial class Meter
             double X(int c) => Math.Round(c * (w + Gap) / columns);
             double Y(int r) => Math.Round(r * (h + Gap) / rows);
             var (c, r) = (i % columns, i / columns);
-            Box(new(X(c), Y(r), Math.Max(0, X(c + 1) - X(c) - Gap), Math.Max(0, Y(r + 1) - Y(r) - Gap)), i < full ? Fill : Track);
+            var box = new Rect(X(c), Y(r), Math.Max(0, X(c + 1) - X(c) - Gap), Math.Max(0, Y(r + 1) - Y(r) - Gap));
+            var part = Look == MeterLook.Loom ? Math.Clamp(Share * 9 - i, 0, 1) : i < full ? 1 : 0;
+            if (part < 1) Box(box, Track);
+            // The square the loom is at has the colour as far as it is.
+            using (context.PushOpacity(part)) if (part > 0) Box(box, Fill);
         }
 
         void Box(Rect box, IBrush? brush) { if (brush != null && box is { Width: > 0, Height: > 0 }) context.FillRectangle(brush, box); }
