@@ -16,7 +16,7 @@ export const CONTROLS = {
     base: 'Window', web: 'AppWindow',
     summary: 'The window of an app: title bar, sidebar, page and status bar.',
     use: 'As the main window of every app. It draws the title bar and shows toasts.',
-    not: 'For a dialog; use a plain Window.',
+    not: 'For a dialog; use Dialog.',
     content: 'The page: an AppPage, or a ContentControl bound to the current one.',
     props: {
       Mark: ['string', null, 'The kanji on the seal in the title bar.'],
@@ -446,6 +446,28 @@ export const CONTROLS = {
     events: { Added: 'Files were added, or Retry was pressed on one. The files are in Files of the event.' },
     example: `<vs:FileDrop Accept="Images: .png .svg; Archives: .zip" MaxSize="50" Hint="PNG, SVG or ZIP, up to 50 MB"/>`,
   },
+  Dialog: {
+    base: 'ContentControl', web: 'Dialog',
+    summary: 'A question or a form over the dimmed page of the window. Dialogs can stack.',
+    use: 'For a decision that stops everything else. From code: if (await Dialog.ConfirmAsync(this, "Delete 3 exports?", "You can’t undo this.", "Delete 3 files", danger: true)). For a form: var name = await Dialog.ShowAsync<string>(this, dialog), which waits until dialog.Close(name).',
+    not: 'For a message; use Toast. For a long form; use a page. For files; use FilePicker.',
+    content: 'What happens, or the fields. It scrolls when the window is too low. A form starts in its first field, a question on its safest button.',
+    props: {
+      Title: ['string', null, 'The decision, such as Delete 3 exports?'],
+      Icon: ['string', null, 'The name of an icon before the title.'],
+      Size: [['Small', 'Medium', 'Large', 'Wide'], 'Small', 'The widest it gets.'],
+      IsDanger: ['bool', false, 'It can’t be undone: a warning before the title.'],
+      Actions: ['controls', null, 'The buttons at the end of the foot, the main one last. One with IsCancel closes the dialog, and Esc presses it. Enter presses the one with IsDefault.'],
+      Note: ['object', null, 'What stands at the start of the foot: a hint, a status or a second action.'],
+      ShowClose: ['bool', true, 'Whether there is a close button beside the title.'],
+      ClosesOutside: ['bool', false, 'Whether a click beside the dialog closes it too.'],
+    },
+    events: { Dismissing: 'The person closes the dialog without an answer. Set Cancel to keep it open, such as while it saves.' },
+    example: `<vs:Dialog Title="Rename recipe" xmlns="https://github.com/avaloniaui" xmlns:vs="urn:vaporsoft">
+  <TextBox Text="Neon alley"/>
+  <vs:Dialog.Actions><Button Content="Cancel" IsCancel="True"/><Button Content="Rename" Classes="primary" IsDefault="True"/></vs:Dialog.Actions>
+</vs:Dialog>`,
+  },
   FilePicker: {
     base: 'TemplatedControl', web: 'FilePicker',
     summary: 'The files of the computer: places, folders, search, sorting and types, to open, save or choose a folder.',
@@ -502,6 +524,7 @@ export const ENUMS = {
   'Bar,Segments,Loom': ['MeterLook', 'How a meter is drawn.', ['One bar.', 'A row of segments.', 'Three by three squares.']],
   'None,Ascending,Descending': ['SortOrder', 'How a column is sorted.', ['Not.', 'From low to high.', 'From high to low.']],
   'Open,Save,Folder': ['FilePickerMode', 'What a file picker is for.', null], // in shared/Files.cs
+  'Small,Medium,Large,Wide': ['DialogSize', 'How wide a dialog gets.', ['420, for a question.', '520, for a few fields.', '640, for a form.', '800, for a form in two columns or a table.']],
   'Key,Flat,Ink,Cap,Text': ['KeyLook', 'How the keys of a shortcut are drawn.', ['On a frame with a thicker lower edge.', 'With an even frame, for menus and tables.', 'On an ink plate, for a first start and an empty state.', 'As a large key with its name in the corner, for a list of shortcuts.', 'As text with a line below, for running text.']],
   'Windows,Mac,Linux': ['Platform', 'An operating system.', ['Windows.', 'macOS.', 'Linux.']],
 };

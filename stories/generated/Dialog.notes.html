@@ -1,2 +1,16 @@
-<p>Centred over a 48% ink scrim (64% in dark). 420 px wide for confirms, up to 640 for forms. The title says the decision; the body says what happens; the footer on the well has the actions, primary or danger on the right. Focus starts on the safest action; Esc cancels. Destructive dialogs name the thing and say it cannot be undone.</p>
+<p>Centred over a 48% ink scrim (64% in dark). The title says the decision; the body says what happens; the foot on the well has the actions, primary or danger on the right. Destructive dialogs name the thing and say it cannot be undone.</p>
 <ul><li><strong>Use it for</strong> a decision that stops everything else.</li><li><strong>Not for</strong> a message; use Toast. A long form; use a page or Drawer.</li></ul>
+<h3>Sizes</h3>
+<table><thead><tr><th>Class</th><th>Width</th><th>For</th></tr></thead><tbody><tr><td>none</td><td>420</td><td>a question</td></tr><tr><td><code>md</code></td><td>520</td><td>a few fields</td></tr><tr><td><code>lg</code></td><td>640</td><td>a form</td></tr><tr><td><code>wide</code></td><td>800</td><td>a form in two columns, or a table</td></tr></tbody></table>
+<p>A dialog never gets larger than the page: the body scrolls, and the title and the buttons stay. Add <code>dz</code> and a <code>warning</code> glyph before the title for something that can’t be undone. A <code>.dlg-n</code> at the start of the foot holds a hint, such as the keys.</p>
+<h3>Behaviour</h3>
+<p>Leave <code>open</code> off the element and open it with <code>js/vaporsoft.js</code>:</p>
+<pre><code>vsDialog.open(document.getElementById('rename')).then(function (answer) {
+  if (answer === 'save') { … }        // '' when the person leaves
+});</code></pre>
+<ul><li>A button with a <code>value</code> closes the dialog with that answer; <code>data-close</code>, Esc and the close button leave it without one. <code>vsDialog.close(dialog, 'save')</code> does it from code.</li><li>With <code>{ outside: true }</code> a click beside it leaves too.</li><li>To keep it open, such as while it saves, call <code>preventDefault()</code> on its <code>cancel</code> event.</li><li>A form starts in its first field, a question on its safest button. The focus stays inside and goes back to where it was.</li><li>A dialog can open another one. Only the top one dims.</li></ul>
+<h3>In apps</h3>
+<pre><code>if (await Dialog.ConfirmAsync(this, "Delete 3 exports?", "You can’t undo this.", "Delete 3 files", danger: true)) …
+
+var name = await Dialog.ShowAsync&lt;string&gt;(this, new Dialog { Title = "Rename recipe", Content = field, Actions = { cancel, rename } });</code></pre>
+<p>The page below can’t be used, and the title bar still moves and closes the window. Shortcuts that the app puts on the window itself keep working, so check <code>IsOpen</code> in those that must not.</p>

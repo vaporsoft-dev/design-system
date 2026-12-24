@@ -4563,3 +4563,19 @@ label.drop{cursor:pointer}
 .srch .xb:hover{color:var(--ink)}
 .srch .xb:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
 .srch input::-webkit-search-cancel-button{display:none}
+
+/* ---------- Dialog: opens over the page, and scrolls inside when the page is low ---------- */
+.dlg{display:flex;flex-direction:column}
+.dlg-h,.dlg-f{flex:none}
+.dlg-b{overflow-y:auto;min-height:0}
+.dlg.md{max-width:520px}
+.dlg.lg{max-width:640px}
+.dlg.wide{max-width:800px}
+.dlg-n{display:flex;align-items:center;gap:8px;margin-right:auto;font-size:12px;color:var(--soft)}
+dialog.dlg{box-sizing:border-box;margin:0;padding:0;position:relative;overflow:visible;color:var(--ink);font:400 14px/1.5 var(--font-body);max-height:calc(100dvh - 32px)}
+dialog.dlg:not([open]){display:none}
+dialog.dlg:modal{position:fixed;inset:0;margin:auto;width:calc(100% - 32px)}
+.dlg::backdrop{background:color-mix(in srgb,var(--overlay) 48%,transparent)}
+[data-theme=dark] .dlg::backdrop{background:color-mix(in srgb,var(--overlay) 64%,transparent)}
+/* below another dialog, whose page is dimmed already */
+.dlg.under::backdrop{background:none}

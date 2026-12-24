@@ -1,11 +1,11 @@
-<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+<dialog class="dlg" open aria-labelledby="dialog-title">
   <div class="dlg-h">
     <h3 id="dialog-title">Title</h3>
-    <button class="ib2" type="button" aria-label="Close"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button>
+    <button class="ib2" type="button" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button>
   </div>
   <div class="dlg-b">Description text.</div>
   <div class="dlg-f">
-    <button class="btn sm" type="button">Cancel</button>
-    <button class="btn sm p" type="button">Save</button>
+    <button class="btn sm" type="button" data-close>Cancel</button>
+    <button class="btn sm p" type="button" value="save">Save</button>
   </div>
-</div>
+</dialog>

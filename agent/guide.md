@@ -82,6 +82,7 @@ public partial class MainWindow : AppWindow
 - Set `x:DataType` on the window or page for compiled bindings.
 - A web component without a control here is in `agent/snippets/<Name>.axaml`, ready to paste.
 - `Toast.Show(this, "Saved")` shows a message from any control.
+- `if (await Dialog.ConfirmAsync(this, "Delete 3 exports?", "You can’t undo this.", "Delete 3 files", danger: true))` asks for a yes. For a form: `await Dialog.ShowAsync<string>(this, dialog)`, which waits until `dialog.Close(name)`. A button with `IsCancel` closes by itself.
 - `await FilePicker.ShowAsync(this, new() { Accept = "Images: .png .jpg" })` asks for files and gives their paths. `Mode` also saves or chooses a folder.
 - An icon of your own: `Icons.Add("dice", "M4 4h16v16h-16Z")` when the app starts, then `Kind="dice"` like any other.
 - High contrast follows the computer. To offer it as a setting, set `HighContrast` on the theme.
@@ -160,7 +161,7 @@ npm install @vaporsoft-dev/design-system
 - Each component lists its stylesheets in `css`: load `core.min.css` first, then those. Or write the page and let the check print the lines: `npx vaporsoft-check page.html --css`. `css/vaporsoft.min.css` holds everything ({{cssAll}}) if you do not want to choose.
 - `data-theme` is `light` or `dark`, on `<html>` or on any wrapper.
 - Colours, when you draw something yourself: `var(--ink)`. The names are the same as for XAML, in lower case with dashes: `--line-strong`.
-- The script makes controls respond. It needs no setup, also for content added later. A `drop` gives its files with the event `vs:files`, and `vsFiles.open` asks for files your app lists; see the README of FileDrop and FilePicker.
+- The script makes controls respond. It needs no setup, also for content added later. A `drop` gives its files with the event `vs:files`, and `vsFiles.open` asks for files your app lists; see the README of FileDrop and FilePicker. `vsDialog.open(dialog)` shows a `dlg` over the page and gives the `value` of the button that was pressed.
 - An icon by name: `<svg class="i" aria-hidden="true"><use href="node_modules/@vaporsoft-dev/design-system/icons/glyphs.svg#search-16"/></svg>`. Leave out `-16` above 20 px. The file must come from the same site as the page.
 
 Which component:

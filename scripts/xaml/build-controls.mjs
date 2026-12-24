@@ -19,6 +19,12 @@ const X = 'http://schemas.microsoft.com/winfx/2006/xaml';
 const AS_CONTROL = {
   Kbd: { avalonia: '<vs:KeyCaps Text="Ctrl K"/>' },
   SearchField: { avalonia: '<vs:SearchField Shortcut="/"/>' },
+  Dialog: { avalonia: `<vs:Dialog Title="Title" Content="Description text.">
+  <vs:Dialog.Actions>
+    <Button Content="Cancel" IsCancel="True"/>
+    <Button Content="Save" Classes="primary" IsDefault="True"/>
+  </vs:Dialog.Actions>
+</vs:Dialog>` },
   FileDrop: '<vs:FileDrop Accept="Images: .png .svg; Archives: .zip" MaxSize="50" Hint="PNG, SVG or ZIP, up to 50 MB"/>',
   FilePicker: '<vs:FilePicker Accept="Images: .png .jpg; Documents: .pdf" Multiple="True" Height="480" BorderThickness="1"/>',
 };

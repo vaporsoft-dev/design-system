@@ -17,7 +17,7 @@
             <vs:VsWindowFrame Name="PART_Frame" DrivesWindow="True" Background="{TemplateBinding Background}" Title="{TemplateBinding Title}" Subtitle="{TemplateBinding Subtitle}"
                               Mark="{TemplateBinding Mark}" Menu="{TemplateBinding Menu}" Tabs="{TemplateBinding Tabs}" Footer="{TemplateBinding StatusBar}">
               <vs:VsWindowFrame.Tools>
-                <ItemsControl ItemsSource="{TemplateBinding Tools}" Focusable="False"><ItemsControl.ItemsPanel><ItemsPanelTemplate><vs:Beside Spacing="0"/></ItemsPanelTemplate></ItemsControl.ItemsPanel></ItemsControl>
+                <ItemsControl ItemsSource="{Binding $parent[vs:AppWindow].Tools}" Focusable="False"><ItemsControl.ItemsPanel><ItemsPanelTemplate><vs:Beside Spacing="0"/></ItemsPanelTemplate></ItemsControl.ItemsPanel></ItemsControl>
               </vs:VsWindowFrame.Tools>
               <Grid ColumnDefinitions="Auto,*">
                 <Border Width="{TemplateBinding SidebarWidth}" Background="{DynamicResource Vs.Brush.Alt}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,1,0"
@@ -644,6 +644,48 @@
           </Border>
         </ControlTemplate>
       </Setter>
+    </ControlTheme>
+
+    <!-- ===================== dialog ===================== -->
+    <ControlTheme x:Key="{x:Type vs:Dialog}" TargetType="vs:Dialog">
+      <Setter Property="Background" Value="{DynamicResource Vs.Brush.Panel}"/>
+      <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="4"/>
+      <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Body}"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="Padding" Value="24,8,24,16"/>
+      <Setter Property="MaxWidth" Value="420"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" BoxShadow="{DynamicResource Vs.Shadow.Lift}">
+            <DockPanel>
+              <DockPanel DockPanel.Dock="Top" Margin="24,16,16,4" HorizontalSpacing="12">
+                <vs:Icon Name="Glyph" Kind="{TemplateBinding Icon}" Size="20" Margin="0,4,0,0" VerticalAlignment="Top" IsVisible="{TemplateBinding Icon, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+                <Button Name="PART_Close" DockPanel.Dock="Right" Classes="ghost small" vs:Icon.Lead="close" VerticalAlignment="Top" ToolTip.Tip="Close" IsVisible="{TemplateBinding ShowClose}"/>
+                <TextBlock Text="{TemplateBinding Title}" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="20" FontWeight="SemiBold" LineHeight="28" TextWrapping="Wrap" AutomationProperties.HeadingLevel="1"/>
+              </DockPanel>
+              <Border Name="Foot" DockPanel.Dock="Bottom" Background="{DynamicResource Vs.Brush.Well}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,1,0,0" Padding="16,12" CornerRadius="0,0,3,3">
+                <DockPanel HorizontalSpacing="12">
+                  <ItemsControl Name="PART_Actions" DockPanel.Dock="Right" ItemsSource="{TemplateBinding Actions}" Focusable="False"><ItemsControl.ItemsPanel><ItemsPanelTemplate><vs:Beside Spacing="12"/></ItemsPanelTemplate></ItemsControl.ItemsPanel></ItemsControl>
+                  <ContentPresenter Name="PART_Note" Content="{TemplateBinding Note}" VerticalAlignment="Center" HorizontalAlignment="Left" FontSize="12" Foreground="{DynamicResource Vs.Brush.Soft}"/>
+                </DockPanel>
+              </Border>
+              <ScrollViewer Name="Scroll" HorizontalScrollBarVisibility="Disabled">
+                <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" Padding="{TemplateBinding Padding}" Foreground="{DynamicResource Vs.Brush.Soft}" TextBlock.TextWrapping="Wrap" TextBlock.LineHeight="21" HorizontalContentAlignment="Stretch"/>
+              </ScrollViewer>
+            </DockPanel>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^[Size=Medium]"><Setter Property="MaxWidth" Value="520"/></Style>
+      <Style Selector="^[Size=Large]"><Setter Property="MaxWidth" Value="640"/></Style>
+      <Style Selector="^[Size=Wide]"><Setter Property="MaxWidth" Value="800"/></Style>
+      <Style Selector="^[IsDanger=True]"><Setter Property="Icon" Value="warning"/></Style>
+      <Style Selector="^[IsDanger=True] /template/ vs|Icon#Glyph"><Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Danger}"/></Style>
+      <Style Selector="^:bare /template/ Border#Foot"><Setter Property="IsVisible" Value="False"/></Style>
     </ControlTheme>
 
     <!-- ===================== files ===================== -->

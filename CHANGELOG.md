@@ -8,8 +8,11 @@ The parts an app had to draw itself, for the web and Avalonia:
 
 - **KeyCaps** (`Kbd` on the web) draws a shortcut from its text, `Ctrl Shift Z` or `Middle drag`, with icons for the mouse, the arrows and the special keys, and reads it out in words.
 - **SearchField** works: its hint gives its place to a clear button, Esc clears, and its shortcut goes to the field from anywhere. On the web add the class `srch` to the field.
+- **Dialog** asks a question or shows a form over the dimmed page and waits for the answer: `await Dialog.ConfirmAsync(…)` or `ShowAsync` in Avalonia, `vsDialog.open(dialog)` on the web. Dialogs stack, keep the focus inside and give it back, scroll in a small window, and come in four widths. On the web the snippet is now a `<dialog>`.
 - `Icons.Add("dice", "M4 4h16v16h-16Z")` adds an icon of your own to an Avalonia app, which then works by its name like all others.
 - 15 glyphs: `paint-bucket`, `line`, `rectangle`, `circle`, `triangle`, `checkerboard`, `key-space`, and the buttons and the wheel of the mouse from `mouse-left` to `mouse-scroll-down`.
+
+Fixed: the buttons in `AppWindow.Tools` did not show in Avalonia.
 
 ## 0.2.0-alpha
 

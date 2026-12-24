@@ -76,6 +76,19 @@ public enum SortOrder
     Descending,
 }
 
+/// <summary>How wide a dialog gets.</summary>
+public enum DialogSize
+{
+    /// <summary>420, for a question.</summary>
+    Small,
+    /// <summary>520, for a few fields.</summary>
+    Medium,
+    /// <summary>640, for a form.</summary>
+    Large,
+    /// <summary>800, for a form in two columns or a table.</summary>
+    Wide,
+}
+
 /// <summary>How the keys of a shortcut are drawn.</summary>
 public enum KeyLook
 {
@@ -103,7 +116,7 @@ public enum Platform
 }
 
 /// <summary>The window of an app: title bar, sidebar, page and status bar.</summary>
-/// <remarks><para>Use: As the main window of every app. It draws the title bar and shows toasts.</para><para>Not: For a dialog; use a plain Window.</para><para>Content: The page: an AppPage, or a ContentControl bound to the current one.</para></remarks>
+/// <remarks><para>Use: As the main window of every app. It draws the title bar and shows toasts.</para><para>Not: For a dialog; use Dialog.</para><para>Content: The page: an AppPage, or a ContentControl bound to the current one.</para></remarks>
 /// <example><code>
 /// &lt;vs:AppWindow xmlns="https://github.com/avaloniaui" xmlns:vs="urn:vaporsoft"
 ///               Title="Sample" Mark="彰" Look="Studio" Width="1200" Height="800"&gt;
@@ -1055,6 +1068,60 @@ public partial class FileDrop : TemplatedControl
     public static readonly StyledProperty<string?> HintProperty = AvaloniaProperty.Register<FileDrop, string?>(nameof(Hint));
     /// <summary>A line below, such as PNG, SVG or ZIP, up to 50 MB.</summary>
     public string? Hint { get => GetValue(HintProperty); set => SetValue(HintProperty, value); }
+}
+
+/// <summary>A question or a form over the dimmed page of the window. Dialogs can stack.</summary>
+/// <remarks><para>Use: For a decision that stops everything else. From code: if (await Dialog.ConfirmAsync(this, "Delete 3 exports?", "You can’t undo this.", "Delete 3 files", danger: true)). For a form: var name = await Dialog.ShowAsync&lt;string&gt;(this, dialog), which waits until dialog.Close(name).</para><para>Not: For a message; use Toast. For a long form; use a page. For files; use FilePicker.</para><para>Content: What happens, or the fields. It scrolls when the window is too low. A form starts in its first field, a question on its safest button.</para></remarks>
+/// <example><code>
+/// &lt;vs:Dialog Title="Rename recipe" xmlns="https://github.com/avaloniaui" xmlns:vs="urn:vaporsoft"&gt;
+///   &lt;TextBox Text="Neon alley"/&gt;
+///   &lt;vs:Dialog.Actions&gt;&lt;Button Content="Cancel" IsCancel="True"/&gt;&lt;Button Content="Rename" Classes="primary" IsDefault="True"/&gt;&lt;/vs:Dialog.Actions&gt;
+/// &lt;/vs:Dialog&gt;
+/// </code></example>
+public partial class Dialog : ContentControl
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(Dialog);
+
+    /// <summary>Defines the <see cref="Title"/> property.</summary>
+    public static readonly StyledProperty<string?> TitleProperty = AvaloniaProperty.Register<Dialog, string?>(nameof(Title));
+    /// <summary>The decision, such as Delete 3 exports?</summary>
+    public string? Title { get => GetValue(TitleProperty); set => SetValue(TitleProperty, value); }
+
+    /// <summary>Defines the <see cref="Icon"/> property.</summary>
+    public static readonly StyledProperty<string?> IconProperty = AvaloniaProperty.Register<Dialog, string?>(nameof(Icon));
+    /// <summary>The name of an icon before the title.</summary>
+    public string? Icon { get => GetValue(IconProperty); set => SetValue(IconProperty, value); }
+
+    /// <summary>Defines the <see cref="Size"/> property.</summary>
+    public static readonly StyledProperty<DialogSize> SizeProperty = AvaloniaProperty.Register<Dialog, DialogSize>(nameof(Size));
+    /// <summary>The widest it gets.</summary>
+    public DialogSize Size { get => GetValue(SizeProperty); set => SetValue(SizeProperty, value); }
+
+    /// <summary>Defines the <see cref="IsDanger"/> property.</summary>
+    public static readonly StyledProperty<bool> IsDangerProperty = AvaloniaProperty.Register<Dialog, bool>(nameof(IsDanger));
+    /// <summary>It can’t be undone: a warning before the title.</summary>
+    public bool IsDanger { get => GetValue(IsDangerProperty); set => SetValue(IsDangerProperty, value); }
+
+    /// <summary>Defines the <see cref="Actions"/> property.</summary>
+    public static readonly DirectProperty<Dialog, Controls> ActionsProperty = AvaloniaProperty.RegisterDirect<Dialog, Controls>(nameof(Actions), o => o.Actions);
+    /// <summary>The buttons at the end of the foot, the main one last. One with IsCancel closes the dialog, and Esc presses it. Enter presses the one with IsDefault.</summary>
+    public Controls Actions { get; } = [];
+
+    /// <summary>Defines the <see cref="Note"/> property.</summary>
+    public static readonly StyledProperty<object?> NoteProperty = AvaloniaProperty.Register<Dialog, object?>(nameof(Note));
+    /// <summary>What stands at the start of the foot: a hint, a status or a second action.</summary>
+    public object? Note { get => GetValue(NoteProperty); set => SetValue(NoteProperty, value); }
+
+    /// <summary>Defines the <see cref="ShowClose"/> property.</summary>
+    public static readonly StyledProperty<bool> ShowCloseProperty = AvaloniaProperty.Register<Dialog, bool>(nameof(ShowClose), true);
+    /// <summary>Whether there is a close button beside the title.</summary>
+    public bool ShowClose { get => GetValue(ShowCloseProperty); set => SetValue(ShowCloseProperty, value); }
+
+    /// <summary>Defines the <see cref="ClosesOutside"/> property.</summary>
+    public static readonly StyledProperty<bool> ClosesOutsideProperty = AvaloniaProperty.Register<Dialog, bool>(nameof(ClosesOutside));
+    /// <summary>Whether a click beside the dialog closes it too.</summary>
+    public bool ClosesOutside { get => GetValue(ClosesOutsideProperty); set => SetValue(ClosesOutsideProperty, value); }
 }
 
 /// <summary>The files of the computer: places, folders, search, sorting and types, to open, save or choose a folder.</summary>

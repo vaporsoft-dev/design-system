@@ -116,7 +116,7 @@ public partial class SearchField
     void WindowKey(object? sender, KeyEventArgs e)
     {
         var keys = e.KeyModifiers;
-        if (e.Handled || !IsEffectivelyVisible || !IsEffectivelyEnabled || !KeyParts.Matches(Shortcut, e.Key.ToString(), e.KeySymbol,
+        if (e.Handled || !IsEffectivelyVisible || !IsEffectivelyEnabled || Dialog.Covers(this) || !KeyParts.Matches(Shortcut, e.Key.ToString(), e.KeySymbol,
             keys.HasFlag(KeyModifiers.Control), keys.HasFlag(KeyModifiers.Shift), keys.HasFlag(KeyModifiers.Alt), keys.HasFlag(KeyModifiers.Meta))) return;
         if (KeyParts.Types(Shortcut) && _window?.FocusManager?.GetFocusedElement() is TextBox) return;
         Focus();

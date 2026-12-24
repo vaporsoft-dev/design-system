@@ -928,4 +928,32 @@
       e.preventDefault(); inp.focus(); inp.select(); return true;
     });
   });
+
+  // ---- Dialog -------------------------------------------------------------------
+  // vsDialog.open(dialog, { outside: true }).then(function (answer) { … }): the browser
+  // stacks the dialogs, keeps the focus in and gives it back. The answer is the value of
+  // the button that was pressed, or '' when the person leaves.
+  var dialogs = [];
+  function dialogTop() { dialogs.forEach(function (d, i) { d.classList.toggle('under', i < dialogs.length - 1); }); }
+  function dialogOpen(dlg, o) {
+    if (dialogs.indexOf(dlg) >= 0) return Promise.reject(new Error('This dialog is already open.'));
+    dlg.removeAttribute('open'); dlg.returnValue = ''; dlg.__outside = !!(o && o.outside);
+    dlg.showModal(); dialogs.push(dlg); dialogTop();
+    // A form starts in its first field, a question on its safest button.
+    var first = ['[autofocus]', '.dlg-b :is(input,textarea,select):not(:disabled,[type=hidden])', '.dlg-f [data-close]', '.dlg-f button'].reduce(function (found, s) { return found || dlg.querySelector(s); }, null);
+    if (first) first.focus();
+    return new Promise(function (resolve) {
+      dlg.addEventListener('close', function () { dialogs.splice(dialogs.indexOf(dlg), 1); dialogTop(); resolve(dlg.returnValue); }, { once: true });
+    });
+  }
+  // As Esc does: the page can call preventDefault on the cancel event to keep it open.
+  function dialogLeave(dlg) { if (dlg.dispatchEvent(new Event('cancel', { cancelable: true }))) dlg.close(''); }
+  doc.addEventListener('click', function (e) {
+    var b = closest(e.target, '.dlg button'), dlg = b && closest(b, 'dialog.dlg'); if (!dlg || dialogs.indexOf(dlg) < 0) return;
+    if (b.hasAttribute('data-close')) dialogLeave(dlg);
+    else if (b.value && closest(b, '.dlg-f')) dlg.close(b.value);
+  });
+  // The press, not the click, which also lands here when a selection in the dialog ends outside.
+  doc.addEventListener('pointerdown', function (e) { if (e.target.__outside && dialogs.indexOf(e.target) >= 0) dialogLeave(e.target); });
+  window.vsDialog = { open: dialogOpen, close: function (dlg, answer) { dlg.close(answer == null ? '' : String(answer)); } };
 })();
