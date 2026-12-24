@@ -59,7 +59,7 @@ export function buildControls(repo) {
     const snippet = path.join(dir, name, 'snippet.html');
     if (!fs.existsSync(snippet)) continue;
     const control = typeof AS_CONTROL[name] === 'string' ? { wpf: AS_CONTROL[name], avalonia: AS_CONTROL[name] } : AS_CONTROL[name] || {};
-    const asControl = { wpf: control.wpf && `${control.wpf}\n`, avalonia: control.avalonia && `${control.avalonia.replace(' ', ' xmlns:vs="urn:vaporsoft" ')}\n` };
+    const asControl = { wpf: control.wpf && `${control.wpf}\n`, avalonia: control.avalonia && `${control.avalonia.replace(/^<[\w:]+/, '$& xmlns:vs="urn:vaporsoft"')}\n` };
     if (asControl.wpf && asControl.avalonia) {
       const wpf = `components/${name}/snippet.wpf.xaml`, avalonia = `components/${name}/snippet.avalonia.axaml`;
       files.push([wpf, asControl.wpf], [avalonia, asControl.avalonia]);
