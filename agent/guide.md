@@ -84,6 +84,8 @@ public partial class MainWindow : AppWindow
 - `Toast.Show(this, "Saved")` shows a message from any control.
 - Tools for the content below: `<vs:Toolbar>` with a `<vs:ToolGroup>` for each kind of tool. Groups wrap whole; `Stretch` fills the line, `AtEnd` goes to its far end.
 - A small picture to draw on or look at closely: `<vs:PixelCanvas Source="{Binding Picture}" StrokeStarted="…" StrokeMoved="…"/>`. Draw into your bitmap and call `Refresh()`. See the recipe `EditorPage`.
+- An order that people change: `vs:Reorder.IsEnabled="True" vs:Reorder.Moved="Move"` on a ListBox, a TreeView or a Table, and `list.Move(e.From, e.To)` in the method.
+- The menu of a table row: `<vs:Table.RowMenu><MenuFlyout>…` with bindings to the item of the row.
 - From and to on one track: `<vs:RangeSlider Start="…" End="…"/>`. A picture size: `<vs:SizeField PixelWidth="…" PixelHeight="…"/>`. Any color: `<vs:ColorPicker Color="…"/>`.
 - `if (await Dialog.ConfirmAsync(this, "Delete 3 exports?", "You can’t undo this.", "Delete 3 files", danger: true))` asks for a yes. For a form: `await Dialog.ShowAsync<string>(this, dialog)`, which waits until `dialog.Close(name)`. A button with `IsCancel` closes by itself.
 - `await FilePicker.ShowAsync(this, new() { Accept = "Images: .png .jpg" })` asks for files and gives their paths. `Mode` also saves or chooses a folder.

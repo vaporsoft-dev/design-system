@@ -1,0 +1,1 @@
+<ListBox xmlns:vs="urn:vaporsoft" vs:Reorder.IsEnabled="True"><ListBoxItem>Background</ListBoxItem><ListBoxItem>Body</ListBoxItem><ListBoxItem>Hat</ListBoxItem></ListBox>

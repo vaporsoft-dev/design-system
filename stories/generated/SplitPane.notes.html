@@ -1,2 +1,6 @@
 <p>Panes meet at a 7 px handle with a two-line grip. The handle turns carmine while dragged or focused; arrow keys move it 16 px, Home and End collapse a side. Remember each pane's size.</p>
 <ul><li><strong>Use it for</strong> two or three areas whose widths people change.</li><li><strong>Not for</strong> a fixed layout; use CSS grid.</li></ul>
+<h3>Behaviour</h3>
+<p>With <code>js/vaporsoft.js</code> the handle moves by mouse, finger and keys. The element sends <code>vs:split</code> with <code>at</code>, the width of the first pane in percent, and <code>vsSplit.set(el, 30)</code> sets it.</p>
+<h3>In apps</h3>
+<p>Avalonia's <code>GridSplitter</code> has this look, between columns and between rows.</p>

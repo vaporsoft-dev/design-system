@@ -1820,6 +1820,23 @@
    }
   },
   {
+   "name": "Reorder",
+   "title": "07 Data/Order/Reorder",
+   "subtitle": "Rows that people put in another order",
+   "section": "DT",
+   "kanji": "数",
+   "id": "VS-DT-01",
+   "subsection": "07.6",
+   "snippet": "components/Reorder/snippet.html",
+   "preview": "components/Reorder/preview.html",
+   "readme": "components/Reorder/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/Reorder/snippet.wpf.xaml",
+    "avalonia": "components/Reorder/snippet.avalonia.axaml"
+   }
+  },
+  {
    "name": "Badges",
    "title": "08 Badges and tags/Overview",
    "subtitle": "Section 08: Small labels: status, language, platform, repository and tags.",

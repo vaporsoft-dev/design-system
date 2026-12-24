@@ -81,3 +81,21 @@ dialog.dlg:modal{position:fixed;inset:0;margin:auto;width:calc(100% - 32px)}
 .cp-in{display:flex;gap:8px;align-items:center}
 .cp-in .iw{flex:1;min-width:0;font-family:var(--font-mono)}
 .cp-now{flex:none;width:32px;height:32px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--now,#a11f31)}
+
+/* ---------- Reorder ---------- */
+.grip{display:inline-grid;place-items:center;width:24px;height:24px;margin:-4px 0;padding:0;border:0;border-radius:var(--radius-sm);background:none;color:var(--mute);cursor:grab;touch-action:none}
+.grip .i{width:16px;height:16px}
+.grip:hover{color:var(--ink)}
+.grip:focus-visible,.dtb tr:focus-visible,.tr:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.lr>.grip+span{flex:1}
+.ro-line{position:fixed;z-index:var(--z-overlay,60);height:2px;background:var(--carmine);pointer-events:none}
+.ro-drag,.ro-drag *{cursor:grabbing!important;user-select:none!important}
+
+/* ---------- a tree and a split pane that work ---------- */
+.tr[hidden]{display:none}
+.spl>.hd{touch-action:none;outline-offset:-2px}
+.spl>.hd:hover,.spl>.hd:focus-visible{background:var(--carmine-tint)}
+.spl>.hd:hover i,.spl>.hd:focus-visible i{background:var(--carmine);box-shadow:2px 0 var(--carmine)}
+.spl>.hd:focus-visible{outline:2px solid var(--focus)}
+.dtb tr.share{background:linear-gradient(90deg,var(--carmine-tint) calc(var(--share,0)*100%),transparent 0)}
+.dtb tr.share:hover td{background:none}

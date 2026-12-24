@@ -802,6 +802,27 @@
   <Style Selector=":is(Button).famt-tab:pressed">
     <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
   </Style>
+  <Style Selector=":is(Button).grip">
+    <Setter Property="Theme" Value="{StaticResource Vs.Box}"/>
+    <Setter Property="CornerRadius" Value="2"/>
+  </Style>
+  <Style Selector=":is(Button).grip">
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Mute}"/>
+    <Setter Property="Padding" Value="0"/>
+    <Setter Property="Height" Value="24"/>
+    <Setter Property="Width" Value="24"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Body}"/>
+    <Setter Property="FontSize" Value="14"/>
+    <Setter Property="FontWeight" Value="Normal"/>
+    <Setter Property="Background" Value="Transparent"/>
+  </Style>
+  <Style Selector=":is(Button).grip:pointerover">
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
+  </Style>
+  <Style Selector=":is(Button).grip:pressed">
+    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Mute}"/>
+  </Style>
   <Style Selector=":is(Button).ib">
     <Setter Property="Theme" Value="{StaticResource Vs.Box}"/>
     <Setter Property="CornerRadius" Value="2"/>

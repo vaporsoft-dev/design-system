@@ -448,6 +448,12 @@
    "file": "pixel-canvas.min.css",
    "needs": []
   },
+  "Reorder": {
+   "file": "reorder.min.css",
+   "needs": [
+    "List"
+   ]
+  },
   "Badge": {
    "file": "badge.min.css",
    "needs": []

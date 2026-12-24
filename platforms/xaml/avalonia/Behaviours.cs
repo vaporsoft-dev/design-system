@@ -194,3 +194,42 @@ public static class Tags
         e.Handled = true;
     }
 }
+
+/// <summary>The look of a GridSplitter: two lines on its middle, and one on each side. Used by its template.</summary>
+public sealed class SplitHandle : Control
+{
+    /// <summary>Defines the <see cref="Background"/> property.</summary>
+    public static readonly StyledProperty<IBrush?> BackgroundProperty = AvaloniaProperty.Register<SplitHandle, IBrush?>(nameof(Background));
+    /// <summary>Defines the <see cref="BorderBrush"/> property.</summary>
+    public static readonly StyledProperty<IBrush?> BorderBrushProperty = AvaloniaProperty.Register<SplitHandle, IBrush?>(nameof(BorderBrush));
+    /// <summary>Defines the <see cref="Foreground"/> property.</summary>
+    public static readonly StyledProperty<IBrush?> ForegroundProperty = AvaloniaProperty.Register<SplitHandle, IBrush?>(nameof(Foreground));
+
+    /// <summary>The ground.</summary>
+    public IBrush? Background { get => GetValue(BackgroundProperty); set => SetValue(BackgroundProperty, value); }
+    /// <summary>The lines on its sides.</summary>
+    public IBrush? BorderBrush { get => GetValue(BorderBrushProperty); set => SetValue(BorderBrushProperty, value); }
+    /// <summary>The two lines on its middle.</summary>
+    public IBrush? Foreground { get => GetValue(ForegroundProperty); set => SetValue(ForegroundProperty, value); }
+
+    static SplitHandle() => AffectsRender<SplitHandle>(BackgroundProperty, BorderBrushProperty, ForegroundProperty);
+
+    /// <inheritdoc/>
+    public override void Render(DrawingContext context)
+    {
+        var (w, h) = (Bounds.Width, Bounds.Height);
+        // Between two rows it lies flat: the same drawing with the axes swapped.
+        var flat = w > h;
+        var (across, along) = flat ? (h, w) : (w, h);
+        void Fill(IBrush? brush, double x, double y, double width, double height)
+        {
+            if (brush != null) context.FillRectangle(brush, flat ? new(y, x, height, width) : new(x, y, width, height));
+        }
+        Fill(Background, 0, 0, across, along);
+        Fill(BorderBrush, 0, 0, 1, along);
+        Fill(BorderBrush, across - 1, 0, 1, along);
+        var (x, y) = (Math.Floor(across / 2) - 1, Math.Floor((along - 24) / 2));
+        Fill(Foreground, x, y, 1, 24);
+        Fill(Foreground, x + 2, y, 1, 24);
+    }
+}

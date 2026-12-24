@@ -4,7 +4,7 @@ import { CONTROLS, ENUMS } from './kit.mjs';
 
 const TYPES = {
   string: 'string?', object: 'object?', bool: 'bool', double: 'double', int: 'int', brush: 'IBrush?', list: 'IEnumerable?',
-  numbers: 'IEnumerable<double>?', Column: 'Column?', GridLength: 'GridLength', template: 'IDataTemplate?', bitmap: 'Bitmap?', vector: 'Vector', color: 'Color',
+  numbers: 'IEnumerable<double>?', Column: 'Column?', GridLength: 'GridLength', template: 'IDataTemplate?', bitmap: 'Bitmap?', vector: 'Vector', color: 'Color', flyout: 'FlyoutBase?',
 };
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 

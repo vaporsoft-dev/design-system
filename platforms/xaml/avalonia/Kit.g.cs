@@ -546,6 +546,15 @@ public partial class Table : TemplatedControl
     /// <summary>The height of a row.</summary>
     public double RowHeight { get => GetValue(RowHeightProperty); set => SetValue(RowHeightProperty, value); }
 
+    /// <summary>Defines the <see cref="RowMenu"/> property.</summary>
+    public static readonly StyledProperty<FlyoutBase?> RowMenuProperty = AvaloniaProperty.Register<Table, FlyoutBase?>(nameof(RowMenu));
+    /// <summary>The menu of a row, by right click. Its lines bind to the item of the row.</summary>
+    public FlyoutBase? RowMenu { get => GetValue(RowMenuProperty); set => SetValue(RowMenuProperty, value); }
+
+    /// <summary>A share from 0 to 1, shown as a bar behind the row.</summary>
+    [AssignBinding, InheritDataTypeFromItems(nameof(ItemsSource))]
+    public BindingBase? RowShare { get; set; }
+
     /// <summary>Defines the <see cref="EmptyTitle"/> property.</summary>
     public static readonly StyledProperty<string?> EmptyTitleProperty = AvaloniaProperty.Register<Table, string?>(nameof(EmptyTitle), "Nothing here");
     /// <summary>What an empty table says.</summary>
@@ -609,6 +618,16 @@ public partial class Column : StyledElement
     public static readonly StyledProperty<bool> CanSortProperty = AvaloniaProperty.Register<Column, bool>(nameof(CanSort), true);
     /// <summary>Whether a click on the header sorts.</summary>
     public bool CanSort { get => GetValue(CanSortProperty); set => SetValue(CanSortProperty, value); }
+
+    /// <summary>Defines the <see cref="FirstSort"/> property.</summary>
+    public static readonly StyledProperty<SortOrder> FirstSortProperty = AvaloniaProperty.Register<Column, SortOrder>(nameof(FirstSort));
+    /// <summary>How the first click on the header sorts. None sorts numbers from high to low, and all else from low to high.</summary>
+    public SortOrder FirstSort { get => GetValue(FirstSortProperty); set => SetValue(FirstSortProperty, value); }
+
+    /// <summary>Defines the <see cref="IsVisible"/> property.</summary>
+    public static readonly StyledProperty<bool> IsVisibleProperty = AvaloniaProperty.Register<Column, bool>(nameof(IsVisible), true);
+    /// <summary>Shows the column.</summary>
+    public bool IsVisible { get => GetValue(IsVisibleProperty); set => SetValue(IsVisibleProperty, value); }
 
     /// <summary>Something else than text in the cells.</summary>
     [InheritDataTypeFromItems(nameof(Table.ItemsSource), AncestorType = typeof(Table))]

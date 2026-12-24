@@ -1,0 +1,8 @@
+<p>Lets people put the rows of a list, a tree or a table in another order. A carmine line shows where the row lands.</p>
+<ul><li><strong>Use it for</strong> rows whose order means something, such as layers.</li><li><strong>Not for</strong> a sorted table; its rows have their order already.</li></ul>
+<p>Add <code>data-reorder</code> to what holds the rows: a <code>.lst</code>, a <code>.tree</code> or a <code>&lt;tbody&gt;</code>. With a <code>data-grip</code> in the rows they are dragged by it alone, which is also how it works by finger. A row with <code>data-fixed</code> stays.</p>
+<h3>Behaviour</h3>
+<p><code>js/vaporsoft.js</code> moves the row by mouse, by finger on the grip, and with Alt+Up and Alt+Down. Esc, or letting go outside the list, cancels. In a tree a row takes what is in it along and stays in its parent.</p>
+<p>The list sends <code>vs:move</code> with <code>item</code>, <code>parent</code>, <code>from</code> and <code>to</code>. The row then moves by itself. An app that draws its list from data calls <code>preventDefault()</code> and moves the item there.</p>
+<h3>In apps</h3>
+<p><code>vs:Reorder.IsEnabled="True"</code> on a ListBox, a TreeView or a Table, and <code>vs:Reorder.Moved="…"</code> for the event. The list isn't changed: move the item with <code>list.Move(e.From, e.To)</code>. <code>vs:Reorder.IsGrip</code> makes a part of the row its grip.</p>

@@ -157,4 +157,59 @@ window.partsCheck = {};
     keep.click(); is('taken out', [saved(), vsColor.get(el)], [n, '#00FF00']);
     el.querySelector('.cp-sw button').click(); is('a saved one', [vsColor.get(el), hex.value, log.pop()], ['#A11F31', '#A11F31', '#A11F31']);
   };
+
+  // Drags the row that holds from to a share of the row to, down from its top. Rows get a place of their own where the page has no layout.
+  const dragRow = (list, from, to, part, end) => {
+    const rows = [...list.children].filter((r) => !r.hidden), h = 28;
+    if (!list.getBoundingClientRect().height) { list.getBoundingClientRect = () => ({ left: 0, right: 200, top: 0, bottom: h * rows.length, width: 200, height: h * rows.length }); rows.forEach((r, i) => { r.getBoundingClientRect = () => ({ left: 0, right: 200, top: h * i, bottom: h * (i + 1), width: 200, height: h }); }); }
+    const a = from.getBoundingClientRect(), b = to.getBoundingClientRect(), grip = from.querySelector('[data-grip]') || from;
+    const at = (kind, y, x = b.left + 40) => (kind === 'down' ? grip : document).dispatchEvent(new PointerEvent('pointer' + kind, { bubbles: true, cancelable: true, pointerId: 1, clientX: x, clientY: y }));
+    at('down', a.top + a.height / 2); at('move', b.top + b.height * part);
+    if (end) end(); else at('up', b.top + b.height * part);
+    return at;
+  };
+
+  parts.Reorder = async (page, is) => {
+    const list = page.querySelector('.lst'), order = () => [...list.children].map((r) => r.textContent.trim()[0] + (r.textContent.trim()[1] || '')).join(' '), row = (i) => list.children[i], log = [];
+    const drag = (i, j, part, end) => { [...list.children].concat(list).forEach((r) => { delete r.getBoundingClientRect; }); return dragRow(list, row(i), row(j), part, end); };
+    list.addEventListener('vs:move', (e) => log.push([e.detail.from, e.detail.to]));
+    is('it starts', order(), 'Ba Bo Ha');
+    drag(0, 1, 0.8); is('down', order(), 'Bo Ba Ha');
+    drag(2, 0, 0.2); is('up', order(), 'Ha Bo Ba');
+    drag(0, 1, 0.2); is('back at its place', [order(), log.length], ['Ha Bo Ba', 2]);
+    let shown;
+    drag(0, 2, 0.8, () => { shown = !!document.querySelector('body>.ro-line'); key(document.body, 'Escape'); });
+    is('Esc cancels', [shown, !!document.querySelector('.ro-line'), order()], [true, false, 'Ha Bo Ba']);
+    const at = drag(0, 2, 0.8, () => {}); at('move', 9000); at('up', 9000); is('letting go outside cancels', order(), 'Ha Bo Ba');
+    const grip = row(0).querySelector('.grip'); grip.focus();
+    key(grip, 'ArrowDown', { altKey: true }); key(grip, 'ArrowDown', { altKey: true }); key(grip, 'ArrowDown', { altKey: true });
+    is('the keys', [order(), document.activeElement === grip, log.slice(2)], ['Bo Ba Ha', true, [[0, 1], [1, 2]]]);
+    row(0).dataset.fixed = ''; drag(0, 2, 0.8); is('one that stays', order(), 'Bo Ba Ha'); delete row(0).dataset.fixed;
+    list.addEventListener('vs:move', (e) => e.preventDefault(), { once: true });
+    drag(0, 2, 0.8); is('an app can do it itself', [order(), log.pop()], ['Bo Ba Ha', [0, 2]]);
+  };
+
+  parts.TreeView = async (page, is) => {
+    const el = page.querySelector('.tree'), rows = () => [...el.querySelectorAll('.tr')], seen = () => rows().filter((r) => !r.hidden).length, [top, inner, file] = rows(), now = () => rows().indexOf(document.activeElement);
+    is('one row is in the tab order', rows().map((r) => r.tabIndex), [0, -1, -1]);
+    top.focus(); key(top, 'ArrowDown'); is('Down selects', [now(), inner.classList.contains('is-sel')], [1, true]);
+    key(inner, 'End'); key(file, 'ArrowLeft'); is('Left goes to the parent', now(), 0);
+    key(top, 'ArrowLeft'); is('and closes it', [seen(), top.getAttribute('aria-expanded')], [1, 'false']);
+    top.querySelector('.cv').dispatchEvent(new MouseEvent('click', { bubbles: true })); is('the chevron opens it', seen(), 3);
+    key(top, 'ArrowRight'); is('Right goes in', now(), 1);
+    // A folder moves with what is in it.
+    el.dataset.reorder = '';
+    el.insertAdjacentHTML('beforeend', '<div class="tr" role="treeitem" aria-level="1" tabindex="-1">Last</div>');
+    top.focus(); key(top, 'ArrowDown', { altKey: true }); is('a folder moves', rows().map((r) => r.textContent.trim()), ['Last', 'Folder', 'Folder', 'Name']);
+    file.focus(); key(file, 'ArrowUp', { altKey: true }); key(file, 'ArrowUp', { altKey: true }); is('a row stays in its parent', rows().map((r) => r.textContent.trim()), ['Last', 'Folder', 'Name', 'Folder']);
+  };
+
+  parts.SplitPane = async (page, is) => {
+    const el = page.querySelector('.spl'), hd = el.querySelector('.hd'), log = [];
+    el.addEventListener('vs:split', (e) => log.push(Math.round(e.detail.at)));
+    vsSplit.set(el, 50); is('half', [log.pop(), hd.getAttribute('aria-valuenow')], [50, '50']);
+    key(hd, 'ArrowRight'); is('the keys', log.pop() > 50, true);
+    key(hd, 'Home'); is('Home shuts the first pane', log.pop(), 0);
+    key(hd, 'End'); is('End the second', log.pop(), 100);
+  };
 })(window.partsCheck);

@@ -38,6 +38,9 @@ const AS_CONTROL = {
   </vs:ToolGroup>
 </vs:Toolbar>` },
   PixelCanvas: { wpf: '<Image Source="{Binding Picture}" Height="240" Stretch="Uniform" RenderOptions.BitmapScalingMode="NearestNeighbor"/>', avalonia: '<vs:PixelCanvas Height="240" ShowGrid="True" Source="{Binding Picture}"/>' },
+  TreeView: { avalonia: '<TreeView><TreeViewItem Header="Folder" vs:Icon.Lead="folder" IsExpanded="True"><TreeViewItem Header="Folder" vs:Icon.Lead="folder"/><TreeViewItem Header="Name" vs:Icon.Lead="file"/></TreeViewItem></TreeView>' },
+  SplitPane: { avalonia: '<Grid ColumnDefinitions="*,Auto,1.4*" Height="150"><TextBlock Classes="value" Text="Start" Margin="12"/><GridSplitter Grid.Column="1" AutomationProperties.Name="Width of the first pane"/><TextBlock Grid.Column="2" Classes="value" Text="End" Margin="12"/></Grid>' },
+  Reorder: { avalonia: '<ListBox vs:Reorder.IsEnabled="True"><ListBoxItem>Background</ListBoxItem><ListBoxItem>Body</ListBoxItem><ListBoxItem>Hat</ListBoxItem></ListBox>' },
   RangeSlider: { avalonia: '<vs:RangeSlider Start="20" End="60"/>' },
   SizeField: { avalonia: '<vs:SizeField PixelWidth="64" PixelHeight="48"/>' },
   ColorPicker: { avalonia: '<vs:ColorPicker Color="#A11F31" CanKeep="True"/>' },

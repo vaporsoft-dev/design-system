@@ -17,6 +17,7 @@ using Avalonia.Data;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.LogicalTree;
+using Avalonia.Markup.Xaml.MarkupExtensions;
 using Avalonia.Media;
 using Avalonia.Metadata;
 using Avalonia.Threading;
@@ -60,6 +61,9 @@ public partial class Table
     bool _updating;
     double _rowWidth = double.NaN, _laidOut = double.NaN;
     double[] _edges = [];
+
+    // The columns that show.
+    internal Column[] Shown { get; private set; } = [];
 
     /// <summary>The columns, from left to right.</summary>
     [Content]
@@ -202,7 +206,7 @@ public partial class Table
         if (SortColumn == column) SetCurrentValue(SortDescendingProperty, !SortDescending);
         else
         {
-            SetCurrentValue(SortDescendingProperty, column.IsNumber);
+            SetCurrentValue(SortDescendingProperty, column.FirstSort == SortOrder.None ? column.IsNumber : column.FirstSort == SortOrder.Descending);
             SetCurrentValue(SortColumnProperty, column);
         }
     }
@@ -260,6 +264,15 @@ public partial class Table
         e.Handled = true;
     }
 
+    // By right click it opens at the pointer, by its key below the row.
+    void Menu(object? sender, ContextRequestedEventArgs e)
+    {
+        if (RowMenu is not { } menu || ((e.Source as ILogical)?.FindLogicalAncestorOfType<TableRow>(true) ?? _rows!.ContainerFromIndex(_rows.SelectedIndex)) is not TableRow { Slot: { } slot } row) return;
+        SetCurrentValue(SelectedItemProperty, slot.Item);
+        if (menu is PopupFlyoutBase popup) popup.ShowAt(row, e.TryGetPosition(row, out _)); else menu.ShowAt(row);
+        e.Handled = true;
+    }
+
     void Activate(object? item) => Activated?.Invoke(this, new(item));
 
     // ---------- layout ----------
@@ -278,6 +291,7 @@ public partial class Table
         _rows.ItemsSource = _slots;
         _rows.SelectionChanged += RowSelected;
         _rows.AddHandler(KeyDownEvent, KeyPressed, RoutingStrategies.Tunnel);
+        _rows.ContextRequested += Menu;
         _rows.DoubleTapped += (_, a) => { if ((a.Source as ILogical)?.FindLogicalAncestorOfType<TableRow>(true) is { Slot: { } slot }) Activate(slot.Item); };
         ColumnsChanged();
         Select(scroll: true);
@@ -291,13 +305,14 @@ public partial class Table
         if (double.IsInfinity(availableSize.Height))
             availableSize = availableSize.WithHeight(HeaderHeight + room + (_slots.Count == 0 ? 260 : Math.Min(RowsInStack, _slots.Count) * RowHeight));
         if (_body != null && !double.IsInfinity(availableSize.Width))
-            _body.Width = Math.Max(availableSize.Width - BorderThickness.Left - BorderThickness.Right, Columns.Sum(c => c.Width.IsAbsolute ? c.Width.Value : c.MinWidth));
+            _body.Width = Math.Max(availableSize.Width - BorderThickness.Left - BorderThickness.Right, Shown.Sum(c => c.Width.IsAbsolute ? c.Width.Value : c.MinWidth));
         return base.MeasureOverride(availableSize);
     }
 
-    void ColumnsChanged()
+    internal void ColumnsChanged()
     {
         _laidOut = double.NaN;
+        Shown = [.. Columns.Where(c => c.IsVisible)];
         foreach (var c in Columns) c.Table = this;
         if (SortColumn == null && Columns.FirstOrDefault(c => c.Sort != SortOrder.None) is { } first)
         {
@@ -306,7 +321,7 @@ public partial class Table
         }
         if (_header == null) return;
         _header.Children.Clear();
-        foreach (var c in Columns)
+        foreach (var c in Shown)
         {
             var h = new TableHeader(c);
             h.Click += (_, _) => SortBy(c);
@@ -331,16 +346,16 @@ public partial class Table
         else if (!header && width != _rowWidth) { _rowWidth = width; _header?.InvalidateMeasure(); }
         if (width == _laidOut) return _edges;
         _laidOut = width;
-        var widths = Columns.Select(c => c.Width.IsAbsolute ? c.Width.Value : double.NaN).ToArray();
+        var widths = Shown.Select(c => c.Width.IsAbsolute ? c.Width.Value : double.NaN).ToArray();
         // Share what is left. A column that would become too narrow keeps its least width, and the others share again.
         for (var again = true; again;)
         {
             again = false;
             var left = Math.Max(0, width - widths.Where(w => !double.IsNaN(w)).Sum());
             var open = Enumerable.Range(0, widths.Length).Where(i => double.IsNaN(widths[i])).ToArray();
-            var shares = open.Sum(i => Share(Columns[i]));
-            foreach (var i in open.Where(i => left * Share(Columns[i]) / shares < Columns[i].MinWidth)) { widths[i] = Columns[i].MinWidth; again = true; }
-            if (!again) foreach (var i in open) widths[i] = left * Share(Columns[i]) / shares;
+            var shares = open.Sum(i => Share(Shown[i]));
+            foreach (var i in open.Where(i => left * Share(Shown[i]) / shares < Shown[i].MinWidth)) { widths[i] = Shown[i].MinWidth; again = true; }
+            if (!again) foreach (var i in open) widths[i] = left * Share(Shown[i]) / shares;
         }
         var edges = new double[widths.Length + 1];
         double at = 0;
@@ -368,6 +383,7 @@ public partial class Column
     {
         WidthProperty.Changed.AddClassHandler<Column>((c, _) => c.Table?.WidthsChanged());
         MinWidthProperty.Changed.AddClassHandler<Column>((c, _) => c.Table?.WidthsChanged());
+        IsVisibleProperty.Changed.AddClassHandler<Column>((c, _) => c.Table?.ColumnsChanged());
     }
 
     internal Control MakeCell()
@@ -421,6 +437,22 @@ public sealed class TableCell : TextBlock
     internal string? Format { get; init; }
 
     void Write(object? value) => Text = value == null ? "" : Format == null ? Convert.ToString(value, CultureInfo.CurrentCulture) : string.Format(CultureInfo.CurrentCulture, Format, value);
+}
+
+// The share of a row, behind its cells.
+sealed class TableShare : Control
+{
+    internal static readonly StyledProperty<double> ValueProperty = AvaloniaProperty.Register<TableShare, double>("Value");
+    internal static readonly StyledProperty<IBrush?> ForegroundProperty = AvaloniaProperty.Register<TableShare, IBrush?>("Foreground");
+
+    static TableShare() => AffectsRender<TableShare>(ValueProperty, ForegroundProperty);
+
+    public TableShare() => IsHitTestVisible = false;
+
+    public override void Render(DrawingContext context)
+    {
+        if (GetValue(ValueProperty) is > 0 and var share && GetValue(ForegroundProperty) is { } brush) context.FillRectangle(brush, new(0, 0, Bounds.Width * Math.Min(1, share), Bounds.Height));
+    }
 }
 
 /// <summary>The header of a column of a <see cref="Table"/>. A click sorts.</summary>
@@ -490,7 +522,15 @@ public sealed class TableRow : ListBoxItem
     {
         _table = table;
         // Without a context of their own the cells would look for their values in the slot.
-        Content = Cells = new TableCells { Table = table, DataContext = null };
+        Cells = new TableCells { Table = table, DataContext = null };
+        Content = Cells;
+        if (table.RowShare is { } share)
+        {
+            var bar = new TableShare { DataContext = null, [!TableShare.ForegroundProperty] = new DynamicResourceExtension("Vs.Brush.CarmineTint") };
+            bar[!DataContextProperty] = Cells[!DataContextProperty];
+            bar.Bind(TableShare.ValueProperty, share);
+            Content = new Panel { Children = { bar, Cells } };
+        }
         this[!HeightProperty] = table[!Table.RowHeightProperty];
         Rebuild();
     }
@@ -510,12 +550,12 @@ public sealed class TableRow : ListBoxItem
         }
     }
 
-    internal void Show(object? item) => Cells.DataContext = item;
+    internal void Show(object? item) => DataContext = Cells.DataContext = item;
 
     internal void Rebuild()
     {
         Cells.Children.Clear();
-        Cells.Children.AddRange(_table.Columns.Select(c => c.MakeCell()));
+        Cells.Children.AddRange(_table.Shown.Select(c => c.MakeCell()));
     }
 
     /// <inheritdoc/>

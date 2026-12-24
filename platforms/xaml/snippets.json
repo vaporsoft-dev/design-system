@@ -499,6 +499,11 @@
   "wpf": "components/ReleaseCard/snippet.wpf.xaml",
   "avalonia": "components/ReleaseCard/snippet.avalonia.axaml"
  },
+ "Reorder": {
+  "status": "converted",
+  "wpf": "components/Reorder/snippet.wpf.xaml",
+  "avalonia": "components/Reorder/snippet.avalonia.axaml"
+ },
  "RepoBadge": {
   "status": "converted",
   "wpf": "components/RepoBadge/snippet.wpf.xaml",
