@@ -5,7 +5,7 @@ A slider with two ends on one track, and the fill between them. An end stops at 
 - **Use it for** a range where the feel matters more than the numbers, such as from dark to light.
 - **Not for** one value; use Slider. Exact numbers; use two NumberSteppers.
 
-Add `rmp` and set `--ramp` to a gradient to show what the values mean. What is outside the range gets paler. A plain Slider takes `rmp` too.
+Add `track` and set `--ramp` to a gradient to show what the values mean. What is outside the range gets paler. A plain Slider takes `track` too.
 
 ## Behaviour
 

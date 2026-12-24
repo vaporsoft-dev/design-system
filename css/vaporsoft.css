@@ -4607,11 +4607,11 @@ dialog.dlg:modal{position:fixed;inset:0;margin:auto;width:calc(100% - 32px)}
 .sld.rng>.th~.th{left:calc(var(--from) + var(--v))}
 .sld>.th:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .sld[aria-disabled=true]{opacity:.4;pointer-events:none}
-.sld.rmp .tk{top:7px;height:8px;background:var(--ramp)}
-.sld.rmp .fl{display:none}
-.rng.rmp::before,.rng.rmp::after{content:"";position:absolute;top:7px;height:8px;left:0;width:var(--from);background:color-mix(in srgb,var(--panel) 70%,transparent);z-index:1}
-.rng.rmp::after{left:calc(var(--from) + var(--v));right:0;width:auto}
-.rng.rmp>.th{z-index:2}
+.sld.track .tk{top:7px;height:8px;background:var(--ramp)}
+.sld.track .fl{display:none}
+.rng.track::before,.rng.track::after{content:"";position:absolute;top:7px;height:8px;left:0;width:var(--from);background:color-mix(in srgb,var(--panel) 70%,transparent);z-index:1}
+.rng.track::after{left:calc(var(--from) + var(--v));right:0;width:auto}
+.rng.track>.th{z-index:2}
 
 /* ---------- SizeField ---------- */
 .szf{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:4px;align-items:center;width:100%;max-width:280px}
