@@ -14,7 +14,7 @@ The parts an app had to draw itself, for the web and Avalonia:
 - **Reorder** lets people put the rows of a list, a tree or a table in another order: by dragging, by a grip, or with Alt+Up and Alt+Down. In Avalonia it is `vs:Reorder.IsEnabled` on a ListBox, a TreeView or a Table; on the web `data-reorder`.
 - Trees and split panes work on the web: opening, selecting and moving by mouse and keys.
 - **Table** has a menu per row with `RowMenu`, a share bar behind the rows with `RowShare`, and columns that can be hidden with `IsVisible` or say how they first sort with `FirstSort`.
-- **RangeSlider** has two ends on one track that never cross. A ramp of colours can show in its track, and in that of a plain slider with `vs:SliderTrack.Brush` or the class `ramp`.
+- **RangeSlider** has two ends on one track that never cross. A ramp of colours can show in its track, and in that of a plain slider with `vs:SliderTrack.Brush` or the class `track`.
 - **SizeField** is a width and a height with a link that keeps their ratio, from 1 to 16,384.
 - **ColorPicker** works: a square, a hue strip, a hex field, and colours to keep or take out. On the web its saved colours are now buttons.
 - `Icons.Add("dice", "M4 4h16v16h-16Z")` adds an icon of your own to an Avalonia app, which then works by its name like all others.

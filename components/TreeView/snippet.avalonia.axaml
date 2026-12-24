@@ -1,1 +1,1 @@
-<TreeView><TreeViewItem xmlns:vs="urn:vaporsoft" Header="Folder" vs:Icon.Lead="folder" IsExpanded="True"><TreeViewItem Header="Folder" vs:Icon.Lead="folder"/><TreeViewItem Header="Name" vs:Icon.Lead="file"/></TreeViewItem></TreeView>
+<TreeView xmlns:vs="urn:vaporsoft"><TreeViewItem Header="Folder" vs:Icon.Lead="folder" IsExpanded="True"><TreeViewItem Header="Folder" vs:Icon.Lead="folder"/><TreeViewItem Header="Name" vs:Icon.Lead="file"/></TreeViewItem></TreeView>
