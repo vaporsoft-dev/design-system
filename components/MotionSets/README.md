@@ -2,6 +2,9 @@
 
 Every product picks **one** set and uses it everywhere, so busy, done, error and enter feel like one hand. All four respect `prefers-reduced-motion`: travel stops and only the colour change stays.
 
+- **Use it for** giving busy, done and error one manner across a product.
+- **Not for** mixing two sets in one product.
+
 | Set | Busy | Done | Error | Enter | Fits |
 | --- | --- | --- | --- | --- | --- |
 | Loom 仮 | the weave chases its edge, 0.9 s | the 済 seal stamps in, 220 ms | one 2 px nudge left and back | rises 8 px, 200 ms | NFTY, the site |

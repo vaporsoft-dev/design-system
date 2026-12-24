@@ -1,4 +1,4 @@
-<vs:Layer xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Avalonia" Width="180" Height="12" HorizontalAlignment="Left" ClipToBounds="True">
+<vs:Layer xmlns:vs="urn:vaporsoft" Width="180" Height="12" HorizontalAlignment="Left" ClipToBounds="True">
   <Border Background="{DynamicResource Vs.Brush.Line}" CornerRadius="2"/>
   <vs:Layer Classes="vs-anim1" vs:Layer.Left="0" vs:Layer.Right="0" vs:Layer.Top="0" vs:Layer.Bottom="0">
     <vs:Layer.RenderTransform>

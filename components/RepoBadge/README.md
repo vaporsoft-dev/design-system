@@ -2,6 +2,9 @@
 
 Repository badges follow the shields.io shape (a label half and a value half) drawn in the clean room's hand: mono text, square corners, no gradients.
 
+- **Use it for** the head of a README on GitHub.
+- **Not for** the pages of an app or a site; use Badge.
+
 | Style | Shape | Use |
 | --- | --- | --- |
 | `flat` | 20 px, label on the well, value on its state colour | READMEs, the default |

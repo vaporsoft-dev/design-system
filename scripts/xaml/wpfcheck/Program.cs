@@ -34,9 +34,8 @@ static class Program
         var count = 0;
         foreach (var theme in new[] { "Light", "Dark" })
         {
-            app.Resources.MergedDictionaries.Clear();
-            foreach (var name in new[] { $"Colors.{theme}", "Tokens", "Glyphs", $"Icons.{theme}", "Controls", "Chrome" })
-                app.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri($"pack://application:,,,/Vaporsoft.DesignSystem.Wpf;component/Vaporsoft.{name}.xaml") });
+            app.Resources = new Vaporsoft.VaporsoftTheme { Choice = Enum.Parse<Vaporsoft.ThemeChoice>(theme) };
+            if (only == null && Option("--file") == null) errors.AddRange(Plain(app).Select(e => $"plain controls ({theme.ToLower()}): {e}"));
             foreach (var page in pages)
             {
                 var name = page.EndsWith("snippet.wpf.xaml") ? Path.GetFileName(Path.GetDirectoryName(page))! : Path.GetFileNameWithoutExtension(page);
@@ -49,6 +48,34 @@ static class Program
         foreach (var e in errors) Console.WriteLine("✗ " + e);
         Console.WriteLine($"{(errors.Count == 0 ? "PASS" : "FAIL")}: {errors.Count} errors in {count} WPF renders.");
         return errors.Count == 0 ? 0 : 1;
+    }
+
+    // Controls without a style have the look, variants have readable names, icons come by name, and the theme can change.
+    static IEnumerable<string> Plain(Application app)
+    {
+        foreach (var (type, key) in new[] { (typeof(Button), "Button"), (typeof(CheckBox), "CheckBox"), (typeof(RadioButton), "RadioButton"), (typeof(TextBox), "TextBox"), (typeof(ComboBox), "ComboBox"), (typeof(Slider), "Slider") })
+            if (app.TryFindResource(type) is not Style style || style.BasedOn == null || app.TryFindResource("Vs." + key) is not Style named || named.BasedOn != style.BasedOn)
+                yield return $"{key} has no style of its own";
+        if (app.TryFindResource("Vs.Button.Primary.Small") is not Style) yield return "no Vs.Button.Primary.Small";
+
+        var icons = new StackPanel();
+        foreach (var kind in new[] { "search", "file/pdf", "folder/music", "place/trash", "app/akira-win", "serach" })
+            foreach (var size in new[] { 16.0, 32, 64 }) icons.Children.Add(new Vaporsoft.Icon { Kind = kind, Size = size });
+        var window = new Window { Left = -20000, Top = -20000, ShowInTaskbar = false, ShowActivated = false, Content = icons };
+        window.Show();
+        window.Dispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
+        foreach (Vaporsoft.Icon icon in icons.Children)
+            if (VisualTreeHelper.GetChildrenCount(icon) == 0 || icon.ActualWidth != icon.Size) yield return $"icon {icon.Kind} at {icon.Size} draws nothing";
+        window.Close();
+
+        var theme = (Vaporsoft.VaporsoftTheme)app.Resources;
+        var before = (theme.Choice, ((SolidColorBrush)app.FindResource("Vs.Brush.Bg")).Color);
+        theme.Choice = before.Choice == Vaporsoft.ThemeChoice.Dark ? Vaporsoft.ThemeChoice.Light : Vaporsoft.ThemeChoice.Dark;
+        if (((SolidColorBrush)app.FindResource("Vs.Brush.Bg")).Color == before.Color) yield return "the theme does not change";
+        theme.Choice = before.Choice;
+        theme.HighContrast = true;
+        if (((SolidColorBrush)app.FindResource("Vs.Brush.Line")).Color != ((SolidColorBrush)app.FindResource("Vs.Brush.Ink")).Color) yield return "HighContrast does not draw the lines in ink";
+        theme.HighContrast = false;
     }
 
     static void Render(string xaml, double[] size, string? shot)

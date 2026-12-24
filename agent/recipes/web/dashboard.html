@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Dashboard</title>
+  <!-- ../../../ is the folder of the package. -->
+  <link rel="stylesheet" href="../../../tokens/tokens.css">
+  <link rel="stylesheet" href="../../../css/parts/core.min.css">
+  <link rel="stylesheet" href="../../../css/parts/chart.min.css">
+  <link rel="stylesheet" href="../../../css/parts/stat-block.min.css">
+  <link rel="stylesheet" href="../../../css/parts/progress.min.css">
+  <link rel="stylesheet" href="../../../css/parts/sidebar.min.css">
+  <link rel="stylesheet" href="../../../css/parts/status-bar.min.css">
+  <link rel="stylesheet" href="../../../css/parts/notice.min.css">
+  <link rel="stylesheet" href="../../../css/parts/app-page.min.css">
+  <link rel="stylesheet" href="../../../css/parts/settings-row.min.css">
+  <script src="../../../js/vaporsoft.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <nav class="sb" aria-label="Pages">
+      <a class="sb-i on" href="dashboard.html" aria-current="page"><svg class="i" aria-hidden="true"><use href="../../../icons/glyphs.svg#gauge-16"/></svg>Dashboard</a>
+      <a class="sb-i" href="list-details.html"><svg class="i" aria-hidden="true"><use href="../../../icons/glyphs.svg#server-16"/></svg>Devices</a>
+      <a class="sb-i" href="states.html"><svg class="i" aria-hidden="true"><use href="../../../icons/glyphs.svg#layers-16"/></svg>States</a>
+      <a class="sb-i" href="settings.html"><svg class="i" aria-hidden="true"><use href="../../../icons/glyphs.svg#settings-16"/></svg>Settings</a>
+    </nav>
+    <main class="app-page">
+      <header class="app-head">
+        <p class="app-id"><b lang="ja" aria-hidden="true">計</b><i>01</i>Sample / Dashboard</p>
+        <h1>Dashboard</h1>
+      </header>
+      <div class="stats">
+        <div><span class="lab">Processor</span><b>35</b><small>%</small></div>
+        <div><span class="lab">Memory</span><b>59</b><small>%</small></div>
+        <div><span class="lab">Temperature</span><b>52</b><small>°C</small></div>
+      </div>
+      <section class="app-sec">
+        <h2><i>01</i>Last minute</h2>
+        <div class="chart">
+          <svg viewBox="0 0 680 120" role="img" aria-label="Processor and memory in the last minute">
+            <line class="ax" x1="0" y1="100" x2="680" y2="100"/>
+            <polyline points="0,62.0 17,48.6 34,53.5 51,54.4 68,39.5 85,34.7 102,45.7 119,45.3 136,35.1 153,41.7 170,56.5 187,54.8 204,50.9 221,65.2 238,77.5 255,71.7 272,71.6 289,86.4 306,89.3 323,77.8 340,78.9 357,88.2 374,79.9 391,65.3 408,67.8 425,70.7 442,55.5 459,44.6 476,51.2 493,50.5 510,36.0 527,34.9 544,46.9 561,45.2 578,36.8 595,46.7 612,60.9 629,57.6 646,55.8 663,71.6 680,81.2" fill="none" stroke="var(--chart-1)" stroke-width="2"/>
+            <polyline points="0,39.0 17,38.6 34,38.1 51,37.7 68,37.3 85,36.9 102,36.5 119,36.2 136,35.9 153,35.6 170,35.4 187,35.2 204,35.1 221,35.0 238,35.0 255,35.0 272,35.1 289,35.2 306,35.4 323,35.6 340,35.8 357,36.1 374,36.4 391,36.8 408,37.2 425,37.6 442,38.0 459,38.4 476,38.9 493,39.3 510,39.8 527,40.2 544,40.6 561,41.0 578,41.4 595,41.7 612,42.0 629,42.3 646,42.5 663,42.7 680,42.9" fill="none" stroke="var(--chart-2)" stroke-width="2"/>
+            <text class="tx" x="0" y="114">-60 s</text>
+            <text class="tx" x="680" y="114" text-anchor="end">Now</text>
+          </svg>
+          <div class="lgd"><span style="--c:var(--chart-1)"><i></i>Processor</span><span style="--c:var(--chart-2)"><i></i>Memory</span></div>
+        </div>
+      </section>
+      <section class="app-sec">
+        <h2><i>02</i>Disks</h2>
+        <div class="app-box">
+          <div class="set">
+            <div><b>System</b><small>412 of 512 GB</small></div>
+            <div class="pbar" role="progressbar" aria-label="System" aria-valuemin="0" aria-valuemax="100" aria-valuenow="81"><div class="pg"><i style="--v:81%"></i></div></div>
+          </div>
+          <div class="set">
+            <div><b>Projects</b><small>640 of 2,000 GB</small></div>
+            <div class="pbar" role="progressbar" aria-label="Projects" aria-valuemin="0" aria-valuemax="100" aria-valuenow="32"><div class="pg"><i style="--v:32%"></i></div></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="sbar"><span><i class="dot ok"></i>Connected</span><span class="r">1.0.0</span></footer>
+  </div>
+</body>
+</html>

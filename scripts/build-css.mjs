@@ -2,7 +2,7 @@
 //   css/vaporsoft.css       the full stylesheet, as written
 //   css/vaporsoft.min.css   the same rules, minified
 //   css/parts/core.min.css  what every page needs: base, shared classes, motion
-//   css/parts/<name>.min.css  one file per component with a snippet
+//   css/parts/<name>.min.css  one file per component with a snippet and rules of its own
 //   css/parts/index.json    each part's file and the parts it needs
 // A part holds every rule whose subject is one of its component's classes,
 // in source order, so core + the parts a page uses style it exactly as the
@@ -12,6 +12,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import postcss from 'postcss';
 import { transformSync } from 'esbuild';
+import { variants } from './variants.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const HEADER = '/* Vaporsoft design system. Built from css/src by scripts/build-css.mjs. Load after tokens.css. */\n';
@@ -52,7 +53,8 @@ function owners(order) {
   }));
   const used = {}; // class -> components whose snippet uses it
   for (const n of comps) for (const c of new Set(classesOf(snip[n]))) (used[c] ||= []).push(n);
-  const own = {};
+  // 0. Classes many components start with, named here so they are where people look for them.
+  const own = { i: 'core', dot: 'core', btn: 'Button', iw: 'TextField' };
   // 1. A class on a snippet's top-level element belongs to that component.
   for (const n of comps) for (const c of rootClassesOf(snip[n])) own[c] ||= n;
   for (const [c, users] of Object.entries(used)) {
@@ -62,25 +64,37 @@ function owners(order) {
     // 3. Used by three or more components: shared, so core.
     own[c] = named || (users.length >= 3 ? 'core' : users[0]);
   }
+  // 4. Not in a snippet, but its README tells people to use it: a layout or a variant.
+  for (const n of comps) {
+    const rows = [...readme[n].matchAll(/^\| `([\w-]+)` \|/gm)].map((m) => m[1]);
+    for (const c of [...rows, ...[...readme[n].matchAll(/`\.([\w-]+)`/g)].map((m) => m[1])]) own[c] ||= n;
+  }
+  // 5. Inside an instance in the preview: a variant or a state people can see.
+  for (const n of comps) {
+    const f = join(root, 'components', n, 'preview.html');
+    if (existsSync(f)) for (const c of variants(snip[n], readFileSync(f, 'utf8')).inside) own[c] ||= n;
+  }
   return { comps, snip, own };
 }
 
 // ---- Which part a rule belongs to ----------------------------------------
 // A selector's subject is its last compound. The rule goes to the owner of
-// the first owned class, reading compounds from the subject leftwards.
+// the first owned class, reading compounds from the subject leftwards. A shared
+// class inside a component (.dtb .i) belongs to that component, not to core.
 // Selectors with no class at all (elements, :root) are core. Selectors whose
 // classes no snippet uses are showcase-only and stay in the full file.
 function bucketOf(selector, own) {
   const compounds = selector.replace(/\([^)]*\)/g, (m) => m.replace(/[\s>+~]/g, '')).split(/\s*[\s>+~]\s*/).filter(Boolean).reverse();
-  let anyClass = false;
+  let anyClass = false, shared = false;
   for (const comp of compounds) {
     for (const [, c] of comp.matchAll(/\.(-?[_a-zA-Z][\w-]*)/g)) {
       anyClass = true;
       if (c.startsWith('mo-')) return 'core'; // mo- motion utilities (enter, leave, page) go on any element, so every page gets them
-      if (own[c]) return own[c];
+      if (own[c] === 'core') shared = true;
+      else if (own[c]) return own[c];
     }
   }
-  return anyClass ? null : 'core';
+  return anyClass && !shared ? null : 'core';
 }
 
 function split(full, order) {
@@ -133,17 +147,17 @@ function split(full, order) {
   const dir = join(root, 'css/parts');
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
-  const index = { load: 'Load core.min.css first, then the parts a page uses in the order listed here.', core: 'core.min.css', parts: {} };
+  const index = { load: 'Load core.min.css first, then the parts a page uses and the parts those need, in the order listed here. A part without a file needs only core.min.css.', core: 'core.min.css', parts: {} };
   const sizes = {};
   writeFileSync(join(dir, 'core.min.css'), (sizes.core = minify(emit(buckets.get('core')))));
   for (const n of comps) {
     const rules = buckets.get(n);
     const needs = [...new Set(classesOf(snip[n]).map((c) => own[c]).filter((o) => o && o !== 'core' && o !== n))]
       .sort((a, b) => comps.indexOf(a) - comps.indexOf(b));
-    const file = `${kebab(n)}.min.css`;
-    const css = rules.length ? minify(emit(rules)) : '';
-    writeFileSync(join(dir, file), css);
-    sizes[n] = css;
+    // A component that core styles in full has no file of its own.
+    const file = rules.length ? `${kebab(n)}.min.css` : null;
+    sizes[n] = file ? minify(emit(rules)) : '';
+    if (file) writeFileSync(join(dir, file), sizes[n]);
     index.parts[n] = { file, needs };
   }
   writeFileSync(join(dir, 'index.json'), JSON.stringify(index, null, 1) + '\n');

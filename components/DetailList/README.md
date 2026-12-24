@@ -2,6 +2,9 @@
 
 Key and value pairs, in the form that fits where they sit. Labels are mono capitals in mute; values are body text in ink, mono when they are codes, paths or hashes. Every value that people copy gets a 24 px copy button.
 
+- **Use it for** facts about one thing: names and values.
+- **Not for** many things with the same facts; use Table.
+
 | Form | Use |
 | --- | --- |
 | Leader | sidebars and about panels: label left, dotted leader, value right |

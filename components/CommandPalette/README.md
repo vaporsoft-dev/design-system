@@ -2,6 +2,8 @@
 
 Opens with Ctrl K (⌘ K), centred in the top third, 560 px wide with the lift shadow.
 
+- **Use it for** reaching every page and action from the keyboard.
+- **Not for** searching one list; use SearchField.
 - **Search line** (48 px): the query, a scope chip (`in NFTY`, Tab changes it) and Esc.
 - **Groups** under mono headings with their counts.
 - **Rows** (40 px): a glyph, the title with the matched letters in carmine, a mono hint under it, and the shortcut on the right.

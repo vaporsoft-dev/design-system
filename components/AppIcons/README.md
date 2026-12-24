@@ -2,6 +2,9 @@
 
 Each product has one master: an ink plate, the product kanji in paper, and a square of the product colour at the lower right. Only the plate changes between platforms.
 
+- **Use it for** the icon of a Vaporsoft app.
+- **Not for** an app of your own, which needs its own mark.
+
 | Platform | Plate | Corners |
 | --- | --- | --- |
 | macOS | 52 of 64 (the standard margin) | 22% |

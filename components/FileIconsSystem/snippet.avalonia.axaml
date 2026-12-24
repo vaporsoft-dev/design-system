@@ -1,1 +1,1 @@
-<ContentControl Template="{DynamicResource Vs.File.cache}" Width="64" Height="64" Focusable="False"/>
+<vs:Icon xmlns:vs="urn:vaporsoft" Kind="file/cache" Size="64"/>

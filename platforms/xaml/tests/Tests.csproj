@@ -13,6 +13,7 @@
   <ItemGroup>
     <PackageReference Include="Avalonia.Headless.XUnit" Version="12.2.2" />
     <PackageReference Include="Avalonia.Skia" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Markup.Xaml.Loader" Version="12.2.2" />
     <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.2" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.0.1" />
     <PackageReference Include="xunit.v3" Version="3.2.2" />
@@ -22,4 +23,13 @@
     <Using Include="Xunit" />
     <ProjectReference Include="../avalonia/Vaporsoft.DesignSystem.Avalonia.csproj" />
   </ItemGroup>
+  <!-- The recipes of the agent guide: they compile here, and RecipeTests opens every page. -->
+  <ItemGroup>
+    <Compile Include="../../../agent/recipes/avalonia/*.cs" Exclude="../../../agent/recipes/avalonia/Program.cs" LinkBase="Recipes" />
+    <AvaloniaXaml Include="../../../agent/recipes/avalonia/*.axaml" LinkBase="Recipes" />
+    <AssemblyMetadata Include="AgentIndex" Value="$(MSBuildThisFileDirectory)../../../agent/index.json" />
+  </ItemGroup>
+  <!-- The fonts, as an app gets them from the package. -->
+  <PropertyGroup><VaporsoftFontFolder>$(MSBuildThisFileDirectory)../avalonia/bin/fonts/</VaporsoftFontFolder></PropertyGroup>
+  <Import Project="../avalonia/buildTransitive/Vaporsoft.DesignSystem.Avalonia.targets" />
 </Project>

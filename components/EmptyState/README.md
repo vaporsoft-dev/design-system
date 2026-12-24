@@ -2,6 +2,9 @@
 
 A dashed frame with the section's kanji, a short title, one sentence on what will appear here and how, and at most one action. Never a sad face or a joke; the kanji carries the character.
 
+- **Use it for** a list, page or search without a result, with the next step.
+- **Not for** something that is still loading; use Skeleton.
+
 ## Styles
 
 Add one class to `.empty`.

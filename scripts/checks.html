@@ -75,7 +75,7 @@ function add(...cells) { const tr = diffs.insertRow(); for (const c of cells) tr
 const names = order.filter((n) => snippets[n]);
 for (const name of names) {
   for (const theme of ['light', 'dark']) {
-    const files = [...need(name)].sort((x, y) => order.indexOf(x) - order.indexOf(y)).map((n) => 'css/parts/' + parts.parts[n].file);
+    const files = [...need(name)].sort((x, y) => order.indexOf(x) - order.indexOf(y)).filter((n) => parts.parts[n].file).map((n) => 'css/parts/' + parts.parts[n].file);
     const [full, min, split] = await Promise.all([
       frame(snippets[name], theme, ['css/vaporsoft.css']),
       frame(snippets[name], theme, ['css/vaporsoft.min.css']),

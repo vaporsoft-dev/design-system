@@ -2,6 +2,9 @@
 
 Badges label a thing with a state. Each of the six meanings has a colour **and** a kanji, so it still reads in grey, in print and for people who do not see the colour.
 
+- **Use it for** a fixed meaning: new, beta, stable, deprecated.
+- **Not for** a live state; use StatusIndicator.
+
 | Meaning | Class | Kanji | Use |
 | --- | --- | --- | --- |
 | Stable | `ok` | 安 steady | passing, healthy, online |

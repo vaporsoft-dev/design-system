@@ -19,8 +19,11 @@ namespace Vaporsoft;
 /// </summary>
 public static class Copy
 {
+    /// <summary>Defines the Text property.</summary>
     public static readonly AttachedProperty<string?> TextProperty = AvaloniaProperty.RegisterAttached<Button, string?>("Text", typeof(Copy));
+    /// <summary>The text that the button copies.</summary>
     public static string? GetText(Button b) => b.GetValue(TextProperty);
+    /// <summary>Sets the text that the button copies.</summary>
     public static void SetText(Button b, string? v) => b.SetValue(TextProperty, v);
 
     static Copy() => TextProperty.Changed.AddClassHandler<Button>((b, e) =>
@@ -51,8 +54,11 @@ public static class Copy
 /// </summary>
 public static class Code
 {
+    /// <summary>Defines the Digits property.</summary>
     public static readonly AttachedProperty<bool> DigitsProperty = AvaloniaProperty.RegisterAttached<TextBox, bool>("Digits", typeof(Code));
+    /// <summary>Whether the field takes digits only and shows them in the boxes beside it.</summary>
     public static bool GetDigits(TextBox t) => t.GetValue(DigitsProperty);
+    /// <summary>Sets whether the field takes digits only and shows them in the boxes beside it.</summary>
     public static void SetDigits(TextBox t, bool v) => t.SetValue(DigitsProperty, v);
 
     static Code() => DigitsProperty.Changed.AddClassHandler<TextBox>((t, e) =>
@@ -97,12 +103,18 @@ public static class Code
 /// </summary>
 public static class Disclosure
 {
+    /// <summary>Defines the IsOpen property.</summary>
     public static readonly AttachedProperty<bool?> IsOpenProperty = AvaloniaProperty.RegisterAttached<Button, bool?>("IsOpen", typeof(Disclosure));
+    /// <summary>Whether the element after the button is open. Null leaves the button alone.</summary>
     public static bool? GetIsOpen(Button b) => b.GetValue(IsOpenProperty);
+    /// <summary>Sets whether the element after the button is open. Null leaves the button alone.</summary>
     public static void SetIsOpen(Button b, bool? v) => b.SetValue(IsOpenProperty, v);
 
+    /// <summary>Defines the Turn property.</summary>
     public static readonly AttachedProperty<double?> TurnProperty = AvaloniaProperty.RegisterAttached<Control, double?>("Turn", typeof(Disclosure));
+    /// <summary>How many degrees this part turns while the section is open.</summary>
     public static double? GetTurn(Control c) => c.GetValue(TurnProperty);
+    /// <summary>Sets how many degrees this part turns while the section is open.</summary>
     public static void SetTurn(Control c, double? v) => c.SetValue(TurnProperty, v);
 
     static Disclosure() => IsOpenProperty.Changed.AddClassHandler<Button>((b, e) =>
@@ -132,8 +144,11 @@ public static class Disclosure
 /// </summary>
 public static class Tags
 {
+    /// <summary>Defines the Input property.</summary>
     public static readonly AttachedProperty<bool> InputProperty = AvaloniaProperty.RegisterAttached<TextBox, bool>("Input", typeof(Tags));
+    /// <summary>Whether Enter and a comma turn the typed text into a tag.</summary>
     public static bool GetInput(TextBox t) => t.GetValue(InputProperty);
+    /// <summary>Sets whether Enter and a comma turn the typed text into a tag.</summary>
     public static void SetInput(TextBox t, bool v) => t.SetValue(InputProperty, v);
 
     static Tags() => InputProperty.Changed.AddClassHandler<TextBox>((box, e) =>
@@ -156,6 +171,7 @@ public static class Tags
 
     static ItemsControl? List(TextBox box) => box.InnerLeftContent as ItemsControl ?? box.GetVisualDescendants().OfType<ItemsControl>().FirstOrDefault();
 
+    /// <summary>Adds a tag to the field of the box. False when it is empty or there already.</summary>
     public static bool Add(TextBox box, string text)
     {
         text = text.Replace(",", "").Trim();

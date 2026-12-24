@@ -2,6 +2,9 @@
 
 Quiet chips on the band colour with a mono `#`. Hover strengthens the border; a picked tag takes the carmine tint. In filters, picked tags show a remove button. Keep tags lower case and short; topics, not sentences.
 
+- **Use it for** topics and filters that can be picked or removed.
+- **Not for** a fixed label; use Badge.
+
 ## Styles
 
 Add one class to each `.tag`. `.on` (picked) and `.plain` work with every style.

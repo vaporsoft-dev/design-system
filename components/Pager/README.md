@@ -2,6 +2,9 @@
 
 Shows where you are in snap sections or a gallery. The current mark stretches to 22 px in carmine; numbers in mono beneath. Each mark is a button with its section's name.
 
+- **Use it for** moving between full-screen sections.
+- **Not for** pages of a list; use Pagination.
+
 ## Styles
 
 Add one class to `.pgr2-v` or `.pgr2-h`.

@@ -140,9 +140,6 @@ console.log(`Version: ${v.short}.`);
 // Stylesheets: full, minified and one part per component with a snippet.
 const css = buildCss({ order: index.map((c) => c.name) });
 console.log(`CSS: core plus ${css.comps.length} parts.`);
-// Start here/Design shows the guide part of DESIGN.md (1.1 MB in full);
-// the component catalogue after "## Components" lives on the component pages.
-writeFileSync(join(out, 'design-guide.md'), readFileSync(join(root, 'docs/DESIGN.md'), 'utf8').split(/\n## Components\n/)[0]);
 const icons = writeIconManifest(root);
 console.log(`Icon manifest: ${icons} icons.`);
 console.log(`Generated ${count} stories in ${sections.length} sections.`);

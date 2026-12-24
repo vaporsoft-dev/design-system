@@ -2,6 +2,9 @@
 
 A 2 px left edge in the state colour over its tint, a glyph, a bold first line and one or two sentences. Use inside docs and readmes, never stacked more than two.
 
+- **Use it for** a note, tip or warning inside text.
+- **Not for** a message about something that just happened; use Notice.
+
 ## Styles
 
 Add one class to `.co`; the state class (`tip2`, `wr`, `dg`) still sets the colour.

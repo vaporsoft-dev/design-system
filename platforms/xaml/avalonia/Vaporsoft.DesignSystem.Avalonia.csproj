@@ -1,18 +1,40 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Packs the generated Avalonia resources and the hand-written window chrome: dotnet pack -c Release -->
+  <!-- The Avalonia package: generated colours, text, controls and icons, plus the hand-written kit. Pack: dotnet pack -c Release -->
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Vaporsoft</RootNamespace>
     <PackageId>Vaporsoft.DesignSystem.Avalonia</PackageId>
-    <Description>Vaporsoft design system for Avalonia: colours, type, spacing, radius, glyphs, icons and control styles generated from the web tokens, plus custom window chrome (VsWindowFrame), the Layer panel the component snippets place parts with, and copy and code-input behaviours.</Description>
-    <PackageTags>vaporsoft;design-system;avalonia;theme;icons</PackageTags>
+    <Description>Vaporsoft design system for Avalonia 12: one line, vs:VaporsoftTheme, styles the controls of Avalonia, and the kit adds the rest: app window, page, sidebar, settings rows, detail list, sortable table, charts, meters, menus, notifications and every icon by name. Light and dark.</Description>
+    <PackageTags>vaporsoft;design-system;avalonia;theme;controls;icons</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <IsAotCompatible>true</IsAotCompatible>
+    <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);PackAgentFiles</TargetsForTfmSpecificContentInPackage>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Avalonia" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.2" />
     <None Include="../README.md" Pack="true" PackagePath="/" />
-    <!-- The fonts, one folder per family, with their licences next to the package's own. -->
-    <AvaloniaResource Include="../fonts/**/*.ttf" Link="Fonts/%(RecursiveDir)%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../shared/icons.bin" LogicalName="Vaporsoft.icons.bin" />
+    <!-- The fonts are in assemblies of their own, so an app can leave them out (see the targets file). Their licences are next to the package's own. -->
+    <ProjectReference Include="../avalonia-fonts/latin/Vaporsoft.Fonts.csproj" ReferenceOutputAssembly="false" PrivateAssets="all" />
+    <ProjectReference Include="../avalonia-fonts/japanese/Vaporsoft.Fonts.Japanese.csproj" ReferenceOutputAssembly="false" PrivateAssets="all" />
+    <None Include="buildTransitive/*.targets" Pack="true" PackagePath="buildTransitive" />
+    <None Include="bin/fonts/Vaporsoft.Fonts.dll;bin/fonts/Vaporsoft.Fonts.Japanese.dll" Pack="true" PackagePath="buildTransitive/fonts" Visible="false" />
     <None Include="../fonts/**/OFL.txt" Pack="true" PackagePath="fonts" Visible="false" />
   </ItemGroup>
+  <!-- For AI agents: the guide, the index, whole screens to start from, and the components that are not controls.
+       In a target, because Avalonia takes every .axaml file in the project for its own. -->
+  <Target Name="PackAgentFiles">
+    <ItemGroup>
+      <AgentSnippet Include="../../../components/**/snippet.avalonia.axaml" />
+      <TfmSpecificPackageFile Include="../../../agent/llms.txt;../../../agent/index.json" PackagePath="agent" />
+      <TfmSpecificPackageFile Include="../../../agent/recipes/avalonia/*" PackagePath="agent/recipes/avalonia" />
+      <TfmSpecificPackageFile Include="@(AgentSnippet)" PackagePath="agent/snippets/$([System.String]::Copy('%(RecursiveDir)').Trim('/\')).axaml" />
+    </ItemGroup>
+  </Target>
 </Project>

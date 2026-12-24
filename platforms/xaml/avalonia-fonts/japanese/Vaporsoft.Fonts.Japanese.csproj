@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The Japanese font for Avalonia. Packed inside Vaporsoft.DesignSystem.Avalonia, which references it unless an app leaves it out. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>Vaporsoft.Fonts.Japanese</AssemblyName>
+    <IsPackable>false</IsPackable>
+    <OutputPath>../../avalonia/bin/fonts/</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.2" />
+    <AvaloniaResource Include="../../fonts/NotoSansJP/*.ttf" Link="NotoSansJP/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

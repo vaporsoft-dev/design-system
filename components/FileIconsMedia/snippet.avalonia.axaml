@@ -1,1 +1,1 @@
-<ContentControl Template="{DynamicResource Vs.File.mp4}" Width="64" Height="64" Focusable="False"/>
+<vs:Icon xmlns:vs="urn:vaporsoft" Kind="file/mp4" Size="64"/>

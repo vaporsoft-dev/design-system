@@ -2,6 +2,9 @@
 
 For "what it does" grids: the kanji in carmine, a title in Space Grotesk, two lines of body. Three or four in a row on desktop, one column on phones. No icon and kanji together; pick one.
 
+- **Use it for** three to six things a product does, in a grid.
+- **Not for** a list of facts; use DetailList.
+
 ## Styles
 
 Add one class to `.fc`.

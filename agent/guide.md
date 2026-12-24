@@ -1,0 +1,180 @@
+# Vaporsoft design system {{version}}
+
+> Clean-room look for apps and sites: white or ink grounds, 1 px lines, square corners, mono labels and one carmine accent. Light and dark. Packages for Avalonia, WPF and the web, and resources for WinUI 3.
+
+This file is enough to choose a component. For its properties, allowed values and an example, look it up in `agent/index.json`: one component per line, so `grep '"name":"Table"' agent/index.json` gives all there is to know. Whole screens to start from are in `agent/recipes/avalonia` and `agent/recipes/web`: settings, a list with details, a dashboard, sign-in, and the empty, loading and error states. Start from the closest one; it already looks right.
+
+Where the files are:
+
+- npm: `node_modules/@vaporsoft-dev/design-system/agent/`
+- NuGet: `~/.nuget/packages/vaporsoft.designsystem.avalonia/{{version}}/agent/` (or `vaporsoft.designsystem.wpf`)
+- Web: https://vaporsoft-dev.github.io/design-system/agent/index.json
+
+## Rules
+
+1. Use a component before you draw one. Never set a font, a font size, a colour or a corner by hand: every one has a name.
+2. One primary button per view. Carmine marks one thing, never decoration.
+3. Sentence case in the source. Labels and buttons become capitals by themselves.
+4. A colour never stands alone: put a word beside it.
+5. An icon that is a button needs a tooltip or an accessible name.
+6. Every list needs an empty state, every error says what to do next.
+7. No rounded pills, shadows on panels, gradients, or orange, yellow, green and blue as decoration.
+8. Space in steps of 4: 8 inside a group, 16 between rows of controls, 24 to 32 between sections.
+
+## Avalonia
+
+Avalonia 12.2 or later in 12, .NET 10. Works with trimming and native AOT.
+
+```sh
+dotnet add package Vaporsoft.DesignSystem.Avalonia --version {{version}}
+```
+
+`App.axaml` needs one line and nothing else, no FluentTheme:
+
+```xml
+<Application xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vs="urn:vaporsoft" x:Class="Sample.App" RequestedThemeVariant="Default">
+  <Application.Styles>
+    <vs:VaporsoftTheme/>
+  </Application.Styles>
+</Application>
+```
+
+The main window is a `vs:AppWindow`, and every screen is a `vs:AppPage`. Their classes derive from `AppWindow` and `AppPage`:
+
+```xml
+<vs:AppWindow xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:vs="urn:vaporsoft" xmlns:app="using:Sample" x:Class="Sample.MainWindow" x:DataType="app:MainWindow"
+              Title="Sample" Mark="彩" Width="1100" Height="720" MinWidth="960" MinHeight="560">
+  <vs:AppWindow.Sidebar>
+    <vs:Sidebar ItemsSource="{Binding Pages}" SelectedIndex="0" Name="Navigation"
+                IconBinding="{Binding Icon}" TitleBinding="{Binding Title}"/>
+  </vs:AppWindow.Sidebar>
+  <ContentControl Content="{Binding #Navigation.((app:Page)SelectedItem)?.View}"/>
+</vs:AppWindow>
+```
+
+```csharp
+public sealed record Page(string Title, string Icon, Control View);
+
+public partial class MainWindow : AppWindow
+{
+    public IReadOnlyList<Page> Pages { get; } = [new("Settings", "settings", new SettingsPage())];
+    public MainWindow() { DataContext = this; InitializeComponent(); }
+}
+```
+
+```xml
+<vs:AppPage xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:vs="urn:vaporsoft" x:Class="Sample.SettingsPage" Title="Settings">
+  <vs:Section Number="01" Title="General">
+    <vs:SettingsRow Title="Theme" Help="System follows the computer."><vs:ThemeSwitch/></vs:SettingsRow>
+    <vs:SettingsRow Title="Start with the computer"><ToggleSwitch/></vs:SettingsRow>
+  </vs:Section>
+</vs:AppPage>
+```
+
+- An `AppPage` scrolls and has its margins. Put sections straight into it, no ScrollViewer and no Margin. Set `Fill="True"` when the last thing on the page, such as a `Table`, scrolls by itself.
+- Plain controls (`Button`, `TextBox`, `CheckBox`, …) already have the look. Variants are classes: `Classes="primary small"`.
+- Text gets its style and colour from classes: `<TextBlock Classes="note" Text="…"/>`, `Classes="value ok"`.
+- Colours, when you draw something yourself: `{DynamicResource Vs.Brush.Ink}`. The names: {{brushes}}.
+- Lists take `ItemsSource` and name the parts of an item with `…Binding` properties. No templates needed.
+- Set `x:DataType` on the window or page for compiled bindings.
+- A web component without a control here is in `agent/snippets/<Name>.axaml`, ready to paste.
+- `Toast.Show(this, "Saved")` shows a message from any control.
+- High contrast follows the computer. To offer it as a setting, set `HighContrast` on the theme.
+- The package carries its fonts. To leave them out, set `<VaporsoftFonts>Latin</VaporsoftFonts>` (no Japanese) or `None` in the project file.
+
+Which control:
+
+{{avalonia}}
+
+## WPF
+
+.NET 10 on Windows. Styles, icons and window frames; the page controls of Avalonia (AppPage, Table, SettingsRow, …) are not there yet, so build those from Grid and StackPanel.
+
+```sh
+dotnet add package Vaporsoft.DesignSystem.Wpf --version {{version}}
+```
+
+```xml
+<Application x:Class="Sample.App" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:vs="urn:vaporsoft" StartupUri="MainWindow.xaml">
+  <Application.Resources>
+    <vs:VaporsoftTheme/>
+  </Application.Resources>
+</Application>
+```
+
+- Give every window a frame, which also sets its colours and font: `Style="{DynamicResource Vs.Window}"` (or `Vs.Window.Mac`, `.Gnome`, `.Studio`, `.Tool`).
+- Change the theme with `((VaporsoftTheme)Application.Current.Resources).Choice = ThemeChoice.Dark;`.
+- Plain controls have the look. Variants are styles: {{wpf}}.
+- Text: `Style="{StaticResource Vs.Text.H2}"`, also `H1`, `H3`, `Lead`, `Body`, `Small`, `Row`, `Note`, `Key`, `Value`, `Mono`.
+- Icons: `<vs:Icon Kind="search"/>`. In a text field: `vs:Vs.Leading` and `vs:Vs.Placeholder`.
+- Other components: `agent/snippets/<Name>.xaml` in the package, ready to paste.
+
+## WinUI 3
+
+Windows App SDK 1.4 or later. There is no package: copy `platforms/xaml/winui` from the repository and merge `Vaporsoft.Theme.xaml`, `Vaporsoft.Tokens.xaml` and `Vaporsoft.Glyphs.xaml`. It has colours, text styles, icons and the title bar `VsTitleBar`. There are no control styles.
+
+## Web
+
+Plain HTML and CSS, no framework. Chrome and Edge 111, Safari 16.2, Firefox 121, or later.
+
+```sh
+npm install @vaporsoft-dev/design-system
+```
+
+```html
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <link rel="stylesheet" href="node_modules/@vaporsoft-dev/design-system/tokens/tokens.css">
+  <link rel="stylesheet" href="node_modules/@vaporsoft-dev/design-system/css/parts/core.min.css">
+  <link rel="stylesheet" href="node_modules/@vaporsoft-dev/design-system/css/parts/button.min.css">
+  <link rel="stylesheet" href="node_modules/@vaporsoft-dev/design-system/css/parts/app-page.min.css">
+  <link rel="stylesheet" href="node_modules/@vaporsoft-dev/design-system/css/parts/settings-row.min.css">
+  <script src="node_modules/@vaporsoft-dev/design-system/js/vaporsoft.js" defer></script>
+</head>
+<body>
+  <main class="app-page">
+    <header class="app-head"><h1>Settings</h1></header>
+    <section class="app-sec">
+      <h2><i>01</i>Data</h2>
+      <div class="app-box">
+        <div class="set"><div><b>Export</b><small>As one file.</small></div><button class="btn" type="button">Export</button></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
+```
+
+- A page of an app is `app-page`; `app` puts a sidebar and a status bar around it. See AppPage and SettingsRow in the index, and `agent/recipes/web`.
+- Copy the `html` of a component from the index and change the text. Do not invent classes: the ones that exist are in `classes`, and `variants` shows how they combine.
+- Each component lists its stylesheets in `css`: load `core.min.css` first, then those. Or write the page and let the check print the lines: `npx vaporsoft-check page.html --css`. `css/vaporsoft.min.css` holds everything ({{cssAll}}) if you do not want to choose.
+- `data-theme` is `light` or `dark`, on `<html>` or on any wrapper.
+- Colours, when you draw something yourself: `var(--ink)`. The names are the same as for XAML, in lower case with dashes: `--line-strong`.
+- The script makes controls respond. It needs no setup, also for content added later.
+- An icon by name: `<svg class="i" aria-hidden="true"><use href="node_modules/@vaporsoft-dev/design-system/icons/glyphs.svg#search-16"/></svg>`. Leave out `-16` above 20 px. The file must come from the same site as the page.
+
+Which component:
+
+{{web}}
+
+## Icons
+
+{{iconCount}} icons, by name, the same on every platform. Find one by a word: `grep -i '"network"' agent/index.json`. 
+
+{{icons}}
+
+File types are `file/pdf`, folders `folder/music`, places `place/trash`: {{otherIcons}}.
+
+## Check your work
+
+1. Run `npx vaporsoft-check <folder>` (without the npm package: `npx -p @vaporsoft-dev/design-system vaporsoft-check <folder>`). It reads `.html`, `.axaml`, `.xaml` and `.cs` files and names every unknown icon and class, missing stylesheet, and font, colour or corner that is set by hand.
+2. Build. The compiler checks the properties, allowed values and bindings of Avalonia and WPF.
+3. Look at the page in light and in dark, at the smallest size the window allows.
+4. An unknown icon is a crossed box. The log names it and the closest one: search for `Vaporsoft:` (on Avalonia with `LogToTrace()` in `Program.cs`).

@@ -12,7 +12,23 @@ using Avalonia.VisualTree;
 namespace Vaporsoft
 {
     /// <summary>What a caption key asks the window to do. The same names as the web kit's vs:window event.</summary>
-    public enum VsWindowAction { Minimise, Maximise, Restore, Close, Pin, FullScreen, Collapse }
+    public enum VsWindowAction
+    {
+        /// <summary>Put it away in the taskbar.</summary>
+        Minimise,
+        /// <summary>Fill the screen, taskbar aside.</summary>
+        Maximise,
+        /// <summary>Go back to the size from before.</summary>
+        Restore,
+        /// <summary>Close it.</summary>
+        Close,
+        /// <summary>Keep it on top, or stop doing so.</summary>
+        Pin,
+        /// <summary>Fill the whole screen, or stop doing so.</summary>
+        FullScreen,
+        /// <summary>Fold it to its title bar, or open it again.</summary>
+        Collapse,
+    }
 
     /// <summary>
     /// The Vaporsoft window frame, closed on all sides: a title bar (mark, title, subtitle and slots for a
@@ -33,7 +49,9 @@ namespace Vaporsoft
     [PseudoClasses(":inactive", ":max", ":full", ":pinned", ":collapsed")]
     public class VsWindowFrame : ContentControl
     {
+        /// <summary>Defines the Title property.</summary>
         public static readonly StyledProperty<string?> TitleProperty = AvaloniaProperty.Register<VsWindowFrame, string?>(nameof(Title));
+        /// <summary>Defines the Subtitle property.</summary>
         public static readonly StyledProperty<string?> SubtitleProperty = AvaloniaProperty.Register<VsWindowFrame, string?>(nameof(Subtitle));
         /// <summary>The kanji in the app seal. Empty hides the seal.</summary>
         public static readonly StyledProperty<string?> MarkProperty = AvaloniaProperty.Register<VsWindowFrame, string?>(nameof(Mark), "仮");
@@ -50,11 +68,17 @@ namespace Vaporsoft
         /// <summary>A bar under the body (a status line).</summary>
         public static readonly StyledProperty<object?> FooterProperty = AvaloniaProperty.Register<VsWindowFrame, object?>(nameof(Footer));
 
+        /// <summary>Defines the ShowMinimise property.</summary>
         public static readonly StyledProperty<bool> ShowMinimiseProperty = AvaloniaProperty.Register<VsWindowFrame, bool>(nameof(ShowMinimise), true);
+        /// <summary>Defines the ShowMaximise property.</summary>
         public static readonly StyledProperty<bool> ShowMaximiseProperty = AvaloniaProperty.Register<VsWindowFrame, bool>(nameof(ShowMaximise), true);
+        /// <summary>Defines the ShowClose property.</summary>
         public static readonly StyledProperty<bool> ShowCloseProperty = AvaloniaProperty.Register<VsWindowFrame, bool>(nameof(ShowClose), true);
+        /// <summary>Defines the ShowPin property.</summary>
         public static readonly StyledProperty<bool> ShowPinProperty = AvaloniaProperty.Register<VsWindowFrame, bool>(nameof(ShowPin));
+        /// <summary>Defines the ShowFullScreen property.</summary>
         public static readonly StyledProperty<bool> ShowFullScreenProperty = AvaloniaProperty.Register<VsWindowFrame, bool>(nameof(ShowFullScreen));
+        /// <summary>Defines the ShowCollapse property.</summary>
         public static readonly StyledProperty<bool> ShowCollapseProperty = AvaloniaProperty.Register<VsWindowFrame, bool>(nameof(ShowCollapse));
         /// <summary>Whether the eight edges and corners resize the window.</summary>
         public static readonly StyledProperty<bool> EdgeResizeProperty = AvaloniaProperty.Register<VsWindowFrame, bool>(nameof(EdgeResize), true);
@@ -63,8 +87,11 @@ namespace Vaporsoft
 
         /// <summary>Focused: the carmine rule and full ink. False is the unfocused look.</summary>
         public static readonly StyledProperty<bool> IsActiveProperty = AvaloniaProperty.Register<VsWindowFrame, bool>(nameof(IsActive), true);
+        /// <summary>Defines the IsMaximised property.</summary>
         public static readonly StyledProperty<bool> IsMaximisedProperty = AvaloniaProperty.Register<VsWindowFrame, bool>(nameof(IsMaximised));
+        /// <summary>Defines the IsFullScreen property.</summary>
         public static readonly StyledProperty<bool> IsFullScreenProperty = AvaloniaProperty.Register<VsWindowFrame, bool>(nameof(IsFullScreen));
+        /// <summary>Defines the IsPinned property.</summary>
         public static readonly StyledProperty<bool> IsPinnedProperty = AvaloniaProperty.Register<VsWindowFrame, bool>(nameof(IsPinned));
         /// <summary>Folded to its title bar (tool palettes).</summary>
         public static readonly StyledProperty<bool> IsCollapsedProperty = AvaloniaProperty.Register<VsWindowFrame, bool>(nameof(IsCollapsed));
@@ -78,32 +105,57 @@ namespace Vaporsoft
         public static readonly DirectProperty<VsWindowFrame, string?> DisplayTitleProperty =
             AvaloniaProperty.RegisterDirect<VsWindowFrame, string?>(nameof(DisplayTitle), o => o.DisplayTitle);
 
+        /// <summary>The name of the app or the document.</summary>
         public string? Title { get => GetValue(TitleProperty); set => SetValue(TitleProperty, value); }
+        /// <summary>A second, quieter text after the title.</summary>
         public string? Subtitle { get => GetValue(SubtitleProperty); set => SetValue(SubtitleProperty, value); }
+        /// <summary>The kanji in the app seal. Empty hides the seal.</summary>
         public string? Mark { get => GetValue(MarkProperty); set => SetValue(MarkProperty, value); }
+        /// <summary>Replaces the seal, title and subtitle.</summary>
         public object? Brand { get => GetValue(BrandProperty); set => SetValue(BrandProperty, value); }
+        /// <summary>A menu bar after the brand.</summary>
         public object? Menu { get => GetValue(MenuProperty); set => SetValue(MenuProperty, value); }
+        /// <summary>Tabs after the menu.</summary>
         public object? Tabs { get => GetValue(TabsProperty); set => SetValue(TabsProperty, value); }
+        /// <summary>Centred in the free space, for a search or command field.</summary>
         public object? Center { get => GetValue(CenterProperty); set => SetValue(CenterProperty, value); }
+        /// <summary>Tool keys just before the caption keys.</summary>
         public object? Tools { get => GetValue(ToolsProperty); set => SetValue(ToolsProperty, value); }
+        /// <summary>A bar under the body.</summary>
         public object? Footer { get => GetValue(FooterProperty); set => SetValue(FooterProperty, value); }
+        /// <summary>Whether there is a key that minimises.</summary>
         public bool ShowMinimise { get => GetValue(ShowMinimiseProperty); set => SetValue(ShowMinimiseProperty, value); }
+        /// <summary>Whether there is a key that maximises and restores.</summary>
         public bool ShowMaximise { get => GetValue(ShowMaximiseProperty); set => SetValue(ShowMaximiseProperty, value); }
+        /// <summary>Whether there is a key that closes.</summary>
         public bool ShowClose { get => GetValue(ShowCloseProperty); set => SetValue(ShowCloseProperty, value); }
+        /// <summary>Whether there is a key that keeps the window on top.</summary>
         public bool ShowPin { get => GetValue(ShowPinProperty); set => SetValue(ShowPinProperty, value); }
+        /// <summary>Whether there is a key for full screen.</summary>
         public bool ShowFullScreen { get => GetValue(ShowFullScreenProperty); set => SetValue(ShowFullScreenProperty, value); }
+        /// <summary>Whether there is a key that folds the window to its title bar.</summary>
         public bool ShowCollapse { get => GetValue(ShowCollapseProperty); set => SetValue(ShowCollapseProperty, value); }
+        /// <summary>Whether the eight edges and corners resize the window.</summary>
         public bool EdgeResize { get => GetValue(EdgeResizeProperty); set => SetValue(EdgeResizeProperty, value); }
+        /// <summary>Whether the corner grip is drawn.</summary>
         public bool ShowGrip { get => GetValue(ShowGripProperty); set => SetValue(ShowGripProperty, value); }
+        /// <summary>Whether the window has the focus.</summary>
         public bool IsActive { get => GetValue(IsActiveProperty); set => SetValue(IsActiveProperty, value); }
+        /// <summary>Whether the window is maximised.</summary>
         public bool IsMaximised { get => GetValue(IsMaximisedProperty); set => SetValue(IsMaximisedProperty, value); }
+        /// <summary>Whether the window fills the screen.</summary>
         public bool IsFullScreen { get => GetValue(IsFullScreenProperty); set => SetValue(IsFullScreenProperty, value); }
+        /// <summary>Whether the window stays on top.</summary>
         public bool IsPinned { get => GetValue(IsPinnedProperty); set => SetValue(IsPinnedProperty, value); }
+        /// <summary>Whether the window is folded to its title bar.</summary>
         public bool IsCollapsed { get => GetValue(IsCollapsedProperty); set => SetValue(IsCollapsedProperty, value); }
+        /// <summary>Runs with the action when a caption key is pressed, for view models.</summary>
         public ICommand? ActionCommand { get => GetValue(ActionCommandProperty); set => SetValue(ActionCommandProperty, value); }
+        /// <summary>Whether the frame wires itself to the window that it sits in.</summary>
         public bool DrivesWindow { get => GetValue(DrivesWindowProperty); set => SetValue(DrivesWindowProperty, value); }
 
         private string? _displayTitle;
+        /// <summary>The title as shown: capitals in the studio and tool styles.</summary>
         public string? DisplayTitle { get => _displayTitle; private set => SetAndRaise(DisplayTitleProperty, ref _displayTitle, value); }
 
         /// <summary>A press on the title bar's free space: start moving the window.</summary>
@@ -117,6 +169,7 @@ namespace Vaporsoft
         private Button? _max, _full, _pin, _fold;
         private IDisposable? _wired;
 
+        /// <summary>Makes a frame.</summary>
         public VsWindowFrame()
         {
             Classes.CollectionChanged += (_, _) => UpdateTitle();
@@ -130,6 +183,7 @@ namespace Vaporsoft
             if (ActionCommand is { } c && c.CanExecute(action)) c.Execute(action);
         }
 
+        /// <inheritdoc/>
         protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
         {
             base.OnApplyTemplate(e);
@@ -180,6 +234,7 @@ namespace Vaporsoft
             e.Handled = true;
         }
 
+        /// <inheritdoc/>
         protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
         {
             base.OnPropertyChanged(change);
@@ -189,12 +244,14 @@ namespace Vaporsoft
             else if (p == DrivesWindowProperty) Wire();
         }
 
+        /// <inheritdoc/>
         protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
         {
             base.OnAttachedToVisualTree(e);
             Wire();
         }
 
+        /// <inheritdoc/>
         protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
         {
             base.OnDetachedFromVisualTree(e);

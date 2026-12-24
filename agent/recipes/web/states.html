@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>States</title>
+  <!-- ../../../ is the folder of the package. -->
+  <link rel="stylesheet" href="../../../tokens/tokens.css">
+  <link rel="stylesheet" href="../../../css/parts/core.min.css">
+  <link rel="stylesheet" href="../../../css/parts/button.min.css">
+  <link rel="stylesheet" href="../../../css/parts/loader.min.css">
+  <link rel="stylesheet" href="../../../css/parts/empty-state.min.css">
+  <link rel="stylesheet" href="../../../css/parts/sidebar.min.css">
+  <link rel="stylesheet" href="../../../css/parts/status-bar.min.css">
+  <link rel="stylesheet" href="../../../css/parts/notice.min.css">
+  <link rel="stylesheet" href="../../../css/parts/app-page.min.css">
+  <script src="../../../js/vaporsoft.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <nav class="sb" aria-label="Pages">
+      <a class="sb-i" href="dashboard.html"><svg class="i" aria-hidden="true"><use href="../../../icons/glyphs.svg#gauge-16"/></svg>Dashboard</a>
+      <a class="sb-i" href="list-details.html"><svg class="i" aria-hidden="true"><use href="../../../icons/glyphs.svg#server-16"/></svg>Devices</a>
+      <a class="sb-i on" href="states.html" aria-current="page"><svg class="i" aria-hidden="true"><use href="../../../icons/glyphs.svg#layers-16"/></svg>States</a>
+      <a class="sb-i" href="settings.html"><svg class="i" aria-hidden="true"><use href="../../../icons/glyphs.svg#settings-16"/></svg>Settings</a>
+    </nav>
+    <main class="app-page">
+      <header class="app-head">
+        <p class="app-id"><b lang="ja" aria-hidden="true">空</b><i>03</i>Sample / States</p>
+        <h1>States</h1>
+      </header>
+      <section class="app-sec">
+        <h2><i>01</i>Loading</h2>
+        <div class="app-mid" role="status"><span class="loom-ld" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><p>Reading the devices</p></div>
+      </section>
+      <section class="app-sec">
+        <h2><i>02</i>Empty</h2>
+        <div class="empty">
+          <span class="es-k" aria-hidden="true"><b lang="ja">空</b></span>
+          <h4>No devices yet</h4>
+          <p>Add the first one to see how busy it is.</p>
+          <button class="btn sm p" type="button"><svg class="i" aria-hidden="true"><use href="../../../icons/glyphs.svg#plus-16"/></svg>Add a device</button>
+        </div>
+      </section>
+      <section class="app-sec">
+        <h2><i>03</i>Nothing found</h2>
+        <div class="empty">
+          <span class="es-k" aria-hidden="true"><b lang="ja">無</b></span>
+          <h4>Nothing found</h4>
+          <p>No device has that name. Try fewer letters.</p>
+          <button class="btn sm" type="button">Clear the search</button>
+        </div>
+      </section>
+      <section class="app-sec">
+        <h2><i>04</i>Failed</h2>
+        <div class="empty">
+          <span class="es-k" aria-hidden="true"><b lang="ja">断</b></span>
+          <h4>The server does not answer</h4>
+          <p>Check the network, then try again. Your work is saved on this computer.</p>
+          <button class="btn sm" type="button"><svg class="i" aria-hidden="true"><use href="../../../icons/glyphs.svg#refresh-16"/></svg>Try again</button>
+        </div>
+      </section>
+    </main>
+    <footer class="sbar"><span><i class="dot ok"></i>Connected</span><span class="r">1.0.0</span></footer>
+  </div>
+</body>
+</html>

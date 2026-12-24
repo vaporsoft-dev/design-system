@@ -1,21 +1,23 @@
 /* Vaporsoft design system. Built from css/src by scripts/build-css.mjs. Load after tokens.css. */
 /* ===== 00-base.css ===== */
-/* Fonts, served from this package (SIL Open Font License, see fonts/). A browser fetches only the ones a page uses. */
-@font-face{font-family:"Michroma";font-weight:400;font-display:swap;src:url("../fonts/Michroma-Regular.woff2") format("woff2")}
-@font-face{font-family:"Space Grotesk";font-weight:500;font-display:swap;src:url("../fonts/SpaceGrotesk-Medium.woff2") format("woff2")}
-@font-face{font-family:"Space Grotesk";font-weight:600;font-display:swap;src:url("../fonts/SpaceGrotesk-SemiBold.woff2") format("woff2")}
-@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url("../fonts/Inter-Regular.woff2") format("woff2")}
-@font-face{font-family:"Inter";font-weight:500;font-display:swap;src:url("../fonts/Inter-Medium.woff2") format("woff2")}
-@font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url("../fonts/Inter-SemiBold.woff2") format("woff2")}
-@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url("../fonts/JetBrainsMono-Regular.woff2") format("woff2")}
-@font-face{font-family:"JetBrains Mono";font-weight:500;font-display:swap;src:url("../fonts/JetBrainsMono-Medium.woff2") format("woff2")}
-@font-face{font-family:"JetBrains Mono";font-weight:600;font-display:swap;src:url("../fonts/JetBrainsMono-SemiBold.woff2") format("woff2")}
-@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold.woff2") format("woff2")}
 /* Vaporsoft clean-room components. Load after tokens.css. */
 /* ---------- base ---------- */
 *{box-sizing:border-box;min-width:0}
 html[data-view=spec]{scroll-snap-type:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* High contrast: the person's own colours take the place of the tokens. Nothing
+   is left to the browser, which would drop what is drawn with a background. */
+@media (forced-colors:active){
+  :root,[data-theme]{forced-color-adjust:none;
+    --bg:Canvas;--alt:Canvas;--panel:Canvas;--well:Canvas;--overlay:Canvas;
+    --ink:CanvasText;--soft:CanvasText;--mute:CanvasText;--line:CanvasText;--line-strong:CanvasText;
+    --carmine:LinkText;--carmine-fill:Highlight;--on-carmine:HighlightText;--carmine-tint:Canvas;--focus:Highlight;
+    --ok:CanvasText;--warn:CanvasText;--danger:CanvasText;--info:CanvasText;
+    --ok-tint:Canvas;--warn-tint:Canvas;--danger-tint:Canvas;--info-tint:Canvas;
+    --code-bg:Canvas;--code-bar:Canvas;--code-ink:CanvasText;--code-keyword:CanvasText;--code-string:CanvasText;
+    --chart-1:Highlight;--chart-2:CanvasText;--chart-3:LinkText;--chart-4:GrayText;--chart-5:ButtonText;--chart-6:VisitedText;
+    --code-type:CanvasText;--code-number:CanvasText;--code-comment:CanvasText;--code-func:CanvasText;--diff-add:Canvas;--diff-del:Canvas}
+}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--font-body);overflow-x:clip}
 h1,h2,h3,h4{margin:0;font-family:var(--font-heading);font-weight:600;line-height:1.05;letter-spacing:-.02em}
 p{margin:0}a{color:inherit}button{font:inherit;color:inherit}
@@ -274,10 +276,12 @@ html[data-vs-theme=dark] .th-sun{display:none}
 .contact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:start;margin-block:auto}
 .status{display:grid;gap:8px;margin-top:16px}
 .status div{display:flex;align-items:center;gap:12px;border:1px solid var(--line-strong);background:var(--panel);padding:12px 16px;font-size:14px;border-radius:var(--radius-sm)}
-form{border:1px solid var(--line-strong);background:var(--panel);padding:clamp(16px,2.6vw,24px);display:grid;grid-template-columns:1fr 1fr;gap:16px;border-radius:var(--radius-md)}
-form .full{grid-column:1/-1}
-label{display:grid;gap:8px;font:500 10px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
-input,select,textarea{font:16px var(--font-body);color:var(--ink);background:var(--well);border:1px solid var(--line-strong);padding:12px 12px;min-height:44px;border-radius:var(--radius-sm);width:100%}
+.contact form{border:1px solid var(--line-strong);background:var(--panel);padding:clamp(16px,2.6vw,24px);display:grid;grid-template-columns:1fr 1fr;gap:16px;border-radius:var(--radius-md)}
+.contact form .full{grid-column:1/-1}
+.contact label,.vb-tool label{display:grid;gap:8px;font:500 10px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+/* Native checks, radios, sliders and pickers keep their own shape, in the brand colour. */
+:root{accent-color:var(--carmine-fill)}
+input:where(:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color],[type=button],[type=submit],[type=reset],[type=image])),select,textarea{font:16px var(--font-body);color:var(--ink);background:var(--well);border:1px solid var(--line-strong);padding:12px 12px;min-height:44px;border-radius:var(--radius-sm);width:100%}
 textarea{min-height:96px;resize:vertical}
 input:focus,select:focus,textarea:focus,input.is-focus{outline:2px solid var(--carmine);outline-offset:-1px}
 input:hover,select:hover,textarea:hover,input.is-hover{border-color:var(--soft)}
@@ -286,8 +290,8 @@ input:disabled,select:disabled,textarea:disabled{opacity:.55;cursor:not-allowed}
 .err{font:400 12px var(--font-mono);color:var(--carmine);text-transform:none;letter-spacing:0}
 .fmsg{font:400 12px var(--font-mono);color:var(--mute);align-self:center}
 .fact{grid-column:1/-1;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-@media(max-width:820px){.contact{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}}
-footer{margin-top:clamp(32px,5vh,56px);border-top:1px solid var(--line);background:var(--alt);padding:clamp(24px,4vh,40px) 0 20px;font-size:14px;--logo-tile:var(--bg)}
+@media(max-width:820px){.contact{grid-template-columns:minmax(0,1fr)}.contact form{grid-template-columns:minmax(0,1fr)}}
+.sec footer{margin-top:clamp(32px,5vh,56px);border-top:1px solid var(--line);background:var(--alt);padding:clamp(24px,4vh,40px) 0 20px;font-size:14px;--logo-tile:var(--bg)}
 .sec.alt footer{background:var(--bg);--logo-tile:var(--alt)}
 .fg{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:24px}
 .fb{display:flex;gap:16px;align-items:center}
@@ -584,6 +588,7 @@ p.legend span{display:flex;align-items:center;gap:8px}
 .iw:hover,.iw.is-hover{border-color:var(--soft)}
 .iw:focus-within,.iw.is-focus{border-color:var(--ink);box-shadow:0 0 0 3px var(--carmine-tint)}
 .fld.e .iw{border-color:var(--danger);box-shadow:0 0 0 3px var(--danger-tint)}
+.fld.e .f-h{color:var(--danger)}
 .fld.ok .iw{border-color:var(--ok)}
 .fld.dis{opacity:.5}.fld.dis .iw{background:var(--alt)}
 .cnt-r{font:400 11px var(--font-mono);color:var(--mute);justify-self:end}
@@ -710,7 +715,7 @@ p.legend span{display:flex;align-items:center;gap:8px}
 .dtb td{padding:12px 12px;border-bottom:1px solid var(--line);color:var(--ink);vertical-align:middle}
 .dtb td.m{font:12px var(--font-mono);color:var(--soft)}.dtb td.r,.dtb th.r{text-align:right}
 .dtb tr.is-sel td{background:var(--carmine-tint)}.dtb tr.is-sel td:first-child{box-shadow:inset 2px 0 var(--carmine)}
-.dtb tr:hover td{background:var(--alt)}
+.dtb td .stat{vertical-align:middle}.dtb tr:hover td{background:var(--alt)}
 .dtb.dn td{padding:8px 12px;font-size:12px}.dtb.dn th{padding:8px 12px}
 .dtb .ra{display:inline-flex;gap:2px}
 .ib2{width:28px;height:28px;border:1px solid transparent;background:none;border-radius:var(--radius-sm);display:inline-grid;place-items:center;color:var(--soft);cursor:pointer}
@@ -927,7 +932,7 @@ p.legend span{display:flex;align-items:center;gap:8px}
 .acc-i{border-bottom:1px solid var(--line)}
 .acc-s{display:flex;align-items:center;gap:12px;height:48px;font:500 16px var(--font-heading);color:var(--ink);cursor:pointer}.acc-s .jp{color:var(--carmine);font-size:14px}.acc-s .cv{margin-left:auto;color:var(--mute);transition:transform .2s}
 .acc-i.op .acc-s .cv{transform:rotate(180deg)}.acc-c{padding:0 0 16px 0;font-size:14px;color:var(--soft)}
-.ftr{width:100%;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px;padding-top:16px;border-top:1px solid var(--line)}
+.ftr{width:100%;background:var(--alt);font-size:14px;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px;padding:16px 0 20px;border-top:1px solid var(--line)}
 .ftr h6{margin:0 0 8px;font:500 10px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}.ftr a{display:block;font-size:13px;color:var(--soft);text-decoration:none;padding:2px 0}
 .ftr .lg2{grid-column:1/-1;display:flex;justify-content:space-between;padding-top:12px;border-top:1px solid var(--line);font:11px var(--font-mono);color:var(--mute)}
 /* layout */
@@ -2462,7 +2467,7 @@ p.legend span{display:flex;align-items:center;gap:8px}
 .btn .i,.btn svg{width:16px;height:16px}
 .btn.xs .i,.btn.xs svg{width:12px;height:12px}.btn.sm .i,.btn.sm svg{width:14px;height:14px}.btn.lg .i,.btn.lg svg{width:16px;height:16px}
 .btn.ic{width:var(--h-md);padding:0}.btn.xs.ic{width:var(--h-xs)}.btn.sm.ic{width:var(--h-sm)}.btn.lg.ic{width:var(--h-lg)}
-.btn.g{padding:0 8px}.btn.g.sm{padding:0 8px}.btn.g.lg{padding:0 12px}
+.btn.g{padding:0 8px}.btn.g.lg{padding:0 12px}.btn.g.ic,.btn.g.sm.ic,.btn.g.lg.ic{padding:0}
 .btn.d{background:var(--danger);border-color:var(--danger);color:#fff}
 .splt{display:inline-flex}.splt .btn+.btn{width:var(--h-md);padding:0}.splt .btn.sm+.btn.sm{width:var(--h-sm)}.splt .btn.lg+.btn.lg{width:var(--h-lg)}
 /* fields and selects */
@@ -2473,7 +2478,7 @@ p.legend span{display:flex;align-items:center;gap:8px}
 .iw.tall,.iw.lg{min-height:var(--h-lg);height:var(--h-lg)}.iw.tall input,.iw.lg input{font-size:14px;padding:0 16px}.iw.tall>.i:first-child{margin-left:16px}
 .iw.sel>span{font-size:13px;padding:0 12px}.iw.sm.sel>span{font-size:12px;padding:0 8px}.iw.tall.sel>span{font-size:14px;padding:0 16px}
 .iw.tags,.iw:has(textarea),.iw.ta{height:auto}
-.iw textarea{height:auto}
+.iw textarea{height:auto;font-size:13px}
 .num{box-sizing:border-box;height:var(--h-md)}.num button{width:var(--h-md)}
 .tgl{box-sizing:border-box;height:var(--h-md)}.tgl button{width:30px;height:30px}
 .seg2{box-sizing:border-box;height:var(--h-md);align-items:stretch}.seg2 button{height:auto}
@@ -2951,6 +2956,29 @@ p.legend span{display:flex;align-items:center;gap:8px}
 .sx9-sn{font:600 10px/20px var(--font-mono);color:var(--carmine)}.sx9-sub b{font:600 14px/20px var(--font-body);color:var(--ink)}.sx9-sub small{font:10px/20px var(--font-mono);color:var(--mute)}
 .sx9-sub ul{grid-column:1/-1;list-style:none;margin:12px 0 0;padding:0;display:grid;gap:4px}.sx9-sub li{font:12px/18px var(--font-mono);color:var(--soft)}
 @media (max-width:700px){.sx9-h{grid-template-columns:auto minmax(0,1fr)}.sx9-c{display:none}}
+
+/* ===== 00-fonts.css ===== */
+/* Fonts, served from this package (SIL Open Font License, see fonts/). A browser fetches only the ones a page uses. The Noto Sans JP lines are written by scripts/fonts/slice-kanji.mjs. */
+@font-face{font-family:"Michroma";font-weight:400;font-display:swap;src:url("../fonts/Michroma-Regular.woff2") format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:500;font-display:swap;src:url("../fonts/SpaceGrotesk-Medium.woff2") format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:600;font-display:swap;src:url("../fonts/SpaceGrotesk-SemiBold.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url("../fonts/Inter-Regular.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-weight:500;font-display:swap;src:url("../fonts/Inter-Medium.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url("../fonts/Inter-SemiBold.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url("../fonts/JetBrainsMono-Regular.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:500;font-display:swap;src:url("../fonts/JetBrainsMono-Medium.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:600;font-display:swap;src:url("../fonts/JetBrainsMono-SemiBold.woff2") format("woff2")}
+@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-1.woff2") format("woff2");unicode-range:U+A7-4F1A}
+@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-2.woff2") format("woff2");unicode-range:U+4F1D-548C}
+@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-3.woff2") format("woff2");unicode-range:U+54B2-5D0E}
+@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-4.woff2") format("woff2");unicode-range:U+5D16-63B2}
+@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-5.woff2") format("woff2");unicode-range:U+63B4-6B89}
+@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-6.woff2") format("woff2");unicode-range:U+6B8A-7554}
+@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-7.woff2") format("woff2");unicode-range:U+7559-7E26}
+@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-8.woff2") format("woff2");unicode-range:U+7E2B-88E1}
+@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-9.woff2") format("woff2");unicode-range:U+88F3-9244}
+@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-10.woff2") format("woff2");unicode-range:U+925B-FFE5}
+@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-0.woff2") format("woff2");unicode-range:U+4E88,U+4EEE,U+4F53,U+5177,U+51FA,U+52D5,U+5305,U+5370,U+554F,U+5668,U+578B,U+57FA,U+58C1,U+58CA,U+5B89,U+5B9F,U+5BC4,U+5C65,U+5E2F,U+5F62,U+5F69,U+5F70,U+60F3,U+614B,U+6210,U+6570,U+6587,U+65AD,U+65B0,U+660E,U+6620,U+6697,U+66F4,U+66F8,U+672D,U+6797,U+67A0,U+691C,U+6982,U+69CB,U+69D8,U+6A19,U+6A5F,U+6B21,U+6B74,U+6BBB,U+6CE8,U+6D88,U+6E08,U+70B9,U+7248,U+753B,U+76EE,U+7A3F,U+7A93,U+7AE0,U+7AEF,U+7B26,U+7CFB,U+7D19,U+7D20,U+7D22,U+7DB2,U+7E54,U+8272,U+8981,U+8A18,U+8A66,U+8AA4,U+8AAD,U+8D70,U+8FF7,U+9053,U+92AD,U+9375,U+968E,U+9759,U+9CE5}
 
 /* ===== 10-interaction.css ===== */
 /* ================================================================
@@ -4279,6 +4307,7 @@ html[data-theme-fx=open]::view-transition-new(root){animation:vm-open .48s var(-
 .vc-find input::placeholder{color:var(--mute)}
 .vc-find>span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:16px}
 .vc-find .kbd{height:18px;min-width:18px;padding:0 5px;font-size:10px;border-bottom-width:1px;flex:none}
+label.vc-find{letter-spacing:.12em;text-transform:uppercase}
 button.vc-find{text-align:left;cursor:default}
 
 /* ---------- caption keys: every action ----------
@@ -4379,4 +4408,47 @@ button.vc-find{text-align:left;cursor:default}
   .wc-desk{height:420px}
   .wc-th .vc .vc-s,.wc-th .vc:not(.vc--gnome) .vc-k,.wc-th .vc-sep,.wc-th .vw .vc-b[data-act=pin],.wc-th .vw .vc-b[data-act=full]{display:none}
   .wc-th .vc:not(.vc--mac,.vc--gnome,.vc--studio,.vc--tool) .vc-b{width:34px}
+}
+
+/* ===== 80-app.css ===== */
+/* The page of an app: sidebar, page head, sections of rows. The same parts as
+ * AppPage, Section and SettingsRow on Avalonia. */
+.app{display:grid;grid-template:auto minmax(0,1fr) auto/240px minmax(0,1fr);height:100dvh;background:var(--bg);color:var(--ink);font:400 14px/1.5 var(--font-body)}
+.app>.vc,.app>.sbar{grid-column:1/-1}
+.app>.sb{grid-row:2;width:auto;border-width:0 1px 0 0;overflow:auto}
+.app>.sbar{grid-row:3;border-width:1px 0 0}
+.app>.app-page{grid-area:2/2;overflow:auto}
+.app-page{display:grid;gap:24px;align-content:start;padding:24px 32px 32px}
+.app-head{display:grid;gap:8px 24px;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line-strong)}
+.app-id{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin:0;font:500 10px/16px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.app-id b{display:grid;place-items:center;width:20px;height:20px;background:var(--carmine-fill);color:var(--on-carmine);font:700 12px/1 var(--font-kanji);letter-spacing:0}
+.app-id i,.app-sec h2 i{font-style:normal;font-weight:600;color:var(--carmine)}
+.app-head h1{margin:0;font:600 28px/1.25 var(--font-heading);letter-spacing:-.02em}
+.app-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.app-sec{display:grid;gap:12px;min-width:0}
+.app-sec h2{display:flex;align-items:center;gap:12px;min-height:24px;margin:0;padding-bottom:8px;border-bottom:1px dashed var(--line-strong);font:500 10px/16px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.app-sec h2>span{margin-left:auto;font-size:11px;letter-spacing:0;text-transform:none}
+.app-sec p{margin:0;font-size:12px;color:var(--mute)}
+.app-box{border:1px solid var(--line-strong);background:var(--panel)}
+.app-box>*+*{border-top:1px solid var(--line)}
+/* A list with the details of the selected row beside it, and one thing in the middle of the page. */
+.app-cols{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;align-items:start}
+.app-mid{display:grid;place-items:center;align-content:center;gap:12px;min-height:240px;padding:32px 16px}
+body>.app-mid{min-height:100dvh;box-sizing:border-box}
+.app-page .chart{max-width:none}
+.app-form{display:grid;gap:16px;width:100%;max-width:320px}
+.app-form h1{margin:0;font:600 24px/1.25 var(--font-heading);letter-spacing:-.02em}
+.set{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;min-height:64px;padding:12px 16px}
+.set>div:first-child{flex:1 1 200px;display:grid;gap:2px}
+.set b{font:500 13px/1.54 var(--font-body);color:var(--ink)}
+.set small{font:400 12px/1.5 var(--font-body);color:var(--mute)}
+/* On a phone the pages stand in a row above the page. */
+@media (max-width:1000px){.app-cols{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:720px){
+  .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto}
+  .app>.sb{display:flex;border-width:0 0 1px}
+  .app>.sb .sb-h{display:none}
+  .app>.sb .sb-i{flex:none}
+  .app>.app-page{grid-area:3/1;padding:16px 16px 24px}
+  .app>.sbar{grid-row:4}
 }

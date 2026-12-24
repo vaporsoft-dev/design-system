@@ -1,1 +1,1 @@
-<ContentControl Template="{DynamicResource Vs.Folder.folder}" Width="64" Height="64" Focusable="False"/>
+<vs:Icon xmlns:vs="urn:vaporsoft" Kind="folder/folder" Size="64"/>

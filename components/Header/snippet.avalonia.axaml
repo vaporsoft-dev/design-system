@@ -30,7 +30,7 @@
           <Border BorderThickness="0,0,0,1" Padding="12" HorizontalAlignment="Left" VerticalAlignment="Center">
             <TextBlock Text="PAGE" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Soft}" LetterSpacing="1.2" TextWrapping="Wrap"/>
           </Border>
-          <Button Classes="btn sm" VerticalAlignment="Center" Content="CONTACT"/>
+          <Button Classes="small" VerticalAlignment="Center" Content="CONTACT"/>
           <Button Classes="ib" AutomationProperties.Name="Switch theme" VerticalAlignment="Center">
             <Viewbox Width="16" Height="16">
               <Canvas Width="16" Height="16">

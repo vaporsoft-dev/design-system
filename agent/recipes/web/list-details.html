@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Devices</title>
+  <!-- ../../../ is the folder of the package. -->
+  <link rel="stylesheet" href="../../../tokens/tokens.css">
+  <link rel="stylesheet" href="../../../css/parts/core.min.css">
+  <link rel="stylesheet" href="../../../css/parts/button.min.css">
+  <link rel="stylesheet" href="../../../css/parts/text-field.min.css">
+  <link rel="stylesheet" href="../../../css/parts/table.min.css">
+  <link rel="stylesheet" href="../../../css/parts/detail-list.min.css">
+  <link rel="stylesheet" href="../../../css/parts/status-indicator.min.css">
+  <link rel="stylesheet" href="../../../css/parts/sidebar.min.css">
+  <link rel="stylesheet" href="../../../css/parts/status-bar.min.css">
+  <link rel="stylesheet" href="../../../css/parts/menu.min.css">
+  <link rel="stylesheet" href="../../../css/parts/notice.min.css">
+  <link rel="stylesheet" href="../../../css/parts/app-page.min.css">
+  <script src="../../../js/vaporsoft.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <nav class="sb" aria-label="Pages">
+      <a class="sb-i" href="dashboard.html"><svg class="i" aria-hidden="true"><use href="../../../icons/glyphs.svg#gauge-16"/></svg>Dashboard</a>
+      <a class="sb-i on" href="list-details.html" aria-current="page"><svg class="i" aria-hidden="true"><use href="../../../icons/glyphs.svg#server-16"/></svg>Devices</a>
+      <a class="sb-i" href="states.html"><svg class="i" aria-hidden="true"><use href="../../../icons/glyphs.svg#layers-16"/></svg>States</a>
+      <a class="sb-i" href="settings.html"><svg class="i" aria-hidden="true"><use href="../../../icons/glyphs.svg#settings-16"/></svg>Settings</a>
+    </nav>
+    <main class="app-page">
+      <header class="app-head">
+        <p class="app-id"><b lang="ja" aria-hidden="true">機</b><i>02</i>Sample / Devices</p>
+        <h1>Devices</h1>
+        <div class="app-act">
+          <span class="iw"><svg class="i" aria-hidden="true"><use href="../../../icons/glyphs.svg#search-16"/></svg><input type="search" placeholder="Search devices" aria-label="Search devices"></span>
+          <button class="btn p" type="button"><svg class="i" aria-hidden="true"><use href="../../../icons/glyphs.svg#plus-16"/></svg>Add</button>
+        </div>
+      </header>
+      <div class="app-cols">
+        <table class="dtb">
+          <thead><tr><th>Name</th><th>State</th><th class="r">Memory</th></tr></thead>
+          <tbody>
+            <tr class="is-sel" aria-selected="true"><td>north-01</td><td><span class="stat"><i class="dot ok"></i>Running</span></td><td class="m r">6,120 MB</td></tr>
+            <tr><td>north-02</td><td><span class="stat"><i class="dot ok"></i>Running</span></td><td class="m r">4,480 MB</td></tr>
+            <tr><td>south-01</td><td><span class="stat"><i class="dot warn"></i>Busy</span></td><td class="m r">15,890 MB</td></tr>
+            <tr><td>south-02</td><td><span class="stat"><i class="dot dg"></i>Offline</span></td><td class="m r">0 MB</td></tr>
+            <tr><td>studio</td><td><span class="stat"><i class="dot ok"></i>Running</span></td><td class="m r">9,310 MB</td></tr>
+          </tbody>
+        </table>
+        <section class="app-sec">
+          <h2>north-01<span class="stat"><i class="dot ok"></i>Running</span></h2>
+          <dl class="dl-ld">
+            <div><dt>Address</dt><dd class="m">10.0.0.11</dd></div>
+            <div><dt>System</dt><dd class="m">Linux</dd></div>
+            <div><dt>Memory</dt><dd class="m">6,120 MB</dd></div>
+            <div><dt>Last seen</dt><dd class="m">Now</dd></div>
+          </dl>
+          <div class="app-act">
+            <button class="btn sm" type="button"><svg class="i" aria-hidden="true"><use href="../../../icons/glyphs.svg#refresh-16"/></svg>Restart</button>
+            <button class="btn sm g ic" type="button" aria-label="Remove"><svg class="i" aria-hidden="true"><use href="../../../icons/glyphs.svg#trash-16"/></svg></button>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="sbar"><span><i class="dot ok"></i>Connected</span><span class="r">1.0.0</span></footer>
+  </div>
+</body>
+</html>
