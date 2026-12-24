@@ -13,7 +13,7 @@
           <ColumnDefinition Width="15"/>
           <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
-        <TextBlock Text="•" Grid.Column="0" HorizontalAlignment="Right" Margin="0,0,6,0" LineHeight="23.1" LineStackingStrategy="BlockLineHeight"/>
+        <TextBlock Text="•" Grid.Column="0" HorizontalAlignment="Right" Margin="0,0,6,0" LineHeight="23.1" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-2"/>
         <TextBlock Text="First item" LineHeight="23.1" TextWrapping="Wrap" Grid.Column="1" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-2"/>
       </Grid>
       <Grid Margin="-15,0,0,0">
@@ -21,7 +21,7 @@
           <ColumnDefinition Width="15"/>
           <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
-        <TextBlock Text="•" Grid.Column="0" HorizontalAlignment="Right" Margin="0,0,6,0" LineHeight="23.1" LineStackingStrategy="BlockLineHeight"/>
+        <TextBlock Text="•" Grid.Column="0" HorizontalAlignment="Right" Margin="0,0,6,0" LineHeight="23.1" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-2"/>
         <TextBlock Text="Second item" LineHeight="23.1" TextWrapping="Wrap" Grid.Column="1" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-2"/>
       </Grid>
     </StackPanel>

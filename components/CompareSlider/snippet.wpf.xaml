@@ -1,4 +1,4 @@
-<vs:Layer xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Wpf" Width="560" Height="315" MaxWidth="560" HorizontalAlignment="Left" ClipToBounds="True">
+<vs:Layer xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Wpf" Width="560" Height="315" MaxWidth="560" HorizontalAlignment="Left" ClipToBounds="True" TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
   <Border BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1"/>
   <vs:Layer vs:Layer.Left="1" vs:Layer.Right="1" vs:Layer.Top="1" vs:Layer.Bottom="1">
     <Border Background="{DynamicResource Vs.Brush.a.Gradient}" vs:Layer.Left="0" vs:Layer.Right="0" vs:Layer.Top="0" vs:Layer.Bottom="0"/>

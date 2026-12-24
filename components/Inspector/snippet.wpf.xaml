@@ -9,20 +9,22 @@
         <Grid TextElement.FontSize="12" TextElement.Foreground="{DynamicResource Vs.Brush.Soft}" Margin="0,8,0,0">
           <Grid.ColumnDefinitions>
             <ColumnDefinition Width="84"/>
+            <ColumnDefinition Width="8"/>
             <ColumnDefinition Width="*"/>
           </Grid.ColumnDefinitions>
           <TextBlock Text="Width" LineHeight="19.2" TextWrapping="Wrap" Grid.Column="0" VerticalAlignment="Center" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
-          <Border Background="{DynamicResource Vs.Brush.Well}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="2" Padding="8,0" Height="28" Grid.Column="1" VerticalAlignment="Center">
+          <Border Background="{DynamicResource Vs.Brush.Well}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="2" Padding="8,0" Height="28" Grid.Column="2" VerticalAlignment="Center">
             <TextBlock Text="1920" FontFamily="{DynamicResource Vs.Font.Mono}" Foreground="{DynamicResource Vs.Brush.Ink}" LineHeight="19.2" TextWrapping="Wrap" VerticalAlignment="Center" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
           </Border>
         </Grid>
         <Grid TextElement.FontSize="12" TextElement.Foreground="{DynamicResource Vs.Brush.Soft}" Margin="0,8,0,0">
           <Grid.ColumnDefinitions>
             <ColumnDefinition Width="84"/>
+            <ColumnDefinition Width="8"/>
             <ColumnDefinition Width="*"/>
           </Grid.ColumnDefinitions>
           <TextBlock Text="Enabled" LineHeight="19.2" TextWrapping="Wrap" Grid.Column="0" VerticalAlignment="Center" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
-          <CheckBox Style="{StaticResource Vs.swi}" IsChecked="True" AutomationProperties.Name="Enabled" Grid.Column="1" VerticalAlignment="Center"/>
+          <CheckBox Style="{StaticResource Vs.swi}" IsChecked="True" AutomationProperties.Name="Enabled" Grid.Column="2" VerticalAlignment="Center"/>
         </Grid>
       </StackPanel>
     </Border>

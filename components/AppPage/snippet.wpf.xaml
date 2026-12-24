@@ -44,7 +44,7 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
               </Grid.RowDefinitions>
-              <StackPanel Orientation="Horizontal" TextElement.FontFamily="{DynamicResource Vs.Font.Mono}" TextElement.FontSize="10" TextElement.FontWeight="Medium" TextElement.Foreground="{DynamicResource Vs.Brush.Mute}" Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="0" VerticalAlignment="Center" Margin="0,0,24,8">
+              <StackPanel Orientation="Horizontal" TextElement.FontFamily="{DynamicResource Vs.Font.Mono}" TextElement.FontSize="10" TextElement.FontWeight="Medium" TextElement.Foreground="{DynamicResource Vs.Brush.Mute}" Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="0" VerticalAlignment="Center" Margin="0,0,0,8">
                 <Border Background="{DynamicResource Vs.Brush.CarmineFill}" Width="20" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,12,0">
                   <TextBlock Text="設" FontFamily="{DynamicResource Vs.Font.Kanji}" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource Vs.Brush.OnCarmine}" TextWrapping="Wrap" VerticalAlignment="Center" TextAlignment="Center" HorizontalAlignment="Center"/>
                 </Border>

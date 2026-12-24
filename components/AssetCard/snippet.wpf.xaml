@@ -10,6 +10,7 @@
         <Grid>
           <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="8"/>
             <ColumnDefinition Width="*"/>
           </Grid.ColumnDefinitions>
           <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="1" Grid.Column="0">
@@ -31,7 +32,7 @@
               </Border>
             </Grid>
           </Border>
-          <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="1" Grid.Column="1">
+          <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="1" Grid.Column="2">
             <Grid>
               <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>

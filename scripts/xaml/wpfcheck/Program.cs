@@ -47,7 +47,7 @@ static partial class Program
                 var name = page.EndsWith("snippet.wpf.xaml") ? Path.GetFileName(Path.GetDirectoryName(page))! : Path.GetFileNameWithoutExtension(page);
                 if (kit || only?.Contains(name) == false) continue;
                 count++;
-                try { errors.AddRange(Render(File.ReadAllText(page), size, shots == null ? null : Path.Combine(shots, $"{name}-{theme.ToLower()}.png")).Select(e => $"{name} ({theme.ToLower()}): {e}")); }
+                try { errors.AddRange(Render(name, File.ReadAllText(page), size, shots == null ? null : Path.Combine(shots, $"{name}-{theme.ToLower()}.png")).Select(e => $"{name} ({theme.ToLower()}): {e}")); }
                 catch (Exception e) { errors.Add($"{name} ({theme.ToLower()}): {(e.InnerException ?? e).Message.Split('\n')[0]}"); }
             }
         }
@@ -207,6 +207,73 @@ static partial class Program
         png.Save(stream);
     }
 
+    /// <summary>The marks of a list that stand higher or lower than the text beside them.</summary>
+    static IEnumerable<string> Marks(DependencyObject inside)
+    {
+        foreach (var mark in All<TextBlock>(inside).Where(t => t.Text is "•" or "◦" or "▪" && t.Parent is Grid))
+            foreach (var text in ((Grid)mark.Parent).Children.OfType<TextBlock>().Where(t => t != mark))
+                if (mark.RenderTransform.Value.OffsetY != text.RenderTransform.Value.OffsetY)
+                    yield return $"the mark before \"{text.Text}\" is not level with it";
+    }
+
+    /// <summary>Text in nearly the colour of the box it stands in.</summary>
+    static IEnumerable<string> Unreadable(DependencyObject inside)
+    {
+        static double Light(Color c)
+        {
+            static double Part(byte v) => v / 255.0 <= 0.04045 ? v / 255.0 / 12.92 : Math.Pow((v / 255.0 + 0.055) / 1.055, 2.4);
+            return 0.2126 * Part(c.R) + 0.7152 * Part(c.G) + 0.0722 * Part(c.B);
+        }
+        static Color Over(Color top, Color under)
+        {
+            byte Mix(byte a, byte b) => (byte)Math.Round(b + (a - b) * top.A / 255.0);
+            return Color.FromRgb(Mix(top.R, under.R), Mix(top.G, under.G), Mix(top.B, under.B));
+        }
+        var texts = All<TextBlock>(inside).Select(t => (Of: (FrameworkElement)t, t.Text, t.Foreground)).Concat(All<AccessText>(inside).Select(t => (Of: (FrameworkElement)t, t.Text, t.Foreground)));
+        foreach (var (text, words, brush) in texts.Where(t => t.Of.IsVisible && t.Of.ActualWidth > 0 && !string.IsNullOrWhiteSpace(t.Text)))
+        {
+            if (brush is not SolidColorBrush { Color.A: 255 } ink) continue;
+            var tints = new Stack<Color>();
+            for (DependencyObject? up = text; up != null; up = VisualTreeHelper.GetParent(up))
+            {
+                // Beside or under the text in a layer, another box may paint: that is not known here.
+                if (up is Vaporsoft.Layer) break;
+                if (((up as Border)?.Background ?? (up as Panel)?.Background) is not SolidColorBrush { Color.A: > 0 } box) continue;
+                if (box.Color.A < 255) { tints.Push(box.Color); continue; }
+                var paper = box.Color;
+                while (tints.TryPop(out var tint)) paper = Over(tint, paper);
+                double a = Light(ink.Color), b = Light(paper);
+                if ((Math.Max(a, b) + 0.05) / (Math.Min(a, b) + 0.05) < 1.25) yield return $"\"{words}\" can't be read: {ink.Color} on {paper}";
+                break;
+            }
+        }
+    }
+
+    /// <summary>Boxes of a set size that are cut off because their place is smaller.</summary>
+    static IEnumerable<string> Cut(DependencyObject inside) =>
+        from box in All<Border>(inside)
+        where box.IsVisible && box.Width is > 0 and < 1000 && LayoutInformation.GetLayoutClip(box) is { } clip && clip.Bounds.Width < box.Width - 0.5
+        select $"a box {box.Width} px wide shows only {LayoutInformation.GetLayoutClip(box).Bounds.Width:0.#} px";
+
+    /// <summary>Snippets whose grid keeps a gap between its columns: what stands left and right of it, and how far apart.</summary>
+    static readonly Dictionary<string, (string Left, string Right, double Gap)> Gaps = new()
+    {
+        ["SectionHead"] = ("\u6982\u8981", "Title", 16),
+        ["ShortcutSheet"] = ("/", "Settings", 32),
+    };
+
+    static IEnumerable<string> Close(string name, FrameworkElement root)
+    {
+        if (!Gaps.TryGetValue(name, out var gap)) yield break;
+        Rect At(string text)
+        {
+            var t = All<TextBlock>(root).First(t => t.Text == text);
+            return t.TransformToAncestor(root).TransformBounds(new Rect(t.RenderSize));
+        }
+        var between = At(gap.Right).Left - At(gap.Left).Right;
+        if (between < gap.Gap - 0.5) yield return $"\"{gap.Right}\" stands {between:0.#} px after \"{gap.Left}\", not {gap.Gap}";
+    }
+
     // The buttons that are not level with the field beside them.
     static string[] Uneven(Window window)
     {
@@ -227,7 +294,7 @@ static partial class Program
             while (!((Visual)up).IsAncestorOf((DependencyObject)b)) up = VisualTreeHelper.GetParent(up);
             return ((FrameworkElement)up).ActualHeight;
         }
-        return [.. Level.Faults([.. seen.Where(e => e is TextBoxBase or PasswordBox or ComboBox && Whole(e)).Select(At)], seen.Where(e => e is ButtonBase and not (CheckBox or RadioButton) && Whole(e)).Select(At), Row)];
+        return [.. Marks(window), .. Unreadable(window), .. Cut(window), .. Level.Faults([.. seen.Where(e => e is TextBoxBase or PasswordBox or ComboBox && Whole(e)).Select(At)], seen.Where(e => e is ButtonBase and not (CheckBox or RadioButton) && Whole(e)).Select(At), Row)];
     }
 
     static object Parse(string xaml)
@@ -239,7 +306,7 @@ static partial class Program
         return XamlReader.Parse(xaml, context);
     }
 
-    static string[] Render(string xaml, double[] size, string? shot)
+    static string[] Render(string name, string xaml, double[] size, string? shot)
     {
         // Snippets are pasted into a page, so they carry no namespaces of their own.
         var root = (FrameworkElement)Parse(xaml);
@@ -254,7 +321,7 @@ static partial class Program
         if (root.FindName("Focused") is IInputElement focus) ShowFocus(focus);
         window.Dispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
         Shoot(window, Path.GetDirectoryName(shot), Path.GetFileNameWithoutExtension(shot) ?? "");
-        var uneven = Uneven(window);
+        string[] uneven = [.. Uneven(window), .. Close(name, root)];
         window.Close();
         return uneven;
     }

@@ -292,6 +292,10 @@ class Converter {
     // Positioned children don't take part in the flow: this element places
     // them (or passes them up to its positioned ancestor).
     const over = [...(gen.over || [])];
+    // A ::before is painted first, so positioned children (a timeline's marks) cover it.
+    if (!hasBox(cs) && elements(n).some((c) => styleOf([...here, { tag: c.tag, cls: classes(c), attrs: c.attrs, style: c.attrs.style, node: c }]).get('position') === 'relative'))
+      for (const k of over) if (k.first && !k.z) k.z = -1;
+    for (const k of over) delete k.first;
     const items = this.items(n, here, cs, childInherited, gen).filter((it) => {
       if (it.node?.pending) { over.push(...it.node.pending); delete it.node.pending; }
       if (it.node?.placed) { delete it.node.placed; over.push(it.node); return false; }
@@ -299,7 +303,14 @@ class Converter {
     });
     const box = this.box(cs, kind, isRoot);
     const body = n.tag === 'li' && cs.get('display') === 'list-item' ? listItem(this.content(n, here, cs, box, items, textHere), cs, sib.index ?? 0) : this.content(n, here, cs, box, items, textHere);
-    return this.finish(body, cs, here, kind, { isRoot, over });
+    const done = this.finish(body, cs, here, kind, { isRoot, over });
+    // Positioned children stand beside the flow in the layer, so the text properties go on the layer itself.
+    if (done?.t === 'vs:Layer' && over.some(hasText)) {
+      const text = prefixText(textHere);
+      for (const k of Object.keys(text)) delete body.a[k];
+      Object.assign(done.a, text);
+    }
+    return done;
   }
 
   // An element's box around its content.
@@ -365,7 +376,7 @@ class Converter {
           (node.innermost || node).c = [tb];
         }
         node = this.finish(node, p, pentry, kind, { cb: { w: px(cs.get('width')), h: px(cs.get('height')) } });
-        if (node.placed) { delete node.placed; (out.over ??= []).push(node); }
+        if (node.placed) { delete node.placed; node.first = which === 'before'; (out.over ??= []).push(node); }
         else if (node.pending) throw new WebOnly(why(`places boxes inside a ::${which}`));
         else out[which] = { node, cs: p };
         continue;
@@ -523,7 +534,7 @@ class Converter {
     const inlineBoxes = !isFlex && items.length > 1 && items.every((it) => it.cs && /^inline/.test(it.cs.get('display')));
     // Text beside inline boxes (a gutter, then the line) shares one line.
     // An <svg> is inline too, unless the stylesheet makes it a block.
-    const inlineItem = (it) => it.inline || (it.cs ? /^inline/.test(it.cs.get('display')) : it.entry?.tag === 'svg' && !/block|flex|grid/.test(styleOf([...(it.path || []), it.entry]).get('display') || ''));
+    const inlineItem = (it) => it.inline || (it.cs ? /^inline/.test(it.cs.get('display')) : it.entry?.tag === 'svg' && !/^(block|flex|grid)/.test(styleOf([...(it.path || []), it.entry]).get('display') || ''));
     const inlineMix = !isFlex && !inlineBoxes && items.length > 1 && items.some((it) => it.text) && items.every((it) => it.text || inlineItem(it));
     if (inlineMix) {
       const space = Math.round((px(cs.get('font-size')) ?? 16) * 0.27);
@@ -626,6 +637,9 @@ class Converter {
         node.a['Grid.Row'] = String(r);
         node.a['Grid.Column'] = String(col);
         delete node.a.HorizontalAlignment;
+        // Cells of a row share its height, and what they hold stands in the middle of it.
+        const held = (node.innermost || node).c?.[0];
+        if (held && !/top|bottom|baseline/.test(styleOf([...path, { tag: td.tag, cls: classes(td), attrs: td.attrs, style: td.attrs.style, node: td, ...sib }]).get('vertical-align') || '')) held.a.VerticalAlignment ??= 'Center';
         cells.push(node);
         width[col] = Math.max(width[col] ?? 1, textOf(td).trim().length);
       });
@@ -838,7 +852,10 @@ function listItem(node, cs, index) {
   const w = Math.round(size * (type === 'decimal' ? 1.6 : 1.1));
   const marker = { t: 'TextBlock', a: { Text: mark, 'Grid.Column': '0', HorizontalAlignment: 'Right', Margin: `0,0,${fmt(Math.round(size * 0.45))},0` } };
   const lh = lineHeight(cs);
-  if (lh) marker.a.LineHeight = lh;
+  if (lh) {
+    marker.a.LineHeight = lh;
+    marker.a.Raise = raise(fontKey(cs.get('font-family')), size, +lh);
+  }
   const body = { ...node, a: { ...node.a, 'Grid.Column': '1' } };
   const [ml = 0, ...more] = (body.a.Margin || '0').split(',').map(Number);
   delete body.a.Margin;
