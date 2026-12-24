@@ -1,0 +1,10 @@
+{
+  "nfty": { "label": "NFTY", "mark": "壁", "color": "#7a5af8" },
+  "kata": { "label": "Kata", "mark": "形", "color": "#175cd3" },
+  "akira": { "label": "Akira", "mark": "彰", "color": "#a11f31" },
+  "akira-mcp": { "label": "Akira MCP", "mark": "彰", "color": "#0e7490" },
+  "sen": { "label": "Sen", "mark": "銭", "color": "#067647" },
+  "crispr": { "label": "CRISPR", "mark": "切", "color": "#b54708" },
+  "loom": { "label": "Loom", "mark": "織", "color": "#475467" },
+  "vaporsoft": { "label": "Vaporsoft", "mark": "仮想", "color": "#a11f31" }
+}

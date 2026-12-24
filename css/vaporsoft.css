@@ -3155,7 +3155,7 @@ button.ta:hover{opacity:1;text-decoration-thickness:2px}
    square cluster at the right, separated by hairlines. */
 .vc--gnome{height:46px;padding:0 8px;gap:8px;background:var(--panel)}
 .vc--gnome .vc-k{display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--line-strong);background:var(--panel);color:var(--soft)}
-.vc--gnome .vc-k svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square}
+.vc--gnome .vc-k svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square}
 .vc--gnome .vc-k:hover{border-color:var(--ink);color:var(--ink)}
 .vc--gnome .vc-mid{flex:1;display:grid;justify-items:center;gap:4px;min-width:0}
 .vc--gnome .vc-mid .vc-t{font-size:13px}
@@ -3243,7 +3243,7 @@ button.ta:hover{opacity:1;text-decoration-thickness:2px}
 .vw-addr{display:flex;align-items:center;gap:8px;height:40px;padding:0 8px;border-bottom:1px solid var(--line);background:var(--panel)}
 .vw-addr .vc-k{display:grid;place-items:center;width:28px;height:28px;color:var(--soft);border:0;background:none}
 .vw-addr .vc-k:hover{background:var(--alt);color:var(--ink)}
-.vw-addr .vc-k svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square}
+.vw-addr .vc-k svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square}
 .vw-url{flex:1;display:flex;align-items:center;gap:8px;height:28px;padding:0 10px;border:1px solid var(--line-strong);background:var(--well);font:400 12px var(--font-mono);color:var(--soft);min-width:0}
 .vw-url b{color:var(--ink);font-weight:500}
 .vw-url svg{width:12px;height:12px;fill:none;stroke:var(--ok);stroke-width:1.5;flex:none}
@@ -3264,7 +3264,7 @@ button.ta:hover{opacity:1;text-decoration-thickness:2px}
 .vb-side a:hover{background:var(--alt);color:var(--ink)}
 .vb-side a.on{background:var(--panel);color:var(--ink);box-shadow:inset 2px 0 var(--carmine-fill),0 0 0 1px var(--line)}
 .vb-side a small{margin-left:auto;font:500 10px var(--font-mono);color:var(--mute)}
-.vb-side svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter}
+.vb-side svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square;stroke-linejoin:miter}
 .vb-h{font:500 10px var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding:10px 10px 6px}
 .vb-main{flex:1;min-width:0;padding:16px;display:grid;gap:14px;align-content:start}
 .vb-ttl{display:flex;align-items:baseline;gap:12px}
@@ -4257,14 +4257,14 @@ html[data-theme-fx=open]::view-transition-new(root){animation:vm-open .48s var(-
 :where(.vc) .vc-k{display:grid;place-items:center;flex:none;width:28px;height:28px;margin:0;padding:0;border:0;background:none;color:var(--soft)}
 :where(.vc) .vc-k:hover{background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink)}
 :where(.vc) .vc-k[aria-pressed=true]{color:var(--carmine)}
-:where(.vc) .vc-k svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter}
+:where(.vc) .vc-k svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square;stroke-linejoin:miter}
 
 /* search / command field: a real input, or a button that opens the command palette */
 .vc-find{display:flex;align-items:center;gap:8px;flex:0 1 320px;min-width:0;height:26px;margin:0 8px;padding:0 4px 0 8px;border:1px solid var(--line-strong);background:var(--well);
   color:var(--mute);font:400 12px/1 var(--font-body);cursor:text}
 .vc-find:hover{border-color:var(--mute)}
 .vc-find:focus-within{border-color:var(--ink);outline:2px solid var(--focus,var(--carmine));outline-offset:1px}
-.vc-find svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter}
+.vc-find svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square;stroke-linejoin:miter}
 .vc-find input{flex:1;min-width:0;height:22px;margin:0;padding:0;border:0;background:none;color:var(--ink);font:inherit;outline:0}
 .vc-find input::placeholder{color:var(--mute)}
 .vc-find>span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:16px}

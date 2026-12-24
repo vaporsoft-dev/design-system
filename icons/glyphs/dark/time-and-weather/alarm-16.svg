@@ -1,2 +1,2 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" class="g24" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f2ede6" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" role="img" aria-label="alarm"><path d="M4.5 13a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0 -15 0M12 9L12 13L14.5 15M3 5.5L6 2.5M18 2.5L21 5.5"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="g24" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f2ede6" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" role="img" aria-label="alarm"><path d="M4 13C4 17.14 7.36 20.5 11.5 20.5C15.64 20.5 19 17.14 19 13C19 8.86 15.64 5.5 11.5 5.5C7.36 5.5 4 8.86 4 13M11.5 9V13L14 15M2.5 5.5L5.5 2.5M17.5 2.5L20.5 5.5"/></svg>

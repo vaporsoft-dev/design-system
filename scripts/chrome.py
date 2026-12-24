@@ -10,17 +10,13 @@ G12 = {  # 12 px window glyphs, 1 px stroke, square caps
  'min': 'M2 6.5h8', 'max': 'M2.5 2.5h7v7h-7z', 'close': 'M2.5 2.5l7 7M9.5 2.5l-7 7',
  'pin': 'M4 1.5h4M5 1.5v4L3 7.5h6L7 5.5v-4M6 7.5v3.5', 'fold': 'M3 4.5l3 3 3-3', 'zoom': 'M6 2.5v7M2.5 6h7',
  'restore': 'M4.5 2.5h5v5M2.5 4.5h5v5h-5z', 'full': 'M2 5V2h3M7 2h3v3M10 7v3H7M5 10H2V7', 'unfull': 'M4.5 1.5v3h-3M7.5 1.5v3h3M10.5 7.5h-3v3M1.5 7.5h3v3', 'unfold': 'M3 7.5l3-3 3 3'}
-G24 = {
- 'back': 'M15 5L8 12L15 19', 'fwd': 'M9 5L16 12L9 19', 'menu': 'M4 7h16M4 12h16M4 17h16', 'reload': 'M19 12a7 7 0 1 1-2.05-4.95M19 4v4h-4',
- 'grid': 'M4 4h6v6h-6ZM14 4h6v6h-6ZM4 14h6v6h-6ZM14 14h6v6h-6Z', 'star': 'M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7Z',
- 'clock': 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M12 7v5l3 3', 'folder': 'M3 6h6l2 2h10v11h-18Z', 'chip': 'M7 7h10v10h-10ZM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4',
- 'fan': 'M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M12 10C12 5 8 4 6 6M14 12c5 0 6 4 4 6M10 13c-3 4-7 3-7 0', 'bell': 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4ZM10 21h4',
- 'monitor': 'M3 4h18v12h-18ZM8 20h8M12 16v4', 'lock': 'M5 11h14v10h-14ZM8 11V8a4 4 0 0 1 8 0v3', 'plus': 'M12 5v14M5 12h14', 'search': 'M4 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0M16 16l4.5 4.5',
- 'trash': 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',
- 'panel': 'M3 4h18v16h-18ZM15 4v16', 'play': 'M7 5l12 7-12 7Z', 'split': 'M3 4h18v16h-18ZM12 4v16',
-}
+# 24 grid icons come from the glyph set: their 16 px master, stroke 2.
+GLYPH = {'back': 'chevron-left', 'fwd': 'chevron-right', 'reload': 'refresh', 'chip': 'cpu', 'panel': 'panel-right'}
+def glyph(name):
+    file = next((ROOT / 'icons/glyphs/current').glob(f'*/{GLYPH.get(name, name)}-16.svg'))
+    return re.search(r'<svg[^>]*>(.*)</svg>', file.read_text(encoding='utf-8'), re.S)[1]
 def g12(n): return f'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="{G12[n]}"/></svg>'
-def g24(n, cls='i'): return f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="{G24[n]}"/></svg>'
+def g24(n, cls='i'): return f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">{glyph(n)}</svg>'
 def key(act, label, st=''):
     glyph = {'min': 'min', 'max': 'max', 'close': 'close', 'pin': 'pin', 'fold': 'fold'}[act]
     if act == 'max' and 'mac' in st: glyph = 'zoom'
@@ -70,7 +66,7 @@ parts.append(label(1, '窓', 'Windows', 'NFTY · Mica bar, kanji seal, 46 px cap
 # 02 macOS
 parts.append(label(2, '林', 'macOS', 'Kata · three square keys, close in carmine, glyphs on hover, centred title') + w('',
   bar('mac', '仮', 'Kata', 'Sensors · live'),
-  '<div class="vw-body">' + SIDE(['<div class="vb-h">Akira</div>', sitem('chip', 'Sensors', '', True), sitem('fan', 'Fans'), sitem('bell', 'Events', '3'), '<div class="vb-h">Devices</div>', sitem('monitor', 'CORDERRO-PC'), sitem('monitor', 'studio-mac')]) +
+  '<div class="vw-body">' + SIDE(['<div class="vb-h">Akira</div>', sitem('chip', 'Sensors', '', True), sitem('fan', 'Fans'), sitem('bell', 'Events', '3'), '<div class="vb-h">Devices</div>', sitem('monitor', 'studio-win'), sitem('monitor', 'studio-mac')]) +
   '<div class="vb-main"><div class="vb-stats">' + stat('CPU', '61', '°C', 61) + stat('GPU', '54', '°C', 54) + stat('Fan 2', '1,240', 'rpm', 48) + stat('Load', '82', '%', 82, True) + '</div></div></div>'))
 # 03 Linux
 rows = [('.PNG', 'wall-01.png', '8.4 MB', 'Today'), ('.SVG', 'loom-mark.svg', '12 KB', 'Yesterday'), ('.JSON', 'preset.json', '2 KB', '18 Dec'), ('.ZIP', 'export-26-12.zip', '212 MB', '18 Dec')]
@@ -81,7 +77,7 @@ parts.append(label(3, '鳥', 'Linux · GNOME', 'CRISPR · header bar holds the a
 # 04 Studio
 tabs = '<nav class="vc-tabs" role="tablist"><button class="vc-tab" role="tab" aria-selected="true">Sensors<kbd>1</kbd></button><button class="vc-tab" role="tab" aria-selected="false">Fans<kbd>2</kbd></button><button class="vc-tab" role="tab" aria-selected="false">Events<kbd>3</kbd></button></nav>'
 parts.append(label(4, '仮想', 'Vaporsoft Studio', 'Akira · the house style: ink bar in both themes, plate id, tabs in the bar, crop marks') + w('vw--studio',
-  '<span class="vw-crop" aria-hidden="true"></span>' + bar('studio', '明', 'Akira', 'VS-AK-01', tabs, {'pin': 'on'}),
+  '<span class="vw-crop" aria-hidden="true"></span>' + bar('studio', '彰', 'Akira', 'VS-AK-01', tabs, {'pin': 'on'}),
   '<div class="vw-body"><div class="vb-main" style="grid-template-columns:1fr 1fr;display:grid"><div class="vb-list">' +
   ''.join(f'<a class="{"on" if i==0 else ""}"><code>T{i+1:02d}</code><span>{n}</span><small>{v}</small><small></small></a>' for i, (n, v) in enumerate([('CPU package', '61 °C'), ('GPU core', '54 °C'), ('VRM', '88 °C'), ('NVMe 0', '41 °C')])) +
   '</div><dl class="vb-kv" style="border:1px solid var(--line);margin:0"><dt>Thread</dt><dd>cpu.package.temp</dd><dt>Rate</dt><dd>1 Hz</dd><dt>Alert</dt><dd>above 85 °C</dd><dt>Source</dt><dd>ETW · Ryzen SMU</dd><dt>Loom</dt><dd>F-01 fabric</dd></dl></div></div>',
@@ -102,11 +98,11 @@ parts.append(label(6, '端', 'Terminal', 'Kata CLI · the tab strip is the title
 # 08 Browser
 web_tabs = f'<nav class="vc-tabs" role="tablist"><button class="vc-tab" role="tab" aria-selected="true">{seal("仮")}Vaporsoft · Akira</button><button class="vc-tab" role="tab" aria-selected="false">{seal("彩")}NFTY releases</button></nav>'
 parts.append(label(8, '網', 'Browser', 'vaporsoft.dev · square tabs over an address bar, the active tab joins the page') + w('',
-  '<header class="vc vc--web">' + web_tabs + ctl() + '</header><div class="vw-addr"><button class="vc-k" aria-label="Back">' + g24('back', '') + '</button><button class="vc-k" aria-label="Forward">' + g24('fwd', '') + '</button><button class="vc-k" aria-label="Reload">' + g24('reload', '') + '</button><span class="vw-url"><svg viewBox="0 0 24 24"><path d="M5 11h14v10h-14ZM8 11V8a4 4 0 0 1 8 0v3"/></svg><b>vaporsoft.dev</b>/akira<span class="vw-url-k" lang="ja">明</span></span></div>',
+  '<header class="vc vc--web">' + web_tabs + ctl() + '</header><div class="vw-addr"><button class="vc-k" aria-label="Back">' + g24('back', '') + '</button><button class="vc-k" aria-label="Forward">' + g24('fwd', '') + '</button><button class="vc-k" aria-label="Reload">' + g24('reload', '') + '</button><span class="vw-url">' + g24('lock', '') + '<b>vaporsoft.dev</b>/akira<span class="vw-url-k" lang="ja">彰</span></span></div>',
   '<div class="vw-body"><div class="vb-main"><div class="vb-ttl"><b>Akira</b><small>Hardware fabric · 1.4.1</small></div><div class="vb-stats">' + stat('Snapshot types', '26', '', 100) + stat('Providers', '1', '', 33) + stat('Surfaces', '2', '', 66) + stat('Licence', 'MIT', '', 100) + '</div></div></div>'))
 # 09 Unfocused
 parts.append(label(9, '静', 'Unfocused', 'Click a window to bring it forward: the carmine rule moves, the others go quiet') +
-  '<div class="vwg" style="gap:12px">' + w('', bar('win', '彩', 'NFTY', 'loom-wallpaper.nfty'), '') + w('un', bar('mac', '仮', 'Kata', 'Sensors'), '') + w('un', bar('gnome', '形', 'CRISPR', 'studio'), '') + w('vw--studio un', bar('studio', '明', 'Akira', 'VS-AK-01'), '') + '</div>')
+  '<div class="vwg" style="gap:12px">' + w('', bar('win', '彩', 'NFTY', 'loom-wallpaper.nfty'), '') + w('un', bar('mac', '仮', 'Kata', 'Sensors'), '') + w('un', bar('gnome', '形', 'CRISPR', 'studio'), '') + w('vw--studio un', bar('studio', '彰', 'Akira', 'VS-AK-01'), '') + '</div>')
 # 10 Control states
 def strow(name, kind):
     def cell(states, un=False):
@@ -122,22 +118,22 @@ parts.append(label(10, '態', 'Control states', 'Every key is a real button: hov
   '<div class="vst"><div>Chrome</div><div>Rest</div><div>Hover</div><div>Pressed</div><div>Close hover</div><div>Unfocused</div>' +
   strow('Windows', 'win') + strow('macOS', 'mac') + strow('Linux', 'gnome') + strow('Studio', 'studio') + strow('Tool', 'tool') + '</div>')
 
-old = (C / 'AppWindow/preview.html').read_text()
+old = (C / 'AppWindow/preview.html').read_text(encoding='utf-8')
 head = re.match(r'(<!--.*?-->\s*)', old, re.S).group(1)
 head = re.sub(r'subtitle="[^"]*"', 'subtitle="Eight window designs, each shown as a working app: Windows, macOS, Linux, Studio, Tool, Terminal, Dialog and Browser"', head)
 head = re.sub(r'height=\d+', 'height=2600', head)
 ch9 = re.search(r'<div class="ch9">.*?<!--/ch9-->', old, re.S).group(0)
 ch9 = re.sub(r'<p class="ch9-s">.*?</p>', '<p class="ch9-s">Eight window designs, each shown as a working app: Windows, macOS, Linux, Studio, Tool, Terminal, Dialog and Browser</p>', ch9)
 html = head + '<div class="dual one st"><div data-theme="">' + ch9 + '<div class="vwg">' + ''.join('<section>' + p + '</section>' for p in parts) + '</div></div></div>\n'
-(C / 'AppWindow/preview.html').write_text(html)
+(C / 'AppWindow/preview.html').write_text(html, encoding='utf-8', newline='\n')
 
 # Swap the old title bars in the template cards.
 swaps = {'AppShell': ('win', '彩', 'NFTY', 'Library'), 'SettingsScreen': ('win', '彩', 'Settings', 'NFTY'),
          'KataConsole': ('studio', '仮', 'Kata', 'VS-KT-01'), 'NftyExport': ('win', '彩', 'NFTY', 'Wallpapers')}
 for name, (kind, k, t, s) in swaps.items():
-    p = C / name / 'preview.html'; h = p.read_text()
+    p = C / name / 'preview.html'; h = p.read_text(encoding='utf-8')
     new, n = re.subn(r'<div class="win-b">.*?</span></span></div>', bar(kind, k, t, s).replace('<header class="vc', '<header class="vc vc--in'), h, count=1, flags=re.S)
-    if n: p.write_text(new)
+    if n: p.write_text(new, encoding='utf-8', newline='\n')
     print(name, 'swapped' if n else 'NOT FOUND')
 print('AppWindow written', len(html))
 
@@ -204,7 +200,7 @@ def kit():
         ('Document', 'Mark, title and subtitle; the rest of the bar is the drag region', hdr(seal('仮') + '<span class="vc-t">Notes</span><span class="vc-s">untitled-3.md · edited</span>' + DRAG + caps())),
         ('Menu bar', 'The brand opens the app menu; File to Help sit in the bar like a classic menu', hdr(brand('仮', 'Kata') + menu() + DRAG + caps())),
         ('Tabs', 'Documents as tabs in the bar, new-tab key after them, a drag gap before the keys', hdr(seal('彩') + tabs3(['wall-01.png', 'loom-mark.svg', 'preset.json'], 1) + DRAG + caps())),
-        ('Command field', 'A centred command field between two drag gaps, tool keys and full screen', hdr(brand('明', 'Akira') + DRAG + find('Search sensors, devices and commands', False) + DRAG + tool('play', 'Run') + tool('split', 'Split view') + SEP + caps(('full', 'min', 'max', 'close')))),
+        ('Command field', 'A centred command field between two drag gaps, tool keys and full screen', hdr(brand('彰', 'Akira') + DRAG + find('Search sensors, devices and commands', False) + DRAG + tool('play', 'Run') + tool('split', 'Split view') + SEP + caps(('full', 'min', 'max', 'close')))),
     ]
     out.append(sect(2, '帯', 'Title bar layouts', 'Four bars built from the same parts. Each frame below is only its bar',
         '<div class="wc-stack">' + ''.join(f'<div><p class="wc-cap"><b>{n}</b>{d}</p>' + frame(h) + '</div>' for n, d, h in lay) + '</div>'))
@@ -249,7 +245,7 @@ def kit():
         ('macOS', '', hdr(caps(('close', 'min', 'max'), mac=True) + '<span class="vc-mid">' + seal('仮') + '<span class="vc-t">Kata</span><span class="vc-s">Sensors · live</span></span>', 'vc--mac')),
         ('Linux · GNOME', '', hdr(f'<button class="vc-k" type="button" aria-label="Back">{g24("back", "")}</button><span class="vc-mid"><span class="vc-t">CRISPR</span><span class="vc-s">studio · 4 assets</span></span>' +
                                   f'<button class="vc-k" type="button" aria-label="Main menu">{g24("menu", "")}</button>' + caps(), 'vc--gnome')),
-        ('Vaporsoft Studio', 'vw--studio', '<span class="vw-crop" aria-hidden="true"></span>' + hdr(brand('明', 'Akira') + menu(('File', 'View', 'Run'), open_=None) + DRAG + find('Run a command', False) + caps(('pin', 'full', 'min', 'max', 'close')), 'vc--studio')),
+        ('Vaporsoft Studio', 'vw--studio', '<span class="vw-crop" aria-hidden="true"></span>' + hdr(brand('彰', 'Akira') + menu(('File', 'View', 'Run'), open_=None) + DRAG + find('Run a command', False) + caps(('pin', 'full', 'min', 'max', 'close')), 'vc--studio')),
         ('Tool palette', 'vw--tool', hdr('<span class="vc-grip" aria-hidden="true"></span><span class="vc-t">Layers</span>' + DRAG + tool('plus', 'Add a layer') + caps(('fold', 'close')), 'vc--tool')),
     ]
     out.append(sect(6, '型', 'Platform styles', 'The same parts in each platform style: Windows, macOS square lights, GNOME, Studio and Tool',
@@ -272,5 +268,5 @@ sub = 'The parts for a custom title bar and frame: drag region, brand, menu bar,
 wc_html = (f'<!-- @dsCard group="Windows and surfaces" height=6200 subtitle="{sub}" -->\n'
            '<div class="dual one st"><div data-theme=""><div class="ch9"><span class="ch9-k" lang="ja" aria-hidden="true">枠</span><span class="ch9-e"><b>10</b>Windows and surfaces<em>/</em>Windows and panes</span><i class="pid">VS-WS-02</i>'
            f'<p class="ch9-s">{sub}</p></div><!--/ch9-->' + themed() + '</div></div>\n')
-(wc / 'preview.html').write_text(wc_html)
+(wc / 'preview.html').write_text(wc_html, encoding='utf-8', newline='\n')
 print('WindowChrome written', len(wc_html))

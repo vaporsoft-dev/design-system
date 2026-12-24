@@ -294,7 +294,7 @@
   {
    "name": "GlyphRules",
    "title": "02 Icons and glyphs/Rules/Glyph Rules",
-   "subtitle": "How the 427 glyphs are drawn: the grid, the stroke and the checks",
+   "subtitle": "How the 436 glyphs are drawn: the grid, the stroke and the checks",
    "section": "IC",
    "kanji": "印",
    "id": "VS-IC-02",
@@ -408,7 +408,7 @@
   {
    "name": "GlyphsDevices",
    "title": "02 Icons and glyphs/Glyphs/Devices",
-   "subtitle": "Devices and hardware: 34 glyphs",
+   "subtitle": "Devices and hardware: 43 glyphs",
    "section": "IC",
    "kanji": "印",
    "id": "VS-IC-07",

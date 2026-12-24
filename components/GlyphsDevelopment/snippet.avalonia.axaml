@@ -1,1 +1,5 @@
-<ContentControl Template="{StaticResource Vs.Glyph.merge-16}" Width="16" Height="16" Foreground="{DynamicResource Vs.Brush.Ink}" Focusable="False"/>
+<Viewbox Width="16" Height="16">
+  <Canvas Width="24" Height="24">
+    <Path Data="F1 M4,2.5 L8,2.5 L8,6.5 L4,6.5 Z M4,17.5 L8,17.5 L8,21.5 L4,21.5 Z M16,10 L20,10 L20,14 L16,14 Z M6,6.5 L6,17.5 M6,6.5 L6,8 A4,4 0 0 0 10,12 L16,12" Stroke="{DynamicResource Vs.Brush.Ink}" StrokeThickness="2" StrokeLineCap="Square" StrokeJoin="Miter" StrokeMiterLimit="4"/>
+  </Canvas>
+</Viewbox>
