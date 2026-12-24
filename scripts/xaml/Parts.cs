@@ -214,7 +214,7 @@ sealed class Parts(Stage stage)
             new AppMenu(), new HistoryKeys { CanGoBack = true }, new PathBar { ItemsSource = new[] { "Studio", "Exports" } }, new PlateId { Text = "VS-AK-01" }, new ViewSwitcher { ItemsSource = new[] { "Sensors", "Fans" } },
             new CommandField { Hint = "Ctrl K" }, new LoomProgress { Value = 62 }, new LockSwitch(), new AlertKey { Count = 3 }, new AccountKey { Initials = "CA" }, new Button { Content = "Help" },
         ];
-        static VsTitleBar Bar(WindowLook look, double width, IEnumerable<FrameworkElement> parts, bool active = true)
+        static VsTitleBar Bar(WindowLook look, double width, FrameworkElement[] parts, bool active = true)
         {
             var bar = new VsTitleBar { Look = look, Title = "Akira", Subtitle = "cpu.package", Mark = "彰", Width = width, HorizontalAlignment = HorizontalAlignment.Left, Margin = new(0, 0, 0, 12), ShowPin = true, ShowFullScreen = true, ShowSnap = true, IsActive = active };
             foreach (var part in parts) bar.Tools.Add(part);
@@ -244,7 +244,8 @@ sealed class Parts(Stage stage)
             foreach (var name in new[] { "Akira menu", "Back", "Forward", "Sensors", "Fans", "Read-only", "Alerts, 3 new", "Account", "Snap layouts", "Keep on top", "Full screen", "Close" })
                 Expect(Names(wide).Contains(name), $"the {look} bar has no {name}: {string.Join(", ", Names(wide))}");
             Expect(!Names(wide).Contains("More") && Names(narrow).Contains("More") && Names(narrow).Contains("Close"), $"the {look} bar: More stands in the wrong bar, or the narrow one can't be closed: {string.Join(", ", Names(narrow))}");
-            Expect(TextsOf(wide).Contains("Help", StringComparer.OrdinalIgnoreCase), $"the {look} bar does not show a button of the app");
+            var help = All<Button>(wide).FirstOrDefault(b => b.Content is "Help");
+            Expect(help is { ActualWidth: > 20 } && stage.Seen(help), $"the {look} bar does not show a button of the app: {(help == null ? "it is not there" : At(help, wide).ToString())}");
             Expect(Names(named) is var order && Array.IndexOf(order, "New") >= 0, $"the {look} bar has no key for a new tab");
 
             // The keys do what they say.
