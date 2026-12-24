@@ -138,6 +138,28 @@ window.partsCheck = {};
     put(h, 20); el.querySelector('button').click();
     let told; el.addEventListener('vs:size', (e) => { told = e.detail; });
     is('linked again with the new ratio', [put(h, 40), told], [[20, 40], { width: 20, height: 40 }]);
+    const reset = (width, height) => { w.value = width; h.value = height; vsSize.refresh(el); };
+    const clearAndLeave = (f) => { type(f, ''); f.dispatchEvent(new FocusEvent('focusout', { bubbles: true })); };
+    const pairAndEvent = (label, f, input, width, height) => {
+      told = null;
+      is(label, [put(f, input), told], [[width, height], { width, height }]);
+    };
+    reset(64, 48);
+    pairAndEvent('an even half pixel rounds down as in XAML', w, 6, 6, 4);
+    told = null; clearAndLeave(w);
+    is('clearing restores the accepted width without committing a different size', [now(), told], [[6, 4], null]);
+    pairAndEvent('an odd half pixel rounds up', w, 2, 2, 2);
+    reset(48, 64);
+    pairAndEvent('editing height uses the same rounding', h, 6, 4, 6);
+    clearAndLeave(h); is('the accepted height comes back exactly', now(), [4, 6]);
+    h.max = '80'; reset(20, 40);
+    pairAndEvent('the height limit constrains linked width', w, 100, 40, 80);
+    el.querySelector('button').click();
+    pairAndEvent('typing unlinked height respects its own limit', h, 200, 40, 80);
+    w.max = '30'; pairAndEvent('typing unlinked width respects its own limit', w, 60, 30, 80);
+    el.querySelector('button').click();
+    pairAndEvent('relink captures the new ratio', h, 40, 15, 40);
+    w.max = '20'; pairAndEvent('the width limit constrains linked height', h, 80, 20, 53);
   };
 
   parts.ColorPicker = async (page, is) => {

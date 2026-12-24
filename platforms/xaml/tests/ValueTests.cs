@@ -99,6 +99,8 @@ public class SizeFieldTests
 
     [AvaloniaTheory]
     [InlineData(64, 48, 128, 128, 96)]
+    [InlineData(64, 48, 6, 6, 4)] // 4.5 rounds to the even neighbour
+    [InlineData(64, 48, 2, 2, 2)] // 1.5 rounds the other way
     [InlineData(100, 1, 7, 7, 1)]
     [InlineData(10, 20, 16384, 8192, 16384)] // the height can't get longer, so the width can't either
     [InlineData(64, 48, 99999, 16384, 12288)]

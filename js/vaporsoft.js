@@ -1113,26 +1113,43 @@
 
   // ---- SizeField ----------------------------------------------------------------
   // .szf: the ratio is the one from before the typing, so rounding never adds up.
-  function sizeOf(el) { var f = el.querySelectorAll('input'); return { w: f[0], h: f[1], link: el.querySelector('button').getAttribute('aria-pressed') === 'true', max: +f[0].max || 16384 }; }
-  function sizeKeep(el) { var s = sizeOf(el); if (+s.w.value > 0 && +s.h.value > 0) el.__ratio = s.h.value / s.w.value; }
+  function sizeOf(el) {
+    var f = el.querySelectorAll('input');
+    return { w: f[0], h: f[1], link: el.querySelector('button').getAttribute('aria-pressed') === 'true' };
+  }
+  // Match the desktop controls' nearest-even rounding at exactly half a pixel.
+  function sizeRound(n) { var low = Math.floor(n); return n - low === 0.5 && low % 2 === 0 ? low : Math.round(n); }
+  function sizeLimit(field) { var n = Math.floor(+field.max); return n >= 1 && Number.isFinite(n) ? n : 16384; }
+  function sizeKeep(el) {
+    var s = sizeOf(el);
+    if (+s.w.value > 0 && +s.h.value > 0) {
+      el.__ratio = s.h.value / s.w.value;
+      s.w.__sizeLast = s.w.value; s.h.__sizeLast = s.h.value;
+    }
+  }
   each('szf', sizeKeep);
   doc.addEventListener('input', function (e) {
     var el = closest(e.target, '.szf'); if (!el) return;
-    var s = sizeOf(el), wide = e.target === s.w, side = Math.round(+e.target.value), ratio = wide ? el.__ratio : 1 / el.__ratio; if (!(side >= 1)) return;
-    if (side > s.max) side = s.max;
+    var s = sizeOf(el), field = e.target, wide = field === s.w, other = wide ? s.h : s.w;
+    if (!wide && field !== s.h) return;
+    var side = sizeRound(field.valueAsNumber); if (!Number.isFinite(side) || side < 1) return;
+    side = Math.min(side, sizeLimit(field));
     if (s.link) {
-      if (side * ratio > s.max) side = Math.max(1, Math.round(s.max / ratio));
-      (wide ? s.h : s.w).value = Math.max(1, Math.min(s.max, Math.round(side * ratio)));
+      var ratio = el.__ratio || 1, limit = sizeLimit(other);
+      if (!wide) ratio = 1 / ratio;
+      if (side * ratio > limit) side = Math.max(1, sizeRound(limit / ratio));
+      other.value = Math.max(1, Math.min(limit, sizeRound(side * ratio)));
+      other.__sizeLast = other.value;
     }
-    if (+e.target.value !== side) e.target.value = side;
+    if (+field.value !== side) field.value = side;
+    field.__sizeLast = field.value;
     if (!s.link) sizeKeep(el);
     tell(el, 'vs:size', { width: +s.w.value, height: +s.h.value });
   });
   doc.addEventListener('click', function (e) { var el = closest(e.target, '.szf'); if (el && closest(e.target, 'button')) sizeKeep(el); });
-  // A field that was left empty shows the last size again.
+  // The rounded opposite side cannot always reconstruct the last accepted edit.
   doc.addEventListener('focusout', function (e) {
-    var el = closest(e.target, '.szf'), s = el && sizeOf(el); if (!s || e.target.value >= 1) return;
-    e.target.value = Math.max(1, Math.round(e.target === s.w ? s.h.value / el.__ratio : s.w.value * el.__ratio));
+    var f = e.target; if (closest(f, '.szf input') && !(f.valueAsNumber >= 1)) f.value = f.__sizeLast || 1;
   });
   window.vsSize = { refresh: sizeKeep };
 
