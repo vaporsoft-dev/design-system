@@ -32,4 +32,13 @@ readonly record struct Tiles(int Columns, double Width, double Left)
         var b = Math.Clamp((int)Math.Ceiling(Math.Max(0, bottom) / (height + gap)), a, last);
         return ((int)Math.Min(count, (long)a * Columns), (int)Math.Min(count, (long)(b + 1) * Columns));
     }
+
+    /// <summary>The tile that an arrow key goes to from another one, or the same one when there is none that way.</summary>
+    internal int Go(int at, int across, int down, int count)
+    {
+        var to = at + across + down * Columns;
+        // From the line before the last one, also where the last one has no tile below this one.
+        if (down > 0 && to >= count && at / Columns < (count - 1) / Columns) to = count - 1;
+        return to < 0 || to >= count ? at : to;
+    }
 }
