@@ -361,7 +361,7 @@ Which component:
 - Time and weather: alarm bolt calendar-check calendar-plus calendar-x cloud droplet fog history hourglass moon-stars rain snow storm sunrise sunset timer umbrella wind
 - Vaporsoft: crop-marks fabric kanji-box loom plate registration specimen square-mark stamp weave
 
-File types are `file/pdf`, folders `folder/music`, places `place/trash`: folder/archive folder/cloud folder/code folder/data folder/documents folder/downloads folder/exports folder/folder-empty folder/folder-open folder/folder folder/locked folder/music folder/pictures folder/projects folder/repository folder/shared folder/videos folder/wallpapers place/applications place/cloud place/computer place/desktop place/documents place/downloads place/hard-drive place/home place/network place/sd-card place/ssd place/trash-full place/trash place/usb-drive.
+File types are `file/pdf`, folders `folder/music`, places `place/trash`: folder/archive folder/cloud folder/code folder/data folder/documents folder/downloads folder/exports folder/folder folder/folder-empty folder/folder-open folder/locked folder/music folder/pictures folder/projects folder/repository folder/shared folder/videos folder/wallpapers place/applications place/cloud place/computer place/desktop place/documents place/downloads place/hard-drive place/home place/network place/sd-card place/ssd place/trash place/trash-full place/usb-drive.
 
 ## Check your work
 

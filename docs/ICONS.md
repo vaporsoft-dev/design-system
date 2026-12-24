@@ -65,6 +65,12 @@ Removed from the last version because they made the icon busy: the back sheet, t
 - **Place**: a folder in ink with its emblem, or for a drive a flat device front.
 - **App**: one master per product: ink plate, product kanji in paper, the carmine 3 px square at the lower right. macOS uses the 80% plate with 22% corners, Windows a full square with 4% corners, Linux a 90% plate with 10% corners. Nothing else changes between platforms. Below 32 px the plate fills the canvas and the kanji fills the plate. Text in an icon file is always an outline, so the file needs no font.
 
+**Small sizes.** Folders and places have a 32 and a 16 master, like the file icons:
+
+- At 32 px the emblem is the 16 px master of its glyph, 16 px large, on whole pixels.
+- At 16 px the emblem is a mark of whole pixels: 7 rows at most, an even width, one idea. It is drawn as rows of `#` and `.`.
+- Drives and devices have a drawing of their own per size: lines are one pixel, on whole pixels, and detail that would blur is left out. The carmine square is 2 px at 32 and 1 px at 16.
+
 ## Light and dark
 
 Every icon ships twice. Glyphs: ink `#07080b` on light, paper `#f2ede6` on dark. File, folder and app icons: the sheet takes the theme's panel colour, the hairline its strong line, and each family colour has a dark-theme tone with the same contrast against the dark sheet.
@@ -97,5 +103,6 @@ The drawings live in source files and the SVGs are built from them, so every cha
 | `icons/src/glyphs/<group>.json`: name to inner markup on the 24 grid, in display order | `node scripts/icons/build-glyphs.mjs` | `icons/glyphs/{current,light,dark}/<group>/<name>{,-16}.svg`, the Glyphs* showcases, `icons/index.html`, and every glyph drawn inline in a component |
 | `icons/src/apps.json`: product, kanji and colour | `node scripts/icons/build-app-icons.mjs` | `icons/apps/**` as SVG, PNG and ICO, and the AppIcons showcase |
 | `icons/src/file-glyphs.json`: family, type, idea and glyph | `node scripts/icons/build-file-icons.mjs` | the centre glyph of `icons/files/{light,dark}/<family>/<type>{,-32}.svg`, the FileIcons* showcases, snippets and notes |
+| `icons/src/folders.json`: folder or place, emblem, 16 px mark, small drawings | `node scripts/icons/build-folder-icons.mjs` | `icons/{folders,places}/{light,dark}/<name>{-32,-16}.svg` and the strips in FolderIcons and PlaceIcons |
 
 All take `--check` to fail when a built file is out of date; `npm run check` runs the checks. `npm run icons` runs the builds, and `npm run generate` runs them first, then writes `icons/manifest.json` and the XAML resources from the files. The file-icon build also refreshes every file icon drawn inline in other components (DownloadRow, ReleaseCard, FileDrop and so on).

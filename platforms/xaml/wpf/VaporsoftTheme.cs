@@ -137,7 +137,7 @@ namespace Vaporsoft
         {
             var slash = kind.IndexOf('/');
             var set = slash < 0 ? "Glyph" : char.ToUpperInvariant(kind[0]) + kind[1..slash];
-            var small = size <= 20 && set is not ("Folder" or "Place") ? "-16" : set == "File" && size <= 40 ? "-32" : "";
+            var small = size <= 20 ? "-16" : set is "File" or "Folder" or "Place" && size <= 40 ? "-32" : "";
             return $"Vs.{set}.{kind[(slash + 1)..]}{small}";
         }
 
