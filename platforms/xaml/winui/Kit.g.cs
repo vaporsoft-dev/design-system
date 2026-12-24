@@ -1318,7 +1318,7 @@ public partial class Toast : Control
 /// <example><code>
 /// &lt;vs:Dialog Title="Rename recipe" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:vs="using:Vaporsoft"&gt;
 ///   &lt;TextBox Text="Neon alley"/&gt;
-///   &lt;vs:Dialog.Actions&gt;&lt;Button Content="Cancel" IsCancel="True"/&gt;&lt;Button Content="Rename" Style="{StaticResource Vs.Button.Primary}" IsDefault="True"/&gt;&lt;/vs:Dialog.Actions&gt;
+///   &lt;vs:Dialog.Actions&gt;&lt;Button Content="Cancel" vs:Dialog.IsCancel="True"/&gt;&lt;Button Content="Rename" Style="{StaticResource Vs.Button.Primary}" vs:Dialog.IsDefault="True"/&gt;&lt;/vs:Dialog.Actions&gt;
 /// &lt;/vs:Dialog&gt;
 /// </code></example>
 public partial class Dialog : ContentControl
@@ -1438,7 +1438,7 @@ public partial class ToolGroup : ItemsControl
 /// <summary>A picture pixel by pixel, to look at or to draw on: zoom, pan, a grid and a backdrop.</summary>
 /// <remarks><para>Use: In an editor and a viewer for small pictures. The wheel zooms at the pointer, + - and 0 zoom, the arrows and the middle button pan. For drawing handle StrokeStarted, StrokeMoved and StrokeEnded, change your bitmap and call Refresh().</para><para>Not: For a picture that only has to be seen; use Image.</para></remarks>
 /// <example><code>
-/// &lt;vs:PixelCanvas Source="{Binding Picture}" Zoom="{Binding Zoom}" ShowGrid="{Binding Grid}"/&gt;
+/// &lt;vs:PixelCanvas Source="{Binding Picture}" Zoom="{Binding Zoom, Mode=TwoWay}" ShowGrid="{Binding Grid}"/&gt;
 /// </code></example>
 public partial class PixelCanvas : Control
 {
@@ -1982,7 +1982,7 @@ public partial class LockedContent : ContentControl
 /// <summary>Two values on one track: from and to.</summary>
 /// <remarks><para>Use: For a range where the feel matters more than the numbers, such as the brightness that a mark may have.</para><para>Not: For one value; use Slider. For two dates; use DatePicker twice.</para></remarks>
 /// <example><code>
-/// &lt;vs:RangeSlider Minimum="0" Maximum="100" Start="{Binding Darkest}" End="{Binding Lightest}"/&gt;
+/// &lt;vs:RangeSlider Minimum="0" Maximum="100" Start="{Binding Darkest, Mode=TwoWay}" End="{Binding Lightest, Mode=TwoWay}"/&gt;
 /// </code></example>
 public partial class RangeSlider : Control
 {
@@ -2049,7 +2049,7 @@ public partial class RangeSlider : Control
 /// <summary>A width and a height in whole numbers, with a link that keeps their ratio.</summary>
 /// <remarks><para>Use: For the size of a picture or a canvas.</para><para>Not: For one number; use NumericUpDown.</para></remarks>
 /// <example><code>
-/// &lt;vs:SizeField PixelWidth="{Binding Width}" PixelHeight="{Binding Height}"/&gt;
+/// &lt;vs:SizeField PixelWidth="{Binding Width, Mode=TwoWay}" PixelHeight="{Binding Height, Mode=TwoWay}"/&gt;
 /// </code></example>
 public partial class SizeField : Control
 {
@@ -2092,7 +2092,7 @@ public partial class SizeField : Control
 /// <summary>Any color: a square, a strip for the hue, a hex field and saved colors.</summary>
 /// <remarks><para>Use: For a free color, in a panel or in the Flyout of a button.</para><para>Not: For one of a few colors; use a ListBox of them.</para></remarks>
 /// <example><code>
-/// &lt;vs:ColorPicker Color="{Binding Paint}" Swatches="{Binding Saved}" CanKeep="True"/&gt;
+/// &lt;vs:ColorPicker Color="{Binding Paint, Mode=TwoWay}" Swatches="{Binding Saved}" CanKeep="True"/&gt;
 /// </code></example>
 public partial class ColorPicker : Control
 {

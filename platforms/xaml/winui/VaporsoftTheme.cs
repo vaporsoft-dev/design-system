@@ -97,6 +97,9 @@ public sealed partial class VaporsoftTheme : ResourceDictionary
     static VaporsoftTheme? Find(ResourceDictionary? resources) =>
         resources as VaporsoftTheme ?? resources?.MergedDictionaries.Select(Find).FirstOrDefault(t => t != null);
 
+    // The icons by name, and those that the app adds.
+    internal ResourceDictionary Glyphs => _glyphs;
+
     /// <summary>Gives an element made in code a style of the theme.</summary>
     internal static void Dress(FrameworkElement element, string style) => element.Style = Application.Current.Resources[style] as Style;
 

@@ -298,7 +298,7 @@
       <Setter.Value>
         <ControlTemplate TargetType="{x:Type vs:TableRow}">
           <Grid>
-            <Border Background="{TemplateBinding Background}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1"><ContentPresenter/></Border>
+            <Border Background="{TemplateBinding Background}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1"><Grid><vs:TableShare x:Name="PART_Share" Fill="{DynamicResource Vs.Brush.CarmineTint}"/><ContentPresenter/></Grid></Border>
             <Border x:Name="Edge" Width="2" HorizontalAlignment="Left" Background="{DynamicResource Vs.Brush.Carmine}" Visibility="Collapsed"/>
           </Grid>
           <ControlTemplate.Triggers>

@@ -365,7 +365,7 @@
                 <VisualState x:Name="PressedSelected"><VisualState.Setters><Setter Target="Row.Background" Value="{ThemeResource Vs.Brush.sb-i.Background}"/><Setter Target="Edge.Visibility" Value="Visible"/></VisualState.Setters></VisualState>
               </VisualStateGroup>
             </VisualStateManager.VisualStateGroups>
-            <Border x:Name="Row" Background="{TemplateBinding Background}" BorderBrush="{ThemeResource Vs.Brush.Line}" BorderThickness="0,0,0,1"><Border x:Name="PART_Cells"/></Border>
+            <Border x:Name="Row" Background="{TemplateBinding Background}" BorderBrush="{ThemeResource Vs.Brush.Line}" BorderThickness="0,0,0,1"><Grid><vs:TableShare x:Name="PART_Share" Fill="{ThemeResource Vs.Brush.CarmineTint}"/><Border x:Name="PART_Cells"/></Grid></Border>
             <Border x:Name="Edge" Width="2" HorizontalAlignment="Left" Background="{ThemeResource Vs.Brush.Carmine}" Visibility="Collapsed"/>
           </Grid>
         </ControlTemplate>
