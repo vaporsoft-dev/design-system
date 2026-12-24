@@ -1,0 +1,22 @@
+<!-- A body only. The host chooses the width, sections and safe projection before binding. -->
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vs="urn:vaporsoft" xmlns:app="using:Sample" x:Class="Sample.MetadataInspector">
+  <Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="1">
+    <Grid RowDefinitions="Auto,*">
+      <ComboBox x:Name="Picker" AutomationProperties.Name="Metadata section" Margin="8" HorizontalAlignment="Stretch">
+        <ComboBox.ItemTemplate>
+          <DataTemplate x:DataType="app:InspectorSection"><TextBlock Text="{Binding Caption}" TextWrapping="Wrap"/></DataTemplate>
+        </ComboBox.ItemTemplate>
+      </ComboBox>
+      <ScrollViewer x:Name="Scroller" Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <ItemsControl x:Name="Rows">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="app:InspectorFact">
+              <vs:Detail Theme="{StaticResource Vs.Detail.Inspect}" Group="{Binding Component}" Title="{Binding Path}" Value="{Binding Text}"/>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+    </Grid>
+  </Border>
+</UserControl>
