@@ -98,6 +98,9 @@
 .vc-view{height:calc(var(--k-h) - 2px);border:0}
 .vc-view+.vc-view{border-left:1px solid var(--k-line)}
 .vc.is-tight .vc-view>span{display:none}
+/* the last thing to leave a narrow bar is the name, and the wide lead of Shoji */
+.vc.is-slim .vc-t,.vc.is-slim>.vc-mid{display:none}
+.vc.is-slim>.vc-lead{width:auto;gap:12px;border-right:0;padding-right:0}
 /* search or command field: a real input, or a button that opens the command palette */
 .vc-find{display:flex;align-items:center;gap:8px;flex:0 1 280px;min-width:150px;height:26px;margin:0;padding:0 4px 0 8px;border:1px solid var(--k-line);background:var(--k-field);color:var(--k-mute);font:400 12px/1 var(--font-body);cursor:text}
 .vc-find:hover{border-color:var(--k-mute)}

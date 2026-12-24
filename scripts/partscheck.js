@@ -404,7 +404,7 @@ window.partsCheck = {};
     const [{ mountExplorer }, { CHROMES, STATES }, { PARTS }, glyphs] = await Promise.all([import('/stories/window-explorer.js'), import('/scripts/windows/chromes.js'), import('/scripts/windows/parts.js'), fetch('/scripts/windows/glyphs.json').then((r) => r.json())]);
     mountExplorer(page, glyphs);
     const press = async (name) => { [...page.querySelectorAll('.vwx button')].find((b) => b.textContent === String(name)).click(); await new Promise((r) => setTimeout(r, 60)); };
-    const box = (name) => [...page.querySelectorAll('.vwx-check')].find((l) => l.textContent === name).firstElementChild, stage = page.querySelector('.vwx-stage'), code = page.querySelector('.vwx-code pre');
+    const box = (name, state) => [...page.querySelectorAll('.vwx-check')].filter((l) => l.textContent === name).at(state ? -1 : 0).firstElementChild, stage = page.querySelector('.vwx-stage'), code = page.querySelector('.vwx-code pre');
     const seen = (el) => !!el && el.offsetWidth > 0, bars = () => [...stage.querySelectorAll('.vw > .vc:not(.vc--spine)')];
     is('it offers every chrome', page.querySelectorAll('.vwx-seg')[0].children.length, Object.keys(CHROMES).length + 1);
     await press('All');
@@ -423,7 +423,7 @@ window.partsCheck = {};
       }
     }
     await press('None'); await press(960);
-    for (const [cls, [title]] of Object.entries(STATES)) { box(title).click(); is(`${title} shows`, !!stage.querySelector(`.vw.${cls}`) || cls === 'no-side', true); box(title).click(); }
+    for (const [cls, [title]] of Object.entries(STATES)) { box(title, true).click(); is(`${title} shows`, !!stage.querySelector(`.vw.${cls}`) || cls === 'no-side', true); box(title, true).click(); }
     await press('Compare'); is('all chromes stand below each other', bars().length, Object.keys(CHROMES).length);
     await press('Avalonia, WPF, WinUI 3'); is('and write their XAML', code.textContent.split('<vs:AppWindow ').length - 1, Object.keys(CHROMES).length);
   };
