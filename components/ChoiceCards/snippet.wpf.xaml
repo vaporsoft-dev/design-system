@@ -1,1 +1,4 @@
-<StackPanel><RadioButton GroupName="start" IsChecked="True" Content="Blank"/><RadioButton GroupName="start" Content="From a picture" Margin="0,8,0,0"/></StackPanel>
+<vs:ChoiceCards SelectedIndex="0">
+  <vs:ChoiceCard Title="Blank" Text="Start with nothing." Icon="file"/>
+  <vs:ChoiceCard Title="From a picture" Text="Take its size and its colors." Icon="image"/>
+</vs:ChoiceCards>

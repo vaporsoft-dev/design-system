@@ -8,14 +8,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { BOX_THEME, FAMILIES, HAND_STYLES, extraFamilies, styleSet } from './controls.mjs';
 import { convertSnippet } from './convert.mjs';
+import { dialect } from './dialect.mjs';
 import { plainThemes, wpfPlain } from './plain.mjs';
 import { styleKey, write as writeXaml } from './writer.mjs';
 
 const PRESENTATION = 'http://schemas.microsoft.com/winfx/2006/xaml/presentation';
 const X = 'http://schemas.microsoft.com/winfx/2006/xaml';
 
-// Components that are a control, because they need code. The snippet is the control: on both platforms, or
-// only on those named here, and then the others get the converted markup.
+// Components that are a control, because they need code. The snippet is the control. WPF gets the one of Avalonia in its own XAML.
 const AS_CONTROL = {
   Kbd: { avalonia: '<vs:KeyCaps Text="Ctrl K"/>' },
   SearchField: { avalonia: '<vs:SearchField Shortcut="/"/>' },
@@ -37,12 +37,12 @@ const AS_CONTROL = {
     <Button Classes="primary" Content="Save"/>
   </vs:ToolGroup>
 </vs:Toolbar>` },
-  PixelCanvas: { wpf: '<Image Source="{Binding Picture}" Height="240" Stretch="Uniform" RenderOptions.BitmapScalingMode="NearestNeighbor"/>', avalonia: '<vs:PixelCanvas Height="240" ShowGrid="True" Source="{Binding Picture}"/>' },
+  PixelCanvas: { avalonia: '<vs:PixelCanvas Height="240" ShowGrid="True" Source="{Binding Picture}"/>' },
   TreeView: { avalonia: '<TreeView><TreeViewItem Header="Folder" vs:Icon.Lead="folder" IsExpanded="True"><TreeViewItem Header="Folder" vs:Icon.Lead="folder"/><TreeViewItem Header="Name" vs:Icon.Lead="file"/></TreeViewItem></TreeView>' },
   SplitPane: { avalonia: '<Grid ColumnDefinitions="*,Auto,1.4*" Height="150"><TextBlock Classes="value" Text="Start" Margin="12"/><GridSplitter Grid.Column="1" AutomationProperties.Name="Width of the first pane"/><TextBlock Grid.Column="2" Classes="value" Text="End" Margin="12"/></Grid>' },
-  Gallery: { wpf: '<ListBox SelectedIndex="1" ScrollViewer.HorizontalScrollBarVisibility="Disabled"><ListBox.ItemsPanel><ItemsPanelTemplate><WrapPanel ItemWidth="96" ItemHeight="96"/></ItemsPanelTemplate></ListBox.ItemsPanel><ListBoxItem>Cup</ListBoxItem><ListBoxItem>Leaf</ListBoxItem><ListBoxItem>Moon</ListBoxItem></ListBox>', avalonia: '<vs:Gallery TileWidth="96" TileHeight="96" SelectedIndex="1"><ListBoxItem>Cup</ListBoxItem><ListBoxItem>Leaf</ListBoxItem><ListBoxItem>Moon</ListBoxItem></vs:Gallery>' },
-  ViewFrame: { wpf: '<Border Height="280" BorderThickness="1" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" Background="{DynamicResource Vs.Brush.Well}"><Viewport3D/></Border>', avalonia: '<vs:ViewFrame Yaw="30" Pitch="20" Height="280" HorizontalContentAlignment="Center"><vs:Icon Kind="cube" Size="96" VerticalAlignment="Center"/></vs:ViewFrame>' },
-  ChoiceCards: { wpf: '<StackPanel><RadioButton GroupName="start" IsChecked="True" Content="Blank"/><RadioButton GroupName="start" Content="From a picture" Margin="0,8,0,0"/></StackPanel>', avalonia: `<vs:ChoiceCards SelectedIndex="0">
+  Gallery: { avalonia: '<vs:Gallery TileWidth="96" TileHeight="96" SelectedIndex="1"><ListBoxItem>Cup</ListBoxItem><ListBoxItem>Leaf</ListBoxItem><ListBoxItem>Moon</ListBoxItem></vs:Gallery>' },
+  ViewFrame: { avalonia: '<vs:ViewFrame Yaw="30" Pitch="20" Height="280" HorizontalContentAlignment="Center"><vs:Icon Kind="cube" Size="96" VerticalAlignment="Center"/></vs:ViewFrame>' },
+  ChoiceCards: { avalonia: `<vs:ChoiceCards SelectedIndex="0">
   <vs:ChoiceCard Title="Blank" Text="Start with nothing." Icon="file"/>
   <vs:ChoiceCard Title="From a picture" Text="Take its size and its colors." Icon="image"/>
 </vs:ChoiceCards>` },
@@ -61,7 +61,7 @@ const AS_CONTROL = {
   </vs:CompareView.After>
 </vs:CompareView>` },
   TipPanel: { avalonia: '<vs:TipPanel Amount="4" Note="Paid with Stripe"/>' },
-  LockedContent: { wpf: '<Border BorderThickness="1" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" Padding="24"><StackPanel HorizontalAlignment="Center"><TextBlock Text="For supporters" HorizontalAlignment="Center"/><TextBlock Text="Source files come with the Patron tier." Margin="0,8"/><Button Content="See the tiers" HorizontalAlignment="Center"/></StackPanel></Border>', avalonia: `<vs:LockedContent Title="For supporters" Reason="Source files come with the Patron tier." Action="See the tiers">
+  LockedContent: { avalonia: `<vs:LockedContent Title="For supporters" Reason="Source files come with the Patron tier." Action="See the tiers">
   <TextBlock Classes="body" Text="Preview"/>
 </vs:LockedContent>` },
   Reorder: { avalonia: '<ListBox vs:Reorder.IsEnabled="True"><ListBoxItem>Background</ListBoxItem><ListBoxItem>Body</ListBoxItem><ListBoxItem>Hat</ListBoxItem></ListBox>' },
@@ -83,6 +83,7 @@ export function buildControls(repo) {
     const snippet = path.join(dir, name, 'snippet.html');
     if (!fs.existsSync(snippet)) continue;
     const control = typeof AS_CONTROL[name] === 'string' ? { wpf: AS_CONTROL[name], avalonia: AS_CONTROL[name] } : AS_CONTROL[name] || {};
+    if (control.avalonia) control.wpf ??= dialect('wpf', control.avalonia);
     const asControl = { wpf: control.wpf && `${control.wpf}\n`, avalonia: control.avalonia && `${control.avalonia.replace(/^<[\w:]+/, '$& xmlns:vs="urn:vaporsoft"')}\n` };
     if (asControl.wpf && asControl.avalonia) {
       const wpf = `components/${name}/snippet.wpf.xaml`, avalonia = `components/${name}/snippet.avalonia.axaml`;

@@ -17,6 +17,8 @@
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <TargetsForTfmSpecificBuildOutput>$(TargetsForTfmSpecificBuildOutput);PackResources</TargetsForTfmSpecificBuildOutput>
     <AllowedOutputExtensionsInPackageBuildOutputFolder>$(AllowedOutputExtensionsInPackageBuildOutputFolder);.pri;.ttc;.txt</AllowedOutputExtensionsInPackageBuildOutputFolder>
+    <!-- Some SDKs pack the resource index themselves. PackResources adds it for all others, and then it is there already. -->
+    <NoWarn>$(NoWarn);NU5118</NoWarn>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.7.2" />

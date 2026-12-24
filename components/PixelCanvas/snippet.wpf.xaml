@@ -1,1 +1,1 @@
-<Image Source="{Binding Picture}" Height="240" Stretch="Uniform" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+<vs:PixelCanvas Height="240" ShowGrid="True" Source="{Binding Picture}"/>

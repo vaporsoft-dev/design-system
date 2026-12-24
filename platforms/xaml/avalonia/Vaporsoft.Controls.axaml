@@ -548,35 +548,6 @@
   <Style Selector=":is(Button).acc-s:pressed">
     <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
   </Style>
-  <Style Selector=":is(Button).amt-button">
-    <Setter Property="Theme" Value="{StaticResource Vs.Box}"/>
-    <Setter Property="CornerRadius" Value="0"/>
-  </Style>
-  <Style Selector=":is(Button).amt-button">
-    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Line}"/>
-    <Setter Property="BorderThickness" Value="1,0,0,0"/>
-    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
-    <Setter Property="Padding" Value="14,0,14,0"/>
-    <Setter Property="Height" Value="40"/>
-    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Mono}"/>
-    <Setter Property="FontSize" Value="14"/>
-    <Setter Property="FontWeight" Value="Medium"/>
-    <Setter Property="LetterSpacing" Value="0"/>
-    <Setter Property="Background" Value="Transparent"/>
-  </Style>
-  <Style Selector=":is(Button).amt-button:checked">
-    <Setter Property="Background" Value="{DynamicResource Vs.Brush.Ink}"/>
-    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Carmine}"/>
-    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Bg}"/>
-  </Style>
-  <Style Selector=":is(Button).amt-button:pointerover">
-    <Setter Property="Background" Value="{DynamicResource Vs.Brush.Alt}"/>
-    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
-  </Style>
-  <Style Selector=":is(Button).amt-button:pressed">
-    <Setter Property="Background" Value="{DynamicResource Vs.Brush.Line}"/>
-    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
-  </Style>
   <Style Selector=":is(Button).bnr-button">
     <Setter Property="Theme" Value="{StaticResource Vs.Box}"/>
     <Setter Property="CornerRadius" Value="0"/>
@@ -734,22 +705,6 @@
     <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
     <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
   </Style>
-  <Style Selector=":is(Button).cp-sw-button">
-    <Setter Property="Theme" Value="{StaticResource Vs.Box}"/>
-    <Setter Property="CornerRadius" Value="2"/>
-  </Style>
-  <Style Selector=":is(Button).cp-sw-button">
-    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
-    <Setter Property="BorderThickness" Value="1"/>
-    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
-    <Setter Property="Padding" Value="0"/>
-    <Setter Property="Height" Value="24"/>
-    <Setter Property="Width" Value="24"/>
-    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Body}"/>
-    <Setter Property="FontSize" Value="16"/>
-    <Setter Property="FontWeight" Value="Normal"/>
-    <Setter Property="Background" Value="Transparent"/>
-  </Style>
   <Style Selector=":is(Button).cw-btn">
     <Setter Property="Theme" Value="{StaticResource Vs.Box}"/>
     <Setter Property="CornerRadius" Value="2"/>
@@ -831,27 +786,6 @@
   <Style Selector=":is(Button).famt-tab:pressed">
     <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
   </Style>
-  <Style Selector=":is(Button).grip">
-    <Setter Property="Theme" Value="{StaticResource Vs.Box}"/>
-    <Setter Property="CornerRadius" Value="2"/>
-  </Style>
-  <Style Selector=":is(Button).grip">
-    <Setter Property="BorderThickness" Value="0"/>
-    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Mute}"/>
-    <Setter Property="Padding" Value="0"/>
-    <Setter Property="Height" Value="24"/>
-    <Setter Property="Width" Value="24"/>
-    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Body}"/>
-    <Setter Property="FontSize" Value="14"/>
-    <Setter Property="FontWeight" Value="Normal"/>
-    <Setter Property="Background" Value="Transparent"/>
-  </Style>
-  <Style Selector=":is(Button).grip:pointerover">
-    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
-  </Style>
-  <Style Selector=":is(Button).grip:pressed">
-    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Mute}"/>
-  </Style>
   <Style Selector=":is(Button).ib">
     <Setter Property="Theme" Value="{StaticResource Vs.Box}"/>
     <Setter Property="CornerRadius" Value="2"/>
@@ -885,9 +819,10 @@
     <Setter Property="Padding" Value="0"/>
     <Setter Property="Height" Value="32"/>
     <Setter Property="Width" Value="32"/>
-    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Body}"/>
-    <Setter Property="FontSize" Value="16"/>
-    <Setter Property="FontWeight" Value="Normal"/>
+    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Mono}"/>
+    <Setter Property="FontSize" Value="10"/>
+    <Setter Property="FontWeight" Value="Medium"/>
+    <Setter Property="LetterSpacing" Value="1.2"/>
     <Setter Property="Background" Value="Transparent"/>
   </Style>
   <Style Selector=":is(Button).ib2:checked">
@@ -904,11 +839,11 @@
     <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
     <Setter Property="Background" Value="Transparent"/>
   </Style>
-  <Style Selector=":is(Button).ib2-dlg-h">
+  <Style Selector=":is(Button).ib2-mc-f">
     <Setter Property="Theme" Value="{StaticResource Vs.Box}"/>
     <Setter Property="CornerRadius" Value="2"/>
   </Style>
-  <Style Selector=":is(Button).ib2-dlg-h">
+  <Style Selector=":is(Button).ib2-mc-f">
     <Setter Property="BorderBrush" Value="Transparent"/>
     <Setter Property="BorderThickness" Value="1"/>
     <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
@@ -916,50 +851,20 @@
     <Setter Property="Height" Value="32"/>
     <Setter Property="Width" Value="32"/>
     <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Body}"/>
-    <Setter Property="FontSize" Value="14"/>
+    <Setter Property="FontSize" Value="16"/>
     <Setter Property="FontWeight" Value="Normal"/>
     <Setter Property="Background" Value="Transparent"/>
   </Style>
-  <Style Selector=":is(Button).ib2-dlg-h:checked">
-    <Setter Property="Background" Value="{DynamicResource Vs.Brush.CarmineTint}"/>
-  </Style>
-  <Style Selector=":is(Button).ib2-dlg-h:pointerover">
-    <Setter Property="Background" Value="{DynamicResource Vs.Brush.Alt}"/>
-    <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
-    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
-  </Style>
-  <Style Selector=":is(Button).ib2-dlg-h:pressed">
-    <Setter Property="BorderBrush" Value="Transparent"/>
-    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
-    <Setter Property="Background" Value="Transparent"/>
-  </Style>
-  <Style Selector=":is(Button).ib2-pa-h">
-    <Setter Property="Theme" Value="{StaticResource Vs.Box}"/>
-    <Setter Property="CornerRadius" Value="2"/>
-  </Style>
-  <Style Selector=":is(Button).ib2-pa-h">
-    <Setter Property="BorderBrush" Value="Transparent"/>
-    <Setter Property="BorderThickness" Value="1"/>
-    <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
-    <Setter Property="Padding" Value="0"/>
-    <Setter Property="Height" Value="32"/>
-    <Setter Property="Width" Value="32"/>
-    <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Mono}"/>
-    <Setter Property="FontSize" Value="10"/>
-    <Setter Property="FontWeight" Value="Medium"/>
-    <Setter Property="LetterSpacing" Value="1.2"/>
-    <Setter Property="Background" Value="Transparent"/>
-  </Style>
-  <Style Selector=":is(Button).ib2-pa-h:checked">
+  <Style Selector=":is(Button).ib2-mc-f:checked">
     <Setter Property="Background" Value="{DynamicResource Vs.Brush.CarmineTint}"/>
     <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Carmine}"/>
   </Style>
-  <Style Selector=":is(Button).ib2-pa-h:pointerover">
+  <Style Selector=":is(Button).ib2-mc-f:pointerover">
     <Setter Property="Background" Value="{DynamicResource Vs.Brush.Alt}"/>
     <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
     <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
   </Style>
-  <Style Selector=":is(Button).ib2-pa-h:pressed">
+  <Style Selector=":is(Button).ib2-mc-f:pressed">
     <Setter Property="BorderBrush" Value="Transparent"/>
     <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
     <Setter Property="Background" Value="Transparent"/>

@@ -1,7 +1,1 @@
-<vs:Layer xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Wpf" Width="340" Height="22" MaxWidth="340" HorizontalAlignment="Left">
-  <Border/>
-  <Border Background="{DynamicResource Vs.Brush.LineStrong}" Height="2" vs:Layer.Left="0" vs:Layer.Right="0" vs:Layer.Top="10"/>
-  <Border Background="{DynamicResource Vs.Brush.CarmineFill}" Height="2" vs:Layer.Left="20%" vs:Layer.Top="10" vs:Layer.BoxWidth="40%"/>
-  <Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.CarmineFill}" BorderThickness="2" CornerRadius="2" Width="16" Height="16" vs:Layer.Left="20%-8" vs:Layer.Top="3"/>
-  <Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.CarmineFill}" BorderThickness="2" CornerRadius="2" Width="16" Height="16" vs:Layer.Left="20%-8" vs:Layer.Top="3"/>
-</vs:Layer>
+<vs:RangeSlider Start="20" End="60"/>

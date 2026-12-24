@@ -168,23 +168,6 @@
   <SolidColorBrush x:Key="Vs.Brush.btn.ink.Background" Color="#FFD1CDC7"/>
   <SolidColorBrush x:Key="Vs.Brush.btn.p.Background" Color="#FF541620"/>
   <SolidColorBrush x:Key="Vs.Brush.co.Border" Color="#FF32465D"/>
-  <LinearGradientBrush x:Key="Vs.Brush.cp-hue.Gradient" StartPoint="0%,50%" EndPoint="100%,50%">
-    <GradientStop Color="#FFFF0000" Offset="0"/>
-    <GradientStop Color="#FFFFFF00" Offset="0.167"/>
-    <GradientStop Color="#FF00FF00" Offset="0.333"/>
-    <GradientStop Color="#FF00FFFF" Offset="0.5"/>
-    <GradientStop Color="#FF0000FF" Offset="0.667"/>
-    <GradientStop Color="#FFFF00FF" Offset="0.833"/>
-    <GradientStop Color="#FFFF0000" Offset="1"/>
-  </LinearGradientBrush>
-  <LinearGradientBrush x:Key="Vs.Brush.cp-sq.Gradient" StartPoint="0%,50%" EndPoint="100%,50%">
-    <GradientStop Color="#FFFFFFFF" Offset="0"/>
-    <GradientStop Color="#FFFF0022" Offset="1"/>
-  </LinearGradientBrush>
-  <LinearGradientBrush x:Key="Vs.Brush.cp-sq.Gradient2" StartPoint="50%,100%" EndPoint="50%,0%">
-    <GradientStop Color="#FF000000" Offset="0"/>
-    <GradientStop Color="#00000000" Offset="1"/>
-  </LinearGradientBrush>
   <SolidColorBrush x:Key="Vs.Brush.cp7-i.Background" Color="#FF1F1F23"/>
   <DrawingBrush x:Key="Vs.Brush.dt.after.Edge" TileMode="Tile" Stretch="None" SourceRect="0,0,2,1" DestinationRect="-2,-1,2,1" AlignmentX="Left" AlignmentY="Top">
     <DrawingBrush.Drawing>
@@ -237,8 +220,7 @@
   <SolidColorBrush x:Key="Vs.Brush.hdr.Background" Color="#E0050608"/>
   <SolidColorBrush x:Key="Vs.Brush.i.Background" Color="#FF3178C6"/>
   <SolidColorBrush x:Key="Vs.Brush.i.Background2" Color="#38FFFFFF"/>
-  <SolidColorBrush x:Key="Vs.Brush.i.Border" Color="#4D000000"/>
-  <SolidColorBrush x:Key="Vs.Brush.i.Border2" Color="#1F000000"/>
+  <SolidColorBrush x:Key="Vs.Brush.i.Border" Color="#1F000000"/>
   <SolidColorBrush x:Key="Vs.Brush.Icon" Color="#FF067647"/>
   <DrawingBrush x:Key="Vs.Brush.im.Pattern" TileMode="Tile" Stretch="None" SourceRect="0,0,12,12" DestinationRect="-6,-6,12,12" AlignmentX="Left" AlignmentY="Top">
     <DrawingBrush.Drawing>

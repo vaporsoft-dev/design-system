@@ -1,5 +1,5 @@
 <StackPanel Spacing="8" Orientation="Horizontal" HorizontalAlignment="Left" TextElement.FontFamily="{DynamicResource Vs.Font.Mono}" TextElement.FontSize="12" TextElement.FontWeight="Medium" TextElement.Foreground="{DynamicResource Vs.Brush.Soft}">
-  <Border Background="{DynamicResource Vs.Brush.i.Background}" BorderBrush="{DynamicResource Vs.Brush.i.Border2}" BorderThickness="1" Width="9" Height="9" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+  <Border Background="{DynamicResource Vs.Brush.i.Background}" BorderBrush="{DynamicResource Vs.Brush.i.Border}" BorderThickness="1" Width="9" Height="9" HorizontalAlignment="Left" VerticalAlignment="Center"/>
   <TextBlock Text="TypeScript" LineHeight="19.2" VerticalAlignment="Center"/>
   <TextBlock Text="60.0%" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="19.2" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Center"/>
 </StackPanel>

@@ -168,23 +168,6 @@
   <SolidColorBrush x:Key="Vs.Brush.btn.ink.Background" Color="#FF2A2B2D"/>
   <SolidColorBrush x:Key="Vs.Brush.btn.p.Background" Color="#FF541620"/>
   <SolidColorBrush x:Key="Vs.Brush.co.Border" Color="#FFB1C3E0"/>
-  <LinearGradientBrush x:Key="Vs.Brush.cp-hue.Gradient" StartPoint="0,0.5" EndPoint="1,0.5">
-    <GradientStop Color="#FFFF0000" Offset="0"/>
-    <GradientStop Color="#FFFFFF00" Offset="0.167"/>
-    <GradientStop Color="#FF00FF00" Offset="0.333"/>
-    <GradientStop Color="#FF00FFFF" Offset="0.5"/>
-    <GradientStop Color="#FF0000FF" Offset="0.667"/>
-    <GradientStop Color="#FFFF00FF" Offset="0.833"/>
-    <GradientStop Color="#FFFF0000" Offset="1"/>
-  </LinearGradientBrush>
-  <LinearGradientBrush x:Key="Vs.Brush.cp-sq.Gradient" StartPoint="0,0.5" EndPoint="1,0.5">
-    <GradientStop Color="#FFFFFFFF" Offset="0"/>
-    <GradientStop Color="#FFFF0022" Offset="1"/>
-  </LinearGradientBrush>
-  <LinearGradientBrush x:Key="Vs.Brush.cp-sq.Gradient2" StartPoint="0.5,1" EndPoint="0.5,0">
-    <GradientStop Color="#FF000000" Offset="0"/>
-    <GradientStop Color="#00000000" Offset="1"/>
-  </LinearGradientBrush>
   <SolidColorBrush x:Key="Vs.Brush.cp7-i.Background" Color="#FFEEEEEE"/>
   <DrawingBrush x:Key="Vs.Brush.dt.after.Edge" TileMode="Tile" Stretch="None" Viewbox="0,0,2,1" ViewboxUnits="Absolute" Viewport="-2,-1,2,1" ViewportUnits="Absolute" AlignmentX="Left" AlignmentY="Top">
     <DrawingBrush.Drawing>
@@ -237,8 +220,7 @@
   <SolidColorBrush x:Key="Vs.Brush.hdr.Background" Color="#E0FFFFFF"/>
   <SolidColorBrush x:Key="Vs.Brush.i.Background" Color="#FF3178C6"/>
   <SolidColorBrush x:Key="Vs.Brush.i.Background2" Color="#38FFFFFF"/>
-  <SolidColorBrush x:Key="Vs.Brush.i.Border" Color="#4D000000"/>
-  <SolidColorBrush x:Key="Vs.Brush.i.Border2" Color="#1F000000"/>
+  <SolidColorBrush x:Key="Vs.Brush.i.Border" Color="#1F000000"/>
   <SolidColorBrush x:Key="Vs.Brush.Icon" Color="#FF47CD89"/>
   <DrawingBrush x:Key="Vs.Brush.im.Pattern" TileMode="Tile" Stretch="None" Viewbox="0,0,12,12" ViewboxUnits="Absolute" Viewport="-6,-6,12,12" ViewportUnits="Absolute" AlignmentX="Left" AlignmentY="Top">
     <DrawingBrush.Drawing>

@@ -15,10 +15,10 @@
           <TextBlock LineHeight="25.6" TextWrapping="Wrap"><Run Text="Title" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="14" FontWeight="Medium"/></TextBlock>
           <TextBlock Text="1920 × 1080 · PNG" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="17.6" TextWrapping="Wrap"/>
         </StackPanel>
-        <Button Classes="ib2" AutomationProperties.Name="Favourite" VerticalAlignment="Center" Grid.Column="2">
+        <Button Classes="ib2-mc-f" AutomationProperties.Name="Favourite" VerticalAlignment="Center" Grid.Column="2">
           <vs:Icon Kind="heart" Foreground="{DynamicResource Vs.Brush.Soft}"/>
         </Button>
-        <Button Classes="ib2" AutomationProperties.Name="Download" VerticalAlignment="Center" Grid.Column="3">
+        <Button Classes="ib2-mc-f" AutomationProperties.Name="Download" VerticalAlignment="Center" Grid.Column="3">
           <vs:Icon Kind="download" Foreground="{DynamicResource Vs.Brush.Soft}"/>
         </Button>
       </Grid>
