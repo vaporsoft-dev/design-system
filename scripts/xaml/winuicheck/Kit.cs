@@ -89,10 +89,15 @@ public partial class App
 
         // A menu, with an icon and a key.
         var menu = (MenuFlyout)XamlReader.Load($"<MenuFlyout {Names}><MenuFlyoutItem Text='Copy' vs:Icon.Lead='copy' KeyboardAcceleratorTextOverride='Ctrl+C'/><MenuFlyoutSeparator/><ToggleMenuFlyoutItem Text='Dark' IsChecked='True'/><MenuFlyoutItem Style='{{StaticResource Vs.MenuItem.Danger}}' Text='Delete' vs:Icon.Lead='trash'/></MenuFlyout>");
-        menu.ShowAt(toggle);
-        await Settle();
-        await Task.Delay(300);
         var row = menu.Items[0];
+        // A menu closes when another window comes to the front, such as that of the check in the other theme.
+        for (var i = 0; i < 3 && !row.IsLoaded; i++)
+        {
+            _last!.Activate();
+            menu.ShowAt(toggle);
+            await Settle();
+            await Task.Delay(300);
+        }
         Expect(row.IsLoaded, "a menu does not open");
         if (row.IsLoaded)
         {
@@ -140,6 +145,10 @@ public partial class App
                 await Shoot(picture, "ListDetails-empty");
             }
         }
+
+        // A window with only a page.
+        await Show(new Vaporsoft.AppWindow { Title = "Plain", Page = new TextBlock { Text = "Only a page" } }, 600, 400);
+        Expect(TextsOf(_last!.Content).Count(t => t == "Only a page") == 1, "a window without a sidebar and status bar does not show its page once");
 
         foreach (var look in new[] { WindowLook.System, WindowLook.Mac, WindowLook.Gnome, WindowLook.Studio })
         {

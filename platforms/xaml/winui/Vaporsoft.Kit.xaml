@@ -21,14 +21,15 @@
         <ControlTemplate TargetType="vs:WindowFrame">
           <Grid Background="{TemplateBinding Background}">
             <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-            <ContentPresenter Content="{TemplateBinding Bar}"/>
+            <!-- A presenter without content shows that of the control, the page, a second time. So an empty one is not there. -->
+            <ContentPresenter Content="{TemplateBinding Bar}" Visibility="{Binding Bar, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"/>
             <vs:DockPanel Grid.Row="1">
               <Border Width="{TemplateBinding SidebarWidth}" BorderBrush="{ThemeResource Vs.Brush.Line}" BorderThickness="0,0,1,0" Background="{ThemeResource Vs.Brush.Alt}" Visibility="{Binding Sidebar, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}">
                 <ContentPresenter Content="{TemplateBinding Sidebar}"/>
               </Border>
               <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
             </vs:DockPanel>
-            <ContentPresenter Grid.Row="2" Content="{TemplateBinding StatusBar}"/>
+            <ContentPresenter Grid.Row="2" Content="{TemplateBinding StatusBar}" Visibility="{Binding StatusBar, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"/>
           </Grid>
         </ControlTemplate>
       </Setter.Value>
