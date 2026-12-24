@@ -2,6 +2,10 @@
 
 Every package (npm `@vaporsoft-dev/design-system`, NuGet `Vaporsoft.DesignSystem.Wpf` and `Vaporsoft.DesignSystem.Avalonia`) shares one version, the one in `package.json`, tagged `v<version>` when released. Each change that raises the version adds its lines under that version's heading (see README, Versions).
 
+## 0.0.2-alpha
+
+- Fixed the release run's npm step, which read the package file's path as a GitHub repository. This is the first full version on npm; 0.0.1-alpha is on NuGet only.
+
 ## 0.0.1-alpha
 
 First release of the Vaporsoft clean-room design system.
