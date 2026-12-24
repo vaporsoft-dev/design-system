@@ -55,10 +55,7 @@ jobs:
       - name: Check nothing is clipped
         run: npm run check:clip
       - name: Use the drop area and the file picker
-        run: node scripts/check-files.mjs --shots shots
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with: { name: web-shots, path: shots }
+        run: npm run check:files
       # Every push proves the package packs; only a release run keeps one.
       - name: Check the web package packs
         if: ${{ !inputs.release }}
@@ -130,10 +127,7 @@ jobs:
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 10.0.x
-      - run: dotnet run --project scripts/xaml/wpfcheck -- . --shots shots
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with: { name: wpf-shots, path: shots }
+      - run: dotnet run --project scripts/xaml/wpfcheck -- .
 
   pages:
     needs: [build, wpf]
