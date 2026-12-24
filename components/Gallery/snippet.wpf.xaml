@@ -1,0 +1,1 @@
+<ListBox SelectedIndex="1" ScrollViewer.HorizontalScrollBarVisibility="Disabled"><ListBox.ItemsPanel><ItemsPanelTemplate><WrapPanel ItemWidth="96" ItemHeight="96"/></ItemsPanelTemplate></ListBox.ItemsPanel><ListBoxItem>Cup</ListBoxItem><ListBoxItem>Leaf</ListBoxItem><ListBoxItem>Moon</ListBoxItem></ListBox>

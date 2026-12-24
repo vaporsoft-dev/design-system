@@ -1831,8 +1831,9 @@
    "preview": "components/Gallery/preview.html",
    "readme": "components/Gallery/README.md",
    "xaml": {
-    "status": "web-only",
-    "reason": "The snippet a grid uses columns the XAML can't match (repeat(auto-fill,min(100%,128px)))."
+    "status": "converted",
+    "wpf": "components/Gallery/snippet.wpf.xaml",
+    "avalonia": "components/Gallery/snippet.avalonia.axaml"
    }
   },
   {
