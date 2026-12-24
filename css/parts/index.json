@@ -576,6 +576,21 @@
    "file": "package-card.min.css",
    "needs": []
   },
+  "TipPanel": {
+   "file": "tip-panel.min.css",
+   "needs": [
+    "MotionSets",
+    "Button",
+    "TextField"
+   ]
+  },
+  "LockedContent": {
+   "file": "locked-content.min.css",
+   "needs": [
+    "MotionSets",
+    "Button"
+   ]
+  },
   "AppWindow": {
    "file": "app-window.min.css",
    "needs": [
@@ -724,7 +739,7 @@
    "needs": []
   },
   "DiffView": {
-   "file": null,
+   "file": "diff-view.min.css",
    "needs": [
     "CodeWindow"
    ]
@@ -751,6 +766,12 @@
    "needs": [
     "ChartKit",
     "Toolbar"
+   ]
+  },
+  "CompareView": {
+   "file": "compare-view.min.css",
+   "needs": [
+    "Choice"
    ]
   },
   "SectionHead": {

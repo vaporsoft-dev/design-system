@@ -114,6 +114,11 @@
   "wpf": "components/CompareSlider/snippet.wpf.xaml",
   "avalonia": "components/CompareSlider/snippet.avalonia.axaml"
  },
+ "CompareView": {
+  "status": "converted",
+  "wpf": "components/CompareView/snippet.wpf.xaml",
+  "avalonia": "components/CompareView/snippet.avalonia.axaml"
+ },
  "CopyButton": {
   "status": "converted",
   "wpf": "components/CopyButton/snippet.wpf.xaml",
@@ -388,6 +393,11 @@
   "status": "converted",
   "wpf": "components/Loader/snippet.wpf.xaml",
   "avalonia": "components/Loader/snippet.avalonia.axaml"
+ },
+ "LockedContent": {
+  "status": "converted",
+  "wpf": "components/LockedContent/snippet.wpf.xaml",
+  "avalonia": "components/LockedContent/snippet.avalonia.axaml"
  },
  "Logo": {
   "status": "converted",
@@ -673,6 +683,11 @@
   "status": "converted",
   "wpf": "components/Timeline/snippet.wpf.xaml",
   "avalonia": "components/Timeline/snippet.avalonia.axaml"
+ },
+ "TipPanel": {
+  "status": "converted",
+  "wpf": "components/TipPanel/snippet.wpf.xaml",
+  "avalonia": "components/TipPanel/snippet.avalonia.axaml"
  },
  "Toast": {
   "status": "converted",

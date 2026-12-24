@@ -2199,6 +2199,40 @@
    }
   },
   {
+   "name": "TipPanel",
+   "title": "09 Cards/Choices, packages and offers/Tip Panel",
+   "subtitle": "Set amounts, an own one, and a button that names it",
+   "section": "CD",
+   "kanji": "札",
+   "id": "VS-CD-03",
+   "subsection": "09.3",
+   "snippet": "components/TipPanel/snippet.html",
+   "preview": "components/TipPanel/preview.html",
+   "readme": "components/TipPanel/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/TipPanel/snippet.wpf.xaml",
+    "avalonia": "components/TipPanel/snippet.avalonia.axaml"
+   }
+  },
+  {
+   "name": "LockedContent",
+   "title": "09 Cards/Choices, packages and offers/Locked Content",
+   "subtitle": "What comes with a tier, and how to get it",
+   "section": "CD",
+   "kanji": "札",
+   "id": "VS-CD-04",
+   "subsection": "09.3",
+   "snippet": "components/LockedContent/snippet.html",
+   "preview": "components/LockedContent/preview.html",
+   "readme": "components/LockedContent/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/LockedContent/snippet.wpf.xaml",
+    "avalonia": "components/LockedContent/snippet.avalonia.axaml"
+   }
+  },
+  {
    "name": "Surfaces",
    "title": "10 Windows and surfaces/Overview",
    "subtitle": "Section 10: Windows, panes, bars, overlays and messages.",
@@ -2694,6 +2728,23 @@
     "status": "converted",
     "wpf": "components/DataInspector/snippet.wpf.xaml",
     "avalonia": "components/DataInspector/snippet.avalonia.axaml"
+   }
+  },
+  {
+   "name": "CompareView",
+   "title": "11 Code/Documents and data/Compare View",
+   "subtitle": "Two sets of values, and what changed between them",
+   "section": "CO",
+   "kanji": "符",
+   "id": "VS-CO-03",
+   "subsection": "11.3",
+   "snippet": "components/CompareView/snippet.html",
+   "preview": "components/CompareView/preview.html",
+   "readme": "components/CompareView/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/CompareView/snippet.wpf.xaml",
+    "avalonia": "components/CompareView/snippet.avalonia.axaml"
    }
   },
   {

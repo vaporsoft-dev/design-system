@@ -1,0 +1,6 @@
+<p>Two sets of values beside each other. A green <code>+</code> is new, a red <code>−</code> is gone, and a carmine <code>~</code> has another value. The switch hides what is the same.</p>
+<ul><li><strong>Use it for</strong> two states of one thing, such as two snapshots, or settings before and after.</li><li><strong>Not for</strong> two texts; use DiffView. Two pictures; use CompareSlider.</li></ul>
+<h3>Behaviour</h3>
+<p><code>vsCompare.show(el, before, after)</code> from <code>js/vaporsoft.js</code> fills the table from two objects or two lists of <code>[name, value]</code>, and finds what changed whatever the order. The rows go by the second set. The class <code>only</code> hides what is the same, and the line at the top counts the changes. You can also write the rows yourself, with the classes <code>chg</code>, <code>add</code> and <code>del</code>.</p>
+<h3>In apps</h3>
+<p><code>&lt;vs:CompareView Before="{Binding First}" After="{Binding Second}" BeforeTitle="Monday" AfterTitle="Today"/&gt;</code>. The two can be dictionaries, pairs or tuples, and lists that change are followed. <code>OnlyChanges</code> is the switch.</p>

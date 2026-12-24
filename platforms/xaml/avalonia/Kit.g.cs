@@ -1491,6 +1491,134 @@ public partial class PackagePart : TemplatedControl
     public string? Icon { get => GetValue(IconProperty); set => SetValue(IconProperty, value); }
 }
 
+/// <summary>Two sets of values beside each other. It finds what was changed, added and removed, whatever the order.</summary>
+/// <remarks><para>Use: For two states of one thing, such as two snapshots or settings before and after.</para><para>Not: For two texts or two pictures; there is a snippet for each.</para></remarks>
+/// <example><code>
+/// &lt;vs:CompareView Before="{Binding First}" After="{Binding Second}" BeforeTitle="Monday" AfterTitle="Today"/&gt;
+/// </code></example>
+public partial class CompareView : TemplatedControl
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(CompareView);
+
+    /// <summary>Defines the <see cref="Before"/> property.</summary>
+    public static readonly StyledProperty<IEnumerable?> BeforeProperty = AvaloniaProperty.Register<CompareView, IEnumerable?>(nameof(Before));
+    /// <summary>The names and values from before: a dictionary, pairs, tuples, or a DetailSet with Detail elements.</summary>
+    public IEnumerable? Before { get => GetValue(BeforeProperty); set => SetValue(BeforeProperty, value); }
+
+    /// <summary>Defines the <see cref="After"/> property.</summary>
+    public static readonly StyledProperty<IEnumerable?> AfterProperty = AvaloniaProperty.Register<CompareView, IEnumerable?>(nameof(After));
+    /// <summary>The names and values from after.</summary>
+    public IEnumerable? After { get => GetValue(AfterProperty); set => SetValue(AfterProperty, value); }
+
+    /// <summary>Defines the <see cref="BeforeTitle"/> property.</summary>
+    public static readonly StyledProperty<string?> BeforeTitleProperty = AvaloniaProperty.Register<CompareView, string?>(nameof(BeforeTitle), "Before");
+    /// <summary>The heading of the first values.</summary>
+    public string? BeforeTitle { get => GetValue(BeforeTitleProperty); set => SetValue(BeforeTitleProperty, value); }
+
+    /// <summary>Defines the <see cref="AfterTitle"/> property.</summary>
+    public static readonly StyledProperty<string?> AfterTitleProperty = AvaloniaProperty.Register<CompareView, string?>(nameof(AfterTitle), "After");
+    /// <summary>The heading of the second values.</summary>
+    public string? AfterTitle { get => GetValue(AfterTitleProperty); set => SetValue(AfterTitleProperty, value); }
+
+    /// <summary>Defines the <see cref="OnlyChanges"/> property.</summary>
+    public static readonly StyledProperty<bool> OnlyChangesProperty = AvaloniaProperty.Register<CompareView, bool>(nameof(OnlyChanges), defaultBindingMode: BindingMode.TwoWay);
+    /// <summary>Hides what is the same. People can switch it.</summary>
+    public bool OnlyChanges { get => GetValue(OnlyChangesProperty); set => SetValue(OnlyChangesProperty, value); }
+}
+
+/// <summary>A few set amounts, a field for an own one, a message, and a button that names the amount. A wrong amount cannot go out.</summary>
+/// <remarks><para>Use: For a tip or a gift.</para><para>Not: For the price of something; a price is not up to the buyer.</para></remarks>
+/// <example><code>
+/// &lt;vs:TipPanel Amount="4" Note="Paid with Stripe"/&gt;
+/// </code></example>
+public partial class TipPanel : TemplatedControl
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(TipPanel);
+
+    /// <summary>Defines the <see cref="Title"/> property.</summary>
+    public static readonly StyledProperty<string?> TitleProperty = AvaloniaProperty.Register<TipPanel, string?>(nameof(Title), "Leave a tip");
+    /// <summary>The heading.</summary>
+    public string? Title { get => GetValue(TitleProperty); set => SetValue(TitleProperty, value); }
+
+    /// <summary>Defines the <see cref="Amounts"/> property.</summary>
+    public static readonly StyledProperty<string?> AmountsProperty = AvaloniaProperty.Register<TipPanel, string?>(nameof(Amounts), "2 4 8 16");
+    /// <summary>The set amounts, with spaces between them.</summary>
+    public string? Amounts { get => GetValue(AmountsProperty); set => SetValue(AmountsProperty, value); }
+
+    /// <summary>Defines the <see cref="Amount"/> property.</summary>
+    public static readonly StyledProperty<decimal> AmountProperty = AvaloniaProperty.Register<TipPanel, decimal>(nameof(Amount), 0m, defaultBindingMode: BindingMode.TwoWay);
+    /// <summary>The amount that is chosen. 0 is none.</summary>
+    public decimal Amount { get => GetValue(AmountProperty); set => SetValue(AmountProperty, value); }
+
+    /// <summary>Defines the <see cref="Format"/> property.</summary>
+    public static readonly StyledProperty<string?> FormatProperty = AvaloniaProperty.Register<TipPanel, string?>(nameof(Format), "${0}");
+    /// <summary>How an amount is written, such as {}{0} €.</summary>
+    public string? Format { get => GetValue(FormatProperty); set => SetValue(FormatProperty, value); }
+
+    /// <summary>Defines the <see cref="Min"/> property.</summary>
+    public static readonly StyledProperty<decimal> MinProperty = AvaloniaProperty.Register<TipPanel, decimal>(nameof(Min), 1m);
+    /// <summary>The smallest amount.</summary>
+    public decimal Min { get => GetValue(MinProperty); set => SetValue(MinProperty, value); }
+
+    /// <summary>Defines the <see cref="Max"/> property.</summary>
+    public static readonly StyledProperty<decimal> MaxProperty = AvaloniaProperty.Register<TipPanel, decimal>(nameof(Max), 500m);
+    /// <summary>The largest amount.</summary>
+    public decimal Max { get => GetValue(MaxProperty); set => SetValue(MaxProperty, value); }
+
+    /// <summary>Defines the <see cref="AllowOwn"/> property.</summary>
+    public static readonly StyledProperty<bool> AllowOwnProperty = AvaloniaProperty.Register<TipPanel, bool>(nameof(AllowOwn), true);
+    /// <summary>Has a field for an own amount.</summary>
+    public bool AllowOwn { get => GetValue(AllowOwnProperty); set => SetValue(AllowOwnProperty, value); }
+
+    /// <summary>Defines the <see cref="Message"/> property.</summary>
+    public static readonly StyledProperty<string?> MessageProperty = AvaloniaProperty.Register<TipPanel, string?>(nameof(Message), defaultBindingMode: BindingMode.TwoWay);
+    /// <summary>What people write with it.</summary>
+    public string? Message { get => GetValue(MessageProperty); set => SetValue(MessageProperty, value); }
+
+    /// <summary>Defines the <see cref="Note"/> property.</summary>
+    public static readonly StyledProperty<string?> NoteProperty = AvaloniaProperty.Register<TipPanel, string?>(nameof(Note));
+    /// <summary>A line below the button, such as who takes the payment.</summary>
+    public string? Note { get => GetValue(NoteProperty); set => SetValue(NoteProperty, value); }
+
+    /// <summary>Defines the <see cref="IsSending"/> property.</summary>
+    public static readonly StyledProperty<bool> IsSendingProperty = AvaloniaProperty.Register<TipPanel, bool>(nameof(IsSending));
+    /// <summary>The payment is on its way, so the button waits.</summary>
+    public bool IsSending { get => GetValue(IsSendingProperty); set => SetValue(IsSendingProperty, value); }
+}
+
+/// <summary>Covers something, and says why and how to open it. What is covered cannot be reached by Tab, the mouse or a screen reader.</summary>
+/// <remarks><para>Use: For what comes with a tier or an account.</para><para>Not: To keep a secret: do not load what people may not have yet, and show something else below the cover.</para><para>Content: What is covered.</para></remarks>
+/// <example><code>
+/// &lt;vs:LockedContent Title="For supporters" Reason="Source files come with the Patron tier." Action="See the tiers"&gt;&lt;TextBlock Classes="body" Text="Preview"/&gt;&lt;/vs:LockedContent&gt;
+/// </code></example>
+public partial class LockedContent : ContentControl
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(LockedContent);
+
+    /// <summary>Defines the <see cref="IsLocked"/> property.</summary>
+    public static readonly StyledProperty<bool> IsLockedProperty = AvaloniaProperty.Register<LockedContent, bool>(nameof(IsLocked), true);
+    /// <summary>Covers the content.</summary>
+    public bool IsLocked { get => GetValue(IsLockedProperty); set => SetValue(IsLockedProperty, value); }
+
+    /// <summary>Defines the <see cref="Title"/> property.</summary>
+    public static readonly StyledProperty<string?> TitleProperty = AvaloniaProperty.Register<LockedContent, string?>(nameof(Title));
+    /// <summary>What it takes, such as For supporters.</summary>
+    public string? Title { get => GetValue(TitleProperty); set => SetValue(TitleProperty, value); }
+
+    /// <summary>Defines the <see cref="Reason"/> property.</summary>
+    public static readonly StyledProperty<string?> ReasonProperty = AvaloniaProperty.Register<LockedContent, string?>(nameof(Reason));
+    /// <summary>A sentence about it.</summary>
+    public string? Reason { get => GetValue(ReasonProperty); set => SetValue(ReasonProperty, value); }
+
+    /// <summary>Defines the <see cref="Action"/> property.</summary>
+    public static readonly StyledProperty<string?> ActionProperty = AvaloniaProperty.Register<LockedContent, string?>(nameof(Action));
+    /// <summary>The text of the button. Without one there is no button.</summary>
+    public string? Action { get => GetValue(ActionProperty); set => SetValue(ActionProperty, value); }
+}
+
 /// <summary>Two values on one track: from and to.</summary>
 /// <remarks><para>Use: For a range where the feel matters more than the numbers, such as the brightness that a mark may have.</para><para>Not: For one value; use Slider. For two dates; use DatePicker twice.</para></remarks>
 /// <example><code>

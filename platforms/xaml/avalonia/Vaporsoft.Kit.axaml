@@ -1020,6 +1020,140 @@
       </Setter>
     </ControlTheme>
 
+    <!-- ===================== comparing, tips and locked content ===================== -->
+    <ControlTheme x:Key="{x:Type vs:CompareView}" TargetType="vs:CompareView">
+      <Setter Property="Background" Value="{DynamicResource Vs.Brush.Panel}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
+      <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Mono}"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+            <DockPanel>
+              <Border DockPanel.Dock="Top" Height="44" Padding="12,0" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1">
+                <DockPanel HorizontalSpacing="12">
+                  <ToggleSwitch DockPanel.Dock="Right" VerticalAlignment="Center" IsChecked="{TemplateBinding OnlyChanges, Mode=TwoWay}" AutomationProperties.Name="Only changes"/>
+                  <TextBlock DockPanel.Dock="Right" Classes="note" Text="Only changes" VerticalAlignment="Center"/>
+                  <TextBlock Name="PART_Count" VerticalAlignment="Center" Foreground="{DynamicResource Vs.Brush.Soft}" TextTrimming="CharacterEllipsis" vs:Trim.Tip="True" AutomationProperties.LiveSetting="Polite"/>
+                </DockPanel>
+              </Border>
+              <Border DockPanel.Dock="Top" Height="32" Padding="12,0" Background="{DynamicResource Vs.Brush.Well}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="0,0,0,1">
+                <Grid ColumnDefinitions="16,*,*,*" ColumnSpacing="8">
+                  <TextBlock Grid.Column="1" Classes="key" vs:Capitals.Text="Name" VerticalAlignment="Center"/>
+                  <TextBlock Grid.Column="2" Classes="key" vs:Capitals.Text="{TemplateBinding BeforeTitle}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                  <TextBlock Grid.Column="3" Classes="key" vs:Capitals.Text="{TemplateBinding AfterTitle}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                </Grid>
+              </Border>
+              <Panel>
+                <TextBlock Name="Same" Classes="note" Text="Both are the same." HorizontalAlignment="Center" Margin="16" IsVisible="False"/>
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                  <ItemsControl Name="PART_Rows">
+                    <ItemsControl.ItemsPanel><ItemsPanelTemplate><VirtualizingStackPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="vs:Compared">
+                        <Border Classes="compared" Classes.added="{Binding IsAdded}" Classes.removed="{Binding IsRemoved}" Classes.changed="{Binding IsChanged}" MinHeight="32" Padding="12,6" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1" AutomationProperties.Name="{Binding Spoken}">
+                          <Grid ColumnDefinitions="16,*,*,*" ColumnSpacing="8">
+                            <TextBlock Classes="sign" Text="{Binding Sign}" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="1" Text="{Binding Name}" Foreground="{DynamicResource Vs.Brush.Soft}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                            <TextBlock Grid.Column="2" Classes="was" Text="{Binding Before}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                            <TextBlock Grid.Column="3" Classes="now" Text="{Binding After}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                          </Grid>
+                        </Border>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </ScrollViewer>
+              </Panel>
+            </DockPanel>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:same /template/ TextBlock#Same"><Setter Property="IsVisible" Value="True"/></Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="Vs.TipPanel.Amount" TargetType="ListBoxItem">
+      <Setter Property="Background" Value="{DynamicResource Vs.Brush.Panel}"/>
+      <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
+      <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Mono}"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="FontWeight" Value="Medium"/>
+      <Setter Property="Height" Value="40"/>
+      <Setter Property="Margin" Value="0,0,-1,0"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="ClipToBounds" Value="False"/>
+      <Setter Property="FocusAdorner"><FocusAdornerTemplate><Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/></FocusAdornerTemplate></Setter>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1">
+            <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover"><Setter Property="Background" Value="{DynamicResource Vs.Brush.Alt}"/></Style>
+      <Style Selector="^:selected"><Setter Property="Background" Value="{DynamicResource Vs.Brush.Ink}"/><Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Bg}"/><Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Ink}"/></Style>
+    </ControlTheme>
+    <ControlTheme x:Key="{x:Type vs:TipPanel}" TargetType="vs:TipPanel">
+      <Setter Property="Background" Value="{DynamicResource Vs.Brush.Panel}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="16"/>
+      <Setter Property="MaxWidth" Value="420"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+            <StackPanel Spacing="16">
+              <TextBlock Classes="h3" Text="{TemplateBinding Title}" IsVisible="{TemplateBinding Title, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+              <ListBox Name="PART_Amounts" Background="Transparent" BorderThickness="0" ClipToBounds="False" ItemContainerTheme="{StaticResource Vs.TipPanel.Amount}" ScrollViewer.VerticalScrollBarVisibility="Disabled" AutomationProperties.Name="Amount">
+                <ListBox.Template><ControlTemplate><ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" ClipToBounds="False" Margin="0,0,1,0"/></ControlTemplate></ListBox.Template>
+                <ListBox.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="1" ClipToBounds="False"/></ItemsPanelTemplate></ListBox.ItemsPanel>
+              </ListBox>
+              <StackPanel Spacing="8" IsVisible="{TemplateBinding AllowOwn}">
+                <TextBox Name="PART_Own" PlaceholderText="Own amount" AutomationProperties.Name="Own amount"/>
+                <TextBlock Name="Wrong" Classes="note danger" Text="{TemplateBinding Limits}" IsVisible="False" AutomationProperties.LiveSetting="Assertive"/>
+              </StackPanel>
+              <TextBox Text="{TemplateBinding Message, Mode=TwoWay}" PlaceholderText="Message, if you like" MaxLength="280" AutomationProperties.Name="Message"/>
+              <Button Name="PART_Send" Classes="primary" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+              <TextBlock Name="Below" Classes="note" Text="{TemplateBinding Note}" TextWrapping="Wrap" IsVisible="False"/>
+            </StackPanel>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:wrong /template/ TextBlock#Wrong"><Setter Property="IsVisible" Value="True"/></Style>
+      <Style Selector="^:note /template/ TextBlock#Below"><Setter Property="IsVisible" Value="True"/></Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type vs:LockedContent}" TargetType="vs:LockedContent">
+      <Setter Property="Background" Value="{DynamicResource Vs.Brush.Panel}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="16"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" ClipToBounds="True">
+            <Panel>
+              <vs:LockedBody Name="Body" IsLocked="{TemplateBinding IsLocked}">
+                <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" Padding="{TemplateBinding Padding}"
+                                  HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"/>
+              </vs:LockedBody>
+              <Border Name="Cover" IsVisible="False" Margin="16" Padding="24" MaxWidth="368" HorizontalAlignment="Center" VerticalAlignment="Center" Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="2">
+                <StackPanel Spacing="8">
+                  <vs:Icon Kind="lock" Width="24" Height="24" HorizontalAlignment="Center" Foreground="{DynamicResource Vs.Brush.Carmine}"/>
+                  <TextBlock Classes="h3" Text="{TemplateBinding Title}" TextAlignment="Center" TextWrapping="Wrap" IsVisible="{TemplateBinding Title, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+                  <TextBlock Classes="body soft" Text="{TemplateBinding Reason}" TextAlignment="Center" TextWrapping="Wrap" IsVisible="{TemplateBinding Reason, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+                  <Button Name="PART_Action" Classes="primary" Content="{TemplateBinding Action}" HorizontalAlignment="Center" Margin="0,8,0,0" IsVisible="{TemplateBinding Action, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+                </StackPanel>
+              </Border>
+            </Panel>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:locked /template/ Border#Cover"><Setter Property="IsVisible" Value="True"/></Style>
+      <Style Selector="^:locked /template/ vs|LockedBody#Body"><Setter Property="Effect" Value="blur(12)"/><Setter Property="Opacity" Value="0.6"/></Style>
+    </ControlTheme>
+
     <!-- ===================== files ===================== -->
     <ControlTheme x:Key="Vs.FileDrop.Well" TargetType="Button">
       <Setter Property="Background" Value="{DynamicResource Vs.Brush.Well}"/>
@@ -1240,6 +1374,15 @@
   <!-- A slider with a brush in its track. -->
   <Style Selector="Slider.vs-ramp /template/ Border#Line"><Setter Property="Height" Value="8"/><Setter Property="Background" Value="{Binding $parent[Slider].(vs:SliderTrack.Brush)}"/></Style>
   <Style Selector="Slider.vs-ramp /template/ RepeatButton#Fill"><Setter Property="Opacity" Value="0"/></Style>
+  <!-- The rows of a comparison. -->
+  <Style Selector="vs|CompareView Border.compared TextBlock.was, vs|CompareView Border.compared TextBlock.now"><Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/></Style>
+  <Style Selector="vs|CompareView Border.changed TextBlock.now"><Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/><Setter Property="FontWeight" Value="Bold"/></Style>
+  <Style Selector="vs|CompareView Border.changed TextBlock.sign"><Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Carmine}"/></Style>
+  <Style Selector="vs|CompareView Border.added"><Setter Property="Background" Value="{DynamicResource Vs.Brush.DiffAdd}"/></Style>
+  <Style Selector="vs|CompareView Border.added TextBlock.sign"><Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ok}"/></Style>
+  <Style Selector="vs|CompareView Border.added TextBlock.now"><Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/></Style>
+  <Style Selector="vs|CompareView Border.removed"><Setter Property="Background" Value="{DynamicResource Vs.Brush.DiffDel}"/></Style>
+  <Style Selector="vs|CompareView Border.removed TextBlock.sign"><Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Danger}"/></Style>
   <Style Selector="vs|KeyCaps Border.cap">
     <Setter Property="Background" Value="{DynamicResource Vs.Brush.Panel}"/>
     <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>

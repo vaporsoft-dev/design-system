@@ -1,0 +1,1 @@
+<Border BorderThickness="1" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" Padding="24"><StackPanel HorizontalAlignment="Center"><TextBlock Text="For supporters" HorizontalAlignment="Center"/><TextBlock Text="Source files come with the Patron tier." Margin="0,8"/><Button Content="See the tiers" HorizontalAlignment="Center"/></StackPanel></Border>

@@ -1,0 +1,75 @@
+<Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1">
+  <StackPanel TextElement.FontFamily="{DynamicResource Vs.Font.Mono}" TextElement.FontSize="12" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Soft}">
+    <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1" Padding="12,0" MinHeight="44">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto"/>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <Border HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="0"/>
+        <CheckBox Style="{StaticResource Vs.swi}" VerticalAlignment="Center" Grid.Column="2" Content="Only changes"/>
+      </Grid>
+    </Border>
+    <Border Background="{DynamicResource Vs.Brush.Panel}">
+      <Grid TextElement.FontSize="14">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="1*"/>
+          <ColumnDefinition Width="9*"/>
+          <ColumnDefinition Width="7*"/>
+          <ColumnDefinition Width="7*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Border Background="{DynamicResource Vs.Brush.Well}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="0,0,0,1" Padding="12,5,8,5" Width="36" Grid.Row="0" Grid.Column="0"/>
+        <Border Background="{DynamicResource Vs.Brush.Well}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="0,0,0,1" Padding="0,5,8,5" Grid.Row="0" Grid.Column="1">
+          <TextBlock Text="NAME" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="20" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+        </Border>
+        <Border Background="{DynamicResource Vs.Brush.Well}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="0,0,0,1" Padding="0,5,8,5" Grid.Row="0" Grid.Column="2">
+          <TextBlock Text="MONDAY" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="20" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+        </Border>
+        <Border Background="{DynamicResource Vs.Brush.Well}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="0,0,0,1" Padding="0,5,8,5" Grid.Row="0" Grid.Column="3">
+          <TextBlock Text="TODAY" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="20" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+        </Border>
+        <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1" Padding="12,6,8,5" Width="36" Grid.Row="1" Grid.Column="0">
+          <TextBlock Text="~" Foreground="{DynamicResource Vs.Brush.Carmine}" LineHeight="20" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+        </Border>
+        <Border Background="{DynamicResource Vs.Brush.Well}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1" Padding="0,6,8,5" Grid.Row="1" Grid.Column="1">
+          <TextBlock Text="DISK" FontSize="10" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="20" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+        </Border>
+        <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1" Padding="0,6,8,5" Grid.Row="1" Grid.Column="2">
+          <TextBlock Text="512 GB" LineHeight="20" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+        </Border>
+        <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1" Padding="0,6,8,5" Grid.Row="1" Grid.Column="3">
+          <TextBlock Text="1 TB" FontWeight="Bold" Foreground="{DynamicResource Vs.Brush.Ink}" LineHeight="20" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+        </Border>
+        <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1" Padding="12,6,8,5" Width="36" Grid.Row="2" Grid.Column="0"/>
+        <Border Background="{DynamicResource Vs.Brush.Well}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1" Padding="0,6,8,5" Grid.Row="2" Grid.Column="1">
+          <TextBlock Text="PROCESSOR" FontSize="10" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="20" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+        </Border>
+        <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1" Padding="0,6,8,5" Grid.Row="2" Grid.Column="2">
+          <TextBlock Text="8 cores" LineHeight="20" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+        </Border>
+        <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1" Padding="0,6,8,5" Grid.Row="2" Grid.Column="3">
+          <TextBlock Text="8 cores" LineHeight="20" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+        </Border>
+        <Border Padding="12,6,8,5" Width="36" Grid.Row="3" Grid.Column="0">
+          <TextBlock Text="~" Foreground="{DynamicResource Vs.Brush.Carmine}" LineHeight="20" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+        </Border>
+        <Border Background="{DynamicResource Vs.Brush.Well}" Padding="0,6,8,5" Grid.Row="3" Grid.Column="1">
+          <TextBlock Text="MEMORY" FontSize="10" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="20" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+        </Border>
+        <Border Padding="0,6,8,5" Grid.Row="3" Grid.Column="2">
+          <TextBlock Text="16 GB" LineHeight="20" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+        </Border>
+        <Border Padding="0,6,8,5" Grid.Row="3" Grid.Column="3">
+          <TextBlock Text="32 GB" FontWeight="Bold" Foreground="{DynamicResource Vs.Brush.Ink}" LineHeight="20" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+        </Border>
+      </Grid>
+    </Border>
+  </StackPanel>
+</Border>

@@ -1447,4 +1447,67 @@
     fill(); new MutationObserver(fill).observe(list, { childList: true });
     if (window.ResizeObserver) new ResizeObserver(function () { pkgShow(el, el.__page); }).observe(el);
   });
+
+  // ---- CompareView --------------------------------------------------------------
+  // .cmpv: the rows go by the second set, and what is gone stands after the row that it followed.
+  function comparePairs(set) { return (Array.isArray(set) ? set : Object.keys(set || {}).map(function (k) { return [k, set[k]]; })).map(function (p) { return [String(p[0]), p[1] == null ? '' : String(p[1])]; }); }
+  function compareSets(before, after) {
+    var old = comparePairs(before), open = new Map(), gone = {}, last = -1, all = [];
+    old.forEach(function (p, i) { if (!open.has(p[0])) open.set(p[0], []); open.get(p[0]).push(i); });
+    var rows = comparePairs(after).map(function (p) { var q = open.get(p[0]), at = q && q.length ? q.shift() : -1; return { name: p[0], before: at < 0 ? null : old[at][1], after: p[1], change: at < 0 ? 'add' : old[at][1] === p[1] ? '' : 'chg', at: at }; });
+    var kept = new Set(rows.map(function (r) { return r.at; }));
+    old.forEach(function (p, i) { if (kept.has(i)) last = i; else (gone[last] = gone[last] || []).push({ name: p[0], before: p[1], after: null, change: 'del' }); });
+    all = gone[-1] || [];
+    rows.forEach(function (r) { all.push(r); if (r.at >= 0 && gone[r.at]) all = all.concat(gone[r.at]); });
+    return all;
+  }
+  function compareCount(el) {
+    var parts = [['chg', 'changed'], ['add', 'added'], ['del', 'removed']].map(function (k) { return [el.querySelectorAll('tbody .' + k[0]).length, k[1]]; }).filter(function (p) { return p[0]; });
+    var s = el.querySelector('[role=status]'); if (s) s.textContent = parts.length ? parts.map(function (p) { return p.join(' '); }).join(', ') : 'No differences';
+  }
+  window.vsCompare = {
+    of: compareSets,
+    show: function (el, before, after) {
+      el.querySelector('tbody').replaceChildren.apply(el.querySelector('tbody'), compareSets(before, after).map(function (r) {
+        var tr = make('tr', r.change); tr.append(make('td', '', { add: '+', del: '\u2212', chg: '~' }[r.change] || ''), make('th', '', r.name), make('td', '', r.before || ''), make('td', '', r.after || '')); if (!r.change) tr.removeAttribute('class'); return tr;
+      }));
+      compareCount(el);
+    }
+  };
+  each('cmpv', compareCount);
+  // After the click has turned the switch.
+  doc.addEventListener('click', function (e) { var el = closest(e.target, '.cmpv-h .ch') && closest(e.target, '.cmpv'); if (el) el.classList.toggle('only', el.querySelector('[role=switch]').getAttribute('aria-checked') === 'true'); });
+  doc.addEventListener('keyup', function (e) { var el = closest(e.target, '.cmpv-h [role=switch]') && closest(e.target, '.cmpv'); if (el) el.classList.toggle('only', e.target.getAttribute('aria-checked') === 'true'); });
+
+  // ---- TipPanel -----------------------------------------------------------------
+  function tipOf(el) {
+    var own = el.elements.own, text = own ? own.value.trim().replace(',', '.') : '', on = el.querySelector('.amt [aria-pressed=true]'), least = +el.getAttribute('data-min') || 1, most = +el.getAttribute('data-max') || 500;
+    var amount = text ? (/^\d*\.?\d{0,2}$/.test(text) ? +text : 0) : on ? +on.value : 0;
+    return { amount: amount > 0 && amount >= least && amount <= most ? amount : 0, wrong: !!text, least: least, most: most };
+  }
+  function tipText(el, n) { return (el.getAttribute('data-format') || '$0').replace('0', function () { return n % 1 ? n.toFixed(2) : String(n); }); }
+  function tipShow(el) {
+    var t = tipOf(el), send = el.querySelector('[type=submit]'), own = el.elements.own, err = el.querySelector('.f-err'), bad = t.wrong && !t.amount;
+    send.disabled = !t.amount || el.getAttribute('aria-busy') === 'true'; send.textContent = t.amount ? 'Tip ' + tipText(el, t.amount) : 'Tip';
+    if (!own) return;
+    own.setAttribute('aria-invalid', bad);
+    if (bad && !err) { err = make('span', 'f-err'); err.setAttribute('role', 'alert'); closest(own, '.fld').append(err); }
+    if (err) { err.hidden = !bad; err.textContent = bad ? 'From ' + tipText(el, t.least) + ' to ' + tipText(el, t.most) + '.' : ''; }
+  }
+  each('tipp', function (el) {
+    var own = el.elements.own;
+    function press(on) { el.querySelectorAll('.amt button').forEach(function (b) { b.setAttribute('aria-pressed', b === on); b.classList.remove('on'); }); }
+    if (own && own.value) press(null);
+    el.addEventListener('input', function (e) { if (e.target === own && own.value.trim()) press(null); tipShow(el); });
+    el.addEventListener('submit', function (e) { e.preventDefault(); var t = tipOf(el), m = el.elements.message; if (t.amount && el.getAttribute('aria-busy') !== 'true') tell(el, 'vs:tip', { amount: t.amount, message: m && m.value.trim() || null }); });
+    new MutationObserver(function () { tipShow(el); }).observe(el, { attributes: true, attributeFilter: ['aria-busy', 'data-min', 'data-max', 'data-format'] });
+    tipShow(el);
+  });
+  // After the click has pressed the amount.
+  doc.addEventListener('click', function (e) { var b = closest(e.target, '.tipp .amt button'), el = closest(b, '.tipp'); if (!el) return; if (el.elements.own) el.elements.own.value = ''; tipShow(el); });
+
+  // ---- LockedContent ------------------------------------------------------------
+  function lockSet(el, on) { el.classList.toggle('is-locked', on); el.querySelector('.lckd-c').inert = on; if (on && el.querySelector('.lckd-c').contains(doc.activeElement)) doc.activeElement.blur(); }
+  each('lckd', function (el) { lockSet(el, el.classList.contains('is-locked')); });
+  window.vsLock = { set: lockSet };
 })();

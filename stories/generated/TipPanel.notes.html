@@ -1,0 +1,7 @@
+<p>A few set amounts, a field for an own one, a message, and one button that names the amount. A wrong amount can't go out.</p>
+<ul><li><strong>Use it for</strong> a tip or a gift.</li><li><strong>Not for</strong> choosing a tier; use TierCard.</li></ul>
+<h3>Behaviour</h3>
+<p>With <code>js/vaporsoft.js</code> a set amount and an own one take each other's place. An own amount can have a point or a comma and two decimals, and must lie between <code>data-min</code> and <code>data-max</code>. While it doesn't, the field says so and the button is off.</p>
+<p>The form sends <code>vs:tip</code> with <code>amount</code> and <code>message</code> in place of a submit. The payment is up to you: set <code>aria-busy="true"</code> on the form while it is on its way. <code>data-format</code> writes the amounts, <code>$0</code> if you leave it out, or <code>0 €</code>.</p>
+<h3>In apps</h3>
+<p><code>&lt;vs:TipPanel Amounts="2 4 8 16" Amount="4" Min="1" Max="500" Sent="…"/&gt;</code>. The event has the <code>Amount</code> and the <code>Message</code>.</p>

@@ -52,6 +52,18 @@ const AS_CONTROL = {
   <vs:PackagePart Title="set.json" Detail="1"/>
   <vs:PackagePart Title="cover.png" Detail="1"/>
 </vs:PackageCard>` },
+  CompareView: { avalonia: `<vs:CompareView BeforeTitle="Monday" AfterTitle="Today">
+  <vs:CompareView.Before>
+    <vs:DetailSet><vs:Detail Title="Processor" Value="8 cores"/><vs:Detail Title="Memory" Value="16 GB"/></vs:DetailSet>
+  </vs:CompareView.Before>
+  <vs:CompareView.After>
+    <vs:DetailSet><vs:Detail Title="Processor" Value="8 cores"/><vs:Detail Title="Memory" Value="32 GB"/></vs:DetailSet>
+  </vs:CompareView.After>
+</vs:CompareView>` },
+  TipPanel: { avalonia: '<vs:TipPanel Amount="4" Note="Paid with Stripe"/>' },
+  LockedContent: { wpf: '<Border BorderThickness="1" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" Padding="24"><StackPanel HorizontalAlignment="Center"><TextBlock Text="For supporters" HorizontalAlignment="Center"/><TextBlock Text="Source files come with the Patron tier." Margin="0,8"/><Button Content="See the tiers" HorizontalAlignment="Center"/></StackPanel></Border>', avalonia: `<vs:LockedContent Title="For supporters" Reason="Source files come with the Patron tier." Action="See the tiers">
+  <TextBlock Classes="body" Text="Preview"/>
+</vs:LockedContent>` },
   Reorder: { avalonia: '<ListBox vs:Reorder.IsEnabled="True"><ListBoxItem>Background</ListBoxItem><ListBoxItem>Body</ListBoxItem><ListBoxItem>Hat</ListBoxItem></ListBox>' },
   RangeSlider: { avalonia: '<vs:RangeSlider Start="20" End="60"/>' },
   SizeField: { avalonia: '<vs:SizeField PixelWidth="64" PixelHeight="48"/>' },

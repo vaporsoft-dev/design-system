@@ -259,7 +259,9 @@
   "Choices, packages and offers",
   [
    "Choice Cards",
-   "Package Card"
+   "Package Card",
+   "Tip Panel",
+   "Locked Content"
   ]
  ],
  "10 Windows and surfaces",
@@ -316,7 +318,8 @@
   "Documents and data",
   [
    "Readme View",
-   "Data Inspector"
+   "Data Inspector",
+   "Compare View"
   ]
  ],
  "12 Layouts and pages",

@@ -271,4 +271,37 @@ window.partsCheck = {};
     while (list.children.length > 2) list.lastChild.remove(); await wait();
     is('few parts have no pages', [seen().length, el.querySelector('.pkc-g').hidden], [2, true]);
   };
+
+  parts.CompareView = async (page, is) => {
+    const el = page.querySelector('.cmpv'), rows = () => [...el.querySelectorAll('tbody tr')].map((r) => (r.className || '=') + ' ' + r.children[1].textContent), seen = () => [...el.querySelectorAll('tbody tr')].filter((r) => getComputedStyle(r).display !== 'none').length, count = () => el.querySelector('[role=status]').textContent;
+    is('it counts what is written', count(), '2 changed');
+    const a = { cpu: 8, ram: 16, gpu: 'none', disk: 512 }, b = [['disk', 1024], ['fan', 2], ['cpu', 8], ['ram', 16]];
+    vsCompare.show(el, a, b); is('in any order', [rows(), count()], [['chg disk', 'add fan', '= cpu', '= ram', 'del gpu'], '1 changed, 1 added, 1 removed']);
+    is('all of them show', seen(), 5);
+    const sw = el.querySelector('[role=switch]'); sw.click(); is('only changes', [el.classList.contains('only'), sw.getAttribute('aria-checked')], [true, 'true']);
+    if (document.styleSheets.length) is('the rest is hidden', seen(), 3);
+    sw.click(); is('and back', seen(), 5);
+    is('gone at the start, and a name twice', vsCompare.of([['x', 1], ['n', 1], ['n', 2]], [['n', 1], ['n', 3], ['n', 4]]).map((r) => r.change + r.name), ['delx', 'n', 'chgn', 'addn']);
+    vsCompare.show(el, a, a); is('no differences', count(), 'No differences');
+  };
+
+  parts.TipPanel = async (page, is) => {
+    const el = page.querySelector('.tipp'), own = el.elements.own, send = el.querySelector('[type=submit]'), on = () => [...el.querySelectorAll('.amt button')].findIndex((b) => b.getAttribute('aria-pressed') === 'true'), sent = [], go = () => el.dispatchEvent(new SubmitEvent('submit', { bubbles: true, cancelable: true }));
+    el.addEventListener('vs:tip', (e) => sent.push([e.detail.amount, e.detail.message]));
+    is('it starts with an amount', [send.textContent, send.disabled, on()], ['Tip $4', false, 1]);
+    for (const wrong of ['0', '600', '1.234', 'x', '-3']) { type(own, wrong); is('wrong: ' + wrong, [send.textContent, send.disabled, on(), own.getAttribute('aria-invalid')], ['Tip', true, -1, 'true']); go(); }
+    is('it says what is right', el.querySelector('.f-err').textContent, 'From $1 to $500.');
+    type(own, '12,50'); el.elements.message.value = ' Thanks! '; is('an own amount', [send.textContent, send.disabled, el.querySelector('.f-err').hidden], ['Tip $12.50', false, true]); go();
+    el.querySelectorAll('.amt button')[2].click(); is('a set one takes its place', [send.textContent, own.value, on()], ['Tip $8', '', 2]);
+    el.setAttribute('aria-busy', 'true'); await new Promise((r) => setTimeout(r)); is('it waits', send.disabled, true); go();
+    is('only right ones went out', sent, [[12.5, 'Thanks!']]);
+  };
+
+  parts.LockedContent = async (page, is) => {
+    const el = page.querySelector('.lckd'), box = el.querySelector('.lckd-c'); box.innerHTML = '<button type="button">Secret</button>';
+    const secret = box.firstChild, takes = () => { secret.focus(); const got = document.activeElement === secret; secret.blur(); return got; }, real = 'inert' in HTMLElement.prototype;
+    if (real) is('locked it takes no focus', [box.inert, takes()], [true, false]);
+    vsLock.set(el, false); is('open it does', [takes(), el.classList.contains('is-locked')], [true, false]);
+    secret.focus(); vsLock.set(el, true); is('locked again the focus is gone', document.activeElement === secret, false);
+  };
 })(window.partsCheck);

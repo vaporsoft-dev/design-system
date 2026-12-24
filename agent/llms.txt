@@ -87,6 +87,7 @@ public partial class MainWindow : AppWindow
 - Many pictures: `<vs:Gallery ItemsSource="…" TileWidth="120" TileHeight="144">` with an `ItemTemplate`, never a WrapPanel in a ScrollViewer.
 - A 3D model: `<vs:ViewFrame Yaw="…" Pitch="…" ViewChanged="…">` around the control that draws it.
 - A few choices that need a sentence: `<vs:ChoiceCards>`. What an export holds: `<vs:PackageCard>`.
+- Before and after: `<vs:CompareView Before="…" After="…"/>`. A tip: `<vs:TipPanel/>`. What comes with a tier: `<vs:LockedContent>`.
 - An order that people change: `vs:Reorder.IsEnabled="True" vs:Reorder.Moved="Move"` on a ListBox, a TreeView or a Table, and `list.Move(e.From, e.To)` in the method.
 - The menu of a table row: `<vs:Table.RowMenu><MenuFlyout>…` with bindings to the item of the row.
 - From and to on one track: `<vs:RangeSlider Start="…" End="…"/>`. A picture size: `<vs:SizeField PixelWidth="…" PixelHeight="…"/>`. Any color: `<vs:ColorPicker Color="…"/>`.
@@ -137,6 +138,9 @@ Which control:
 - `vs:ChoiceCard`: one choice of ChoiceCards. Inside ChoiceCards.
 - `vs:PackageCard`: what a package holds: its name, its size, and a part for each kind of file with its count. Before an export or an upload, so that people see what goes out.
 - `vs:PackagePart`: one kind of file in a PackageCard. Inside a PackageCard.
+- `vs:CompareView`: two sets of values beside each other. It finds what was changed, added and removed, whatever the order. For two states of one thing, such as two snapshots or settings before and after.
+- `vs:TipPanel`: a few set amounts, a field for an own one, a message, and a button that names the amount. A wrong amount cannot go out. For a tip or a gift.
+- `vs:LockedContent`: covers something, and says why and how to open it. What is covered cannot be reached by Tab, the mouse or a screen reader. For what comes with a tier or an account.
 - `vs:RangeSlider`: two values on one track: from and to. For a range where the feel matters more than the numbers, such as the brightness that a mark may have.
 - `vs:SizeField`: a width and a height in whole numbers, with a link that keeps their ratio. For the size of a picture or a canvas.
 - `vs:ColorPicker`: any color: a square, a strip for the hue, a hex field and saved colors. For a free color, in a panel or in the Flyout of a button.
@@ -234,7 +238,7 @@ npm install @vaporsoft-dev/design-system
 
 - A page of an app is `app-page`; `app` puts a sidebar and a status bar around it. See AppPage and SettingsRow in the index, and `agent/recipes/web`.
 - Copy the `html` of a component from the index and change the text. Do not invent classes: the ones that exist are in `classes`, and `variants` shows how they combine.
-- Each component lists its stylesheets in `css`: load `core.min.css` first, then those. Or write the page and let the check print the lines: `npx vaporsoft-check page.html --css`. `css/vaporsoft.min.css` holds everything (367 KB, 66 KB compressed) if you do not want to choose.
+- Each component lists its stylesheets in `css`: load `core.min.css` first, then those. Or write the page and let the check print the lines: `npx vaporsoft-check page.html --css`. `css/vaporsoft.min.css` holds everything (369 KB, 66 KB compressed) if you do not want to choose.
 - `data-theme` is `light` or `dark`, on `<html>` or on any wrapper.
 - Colours, when you draw something yourself: `var(--ink)`. The names are the same as for XAML, in lower case with dashes: `--line-strong`.
 - The script makes controls respond. It needs no setup, also for content added later. A `drop` gives its files with the event `vs:files`, and `vsFiles.open` asks for files your app lists; see the README of FileDrop and FilePicker. `vsDialog.open(dialog)` shows a `dlg` over the page and gives the `value` of the button that was pressed.
@@ -343,6 +347,8 @@ Which component:
 - DownloadRow: the files of a release, one per system.
 - ChoiceCards: a few choices that need a sentence, such as presets.
 - PackageCard: showing what goes out before an export or an upload.
+- TipPanel: a tip or a gift.
+- LockedContent: what comes with a tier or an account.
 
 **Windows and surfaces**
 - AppWindow: showing an app on a web page, in the window of its system.
@@ -375,6 +381,7 @@ Which component:
 - Terminal: the output of a program as it runs.
 - ReadmeView: long text from Markdown.
 - DataInspector: JSON that people look into.
+- CompareView: two states of one thing, such as two snapshots, or settings before and after.
 
 **Layouts and pages**
 - SectionHead: the start of each section of a site or landing page.
