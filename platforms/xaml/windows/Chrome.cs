@@ -78,7 +78,14 @@ static class Chrome
     }
 
 #if WINUI
-    static Geometry Parse(string data) => (Geometry)XamlBindingHelper.ConvertValue(typeof(Geometry), data);
+    // WinUI reads path data only in XAML, and a geometry belongs to one shape at a time.
+    static Geometry Parse(string data)
+    {
+        var path = (Path)XamlReader.Load($"<Path xmlns=\"http://schemas.microsoft.com/winfx/2006/xaml/presentation\" Data=\"{data}\"/>");
+        var drawn = path.Data;
+        path.Data = null;
+        return drawn;
+    }
 #else
     static Geometry Parse(string data) => Geometry.Parse(data);
 #endif
