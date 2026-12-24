@@ -321,7 +321,6 @@
    "file": "filter-bar.min.css",
    "needs": [
     "TextField",
-    "Select",
     "TagInput",
     "Notice"
    ]
@@ -598,6 +597,19 @@
    "needs": [
     "MotionSets",
     "Button"
+   ]
+  },
+  "FilePicker": {
+   "file": "file-picker.min.css",
+   "needs": [
+    "MotionSets",
+    "FileIconsCode",
+    "Button",
+    "TextField",
+    "Select",
+    "Breadcrumb",
+    "Sidebar",
+    "Notice"
    ]
   },
   "Drawer": {

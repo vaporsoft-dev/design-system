@@ -4463,3 +4463,85 @@ body>.app-mid{min-height:100dvh;box-sizing:border-box}
   .app>.app-page{grid-area:3/1;padding:16px 16px 24px}
   .app>.sbar{grid-row:4}
 }
+
+/* ===== 90-files.css ===== */
+/* ================================================================
+   Files (24 Dec 2026): the parts FileDrop and FilePicker add.
+   js/vaporsoft.js fills them; the markup is in the snippets.
+   ================================================================ */
+
+/* ---------- FileDrop: the well answers, and lists what it took ---------- */
+label.drop{cursor:pointer}
+.drop:hover:not(.ov,[aria-disabled=true]){border-color:var(--soft)}
+.drop:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:2px}
+.drop:has(input:focus-visible) .lnk{text-decoration-thickness:2px}
+.drop[aria-disabled=true]{opacity:.45;cursor:default}
+/* the line the script shows while files are over the well */
+.drop .drop-o{display:none}
+.drop.ov .drop-o{display:block}
+.drop.ov .drop-o~span:not(.cap){display:none}
+.upl{display:grid;gap:8px;width:100%;margin-top:8px}
+.upl:empty{display:none}
+.upr b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.upr .ft2+span{min-width:0}
+
+/* ---------- FilePicker: a dialog with places, a list and a foot ---------- */
+.fpk{box-sizing:border-box;width:100%;max-width:760px;height:480px;max-height:calc(100dvh - 32px);margin:0;padding:0;overflow:visible;position:relative;display:grid;grid-template:auto auto minmax(0,1fr) auto/176px minmax(0,1fr);
+  background:var(--panel);color:var(--ink);border:1px solid var(--line-strong);border-radius:var(--radius-md);box-shadow:var(--shadow-lift);font:400 13px/1.4 var(--font-body);container-type:inline-size}
+.fpk:not([open]){display:none}
+.fpk:modal{position:fixed;inset:0;margin:auto;width:calc(100% - 32px)}
+.fpk::backdrop{background:color-mix(in srgb,var(--overlay) 48%,transparent)}
+.fpk-h,.fpk-b,.fpk-f{grid-column:1/-1;display:flex;align-items:center;gap:8px;min-width:0}
+.fpk-h{padding:12px 12px 12px 16px}
+.fpk-h h3{flex:1;font-size:16px}
+.fpk-b{padding:8px 12px;border:solid var(--line);border-width:1px 0}
+.fpk-b .bc{flex:1;flex-wrap:nowrap;overflow:hidden;padding:4px}
+.fpk-b .bc>*{flex:none;white-space:nowrap}
+.fpk-b .bc>:last-child{flex:0 1 auto;min-width:24px;overflow:hidden;text-overflow:ellipsis}
+.fpk-b .bc button{border:0;background:none;padding:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--soft);cursor:pointer}
+.fpk-b .bc button:hover{color:var(--carmine)}
+.fpk-b .iw{width:180px;flex:none}
+.fpk .ib2:disabled{opacity:.35;pointer-events:none}
+.fpk-s{width:auto;border:0;border-right:1px solid var(--line);overflow-y:auto}
+.fpk-s .sb-i{width:100%;border:0;background:none;font:inherit;font-size:13px;text-align:left}
+.fpk-s .sb-i.on{background:color-mix(in srgb,var(--ink) 5%,transparent);font-weight:500}
+.fpk-l{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr);min-width:0;min-height:0}
+.fpk-c,.fpk-r{display:grid;grid-template-columns:minmax(0,1fr) 128px 80px;align-items:center;gap:12px;padding:0 16px}
+.fpk-c{height:32px;background:var(--well);border-bottom:1px solid var(--line-strong)}
+.fpk-c button{display:inline-flex;align-items:center;gap:4px;justify-self:start;border:0;background:none;padding:4px 0;font:500 10px/1.2 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);cursor:pointer}
+.fpk-c button:hover,.fpk-c [aria-pressed=true]{color:var(--ink)}
+.fpk-c .i{width:11px;height:11px;color:var(--carmine);visibility:hidden}
+.fpk-c [aria-pressed=true] .i{visibility:visible}
+.fpk-c .down .i{transform:rotate(180deg)}
+.fpk-c button:last-child,.fpk-r>:last-child{justify-self:end}
+.fpk-o{overflow-y:auto;outline:none}
+.fpk-r{height:36px;border-bottom:1px solid var(--line);cursor:default;user-select:none}
+.fpk-r:hover{background:var(--alt)}
+.fpk-r[aria-selected=true]{background:color-mix(in srgb,var(--ink) 5%,transparent);box-shadow:inset 2px 0 var(--carmine)}
+.fpk-r:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.fpk-r[aria-disabled=true]{opacity:.45}
+.fpk-r>span:first-child{display:flex;align-items:center;gap:12px;min-width:0}
+.fpk-r b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fpk-r small{font:12px var(--font-mono);color:var(--soft);white-space:nowrap}
+.fpk-r .i{color:var(--soft)}
+/* what an empty, loading or unreadable folder says */
+.fpk-m{position:absolute;inset:32px 0 0;display:grid;place-content:center;justify-items:center;gap:8px;padding:16px;text-align:center;color:var(--soft);pointer-events:none}
+.fpk-m b{font:500 14px var(--font-heading);color:var(--ink)}
+.fpk-m .btn{pointer-events:auto;margin-top:8px}
+.fpk-m:empty{display:none}
+.fpk-f{flex-wrap:wrap;padding:12px;border-top:1px solid var(--line);background:var(--well);border-radius:0 0 var(--radius-md) var(--radius-md)}
+.fpk-f>.iw{flex:1 1 200px;width:auto;background:var(--panel)}
+.fpk-t{position:relative;flex:0 1 180px;min-width:0}
+.fpk-t .sel[aria-haspopup]{background:var(--panel)}
+.fpk-t .sel>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fpk-t .sel[aria-haspopup]+.lb{top:auto;bottom:100%;margin:0 0 4px;left:auto;right:0;width:max-content;min-width:100%}
+.fpk-n{flex:1 0 100%;order:-1;color:var(--danger);font-size:12px}
+.fpk-n:empty{display:none}
+/* on a phone the places go and a row keeps its name and size */
+@container (max-width:600px){
+  .fpk-s{display:none}
+  .fpk-l{grid-column:1/-1}
+  .fpk-c,.fpk-r{grid-template-columns:minmax(0,1fr) 72px}
+  .fpk-c button:nth-child(2),.fpk-r>:nth-child(2){display:none}
+  .fpk-b .iw{width:120px}
+}

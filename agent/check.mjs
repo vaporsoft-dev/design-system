@@ -42,7 +42,10 @@ const selectors = Object.values(css.parts).filter((p) => p.file).map(({ file }) 
 /** The files a page with these classes needs besides core.min.css, in the order to load them. */
 export const partsFor = (used) => selectors.filter(([, all]) => all.some((classes) => classes.every((c) => used.has(c)))).map(([file]) => file);
 
-export const usedClasses = (html) => new Set([...html.matchAll(/\sclass="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/).filter(Boolean)));
+// What js/vaporsoft.js adds to a component while it runs.
+const BY_SCRIPT = { drop: ['upl', 'upr', 'ft2', 'fi9', 'pg', 'ib2', 'btn', 'sm'], fpk: ['loom-ld'] };
+
+export const usedClasses = (html) => new Set([...html.matchAll(/\sclass="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/).filter(Boolean)).flatMap((c) => [c, ...(BY_SCRIPT[c] || [])]));
 
 /** [[line, message]] for the text of one file. */
 export function check(file, text) {

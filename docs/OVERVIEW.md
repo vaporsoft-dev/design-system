@@ -101,7 +101,7 @@ Icon and mark colours: light tiles are `brand-paper` #f2ede6 with `brand-ink` #0
 - **07 Data** (数, `Data`): Tables and lists: Table, List, DetailList, TreeView, ViewTypes; Charts and figures: Chart, ChartKit, StatBlock, LanguageBar, SpecChip, FlowDiagram; Status and progress: StatusIndicator, Progress, Loader, LoaderKit, Skeleton, EmptyState; Activity and people: ActivityList, Timeline, Avatar, Tooltip, CompareSlider
 - **08 Badges and tags** (標, `Badges`): Badges and tags: Badge, Tag, LanguageChip, PlatformBadge, RepoBadge
 - **09 Cards** (札, `Cards`): Content cards: FeatureCard, MediaCard, AssetCard, ProfileCard, Callout, HoverCard; Product and release: ProductCard, ProductLoom, ReleaseCard, TierCard, DownloadRow
-- **10 Windows and surfaces** (窓, `Surfaces`): Windows and panes: AppWindow, Panel, SplitPane, Sidebar, Inspector, Scrollbar; Bars: Toolbar, StatusBar; Overlays: Dialog, Drawer, Popover, Menu, CommandPalette, ShortcutSheet; Messages: Banner, Notice, Toast, NotificationCentre, UpdatePrompt
+- **10 Windows and surfaces** (窓, `Surfaces`): Windows and panes: AppWindow, Panel, SplitPane, Sidebar, Inspector, Scrollbar; Bars: Toolbar, StatusBar; Overlays: Dialog, FilePicker, Drawer, Popover, Menu, CommandPalette, ShortcutSheet; Messages: Banner, Notice, Toast, NotificationCentre, UpdatePrompt
 - **11 Code** (符, `Code`): Code blocks: CodeWindow, InlineCode, DiffView; Shell: Command, Terminal; Documents and data: ReadmeView, DataInspector
 - **12 Layouts and pages** (構, `Layouts`): Page structure: SectionHead, SnapSection; Templates: AppShell, DocsPage, SettingsScreen, ErrorScreen, FirstRun; Product examples: ProductIndex, ReleasePage, KataConsole, NftyExport, SenCreator, SignInFlow
 

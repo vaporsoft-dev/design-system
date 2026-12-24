@@ -8,10 +8,10 @@ import { viewer } from '../viewer.js';
 export default {
   title: "10 Windows and surfaces/Overlays/Drawer",
   tags: ['!autodocs'],
-  parameters: { layout: 'fullscreen', vaporsoft: {"name":"Drawer","viewer":true,"section":"WS","kanji":"窓","id":"VS-WS-02","subsection":"10.3"} },
+  parameters: { layout: 'fullscreen', vaporsoft: {"name":"Drawer","viewer":true,"section":"WS","kanji":"窓","id":"VS-WS-03","subsection":"10.3"} },
 };
 
 export const Preview = {
   name: "Drawer",
-  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Drawer","subtitle":"A side sheet with a header and actions","id":"VS-WS-02"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Drawer","subtitle":"A side sheet with a header and actions","id":"VS-WS-03"} }, context),
 };

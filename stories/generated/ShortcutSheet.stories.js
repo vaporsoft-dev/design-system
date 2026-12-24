@@ -8,10 +8,10 @@ import { viewer } from '../viewer.js';
 export default {
   title: "10 Windows and surfaces/Overlays/Shortcut Sheet",
   tags: ['!autodocs'],
-  parameters: { layout: 'fullscreen', vaporsoft: {"name":"ShortcutSheet","viewer":true,"section":"WS","kanji":"窓","id":"VS-WS-06","subsection":"10.3"} },
+  parameters: { layout: 'fullscreen', vaporsoft: {"name":"ShortcutSheet","viewer":true,"section":"WS","kanji":"窓","id":"VS-WS-07","subsection":"10.3"} },
 };
 
 export const Preview = {
   name: "Shortcut Sheet",
-  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Shortcut Sheet","subtitle":"Every keyboard shortcut, grouped","id":"VS-WS-06"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Shortcut Sheet","subtitle":"Every keyboard shortcut, grouped","id":"VS-WS-07"} }, context),
 };

@@ -4,7 +4,7 @@
  * accordions, steppers, removable chips, dismissable messages, copy
  * buttons, sliders, the compare slider, scroll rails, the date picker,
  * the pager, window chrome, the theme switch, selects, code inputs and
- * tag inputs. Event delegation on the document, so it
+ * tag inputs, file drops and the file picker. Event delegation on the document, so it
  * works for markup added later. No dependencies. Load once:
  *   <script src="js/vaporsoft.js" defer></script>
  */
@@ -84,6 +84,7 @@
     lb.querySelectorAll('[role=option]').forEach(function (x) { var on = x === o; x.setAttribute('aria-selected', on); x.classList.toggle('on', on); x.classList.toggle('hi', on); });
     var v = b.querySelector('span'); if (v) v.textContent = o.textContent.trim();
     selOpen(b, false); b.focus();
+    b.dispatchEvent(new Event('change', { bubbles: true }));
   }
 
   // ---- Code input -------------------------------------------------------------
@@ -553,4 +554,344 @@
     var p = vwXY(bar), step = e.shiftKey ? 32 : 8;
     vwMove(bar, p[0] + d[0] * step, p[1] + d[1] * step);
   });
+
+  // ---- Files (components/FileDrop, components/FilePicker) ------------------
+  // The families of the file icons, by extension; anything else is plain.
+  var FAMILY = {
+    code: 'asm bat c cpp cs css dart docker ex fs go graphql h hs html java js jsx kt lua make nix php ps1 py r rb rs scala sh sql svelte swift tf ts vb vue wasm zig htm',
+    bin: 'apk appimg bin deb dll dmg exe flatpak iso msi msix pkg rpm snap sys appimage dylib so',
+    data: 'cfg csv db env ini ipynb json jsonl lock parquet proto reg toml tsv xml yaml yml',
+    doc: 'docx eml epub ics license log md odt pdf pptx rtf srt tex txt vcf xlsx doc xls ppt',
+    img: 'ai blend exr fig gif heic ico jpg png psd raw svg tiff webp jpeg tif',
+    med: 'flac glb mid mov mp3 mp4 obj stl ttf wav woff m4a ogg avi mkv webm otf woff2',
+    arc: '7z crate gem gz jar nupkg rar tgz vsix whl zip tar xz bz2',
+    sys: 'bak cache dmp lnk pdb tmp',
+    sec: 'crt gpg kdbx key pem pfx sig'
+  };
+  var UNITS = ['B', 'KB', 'MB', 'GB', 'TB'];
+  function icon(d) { return '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="' + d + '"/></svg>'; }
+  function make(tag, cls, text) { var n = doc.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function extOf(name) { var m = /[^.]\.([^.]+)$/.exec(name); return m ? m[1].toLowerCase() : ''; }
+  function fileSize(bytes) {
+    if (bytes == null || isNaN(bytes)) return '';
+    var u = 0; while (bytes >= 1024 && u < 4) { bytes /= 1024; u++; }
+    return (u && bytes < 10 ? Math.round(bytes * 10) / 10 : Math.round(bytes)) + ' ' + UNITS[u];
+  }
+  // A page in the colour of its family: with the extension at 48, a band at 16.
+  function fileIcon(name, small) {
+    var ext = extOf(name), fam = Object.keys(FAMILY).filter(function (f) { return FAMILY[f].split(' ').indexOf(ext) >= 0; })[0], ink = fam ? 'var(--fx-' + fam + ')' : 'var(--mute)';
+    if (small) return '<svg class="fi9" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h7l3 3v10h-10z" fill="var(--fx-pg)" stroke="var(--fx-ln)"/><path d="M10.5 1.5l3 3h-3z" fill="' + ink + '"/><rect x="5" y="9" width="6" height="3" fill="' + ink + '"/></svg>';
+    var span = make('span', 'ft2');
+    span.innerHTML = '<svg class="fi9" width="48" height="48" viewBox="0 0 64 64" aria-hidden="true"><path d="M12.5 4.5h28l12 12v44h-40z" fill="var(--fx-pg)" stroke="var(--fx-ln)"/><path d="M40.5 4.5l12 12h-12z" fill="' + ink + '"/><text x="32.5" y="44" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="600" font-size="12" fill="' + ink + '"></text></svg>';
+    span.querySelector('text').textContent = ext.slice(0, 5).toUpperCase();
+    return span;
+  }
+  // "Images: .png .jpg; Documents: .pdf" as [{ name, exts }]. A list without a name is named after its types.
+  function fileTypes(accept) {
+    return (accept || '').split(';').map(function (part) {
+      var at = part.indexOf(':'), exts = part.slice(at + 1).toLowerCase().split(/[\s,]+/).filter(Boolean).map(function (x) { return x.replace(/^\*?\.?/, ''); });
+      return { name: at > 0 ? part.slice(0, at).trim() : exts.join(', ').toUpperCase(), exts: exts };
+    }).filter(function (t) { return t.exts.length; });
+  }
+
+  // ---- FileDrop ---------------------------------------------------------------
+  // A .drop around an <input type="file"> takes files that are dropped on it or
+  // picked. The input's accept and multiple decide what it takes, data-max is the
+  // largest file in MB. Each file gets a row below, and the files are in the
+  // input, so a plain form sends them. To send them at once, listen on the .drop:
+  //   drop.addEventListener('vs:files', function (e) {
+  //     e.preventDefault();                       // the page takes them from here
+  //     e.detail.files.forEach(function (f) {     // f.file, f.signal (aborted by Cancel)
+  //       upload(f.file, f.signal, f.progress)    // f.progress(0 to 1)
+  //         .then(function () { f.done(); }, function (err) { f.fail(err.message); }); // Retry sends it again
+  //     });
+  //   });
+  function dropInput(d) { return d.querySelector('input[type=file]'); }
+  function dropClosed(d) { var inp = dropInput(d); return disabled(d) || !inp || inp.disabled; }
+  function dropAllows(inp, file) {
+    var accept = inp.accept.toLowerCase().split(',').map(function (a) { return a.trim(); }).filter(Boolean), type = file.type.toLowerCase();
+    return !accept.length || accept.some(function (a) { return a.charAt(0) === '.' ? file.name.toLowerCase().slice(-a.length) === a : a.slice(-2) === '/*' ? type.indexOf(a.slice(0, -1)) === 0 : type === a; });
+  }
+  // The input holds the files of all rows that did not fail.
+  function dropSync(d) {
+    var bag = new DataTransfer();
+    d.__files.forEach(function (f) { if (!f.failed) bag.items.add(f.file); });
+    dropInput(d).files = bag.files;
+  }
+  function dropRow(d, file) {
+    var row = make('div', 'upr'), text = make('span'), note = make('small'), bar = make('div', 'pg'), fill = make('i'), end = make('button', 'ib2'), ctrl = new AbortController();
+    var item = { file: file, row: row, signal: ctrl.signal, failed: false, progress: progress, done: done, fail: fail, send: send, remove: remove };
+    row.setAttribute('role', 'listitem');
+    text.append(make('b', '', file.name), note); text.firstChild.title = file.name; bar.append(fill);
+    note.setAttribute('aria-live', 'polite');
+    end.type = 'button'; row.append(fileIcon(file.name), text, end); row.__item = item;
+    function state(cls, label, html, act) { row.classList.remove('ok', 'e'); if (cls) row.classList.add(cls); end.className = act === 'retry' ? 'btn sm' : 'ib2'; end.innerHTML = html; end.setAttribute('aria-label', label + ' ' + file.name); end.setAttribute('data-act', act); }
+    function progress(share) {
+      share = Math.max(0, Math.min(1, share));
+      if (!bar.parentNode) { text.append(bar); state('', 'Cancel', X, 'remove'); note.removeAttribute('aria-live'); }
+      note.textContent = fileSize(file.size * share) + ' of ' + fileSize(file.size); fill.style.width = share * 100 + '%';
+    }
+    function rest(cls, line) { bar.remove(); note.setAttribute('aria-live', 'polite'); note.textContent = line; state(cls, 'Remove', X, 'remove'); }
+    function done(line) { rest('ok', line || 'Done \u00b7 ' + fileSize(file.size)); }
+    function fail(reason, final) { item.failed = true; rest('e', reason || 'It did not arrive'); if (!final) state('e', 'Retry', 'Retry', 'retry'); if (d.__files.indexOf(item) >= 0) dropSync(d); }
+    function send() {
+      item.failed = false; if (ctrl.signal.aborted) return;
+      rest('', fileSize(file.size)); dropSync(d); dropSend(d, [item]);
+    }
+    function remove() { ctrl.abort(); d.__files.splice(d.__files.indexOf(item), 1); dropSync(d); row.remove(); (d.nextElementSibling.querySelector('button') || dropInput(d)).focus(); }
+    rest('', fileSize(file.size));
+    return item;
+  }
+  function dropSend(d, items) { d.dispatchEvent(new CustomEvent('vs:files', { bubbles: true, cancelable: true, detail: { files: items } })); }
+  function dropTake(d, files) {
+    var inp = dropInput(d), max = parseFloat(d.getAttribute('data-max')), list = d.nextElementSibling;
+    files = Array.prototype.slice.call(files, 0, inp.multiple ? undefined : 1);
+    if (!files.length) return;
+    if (!list || !list.classList.contains('upl')) { list = make('div', 'upl'); list.setAttribute('role', 'list'); list.setAttribute('aria-label', 'Files'); d.after(list); }
+    d.__files = d.__files || [];
+    if (!inp.multiple) { d.__files.splice(0).forEach(function (f) { f.row.remove(); }); }
+    var items = files.map(function (file) {
+      var item = dropRow(d, file); d.__files.push(item); list.append(item.row);
+      if (!dropAllows(inp, file)) item.fail('That file type is not allowed', true);
+      else if (max && file.size > max * 1048576) item.fail('Larger than ' + max + ' MB', true);
+      return item;
+    }).filter(function (f) { return !f.failed; });
+    dropSync(d);
+    if (items.length) dropSend(d, items);
+  }
+  function dropOver(d, e) {
+    var on = !!e, line = d.querySelector('.drop-o'), n = on && e.dataTransfer.items ? e.dataTransfer.items.length : 0;
+    if (on && !line) { line = make('span', 'drop-o'); d.insertBefore(line, d.querySelector('span')); }
+    if (on) line.textContent = n > 1 && dropInput(d).multiple ? 'Release to add ' + n + ' files' : 'Release to add the file';
+    d.classList.toggle('ov', on);
+  }
+  function hasFiles(e) { return !!e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types, 'Files') >= 0; }
+  // A file that misses the well would replace the page, so the page refuses it.
+  ['dragenter', 'dragover'].forEach(function (type) {
+    doc.addEventListener(type, function (e) {
+      if (e.defaultPrevented || !hasFiles(e) || !doc.querySelector('.drop input[type=file]')) return;
+      var d = closest(e.target, '.drop'), open = d && !dropClosed(d);
+      e.preventDefault(); e.dataTransfer.dropEffect = open ? 'copy' : 'none';
+      if (open && type === 'dragenter') dropOver(d, e);
+    });
+  });
+  doc.addEventListener('dragleave', function (e) { var d = closest(e.target, '.drop.ov'); if (d && !d.contains(e.relatedTarget)) dropOver(d); });
+  doc.addEventListener('drop', function (e) {
+    if (e.defaultPrevented || !hasFiles(e) || !doc.querySelector('.drop input[type=file]')) return;
+    e.preventDefault();
+    var d = closest(e.target, '.drop'); if (!d || dropClosed(d)) return;
+    dropOver(d); dropTake(d, e.dataTransfer.files);
+  });
+  doc.addEventListener('change', function (e) {
+    var d = e.target.type === 'file' && closest(e.target, '.drop'); if (d) dropTake(d, e.target.files);
+  });
+  doc.addEventListener('reset', function (e) {
+    e.target.querySelectorAll('.drop').forEach(function (d) { (d.__files || []).splice(0).forEach(function (f) { f.row.remove(); }); });
+  });
+  doc.addEventListener('click', function (e) {
+    var b = closest(e.target, '.upr button[data-act]'), row = b && b.parentElement, d = closest(e.target, '.drop');
+    if (row && row.__item) { row.__item[b.getAttribute('data-act') === 'retry' ? 'send' : 'remove'](); return; }
+    // The whole well opens the browser's file dialog, not only the word in it.
+    if (d && !dropClosed(d) && !closest(e.target, 'label,input,a,button')) dropInput(d).click();
+  });
+
+  // ---- FilePicker ---------------------------------------------------------------
+  // A dialog over files the page knows: a library, a project, a server, or the
+  // disk in a desktop app. The page says what is in a folder, the picker does the rest:
+  //   vsFiles.open(dialog, {
+  //     read: function (path, signal) { return fetch('/files?in=' + encodeURIComponent(path), { signal: signal }).then(function (r) { return r.json(); }); },
+  //     path: '/Pictures', multiple: true, accept: 'Images: .png .svg; Documents: .pdf',
+  //   }).then(function (files) { … });              // [] when the person cancels
+  // read gives [{ name, folder, size, modified }], or a promise of it. mode is
+  // 'open', 'folder' or 'save'; name is the name to save as; root is what the top
+  // folder is called; places is [{ name, path }] for the side.
+  var DIR = icon('M2.5 5H8.83L10.94 7H21.5V19H2.5Z');
+  var MODES = { open: ['Open', 'Open file'], folder: ['Choose', 'Choose a folder'], save: ['Save', 'Save as'] };
+  function rowsOf(dlg) { return Array.prototype.slice.call(dlg.querySelectorAll('.fpk-r')); }
+  function picked(dlg) { return rowsOf(dlg).filter(function (r) { return r.getAttribute('aria-selected') === 'true'; }); }
+  function join(path, name) { return path.replace(/\/$/, '') + '/' + name; }
+  function pickMany(dlg) { return dlg.querySelector('.fpk-o').getAttribute('aria-multiselectable') === 'true'; }
+  function pickIs(row, on) { row.setAttribute('aria-selected', on ? 'true' : 'false'); }
+  function pickName(row) { return row.querySelector('b').textContent; }
+  // Selects rows as a file manager does: plain, with Ctrl one more, with Shift up to here.
+  function pickRow(dlg, row, e) {
+    var rows = rowsOf(dlg), many = pickMany(dlg), from = rows.indexOf(dlg.__from);
+    if (row.getAttribute('aria-disabled') === 'true') return;
+    if (many && e.shiftKey && from >= 0) { var a = Math.min(from, rows.indexOf(row)), b = Math.max(from, rows.indexOf(row)); rows.forEach(function (r, i) { pickIs(r, i >= a && i <= b && r.getAttribute('aria-disabled') !== 'true'); }); }
+    else if (many && (e.ctrlKey || e.metaKey)) { pickIs(row, row.getAttribute('aria-selected') !== 'true'); dlg.__from = row; }
+    else { rows.forEach(function (r) { pickIs(r, r === row); }); dlg.__from = row; }
+    rows.forEach(function (r) { r.tabIndex = r === row ? 0 : -1; });
+    row.focus();
+    var P = dlg.__pick, files = picked(dlg).filter(function (r) { return P && P.mode === 'folder' ? r.hasAttribute('data-folder') : !r.hasAttribute('data-folder'); }), inp = pickField(dlg);
+    if (files.length) inp.value = files.length > 1 ? files.map(function (r) { return '"' + pickName(r) + '"'; }).join(' ') : pickName(files[0]);
+    else if (!P || P.mode !== 'save') inp.value = '';
+    pickReady(dlg);
+  }
+  function pickField(dlg) { return dlg.querySelector('.fpk-f>.iw input'); }
+  function pickReady(dlg, note) {
+    var P = dlg.__pick, ok = dlg.querySelector('.fpk-f .btn.p');
+    dlg.querySelector('.fpk-n').textContent = note || '';
+    if (P) P.replace = false;
+    ok.textContent = P ? MODES[P.mode][0] : ok.textContent;
+    ok.disabled = !pickField(dlg).value.trim() && !picked(dlg).length && !(P && P.mode === 'folder');
+  }
+  function pickSay(dlg, title, text, retry) {
+    var m = dlg.querySelector('.fpk-m'); m.textContent = '';
+    if (!title) return;
+    if (retry === 'loom') { var l = make('span', 'loom-ld'); l.innerHTML = '<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>'; m.append(l); }
+    m.append(make('b', '', title)); if (text) m.append(make('span', '', text));
+    if (typeof retry === 'function') { var b = make('button', 'btn sm', 'Try again'); b.type = 'button'; b.addEventListener('click', retry); m.append(b); }
+  }
+  function pickShow(P) {
+    var dlg = P.dlg, body = dlg.querySelector('.fpk-o'), q = P.query.toLowerCase(), type = P.types[P.type], sign = P.down ? -1 : 1, by = P.sort;
+    var list = P.entries.filter(function (f) {
+      return (P.mode !== 'folder' || f.folder) && (!q || f.name.toLowerCase().indexOf(q) >= 0) && (f.folder || !type || !type.exts.length || type.exts.indexOf(extOf(f.name)) >= 0);
+    }).sort(function (a, b) {
+      var d = by === 'size' ? (a.size || 0) - (b.size || 0) : by === 'modified' ? new Date(a.modified || 0) - new Date(b.modified || 0) : 0;
+      return !!b.folder - !!a.folder || sign * (d || a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
+    });
+    body.textContent = ''; dlg.__from = null;
+    body.append.apply(body, list.map(function (f, i) {
+      var row = make('div', 'fpk-r'), name = make('span');
+      row.setAttribute('role', 'option'); row.setAttribute('aria-selected', 'false'); row.tabIndex = i ? -1 : 0; row.__entry = f;
+      if (f.folder) row.setAttribute('data-folder', '');
+      name.innerHTML = f.folder ? DIR : fileIcon(f.name, true); name.append(make('b', '', f.name)); name.lastChild.title = f.name;
+      row.append(name, make('small', '', f.modified ? new Date(f.modified).toLocaleDateString(undefined, { dateStyle: 'medium' }) : ''), make('small', '', f.folder ? '' : fileSize(f.size)));
+      return row;
+    }));
+    body.scrollTop = 0;
+    dlg.querySelectorAll('.fpk-c [data-sort]').forEach(function (b) { var on = b.getAttribute('data-sort') === by; b.setAttribute('aria-pressed', on); b.classList.toggle('down', on && P.down); });
+    if (list.length) pickSay(dlg);
+    else if (q) pickSay(dlg, 'Nothing found', 'No name here has \u201c' + P.query + '\u201d in it.');
+    else if (P.entries.length) pickSay(dlg, P.mode === 'folder' ? 'No folders here' : 'No ' + type.name + ' here', P.mode === 'folder' ? 'Choose takes the folder you are in.' : 'Pick another type to see the other files.');
+    else pickSay(dlg, 'This folder is empty');
+    pickReady(dlg);
+  }
+  function pickGo(P, path, back) {
+    var dlg = P.dlg, bc = dlg.querySelector('.bc'), at = '', parts = path.split('/').filter(Boolean);
+    if (!back && P.path != null && P.path !== path) P.back.push(P.path);
+    P.path = path; P.query = ''; dlg.querySelector('.fpk-b input').value = ''; P.entries = [];
+    if (P.mode !== 'save') pickField(dlg).value = '';
+    bc.textContent = '';
+    // The way here, the last three folders of it when it is long.
+    [P.root].concat(parts).forEach(function (name, i, all) {
+      if (i) at += '/' + name;
+      if (i && i < all.length - 3) { if (i === 1) bc.append(make('span', 'sp2', '/'), make('span', '', '\u2026')); return; }
+      if (i) bc.append(make('span', 'sp2', '/'));
+      var last = i === all.length - 1, n = make(last ? 'span' : 'button', '', name);
+      if (last) n.setAttribute('aria-current', 'page'); else { n.type = 'button'; n.setAttribute('data-path', at || '/'); }
+      bc.append(n);
+    });
+    dlg.querySelector('[data-act=back]').disabled = !P.back.length;
+    dlg.querySelector('[data-act=up]').disabled = !parts.length;
+    dlg.querySelectorAll('.fpk-s [data-path]').forEach(function (b) { var on = b.getAttribute('data-path') === path; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+    if (P.abort) P.abort.abort();
+    var ctrl = P.abort = new AbortController(), body = dlg.querySelector('.fpk-o'), had = body.contains(doc.activeElement) || !dlg.contains(doc.activeElement);
+    body.textContent = ''; pickSay(dlg); pickReady(dlg);
+    var slow = setTimeout(function () { pickSay(dlg, 'Reading the folder', '', 'loom'); }, 400);
+    return Promise.resolve().then(function () { return P.read(path, ctrl.signal); }).then(function (list) {
+      clearTimeout(slow); if (ctrl.signal.aborted) return;
+      P.entries = list || []; pickShow(P);
+      // The row that had the keys is gone, so the first new one gets them.
+      if (had) (body.querySelector('.fpk-r') || dlg.querySelector('[data-act=up]')).focus();
+    }, function (err) {
+      clearTimeout(slow); if (ctrl.signal.aborted) return;
+      pickSay(dlg, 'This folder does not open', err && err.message, function () { pickGo(P, path, true); });
+    });
+  }
+  function pickClose(dlg, files) {
+    var P = dlg.__pick; dlg.__pick = null;
+    if (P) { P.abort.abort(); P.resolve(files); }
+    if (dlg.open) dlg.close();
+  }
+  function pickTake(dlg) {
+    var P = dlg.__pick; if (!P) return;
+    var rows = picked(dlg), name = pickField(dlg).value.trim(), one = rows.length === 1 && rows[0].__entry;
+    function full(f) { return Object.assign({}, f, { path: join(P.path, f.name) }); }
+    if (one && one.folder && P.mode !== 'folder') { pickGo(P, join(P.path, one.name)); return; }
+    var files = rows.map(function (r) { return r.__entry; }).filter(function (f) { return P.mode === 'folder' ? f.folder : !f.folder; });
+    var known = P.entries.filter(function (f) { return f.name.toLowerCase() === name.toLowerCase(); })[0];
+    if (P.mode === 'folder') { if (!one && known && known.folder) files = [known]; pickClose(dlg, files.length ? files.map(full) : [{ name: P.path.split('/').pop() || P.root, folder: true, path: P.path }]); return; }
+    if (P.mode === 'save') {
+      var type = P.types[P.type]; if (!name) return;
+      if (/[\\/:*?"<>|]/.test(name)) { pickReady(dlg, 'A name can\u2019t have any of these: \\ / : * ? " < > |'); return; }
+      if (type && type.exts.length && type.exts.indexOf(extOf(name)) < 0) { name += '.' + type.exts[0]; known = P.entries.filter(function (f) { return f.name.toLowerCase() === name.toLowerCase(); })[0]; }
+      if (known && known.folder) { pickGo(P, join(P.path, known.name)); return; }
+      if (known && !P.replace) { pickReady(dlg, known.name + ' is already here. Replace it?'); P.replace = true; dlg.querySelector('.fpk-f .btn.p').textContent = 'Replace'; return; }
+      pickClose(dlg, [{ name: name, path: join(P.path, name) }]); return;
+    }
+    if (files.length && (files.length > 1 || files[0].name === name)) { pickClose(dlg, files.map(full)); return; }
+    if (!known) { pickReady(dlg, 'There is no \u201c' + name + '\u201d here.'); return; }
+    if (known.folder) pickGo(P, join(P.path, known.name)); else pickClose(dlg, [full(known)]);
+  }
+  function pickOpen(dlg, o) {
+    if (dlg.__pick) pickClose(dlg, []);
+    var mode = MODES[o.mode] ? o.mode : 'open', types = mode === 'folder' ? [] : fileTypes(o.accept), many = !!o.multiple && mode === 'open';
+    if (types.length > 1) types.unshift({ name: 'All of these types', exts: types.reduce(function (all, t) { return all.concat(t.exts); }, []) });
+    if (types.length && mode === 'open') types.push({ name: 'All files', exts: [] });
+    if (types.length > 1 && mode === 'save') types.shift();
+    var P = dlg.__pick = { dlg: dlg, read: o.read, mode: mode, root: o.root || 'Files', types: types, type: 0, back: [], sort: 'name', down: false, query: '', entries: [] };
+    dlg.querySelector('.fpk-h h3').textContent = o.title || MODES[mode][1];
+    dlg.querySelector('.fpk-o').setAttribute('aria-multiselectable', many);
+    pickField(dlg).value = o.name || '';
+    var side = dlg.querySelector('.fpk-s'), sel = dlg.querySelector('.fpk-t');
+    if (o.places) {
+      side.textContent = '';
+      side.append.apply(side, o.places.map(function (p) { var b = make('button', 'sb-i'); b.type = 'button'; b.setAttribute('data-path', p.path); b.innerHTML = DIR; b.append(p.name); return b; }));
+    }
+    sel.hidden = !types.length;
+    if (types.length) {
+      var box = sel.querySelector('[role=listbox]'); box.textContent = '';
+      types.forEach(function (t, i) { var n = make('div', 'opt', t.name); n.setAttribute('role', 'option'); n.setAttribute('aria-selected', !i); box.append(n); });
+      sel.querySelector('.sel>span').textContent = types[0].name;
+    }
+    if (dlg.open) dlg.removeAttribute('open');
+    dlg.showModal();
+    var done = new Promise(function (resolve) { P.resolve = resolve; });
+    pickGo(P, o.path || '/').then(function () { if (mode === 'save') { var f = pickField(dlg), dot = f.value.lastIndexOf('.'); f.focus(); f.setSelectionRange(0, dot > 0 ? dot : f.value.length); } else { var r = dlg.querySelector('.fpk-r'); if (r) r.focus(); } });
+    return done;
+  }
+  doc.addEventListener('click', function (e) {
+    var dlg = closest(e.target, '.fpk'), P = dlg && dlg.__pick, el; if (!dlg) return;
+    if ((el = closest(e.target, '.fpk-r'))) { pickRow(dlg, el, e); return; }
+    if (closest(e.target, '.fpk-h .ib2,.fpk-f .btn:not(.p)')) { pickClose(dlg, []); return; }
+    if (!P) return;
+    if (closest(e.target, '.fpk-f .btn.p')) pickTake(dlg);
+    else if (closest(e.target, '[data-act=back]')) pickGo(P, P.back.pop(), true);
+    else if (closest(e.target, '[data-act=up]')) pickGo(P, P.path.replace(/\/[^/]*$/, '') || '/');
+    else if ((el = closest(e.target, '[data-path]'))) pickGo(P, el.getAttribute('data-path'));
+    else if ((el = closest(e.target, '[data-sort]'))) { var by = el.getAttribute('data-sort'); P.down = P.sort === by ? !P.down : by !== 'name'; P.sort = by; pickShow(P); }
+  });
+  doc.addEventListener('dblclick', function (e) { var r = closest(e.target, '.fpk-r'), dlg = closest(r, '.fpk'); if (r) pickEnter(dlg, r); });
+  // Opens a folder, or takes the selected files.
+  function pickEnter(dlg, row) {
+    var P = dlg.__pick; if (!P) return;
+    if (row.__entry.folder && picked(dlg).length < 2) pickGo(P, join(P.path, row.__entry.name)); else pickTake(dlg);
+  }
+  doc.addEventListener('change', function (e) {
+    var P = closest(e.target, '.fpk-t') && closest(e.target, '.fpk').__pick; if (!P) return;
+    P.type = Array.prototype.findIndex.call(P.dlg.querySelectorAll('.fpk-t [role=option]'), function (o) { return o.getAttribute('aria-selected') === 'true'; }); pickShow(P);
+  });
+  doc.addEventListener('input', function (e) {
+    var dlg = closest(e.target, '.fpk'), P = dlg && dlg.__pick; if (!P) return;
+    if (e.target === pickField(dlg)) { rowsOf(dlg).forEach(function (r) { pickIs(r, false); }); pickReady(dlg); }
+    else { P.query = e.target.value.trim(); pickShow(P); }
+  });
+  // Esc closes a modal dialog by itself; its close event answers the page.
+  doc.addEventListener('close', function (e) { if (e.target.matches && e.target.matches('.fpk') && e.target.__pick) pickClose(e.target, []); }, true);
+  doc.addEventListener('keydown', function (e) {
+    var dlg = closest(e.target, '.fpk'), row = closest(e.target, '.fpk-r'), P = dlg && dlg.__pick, rows, i, n; if (!dlg) return;
+    if (e.key === 'Enter' && e.target === pickField(dlg)) { e.preventDefault(); if (e.target.value.trim()) pickTake(dlg); return; }
+    if (P && e.altKey && e.key === 'ArrowUp' || row && e.key === 'Backspace') { var up = dlg.querySelector('[data-act=' + (e.key === 'Backspace' && P && P.back.length ? 'back' : 'up') + ']'); if (!up.disabled) up.click(); e.preventDefault(); return; }
+    if (!row || e.altKey) return;
+    rows = rowsOf(dlg); i = rows.indexOf(row);
+    if (e.key === 'Enter') { e.preventDefault(); pickEnter(dlg, row); return; }
+    if (e.key === ' ') { e.preventDefault(); pickRow(dlg, row, { ctrlKey: true }); return; }
+    if ((e.ctrlKey || e.metaKey) && e.key === 'a' && pickMany(dlg)) { e.preventDefault(); dlg.__from = rows[0]; pickRow(dlg, rows[rows.length - 1], { shiftKey: true }); return; }
+    if (e.key === 'ArrowDown') n = rows[i + 1]; else if (e.key === 'ArrowUp') n = rows[i - 1];
+    else if (e.key === 'Home') n = rows[0]; else if (e.key === 'End') n = rows[rows.length - 1];
+    else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey) n = rows.slice(i + 1).concat(rows.slice(0, i)).filter(function (r) { return pickName(r).toLowerCase().indexOf(e.key.toLowerCase()) === 0; })[0];
+    if (n) { e.preventDefault(); pickRow(dlg, n, { shiftKey: e.shiftKey && /Arrow|Home|End/.test(e.key) }); }
+  });
+  window.vsFiles = { open: pickOpen, size: fileSize };
 })();
