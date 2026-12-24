@@ -12,6 +12,9 @@ using Windows.Graphics;
 using Windows.System;
 using SystemWindow = Microsoft.UI.Windowing.AppWindow;
 
+// Members whose name says all have no summary.
+#pragma warning disable CS1591
+
 namespace Vaporsoft
 {
     /// <summary>How the minimise, maximise and close keys take the pointer.</summary>

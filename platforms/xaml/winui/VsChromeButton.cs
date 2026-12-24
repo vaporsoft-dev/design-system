@@ -3,6 +3,9 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 
+// Members whose name says all have no summary.
+#pragma warning disable CS1591
+
 namespace Vaporsoft
 {
     /// <summary>Which key of the title bar a <see cref="VsChromeButton"/> is. Slot parts (menu items, tool keys) are None.</summary>
