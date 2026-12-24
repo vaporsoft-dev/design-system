@@ -82,6 +82,7 @@ public partial class MainWindow : AppWindow
 - Set `x:DataType` on the window or page for compiled bindings.
 - A web component without a control here is in `agent/snippets/<Name>.axaml`, ready to paste.
 - `Toast.Show(this, "Saved")` shows a message from any control.
+- High contrast follows the computer. To offer it as a setting, set `HighContrast` on the theme.
 - The package carries its fonts. To leave them out, set `<VaporsoftFonts>Latin</VaporsoftFonts>` (no Japanese) or `None` in the project file.
 
 Which control:
@@ -200,7 +201,7 @@ npm install @vaporsoft-dev/design-system
 
 - A page of an app is `app-page`; `app` puts a sidebar and a status bar around it. See AppPage and SettingsRow in the index, and `agent/recipes/web`.
 - Copy the `html` of a component from the index and change the text. Do not invent classes: the ones that exist are in `classes`, and `variants` shows how they combine.
-- Each component lists its stylesheets in `css`: load `core.min.css` first, then those. Or write the page and let the check print the lines: `npx vaporsoft-check page.html --css`. `css/vaporsoft.min.css` holds everything (351 KB, 62 KB compressed) if you do not want to choose.
+- Each component lists its stylesheets in `css`: load `core.min.css` first, then those. Or write the page and let the check print the lines: `npx vaporsoft-check page.html --css`. `css/vaporsoft.min.css` holds everything (351 KB, 63 KB compressed) if you do not want to choose.
 - `data-theme` is `light` or `dark`, on `<html>` or on any wrapper.
 - Colours, when you draw something yourself: `var(--ink)`. The names are the same as for XAML, in lower case with dashes: `--line-strong`.
 - The script makes controls respond. It needs no setup, also for content added later.

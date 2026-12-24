@@ -1,26 +1,14 @@
 # Using it elsewhere
 
-This system is written once (in `tokens.py`) and exported to the formats other tools read. The export bundle is the **vaporsoft-design-system.zip** next to this document in your files.
+The tokens, styles and icons are plain files, so other tools can read them.
 
-| File | Opens in | How |
+| File | For | What it holds |
 | --- | --- | --- |
-| `tokens/tokens.dtcg.json` | Style Dictionary 4, Penpot, any W3C Design Tokens reader | The W3C format. Dark values sit in `$extensions.mode.dark`. |
-| `tokens/tokens.tokens-studio.json` | Figma (Tokens Studio plugin), Penpot | Three sets (core, light, dark) and two themes. |
-| `tokens/tokens.css` | Any website | CSS variables with `light-dark()`, plus a fallback block; set `data-theme` on `html` to force one. |
-| `tokens/tokens.scss` | Sass projects | Maps for both themes and a `vs-theme()` mixin. |
-| `tokens/tailwind.preset.js` | Tailwind 3 | `presets: [require('./tailwind.preset.js')]`; colours resolve through tokens.css. |
-| `tokens/vaporsoft.gpl` | GIMP, Inkscape, Krita | The palette, both themes. |
-| `css/vaporsoft-components.css` | Any website | Every component in this system, prefixed `--vs-`. |
-| `logos/*.svg`, `png/*.png`, `favicon.ico` | Anything | Light and dark, big and small. |
-| `preview/index.html` | A browser | The full site preview. |
-| `DESIGN.md` | Any editor or AI tool | This whole system as one markdown spec. |
-
-## In a Claude canvas, deck or page
-
-Point Claude at this design system by name ("use the Vaporsoft clean-room design system"). It reads this README and the component cards and builds with the same tokens and components.
-
-## Building a site from it
-
-1. Load `tokens.css`, then `vaporsoft-components.css`.
-2. Keep the `fonts` folder next to the `css` folder: the stylesheet loads the fonts from it.
-3. Use the markup in each component card. The preview page shows them all assembled.
+| `tokens/tokens.css` | Any website | The tokens as CSS variables. `data-theme` on `<html>`, or on a wrapper, picks light or dark. |
+| `tokens/tokens.json` | Scripts and other tools | The same tokens as data, with both themes. |
+| `css/vaporsoft.min.css`, `css/parts/` | Any website | Every component, or one file per component. |
+| `icons/` | Any tool that opens SVG | Glyphs in the text colour, and in ink and paper for design tools; file, folder, place and app icons in light and dark. |
+| `icons/glyphs.svg` | Websites | Every glyph in one file, drawn by name. |
+| `icons/apps/ico`, `icons/apps/png` | Installers and desktop apps | App and tray icons. |
+| `platforms/xaml/` | WPF, WinUI 3 and Avalonia | The tokens, icons and controls in XAML. WPF and Avalonia have a NuGet package. |
+| `agent/llms.txt`, `agent/index.json` | AI agents | A short guide, and every component and icon as data. |

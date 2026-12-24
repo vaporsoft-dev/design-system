@@ -53,7 +53,7 @@ Every text pairing above passes 4.5:1 in both themes. Status is never colour alo
 | JetBrains Mono | `font-mono` | Spec keys and values, ids, code. Keys at 9.5 to 10.5px, uppercase, tracked 0.12em to 0.14em. |
 | Noto Sans JP | `font-kanji` | Kanji marks, bold, as on vaporsoft.dev. Weight 700, carmine beside titles. |
 
-All five are free Google Fonts; nothing needs a licence.
+All five are free, under the SIL Open Font License 1.1, and come with the packages.
 
 ## Space, radius and lines
 

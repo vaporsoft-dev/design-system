@@ -4,13 +4,31 @@ Every package (npm `@vaporsoft-dev/design-system`, NuGet `Vaporsoft.DesignSystem
 
 ## 0.1.0-alpha
 
-An Avalonia app can now be built from the package alone.
+An app can now be built from the package alone, by a person or an AI agent.
 
 **Breaking for Avalonia apps:**
 
 - `Vaporsoft.Controls.axaml` now styles plain controls. A `Button`, `CheckBox`, `RadioButton`, `ToggleSwitch`, `TextBox`, `ComboBox` or `Slider` without a class gets the look of the design system. To keep another look on one control, set its `Theme`.
 - `Vaporsoft.Icons.Light.axaml` and `Vaporsoft.Icons.Dark.axaml` hold the same icons, and both follow the theme of the app. One of them is enough.
 - The package needs `Avalonia.Themes.Fluent`, which NuGet installs with it.
+
+**Breaking for WPF apps:**
+
+- Merging `Vaporsoft.Controls.xaml` styles plain controls too. To keep another look on one control, set its `Style`.
+
+**Breaking for websites:**
+
+- The rules for a bare `form`, `label` and `footer` are gone, because they reached into every page. Use the classes `fld` and `ftr`.
+- Parts of the stylesheet hold what their names say: `button.min.css` has the buttons, `text-field.min.css` the fields and `table.min.css` the tables, which were in other parts. Empty parts are gone. `npx vaporsoft-check page.html --css` prints the parts a page needs.
+- The npm package no longer carries `preview.html` files, the sources of the CSS, and the icons in fixed ink and paper. The snippets, the icons in the text colour and both sets of file icons are still in it.
+
+New for AI agents, in every package and with Storybook:
+
+- `agent/llms.txt`, a short guide: how to set up, the rules, and which component is for what.
+- `agent/index.json`, every component of every platform on one line, with its purpose, properties or classes, and an example; and every icon with words to search by.
+- `agent/recipes`, whole screens that work: settings, a list with details, a dashboard, sign-in, and the empty, loading and error states. The tests open all of them.
+- `npx vaporsoft-check src` names unknown icons and classes, missing stylesheets, and fonts, colours and corners that are set by hand.
+- `agent/snippets` in the NuGet packages: every component that is not a control, ready to paste.
 
 New for Avalonia:
 
@@ -21,15 +39,34 @@ New for Avalonia:
 - `SettingsRow`, `ThemeSwitch`, `Stat`, `Meter`, `LineChart`, `SpecChip`, `Status`, `PlatformBadge`, `Seal`, `EmptyState` and `Toast`.
 - Menus, tooltips, flyouts, scrollbars, tabs, list boxes, progress bars and expanders have the look of the design system.
 - Readable names for variants: `Classes="primary small"`. The short names of the web (`btn p sm`) still work.
+- The fonts are optional: `<VaporsoftFonts>Latin</VaporsoftFonts>` in the project file leaves out the Japanese one, `None` leaves out all.
 - Every public type and member has documentation, which the package now carries, and the package can be trimmed and compiled ahead of time.
 
-New for all XAML platforms:
+New for WPF:
 
-- Text styles for apps: `row`, `note`, `key` and `value`.
+- One line sets everything up: `<vs:VaporsoftTheme/>` in `Application.Resources`. `Choice` follows the computer or picks light or dark while the app runs.
+- `<vs:Icon Kind="search"/>`, and styles with readable names: `Vs.Button.Primary.Small`, `Vs.Switch`, `Vs.TextArea`.
+
+New for websites:
+
+- `AppPage` and `SettingsRow`: the frame, head, sections and rows of an app, with classes only.
+- `icons/glyphs.svg` draws a glyph by name: `<use href="glyphs.svg#search-16"/>`.
+
+New on every platform:
+
+- High contrast: websites take the person's own colours, and Avalonia and WPF draw lines and quiet text in ink. It follows the computer.
+- Text styles for apps in XAML: `row`, `note`, `key` and `value`.
+
+Faster:
+
+- A page with kanji loads 15 KB of the Japanese font instead of 535 KB: the font is in small files, and the browser takes the ones it needs.
+- An Avalonia window with 400 icons shows its first frame in 776 ms instead of 924 ms and uses 13 MB instead of 18 MB.
+- The library itself is 0.6 MB instead of 4.5 MB. The fonts are beside it.
 
 Fixed:
 
 - The icon in a small ghost icon button was squeezed to 12 px, on the web and in XAML.
+- The message below a web field with an error has the colour of the error.
 
 ## 0.0.3-alpha
 

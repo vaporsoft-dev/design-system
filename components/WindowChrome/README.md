@@ -118,7 +118,7 @@ The shell's bar has `app-region: drag`, and every button, link, field, label, ta
   <StyleInclude Source="avares://Vaporsoft.DesignSystem.Avalonia/Vaporsoft.Chrome.axaml"/>
 </Application.Styles>
 
-<Window xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Avalonia" WindowDecorations="None">
+<Window xmlns:vs="urn:vaporsoft" WindowDecorations="None">
   <vs:VsWindowFrame Title="Kata" Subtitle="sensors" Mark="仮" ShowFullScreen="True" DrivesWindow="True">
     <vs:VsWindowFrame.Menu>
       <StackPanel Orientation="Horizontal"><Button Classes="vs-mi" Content="File"/><Button Classes="vs-mi" Content="View"/></StackPanel>
@@ -204,7 +204,7 @@ WinUI can't be compiled or rendered off Windows. `npm run check` checks the XAML
 <ResourceDictionary Source="pack://application:,,,/Vaporsoft.DesignSystem.Wpf;component/Vaporsoft.Chrome.xaml"/>
 
 <Window Style="{StaticResource Vs.Window}" Title="Kata"
-        xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Wpf"
+        xmlns:vs="urn:vaporsoft"
         vs:VsChrome.Subtitle="sensors" vs:VsChrome.ShowPin="True" vs:VsChrome.ShowFullScreen="True">
   <vs:VsChrome.TitleContent><Menu>…</Menu></vs:VsChrome.TitleContent>
 

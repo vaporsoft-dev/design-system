@@ -73,6 +73,9 @@ static class Program
         theme.Choice = before.Choice == Vaporsoft.ThemeChoice.Dark ? Vaporsoft.ThemeChoice.Light : Vaporsoft.ThemeChoice.Dark;
         if (((SolidColorBrush)app.FindResource("Vs.Brush.Bg")).Color == before.Color) yield return "the theme does not change";
         theme.Choice = before.Choice;
+        theme.HighContrast = true;
+        if (((SolidColorBrush)app.FindResource("Vs.Brush.Line")).Color != ((SolidColorBrush)app.FindResource("Vs.Brush.Ink")).Color) yield return "HighContrast does not draw the lines in ink";
+        theme.HighContrast = false;
     }
 
     static void Render(string xaml, double[] size, string? shot)

@@ -33,6 +33,7 @@ namespace Vaporsoft
     {
         const int Colors = 0, Icons = 1;
         ThemeChoice _choice;
+        ResourceDictionary? _contrast;
 
         /// <summary>Makes the dictionary, in the theme of the computer.</summary>
         public VaporsoftTheme()
@@ -40,6 +41,11 @@ namespace Vaporsoft
             var theme = Current;
             foreach (var name in new[] { $"Colors.{theme}", $"Icons.{theme}", "Tokens", "Glyphs", "Controls", "Chrome" })
                 MergedDictionaries.Add(new ResourceDictionary { Source = File(name) });
+            HighContrast = SystemParameters.HighContrast;
+            SystemParameters.StaticPropertyChanged += (_, e) =>
+            {
+                if (e.PropertyName == nameof(SystemParameters.HighContrast)) Application.Current?.Dispatcher.BeginInvoke(() => HighContrast = SystemParameters.HighContrast);
+            };
             SystemEvents.UserPreferenceChanged += (_, e) =>
             {
                 if (e.Category == UserPreferenceCategory.General && _choice == ThemeChoice.System) Application.Current?.Dispatcher.BeginInvoke(Apply);
@@ -51,6 +57,21 @@ namespace Vaporsoft
         {
             get => _choice;
             set { _choice = value; Apply(); }
+        }
+
+        /// <summary>Draws lines and quiet text in the main text colour. Follows the high contrast setting of the computer; set it to offer the choice in your app.</summary>
+        public bool HighContrast
+        {
+            get => _contrast != null;
+            set
+            {
+                if (_contrast != null) MergedDictionaries.Remove(_contrast);
+                _contrast = null;
+                if (!value) return;
+                var contrast = new ResourceDictionary();
+                foreach (var name in new[] { "Soft", "Mute", "Line", "LineStrong" }) contrast[$"Vs.Brush.{name}"] = MergedDictionaries[Colors]["Vs.Brush.Ink"];
+                MergedDictionaries.Add(_contrast = contrast);
+            }
         }
 
         string Current => _choice switch
@@ -66,6 +87,7 @@ namespace Vaporsoft
             if (MergedDictionaries[Colors].Source == colors) return;
             MergedDictionaries[Colors] = new ResourceDictionary { Source = colors };
             MergedDictionaries[Icons] = new ResourceDictionary { Source = File($"Icons.{Current}") };
+            HighContrast = HighContrast;
         }
 
         static Uri File(string name) => new($"pack://application:,,,/Vaporsoft.DesignSystem.Wpf;component/Vaporsoft.{name}.xaml");

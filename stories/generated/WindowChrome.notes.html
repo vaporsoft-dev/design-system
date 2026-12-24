@@ -53,7 +53,7 @@ frame.addEventListener('vs:window', async (e) =&gt; {
   &lt;StyleInclude Source="avares://Vaporsoft.DesignSystem.Avalonia/Vaporsoft.Chrome.axaml"/&gt;
 &lt;/Application.Styles&gt;
 
-&lt;Window xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Avalonia" WindowDecorations="None"&gt;
+&lt;Window xmlns:vs="urn:vaporsoft" WindowDecorations="None"&gt;
   &lt;vs:VsWindowFrame Title="Kata" Subtitle="sensors" Mark="仮" ShowFullScreen="True" DrivesWindow="True"&gt;
     &lt;vs:VsWindowFrame.Menu&gt;
       &lt;StackPanel Orientation="Horizontal"&gt;&lt;Button Classes="vs-mi" Content="File"/&gt;&lt;Button Classes="vs-mi" Content="View"/&gt;&lt;/StackPanel&gt;
@@ -99,7 +99,7 @@ frame.addEventListener('vs:window', async (e) =&gt; {
 <pre><code>&lt;ResourceDictionary Source="pack://application:,,,/Vaporsoft.DesignSystem.Wpf;component/Vaporsoft.Chrome.xaml"/&gt;
 
 &lt;Window Style="{StaticResource Vs.Window}" Title="Kata"
-        xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Wpf"
+        xmlns:vs="urn:vaporsoft"
         vs:VsChrome.Subtitle="sensors" vs:VsChrome.ShowPin="True" vs:VsChrome.ShowFullScreen="True"&gt;
   &lt;vs:VsChrome.TitleContent&gt;&lt;Menu&gt;…&lt;/Menu&gt;&lt;/vs:VsChrome.TitleContent&gt;
 

@@ -82,6 +82,7 @@ public partial class MainWindow : AppWindow
 - Set `x:DataType` on the window or page for compiled bindings.
 - A web component without a control here is in `agent/snippets/<Name>.axaml`, ready to paste.
 - `Toast.Show(this, "Saved")` shows a message from any control.
+- High contrast follows the computer. To offer it as a setting, set `HighContrast` on the theme.
 - The package carries its fonts. To leave them out, set `<VaporsoftFonts>Latin</VaporsoftFonts>` (no Japanese) or `None` in the project file.
 
 Which control:

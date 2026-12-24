@@ -140,6 +140,10 @@ const fill = {
 const guide = read('agent/guide.md').replace(/\{\{(\w+)\}\}/g, (all, k) => { if (!(k in fill)) throw new Error(`agent/guide.md: nothing to fill ${all} with`); return fill[k]; });
 writeFileSync(join(root, 'agent/llms.txt'), guide);
 
+// The project of the recipes asks for this version of the package.
+const sample = 'agent/recipes/avalonia/Sample.csproj';
+writeFileSync(join(root, sample), read(sample).replace(/(Include="Vaporsoft\.DesignSystem\.Avalonia" Version=")[^"]*/, `$1${version}`));
+
 // Storybook serves them at /llms.txt and /agent/.
 const site = join(root, 'build/site');
 mkdirSync(join(site, 'agent'), { recursive: true });

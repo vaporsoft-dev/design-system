@@ -5,6 +5,19 @@
 *{box-sizing:border-box;min-width:0}
 html[data-view=spec]{scroll-snap-type:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* High contrast: the person's own colours take the place of the tokens. Nothing
+   is left to the browser, which would drop what is drawn with a background. */
+@media (forced-colors:active){
+  :root,[data-theme]{forced-color-adjust:none;
+    --bg:Canvas;--alt:Canvas;--panel:Canvas;--well:Canvas;--overlay:Canvas;
+    --ink:CanvasText;--soft:CanvasText;--mute:CanvasText;--line:CanvasText;--line-strong:CanvasText;
+    --carmine:LinkText;--carmine-fill:Highlight;--on-carmine:HighlightText;--carmine-tint:Canvas;--focus:Highlight;
+    --ok:CanvasText;--warn:CanvasText;--danger:CanvasText;--info:CanvasText;
+    --ok-tint:Canvas;--warn-tint:Canvas;--danger-tint:Canvas;--info-tint:Canvas;
+    --code-bg:Canvas;--code-bar:Canvas;--code-ink:CanvasText;--code-keyword:CanvasText;--code-string:CanvasText;
+    --chart-1:Highlight;--chart-2:CanvasText;--chart-3:LinkText;--chart-4:GrayText;--chart-5:ButtonText;--chart-6:VisitedText;
+    --code-type:CanvasText;--code-number:CanvasText;--code-comment:CanvasText;--code-func:CanvasText;--diff-add:Canvas;--diff-del:Canvas}
+}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--font-body);overflow-x:clip}
 h1,h2,h3,h4{margin:0;font-family:var(--font-heading);font-weight:600;line-height:1.05;letter-spacing:-.02em}
 p{margin:0}a{color:inherit}button{font:inherit;color:inherit}

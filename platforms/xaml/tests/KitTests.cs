@@ -202,6 +202,19 @@ public class KitTests
         Assert.Equal("System", theme.GetVisualDescendants().OfType<Segment>().Single(s => s.IsSelected).Title);
     }
 
+    [AvaloniaTheory, InlineData("Light"), InlineData("Dark")]
+    public void High_contrast_draws_lines_and_quiet_text_in_ink(string variant)
+    {
+        var theme = Application.Current!.Styles.OfType<VaporsoftTheme>().Single();
+        var key = variant == "Dark" ? ThemeVariant.Dark : ThemeVariant.Light;
+        Color Brush(string name) => theme.TryGetResource("Vs.Brush." + name, key, out var found) ? ((ISolidColorBrush)found!).Color : default;
+        var line = Brush("Line");
+        theme.HighContrast = true;
+        Assert.All(["Line", "LineStrong", "Mute", "Soft"], name => Assert.Equal(Brush("Ink"), Brush(name)));
+        theme.HighContrast = false;
+        Assert.Equal(line, Brush("Line"));
+    }
+
     [AvaloniaFact]
     public void A_settings_row_names_its_control_and_opens()
     {
