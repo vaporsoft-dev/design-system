@@ -21,6 +21,16 @@ What you have to change:
 - **WPF:** the styles `Vs.Window.Mac` and `.Gnome` are now `Vs.Window.Shoji` and `.Perch`. `VsChrome.TitleContent` is `VsChrome.Menu`, `VsChrome.Tools` is a list, and `Tabs`, `PlateId`, `ShowBack`, `BackCommand` and `MainMenu` are parts in it. The `Vs.ChromeTab` styles are gone.
 - **WinUI 3:** `VsTitleBar.Look` is a `WindowLook`, `Tools` is a list, `Brand` and `Tabs` are parts in it, and `ActionRequested` gives a `VsWindowRequest`. `VsChromeButton` and its styles are gone: use `vs:ChromeKey`.
 
+## 0.5.1-alpha
+
+Prepared 2026-12-24.
+
+Storybook-only maintenance; the packaged component runtime and consumer APIs are unchanged. Window chrome and NFTY are out of scope.
+
+- **File icons and lazy stories:** recover once on the same route when a changed live build marker and an actual retired same-origin hashed asset confirm a stale deployment. Ordinary, offline and same-build errors remain visible. Tabs already opened before this fix need one manual refresh.
+- **Sidebar:** native, keyboard-accessible Expand all and Collapse all controls for the 13 categories and 53 nested branches, including compact and mobile layouts; current story, focus and search behavior are preserved.
+- **Verification:** production Pages-subpath browser checks cover all nine File Icons pages, a deployment transition with ten-minute HTML caching, same-route manager and standalone recovery, negative retry guards and sidebar controls. Both checks run in CI.
+
 ## 0.5.0-alpha
 
 Prepared 2026-12-24.
