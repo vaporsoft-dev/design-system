@@ -172,7 +172,8 @@ jobs:
           # Trusted publishing needs npm 11.5.1 or later.
           node -e 'const [a,b,c]=process.argv[1].split(".").map(Number);process.exit(a>11||(a==11&&(b>5||(b==5&&c>=1)))?0:1)' "$(npm --version)" \
             || npm install -g npm@11 --silent
-          tarball=$(ls dist/*.tgz)
+          # Keep the ./ in front: npm reads dist/x.tgz as a GitHub repository.
+          tarball=$(ls ./dist/*.tgz)
           name=$(tar -xOzf "$tarball" package/package.json | node -p 'JSON.parse(require("fs").readFileSync(0)).name')
           if ! out=$(npm view "$name" name 2>&1); then
             if grep -q E404 <<<"$out"; then
