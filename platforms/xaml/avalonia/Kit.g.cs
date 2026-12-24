@@ -1266,6 +1266,37 @@ public partial class PixelCanvas : TemplatedControl
     public object? Overlay { get => GetValue(OverlayProperty); set => SetValue(OverlayProperty, value); }
 }
 
+/// <summary>Pictures or cards in as many columns as fit. Only the tiles in view exist, so it can hold many thousands.</summary>
+/// <remarks><para>Use: For a folder of pictures, or a set to choose from.</para><para>Not: For values to compare; use Table. For a few cards; use CardGrid.</para><para>Content: An ItemTemplate says what a tile shows.</para></remarks>
+/// <example><code>
+/// &lt;vs:Gallery ItemsSource="{Binding Pictures}" SelectedItem="{Binding Selected}" TileWidth="120" TileHeight="144"/&gt;
+/// </code></example>
+public partial class Gallery : ListBox
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(Gallery);
+
+    /// <summary>Defines the <see cref="TileWidth"/> property.</summary>
+    public static readonly StyledProperty<double> TileWidthProperty = AvaloniaProperty.Register<Gallery, double>(nameof(TileWidth), 128);
+    /// <summary>The width of a tile.</summary>
+    public double TileWidth { get => GetValue(TileWidthProperty); set => SetValue(TileWidthProperty, value); }
+
+    /// <summary>Defines the <see cref="TileHeight"/> property.</summary>
+    public static readonly StyledProperty<double> TileHeightProperty = AvaloniaProperty.Register<Gallery, double>(nameof(TileHeight), 128);
+    /// <summary>The height of a tile.</summary>
+    public double TileHeight { get => GetValue(TileHeightProperty); set => SetValue(TileHeightProperty, value); }
+
+    /// <summary>Defines the <see cref="Spacing"/> property.</summary>
+    public static readonly StyledProperty<double> SpacingProperty = AvaloniaProperty.Register<Gallery, double>(nameof(Spacing), 8);
+    /// <summary>The space between two tiles.</summary>
+    public double Spacing { get => GetValue(SpacingProperty); set => SetValue(SpacingProperty, value); }
+
+    /// <summary>Defines the <see cref="Stretch"/> property.</summary>
+    public static readonly StyledProperty<bool> StretchProperty = AvaloniaProperty.Register<Gallery, bool>(nameof(Stretch));
+    /// <summary>Makes the tiles wider, so that they fill the width.</summary>
+    public bool Stretch { get => GetValue(StretchProperty); set => SetValue(StretchProperty, value); }
+}
+
 /// <summary>Two values on one track: from and to.</summary>
 /// <remarks><para>Use: For a range where the feel matters more than the numbers, such as the brightness that a mark may have.</para><para>Not: For one value; use Slider. For two dates; use DatePicker twice.</para></remarks>
 /// <example><code>

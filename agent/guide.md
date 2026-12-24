@@ -84,6 +84,7 @@ public partial class MainWindow : AppWindow
 - `Toast.Show(this, "Saved")` shows a message from any control.
 - Tools for the content below: `<vs:Toolbar>` with a `<vs:ToolGroup>` for each kind of tool. Groups wrap whole; `Stretch` fills the line, `AtEnd` goes to its far end.
 - A small picture to draw on or look at closely: `<vs:PixelCanvas Source="{Binding Picture}" StrokeStarted="…" StrokeMoved="…"/>`. Draw into your bitmap and call `Refresh()`. See the recipe `EditorPage`.
+- Many pictures: `<vs:Gallery ItemsSource="…" TileWidth="120" TileHeight="144">` with an `ItemTemplate`, never a WrapPanel in a ScrollViewer.
 - An order that people change: `vs:Reorder.IsEnabled="True" vs:Reorder.Moved="Move"` on a ListBox, a TreeView or a Table, and `list.Move(e.From, e.To)` in the method.
 - The menu of a table row: `<vs:Table.RowMenu><MenuFlyout>…` with bindings to the item of the row.
 - From and to on one track: `<vs:RangeSlider Start="…" End="…"/>`. A picture size: `<vs:SizeField PixelWidth="…" PixelHeight="…"/>`. Any color: `<vs:ColorPicker Color="…"/>`.

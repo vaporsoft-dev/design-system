@@ -1328,4 +1328,28 @@
     if (!row) return;
     e.preventDefault(); if (orderCan(list, row)) orderMove(list, row, orderRows(list, row).indexOf(row) + by);
   });
+
+  // ---- Gallery ------------------------------------------------------------------
+  // .gal: one tile is chosen, and the arrow keys go by the columns that are there now.
+  function galTiles(el) { return Array.prototype.slice.call(el.querySelectorAll('.gal-t')); }
+  function galSelect(el, tile) {
+    galTiles(el).forEach(function (t) { t.setAttribute('aria-selected', t === tile); t.tabIndex = t === tile ? 0 : -1; });
+    tile.focus(); tell(el, 'vs:select', { item: tile });
+  }
+  each('gal', function (el) {
+    var tiles = galTiles(el), at = el.querySelector('[aria-selected=true]') || tiles[0];
+    tiles.forEach(function (t) { t.tabIndex = t === at ? 0 : -1; });
+    el.addEventListener('click', function (e) { var t = closest(e.target, '.gal-t'); if (t) galSelect(el, t); });
+    el.addEventListener('dblclick', function (e) { var t = closest(e.target, '.gal-t'); if (t) tell(el, 'vs:open', { item: t }); });
+    el.addEventListener('keydown', function (e) {
+      var t = closest(e.target, '.gal-t'), all = galTiles(el), i = all.indexOf(t), wide = 1, last = all.length - 1; if (!t || t !== e.target || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === 'Enter') { e.preventDefault(); tell(el, 'vs:open', { item: t }); return; }
+      while (wide <= last && all[wide].offsetTop === all[0].offsetTop) wide++;
+      // Down from the line before the last goes to its last tile where none is below this one.
+      var down = i + wide <= last ? i + wide : Math.floor(i / wide) < Math.floor(last / wide) ? last : i;
+      var to = { ArrowLeft: i - 1, ArrowRight: i + 1, ArrowUp: i - wide, ArrowDown: down, Home: 0, End: last, ' ': i }[e.key];
+      if (to === undefined) return;
+      e.preventDefault(); if (all[to]) galSelect(el, all[to]);
+    });
+  });
 })();

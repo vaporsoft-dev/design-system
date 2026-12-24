@@ -212,4 +212,19 @@ window.partsCheck = {};
     key(hd, 'Home'); is('Home shuts the first pane', log.pop(), 0);
     key(hd, 'End'); is('End the second', log.pop(), 100);
   };
+
+  parts.Gallery = async (page, is) => {
+    const el = page.querySelector('.gal'), tile = el.querySelector('.gal-t'), log = [], now = () => [...el.children].indexOf(document.activeElement);
+    // Eleven tiles on lines of four.
+    el.style.cssText = 'width:432px;--tile:100px;--gap:8px'; el.append(...Array.from({ length: 8 }, () => { const t = tile.cloneNode(true); t.tabIndex = -1; return t; }));
+    if (!el.getBoundingClientRect().width) [...el.children].forEach((t, i) => Object.defineProperty(t, 'offsetTop', { value: Math.floor(i / 4) * 108 }));
+    else is('four fit', [...el.children].filter((t) => t.offsetTop === tile.offsetTop).length, 4);
+    el.addEventListener('vs:open', (e) => log.push([...el.children].indexOf(e.detail.item)));
+    is('the chosen one is in the tab order', [...el.children].findIndex((t) => t.tabIndex === 0), 1);
+    el.children[2].click(); is('a click chooses', [now(), el.querySelectorAll('[aria-selected=true]').length], [2, 1]);
+    const go = (...keys) => { keys.forEach((k) => key(document.activeElement, k)); return now(); };
+    is('the arrows', [go('ArrowDown'), go('ArrowRight'), go('ArrowDown'), go('ArrowDown')], [6, 7, 10, 10]);
+    is('up and the ends', [go('ArrowUp'), go('End'), go('Home'), go('ArrowUp')], [6, 10, 0, 0]);
+    go('Enter'); is('Enter opens', log, [0]);
+  };
 })(window.partsCheck);

@@ -1,0 +1,7 @@
+<p>Pictures or cards in as many columns as fit, for a folder of pictures or a set to choose from. The chosen one has a carmine frame.</p>
+<ul><li><strong>Use it for</strong> many pictures of one kind.</li><li><strong>Not for</strong> values to compare; use Table. A few cards with text; use CardGrid.</li></ul>
+<p><code>--tile</code> is the width of a tile and <code>--tile-h</code> its height, 128 px if you leave them out. The tiles stand in the middle; with <code>fill</code> they get wider instead, so that they fill the width. Tiles out of view cost almost nothing, so a gallery can hold thousands.</p>
+<h3>Behaviour</h3>
+<p>With <code>js/vaporsoft.js</code> one tile is chosen at a time, by a click or with the arrow keys, Home and End. Up and Down go to the line above or below. The gallery sends <code>vs:select</code> with <code>item</code>, and <code>vs:open</code> on a double click or Enter.</p>
+<h3>In apps</h3>
+<p><code>&lt;vs:Gallery ItemsSource="{Binding Pictures}" SelectedItem="{Binding Selected}" TileWidth="120" TileHeight="144"&gt;</code> with an <code>ItemTemplate</code> for the tile. Only the tiles in view and one spare line exist. <code>Stretch="True"</code> fills the width, and <code>Activated</code> is the event of a double click or Enter.</p>

@@ -1820,6 +1820,22 @@
    }
   },
   {
+   "name": "Gallery",
+   "title": "07 Data/Pictures and 3D/Gallery",
+   "subtitle": "Pictures in as many columns as fit",
+   "section": "DT",
+   "kanji": "数",
+   "id": "VS-DT-02",
+   "subsection": "07.5",
+   "snippet": "components/Gallery/snippet.html",
+   "preview": "components/Gallery/preview.html",
+   "readme": "components/Gallery/README.md",
+   "xaml": {
+    "status": "web-only",
+    "reason": "The snippet a grid uses columns the XAML can't match (repeat(auto-fill,min(100%,128px)))."
+   }
+  },
+  {
    "name": "Reorder",
    "title": "07 Data/Order/Reorder",
    "subtitle": "Rows that people put in another order",

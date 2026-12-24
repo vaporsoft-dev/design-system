@@ -4651,3 +4651,13 @@ dialog.dlg:modal{position:fixed;inset:0;margin:auto;width:calc(100% - 32px)}
 .spl>.hd:focus-visible{outline:2px solid var(--focus)}
 .dtb tr.share{background:linear-gradient(90deg,var(--carmine-tint) calc(var(--share,0)*100%),transparent 0)}
 .dtb tr.share:hover td{background:none}
+
+/* ---------- Gallery ---------- */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,min(100%,var(--tile,128px)));justify-content:center;gap:var(--gap,8px);width:100%}
+.gal.fill{grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--tile,128px)),1fr))}
+.gal-t{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;height:var(--tile-h,var(--tile,128px));padding:8px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--panel);color:var(--ink);cursor:pointer;content-visibility:auto;contain-intrinsic-size:auto var(--tile,128px) auto var(--tile-h,var(--tile,128px))}
+.gal-t>img,.gal-t>svg,.gal-t>canvas{width:100%;height:100%;object-fit:contain}
+.gal-t>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;font:11px var(--font-mono);color:var(--mute)}
+.gal-t:hover{border-color:var(--line-strong)}
+.gal-t[aria-selected=true]{border-color:var(--carmine);box-shadow:inset 0 0 0 1px var(--carmine)}
+.gal-t:focus-visible{outline:2px solid var(--focus);outline-offset:2px}

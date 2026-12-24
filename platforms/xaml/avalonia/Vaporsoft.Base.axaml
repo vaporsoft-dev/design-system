@@ -446,6 +446,49 @@
       </Style>
     </ControlTheme>
 
+    <!-- ===================== page dots ===================== -->
+    <ControlTheme x:Key="Vs.PageDot" TargetType="ListBoxItem">
+      <Setter Property="Width" Value="24"/>
+      <Setter Property="Height" Value="24"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusAdorner"><FocusAdornerTemplate><Border BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}" CornerRadius="2"/></FocusAdornerTemplate></Setter>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel Background="Transparent">
+            <Border Name="Dot" Width="8" Height="8" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover /template/ Border#Dot"><Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Ink}"/></Style>
+      <Style Selector="^:selected /template/ Border#Dot">
+        <Setter Property="Width" Value="22"/>
+        <Setter Property="Background" Value="{DynamicResource Vs.Brush.CarmineFill}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.CarmineFill}"/>
+      </Style>
+    </ControlTheme>
+    <ControlTheme x:Key="Vs.PageDot.Vertical" TargetType="ListBoxItem" BasedOn="{StaticResource Vs.PageDot}">
+      <Style Selector="^:selected /template/ Border#Dot"><Setter Property="Width" Value="8"/><Setter Property="Height" Value="22"/></Style>
+    </ControlTheme>
+    <ControlTheme x:Key="{x:Type PipsPager}" TargetType="PipsPager">
+      <Setter Property="HorizontalAlignment" Value="Center"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <StackPanel Orientation="{TemplateBinding Orientation}" Spacing="4">
+            <Button Name="PART_PreviousButton" Classes="ghost small" vs:Icon.Lead="chevron-left" IsVisible="{TemplateBinding IsPreviousButtonVisible}" AutomationProperties.Name="Previous page"/>
+            <ListBox Name="PART_PipsPagerList" Background="Transparent" BorderThickness="0" Padding="0" VerticalAlignment="Center" HorizontalAlignment="Center"
+                     ItemsSource="{Binding TemplateSettings.Pips, RelativeSource={RelativeSource TemplatedParent}}" SelectedIndex="{TemplateBinding SelectedPageIndex, Mode=TwoWay}" ItemContainerTheme="{StaticResource Vs.PageDot}"
+                     ScrollViewer.HorizontalScrollBarVisibility="Hidden" ScrollViewer.VerticalScrollBarVisibility="Hidden">
+              <ListBox.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="{Binding $parent[PipsPager].Orientation}"/></ItemsPanelTemplate></ListBox.ItemsPanel>
+            </ListBox>
+            <Button Name="PART_NextButton" Classes="ghost small" vs:Icon.Lead="chevron-right" IsVisible="{TemplateBinding IsNextButtonVisible}" AutomationProperties.Name="Next page"/>
+          </StackPanel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:vertical /template/ ListBox#PART_PipsPagerList"><Setter Property="ItemContainerTheme" Value="{StaticResource Vs.PageDot.Vertical}"/></Style>
+      <Style Selector="^:vertical /template/ Button#PART_PreviousButton"><Setter Property="vs:Icon.Lead" Value="chevron-up"/></Style>
+      <Style Selector="^:vertical /template/ Button#PART_NextButton"><Setter Property="vs:Icon.Lead" Value="chevron-down"/></Style>
+    </ControlTheme>
+
     <!-- ===================== progress and expander ===================== -->
     <ControlTheme x:Key="{x:Type ProgressBar}" TargetType="ProgressBar">
       <Setter Property="Background" Value="{DynamicResource Vs.Brush.Line}"/>

@@ -11,6 +11,7 @@ The parts an app had to draw itself, for the web and Avalonia:
 - **Dialog** asks a question or shows a form over the dimmed page and waits for the answer: `await Dialog.ConfirmAsync(…)` or `ShowAsync` in Avalonia, `vsDialog.open(dialog)` on the web. Dialogs stack, keep the focus inside and give it back, scroll in a small window, and come in four widths. On the web the snippet is now a `<dialog>`.
 - **Toolbar** holds its tools in groups that move to the next line together when the bar gets narrow. One group can stretch, another stands at the end, and the arrow keys go from button to button. `<vs:Toolbar>` with `<vs:ToolGroup>` in Avalonia, `.tg` on the web.
 - **PixelCanvas** shows a small picture pixel by pixel: zoom at the pointer, pan, a grid, a checkerboard or a plain backdrop, and layers. It tells the app which pixel is under the pointer and when a stroke starts, moves, ends or is cancelled. The new `editor` recipe draws on one.
+- **Gallery** shows pictures in as many columns as fit. In Avalonia only the tiles in view exist, so ten thousand are as fast as ten. The arrow keys go by the lines, and the chosen tile stays chosen when the width or the list changes.
 - **Reorder** lets people put the rows of a list, a tree or a table in another order: by dragging, by a grip, or with Alt+Up and Alt+Down. In Avalonia it is `vs:Reorder.IsEnabled` on a ListBox, a TreeView or a Table; on the web `data-reorder`.
 - Trees and split panes work on the web: opening, selecting and moving by mouse and keys.
 - **Table** has a menu per row with `RowMenu`, a share bar behind the rows with `RowShare`, and columns that can be hidden with `IsVisible` or say how they first sort with `FirstSort`.
@@ -20,7 +21,7 @@ The parts an app had to draw itself, for the web and Avalonia:
 - `Icons.Add("dice", "M4 4h16v16h-16Z")` adds an icon of your own to an Avalonia app, which then works by its name like all others.
 - 15 glyphs: `paint-bucket`, `line`, `rectangle`, `circle`, `triangle`, `checkerboard`, `key-space`, and the buttons and the wheel of the mouse from `mouse-left` to `mouse-scroll-down`.
 
-New look in Avalonia: `TreeView` and `GridSplitter` have the look of the design system. To keep the old one, set `Theme` on the control.
+New look in Avalonia: `TreeView`, `GridSplitter` and `PipsPager` have the look of the design system. To keep the old one, set `Theme` on the control.
 
 Fixed: the buttons in `AppWindow.Tools` did not show in Avalonia.
 

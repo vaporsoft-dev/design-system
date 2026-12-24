@@ -448,6 +448,10 @@
    "file": "pixel-canvas.min.css",
    "needs": []
   },
+  "Gallery": {
+   "file": "gallery.min.css",
+   "needs": []
+  },
   "Reorder": {
    "file": "reorder.min.css",
    "needs": [
