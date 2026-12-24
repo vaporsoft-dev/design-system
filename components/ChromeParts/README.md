@@ -4,6 +4,7 @@ The parts you can add to a title bar, one by one. None of them belongs to a chro
 
 - **Use it for** adding a feature to a title bar you already picked.
 - **Not for** the bar and frame themselves; use WindowChrome.
+- **Try them** in the Window explorer beside this page: any parts, in any chrome, at any width, with the code to copy.
 
 ## Parts
 

@@ -1554,7 +1554,8 @@
   // ---- Chrome parts that don't fit (components/ChromeParts) ---------------------
   // A bar with a More key (.vc-more) keeps what fits in its own width. First the views lose their names,
   // then the parts below go, in this order, and what they do moves into the menu of the More key.
-  var VW_GIVE = ['.vc-s', '.vc-acct', '.vc-id', '.vc-loom', '.vc-menu', '.vc-k:has(>.vc-n)', '.vc-mw:has(>[data-act=snap])', '[data-act=full]', '[data-act=fold]', '.vc-mw:has(>.vc-tk)', '[data-vw-panel]', '.vc-tabs', '.vc-find', '.vc-path', '.vc-tk', '.vc-views', '.vc-g', '[data-act=pin]'];
+  var VW_GIVE = ['.vc-s', '.vc-acct', '.vc-id', '.vc-loom', '.vc-menu', '.vc-k:has(>.vc-n)', '.vc-mw:has(>[data-act=snap])', '[data-act=full]', '[data-act=fold]', '.vc-mw:has(>.vc-tk)', '[data-vw-panel]', '.vc-tabs', '.vc-find', '.vc-path', '.vc-tk', '.vc-views', '.vc-g', '[data-act=pin]',
+    '.vc>:not(.vc-drag,.vc-ctl,.vc-lead,.vc-more,.vc-seal,.vc-t,.vc-mid,.vc-grip,:has(.vc-brand))']; // and last, what is no part of the kit
   function vwFit(bar) {
     var more = bar.querySelector('.vc-more');
     if (!bar.clientWidth || bar.querySelector(VW_OPEN) || (doc.activeElement && doc.activeElement.matches('.vc-find input') && bar.contains(doc.activeElement))) return;

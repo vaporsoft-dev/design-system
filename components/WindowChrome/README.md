@@ -4,6 +4,7 @@ The title bar and frame of a window of your own. There are six chromes. Each is 
 
 - **Use it for** the title bar and frame of a real desktop app.
 - **Not for** a picture of a window on a page; use AppWindow.
+- **Try them** in the Window explorer: every chrome with any parts, in every state, with the code to copy.
 
 Use it for desktop-style windows inside a page, for the real window of an Electron, Tauri or WebView2 app, and as the HTML source of the Avalonia, WPF and WinUI 3 chrome (below). Every corner is square and every window key is a square cell; never circles.
 
