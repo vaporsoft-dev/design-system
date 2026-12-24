@@ -152,7 +152,7 @@
     }
     // Options in lists, comboboxes and the command palette.
     if ((el = closest(t, '[role=option],.opt,.cb7-i,.cp7-i'))) {
-      if (disabled(el)) return;
+      if (disabled(el) || el.matches('.gal > .gal-t')) return; // Gallery handles its own selection mode.
       var list = closest(el, '[role=listbox],.lb,.cb7,.cp7,.dd') || el.parentElement;
       list.querySelectorAll('[role=option],.opt,.cb7-i,.cp7-i').forEach(function (o) {
         var on = o === el; o.classList.toggle('on', on); o.classList.toggle('hi', on);
@@ -312,6 +312,7 @@
   doc.addEventListener('keydown', function (e) {
     if (e.key !== ' ' && e.key !== 'Enter') return;
     var el = e.target;
+    if (el.matches && el.matches('.gal > .gal-t')) return; // The gallery owns Space and Enter.
     if (!el.matches || el.matches('button,a,input,textarea,select,[contenteditable]')) return;
     if (!el.matches('[role=checkbox],[role=radio],[role=switch],[role=button],[role=tab],[role=option],.acc-s')) return;
     e.preventDefault(); el.click();
@@ -1351,26 +1352,59 @@
   });
 
   // ---- Gallery ------------------------------------------------------------------
-  // .gal: one tile is chosen, and the arrow keys go by the columns that are there now.
-  function galTiles(el) { return Array.prototype.slice.call(el.querySelectorAll('.gal-t')); }
-  function galSelect(el, tile) {
-    galTiles(el).forEach(function (t) { t.setAttribute('aria-selected', t === tile); t.tabIndex = t === tile ? 0 : -1; });
-    tile.focus(); tell(el, 'vs:select', { item: tile });
-  }
+  // Galleries select one item by default. A multiselect listbox moves focus without
+  // discarding other choices; its host owns item identities and the export plan.
   each('gal', function (el) {
-    var tiles = galTiles(el), at = el.querySelector('[aria-selected=true]') || tiles[0];
-    tiles.forEach(function (t) { t.tabIndex = t === at ? 0 : -1; });
-    el.addEventListener('click', function (e) { var t = closest(e.target, '.gal-t'); if (t) galSelect(el, t); });
-    el.addEventListener('dblclick', function (e) { var t = closest(e.target, '.gal-t'); if (t) tell(el, 'vs:open', { item: t }); });
+    var tiles = function () { return Array.from(el.children).filter(function (t) { return t.classList.contains('gal-t'); }); };
+    var available = function (t) { return !t.hidden && !t.hasAttribute('disabled') && t.getAttribute('aria-disabled') !== 'true'; };
+    var multiple = function () { return el.getAttribute('aria-multiselectable') === 'true'; };
+    function tabStop(all, at) {
+      var visible = all.filter(available);
+      if (!at || !visible.includes(at)) at = visible.find(function (t) { return t.tabIndex === 0; }) ||
+        visible.find(function (t) { return t.getAttribute('aria-selected') === 'true'; }) || visible[0];
+      all.forEach(function (t) { var stop = t === at ? 0 : -1; if (t.tabIndex !== stop) t.tabIndex = stop; });
+    }
+    function move(tile, choose) {
+      var all = tiles();
+      if (!all.includes(tile) || !available(tile)) return;
+      tabStop(all, tile);
+      if (choose) {
+        if (multiple()) tile.setAttribute('aria-selected', tile.getAttribute('aria-selected') !== 'true');
+        else all.forEach(function (t) { t.setAttribute('aria-selected', t === tile); });
+      }
+      tile.focus();
+      if (choose) tell(el, 'vs:select', { item: tile });
+    }
+    tabStop(tiles());
+    new MutationObserver(function () { tabStop(tiles()); }).observe(el, {
+      childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'aria-disabled', 'disabled']
+    });
+    el.addEventListener('click', function (e) { var t = closest(e.target, '.gal-t'); if (t) move(t, true); });
+    el.addEventListener('dblclick', function (e) { var t = closest(e.target, '.gal-t'); if (t && t.parentElement === el && available(t)) tell(el, 'vs:open', { item: t }); });
     el.addEventListener('keydown', function (e) {
-      var t = closest(e.target, '.gal-t'), all = galTiles(el), i = all.indexOf(t), wide = 1, last = all.length - 1; if (!t || t !== e.target || e.ctrlKey || e.metaKey || e.altKey) return;
+      var t = closest(e.target, '.gal-t');
+      if (!t || t !== e.target || t.parentElement !== el || !available(t) || e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.key === 'Enter') { e.preventDefault(); tell(el, 'vs:open', { item: t }); return; }
-      while (wide <= last && all[wide].offsetTop === all[0].offsetTop) wide++;
-      // Down from the line before the last goes to its last tile where none is below this one.
-      var down = i + wide <= last ? i + wide : Math.floor(i / wide) < Math.floor(last / wide) ? last : i;
-      var to = { ArrowLeft: i - 1, ArrowRight: i + 1, ArrowUp: i - wide, ArrowDown: down, Home: 0, End: last, ' ': i }[e.key];
-      if (to === undefined) return;
-      e.preventDefault(); if (all[to]) galSelect(el, all[to]);
+      if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End', ' '].includes(e.key)) return;
+      e.preventDefault();
+      var grid = tiles().filter(function (item) { return !item.hidden; }), target;
+      if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+        // Disabled tiles occupy a column; filtered tiles do not. Choose the nearest
+        // available column on the next available row, including a short last row.
+        var wide = 1, i = grid.indexOf(t), step = e.key === 'ArrowUp' ? -1 : 1;
+        while (wide < grid.length && grid[wide].offsetTop === grid[0].offsetTop) wide++;
+        for (var row = Math.floor(i / wide) + step; !target && row >= 0 && row * wide < grid.length; row += step) {
+          var best = Infinity;
+          grid.slice(row * wide, (row + 1) * wide).forEach(function (item, col) {
+            var distance = Math.abs(col - i % wide);
+            if (available(item) && distance < best) { target = item; best = distance; }
+          });
+        }
+      } else {
+        var all = grid.filter(available), at = all.indexOf(t);
+        target = all[{ ArrowLeft: at - 1, ArrowRight: at + 1, Home: 0, End: all.length - 1, ' ': at }[e.key]];
+      }
+      if (target) move(target, e.key === ' ' || !multiple());
     });
   });
 

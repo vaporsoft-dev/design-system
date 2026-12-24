@@ -273,6 +273,27 @@ window.partsCheck = {};
     is('the arrows', [go('ArrowDown'), go('ArrowRight'), go('ArrowDown'), go('ArrowDown')], [6, 7, 10, 10]);
     is('up and the ends', [go('ArrowUp'), go('End'), go('Home'), go('ArrowUp')], [6, 10, 0, 0]);
     go('Enter'); is('Enter opens', log, [0]);
+    // Multiple selection is opt-in: arrows move focus; Space toggles and Enter opens.
+    el.setAttribute('aria-multiselectable', 'true');
+    const selected = () => [...el.children].flatMap((t, i) => t.getAttribute('aria-selected') === 'true' ? [i] : []);
+    el.children[3].click(); is('click adds without clearing', selected(), [0, 3]);
+    go('ArrowRight'); is('multiple focus without selection', [now(), selected()], [4, [0, 3]]);
+    go(' '); is('Space toggles', selected(), [0, 3, 4]);
+    go('Enter'); is('Enter activates without changing the selection', [log.at(-1), selected()], [4, [0, 3, 4]]);
+    el.children[3].hidden = true; el.children[5].hidden = true;
+    await new Promise((r) => setTimeout(r));
+    is('navigation skips filtered tiles', go('ArrowRight'), 6);
+    go(' '); el.children[3].hidden = false;
+    is('filtering preserves membership', selected(), [0, 3, 4, 6]);
+    el.children[3].click(); is('click removes a selected tile', selected(), [0, 4, 6]);
+    el.children[3].hidden = true; await new Promise((r) => setTimeout(r));
+    is('filtering the tab stop keeps the list reachable', [...el.children].filter((t) => !t.hidden && t.tabIndex === 0).length, 1);
+    el.children[3].hidden = el.children[5].hidden = false;
+    el.children[1].setAttribute('aria-disabled', 'true');
+    el.children[4].click();
+    is('unavailable tiles still occupy their grid column', [go('ArrowDown'), go('ArrowUp')], [8, 4]);
+    el.children[1].click(); is('disabled tile ignores a click', now(), 4);
+
   };
 
   parts.ViewFrame = async (page, is) => {
