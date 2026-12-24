@@ -122,7 +122,41 @@ frame.addEventListener('vs:window', async (e) => {
 
 The shell's bar (and the spine of Selvedge) has `app-region: drag`, and every button, link, field, label, tab and menu item in it has `no-drag`, so Electron and WebView2 move the window natively. Add `.vc-nodrag` to anything else in the bar that must take clicks. Tauri uses `data-tauri-drag-region` instead, which only works on the element that carries it: put it on the `.vc`, its seal and title, and each `.vc-drag`.
 
-@@NATIVE@@
+## Avalonia, WPF and WinUI 3
+
+`vs:AppWindow` is a window with all of this. Its properties have the same names on the three platforms:
+
+```xml
+<vs:AppWindow Title="Akira" Subtitle="cpu.package" Mark="彰" Look="Plate" ShowPin="True" ShowSnap="True" ShowPanelKey="True">
+  <vs:AppWindow.Tools>
+    <vs:AppMenu Menu="…"/>
+    <vs:HistoryKeys CanGoBack="True"/>
+    <vs:LockSwitch/>
+    <vs:AlertKey Count="3"/>
+  </vs:AppWindow.Tools>
+  …
+</vs:AppWindow>
+```
+
+| Property | What it does |
+| --- | --- |
+| `Look` | `Plate`, `Shoji`, `Perch`, `Selvedge`, `Studio` or `Tool`. `System`, the default, is Plate on Windows, Shoji on macOS and Perch on Linux. It can change while the window shows. |
+| `Title`, `Subtitle`, `Mark` | The name, a second text and the kanji on the seal. |
+| `Menu` | A menu bar. |
+| `Tools` | The parts of ChromeParts and controls of your own. Write them in any order: the chrome knows where each part goes. |
+| `ShowPin`, `ShowFullScreen`, `ShowCollapse`, `ShowSnap`, `ShowPanelKey` | The keys that are not there by themselves. |
+| `Sidebar`, `SidebarWidth`, `IsSidebarOpen` | The side panel. In Shoji it runs up through the bar. |
+| `StatusBar` | The status line. |
+
+The bar is a control of its own, `vs:VsTitleBar`, drawn by the same code on all three (`platforms/xaml/shared`). It reports with `ActionRequested` what a key asks for (`Minimise`, `Maximise`, `Restore`, `Close`, `Pin`, `FullScreen`, `Collapse`, or `Snap` with its `Zone`) and shows the state it is given in `IsActive`, `IsMaximised`, `IsFullScreen`, `IsPinned` and `IsCollapsed`. When it gets narrow, its parts move under a More key.
+
+For a window that is no `AppWindow`:
+
+- **Avalonia:** put a `vs:VsWindowFrame` in it, with the properties above and `Center` and `Footer`, and set `DrivesWindow="True"`, or call `VsChrome.Attach(window, frame)`. It turns the system decorations off, moves the window by the bar, resizes it from the edges and `ShowGrip`, and runs the keys. A view model takes the keys with `ActionCommand`; pass `captionKeys: false` then.
+- **WPF:** give it the style `Vs.Window` (Plate), `Vs.Window.Shoji`, `.Perch`, `.Selvedge`, `.Studio` or `.Tool`, and set the properties above on `vs:VsChrome`: `vs:VsChrome.Subtitle="sensors"`, `<vs:VsChrome.Tools>`. Moving, double-click, snapping and edge resizing stay the system's own (`System.Windows.Shell.WindowChrome`). The keys run commands of `VsChrome`, such as `VsChrome.PinCommand`, so a menu can run them too.
+- **WinUI 3:** put a `vs:VsTitleBar` in the first row and call `VsChrome.Attach(window, bar)` after `InitializeComponent()`. The bar becomes the drag region, and the minimise, maximise and close keys become Windows' own, so Windows 11 shows its snap layouts on Maximise. For Selvedge use `AppWindow`: only there the spine has a place.
+
+Crop marks are for a picture of a window, so a real window has none. WPF can't space letters, so names stand closer there.
 
 ## Rules
 

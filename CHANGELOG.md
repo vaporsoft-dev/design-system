@@ -2,6 +2,24 @@
 
 Every package (npm `@vaporsoft-dev/design-system`, NuGet `Vaporsoft.DesignSystem.Wpf`, `Vaporsoft.DesignSystem.WinUI` and `Vaporsoft.DesignSystem.Avalonia`) shares one version, the one in `package.json`, tagged `v<version>` when released. Each change that raises the version adds its lines under that version's heading (see README, Versions).
 
+## 0.5.0-alpha
+
+New window chromes, and everything a title bar can hold as parts that fit all of them, on the web, in Avalonia, WPF and WinUI 3.
+
+- **Four chromes** take the place of the Windows, macOS and GNOME looks: **Plate** for Windows, with cells split by hairlines and a carmine frame; **Shoji** for macOS, with three square lights and a side panel that runs up through the bar; **Perch** for Linux, with square plates and the pages in the middle; and **Selvedge**, a dark spine with the name of the app down it. **Studio** and **Tool** stay.
+- **21 parts** for any chrome: app menu, back and forward, path, plate id, menu bar, tabs, view switcher, command field, read-only switch, other windows, loom progress, alerts, account, side panel, pin to top, full screen, roll up, snap layouts, status line, resize grip and crop marks (web only). On the web they are the classes of `ChromeParts`; in an app they are controls such as `vs:AppMenu` and `vs:LockSwitch` for the `Tools` of `vs:AppWindow`.
+- When a bar gets narrow, the parts leave one by one and what they do moves under a **More** key.
+- The window can **snap** to a half, a third or a quarter of its screen, **roll up** to its title bar and fold its **side panel** away, on all platforms.
+- A chrome can change while the window shows. The title bar of the three app platforms is now one piece of code.
+
+What you have to change:
+
+- `Look="Windows"`, `Mac` and `Gnome` are now `Plate`, `Shoji` and `Perch`. The classes `vc--win`, `vc--mac` and `vc--gnome` are now `vc--plate`, `vc--shoji` and `vc--perch`, with new markup inside (see WindowChrome).
+- `AppWindow.Tabs` is gone: put a `vs:ChromeTabs` in its `Tools`.
+- **Avalonia:** `VsWindowFrame` has `Look` instead of the classes `mac`, `gnome`, `studio` and `tool`. `Brand` and `Tabs` are gone, `Tools` is a list, and `ActionRequested` gives a `VsWindowRequest` with the `Action`.
+- **WPF:** the styles `Vs.Window.Mac` and `.Gnome` are now `Vs.Window.Shoji` and `.Perch`. `VsChrome.TitleContent` is `VsChrome.Menu`, `VsChrome.Tools` is a list, and `Tabs`, `PlateId`, `ShowBack`, `BackCommand` and `MainMenu` are parts in it. The `Vs.ChromeTab` styles are gone.
+- **WinUI 3:** `VsTitleBar.Look` is a `WindowLook`, `Tools` is a list, `Brand` and `Tabs` are parts in it, and `ActionRequested` gives a `VsWindowRequest`. `VsChromeButton` and its styles are gone: use `vs:ChromeKey`.
+
 ## 0.4.0-alpha
 
 The parts an app had to draw itself, for the web, Avalonia, WPF and WinUI 3. The names and properties are the same in the last three.

@@ -1,4 +1,4 @@
-# Vaporsoft design system 0.4.0-alpha
+# Vaporsoft design system 0.5.0-alpha
 
 > Clean-room look for apps and sites: white or ink grounds, 1 px lines, square corners, mono labels and one carmine accent. Light and dark. Packages for Avalonia, WPF, WinUI 3 and the web.
 
@@ -7,7 +7,7 @@ This file is enough to choose a component. For its properties, allowed values an
 Where the files are:
 
 - npm: `node_modules/@vaporsoft-dev/design-system/agent/`
-- NuGet: `~/.nuget/packages/vaporsoft.designsystem.avalonia/0.4.0-alpha/agent/` (or `vaporsoft.designsystem.wpf`)
+- NuGet: `~/.nuget/packages/vaporsoft.designsystem.avalonia/0.5.0-alpha/agent/` (or `vaporsoft.designsystem.wpf`)
 - Web: https://vaporsoft-dev.github.io/design-system/agent/index.json
 
 ## Rules
@@ -27,7 +27,7 @@ Where the files are:
 Avalonia 12.2 or later in 12, .NET 10. Works with trimming and native AOT.
 
 ```sh
-dotnet add package Vaporsoft.DesignSystem.Avalonia --version 0.4.0-alpha
+dotnet add package Vaporsoft.DesignSystem.Avalonia --version 0.5.0-alpha
 ```
 
 `App.axaml` needs one line and nothing else, no FluentTheme:
@@ -83,6 +83,7 @@ public partial class MainWindow : AppWindow
 - Set `x:DataType` on the window or page for compiled bindings.
 - A web component without a control here is in `agent/snippets/<Name>.axaml`, ready to paste.
 - `Toast.Show(this, "Saved")` shows a message from any control.
+- The title bar: `Look` picks the chrome (`Plate`, `Shoji`, `Perch`, `Selvedge`, `Studio`, `Tool`; leave it out to follow the computer). Its parts go in `<vs:AppWindow.Tools>` in any order: `vs:AppMenu`, `vs:HistoryKeys`, `vs:PathBar`, `vs:ChromeTabs`, `vs:ViewSwitcher`, `vs:CommandField`, `vs:LockSwitch`, `vs:WindowList`, `vs:LoomProgress`, `vs:AlertKey`, `vs:AccountKey`, `vs:PlateId`, or a `vs:ChromeKey` of your own. `ShowPin`, `ShowSnap`, `ShowFullScreen`, `ShowCollapse` and `ShowPanelKey` add keys. What does not fit moves under a More key by itself.
 - Tools for the content below: `<vs:Toolbar>` with a `<vs:ToolGroup>` for each kind of tool. Groups wrap whole; `Stretch` fills the line, `AtEnd` goes to its far end.
 - A small picture to draw on or look at closely: `<vs:PixelCanvas Source="{Binding Picture}" StrokeStarted="…" StrokeMoved="…"/>`. Draw into your bitmap and call `Refresh()`. See the recipe `EditorPage`.
 - Many pictures: `<vs:Gallery ItemsSource="…" TileWidth="120" TileHeight="144">` with an `ItemTemplate`, never a WrapPanel in a ScrollViewer.
@@ -101,6 +102,21 @@ public partial class MainWindow : AppWindow
 Which control:
 
 - `vs:AppWindow`: the window of an app: title bar, sidebar, page and status bar. As the main window of every app. It draws the title bar and shows toasts.
+- `vs:VsTitleBar`: the title bar of a window, in one of six chromes. In a window that is not an AppWindow.
+- `vs:ChromeKey`: a key in the title bar, with an icon, a text or both. In AppWindow.Tools, for an action that every page has.
+- `vs:AppMenu`: the mark and name of the app as one key, with an arrow because it opens a menu. In AppWindow.Tools, for what belongs to the whole app: settings, updates, about. It takes the place of the seal and the title.
+- `vs:CommandField`: a field in the title bar that opens the command palette or a search. In AppWindow.Tools, when an app has many commands. Handle Click or bind Command.
+- `vs:LockSwitch`: shows whether the document can be edited, and is the switch for it. In AppWindow.Tools, for a document that opens read-only.
+- `vs:WindowList`: counts the other windows of the app and brings one forward. It fills itself, and hides while there are none. In AppWindow.Tools, when an app can have more windows.
+- `vs:AlertKey`: a bell with the number of new messages in Count. In AppWindow.Tools, to open the notifications.
+- `vs:AccountKey`: who is signed in, as a square tile with two letters. In AppWindow.Tools, with a Menu for the account.
+- `vs:LoomProgress`: work in the background as nine squares that fill one after the other. In AppWindow.Tools, for work that goes on while you change pages.
+- `vs:PlateId`: a document number between two corner marks. In AppWindow.Tools, when documents have a number.
+- `vs:HistoryKeys`: back and forward through where you have been. In AppWindow.Tools, when pages open from each other.
+- `vs:ChromeGroup`: keys that belong together. PathBar, ViewSwitcher and ChromeTabs are made of it. Through one of those.
+- `vs:PathBar`: where you are, as steps that you can press. The last one is the page you are on. In AppWindow.Tools, when pages or folders lie inside each other.
+- `vs:ViewSwitcher`: the two to five main pages of an app, in the title bar. In AppWindow.Tools of an app without a sidebar.
+- `vs:ChromeTabs`: open documents in the title bar, with a key for a new one. In AppWindow.Tools, when one window holds several documents.
 - `vs:AppPage`: a page of an app: its head, then its sections below each other, with the right spaces. As the root of every screen. It scrolls by itself.
 - `vs:PageHeader`: the head of a page: seal, number, path, document id, title and actions. Only when a screen is not an AppPage.
 - `vs:Section`: a captioned box of rows: a group of settings, details or anything else. To group what belongs together on an AppPage. Draws the box and the lines between the rows.
@@ -178,7 +194,7 @@ Which control:
 .NET 10 on Windows. The controls are those of the Avalonia list above, with the same names and properties.
 
 ```sh
-dotnet add package Vaporsoft.DesignSystem.Wpf --version 0.4.0-alpha
+dotnet add package Vaporsoft.DesignSystem.Wpf --version 0.5.0-alpha
 ```
 
 ```xml
@@ -191,7 +207,7 @@ dotnet add package Vaporsoft.DesignSystem.Wpf --version 0.4.0-alpha
 ```
 
 - The main window is a `vs:AppWindow` and every screen a `vs:AppPage`, as in Avalonia. In the XAML, `xmlns` is WPF's own and `xmlns:vs="urn:vaporsoft"`; the classes derive from `AppWindow` and `AppPage`. `agent/recipes/wpf/MainWindow.xaml` is one to copy.
-- A window that is no `AppWindow` gets its frame, colours and font from `Style="{DynamicResource Vs.Window}"` (or `Vs.Window.Mac`, `.Gnome`, `.Studio`, `.Tool`).
+- A window that is no `AppWindow` gets its frame, colours and font from `Style="{DynamicResource Vs.Window}"` (or `Vs.Window.Shoji`, `.Perch`, `.Selvedge`, `.Studio`, `.Tool`).
 - Change the theme with `((VaporsoftTheme)Application.Current.Resources).Choice = ThemeChoice.Dark;`.
 - Plain controls have the look. Variants are styles: `Style="{StaticResource Vs.Button.Primary}"`, also `Ghost`, `Outline`, `Ink`, `Danger`, `DangerQuiet`, each with `.Small`, `.Large` and `.Icon`; `Vs.Switch` for a CheckBox and `Vs.TextArea` for a TextBox.
 - Text: `Style="{StaticResource Vs.Text.H2}"`, also `H1`, `H3`, `Lead`, `Body`, `Small`, `Row`, `Note`, `Key`, `Value`, `Mono`.

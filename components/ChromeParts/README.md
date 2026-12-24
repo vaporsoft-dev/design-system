@@ -44,3 +44,25 @@ From left to right: app menu, back and forward, path, plate id, menu bar, tabs, 
 - `data-vw-panel` folds the side panel.
 - A place in the snap menu sends `vs:window` with `detail.action` `snap` and `detail.zone` `{ x, y, w, h }`. With no host, a window with `data-vw-resize` takes that place in the page.
 - The More key follows the width of the window, not of the screen. Parts leave in this order: subtitle, account, plate id, loom progress, menu bar, alerts, snap, full screen, roll up, other windows, side panel, tabs, command field, path, read-only switch, view switcher, back and forward, pin. The app menu, the drag region, minimise, maximise and close always stay.
+
+## Avalonia, WPF and WinUI 3
+
+Each part is a control for the `Tools` of `vs:AppWindow` (or of `vs:VsTitleBar`). They are the same on all three platforms, take the looks of the chrome they stand in, and go to their place by themselves.
+
+| Part | Control |
+| --- | --- |
+| App menu | `<vs:AppMenu Menu="…"/>`, a `MenuFlyout` in Avalonia and WinUI 3, a `ContextMenu` in WPF |
+| Back and forward | `<vs:HistoryKeys CanGoBack="True"/>`, with the events `Back` and `Forward` |
+| Path | `<vs:PathBar ItemsSource="…"/>`, or a `vs:ChromeKey` for each step |
+| Plate id | `<vs:PlateId Text="VS-AK-01"/>` |
+| Menu bar | the `Menu` of the window |
+| Tabs | `<vs:ChromeTabs ShowAdd="True">` with a `vs:ChromeKey` for each document; `SelectedIndex`, `Selected`, `Added` |
+| View switcher | `<vs:ViewSwitcher>` with a `vs:ChromeKey Icon="cpu" Text="Sensors"` for each page |
+| Command field | `<vs:CommandField Hint="Ctrl K"/>` |
+| Read-only switch | `<vs:LockSwitch IsEditing="False"/>` |
+| Other windows | `<vs:WindowList/>`, which finds the windows of the app itself |
+| Loom progress | `<vs:LoomProgress Value="62"/>`, from 0 to 100 |
+| Alerts, account | `<vs:AlertKey Count="3"/>`, `<vs:AccountKey Initials="CA"/>` |
+| A key of your own | `<vs:ChromeKey Icon="settings" ToolTip.Tip="Settings"/>`; any other control works as well |
+| Side panel, pin, full screen, roll up, snap layouts | `ShowPanelKey`, `ShowPin`, `ShowFullScreen`, `ShowCollapse` and `ShowSnap` of the window |
+| Status line, resize grip | the `StatusBar` of the window, `ShowGrip` of `VsWindowFrame` (`ResizeMode="CanResizeWithGrip"` in WPF) |
