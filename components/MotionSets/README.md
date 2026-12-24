@@ -7,7 +7,7 @@ Every product picks **one** set and uses it everywhere, so busy, done, error and
 
 | Set | Busy | Done | Error | Enter | Fits |
 | --- | --- | --- | --- | --- | --- |
-| Loom 仮 | the weave chases its edge, 0.9 s | the 済 seal stamps in, 220 ms | one 2 px nudge left and back | rises 8 px, 200 ms | NFTY, the site |
+| Loom 仮 | the nine squares fill in reading order, 2.4 s | the 済 seal stamps in, 220 ms | one 2 px nudge left and back | rises 8 px, 200 ms | NFTY, the site |
 | Scan 走 | a 2 px line sweeps the bottom edge, 1.4 s | a line draws under the label | the frame flashes danger once | wipes in from the left | Kata, Akira, consoles |
 | Ticks 点 | three 3 px squares step, 0.9 s | a check ticks on | the mark blinks twice | types in | text-heavy places |
 | Quiet 静 | the label breathes 55–100% | fades in | holds still, colour only | fades in, 160 ms | settings, dense tools |

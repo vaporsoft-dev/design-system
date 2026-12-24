@@ -252,6 +252,7 @@
   </DrawingBrush>
   <SolidColorBrush x:Key="Vs.Brush.hdr.Background" Color="#E0050608"/>
   <SolidColorBrush x:Key="Vs.Brush.i.Background" Color="#FF3178C6"/>
+  <SolidColorBrush x:Key="Vs.Brush.i.Background2" Color="#38FFFFFF"/>
   <SolidColorBrush x:Key="Vs.Brush.i.Border" Color="#4D000000"/>
   <SolidColorBrush x:Key="Vs.Brush.i.Border2" Color="#1F000000"/>
   <SolidColorBrush x:Key="Vs.Brush.Icon" Color="#FF067647"/>
