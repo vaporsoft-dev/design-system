@@ -146,7 +146,7 @@ public partial class DetailList
     /// <inheritdoc/>
     protected override void PrepareContainerForItemOverride(DependencyObject element, object item)
     {
-        if (element == item || element is not Detail row) return;
+        if (ReferenceEquals(element, item) || element is not Detail row) return;
         // The base would show the item itself as the content.
         row.DataContext = item;
         Kit.SetTitle(row, Detail.TitleProperty, TitleBinding, item);
@@ -170,7 +170,7 @@ public partial class Sidebar
     protected override void PrepareContainerForItemOverride(DependencyObject element, object item)
     {
         base.PrepareContainerForItemOverride(element, item);
-        if (element == item || element is not SidebarItem row) return;
+        if (ReferenceEquals(element, item) || element is not SidebarItem row) return;
         Kit.SetTitle(row, SidebarItem.TitleProperty, TitleBinding, item);
         Kit.Set(row, SidebarItem.IconProperty, IconBinding);
         Kit.Set(row, SidebarItem.DetailProperty, DetailBinding);
@@ -206,7 +206,10 @@ static class Choice
     static void Again(object sender, SelectionChangedEventArgs e)
     {
         var list = (Selector)sender;
-        if (e.OriginalSource != sender || list.SelectedIndex >= 0 || list.Items.Count == 0 || e.RemovedItems.Count == 0) return;
+#if !WINUI
+        if (e.OriginalSource != sender) return; // from a list inside this one
+#endif
+        if (list.SelectedIndex >= 0 || list.Items.Count == 0 || e.RemovedItems.Count == 0) return;
         var again = list.Items.IndexOf(e.RemovedItems[0]);
         if (again >= 0) Kit.Write(list, Selector.SelectedIndexProperty, again);
     }
@@ -226,7 +229,7 @@ public partial class Segments
     protected override void PrepareContainerForItemOverride(DependencyObject element, object item)
     {
         base.PrepareContainerForItemOverride(element, item);
-        if (element == item || element is not Segment choice) return;
+        if (ReferenceEquals(element, item) || element is not Segment choice) return;
         Kit.SetTitle(choice, Segment.TitleProperty, TitleBinding, item);
         Kit.Set(choice, Segment.IconProperty, IconBinding);
     }
@@ -365,7 +368,7 @@ public partial class NotificationList
     protected override void PrepareContainerForItemOverride(DependencyObject element, object item)
     {
         base.PrepareContainerForItemOverride(element, item);
-        if (element == item || element is not Notification n) return;
+        if (ReferenceEquals(element, item) || element is not Notification n) return;
         n.DataContext = item;
         Kit.SetTitle(n, Notification.TitleProperty, TitleBinding, item);
         Kit.Set(n, Notification.MessageProperty, MessageBinding);

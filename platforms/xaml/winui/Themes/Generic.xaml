@@ -1,0 +1,6 @@
+<!-- WinUI looks here for the look of a control in this library. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+  <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="ms-appx:///Vaporsoft.DesignSystem.WinUI/Vaporsoft.Kit.xaml"/>
+  </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>

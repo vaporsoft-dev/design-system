@@ -9,5 +9,7 @@ build/
 /platforms/**/obj/
 /scripts/**/bin/
 /scripts/**/obj/
+/agent/**/bin/
+/agent/**/obj/
 /samples/**/bin/
 /samples/**/obj/

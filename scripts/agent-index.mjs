@@ -85,15 +85,18 @@ for (const [word, names] of Object.entries(json('icons/words.json'))) for (const
 const glyphs = manifest.filter((i) => i.set === 'Glyphs');
 const icons = Object.fromEntries(manifest.map((i) => [i.name, [i.group.toLowerCase(), ...(words[i.name] || [])].join(', ')]));
 
-// ---------- WPF ----------
+// ---------- WPF and WinUI 3 ----------
+// WinUI 3 has no file controls yet.
 const styles = [...read('platforms/xaml/wpf/Vaporsoft.Controls.xaml').matchAll(/x:Key="(Vs\.(?:Button|CheckBox|RadioButton|Switch|TextBox|TextArea|ComboBox|Slider)[\w.-]*)" TargetType="(\w+)"/g)].map(([, k]) => k);
 // The vs: controls are the same as in Avalonia; only what stands around them is written differently.
-const examples = (platform) => Object.fromEntries(Object.entries(CONTROLS).map(([name, c]) => [`vs:${name}`, dialect(platform, c.example)]));
+const examples = (platform, without = []) => Object.fromEntries(Object.entries(CONTROLS).filter(([name]) => !without.includes(name)).map(([name, c]) => [`vs:${name}`, dialect(platform, c.example)]));
 const wpf = { examples: examples('wpf'), styles, snippets: Object.fromEntries(components.filter((c) => c.xaml?.wpf).map((c) => [c.name, `agent/snippets/${c.name}.xaml`])) };
+const winuiStyles = ['Controls', 'Base'].flatMap((f) => [...read(`platforms/xaml/winui/Vaporsoft.${f}.xaml`).matchAll(/<Style x:Key="(Vs\.[\w.-]+)"/g)].map(([, k]) => k));
+const winui = { examples: examples('winui', ['FileDrop', 'FilePicker']), styles: winuiStyles };
 
 // ---------- write ----------
 const lines = (items) => items.map((i) => JSON.stringify(i)).join(',\n');
-const recipe = (name, text, page) => ({ name, text, avalonia: `agent/recipes/avalonia/${page}.axaml`, web: `agent/recipes/web/${name}.html` });
+const recipe = (name, text, page) => ({ name, text, avalonia: `agent/recipes/avalonia/${page}.axaml`, wpf: `agent/recipes/wpf/${page}.xaml`, winui: `agent/recipes/winui/${page}.xaml`, web: `agent/recipes/web/${name}.html` });
 const recipes = [
   recipe('settings', 'A settings page: groups of rows, switches, choices, a row that opens.', 'SettingsPage'),
   recipe('list-details', 'A list with a search field, and the details of the selected row beside it.', 'ListDetailsPage'),
@@ -101,15 +104,16 @@ const recipes = [
   recipe('sign-in', 'A form with labels, an error and one primary button.', 'SignInPage'),
   recipe('states', 'Empty, nothing found, loading and error.', 'StatesPage'),
 ];
-for (const r of recipes) for (const f of [r.avalonia, r.web]) if (!existsSync(join(root, f))) throw new Error(`The recipe ${f} is missing`);
+for (const r of recipes) for (const f of [r.avalonia, r.wpf, r.winui, r.web]) if (!existsSync(join(root, f))) throw new Error(`The recipe ${f} is missing`);
 const out = `{
 "name": "Vaporsoft design system", "version": "${version}",
-"about": "One component per line. avalonia: controls for Avalonia, properties with type, default and allowed values. wpf: the vs: controls have the same names and properties there; its examples, styles and snippets. web: HTML to copy, the stylesheets it needs and its classes. icons: name, then its group and words to search by.",
+"about": "One component per line. avalonia: controls for Avalonia, properties with type, default and allowed values. wpf: the vs: controls have the same names and properties there; its examples, styles and snippets. winui: the same for WinUI 3, without snippets. web: HTML to copy, the stylesheets it needs and its classes. icons: name, then its group and words to search by.",
 "recipes": ${JSON.stringify(recipes)},
 "avalonia": [
 ${lines(avalonia)}
 ],
 "wpf": ${JSON.stringify(wpf)},
+"winui": ${JSON.stringify(winui)},
 "web": [
 ${lines(web)}
 ],
@@ -143,9 +147,9 @@ const fill = {
 const guide = read('agent/guide.md').replace(/\{\{(\w+)\}\}/g, (all, k) => { if (!(k in fill)) throw new Error(`agent/guide.md: nothing to fill ${all} with`); return fill[k]; });
 writeFileSync(join(root, 'agent/llms.txt'), guide);
 
-// The project of the recipes asks for this version of the package.
-const sample = 'agent/recipes/avalonia/Sample.csproj';
-writeFileSync(join(root, sample), read(sample).replace(/(Include="Vaporsoft\.DesignSystem\.Avalonia" Version=")[^"]*/, `$1${version}`));
+// The projects of the recipes ask for this version of the package.
+for (const sample of ['agent/recipes/avalonia/Sample.csproj', 'agent/recipes/wpf/Sample.csproj'])
+  writeFileSync(join(root, sample), read(sample).replace(/(Include="Vaporsoft\.DesignSystem\.\w+" Version=")[^"]*/, `$1${version}`));
 
 // Storybook serves them at /llms.txt and /agent/.
 const site = join(root, 'build/site');

@@ -1,4 +1,5 @@
-// Checks the hand-written WinUI 3 chrome (platforms/xaml/winui/Vaporsoft.Chrome.xaml) without Windows:
+// Checks the WinUI 3 dictionaries without Windows: Base, Controls and Kit are well-formed and name only keys that
+// exist, and in the hand-written chrome (platforms/xaml/winui/Vaporsoft.Chrome.xaml):
 //   - the XAML is well-formed;
 //   - every {StaticResource} and {ThemeResource} key exists in it or in the generated winui dictionaries;
 //     StaticResource only names keys defined earlier in the same file (WinUI resolves it while loading, so a key
@@ -6,7 +7,7 @@
 //   - every TemplateBinding in a vs: template names a property of the control (its C# dependency properties or Control's own);
 //   - every Setter Target names an element of its template, and vs: properties set there exist;
 //   - every title bar template has the visual states VsTitleBar.cs asks for.
-// The C# is compiled separately: dotnet build scripts/xaml/winuicheck
+// On Windows, scripts/xaml/winuicheck runs the controls and the sample app: npm run check:winui
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -34,7 +35,7 @@ function wellFormed(text, file) {
     if (m[0] === '&') { fail(`${file}:${line}: a bare &`); continue; }
     const [, close, name, attrs, self] = m;
     const seen = new Set();
-    for (const a of attrs.matchAll(/([\w:.-]+)\s*=/g)) {
+    for (const a of attrs.matchAll(/([\w:.-]+)\s*=\s*(?:"[^"]*"|'[^']*')/g)) {
       if (seen.has(a[1])) fail(`${file}:${line}: <${name}> sets ${a[1]} twice`);
       seen.add(a[1]);
     }
@@ -110,9 +111,18 @@ for (const t of looks) {
 for (const k of ['WindowsTemplate', 'MacTemplate', 'GnomeTemplate', 'StudioTemplate', 'ToolTemplate'])
   if (!chrome.includes(`<Setter Property="${k}" Value="{StaticResource Vs.TitleBar.${k}}"/>`)) fail(`${chromeFile}: the default style doesn't set ${k}`);
 
+// ---------- the controls ----------
+const parts = ['Vaporsoft.Base.xaml', 'Vaporsoft.Controls.xaml', 'Vaporsoft.Kit.xaml'].map((file) => [file, read(file).replace(/<!--[\s\S]*?-->/g, (c) => c.replace(/[^\n]/g, ' '))]);
+const every = new Set([...external, ...own.keys(), ...parts.flatMap(([, text]) => [...keysIn(text)])]);
+for (const [file, text] of parts) {
+  wellFormed(text, file);
+  for (const m of text.matchAll(/\{(?:StaticResource|ThemeResource)\s+(Vs\.[^}\s]+)\s*\}/g))
+    if (!every.has(m[1])) fail(`${file}:${text.slice(0, m.index).split('\n').length}: ${m[1]} is not defined in the winui dictionaries`);
+}
+
 if (errors.length) {
   console.error(errors.join('\n'));
   console.error(`check-winui: ${errors.length} problem(s)`);
   process.exit(1);
 }
-console.log(`check-winui: ${chromeFile} is well-formed; ${own.size} keys, ${templates.length} templates, every resource key and template binding resolves`);
+console.log(`check-winui: ${chromeFile} is well-formed; ${own.size} keys, ${templates.length} templates, every resource key and template binding resolves; the ${parts.length} dictionaries of the controls name only keys that exist`);

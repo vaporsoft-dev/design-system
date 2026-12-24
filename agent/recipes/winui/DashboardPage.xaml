@@ -1,0 +1,27 @@
+<!-- Live numbers. Observable lists feed the chart; the page redraws only what changed. -->
+<vs:AppPage xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:vs="using:Vaporsoft" x:Class="Sample.DashboardPage"
+            Kanji="計" Number="01" Path="Sample / Dashboard" Title="Dashboard">
+  <Grid ColumnSpacing="16">
+    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+    <vs:Stat Title="Processor" Icon="cpu" Value="{Binding Processor}" Format="{}{0:0}" Unit="%" Change="8 cores"/>
+    <vs:Stat Grid.Column="1" Title="Memory" Icon="ram" Value="{Binding Memory}" Format="{}{0:0}" Unit="%" Change="32 GB"/>
+    <vs:Stat Grid.Column="2" Title="Temperature" Icon="thermometer" Value="{Binding Temperature}" Format="{}{0:0}" Unit="°C" Change="Normal" ChangeKind="Ok"/>
+  </Grid>
+
+  <vs:Section Number="01" Title="Last minute" Boxed="False">
+    <vs:LineChart Capacity="60" Labels="-60 s, -30 s, now" Format="{}{0:0}%" Height="200">
+      <vs:LineSeries Title="Processor" Values="{Binding ProcessorHistory}"/>
+      <vs:LineSeries Title="Memory" Values="{Binding MemoryHistory}"/>
+    </vs:LineChart>
+  </vs:Section>
+
+  <vs:Section Number="02" Title="Disks">
+    <vs:Detail Title="System">
+      <vs:Beside Spacing="16"><TextBlock Style="{StaticResource Vs.Text.Value}" Text="412 of 512 GB"/><vs:Meter Value="81" WarnAt="80" DangerAt="95" Width="200"/></vs:Beside>
+    </vs:Detail>
+    <vs:Detail Title="Projects">
+      <vs:Beside Spacing="16"><TextBlock Style="{StaticResource Vs.Text.Value}" Text="640 of 2,000 GB"/><vs:Meter Value="32" WarnAt="80" DangerAt="95" Width="200"/></vs:Beside>
+    </vs:Detail>
+  </vs:Section>
+</vs:AppPage>

@@ -7,7 +7,6 @@ using System.ComponentModel;
 using System.Linq;
 using System.Threading;
 #if WINUI
-using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Automation.Peers;
@@ -16,7 +15,8 @@ using Microsoft.UI.Xaml.Data;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Markup;
 using Windows.Foundation;
-using Windows.System;
+using DispatcherQueuePriority = Microsoft.UI.Dispatching.DispatcherQueuePriority;
+using VirtualKey = Windows.System.VirtualKey;
 using BindingBase = Microsoft.UI.Xaml.Data.Binding;
 using ListBase = Microsoft.UI.Xaml.Controls.ListView;
 using RowBase = Microsoft.UI.Xaml.Controls.ListViewItem;
@@ -511,7 +511,10 @@ public sealed partial class TableRow : RowBase
         DefaultStyleKey = typeof(TableRow);
         _table = table;
         // Without a context of their own the cells would look for their values in the slot.
-        Content = Cells = new TableCells { Table = table, DataContext = null };
+        Cells = new TableCells { Table = table, DataContext = null };
+#if !WINUI
+        Content = Cells;
+#endif
         SetBinding(HeightProperty, new Binding { Source = table, Path = new PropertyPath(nameof(Table.RowHeight)) });
         Rebuild();
     }
@@ -537,6 +540,14 @@ public sealed partial class TableRow : RowBase
 
     /// <inheritdoc/>
 #if WINUI
+    // The list of WinUI keeps putting the slot in Content, so the template has a place for the cells.
+    protected override void OnApplyTemplate()
+    {
+        base.OnApplyTemplate();
+        ((Border)GetTemplateChild("PART_Cells")).Child = Cells;
+    }
+
+    /// <inheritdoc/>
     protected override void OnDoubleTapped(DoubleTappedRoutedEventArgs e)
     {
         base.OnDoubleTapped(e);

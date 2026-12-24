@@ -27,7 +27,11 @@ const DIALECTS = {
   winui: (xaml) => common(xaml)
     .replace('xmlns:vs="urn:vaporsoft"', 'xmlns:vs="using:Vaporsoft"')
     .replace(/(<ToggleSwitch[^>]*?) IsChecked=/g, '$1 IsOn=')
-    .replace(/ ToolTip\.Tip=/g, ' ToolTipService.ToolTip='),
+    .replace(/ ToolTip\.Tip=/g, ' ToolTipService.ToolTip=')
+    // A binding goes one way unless it says otherwise.
+    .replace(/ (Text|IsOn|SelectedItem|Choice)="\{Binding (\w+)\}"/g, ' $1="{Binding $2, Mode=TwoWay}"')
+    // A window has no size of its own; it is set in code.
+    .replace(/(<vs:AppWindow[^>]*?) Width="\d+" Height="\d+"/, '$1'),
 };
 
 /** An Avalonia example in the XAML of another platform: avalonia, wpf or winui. */

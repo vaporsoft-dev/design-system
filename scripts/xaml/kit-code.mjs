@@ -79,7 +79,7 @@ const PLATFORMS = {
   winui: {
     using: ['System', 'System.Collections', 'System.Collections.Generic', 'Microsoft.UI.Xaml', 'Microsoft.UI.Xaml.Controls', 'Microsoft.UI.Xaml.Data', 'Microsoft.UI.Xaml.Media'],
     enums: () => true,
-    bases: { TemplatedControl: 'Control', StyledElement: 'FrameworkElement', ListBox: 'ListView', ListBoxItem: 'ListViewItem' },
+    bases: { TemplatedControl: 'Control', StyledElement: 'FrameworkElement', Column: 'DependencyObject', ListBox: 'ListView', ListBoxItem: 'ListViewItem' },
     binding: 'Binding?',
     meta: (value, flags, changed) => `new PropertyMetadata(${value}, ${changed})`,
     controls: '[]',
@@ -128,7 +128,7 @@ function logical(name, c) {
 function windowsControl(platform, name, c) {
   const p = PLATFORMS[platform];
   const props = Object.entries(c.props || {}).map(([k, def]) => windowsProperty(platform, name, c.base, k, def));
-  return `${docs(platform, c).join('\n')}\npublic partial class ${name} : ${p.bases[c.base] || c.base}\n{\n${p.made(name, c.base)}` +
+  return `${docs(platform, c).join('\n')}\npublic partial class ${name} : ${p.bases[name] || p.bases[c.base] || c.base}\n{\n${p.made(name, c.base)}` +
     `    partial void Made();\n    partial void Changed(DependencyPropertyChangedEventArgs e);\n` +
     `    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((${name})o).Changed(e);\n${platform === 'wpf' ? logical(name, c) : ''}\n${props.join('\n')}}\n`;
 }

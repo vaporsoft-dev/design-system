@@ -10,6 +10,7 @@ using Microsoft.UI.Xaml.Input;
 using Windows.Foundation;
 using Windows.Graphics;
 using Windows.System;
+using SystemWindow = Microsoft.UI.Windowing.AppWindow;
 
 namespace Vaporsoft
 {
@@ -51,7 +52,7 @@ namespace Vaporsoft
             private readonly Window _window;
             private readonly VsTitleBar _bar;
             private readonly VsCaptionKeys _mode;
-            private readonly AppWindow _app;
+            private readonly SystemWindow _app;
             private readonly OverlappedPresenter? _overlapped; // kept to come back to from full screen
             private readonly InputNonClientPointerSource _nonClient;
             private readonly KeyboardAccelerator _f11 = new() { Key = VirtualKey.F11 };
@@ -165,7 +166,7 @@ namespace Vaporsoft
                 QueueRegions(); // Windows can reset the caption button regions on activation (microsoft-ui-xaml #10379)
             }
 
-            private void OnAppWindowChanged(AppWindow sender, AppWindowChangedEventArgs e)
+            private void OnAppWindowChanged(SystemWindow sender, AppWindowChangedEventArgs e)
             {
                 if (!e.DidPresenterChange && !e.DidSizeChange) return;
                 Sync();

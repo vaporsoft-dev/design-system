@@ -37,7 +37,12 @@ public sealed partial class Rows : Panel
 
     double[] _lines = [];
 
+#if WINUI
+    // A panel in a template cannot be changed by a state, so it asks its section whether there is a box.
+    double Gap => ItemsControl.GetItemsOwner(this) is Section { Boxed: false } ? 12 : Line == null ? 0 : 1;
+#else
     double Gap => Line == null ? 0 : 1;
+#endif
 
     /// <inheritdoc/>
     protected override Size MeasureOverride(Size availableSize)
@@ -63,10 +68,11 @@ public sealed partial class Rows : Panel
     {
         double top = 0;
         var shown = Kit.Shown(Children);
-        _lines = new double[Line == null ? 0 : Math.Max(0, shown.Length - 1)];
+        _lines = new double[Gap != 1 ? 0 : Math.Max(0, shown.Length - 1)];
         for (var i = 0; i < shown.Length; i++)
         {
-            if (i > 0 && Line != null) { _lines[i - 1] = top; top += Gap; }
+            if (i > 0 && Gap == 1) _lines[i - 1] = top;
+            if (i > 0) top += Gap;
             shown[i].Arrange(new Rect(0, top, finalSize.Width, shown[i].DesiredSize.Height));
             top += shown[i].DesiredSize.Height;
         }
@@ -124,6 +130,10 @@ public sealed partial class PageStack : Panel
     {
         double width = 0, height = 0;
         var shown = Kit.Shown(Children);
+#if WINUI
+        // A panel in a template cannot be bound to the control round it.
+        if (ItemsControl.GetItemsOwner(this) is AppPage page) Fill = page.Fill;
+#endif
         for (var i = 0; i < shown.Length; i++)
         {
             var last = i == shown.Length - 1;
