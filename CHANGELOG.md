@@ -20,7 +20,7 @@ An app can now be built from the package alone, by a person or an AI agent.
 
 - The rules for a bare `form`, `label` and `footer` are gone, because they reached into every page. Use the classes `fld` and `ftr`.
 - Parts of the stylesheet hold what their names say: `button.min.css` has the buttons, `text-field.min.css` the fields and `table.min.css` the tables, which were in other parts. Empty parts are gone. `npx vaporsoft-check page.html --css` prints the parts a page needs.
-- The npm package no longer carries `preview.html` files, the sources of the CSS, and the icons in fixed ink and paper. The snippets, the icons in the text colour and both sets of file icons are still in it.
+- The npm package no longer carries the showcase of each component (`preview.html`), the XAML snippets, the sources of the CSS, the app icons and most of `docs`. They are in the repository, and the XAML snippets in the NuGet packages.
 
 New for AI agents, in every package and with Storybook:
 
