@@ -893,6 +893,42 @@
       </Setter>
     </ControlTheme>
 
+    <!-- ===================== 3D view ===================== -->
+    <ControlTheme x:Key="{x:Type vs:ViewFrame}" TargetType="vs:ViewFrame">
+      <Setter Property="Background" Value="{DynamicResource Vs.Brush.Well}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="MinHeight" Value="160"/>
+      <Setter Property="MinWidth" Value="240"/>
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="VerticalContentAlignment" Value="Stretch"/>
+      <Setter Property="FocusAdorner" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel>
+            <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+              <DockPanel>
+                <vs:Toolbar DockPanel.Dock="Bottom" BorderThickness="0,1,0,0" Padding="4" AutomationProperties.Name="View" IsVisible="{TemplateBinding ShowTools}">
+                  <vs:ToolGroup><Button Name="PART_Front" Classes="ghost small" Content="Front"/><Button Name="PART_Back" Classes="ghost small" Content="Back"/><Button Name="PART_Side" Classes="ghost small" Content="Side"/><Button Name="PART_Top" Classes="ghost small" Content="Top"/></vs:ToolGroup>
+                  <vs:ToolGroup AtEnd="True">
+                    <ToggleButton Name="PART_Turn" Classes="ghost small" vs:Icon.Lead="refresh" ToolTip.Tip="Turntable" IsChecked="{TemplateBinding IsTurning, Mode=TwoWay}"/>
+                    <Button Name="PART_Reset" Classes="ghost small" vs:Icon.Lead="home" ToolTip.Tip="Reset the view"/>
+                  </vs:ToolGroup>
+                </vs:Toolbar>
+                <Panel Name="PART_View" Background="Transparent" ClipToBounds="True" Cursor="Hand">
+                  <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" Padding="{TemplateBinding Padding}"
+                                    HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                </Panel>
+              </DockPanel>
+            </Border>
+            <Border Name="Ring" BorderBrush="{DynamicResource Vs.Brush.Focus}" BorderThickness="2" IsVisible="False" IsHitTestVisible="False"/>
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:focus-visible /template/ Border#Ring"><Setter Property="IsVisible" Value="True"/></Style>
+      <Style Selector="^:panning /template/ Panel#PART_View"><Setter Property="Cursor" Value="SizeAll"/></Style>
+    </ControlTheme>
+
     <!-- ===================== files ===================== -->
     <ControlTheme x:Key="Vs.FileDrop.Well" TargetType="Button">
       <Setter Property="Background" Value="{DynamicResource Vs.Brush.Well}"/>

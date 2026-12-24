@@ -227,4 +227,24 @@ window.partsCheck = {};
     is('up and the ends', [go('ArrowUp'), go('End'), go('Home'), go('ArrowUp')], [6, 10, 0, 0]);
     go('Enter'); is('Enter opens', log, [0]);
   };
+
+  parts.ViewFrame = async (page, is) => {
+    const el = page.querySelector('.vwf'), v = el.querySelector('.vwf-v'), r = (n) => Math.round(n * 1000) / 1000, look = () => { const c = vsView.get(el); return [r(c.yaw), r(c.pitch), r(c.zoom), r(c.x), r(c.y)]; }, log = [];
+    el.addEventListener('vs:camera', (e) => log.push(e.detail.yaw));
+    if (!v.clientHeight) Object.defineProperty(v, 'clientHeight', { value: 200 });
+    const drag = (dx, dy, more) => { v.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, pointerId: 1, clientX: 50, clientY: 50, ...more })); ['move', 'up'].forEach((k) => document.dispatchEvent(new PointerEvent('pointer' + k, { bubbles: true, pointerId: 1, clientX: 50 + dx, clientY: 50 + dy }))); };
+    is('it starts as it is written', [look(), el.style.getPropertyValue('--yaw')], [[30, 20, 1, 0, 0], '30']);
+    drag(20, 40); is('a drag turns', look(), [21, 38, 1, 0, 0]);
+    drag(v.clientHeight / 4, 0, { button: 2 }); is('the right button moves', look(), [21, 38, 1, 0.25, 0]);
+    drag(0, 9999); is('not over the top', look()[1], 89);
+    key(v, 'Home'); is('Home goes back', look(), [30, 20, 1, 0, 0]);
+    key(v, 'ArrowLeft'); key(v, 'ArrowLeft'); key(v, 'ArrowLeft'); key(v, 'ArrowUp'); key(v, '+'); is('the keys', look(), [345, 35, 1.1, 0, 0]);
+    const at = v.getBoundingClientRect();
+    v.dispatchEvent(new WheelEvent('wheel', { bubbles: true, cancelable: true, deltaY: -100, clientX: at.left + at.width / 2, clientY: at.top + at.height / 2 })); is('the wheel', look()[2], 1.21);
+    is('the sides', ['back', 'side', 'top', 'front'].map((n) => { el.querySelector(`[data-view=${n}]`).click(); return look().slice(0, 2); }), [[180, 0], [90, 0], [0, 89], [0, 0]]);
+    const turn = el.querySelector('[data-view=turn]'), n = log.length; turn.click(); is('the turntable is on', turn.getAttribute('aria-pressed'), 'true');
+    await new Promise((done) => setTimeout(done, 200)); is('it turns', log.length > n && look()[0] > 0, true);
+    el.style.display = 'none'; const was = look()[0]; await new Promise((done) => setTimeout(done, 100)); if (el.ownerDocument.defaultView.chrome || !/jsdom/.test(navigator.userAgent)) is('hidden it stands still', Math.abs(look()[0] - was) < 1, true); el.style.display = '';
+    turn.click(); is('and off', turn.getAttribute('aria-pressed'), 'false');
+  };
 })(window.partsCheck);

@@ -452,6 +452,12 @@
    "file": "gallery.min.css",
    "needs": []
   },
+  "ViewFrame": {
+   "file": "view-frame.min.css",
+   "needs": [
+    "Button"
+   ]
+  },
   "Reorder": {
    "file": "reorder.min.css",
    "needs": [

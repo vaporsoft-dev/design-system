@@ -1352,4 +1352,69 @@
       e.preventDefault(); if (all[to]) galSelect(el, all[to]);
     });
   });
+
+  // ---- ViewFrame ----------------------------------------------------------------
+  // .vwf: the angles that a 3D model is seen from. What draws it listens to vs:camera or uses the custom properties.
+  function camSet(el, to) {
+    var was = el.__cam, c = Object.assign({}, was, to), lim = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+    c.yaw = (c.yaw % 360 + 360) % 360; c.pitch = lim(c.pitch, -89, 89); c.zoom = lim(c.zoom, +el.getAttribute('data-min') || 0.25, +el.getAttribute('data-max') || 8);
+    // Half of the model can leave the view, more would lose it.
+    var far = 0.5 * Math.max(1, c.zoom); c.x = lim(c.x, -far, far); c.y = lim(c.y, -far, far);
+    if (el.__shown && ['yaw', 'pitch', 'zoom', 'x', 'y'].every(function (k) { return c[k] === was[k]; })) return;
+    el.__cam = c; el.__shown = true; for (var k in c) el.style.setProperty('--' + k, c[k]);
+    tell(el, 'vs:camera', Object.assign({}, c));
+  }
+  // Larger or smaller, and what is at a point stays there. The point is in heights of the view from its middle.
+  function camZoom(el, by, x, y) {
+    var c = el.__cam, zoom = Math.max(+el.getAttribute('data-min') || 0.25, Math.min(+el.getAttribute('data-max') || 8, c.zoom * by)), real = zoom / c.zoom;
+    camSet(el, { zoom: zoom, x: x - (x - c.x) * real, y: y - (y - c.y) * real });
+  }
+  function camTurn(el, on) {
+    var b = el.querySelector('[data-view=turn]'); on = on && !still.matches; if (b) { b.setAttribute('aria-pressed', on); b.classList.toggle('on', on); }
+    if (on === !!el.__turn) return;
+    if (!on) { cancelAnimationFrame(el.__turn); el.__turn = 0; return; }
+    var last = 0;
+    // Frames stop by themselves in a hidden tab. A hidden view stands still.
+    el.__turn = requestAnimationFrame(function go(now) {
+      if (!el.isConnected || still.matches) { camTurn(el, false); return; }
+      if (last && !el.__held && el.getClientRects().length) camSet(el, { yaw: el.__cam.yaw + (+el.getAttribute('data-speed') || 30) * Math.min(1, (now - last) / 1000) });
+      last = now; el.__turn = requestAnimationFrame(go);
+    });
+  }
+  function camLook(el, name) {
+    var to = { front: [0, 0], back: [180, 0], side: [90, 0], top: [0, 89] }[name];
+    camTurn(el, false); camSet(el, to ? { yaw: to[0], pitch: to[1] } : el.__home);
+  }
+  each('vwf', function (el) {
+    var v = el.querySelector('.vwf-v'); if (!v) return;
+    el.__home = { yaw: +el.getAttribute('data-yaw') || 0, pitch: +el.getAttribute('data-pitch') || 0, zoom: +el.getAttribute('data-zoom') || 1, x: 0, y: 0 }; el.__cam = el.__home; camSet(el, {});
+    if (el.hasAttribute('data-turning')) camTurn(el, true);
+    v.addEventListener('dblclick', function () { camLook(el, 'reset'); });
+    v.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    v.addEventListener('pointerdown', function (e) {
+      if (el.__held) return;
+      var x = e.clientX, y = e.clientY, moves = e.button > 0 || e.shiftKey; e.preventDefault(); v.focus(); el.__held = true;
+      function move(ev) {
+        if (ev.pointerId !== e.pointerId) return;
+        var dx = ev.clientX - x, dy = ev.clientY - y, tall = v.clientHeight || 1, c = el.__cam; x = ev.clientX; y = ev.clientY;
+        camSet(el, moves ? { x: c.x + dx / tall, y: c.y + dy / tall } : { yaw: c.yaw - dx * 0.45, pitch: c.pitch + dy * 0.45 });
+      }
+      function up(ev) { if (ev.pointerId !== e.pointerId) return; el.__held = false; doc.removeEventListener('pointermove', move); doc.removeEventListener('pointerup', up); doc.removeEventListener('pointercancel', up); }
+      doc.addEventListener('pointermove', move); doc.addEventListener('pointerup', up); doc.addEventListener('pointercancel', up);
+    });
+    v.addEventListener('wheel', function (e) {
+      if (!e.deltaY) return; e.preventDefault(); var r = v.getBoundingClientRect(), tall = r.height || 1;
+      camZoom(el, Math.pow(1.1, -e.deltaY / (e.deltaMode ? 3 : 100)), (e.clientX - r.left - r.width / 2) / tall, (e.clientY - r.top - r.height / 2) / tall);
+    }, { passive: false });
+    v.addEventListener('keydown', function (e) {
+      var c = el.__cam, x = { ArrowLeft: -1, ArrowRight: 1 }[e.key] || 0, y = { ArrowUp: 1, ArrowDown: -1 }[e.key] || 0; if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (x || y) camSet(el, e.shiftKey ? { x: c.x + x * 0.05, y: c.y - y * 0.05 } : { yaw: c.yaw + x * 15, pitch: c.pitch + y * 15 });
+      else if (e.key === '+' || e.key === '=') camZoom(el, 1.1, 0, 0); else if (e.key === '-') camZoom(el, 1 / 1.1, 0, 0);
+      else if (e.key === 'Home') camLook(el, 'reset'); else return;
+      e.preventDefault();
+    });
+  });
+  // After the click has pressed the button of the turntable.
+  doc.addEventListener('click', function (e) { var b = closest(e.target, '[data-view]'), el = closest(b, '.vwf'), name = b && b.getAttribute('data-view'); if (!el) return; if (name === 'turn') camTurn(el, b.getAttribute('aria-pressed') === 'true'); else camLook(el, name); });
+  window.vsView = { set: camSet, get: function (el) { return Object.assign({}, el.__cam); }, turn: camTurn };
 })();

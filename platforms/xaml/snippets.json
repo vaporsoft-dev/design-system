@@ -689,6 +689,11 @@
   "wpf": "components/UpdatePrompt/snippet.wpf.xaml",
   "avalonia": "components/UpdatePrompt/snippet.avalonia.axaml"
  },
+ "ViewFrame": {
+  "status": "converted",
+  "wpf": "components/ViewFrame/snippet.wpf.xaml",
+  "avalonia": "components/ViewFrame/snippet.avalonia.axaml"
+ },
  "ViewTypes": {
   "status": "converted",
   "wpf": "components/ViewTypes/snippet.wpf.xaml",

@@ -1297,6 +1297,62 @@ public partial class Gallery : ListBox
     public bool Stretch { get => GetValue(StretchProperty); set => SetValue(StretchProperty, value); }
 }
 
+/// <summary>A frame around a 3D view: a drag turns the model, the wheel zooms at the pointer, and buttons show its sides. Your view draws what the angles say.</summary>
+/// <remarks><para>Use: For one model that people look at from all sides.</para><para>Not: For flat pictures; use PixelCanvas.</para><para>Content: The control that draws. It redraws on ViewChanged.</para></remarks>
+/// <example><code>
+/// &lt;vs:ViewFrame Yaw="30" Pitch="20" Height="280" HorizontalContentAlignment="Center" AutomationProperties.Name="Box"&gt;&lt;vs:Icon Kind="cube" Size="96" VerticalAlignment="Center"/&gt;&lt;/vs:ViewFrame&gt;
+/// </code></example>
+public partial class ViewFrame : ContentControl
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(ViewFrame);
+
+    /// <summary>Defines the <see cref="Yaw"/> property.</summary>
+    public static readonly StyledProperty<double> YawProperty = AvaloniaProperty.Register<ViewFrame, double>(nameof(Yaw), defaultBindingMode: BindingMode.TwoWay, coerce: CoerceYaw);
+    /// <summary>How far around the model, in degrees from 0 to 360. 90 is its right side.</summary>
+    public double Yaw { get => GetValue(YawProperty); set => SetValue(YawProperty, value); }
+
+    /// <summary>Defines the <see cref="Pitch"/> property.</summary>
+    public static readonly StyledProperty<double> PitchProperty = AvaloniaProperty.Register<ViewFrame, double>(nameof(Pitch), defaultBindingMode: BindingMode.TwoWay, coerce: CoercePitch);
+    /// <summary>How far above the model, in degrees from -89 to 89.</summary>
+    public double Pitch { get => GetValue(PitchProperty); set => SetValue(PitchProperty, value); }
+
+    /// <summary>Defines the <see cref="Zoom"/> property.</summary>
+    public static readonly StyledProperty<double> ZoomProperty = AvaloniaProperty.Register<ViewFrame, double>(nameof(Zoom), 1, defaultBindingMode: BindingMode.TwoWay, coerce: CoerceZoom);
+    /// <summary>How large the model is.</summary>
+    public double Zoom { get => GetValue(ZoomProperty); set => SetValue(ZoomProperty, value); }
+
+    /// <summary>Defines the <see cref="Offset"/> property.</summary>
+    public static readonly StyledProperty<Vector> OffsetProperty = AvaloniaProperty.Register<ViewFrame, Vector>(nameof(Offset), defaultBindingMode: BindingMode.TwoWay);
+    /// <summary>How far the model is moved to the right and down, in heights of the view.</summary>
+    public Vector Offset { get => GetValue(OffsetProperty); set => SetValue(OffsetProperty, value); }
+
+    /// <summary>Defines the <see cref="MinZoom"/> property.</summary>
+    public static readonly StyledProperty<double> MinZoomProperty = AvaloniaProperty.Register<ViewFrame, double>(nameof(MinZoom), 0.25);
+    /// <summary>The smallest zoom.</summary>
+    public double MinZoom { get => GetValue(MinZoomProperty); set => SetValue(MinZoomProperty, value); }
+
+    /// <summary>Defines the <see cref="MaxZoom"/> property.</summary>
+    public static readonly StyledProperty<double> MaxZoomProperty = AvaloniaProperty.Register<ViewFrame, double>(nameof(MaxZoom), 8);
+    /// <summary>The largest zoom.</summary>
+    public double MaxZoom { get => GetValue(MaxZoomProperty); set => SetValue(MaxZoomProperty, value); }
+
+    /// <summary>Defines the <see cref="IsTurning"/> property.</summary>
+    public static readonly StyledProperty<bool> IsTurningProperty = AvaloniaProperty.Register<ViewFrame, bool>(nameof(IsTurning), defaultBindingMode: BindingMode.TwoWay);
+    /// <summary>Turns the model by itself. It stands still while it is hidden or held, and where less motion is wanted.</summary>
+    public bool IsTurning { get => GetValue(IsTurningProperty); set => SetValue(IsTurningProperty, value); }
+
+    /// <summary>Defines the <see cref="TurnSpeed"/> property.</summary>
+    public static readonly StyledProperty<double> TurnSpeedProperty = AvaloniaProperty.Register<ViewFrame, double>(nameof(TurnSpeed), 30);
+    /// <summary>How many degrees it turns in a second.</summary>
+    public double TurnSpeed { get => GetValue(TurnSpeedProperty); set => SetValue(TurnSpeedProperty, value); }
+
+    /// <summary>Defines the <see cref="ShowTools"/> property.</summary>
+    public static readonly StyledProperty<bool> ShowToolsProperty = AvaloniaProperty.Register<ViewFrame, bool>(nameof(ShowTools), true);
+    /// <summary>Shows the buttons below the view.</summary>
+    public bool ShowTools { get => GetValue(ShowToolsProperty); set => SetValue(ShowToolsProperty, value); }
+}
+
 /// <summary>Two values on one track: from and to.</summary>
 /// <remarks><para>Use: For a range where the feel matters more than the numbers, such as the brightness that a mark may have.</para><para>Not: For one value; use Slider. For two dates; use DatePicker twice.</para></remarks>
 /// <example><code>

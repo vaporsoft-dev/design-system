@@ -1,0 +1,1 @@
+<Border Height="280" BorderThickness="1" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" Background="{DynamicResource Vs.Brush.Well}"><Viewport3D/></Border>

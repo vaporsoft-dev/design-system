@@ -1837,6 +1837,23 @@
    }
   },
   {
+   "name": "ViewFrame",
+   "title": "07 Data/Pictures and 3D/View Frame",
+   "subtitle": "A 3D model that people turn, move and zoom",
+   "section": "DT",
+   "kanji": "数",
+   "id": "VS-DT-03",
+   "subsection": "07.5",
+   "snippet": "components/ViewFrame/snippet.html",
+   "preview": "components/ViewFrame/preview.html",
+   "readme": "components/ViewFrame/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/ViewFrame/snippet.wpf.xaml",
+    "avalonia": "components/ViewFrame/snippet.avalonia.axaml"
+   }
+  },
+  {
    "name": "Reorder",
    "title": "07 Data/Order/Reorder",
    "subtitle": "Rows that people put in another order",

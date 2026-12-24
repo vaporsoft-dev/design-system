@@ -1,0 +1,9 @@
+<p>A frame around a 3D view. A drag turns the model, the wheel zooms at the pointer, and buttons show its sides. It holds the angles; what draws the model is yours.</p>
+<ul><li><strong>Use it for</strong> one model that people look at from all sides.</li><li><strong>Not for</strong> flat pictures; use PixelCanvas.</li></ul>
+<p>Put what draws in <code>.vwf-v</code>: a canvas, or a few elements in CSS 3D as here. Leave out <code>.vwf-b</code> for the view without its buttons.</p>
+<h3>Behaviour</h3>
+<p>With <code>js/vaporsoft.js</code>:</p>
+<ul><li>A drag turns, a drag with the right button or with Shift moves. The arrow keys do the same.</li><li>The wheel, <code>+</code> and <code>-</code> zoom. A double click or Home goes back to the view it started with, which <code>data-yaw</code> and <code>data-pitch</code> give.</li><li>The turntable turns by itself, <code>data-speed</code> degrees in a second (30). It stands still while it is hidden or held, and stays off where less motion is wanted.</li></ul>
+<p>The view sends <code>vs:camera</code> with <code>yaw</code> (0 to 360), <code>pitch</code> (-89 to 89), <code>zoom</code>, and <code>x</code> and <code>y</code>, how far the model is moved in heights of the view. The same values are in the custom properties <code>--yaw</code>, <code>--pitch</code>, <code>--zoom</code>, <code>--x</code> and <code>--y</code>. <code>vsView.set(el, { yaw: 90 })</code> changes them and <code>vsView.get(el)</code> reads them.</p>
+<h3>In apps</h3>
+<p><code>&lt;vs:ViewFrame Yaw="{Binding Yaw}" Pitch="{Binding Pitch}"&gt;</code> around the control that draws, which draws again on <code>ViewChanged</code>. <code>IsTurning</code> is the turntable, <code>TurnSpeed</code> its speed. It follows the Windows setting for animation; elsewhere set <code>Motion.IsReduced</code>.</p>
