@@ -75,6 +75,7 @@ static partial class Program
                 Settle(window);
                 if (!All<Toast>(window).Any(t => t.IsVisible)) yield return "a toast does not show";
             }
+            foreach (var u in Unreadable(window)) yield return $"the {look} window: {u}";
             Shoot(window, shots, $"kit-Window-{look}-{theme}");
             foreach (var c in Said($"window {look}")) yield return c;
             window.Close();

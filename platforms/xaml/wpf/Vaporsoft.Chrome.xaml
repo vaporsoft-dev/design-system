@@ -664,7 +664,10 @@
         <DockPanel LastChildFill="True">
           <Control DockPanel.Dock="Right" Template="{StaticResource Vs.Chrome.Keys}" Margin="0,7,8,7" Focusable="False" IsTabStop="False"/>
           <ContentPresenter DockPanel.Dock="Right" VerticalAlignment="Center" Margin="0,0,8,0" WindowChrome.IsHitTestVisibleInChrome="True"
-                            Content="{Binding (vs:VsChrome.Tools), RelativeSource={RelativeSource AncestorType=Window}}"/>
+                            Content="{Binding (vs:VsChrome.Tools), RelativeSource={RelativeSource AncestorType=Window}}">
+            <!-- The bar is ink in both themes, so the tools take the dark colours. -->
+            <ContentPresenter.Resources><ResourceDictionary Source="pack://application:,,,/Vaporsoft.DesignSystem.Wpf;component/Vaporsoft.Colors.Dark.xaml"/></ContentPresenter.Resources>
+          </ContentPresenter>
           <StackPanel Orientation="Horizontal" Margin="14,0,0,0">
             <ContentControl x:Name="Seal" Style="{StaticResource Vs.Chrome.Seal}" Margin="0,0,14,0" Background="{DynamicResource Vs.Brush.CarmineFill}"
                             Foreground="{DynamicResource Vs.Brush.BrandPaper}" BorderBrush="{DynamicResource Vs.Brush.BrandPaper}"

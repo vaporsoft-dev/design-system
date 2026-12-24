@@ -105,6 +105,9 @@ namespace Vaporsoft
             HighContrast = HighContrast;
         }
 
+        /// <summary>The colours of one theme, for a part that keeps them in both.</summary>
+        internal static ResourceDictionary ColorsOf(string theme) => new() { Source = File($"Colors.{theme}") };
+
         static Uri File(string name) => new($"pack://application:,,,/Vaporsoft.DesignSystem.Wpf;component/Vaporsoft.{name}.xaml");
     }
 

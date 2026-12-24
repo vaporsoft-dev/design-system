@@ -17,7 +17,7 @@
             <vs:VsWindowFrame Name="PART_Frame" DrivesWindow="True" Background="{TemplateBinding Background}" Title="{TemplateBinding Title}" Subtitle="{TemplateBinding Subtitle}"
                               Mark="{TemplateBinding Mark}" Menu="{TemplateBinding Menu}" Tabs="{TemplateBinding Tabs}" Footer="{TemplateBinding StatusBar}">
               <vs:VsWindowFrame.Tools>
-                <ItemsControl ItemsSource="{TemplateBinding Tools}" Focusable="False"><ItemsControl.ItemsPanel><ItemsPanelTemplate><vs:Beside Spacing="0"/></ItemsPanelTemplate></ItemsControl.ItemsPanel></ItemsControl>
+                <ItemsControl Focusable="False"><ItemsControl.ItemsPanel><ItemsPanelTemplate><vs:Beside Spacing="0"/></ItemsPanelTemplate></ItemsControl.ItemsPanel></ItemsControl>
               </vs:VsWindowFrame.Tools>
               <Grid ColumnDefinitions="Auto,*">
                 <Border Width="{TemplateBinding SidebarWidth}" Background="{DynamicResource Vs.Brush.Alt}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,1,0"

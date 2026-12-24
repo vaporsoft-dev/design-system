@@ -23,6 +23,8 @@ public partial class AppWindow
     {
         base.OnApplyTemplate(e);
         _frame = e.NameScope.Find("PART_Frame") as VsWindowFrame;
+        // A TemplateBinding does not reach what stands in a property of the frame.
+        if (_frame?.Tools is ItemsControl tools) tools.ItemsSource = Tools;
         Dress();
     }
 
