@@ -142,6 +142,7 @@ public partial class App
                 await Settle();
                 Expect(!All<TableRow>(page).Any(Seen) && All<Table>(page).Single().IsEmpty, "a table without rows does not say so");
                 Expect(All<EmptyState>(page).Any(e => Seen(e) && e.Title == "No device selected"), "nothing selected does not show");
+                Expect(!All<Detail>(page).Any(Seen), "the details stay when nothing is selected");
                 await Shoot(picture, "ListDetails-empty");
             }
         }

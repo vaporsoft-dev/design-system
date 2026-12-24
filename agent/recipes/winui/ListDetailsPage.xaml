@@ -23,19 +23,22 @@
     <Grid Grid.Column="2">
       <vs:EmptyState Title="No device selected" Message="Choose one to see its details."
                      Visibility="{Binding Selected, Converter={StaticResource Vs.Hidden}}"/>
-      <vs:PageStack Spacing="16" DataContext="{Binding Selected}" Visibility="{Binding Converter={StaticResource Vs.Shown}}">
-        <vs:Section Title="{Binding Name}">
-          <vs:Section.Actions><vs:Status Kind="{Binding Kind}" Content="{Binding State}"/></vs:Section.Actions>
-          <vs:Detail Title="Address" Value="{Binding Address}"/>
-          <vs:Detail Title="System" Value="{Binding System}"/>
-          <vs:Detail Title="Memory" Value="{Binding Memory}" Format="{}{0:N0} MB"/>
-          <vs:Detail Title="Last seen" Value="{Binding LastSeen}"/>
-        </vs:Section>
-        <vs:Beside Spacing="8">
-          <Button vs:Icon.Lead="refresh" Content="Restart"/>
-          <Button Style="{StaticResource Vs.Button.Ghost}" vs:Icon.Lead="trash" ToolTipService.ToolTip="Remove"/>
-        </vs:Beside>
-      </vs:PageStack>
+      <!-- WinUI runs no converter for a DataContext that is null, so the box around it hides the details. -->
+      <Grid Visibility="{Binding Selected, Converter={StaticResource Vs.Shown}}">
+        <vs:PageStack Spacing="16" DataContext="{Binding Selected}">
+          <vs:Section Title="{Binding Name}">
+            <vs:Section.Actions><vs:Status Kind="{Binding Kind}" Content="{Binding State}"/></vs:Section.Actions>
+            <vs:Detail Title="Address" Value="{Binding Address}"/>
+            <vs:Detail Title="System" Value="{Binding System}"/>
+            <vs:Detail Title="Memory" Value="{Binding Memory}" Format="{}{0:N0} MB"/>
+            <vs:Detail Title="Last seen" Value="{Binding LastSeen}"/>
+          </vs:Section>
+          <vs:Beside Spacing="8">
+            <Button vs:Icon.Lead="refresh" Content="Restart"/>
+            <Button Style="{StaticResource Vs.Button.Ghost}" vs:Icon.Lead="trash" ToolTipService.ToolTip="Remove"/>
+          </vs:Beside>
+        </vs:PageStack>
+      </Grid>
     </Grid>
   </Grid>
 </vs:AppPage>
