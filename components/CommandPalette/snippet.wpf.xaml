@@ -36,9 +36,9 @@
       <StackPanel>
         <Border Padding="16,0" Height="28">
           <StackPanel Orientation="Horizontal" TextElement.FontFamily="{DynamicResource Vs.Font.Mono}" TextElement.FontSize="10" TextElement.FontWeight="Medium" TextElement.Foreground="{DynamicResource Vs.Brush.Mute}">
-            <TextBlock Text="GROUP" LineHeight="16" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,8,0" LineStackingStrategy="BlockLineHeight"/>
+            <TextBlock Text="GROUP" LineHeight="16" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,8,0" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
             <Border HorizontalAlignment="Left" Opacity="0.7" VerticalAlignment="Center">
-              <TextBlock Text="2" LineHeight="16" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+              <TextBlock Text="2" LineHeight="16" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
             </Border>
           </StackPanel>
         </Border>
@@ -64,7 +64,7 @@
             </Grid>
             <StackPanel Orientation="Horizontal" Grid.Column="2" VerticalAlignment="Center">
               <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" TextElement.FontFamily="{DynamicResource Vs.Font.Mono}" TextElement.FontSize="10" TextElement.FontWeight="SemiBold" TextElement.Foreground="{DynamicResource Vs.Brush.Carmine}">
-                <TextBlock Text="RUN" LineHeight="16" VerticalAlignment="Center" Margin="0,0,8,0" LineStackingStrategy="BlockLineHeight"/>
+                <TextBlock Text="RUN" LineHeight="16" VerticalAlignment="Center" Margin="0,0,8,0" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
                 <Border Background="{DynamicResource Vs.Brush.CarmineFill}" BorderBrush="{DynamicResource Vs.Brush.CarmineFill}" BorderThickness="1,1,1,2" CornerRadius="2" Padding="4,0" Height="18" MinWidth="18" HorizontalAlignment="Left" VerticalAlignment="Center">
                   <TextBlock Text="↵" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.OnCarmine}" VerticalAlignment="Center" TextAlignment="Center" HorizontalAlignment="Center"/>
                 </Border>
@@ -113,13 +113,13 @@
           <Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1,1,1,2" CornerRadius="2" Padding="4,0" Height="18" MinWidth="18" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,4,0">
             <TextBlock Text="↓" Foreground="{DynamicResource Vs.Brush.Soft}" VerticalAlignment="Center" TextAlignment="Center" HorizontalAlignment="Center"/>
           </Border>
-          <TextBlock Text="move" LineHeight="16" VerticalAlignment="Center" LineStackingStrategy="BlockLineHeight"/>
+          <TextBlock Text="move" LineHeight="16" VerticalAlignment="Center" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
         </StackPanel>
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
           <Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1,1,1,2" CornerRadius="2" Padding="4,0" Height="18" MinWidth="18" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,4,0">
             <TextBlock Text="↵" Foreground="{DynamicResource Vs.Brush.Soft}" VerticalAlignment="Center" TextAlignment="Center" HorizontalAlignment="Center"/>
           </Border>
-          <TextBlock Text="run" LineHeight="16" VerticalAlignment="Center" LineStackingStrategy="BlockLineHeight"/>
+          <TextBlock Text="run" LineHeight="16" VerticalAlignment="Center" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
         </StackPanel>
       </StackPanel>
     </Border>

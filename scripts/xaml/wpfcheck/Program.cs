@@ -8,6 +8,7 @@ using System.IO;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Markup;
 using System.Windows.Media;
@@ -46,7 +47,7 @@ static partial class Program
                 var name = page.EndsWith("snippet.wpf.xaml") ? Path.GetFileName(Path.GetDirectoryName(page))! : Path.GetFileNameWithoutExtension(page);
                 if (kit || only?.Contains(name) == false) continue;
                 count++;
-                try { Render(File.ReadAllText(page), size, shots == null ? null : Path.Combine(shots, $"{name}-{theme.ToLower()}.png")); }
+                try { errors.AddRange(Render(File.ReadAllText(page), size, shots == null ? null : Path.Combine(shots, $"{name}-{theme.ToLower()}.png")).Select(e => $"{name} ({theme.ToLower()}): {e}")); }
                 catch (Exception e) { errors.Add($"{name} ({theme.ToLower()}): {(e.InnerException ?? e).Message.Split('\n')[0]}"); }
             }
         }
@@ -62,6 +63,18 @@ static partial class Program
             if (app.TryFindResource(type) is not Style style || style.BasedOn == null || app.TryFindResource("Vs." + key) is not Style named || named.BasedOn != style.BasedOn)
                 yield return $"{key} has no style of its own";
         if (app.TryFindResource("Vs.Button.Primary.Small") is not Style) yield return "no Vs.Button.Primary.Small";
+
+        // Text stands in the middle of its line, as in CSS, and not a pixel or two low.
+        foreach (var key in ((ResourceDictionary)app.Resources).MergedDictionaries.SelectMany(d => d.Keys.OfType<string>()).Where(k => k.StartsWith("Vs.Text.")).Distinct())
+        {
+            var text = new TextBlock { Text = "Hx", Style = (Style)app.FindResource(key) };
+            text.Measure(new Size(1000, 1000));
+            var stands = text.BaselineOffset + text.RenderTransform.Value.OffsetY;
+            var natural = new TextBlock { Text = "Hx", FontFamily = text.FontFamily, FontSize = text.FontSize, FontWeight = text.FontWeight };
+            natural.Measure(new Size(1000, 1000));
+            var should = (text.DesiredSize.Height - natural.DesiredSize.Height) / 2 + natural.BaselineOffset;
+            if (Math.Abs(stands - should) > 0.6) yield return $"the text of {key} stands {Math.Abs(stands - should):0.#} px too {(stands > should ? "low" : "high")}";
+        }
 
         var icons = new StackPanel();
         foreach (var kind in new[] { "search", "file/pdf", "folder/music", "place/trash", "app/akira-win", "serach" })
@@ -194,6 +207,29 @@ static partial class Program
         png.Save(stream);
     }
 
+    // The buttons that are not level with the field beside them.
+    static string[] Uneven(Window window)
+    {
+        Level.Box At(FrameworkElement e)
+        {
+            var r = e.TransformToAncestor(window).TransformBounds(new Rect(e.RenderSize));
+            return new(e, e is ButtonBase { Content: string text } ? text : e.Name, r.Left, r.Top, r.Right, r.Bottom);
+        }
+        var seen = All<FrameworkElement>(window).Where(e => e.IsVisible && e.ActualWidth > 0).ToArray();
+        bool Whole(FrameworkElement e)
+        {
+            for (var up = VisualTreeHelper.GetParent(e); up != null; up = VisualTreeHelper.GetParent(up)) if (up is TextBoxBase or PasswordBox or ComboBox or ButtonBase) return false;
+            return true;
+        }
+        double Row(object a, object b)
+        {
+            var up = (DependencyObject)a;
+            while (!((Visual)up).IsAncestorOf((DependencyObject)b)) up = VisualTreeHelper.GetParent(up);
+            return ((FrameworkElement)up).ActualHeight;
+        }
+        return [.. Level.Faults([.. seen.Where(e => e is TextBoxBase or PasswordBox or ComboBox && Whole(e)).Select(At)], seen.Where(e => e is ButtonBase and not (CheckBox or RadioButton) && Whole(e)).Select(At), Row)];
+    }
+
     static object Parse(string xaml)
     {
         var context = new ParserContext();
@@ -203,7 +239,7 @@ static partial class Program
         return XamlReader.Parse(xaml, context);
     }
 
-    static void Render(string xaml, double[] size, string? shot)
+    static string[] Render(string xaml, double[] size, string? shot)
     {
         // Snippets are pasted into a page, so they carry no namespaces of their own.
         var root = (FrameworkElement)Parse(xaml);
@@ -218,7 +254,9 @@ static partial class Program
         if (root.FindName("Focused") is IInputElement focus) ShowFocus(focus);
         window.Dispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
         Shoot(window, Path.GetDirectoryName(shot), Path.GetFileNameWithoutExtension(shot) ?? "");
+        var uneven = Uneven(window);
         window.Close();
+        return uneven;
     }
 
     // The focus ring shows only after a key press; WPF keeps that in an internal switch.

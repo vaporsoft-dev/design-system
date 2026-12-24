@@ -1,6 +1,6 @@
 <Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="1" Padding="16,12" MaxWidth="380" Width="380" HorizontalAlignment="Left">
   <StackPanel TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
-    <TextBlock LineHeight="25.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"><Run Text="TITLE" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}"/></TextBlock>
+    <TextBlock LineHeight="25.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-2"><Run Text="TITLE" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}"/></TextBlock>
     <Viewbox ClipToBounds="False" AutomationProperties.Name="Line chart">
       <Canvas Width="340" Height="110">
         <Path Data="F1 M0,100 L340,100" Stroke="{DynamicResource Vs.Brush.Line}" StrokeThickness="1" StrokeStartLineCap="Flat" StrokeEndLineCap="Flat" StrokeLineJoin="Miter" StrokeMiterLimit="4" Clip="M0,0H340V110H0Z"/>
@@ -13,11 +13,11 @@
     <WrapPanel Orientation="Horizontal" TextElement.FontFamily="{DynamicResource Vs.Font.Mono}" TextElement.FontSize="11" TextElement.Foreground="{DynamicResource Vs.Brush.Soft}" Margin="0,8,0,0">
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,0,16,16">
         <Border Background="{DynamicResource Vs.Brush.Carmine}" Width="10" Height="3" HorizontalAlignment="Left" Margin="0,0,8,0"/>
-        <TextBlock Text="Series" LineHeight="17.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+        <TextBlock Text="Series" LineHeight="17.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
       </StackPanel>
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,0,16,16">
         <Border Background="{DynamicResource Vs.Brush.Info}" Width="10" Height="3" HorizontalAlignment="Left" Margin="0,0,8,0"/>
-        <TextBlock Text="Series" LineHeight="17.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+        <TextBlock Text="Series" LineHeight="17.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
       </StackPanel>
     </WrapPanel>
   </StackPanel>

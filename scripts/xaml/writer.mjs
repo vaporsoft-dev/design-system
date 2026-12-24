@@ -138,11 +138,15 @@ export function write(tree, fw, { xmlns = '' } = {}) {
     }
     if (fw === 'avalonia' && n.tracks?.cols) attrs.push(`ColumnDefinitions="${n.tracks.cols.join(',')}"`);
     if (fw === 'avalonia' && n.tracks?.rows) attrs.push(`RowDefinitions="${n.tracks.rows.join(',')}"`);
-    if (fw === 'wpf' && n.t === 'TextBlock' && n.a.LineHeight) n.a.LineStackingStrategy = 'BlockLineHeight';
+    const { Raise, ...own } = n.a || {};
+    if (fw === 'wpf' && n.t === 'TextBlock' && own.LineHeight) {
+      own.LineStackingStrategy = 'BlockLineHeight';
+      if (Raise) own.RenderTransform ??= Raise;
+    }
     let text = null;
     if (n.t === 'TextBlock' && n.runs?.length === 1 && !Object.keys(n.runs[0].a).length) text = n.runs[0].text;
     if (text != null) attrs.push(`Text="${literal(text)}"`);
-    for (const [k, v] of Object.entries(n.a || {})) {
+    for (const [k, v] of Object.entries(own)) {
       const out = value(v, fw);
       if (out != null) attrs.push(`${k}="${typeof v === 'string' ? literal(out) : esc(out)}"`);
     }

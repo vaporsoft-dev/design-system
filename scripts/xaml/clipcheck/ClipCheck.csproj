@@ -21,4 +21,7 @@
   <!-- The fonts, as an app gets them from the package. -->
   <PropertyGroup><VaporsoftFontFolder>$(MSBuildThisFileDirectory)../../../platforms/xaml/avalonia/bin/fonts/</VaporsoftFontFolder></PropertyGroup>
   <Import Project="../../../platforms/xaml/avalonia/buildTransitive/Vaporsoft.DesignSystem.Avalonia.targets" />
+  <ItemGroup>
+    <Compile Include="../Level.cs" />
+  </ItemGroup>
 </Project>

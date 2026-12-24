@@ -16,6 +16,7 @@ import { matchControl } from './controls.mjs';
 import { findIcon } from './icon-match.mjs';
 import { flatten, parseSvg, toXamlPath, fmt as svgFmt } from './svg.mjs';
 import { WebOnly } from './errors.mjs';
+import { raise } from './line-height.mjs';
 import { isPlaced, isContainer, place, wrap, ratio } from './layer.mjs';
 import { backgroundLayers, patternedEdges } from './paint.mjs';
 import { parseTransform, transformAttrs, animationOf, resetMotion } from './motion.mjs';
@@ -952,7 +953,10 @@ function textBlockProps(cs) {
   const a = {};
   if (/underline/.test(cs.get('text-decoration') || cs.get('text-decoration-line') || '')) a.TextDecorations = 'Underline';
   const lh = lineHeight(cs);
-  if (lh) a.LineHeight = lh;
+  if (lh) {
+    a.LineHeight = lh;
+    a.Raise = raise(fontKey(cs.get('font-family')), px(cs.get('font-size')) ?? 16, +lh);
+  }
   if ((cs.get('white-space') || 'normal') === 'normal' && cs.get('display') !== 'inline-flex') a.TextWrapping = 'Wrap';
   const ta = cs.get('text-align');
   if (ta === 'center') a.TextAlignment = 'Center';

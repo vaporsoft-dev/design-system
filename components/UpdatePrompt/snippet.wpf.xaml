@@ -7,11 +7,11 @@
     </Grid.RowDefinitions>
     <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,12">
       <Border Background="{DynamicResource Vs.Brush.CarmineFill}" BorderBrush="{DynamicResource Vs.Brush.CarmineFill}" BorderThickness="1" CornerRadius="2" Width="32" Height="32" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,12,0">
-        <TextBlock Text="仮" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.OnCarmine}" LineHeight="19.2" TextWrapping="Wrap" VerticalAlignment="Center" TextAlignment="Center" HorizontalAlignment="Center" LineStackingStrategy="BlockLineHeight"/>
+        <TextBlock Text="仮" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.OnCarmine}" LineHeight="19.2" TextWrapping="Wrap" VerticalAlignment="Center" TextAlignment="Center" HorizontalAlignment="Center" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
       </Border>
       <StackPanel HorizontalAlignment="Left" VerticalAlignment="Center">
-        <TextBlock Text="Version 1.1.0 is ready" FontFamily="{DynamicResource Vs.Font.Heading}" FontWeight="Medium" LineHeight="25.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
-        <TextBlock LineHeight="25.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"><Run Text="You have 1.0.0" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" Foreground="{DynamicResource Vs.Brush.Mute}"/></TextBlock>
+        <TextBlock Text="Version 1.1.0 is ready" FontFamily="{DynamicResource Vs.Font.Heading}" FontWeight="Medium" LineHeight="25.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
+        <TextBlock LineHeight="25.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-2"><Run Text="You have 1.0.0" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" Foreground="{DynamicResource Vs.Brush.Mute}"/></TextBlock>
       </StackPanel>
     </StackPanel>
     <Border Padding="16,0,0,0" Grid.Row="1" Margin="0,0,0,12">
@@ -22,7 +22,7 @@
             <ColumnDefinition Width="*"/>
           </Grid.ColumnDefinitions>
           <TextBlock Text="•" Grid.Column="0" HorizontalAlignment="Right" Margin="0,0,6,0" LineHeight="20.8" LineStackingStrategy="BlockLineHeight"/>
-          <TextBlock Text="First change" LineHeight="20.8" TextWrapping="Wrap" Grid.Column="1" LineStackingStrategy="BlockLineHeight"/>
+          <TextBlock Text="First change" LineHeight="20.8" TextWrapping="Wrap" Grid.Column="1" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-2"/>
         </Grid>
         <Grid Margin="-14,0,0,0">
           <Grid.ColumnDefinitions>
@@ -30,7 +30,7 @@
             <ColumnDefinition Width="*"/>
           </Grid.ColumnDefinitions>
           <TextBlock Text="•" Grid.Column="0" HorizontalAlignment="Right" Margin="0,0,6,0" LineHeight="20.8" LineStackingStrategy="BlockLineHeight"/>
-          <TextBlock Text="Second change" LineHeight="20.8" TextWrapping="Wrap" Grid.Column="1" LineStackingStrategy="BlockLineHeight"/>
+          <TextBlock Text="Second change" LineHeight="20.8" TextWrapping="Wrap" Grid.Column="1" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-2"/>
         </Grid>
       </StackPanel>
     </Border>

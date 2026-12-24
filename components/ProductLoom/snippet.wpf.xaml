@@ -4,16 +4,16 @@
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
         <RadioButton Style="{StaticResource Vs.famt-tab}" IsChecked="True" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
           <StackPanel Orientation="Horizontal">
-            <TextBlock Text="LIBRARIES" LineHeight="19.2" VerticalAlignment="Center" Margin="0,0,8,0" LineStackingStrategy="BlockLineHeight"/>
+            <TextBlock Text="LIBRARIES" LineHeight="19.2" VerticalAlignment="Center" Margin="0,0,8,0" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
             <Border HorizontalAlignment="Left" Opacity="0.7" VerticalAlignment="Center">
-              <TextBlock Text="2" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Bg}" LineHeight="16" LineStackingStrategy="BlockLineHeight"/>
+              <TextBlock Text="2" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Bg}" LineHeight="16" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
             </Border>
           </StackPanel>
         </RadioButton>
         <RadioButton Style="{StaticResource Vs.famt-tab}" BorderThickness="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
           <StackPanel Orientation="Horizontal">
-            <TextBlock Text="APPS" LineHeight="19.2" VerticalAlignment="Center" Margin="0,0,8,0" LineStackingStrategy="BlockLineHeight"/>
-            <TextBlock Text="1" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="16" HorizontalAlignment="Left" VerticalAlignment="Center" LineStackingStrategy="BlockLineHeight"/>
+            <TextBlock Text="APPS" LineHeight="19.2" VerticalAlignment="Center" Margin="0,0,8,0" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
+            <TextBlock Text="1" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="16" HorizontalAlignment="Left" VerticalAlignment="Center" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
           </StackPanel>
         </RadioButton>
       </StackPanel>
@@ -46,15 +46,15 @@
                 </Viewbox>
               </Border>
               <StackPanel VerticalAlignment="Center">
-                <TextBlock LineHeight="25.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"><Run Text="TOOL" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Carmine}"/></TextBlock>
+                <TextBlock LineHeight="25.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-2"><Run Text="TOOL" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Carmine}"/></TextBlock>
                 <TextBlock Text="Name" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap"/>
               </StackPanel>
             </StackPanel>
-            <TextBlock Text="Description text." FontSize="14" Foreground="{DynamicResource Vs.Brush.Soft}" LineHeight="21" TextWrapping="Wrap" Grid.Row="1" LineStackingStrategy="BlockLineHeight"/>
+            <TextBlock Text="Description text." FontSize="14" Foreground="{DynamicResource Vs.Brush.Soft}" LineHeight="21" TextWrapping="Wrap" Grid.Row="1" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
           </Grid>
         </Border>
         <Border BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="2" Padding="8,4" vs:Layer.Right="17" vs:Layer.Top="15">
-          <TextBlock Text="SURFACE" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="16" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+          <TextBlock Text="SURFACE" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="16" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
         </Border>
       </vs:Layer>
     </Grid>
@@ -78,15 +78,15 @@
               </Viewbox>
             </Border>
             <StackPanel VerticalAlignment="Center">
-              <TextBlock LineHeight="25.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"><Run Text="LIBRARY" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Carmine}"/></TextBlock>
+              <TextBlock LineHeight="25.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-2"><Run Text="LIBRARY" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Carmine}"/></TextBlock>
               <TextBlock Text="Name" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap"/>
             </StackPanel>
           </StackPanel>
-          <TextBlock Text="Description text." FontSize="14" Foreground="{DynamicResource Vs.Brush.Soft}" LineHeight="21" TextWrapping="Wrap" Grid.Row="1" LineStackingStrategy="BlockLineHeight"/>
+          <TextBlock Text="Description text." FontSize="14" Foreground="{DynamicResource Vs.Brush.Soft}" LineHeight="21" TextWrapping="Wrap" Grid.Row="1" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
         </Grid>
       </Border>
       <Border BorderBrush="{DynamicResource Vs.Brush.Carmine}" BorderThickness="1" CornerRadius="2" Padding="8,4" vs:Layer.Right="17" vs:Layer.Top="15">
-        <TextBlock Text="FABRIC" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource Vs.Brush.Carmine}" LineHeight="16" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+        <TextBlock Text="FABRIC" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource Vs.Brush.Carmine}" LineHeight="16" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
       </Border>
     </vs:Layer>
   </Grid>

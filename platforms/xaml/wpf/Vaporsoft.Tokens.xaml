@@ -105,6 +105,7 @@
     <Setter Property="FontWeight" Value="SemiBold"/>
     <Setter Property="LineHeight" Value="83.6"/>
     <Setter Property="LineStackingStrategy" Value="BlockLineHeight"/>
+    <Setter Property="RenderTransform" Value="1,0,0,1,0,8"/>
   </Style>
   <Style x:Key="Vs.Text.Display" TargetType="TextBlock">
     <!-- letter-spacing -0.025em: WPF TextBlock has no letter spacing. -->
@@ -113,6 +114,7 @@
     <Setter Property="FontWeight" Value="SemiBold"/>
     <Setter Property="LineHeight" Value="64"/>
     <Setter Property="LineStackingStrategy" Value="BlockLineHeight"/>
+    <Setter Property="RenderTransform" Value="1,0,0,1,0,5"/>
   </Style>
   <Style x:Key="Vs.Text.H1" TargetType="TextBlock">
     <!-- letter-spacing -0.02em: WPF TextBlock has no letter spacing. -->
@@ -121,6 +123,7 @@
     <Setter Property="FontWeight" Value="SemiBold"/>
     <Setter Property="LineHeight" Value="46.2"/>
     <Setter Property="LineStackingStrategy" Value="BlockLineHeight"/>
+    <Setter Property="RenderTransform" Value="1,0,0,1,0,3"/>
   </Style>
   <Style x:Key="Vs.Text.H2" TargetType="TextBlock">
     <!-- letter-spacing -0.015em: WPF TextBlock has no letter spacing. -->
@@ -129,6 +132,7 @@
     <Setter Property="FontWeight" Value="SemiBold"/>
     <Setter Property="LineHeight" Value="35.2"/>
     <Setter Property="LineStackingStrategy" Value="BlockLineHeight"/>
+    <Setter Property="RenderTransform" Value="1,0,0,1,0,2"/>
   </Style>
   <Style x:Key="Vs.Text.H3" TargetType="TextBlock">
     <!-- letter-spacing -0.01em: WPF TextBlock has no letter spacing. -->
@@ -144,6 +148,7 @@
     <Setter Property="FontWeight" Value="Normal"/>
     <Setter Property="LineHeight" Value="29.45"/>
     <Setter Property="LineStackingStrategy" Value="BlockLineHeight"/>
+    <Setter Property="RenderTransform" Value="1,0,0,1,0,-2"/>
   </Style>
   <Style x:Key="Vs.Text.Body" TargetType="TextBlock">
     <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Body}"/>
@@ -151,6 +156,7 @@
     <Setter Property="FontWeight" Value="Normal"/>
     <Setter Property="LineHeight" Value="25.6"/>
     <Setter Property="LineStackingStrategy" Value="BlockLineHeight"/>
+    <Setter Property="RenderTransform" Value="1,0,0,1,0,-2"/>
   </Style>
   <Style x:Key="Vs.Text.Small" TargetType="TextBlock">
     <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Body}"/>
@@ -158,6 +164,7 @@
     <Setter Property="FontWeight" Value="Normal"/>
     <Setter Property="LineHeight" Value="21"/>
     <Setter Property="LineStackingStrategy" Value="BlockLineHeight"/>
+    <Setter Property="RenderTransform" Value="1,0,0,1,0,-1"/>
   </Style>
   <Style x:Key="Vs.Text.Label" TargetType="TextBlock">
     <!-- letter-spacing 0.22em: WPF TextBlock has no letter spacing. -->
@@ -166,6 +173,7 @@
     <Setter Property="FontWeight" Value="Normal"/>
     <Setter Property="LineHeight" Value="12"/>
     <Setter Property="LineStackingStrategy" Value="BlockLineHeight"/>
+    <Setter Property="RenderTransform" Value="1,0,0,1,0,1"/>
   </Style>
   <Style x:Key="Vs.Text.Mono" TargetType="TextBlock">
     <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Mono}"/>
@@ -173,6 +181,7 @@
     <Setter Property="FontWeight" Value="Normal"/>
     <Setter Property="LineHeight" Value="20.15"/>
     <Setter Property="LineStackingStrategy" Value="BlockLineHeight"/>
+    <Setter Property="RenderTransform" Value="1,0,0,1,0,-1"/>
   </Style>
   <Style x:Key="Vs.Text.MonoSm" TargetType="TextBlock">
     <!-- letter-spacing 0.04em: WPF TextBlock has no letter spacing. -->
@@ -188,6 +197,7 @@
     <Setter Property="FontWeight" Value="Bold"/>
     <Setter Property="LineHeight" Value="28"/>
     <Setter Property="LineStackingStrategy" Value="BlockLineHeight"/>
+    <Setter Property="RenderTransform" Value="1,0,0,1,0,4"/>
   </Style>
   <Style x:Key="Vs.Text.Row" TargetType="TextBlock">
     <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Body}"/>
@@ -195,6 +205,7 @@
     <Setter Property="FontWeight" Value="Medium"/>
     <Setter Property="LineHeight" Value="20.02"/>
     <Setter Property="LineStackingStrategy" Value="BlockLineHeight"/>
+    <Setter Property="RenderTransform" Value="1,0,0,1,0,-1"/>
     <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
     <Setter Property="TextWrapping" Value="Wrap"/>
   </Style>
@@ -204,6 +215,7 @@
     <Setter Property="FontWeight" Value="Normal"/>
     <Setter Property="LineHeight" Value="18"/>
     <Setter Property="LineStackingStrategy" Value="BlockLineHeight"/>
+    <Setter Property="RenderTransform" Value="1,0,0,1,0,-1"/>
     <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Mute}"/>
     <Setter Property="TextWrapping" Value="Wrap"/>
   </Style>
@@ -214,6 +226,7 @@
     <Setter Property="FontWeight" Value="Medium"/>
     <Setter Property="LineHeight" Value="16"/>
     <Setter Property="LineStackingStrategy" Value="BlockLineHeight"/>
+    <Setter Property="RenderTransform" Value="1,0,0,1,0,-1"/>
     <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Mute}"/>
     <Setter Property="VerticalAlignment" Value="Center"/>
   </Style>

@@ -8,9 +8,9 @@
     </Grid.ColumnDefinitions>
     <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="0" Margin="0,0,16,0">
       <Border Background="{DynamicResource Vs.Brush.Ok}" Width="6" Height="6" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,8,0"/>
-      <TextBlock Text="Ready" LineHeight="17.6" VerticalAlignment="Center" LineStackingStrategy="BlockLineHeight"/>
+      <TextBlock Text="Ready" LineHeight="17.6" VerticalAlignment="Center" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
     </StackPanel>
-    <TextBlock Text="3 selected" LineHeight="17.6" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Column="1" LineStackingStrategy="BlockLineHeight"/>
-    <TextBlock Text="v1.0.0" LineHeight="17.6" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Column="3" LineStackingStrategy="BlockLineHeight"/>
+    <TextBlock Text="3 selected" LineHeight="17.6" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Column="1" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
+    <TextBlock Text="v1.0.0" LineHeight="17.6" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Column="3" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
   </Grid>
 </Border>

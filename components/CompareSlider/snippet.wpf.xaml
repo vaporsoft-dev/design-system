@@ -27,9 +27,9 @@
     </vs:Layer>
   </vs:Layer>
   <Border Background="{DynamicResource Vs.Brush.Panel}" Padding="8,4" vs:Layer.Left="9" vs:Layer.Bottom="9">
-    <TextBlock Text="BEFORE" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" LineHeight="16" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+    <TextBlock Text="BEFORE" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" LineHeight="16" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
   </Border>
   <Border Background="{DynamicResource Vs.Brush.Panel}" Padding="8,4" vs:Layer.Right="9" vs:Layer.Bottom="9">
-    <TextBlock Text="AFTER" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" LineHeight="16" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+    <TextBlock Text="AFTER" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" LineHeight="16" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
   </Border>
 </vs:Layer>

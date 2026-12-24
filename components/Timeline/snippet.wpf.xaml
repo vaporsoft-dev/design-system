@@ -8,25 +8,25 @@
       </Grid.RowDefinitions>
       <vs:Layer Grid.Row="0" Margin="0,0,0,16">
         <StackPanel>
-          <TextBlock LineHeight="25.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"><Run Text="Title" FontFamily="{DynamicResource Vs.Font.Heading}" FontWeight="Medium"/></TextBlock>
-          <TextBlock Text="1 Mar 2026" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="17.6" TextWrapping="Wrap" Margin="0,2,0,4" LineStackingStrategy="BlockLineHeight"/>
-          <TextBlock Text="Note." FontSize="13" Foreground="{DynamicResource Vs.Brush.Soft}" LineHeight="20.8" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+          <TextBlock LineHeight="25.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-2"><Run Text="Title" FontFamily="{DynamicResource Vs.Font.Heading}" FontWeight="Medium"/></TextBlock>
+          <TextBlock Text="1 Mar 2026" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="17.6" TextWrapping="Wrap" Margin="0,2,0,4" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
+          <TextBlock Text="Note." FontSize="13" Foreground="{DynamicResource Vs.Brush.Soft}" LineHeight="20.8" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-2"/>
         </StackPanel>
         <Border Background="{DynamicResource Vs.Brush.CarmineFill}" BorderBrush="{DynamicResource Vs.Brush.CarmineFill}" BorderThickness="1.5" Width="9" Height="9" vs:Layer.Left="-25" vs:Layer.Top="5"/>
       </vs:Layer>
       <vs:Layer Grid.Row="1" Margin="0,0,0,16">
         <StackPanel>
-          <TextBlock LineHeight="25.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"><Run Text="Title" FontFamily="{DynamicResource Vs.Font.Heading}" FontWeight="Medium"/></TextBlock>
-          <TextBlock Text="1 Feb 2026" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="17.6" TextWrapping="Wrap" Margin="0,2,0,4" LineStackingStrategy="BlockLineHeight"/>
-          <TextBlock Text="Note." FontSize="13" Foreground="{DynamicResource Vs.Brush.Soft}" LineHeight="20.8" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+          <TextBlock LineHeight="25.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-2"><Run Text="Title" FontFamily="{DynamicResource Vs.Font.Heading}" FontWeight="Medium"/></TextBlock>
+          <TextBlock Text="1 Feb 2026" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="17.6" TextWrapping="Wrap" Margin="0,2,0,4" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
+          <TextBlock Text="Note." FontSize="13" Foreground="{DynamicResource Vs.Brush.Soft}" LineHeight="20.8" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-2"/>
         </StackPanel>
         <Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1.5" Width="9" Height="9" vs:Layer.Left="-25" vs:Layer.Top="5"/>
       </vs:Layer>
       <vs:Layer Grid.Row="2">
         <StackPanel>
-          <TextBlock LineHeight="25.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"><Run Text="Title" FontFamily="{DynamicResource Vs.Font.Heading}" FontWeight="Medium"/></TextBlock>
-          <TextBlock Text="1 Jan 2026" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="17.6" TextWrapping="Wrap" Margin="0,2,0,4" LineStackingStrategy="BlockLineHeight"/>
-          <TextBlock Text="Note." FontSize="13" Foreground="{DynamicResource Vs.Brush.Soft}" LineHeight="20.8" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+          <TextBlock LineHeight="25.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-2"><Run Text="Title" FontFamily="{DynamicResource Vs.Font.Heading}" FontWeight="Medium"/></TextBlock>
+          <TextBlock Text="1 Jan 2026" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="17.6" TextWrapping="Wrap" Margin="0,2,0,4" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
+          <TextBlock Text="Note." FontSize="13" Foreground="{DynamicResource Vs.Brush.Soft}" LineHeight="20.8" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-2"/>
         </StackPanel>
         <Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1.5" Width="9" Height="9" vs:Layer.Left="-25" vs:Layer.Top="5"/>
       </vs:Layer>

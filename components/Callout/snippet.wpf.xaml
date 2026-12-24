@@ -6,7 +6,7 @@
       </StackPanel>
       <StackPanel HorizontalAlignment="Left">
         <TextBlock Text="NOTE" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource Vs.Brush.Info}" LineHeight="16" TextWrapping="Wrap" Margin="0,0,0,4" LineStackingStrategy="BlockLineHeight"/>
-        <TextBlock Text="Description text." LineHeight="22.4" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+        <TextBlock Text="Description text." LineHeight="22.4" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-2"/>
       </StackPanel>
     </StackPanel>
   </Border>

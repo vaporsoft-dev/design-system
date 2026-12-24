@@ -54,6 +54,7 @@ static partial class Program
                 Shoot(at, shots, $"kit-ListDetails-empty-{theme}");
             }
             foreach (var c in Said(name)) yield return c;
+            foreach (var u in Uneven(at)) yield return $"{name}: {u}";
             at.Close();
         }
 

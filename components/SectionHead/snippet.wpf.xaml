@@ -11,5 +11,5 @@
   <TextBlock Text="概要" FontFamily="{DynamicResource Vs.Font.Kanji}" FontSize="60" FontWeight="Bold" Foreground="{DynamicResource Vs.Brush.Carmine}" TextWrapping="Wrap" Grid.Column="0" Grid.Row="0" Grid.RowSpan="2" VerticalAlignment="Bottom" Margin="0,0,0,8"/>
   <TextBlock Text="LABEL" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="12" TextWrapping="Wrap" Grid.Column="1" Grid.Row="0" VerticalAlignment="Bottom" Margin="0,0,0,8" LineStackingStrategy="BlockLineHeight"/>
   <TextBlock Text="Title" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="46" FontWeight="SemiBold" TextWrapping="Wrap" Grid.Column="1" Grid.Row="1" VerticalAlignment="Bottom" Margin="0,0,0,8"/>
-  <TextBlock Text="Description text." Foreground="{DynamicResource Vs.Brush.Soft}" LineHeight="25.6" TextWrapping="Wrap" Grid.Column="1" Grid.Row="2" VerticalAlignment="Bottom" LineStackingStrategy="BlockLineHeight"/>
+  <TextBlock Text="Description text." Foreground="{DynamicResource Vs.Brush.Soft}" LineHeight="25.6" TextWrapping="Wrap" Grid.Column="1" Grid.Row="2" VerticalAlignment="Bottom" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-2"/>
 </Grid>

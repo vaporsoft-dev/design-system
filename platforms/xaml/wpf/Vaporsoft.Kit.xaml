@@ -413,7 +413,7 @@
                 <TextBlock Style="{DynamicResource Vs.Text.Key}" vs:Capitals.Text="{TemplateBinding Title}" TextTrimming="CharacterEllipsis" vs:Trim.Tip="True"/>
               </DockPanel>
               <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
-                <TextBlock Text="{TemplateBinding ValueText}" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="30" FontWeight="Medium" LineHeight="36" LineStackingStrategy="BlockLineHeight" Foreground="{DynamicResource Vs.Brush.Ink}"/>
+                <TextBlock Text="{TemplateBinding ValueText}" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="30" FontWeight="Medium" LineHeight="36" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,1" Foreground="{DynamicResource Vs.Brush.Ink}"/>
                 <TextBlock Text="{TemplateBinding Unit}" FontFamily="{DynamicResource Vs.Font.Body}" FontSize="12" Foreground="{DynamicResource Vs.Brush.Soft}" VerticalAlignment="Bottom" Margin="6,0,0,6"/>
               </StackPanel>
               <ContentPresenter Margin="0,8,0,0" Visibility="{TemplateBinding Content, Converter={x:Static vs:KitConverter.Shown}}"/>
@@ -551,7 +551,7 @@
           <Border Background="{DynamicResource Vs.Brush.seal.Background}" BorderBrush="{DynamicResource Vs.Brush.Carmine}" BorderThickness="2" CornerRadius="2">
             <Border BorderBrush="{DynamicResource Vs.Brush.Bg}" BorderThickness="2">
               <Border BorderBrush="{DynamicResource Vs.Brush.Carmine}" BorderThickness="1">
-                <TextBlock Text="{TemplateBinding Kanji}" FontFamily="{DynamicResource Vs.Font.Kanji}" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource Vs.Brush.Carmine}" LineHeight="24" LineStackingStrategy="BlockLineHeight" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <TextBlock Text="{TemplateBinding Kanji}" FontFamily="{DynamicResource Vs.Font.Kanji}" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource Vs.Brush.Carmine}" LineHeight="24" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,1" HorizontalAlignment="Center" VerticalAlignment="Center"/>
               </Border>
             </Border>
           </Border>
@@ -578,7 +578,7 @@
                 <Border BorderBrush="{DynamicResource Vs.Brush.Carmine}" BorderThickness="0,0,1,1" Width="6" Height="6" vs:Layer.Right="4" vs:Layer.Bottom="4"/>
               </vs:Layer>
               <TextBlock Text="{TemplateBinding Title}" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource Vs.Brush.Ink}" TextWrapping="Wrap" TextAlignment="Center"/>
-              <TextBlock Text="{TemplateBinding Message}" FontFamily="{DynamicResource Vs.Font.Body}" FontSize="14" LineHeight="22" LineStackingStrategy="BlockLineHeight" Foreground="{DynamicResource Vs.Brush.Soft}" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="380" Margin="0,8,0,0"
+              <TextBlock Text="{TemplateBinding Message}" FontFamily="{DynamicResource Vs.Font.Body}" FontSize="14" LineHeight="22" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-2" Foreground="{DynamicResource Vs.Brush.Soft}" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="380" Margin="0,8,0,0"
                          Visibility="{TemplateBinding Message, Converter={x:Static vs:KitConverter.Shown}}"/>
               <ContentPresenter HorizontalAlignment="Center" Margin="0,16,0,0" Visibility="{TemplateBinding Content, Converter={x:Static vs:KitConverter.Shown}}"/>
             </StackPanel>
@@ -635,7 +635,7 @@
               <StackPanel VerticalAlignment="Center">
                 <TextBlock Style="{DynamicResource Vs.Text.Row}" Text="{TemplateBinding Title}"/>
                 <TextBlock Style="{DynamicResource Vs.Text.Note}" Foreground="{DynamicResource Vs.Brush.Soft}" Margin="0,2,0,0" Text="{TemplateBinding Message}" Visibility="{TemplateBinding Message, Converter={x:Static vs:KitConverter.Shown}}"/>
-                <TextBlock Text="{Binding Time, RelativeSource={RelativeSource TemplatedParent}}" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" LineHeight="18" LineStackingStrategy="BlockLineHeight" Foreground="{DynamicResource Vs.Brush.Mute}" Margin="0,2,0,0" Visibility="{TemplateBinding Time, Converter={x:Static vs:KitConverter.Shown}}"/>
+                <TextBlock Text="{Binding Time, RelativeSource={RelativeSource TemplatedParent}}" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" LineHeight="18" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1" Foreground="{DynamicResource Vs.Brush.Mute}" Margin="0,2,0,0" Visibility="{TemplateBinding Time, Converter={x:Static vs:KitConverter.Shown}}"/>
               </StackPanel>
             </DockPanel>
           </Border>

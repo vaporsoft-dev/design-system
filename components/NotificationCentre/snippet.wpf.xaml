@@ -8,7 +8,7 @@
           <ColumnDefinition Width="*"/>
           <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
-        <TextBlock Text="NOTIFICATIONS" LineHeight="16" TextWrapping="Wrap" VerticalAlignment="Center" Grid.Column="0" Margin="0,0,8,0" LineStackingStrategy="BlockLineHeight"/>
+        <TextBlock Text="NOTIFICATIONS" LineHeight="16" TextWrapping="Wrap" VerticalAlignment="Center" Grid.Column="0" Margin="0,0,8,0" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
         <Border Background="{DynamicResource Vs.Brush.CarmineFill}" CornerRadius="2" Padding="4,0" Height="16" MinWidth="16" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="1">
           <TextBlock Text="1" FontWeight="SemiBold" Foreground="{DynamicResource Vs.Brush.OnCarmine}" TextWrapping="Wrap" VerticalAlignment="Center" TextAlignment="Center" HorizontalAlignment="Center"/>
         </Border>
@@ -26,9 +26,9 @@
             </Grid>
           </Border>
           <StackPanel>
-            <TextBlock Text="Title" LineHeight="22.4" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
-            <TextBlock Text="Description text." FontSize="13" Foreground="{DynamicResource Vs.Brush.Soft}" LineHeight="20.8" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
-            <TextBlock Text="2 min ago" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="17.6" TextWrapping="Wrap" Margin="0,2,0,0" LineStackingStrategy="BlockLineHeight"/>
+            <TextBlock Text="Title" LineHeight="22.4" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-2"/>
+            <TextBlock Text="Description text." FontSize="13" Foreground="{DynamicResource Vs.Brush.Soft}" LineHeight="20.8" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-2"/>
+            <TextBlock Text="2 min ago" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="17.6" TextWrapping="Wrap" Margin="0,2,0,0" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
           </StackPanel>
         </StackPanel>
       </Border>
@@ -42,8 +42,8 @@
           </Grid>
         </Border>
         <StackPanel>
-          <TextBlock Text="Title" LineHeight="22.4" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
-          <TextBlock Text="Yesterday" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="17.6" TextWrapping="Wrap" Margin="0,2,0,0" LineStackingStrategy="BlockLineHeight"/>
+          <TextBlock Text="Title" LineHeight="22.4" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-2"/>
+          <TextBlock Text="Yesterday" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="17.6" TextWrapping="Wrap" Margin="0,2,0,0" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
         </StackPanel>
       </StackPanel>
     </Border>

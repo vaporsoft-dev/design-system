@@ -4,10 +4,10 @@
     <ColumnDefinition Width="*"/>
     <ColumnDefinition Width="Auto"/>
   </Grid.ColumnDefinitions>
-  <TextBlock Text="Label" LineHeight="17.6" TextWrapping="Wrap" Grid.Column="0" LineStackingStrategy="BlockLineHeight"/>
+  <TextBlock Text="Label" LineHeight="17.6" TextWrapping="Wrap" Grid.Column="0" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
   <vs:Layer RenderTransform="1,0,0,1,0,-3" RenderTransformOrigin="0.5,0.5" Grid.Column="1" Margin="0,0,8,0">
     <Border Background="{DynamicResource Vs.Brush.dt.after.Edge}" vs:Layer.Left="0" vs:Layer.Right="0" Height="1" vs:Layer.Bottom="0"/>
     <Border BorderThickness="0,0,0,1"/>
   </vs:Layer>
-  <TextBlock Text="Value" Foreground="{DynamicResource Vs.Brush.Ink}" LineHeight="17.6" TextWrapping="Wrap" HorizontalAlignment="Left" Grid.Column="2" LineStackingStrategy="BlockLineHeight"/>
+  <TextBlock Text="Value" Foreground="{DynamicResource Vs.Brush.Ink}" LineHeight="17.6" TextWrapping="Wrap" HorizontalAlignment="Left" Grid.Column="2" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
 </Grid>

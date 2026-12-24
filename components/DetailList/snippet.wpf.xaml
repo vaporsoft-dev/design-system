@@ -10,13 +10,13 @@
           <ColumnDefinition Width="Auto"/>
           <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
-        <TextBlock Text="LABEL" LineHeight="16" VerticalAlignment="Center" Grid.Column="0" LineStackingStrategy="BlockLineHeight"/>
+        <TextBlock Text="LABEL" LineHeight="16" VerticalAlignment="Center" Grid.Column="0" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
         <vs:Layer MinWidth="16" VerticalAlignment="Center" Grid.Column="1">
           <Border Background="{DynamicResource Vs.Brush.dt.after.Edge}" vs:Layer.Left="0" vs:Layer.Right="0" Height="1" vs:Layer.Bottom="0"/>
           <Border BorderThickness="0,0,0,1"/>
         </vs:Layer>
       </Grid>
-      <TextBlock Text="Value" FontSize="14" LineHeight="22.4" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Column="1" LineStackingStrategy="BlockLineHeight"/>
+      <TextBlock Text="Value" FontSize="14" LineHeight="22.4" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Column="1" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-2"/>
     </Grid>
   </Border>
   <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1" MinHeight="40">
@@ -30,13 +30,13 @@
           <ColumnDefinition Width="Auto"/>
           <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
-        <TextBlock Text="LABEL" LineHeight="16" VerticalAlignment="Center" Grid.Column="0" LineStackingStrategy="BlockLineHeight"/>
+        <TextBlock Text="LABEL" LineHeight="16" VerticalAlignment="Center" Grid.Column="0" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
         <vs:Layer MinWidth="16" VerticalAlignment="Center" Grid.Column="1">
           <Border Background="{DynamicResource Vs.Brush.dt.after.Edge}" vs:Layer.Left="0" vs:Layer.Right="0" Height="1" vs:Layer.Bottom="0"/>
           <Border BorderThickness="0,0,0,1"/>
         </vs:Layer>
       </Grid>
-      <TextBlock Text="Value" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" FontWeight="Medium" LineHeight="19.2" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Column="1" LineStackingStrategy="BlockLineHeight"/>
+      <TextBlock Text="Value" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" FontWeight="Medium" LineHeight="19.2" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Column="1" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
     </Grid>
   </Border>
   <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1" MinHeight="40">
@@ -50,13 +50,13 @@
           <ColumnDefinition Width="Auto"/>
           <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
-        <TextBlock Text="LABEL" LineHeight="16" VerticalAlignment="Center" Grid.Column="0" LineStackingStrategy="BlockLineHeight"/>
+        <TextBlock Text="LABEL" LineHeight="16" VerticalAlignment="Center" Grid.Column="0" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
         <vs:Layer MinWidth="16" VerticalAlignment="Center" Grid.Column="1">
           <Border Background="{DynamicResource Vs.Brush.dt.after.Edge}" vs:Layer.Left="0" vs:Layer.Right="0" Height="1" vs:Layer.Bottom="0"/>
           <Border BorderThickness="0,0,0,1"/>
         </vs:Layer>
       </Grid>
-      <TextBlock Text="Value" FontSize="14" LineHeight="22.4" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Column="1" LineStackingStrategy="BlockLineHeight"/>
+      <TextBlock Text="Value" FontSize="14" LineHeight="22.4" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Column="1" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-2"/>
     </Grid>
   </Border>
 </StackPanel>

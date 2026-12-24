@@ -34,6 +34,15 @@ static class P
         var app = Application.Current!;
         app.Styles.Add(new Vaporsoft.VaporsoftTheme());
 
+        // Text stands in the middle of its line, as in CSS, and not a pixel or two low.
+        foreach (var (size, line) in new[] { (13.0, 20.0), (14, 22), (32, 60) })
+        {
+            TextBlock Made(double height) { var t = new TextBlock { Text = "Hx", FontSize = size, LineHeight = height }; t.Measure(new Size(1000, 1000)); return t; }
+            var (natural, spaced) = (Made(double.NaN), Made(line));
+            var off = spaced.TextLayout.Baseline - (natural.TextLayout.Baseline + (line - natural.TextLayout.Height) / 2);
+            if (Math.Abs(off) > 0.6) found.Add($"text of {size} px in a line of {line} px stands {off:0.##} px off the middle");
+        }
+
         int count = 0;
         foreach (var dir in Directory.GetDirectories(System.IO.Path.Combine(repo, "components")).OrderBy(d => d))
         {
@@ -81,7 +90,7 @@ static class P
             }
         }
         foreach (var f in found.Distinct()) Console.WriteLine("✗ " + f);
-        Console.WriteLine($"{(found.Count == 0 ? "PASS" : "FAIL")}: {found.Distinct().Count()} cut-off spots in {count} Avalonia renders.");
+        Console.WriteLine($"{(found.Count == 0 ? "PASS" : "FAIL")}: {found.Distinct().Count()} cut-off or uneven spots in {count} Avalonia renders.");
         return found.Count == 0 ? 0 : 1;
     }
 
@@ -106,8 +115,20 @@ static class P
         return string.Join(" > ", parts);
     }
 
+    // The buttons that are not level with the field beside them.
+    static void Uneven(string name, Visual root)
+    {
+        static bool Field(Visual v) => v is TextBox or ComboBox or NumericUpDown or AutoCompleteBox;
+        Level.Box At(Visual v) { var r = ToWin(v, new Rect(v.Bounds.Size)); return new(v, Describe(v), r.Left, r.Top, r.Right, r.Bottom); }
+        var whole = root.GetSelfAndVisualDescendants().Where(v => v.IsEffectivelyVisible && v.Bounds.Width > 0 && !v.GetVisualAncestors().Any(a => Field(a) || a is Button)).ToArray();
+        var fields = whole.Where(Field).Select(At).ToArray();
+        double Row(object a, object b) => ((Visual)a).GetVisualAncestors().First(up => up.IsVisualAncestorOf((Visual)b)).Bounds.Height;
+        found.AddRange(Level.Faults(fields, whole.Where(v => v is Button).Select(At), Row).Select(f => $"{name}: {f}"));
+    }
+
     static void Walk(string name, Visual root)
     {
+        Uneven(name, root);
         foreach (var v in root.GetSelfAndVisualDescendants())
         {
             if (!v.IsEffectivelyVisible || v.Bounds.Width <= 0 && v.Bounds.Height <= 0) continue;
