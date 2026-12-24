@@ -366,11 +366,11 @@ namespace Vaporsoft
             var all = new[]
             {
                 new FilePlace("Home", Home, "home"),
-                Of("Desktop", Environment.SpecialFolder.DesktopDirectory, "desktop"),
+                Of("Desktop", Environment.SpecialFolder.DesktopDirectory, "monitor"),
                 Of("Documents", Environment.SpecialFolder.MyDocuments, "file-text"),
                 new FilePlace("Downloads", System.IO.Path.Combine(Home, "Downloads"), "download"),
                 Of("Pictures", Environment.SpecialFolder.MyPictures, "image"),
-                Of("Music", Environment.SpecialFolder.MyMusic, "music"),
+                Of("Music", Environment.SpecialFolder.MyMusic, "headphones"),
                 Of("Videos", Environment.SpecialFolder.MyVideos, "film"),
             };
             return [.. all.Where(f => Directory.Exists(f.Path)).DistinctBy(f => f.Path)];
