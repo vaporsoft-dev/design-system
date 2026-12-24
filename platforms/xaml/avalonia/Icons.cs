@@ -25,13 +25,30 @@ public static class Icons
     static readonly Dictionary<string, Drawing?> Drawings = [];
 
     /// <summary>The names of all icons, in alphabetical order.</summary>
-    public static IReadOnlyList<string> Names => field ??= [.. Lines.Value.Keys.Select(NameOf).Where(n => n != null).Select(n => n!).Distinct().Order(StringComparer.Ordinal)];
+    public static IReadOnlyList<string> Names => field ??= [.. Lines.Value.Keys.Where(k => k[0] != '?').Select(NameOf).Where(n => n != null).Select(n => n!).Distinct().Order(StringComparer.Ordinal)];
 
     /// <summary>Whether there is an icon with this name.</summary>
     public static bool Exists(string name) => Lines.Value.ContainsKey(KeyOf(name));
 
-    /// <summary>The name that looks most like this one, for a message about a name that does not exist.</summary>
-    public static string Closest(string name) => Names.MinBy(n => Distance(name.ToLowerInvariant(), n))!;
+    /// <summary>
+    /// The icons for a word, the best first: <c>Search("network")</c> gives ethernet-port, wifi and router.
+    /// It looks at the words people use for an icon and at the names.
+    /// </summary>
+    public static IReadOnlyList<string> Search(string word)
+    {
+        word = word.Trim().ToLowerInvariant().Replace(' ', '-').Replace('_', '-');
+        if (word.Length == 0) return [];
+        var known = Lines.Value.TryGetValue("?" + word, out var line) ? line[(word.Length + 2)..].Split(' ') : [];
+        return [.. Names.Where(n => n == word).Concat(known).Concat(Names.Where(n => n.Contains(word)).OrderBy(n => n.Length)).Distinct()];
+    }
+
+    /// <summary>The icon that was most likely meant by a name that does not exist.</summary>
+    public static string Closest(string name)
+    {
+        var plain = name.ToLowerInvariant().Replace('_', '-');
+        if (Names.MinBy(n => Distance(plain, n)) is { } near && Distance(plain, near) <= 2 && plain.Length > 4) return near;
+        return Search(name) is [var best, ..] ? best : Names.MinBy(n => Distance(plain, n))!;
+    }
 
     static Dictionary<string, string> Read()
     {

@@ -121,8 +121,8 @@
           <StackPanel>
             <Border Padding="{TemplateBinding Padding}" MinHeight="{TemplateBinding MinHeight}">
               <Grid ColumnDefinitions="Auto,*,Auto,Auto">
-                <vs:Icon Kind="{TemplateBinding Icon}" Margin="0,2,12,0" VerticalAlignment="Center" Foreground="{DynamicResource Vs.Brush.Soft}" IsVisible="{TemplateBinding Icon, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
-                <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                <vs:Icon Name="Sign" Kind="{TemplateBinding Icon}" Margin="0,2,12,0" VerticalAlignment="Center" Foreground="{DynamicResource Vs.Brush.Soft}" IsVisible="{TemplateBinding Icon, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+                <StackPanel Name="Words" Grid.Column="1" Spacing="2" VerticalAlignment="Center">
                   <TextBlock Classes="row" Text="{TemplateBinding Title}" AutomationProperties.AccessibilityView="Raw"/>
                   <TextBlock Classes="note" Text="{TemplateBinding Help}" AutomationProperties.AccessibilityView="Raw" IsVisible="{TemplateBinding Help, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
                 </StackPanel>
@@ -139,6 +139,7 @@
           </StackPanel>
         </ControlTemplate>
       </Setter>
+      <Style Selector="^:disabled /template/ vs|Icon#Sign, ^:disabled /template/ StackPanel#Words"><Setter Property="Opacity" Value="0.4"/></Style>
       <Style Selector="^:expanded /template/ Border#More"><Setter Property="IsVisible" Value="True"/></Style>
       <Style Selector="^:expanded /template/ ToggleButton#Toggle"><Setter Property="RenderTransform" Value="rotate(180deg)"/></Style>
     </ControlTheme>

@@ -374,6 +374,7 @@
   </Style>
   <!-- Tabs for the Tabs slot: <TabStrip Classes="vs-tabs"><TabStripItem Content="…"/></TabStrip>. -->
   <Style Selector="TabStrip.vs-tabs">
+    <Setter Property="BorderThickness" Value="0"/>
     <Setter Property="VerticalAlignment" Value="Stretch"/>
     <Setter Property="ItemsPanel"><ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate></Setter>
   </Style>
@@ -406,6 +407,10 @@
   <Style Selector="vs|VsWindowFrame.studio Button.vs-mi"><Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Mono}"/><Setter Property="FontSize" Value="11"/></Style>
   <Style Selector="vs|VsWindowFrame.studio Button.vs-mi:pointerover, vs|VsWindowFrame.studio Button.vs-k:pointerover"><Setter Property="Foreground" Value="{DynamicResource Vs.Brush.BrandPaper}"/></Style>
   <Style Selector="vs|VsWindowFrame.studio Button /template/ Border#Wash"><Setter Property="Background" Value="{DynamicResource Vs.Brush.BrandPaper}"/></Style>
+  <Style Selector="vs|VsWindowFrame.studio Menu > MenuItem"><Setter Property="Foreground" Value="#B9B6B0"/></Style>
+  <Style Selector="vs|VsWindowFrame.studio Menu > MenuItem:pointerover, vs|VsWindowFrame.studio Menu > MenuItem:selected, vs|VsWindowFrame.studio Menu > MenuItem:open">
+    <Setter Property="Background" Value="#24252C"/><Setter Property="Foreground" Value="{DynamicResource Vs.Brush.BrandPaper}"/>
+  </Style>
   <Style Selector="vs|VsWindowFrame.studio Border.vs-sep"><Setter Property="Background" Value="#2C2D35"/></Style>
   <Style Selector="vs|VsWindowFrame.studio TextBox.iw.vs-find"><Setter Property="Background" Value="#16171C"/><Setter Property="BorderBrush" Value="#2C2D35"/><Setter Property="Foreground" Value="{DynamicResource Vs.Brush.BrandPaper}"/></Style>
   <!-- Tabs on the ink bar, as in css/src/20-chrome.css: mono, no separators, a carmine underline on the selected one. -->

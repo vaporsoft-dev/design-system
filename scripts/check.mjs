@@ -50,6 +50,13 @@ for (const p of svgs) {
   }
 }
 
+// Every icon a search word points to exists, and no word hides an icon of that name.
+const glyphNames = new Set(JSON.parse(readFileSync(join(root, 'icons/manifest.json'), 'utf8')).icons.filter((i) => i.set === 'Glyphs').map((i) => i.name));
+for (const [word, names] of Object.entries(JSON.parse(readFileSync(join(root, 'icons/words.json'), 'utf8')))) {
+  if (glyphNames.has(word)) problems.push(`icons/words.json: "${word}" is an icon of its own`);
+  for (const name of names.split(' ')) if (!glyphNames.has(name)) problems.push(`icons/words.json: "${word}" points to "${name}", which is no glyph`);
+}
+
 // The hand-written WPF chrome: resource keys, template names and VsChrome members (WPF can't load it on Linux).
 problems.push(...wpfChromeProblems(root));
 

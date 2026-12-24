@@ -353,6 +353,62 @@ function iconDictionary(fw, theme) {
 const iconResources = (fw, what) =>
   `${header(fw, what)}<ResourceDictionary ${fw.ns} xmlns:vs="using:Vaporsoft">\n  <ResourceDictionary.MergedDictionaries>\n    <vs:IconResources/>\n  </ResourceDictionary.MergedDictionaries>\n</ResourceDictionary>\n`;
 
+// The one-line theme. Controls without a look of their own keep the look of
+// Fluent, in the colours, corners and font of the design system.
+const FLUENT = {
+  Accent: 'carmine-fill', RegionColor: 'bg', ErrorText: 'danger',
+  BaseHigh: 'ink', BaseMediumHigh: 'ink', BaseMedium: 'soft', BaseMediumLow: 'mute', BaseLow: 'line-strong',
+  AltHigh: 'panel', AltMediumHigh: 'panel', AltMedium: 'panel', AltMediumLow: 'panel', AltLow: 'panel',
+  ChromeLow: 'alt', ChromeMediumLow: 'panel', ChromeMedium: 'alt', ChromeHigh: 'line-strong', ChromeWhite: 'panel', ChromeGray: 'mute',
+  ListLow: 'alt', ListMedium: 'well',
+};
+// The parts of Fluent's fields, pickers, calendar, split button and tree that a palette can't reach.
+const states = (name, all) => Object.fromEntries(Object.entries(all).flatMap(([state, t]) => state.split(' ').map((s) => [name + (s === '-' ? '' : s), t])));
+const FLUENT_PARTS = {
+  ...states('TextControlBackground', { '- PointerOver Focused Disabled': 'well' }),
+  ...states('TextControlBorderBrush', { '- Disabled': 'line-strong', 'PointerOver Focused': 'ink' }),
+  ...states('TextControlPlaceholderForeground', { '- PointerOver Focused Disabled': 'mute' }),
+  ...states('CalendarDatePickerBackground', { '- PointerOver Pressed Focused Disabled': 'well' }),
+  ...states('CalendarDatePickerBorderBrush', { '- Disabled': 'line-strong', 'PointerOver Pressed': 'ink' }),
+  ...states('DatePickerButtonBackground', { '- PointerOver Pressed Disabled': 'well' }),
+  ...states('DatePickerButtonBorderBrush', { '- Disabled': 'line-strong', 'PointerOver Pressed': 'ink' }),
+  ...states('TimePickerButtonBackground', { '- PointerOver Pressed Disabled': 'well' }),
+  ...states('TimePickerButtonBorderBrush', { '- Disabled': 'line-strong', 'PointerOver Pressed': 'ink' }),
+  DatePickerFlyoutPresenterHighlightFill: 'alt', TimePickerFlyoutPresenterHighlightFill: 'alt',
+  CalendarViewTodayForeground: 'on-carmine', CalendarViewOutOfScopeForeground: 'mute',
+  ...states('SplitButtonBackground', { '- Disabled': 'panel', PointerOver: 'alt', Pressed: 'well', 'Checked CheckedPointerOver CheckedPressed': 'ink' }),
+  ...states('SplitButtonForeground', { '- PointerOver Pressed': 'ink', 'Checked CheckedPointerOver CheckedPressed': 'bg' }),
+  ...states('SplitButtonBorderBrush', { '- PointerOver Pressed Disabled': 'line-strong', 'Checked CheckedPointerOver CheckedPressed': 'ink' }),
+  ...states('TreeViewItemBackground', { 'PointerOver Pressed Selected SelectedPointerOver SelectedPressed SelectedDisabled': 'alt' }),
+  ...states('HyperlinkButtonForeground', { '-': 'carmine', 'PointerOver Pressed': 'ink' }),
+};
+function avaloniaTheme(fw) {
+  const colour = (name, theme) => argb(colorTokens.find((t) => t.name === name).value[theme]);
+  const palette = (key, theme) => `      <ColorPaletteResources x:Key="${key}" ${Object.entries(FLUENT).map(([k, name]) => `${k}="${colour(name, theme)}"`).join(' ')}/>\n`;
+  const parts = (key, theme) => `        <ResourceDictionary x:Key="${key}">\n${Object.entries(FLUENT_PARTS).map(([k, name]) => `          <SolidColorBrush x:Key="${k}" Color="${colour(name, theme)}"/>\n`).join('')}        </ResourceDictionary>\n`;
+  return `${header(fw, 'everything in one line, <Application.Styles><vs:VaporsoftTheme/></Application.Styles> with xmlns:vs="urn:vaporsoft"')}<Styles ${fw.ns} xmlns:vs="using:Vaporsoft" x:Class="Vaporsoft.VaporsoftTheme">
+  <Styles.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <vs:IconResources/>
+        <ResourceInclude Source="Vaporsoft.Theme.axaml"/>
+        <ResourceInclude Source="Vaporsoft.Tokens.axaml"/>
+      </ResourceDictionary.MergedDictionaries>
+      <!-- The parts of Fluent that its palette can't reach. -->
+      <ResourceDictionary.ThemeDictionaries>
+${parts('Light', 'light')}${parts('Dark', 'dark')}      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </Styles.Resources>
+  <!-- Controls that have no look of their own below keep the look of Fluent, in the colours of the design system. -->
+  <FluentTheme>
+    <FluentTheme.Palettes>
+${palette('Light', 'light')}${palette('Dark', 'dark')}    </FluentTheme.Palettes>
+  </FluentTheme>
+${['Text', 'Base', 'Controls', 'Chrome', 'Kit'].map((f) => `  <StyleInclude Source="Vaporsoft.${f}.axaml"/>`).join('\n')}
+</Styles>
+`;
+}
+
 // ---------- write ----------
 
 function write(rel, text) {
@@ -371,7 +427,7 @@ const controls = buildControls(repo);
 const packed = iconData([
   ...glyphs.map((g) => ({ key: g.key.slice(3), light: loadIcon(g.file()) })),
   ...colourIcons.map((c) => ({ key: c.key.slice(3), light: loadIcon(c.file('light')), dark: loadIcon(c.file('dark')) })),
-]);
+], JSON.parse(read('icons/words.json')));
 const packedFile = path.join(OUT, 'shared/icons.bin');
 if (!fs.existsSync(packedFile) || !fs.readFileSync(packedFile).equals(packed.bytes)) fs.writeFileSync(packedFile, packed.bytes);
 for (const [rel, text] of kitCode()) write(rel, text);
@@ -385,7 +441,7 @@ for (const [name, fw] of Object.entries(FRAMEWORKS)) {
   }
   if (fw.themeDictionaries) written.push(write(f('Theme'), dictionary(fw, 'colours for both themes, following the app theme', themeDictionaries(fw))));
   written.push(write(f('Tokens'), dictionary(fw, 'type, spacing, radius and shadow tokens', tokenEntries(fw))));
-  if (fw === FRAMEWORKS.avalonia) written.push(write(f('Text'), avaloniaTextStyles(fw)));
+  if (fw === FRAMEWORKS.avalonia) written.push(write(f('Text'), avaloniaTextStyles(fw)), write('avalonia/VaporsoftTheme.axaml', avaloniaTheme(fw)));
   if (fw === FRAMEWORKS.avalonia) {
     written.push(write(f('Glyphs'), iconResources(fw, 'glyphs by key, for apps that do not use vs:Icon')));
     for (const theme of ['Light', 'Dark']) written.push(write(f(`Icons.${theme}`), iconResources(fw, 'icons by key, for apps that do not use vs:Icon. They follow the theme')));

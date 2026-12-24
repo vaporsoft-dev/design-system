@@ -2473,7 +2473,7 @@ p.legend span{display:flex;align-items:center;gap:8px}
 .iw.tall,.iw.lg{min-height:var(--h-lg);height:var(--h-lg)}.iw.tall input,.iw.lg input{font-size:14px;padding:0 16px}.iw.tall>.i:first-child{margin-left:16px}
 .iw.sel>span{font-size:13px;padding:0 12px}.iw.sm.sel>span{font-size:12px;padding:0 8px}.iw.tall.sel>span{font-size:14px;padding:0 16px}
 .iw.tags,.iw:has(textarea),.iw.ta{height:auto}
-.iw textarea{height:auto}
+.iw textarea{height:auto;font-size:13px}
 .num{box-sizing:border-box;height:var(--h-md)}.num button{width:var(--h-md)}
 .tgl{box-sizing:border-box;height:var(--h-md)}.tgl button{width:30px;height:30px}
 .seg2{box-sizing:border-box;height:var(--h-md);align-items:stretch}.seg2 button{height:auto}

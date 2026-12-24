@@ -3,6 +3,12 @@
      Buttons, fields, checks, switches, selects and sliders are in Vaporsoft.Controls.axaml. -->
 <Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:vs="using:Vaporsoft">
   <Styles.Resources>
+    <!-- What Fluent draws has the corners and the font of the design system too. -->
+    <CornerRadius x:Key="ControlCornerRadius">2</CornerRadius>
+    <CornerRadius x:Key="OverlayCornerRadius">2</CornerRadius>
+    <x:Double x:Key="ControlContentThemeFontSize">13</x:Double>
+    <x:Double x:Key="CalendarFontSize">13</x:Double>
+    <x:Double x:Key="CalendarDayButtonFontSize">13</x:Double>
 
     <!-- ===================== menus ===================== -->
     <ControlTheme x:Key="{x:Type MenuFlyoutPresenter}" TargetType="MenuFlyoutPresenter">
@@ -298,10 +304,12 @@
       <Style Selector="^:disabled"><Setter Property="Opacity" Value="0.4"/></Style>
     </ControlTheme>
     <ControlTheme x:Key="{x:Type TabStrip}" TargetType="TabStrip">
+      <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Line}"/>
+      <Setter Property="BorderThickness" Value="0,0,0,1"/>
       <Setter Property="ItemsPanel"><ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate></Setter>
       <Setter Property="Template">
         <ControlTemplate>
-          <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1"><ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" Margin="0,0,0,-1"/></Border>
+          <Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"><ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" Margin="0,0,0,-1"/></Border>
         </ControlTemplate>
       </Setter>
     </ControlTheme>

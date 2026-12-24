@@ -1,5 +1,6 @@
 using System;
 using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Primitives;
 
@@ -10,7 +11,12 @@ public partial class AppWindow
 {
     VsWindowFrame? _frame;
 
-    static AppWindow() => LookProperty.Changed.AddClassHandler<AppWindow>((w, _) => w.Dress());
+    static AppWindow()
+    {
+        LookProperty.Changed.AddClassHandler<AppWindow>((w, _) => w.Dress());
+        // Tabs in the title bar have the look of the bar.
+        TabsProperty.Changed.AddClassHandler<AppWindow>((_, e) => (e.NewValue as TabStrip)?.Classes.Add("vs-tabs"));
+    }
 
     /// <inheritdoc/>
     protected override Type StyleKeyOverride => typeof(AppWindow);

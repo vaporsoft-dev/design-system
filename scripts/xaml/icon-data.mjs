@@ -5,6 +5,7 @@
 //   shape: fill;stroke;width;cap;join;miter;opacity;clip;path
 //
 // A colour is "c" (the control's Foreground), #AARRGGBB, or #light/#dark.
+// "?word <tab> names" lists the icons for a word people search with (icons/words.json).
 // Empty fields have their usual value: none, 1, Flat, Miter, 4, 1, none.
 import { deflateRawSync } from 'node:zlib';
 import { fmt, toXamlPath } from './svg.mjs';
@@ -42,8 +43,8 @@ function line(key, light, dark = light) {
   return `${key}\t${fmt(light.width)} ${fmt(light.height)}\t${light.items.map((it, i) => shape(it, dark.items[i])).join('|')}`;
 }
 
-/** [{ key, light, dark? }] with flattened drawings -> the compressed file. */
-export function iconData(icons) {
-  const text = icons.map(({ key, light, dark }) => line(key, light, dark)).sort().join('\n') + '\n';
+/** [{ key, light, dark? }] with flattened drawings and { word: names } to search by -> the compressed file. */
+export function iconData(icons, words) {
+  const text = [...icons.map(({ key, light, dark }) => line(key, light, dark)), ...Object.entries(words).map(([word, names]) => `?${word}\t${names}`)].sort().join('\n') + '\n';
   return { text, bytes: deflateRawSync(Buffer.from(text), { level: 9 }) };
 }

@@ -260,10 +260,21 @@ public class KitTests
     {
         Assert.False(Icons.Exists("serach"));
         Assert.Equal("search", Icons.Closest("serach"));
+        Assert.Equal("ethernet-port", Icons.Closest("network"));
+        Assert.Equal("minimise", Icons.Closest("minimize"));
         var icon = new Icon { Kind = "serach", Size = 24, HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Left, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Top };
         using var stage = new Stage(icon);
         var r = stage.Bounds(icon);
         Assert.NotEqual(Colors.Magenta, stage.Pixel(r.Center.X, r.Center.Y));
+    }
+
+    [AvaloniaFact]
+    public void Icons_are_found_by_the_words_people_use()
+    {
+        Assert.Equal(["ethernet-port", "wifi", "router"], Icons.Search("network").Take(3));
+        Assert.Equal("settings", Icons.Search("Preferences")[0]);
+        Assert.Equal("file/pdf", Icons.Search("pdf")[0]);
+        Assert.Empty(Icons.Search("qqqq"));
     }
 
     [AvaloniaFact]
