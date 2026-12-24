@@ -149,6 +149,11 @@
   [
    "Form Section",
    "File Drop"
+  ],
+  "Ranges, sizes and colours",
+  [
+   "Range Slider",
+   "Size Field"
   ]
  ],
  "06 Navigation",

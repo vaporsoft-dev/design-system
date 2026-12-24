@@ -179,7 +179,7 @@
   </LinearGradientBrush>
   <LinearGradientBrush x:Key="Vs.Brush.cp-sq.Gradient" StartPoint="0,0.5" EndPoint="1,0.5">
     <GradientStop Color="#FFFFFFFF" Offset="0"/>
-    <GradientStop Color="#FFD8364C" Offset="1"/>
+    <GradientStop Color="#FFFF0022" Offset="1"/>
   </LinearGradientBrush>
   <LinearGradientBrush x:Key="Vs.Brush.cp-sq.Gradient2" StartPoint="0.5,1" EndPoint="0.5,0">
     <GradientStop Color="#FF000000" Offset="0"/>

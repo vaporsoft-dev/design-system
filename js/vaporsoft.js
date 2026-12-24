@@ -320,7 +320,7 @@
   // Arrow keys move through tabs and segmented groups, and step sliders.
   doc.addEventListener('keydown', function (e) {
     if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].indexOf(e.key) < 0) return;
-    var sl = closest(e.target, '.sld');
+    var sl = closest(e.target, '.sld:not(.rng)');
     if (sl && e.target === sl) {
       var th = sl.querySelector('.th'); if (!th) return;
       var d = e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -1 : 1, ticks = sl.querySelectorAll('.tc');
@@ -347,7 +347,7 @@
     if (fl) { if (ps.length > 1) { fl.style.left = ps[0] + '%'; fl.style.width = (ps[ps.length - 1] - ps[0]) + '%'; } else { fl.style.left = '0'; fl.style.width = p + '%'; } }
   }
   doc.addEventListener('pointerdown', function (e) {
-    var s = closest(e.target, '.sld'), c = closest(e.target, '.cmpr'), rail = closest(e.target, '.scr2 .rail');
+    var s = closest(e.target, '.sld:not(.rng)'), c = closest(e.target, '.cmpr'), rail = closest(e.target, '.scr2 .rail');
     if (!s && !c && !rail) return;
     e.preventDefault();
     var thumb = null;
@@ -1066,4 +1066,127 @@
     set: function (el, o) { var v = el.__view; if (o.zoom) v.zoom = Math.max(1, Math.min(+el.getAttribute('data-max') || 16, o.zoom)); if (o.x != null) v.wantX = o.x; if (o.y != null) v.wantY = o.y; pixPlace(el); },
     fit: function (el) { window.vsPixels.set(el, { zoom: 1, x: 0, y: 0 }); },
   };
+
+  // A press on box that follows the pointer until it is let go. at gets the place in box from 0 to 1.
+  function follow(box, e, at) {
+    if (e.button) return;
+    e.preventDefault(); if (box.hasAttribute('tabindex')) box.focus();
+    function move(ev) { if (ev.pointerId !== e.pointerId) return; var r = box.getBoundingClientRect(); at(r.width ? Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)) : 0, r.height ? Math.max(0, Math.min(1, (ev.clientY - r.top) / r.height)) : 0); }
+    function up(ev) { if (ev.pointerId === e.pointerId) ['pointermove', 'pointerup', 'pointercancel'].forEach(function (n) { doc.removeEventListener(n, n === 'pointermove' ? move : up); }); }
+    move(e); doc.addEventListener('pointermove', move); doc.addEventListener('pointerup', up); doc.addEventListener('pointercancel', up);
+  }
+
+  // ---- RangeSlider --------------------------------------------------------------
+  // .sld.rng: two .th with aria-valuenow. An end stops at the other one.
+  function rangeOf(el) { var t = el.querySelectorAll('.th'), n = function (a, d) { var v = t[0].getAttribute(a); return v == null ? d : +v; }; return { ends: t, min: n('aria-valuemin', 0), max: n('aria-valuemax', 100), start: +t[0].getAttribute('aria-valuenow'), end: +t[1].getAttribute('aria-valuenow') }; }
+  function rangeSet(el, start, end) {
+    var r = rangeOf(el), pc = function (v) { return r.max > r.min ? Math.max(0, Math.min(100, (v - r.min) / (r.max - r.min) * 100)) : 0; };
+    r.ends[0].setAttribute('aria-valuenow', start); r.ends[1].setAttribute('aria-valuenow', end);
+    el.style.setProperty('--from', pc(start) + '%'); el.style.setProperty('--v', pc(end) - pc(start) + '%');
+    if (start !== r.start || end !== r.end) tell(el, 'vs:range', { start: start, end: end });
+  }
+  function rangePut(el, i, v) {
+    var r = rangeOf(el), step = +el.getAttribute('data-step') || 0;
+    if (step) v = +(r.min + Math.round((v - r.min) / step) * step).toFixed(10);
+    v = Math.max(r.min, Math.min(r.max, v));
+    if (i) rangeSet(el, r.start, Math.max(v, r.start)); else rangeSet(el, Math.min(v, r.end), r.end);
+  }
+  doc.addEventListener('pointerdown', function (e) {
+    var el = closest(e.target, '.rng'), take = null; if (!el || disabled(el)) return;
+    var from = rangeOf(el);
+    follow(el, e, function (x) {
+      var v = from.min + (from.max - from.min) * x, a = Math.abs(v - from.start), b = Math.abs(v - from.end);
+      // The nearer end; when both are at one place the way it goes decides.
+      if (take === null) take = a < b ? 0 : a > b ? 1 : v < from.start ? 0 : v > from.end ? 1 : from.start < from.end ? 0 : null;
+      if (take === null) return;
+      from.ends[take].focus(); rangePut(el, take, v);
+    });
+  });
+  doc.addEventListener('keydown', function (e) {
+    var th = closest(e.target, '.rng .th'), el = closest(th, '.rng'); if (!th || disabled(el)) return;
+    var r = rangeOf(el), i = th === r.ends[1] ? 1 : 0, v = i ? r.end : r.start, one = +el.getAttribute('data-step') || 1, ten = Math.max(one, (r.max - r.min) / 10);
+    var to = { ArrowLeft: v - one, ArrowDown: v - one, ArrowRight: v + one, ArrowUp: v + one, PageDown: v - ten, PageUp: v + ten, Home: r.min, End: r.max }[e.key];
+    if (to === undefined) return;
+    e.preventDefault(); rangePut(el, i, to);
+  });
+  window.vsRange = { set: rangeSet, get: function (el) { var r = rangeOf(el); return { start: r.start, end: r.end }; } };
+
+  // ---- SizeField ----------------------------------------------------------------
+  // .szf: the ratio is the one from before the typing, so rounding never adds up.
+  function sizeOf(el) { var f = el.querySelectorAll('input'); return { w: f[0], h: f[1], link: el.querySelector('button').getAttribute('aria-pressed') === 'true', max: +f[0].max || 16384 }; }
+  function sizeKeep(el) { var s = sizeOf(el); if (+s.w.value > 0 && +s.h.value > 0) el.__ratio = s.h.value / s.w.value; }
+  each('szf', sizeKeep);
+  doc.addEventListener('input', function (e) {
+    var el = closest(e.target, '.szf'); if (!el) return;
+    var s = sizeOf(el), wide = e.target === s.w, side = Math.round(+e.target.value), ratio = wide ? el.__ratio : 1 / el.__ratio; if (!(side >= 1)) return;
+    if (side > s.max) side = s.max;
+    if (s.link) {
+      if (side * ratio > s.max) side = Math.max(1, Math.round(s.max / ratio));
+      (wide ? s.h : s.w).value = Math.max(1, Math.min(s.max, Math.round(side * ratio)));
+    }
+    if (+e.target.value !== side) e.target.value = side;
+    if (!s.link) sizeKeep(el);
+    tell(el, 'vs:size', { width: +s.w.value, height: +s.h.value });
+  });
+  doc.addEventListener('click', function (e) { var el = closest(e.target, '.szf'); if (el && closest(e.target, 'button')) sizeKeep(el); });
+  // A field that was left empty shows the last size again.
+  doc.addEventListener('focusout', function (e) {
+    var el = closest(e.target, '.szf'), s = el && sizeOf(el); if (!s || e.target.value >= 1) return;
+    e.target.value = Math.max(1, Math.round(e.target === s.w ? s.h.value / el.__ratio : s.w.value * el.__ratio));
+  });
+  window.vsSize = { refresh: sizeKeep };
+
+  // ---- ColorPicker --------------------------------------------------------------
+  // .cp: a colour is kept as hue, strength and brightness, so that black and grey do not lose their hue.
+  function hexRead(t) { t = t.trim().replace(/^#/, ''); if (/^[0-9a-f]{3}$/i.test(t)) t = t.replace(/./g, '$&$&'); return /^[0-9a-f]{6}$/i.test(t) ? '#' + t.toUpperCase() : null; }
+  function hsvOf(hex, was) {
+    var n = parseInt(hex.slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255, max = Math.max(r, g, b), by = max - Math.min(r, g, b);
+    if (!max) return { h: was.h, s: was.s, v: 0 };
+    if (!by) return { h: was.h, s: 0, v: max / 255 };
+    var h = ((max === r ? (g - b) / by : max === g ? 2 + (b - r) / by : 4 + (r - g) / by) * 60 + 360) % 360;
+    return { h: !h && was.h === 360 ? 360 : h, s: by / max, v: max / 255 };
+  }
+  function hexOf(c) { return '#' + [5, 3, 1].map(function (n) { var k = (n + c.h / 60) % 6; return Math.round(255 * (c.v - c.v * c.s * Math.max(0, Math.min(1, k, 4 - k)))).toString(16).padStart(2, '0'); }).join('').toUpperCase(); }
+  function colorShow(el, write) {
+    var c = el.__hsv, hex = el.__hex, st = el.style, inp = el.querySelector('.iw input'), keep = el.querySelector('[data-keep]'), hue = el.querySelector('.cp-hue'), kept = false;
+    st.setProperty('--hue', hexOf({ h: c.h, s: 1, v: 1 })); st.setProperty('--now', hex);
+    st.setProperty('--x', c.s * 100 + '%'); st.setProperty('--y', (1 - c.v) * 100 + '%'); st.setProperty('--h', c.h / 3.6 + '%');
+    if (hue.hasAttribute('role')) hue.setAttribute('aria-valuenow', Math.round(c.h));
+    el.querySelectorAll('.cp-sw>*').forEach(function (b) { var on = hexRead(b.style.getPropertyValue('--c')) === hex; b.classList.toggle('on', on); kept = kept || on; });
+    if (keep) { keep.setAttribute('aria-label', kept ? 'Remove this color' : 'Keep this color'); keep.innerHTML = kept ? icon('M4 12H20') : icon('M12 4V20M4 12H20'); }
+    if (inp && (write || inp !== doc.activeElement || hexRead(inp.value) !== hex)) inp.value = hex;
+  }
+  function colorSet(el, hex, hsv, write) {
+    var was = el.__hex; el.__hsv = hsv || (hex === was ? el.__hsv : hsvOf(hex, el.__hsv)); el.__hex = hex; colorShow(el, write);
+    if (hex !== was) tell(el, 'vs:color', { hex: hex });
+  }
+  function colorPick(el, to) { var c = Object.assign({}, el.__hsv, to); colorSet(el, hexOf(c), c); }
+  each('cp', function (el) {
+    var inp = el.querySelector('.iw input'); el.__hex = inp && hexRead(inp.value) || '#A11F31'; el.__hsv = hsvOf(el.__hex, { h: 0, s: 0, v: 0 }); colorShow(el, true);
+    el.addEventListener('pointerdown', function (e) {
+      var sq = closest(e.target, '.cp-sq'), hue = closest(e.target, '.cp-hue');
+      if (sq) follow(sq, e, function (x, y) { colorPick(el, { s: x, v: 1 - y }); });
+      if (hue) follow(hue, e, function (x) { colorPick(el, { h: x * 360 }); });
+    });
+    el.addEventListener('keydown', function (e) {
+      var c = el.__hsv, far = e.shiftKey ? 10 : 1, x = { ArrowLeft: -far, ArrowRight: far }[e.key] || 0, y = { ArrowDown: -far, ArrowUp: far }[e.key] || 0, lim = function (v, m) { return Math.max(0, Math.min(m, v)); };
+      if (e.key === 'Enter' && e.target === inp && hexRead(inp.value)) { colorSet(el, hexRead(inp.value), null, true); return; }
+      if (!x && !y) return;
+      if (closest(e.target, '.cp-sq')) colorPick(el, { s: lim(c.s + x / 100, 1), v: lim(c.v + y / 100, 1) });
+      else if (closest(e.target, '.cp-hue')) colorPick(el, { h: lim(c.h + x + y, 360) });
+      else return;
+      e.preventDefault();
+    });
+    el.addEventListener('input', function (e) { if (e.target === inp && inp.value.replace('#', '').length === 6 && hexRead(inp.value)) colorSet(el, hexRead(inp.value)); });
+    if (inp) inp.addEventListener('blur', function () { colorSet(el, hexRead(inp.value) || el.__hex, null, true); });
+    el.addEventListener('click', function (e) {
+      var sw = closest(e.target, '.cp-sw>*'), box = el.querySelector('.cp-sw'), b;
+      if (sw) colorSet(el, hexRead(sw.style.getPropertyValue('--c')) || el.__hex);
+      if (!closest(e.target, '[data-keep]') || !box) return;
+      if ((b = box.querySelector('.on'))) b.remove();
+      else { b = make('button'); b.type = 'button'; b.style.setProperty('--c', el.__hex); b.setAttribute('aria-label', el.__hex); box.append(b); }
+      colorShow(el); tell(el, 'vs:colors', { colors: Array.prototype.map.call(box.children, function (s) { return hexRead(s.style.getPropertyValue('--c')); }) });
+    });
+  });
+  window.vsColor = { set: function (el, hex) { if (hexRead(hex)) colorSet(el, hexRead(hex)); }, get: function (el) { return el.__hex; } };
 })();

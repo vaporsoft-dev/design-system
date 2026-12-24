@@ -273,6 +273,19 @@
     "Link"
    ]
   },
+  "RangeSlider": {
+   "file": "range-slider.min.css",
+   "needs": [
+    "Slider"
+   ]
+  },
+  "SizeField": {
+   "file": "size-field.min.css",
+   "needs": [
+    "TextField",
+    "Notice"
+   ]
+  },
   "Header": {
    "file": "header.min.css",
    "needs": [
@@ -578,7 +591,6 @@
   "Scrollbar": {
    "file": "scrollbar.min.css",
    "needs": [
-    "Slider",
     "CodeWindow"
    ]
   },

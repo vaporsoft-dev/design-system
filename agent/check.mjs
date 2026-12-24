@@ -90,7 +90,8 @@ export function check(file, text, own = []) {
         if (!known.has(c) && !own.has(c)) say(m.index, `there is no class "${c}" in the system`);
     }
     for (const m of text.matchAll(/\s(FontSize|FontFamily|CornerRadius)="(?!\{)[^"]*"/g)) say(m.index, `${m[1]} is set by hand; use a class of TextBlock, or leave it to the control`);
-    for (const m of text.matchAll(/\s(\w+)="#[0-9A-Fa-f]{3,8}"/g)) say(m.index, `${m[1]} has a colour of its own; use {DynamicResource Vs.Brush.…}`);
+    // The colour in a ColorPicker is a value, not a look.
+    for (const m of text.replace(/(<vs:ColorPicker[^>]*\sColor=")#[0-9A-Fa-f]+/g, (all, start) => start.padEnd(all.length)).matchAll(/\s(\w+)="#[0-9A-Fa-f]{3,8}"/g)) say(m.index, `${m[1]} has a colour of its own; use {DynamicResource Vs.Brush.…}`);
   }
   return found;
 }

@@ -7,6 +7,12 @@
       <vs:ToolGroup>
         <RadioButton Theme="{StaticResource {x:Type ToggleButton}}" GroupName="tool" vs:Icon.Lead="brush" ToolTip.Tip="Brush" IsChecked="True"/>
         <RadioButton Name="Eraser" Theme="{StaticResource {x:Type ToggleButton}}" GroupName="tool" vs:Icon.Lead="eraser" ToolTip.Tip="Eraser"/>
+        <Button Classes="ghost" ToolTip.Tip="Color">
+          <Border Width="16" Height="16">
+            <Border.Background><SolidColorBrush Color="{Binding #Paint.Color}"/></Border.Background>
+          </Border>
+          <Button.Flyout><Flyout><vs:ColorPicker Name="Paint" Color="#A11F31" CanKeep="True"/></Flyout></Button.Flyout>
+        </Button>
       </vs:ToolGroup>
       <vs:ToolGroup>
         <Button Classes="ghost" vs:Icon.Lead="zoom-out" ToolTip.Tip="Zoom out" Click="ZoomOut"/>

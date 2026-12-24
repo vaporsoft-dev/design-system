@@ -4,7 +4,7 @@ import { CONTROLS, ENUMS } from './kit.mjs';
 
 const TYPES = {
   string: 'string?', object: 'object?', bool: 'bool', double: 'double', int: 'int', brush: 'IBrush?', list: 'IEnumerable?',
-  numbers: 'IEnumerable<double>?', Column: 'Column?', GridLength: 'GridLength', template: 'IDataTemplate?', bitmap: 'Bitmap?', vector: 'Vector',
+  numbers: 'IEnumerable<double>?', Column: 'Column?', GridLength: 'GridLength', template: 'IDataTemplate?', bitmap: 'Bitmap?', vector: 'Vector', color: 'Color',
 };
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -19,6 +19,7 @@ function literal(type, value) {
   if (value === null || value === false) return '';
   if (Array.isArray(type)) return value === type[0] ? '' : `${enumOf(type)}.${value}`;
   if (value === 'NaN') return 'double.NaN';
+  if (type === 'color') return `Color.FromUInt32(0xFF${value.slice(1)})`;
   if (type === 'GridLength') return 'new GridLength(1, GridUnitType.Star)';
   if (type === 'string') return JSON.stringify(value);
   return value === 0 ? '' : String(value);

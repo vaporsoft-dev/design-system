@@ -38,6 +38,9 @@ const AS_CONTROL = {
   </vs:ToolGroup>
 </vs:Toolbar>` },
   PixelCanvas: { wpf: '<Image Source="{Binding Picture}" Height="240" Stretch="Uniform" RenderOptions.BitmapScalingMode="NearestNeighbor"/>', avalonia: '<vs:PixelCanvas Height="240" ShowGrid="True" Source="{Binding Picture}"/>' },
+  RangeSlider: { avalonia: '<vs:RangeSlider Start="20" End="60"/>' },
+  SizeField: { avalonia: '<vs:SizeField PixelWidth="64" PixelHeight="48"/>' },
+  ColorPicker: { avalonia: '<vs:ColorPicker Color="#A11F31" CanKeep="True"/>' },
   FileDrop: '<vs:FileDrop Accept="Images: .png .svg; Archives: .zip" MaxSize="50" Hint="PNG, SVG or ZIP, up to 50 MB"/>',
   FilePicker: '<vs:FilePicker Accept="Images: .png .jpg; Documents: .pdf" Multiple="True" Height="480" BorderThickness="1"/>',
 };

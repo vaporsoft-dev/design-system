@@ -107,4 +107,54 @@ window.partsCheck = {};
     is('0 fits it again', [f().zoom, f().left, f().top], [1, 0, 20]);
     is('an arrow with nowhere to go is left to the page', key(el, 'ArrowLeft').defaultPrevented, false);
   };
+
+  parts.RangeSlider = async (page, is) => {
+    const el = page.querySelector('.rng'), [a, b] = el.querySelectorAll('.th'), now = () => Object.values(vsRange.get(el)), log = [];
+    el.addEventListener('vs:range', (e) => log.push([e.detail.start, e.detail.end]));
+    const drag = (from, to) => {
+      const r = { left: 0, width: 200, top: 0, height: 22 }; el.getBoundingClientRect = () => r;
+      const at = (kind, v) => (kind === 'down' ? el : document).dispatchEvent(new PointerEvent('pointer' + kind, { bubbles: true, cancelable: true, pointerId: 1, clientX: v * 2 }));
+      at('down', from); at('move', to); at('up', to); return now();
+    };
+    is('it starts as it is written', now(), [20, 60]);
+    is('the nearer end moves', [drag(25, 10), drag(55, 90)], [[10, 60], [10, 90]]);
+    is('it stops at the other one', drag(10, 99), [90, 90]);
+    is('both at one place: the way it goes decides', [drag(90, 95), (vsRange.set(el, 90, 90), drag(90, 30))], [[90, 95], [30, 90]]);
+    a.focus(); key(a, 'ArrowRight'); key(a, 'PageUp'); is('the keys', now(), [41, 90]);
+    key(a, 'End'); is('End stops at the other end', now(), [90, 90]);
+    el.dataset.step = '25'; vsRange.set(el, 0, 100); key(b, 'ArrowLeft'); is('steps', now(), [0, 75]);
+    is('it says so', log.pop(), [0, 75]);
+    is('where it shows', [el.style.getPropertyValue('--from'), el.style.getPropertyValue('--v')], ['0%', '75%']);
+  };
+
+  parts.SizeField = async (page, is) => {
+    const el = page.querySelector('.szf'), [w, h] = el.querySelectorAll('input'), now = () => [+w.value, +h.value], put = (f, v) => { type(f, String(v)); return now(); };
+    is('the height follows', put(w, 128), [128, 96]);
+    is('typing digit by digit', ['1', '19', '192', '1920'].map((v) => put(w, v)).pop(), [1920, 1440]);
+    is('within the longest side', put(h, 99999), [16384, 12288]);
+    type(w, ''); w.dispatchEvent(new FocusEvent('focusout', { bubbles: true })); is('an empty field comes back', now(), [16384, 12288]);
+    el.querySelector('button').click();
+    is('not linked', put(w, 10), [10, 12288]);
+    put(h, 20); el.querySelector('button').click();
+    let told; el.addEventListener('vs:size', (e) => { told = e.detail; });
+    is('linked again with the new ratio', [put(h, 40), told], [[20, 40], { width: 20, height: 40 }]);
+  };
+
+  parts.ColorPicker = async (page, is) => {
+    const el = page.querySelector('.cp'), hex = el.querySelector('.iw input'), sq = el.querySelector('.cp-sq'), hue = el.querySelector('.cp-hue'), saved = () => [...el.querySelectorAll('.cp-sw>*')].length, log = [];
+    el.addEventListener('vs:color', (e) => log.push(e.detail.hex));
+    hex.focus(); type(hex, '#12GG99'); is('a wrong hex changes nothing', [vsColor.get(el), log.length], ['#A11F31', 0]);
+    type(hex, '#0000ff'); is('a right one works while typing', [vsColor.get(el), hex.value], ['#0000FF', '#0000ff']);
+    key(hex, 'Enter'); is('Enter writes it out', hex.value, '#0000FF');
+    for (let i = 0; i < 10; i++) key(sq, 'ArrowDown', { shiftKey: true });
+    is('black', vsColor.get(el), '#000000');
+    for (let i = 0; i < 10; i++) key(sq, 'ArrowUp', { shiftKey: true });
+    is('keeps its hue', vsColor.get(el), '#0000FF');
+    for (let i = 0; i < 12; i++) key(hue, 'ArrowLeft', { shiftKey: true });
+    is('the strip', [vsColor.get(el), hue.getAttribute('aria-valuenow')], ['#00FF00', '120']);
+    const n = saved(), keep = el.querySelector('[data-keep]');
+    keep.click(); is('kept', [saved(), keep.getAttribute('aria-label')], [n + 1, 'Remove this color']);
+    keep.click(); is('taken out', [saved(), vsColor.get(el)], [n, '#00FF00']);
+    el.querySelector('.cp-sw button').click(); is('a saved one', [vsColor.get(el), hex.value, log.pop()], ['#A11F31', '#A11F31', '#A11F31']);
+  };
 })(window.partsCheck);

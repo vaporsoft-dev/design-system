@@ -31,6 +31,7 @@ try {
     wrong.push(...await run(`const wrong = [], page = document.getElementById('page');
       const is = (what, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) wrong.push('${name}: ' + what + ': ' + JSON.stringify(got) + ' instead of ' + JSON.stringify(want)); };
       page.innerHTML = await (await fetch('/components/${name}/snippet.html')).text();
+      await new Promise((r) => setTimeout(r)); // the script sees new components after this
       await window.partsCheck['${name}'](page, is);
       return wrong;`));
   }

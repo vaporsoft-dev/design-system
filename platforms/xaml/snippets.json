@@ -484,6 +484,11 @@
   "wpf": "components/Progress/snippet.wpf.xaml",
   "avalonia": "components/Progress/snippet.avalonia.axaml"
  },
+ "RangeSlider": {
+  "status": "converted",
+  "wpf": "components/RangeSlider/snippet.wpf.xaml",
+  "avalonia": "components/RangeSlider/snippet.avalonia.axaml"
+ },
  "ReadmeView": {
   "status": "converted",
   "wpf": "components/ReadmeView/snippet.wpf.xaml",
@@ -538,6 +543,11 @@
   "status": "converted",
   "wpf": "components/Sidebar/snippet.wpf.xaml",
   "avalonia": "components/Sidebar/snippet.avalonia.axaml"
+ },
+ "SizeField": {
+  "status": "converted",
+  "wpf": "components/SizeField/snippet.wpf.xaml",
+  "avalonia": "components/SizeField/snippet.avalonia.axaml"
  },
  "Skeleton": {
   "status": "converted",

@@ -4601,3 +4601,35 @@ dialog.dlg:modal{position:fixed;inset:0;margin:auto;width:calc(100% - 32px)}
 .pxc.lines .pxc-p::after{content:"";position:absolute;inset:0;pointer-events:none;--l:var(--line-strong);
   background:linear-gradient(to right,var(--l) 1px,transparent 1px) 0 0/var(--px) var(--px),linear-gradient(var(--l) 1px,transparent 1px) 0 0/var(--px) var(--px)}
 .pxc.panning{cursor:move}
+
+/* ---------- RangeSlider, and a ramp in the track of any slider ---------- */
+.sld.rng>.th{left:var(--from)}
+.sld.rng>.th~.th{left:calc(var(--from) + var(--v))}
+.sld>.th:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.sld[aria-disabled=true]{opacity:.4;pointer-events:none}
+.sld.ramp .tk{top:7px;height:8px;background:var(--ramp)}
+.sld.ramp .fl{display:none}
+.rng.ramp::before,.rng.ramp::after{content:"";position:absolute;top:7px;height:8px;left:0;width:var(--from);background:color-mix(in srgb,var(--panel) 70%,transparent);z-index:1}
+.rng.ramp::after{left:calc(var(--from) + var(--v));right:0;width:auto}
+.rng.ramp>.th{z-index:2}
+
+/* ---------- SizeField ---------- */
+.szf{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:4px;align-items:center;width:100%;max-width:280px}
+.szf .iw .af{padding:0 0 0 12px;border:0;background:none}
+.szf input{min-width:0;width:100%;-moz-appearance:textfield;appearance:textfield}
+.szf input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+
+/* ---------- ColorPicker that works ---------- */
+.cp-sq,.cp-hue{touch-action:none;cursor:crosshair}
+.cp-sq{background:linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,var(--hue,#ff0022))}
+.cp-sq i{left:var(--x,81%);top:var(--y,37%)}
+.cp-hue i{left:var(--h,97.8%)}
+.cp-sq:focus-visible,.cp-hue:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.cp-sw{flex-wrap:wrap}
+.cp-sw button{width:24px;height:24px;padding:0;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--c);cursor:pointer}
+.cp-sw button.on{outline:1px solid var(--ink);outline-offset:2px}
+.cp-sw button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.cp-sw:empty{display:none}
+.cp-in{display:flex;gap:8px;align-items:center}
+.cp-in .iw{flex:1;min-width:0;font-family:var(--font-mono)}
+.cp-now{flex:none;width:32px;height:32px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--now,#a11f31)}

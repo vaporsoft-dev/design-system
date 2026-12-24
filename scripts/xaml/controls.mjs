@@ -911,7 +911,7 @@ function sliderStyles() {
     '  <Style Selector="Slider.sld">',
     `    <Setter Property="Height" Value="${h}"/>`, '    <Setter Property="Cursor" Value="Hand"/>', ...FOCUS_AV('    '),
     '    <Setter Property="Template">', '      <ControlTemplate>', '        <Grid Background="Transparent">',
-    `          <Border Height="${tkH}" Background="${trackBg}" VerticalAlignment="Center"/>`,
+    `          <Border Name="Line" Height="${tkH}" Background="${trackBg}" VerticalAlignment="Center"/>`,
     `          <Track Name="PART_Track" Margin="-${half},0" Orientation="Horizontal" Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}" Value="{TemplateBinding Value, Mode=TwoWay}">`,
     '            <Track.DecreaseButton>',
     // Buttons shrink to their content unless told to stretch; the Track

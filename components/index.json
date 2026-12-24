@@ -1208,6 +1208,40 @@
    }
   },
   {
+   "name": "RangeSlider",
+   "title": "05 Forms/Ranges, sizes and colours/Range Slider",
+   "subtitle": "Two ends on one track, with a ramp or steps",
+   "section": "FM",
+   "kanji": "書",
+   "id": "VS-FM-01",
+   "subsection": "05.4",
+   "snippet": "components/RangeSlider/snippet.html",
+   "preview": "components/RangeSlider/preview.html",
+   "readme": "components/RangeSlider/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/RangeSlider/snippet.wpf.xaml",
+    "avalonia": "components/RangeSlider/snippet.avalonia.axaml"
+   }
+  },
+  {
+   "name": "SizeField",
+   "title": "05 Forms/Ranges, sizes and colours/Size Field",
+   "subtitle": "Width and height, linked by their ratio",
+   "section": "FM",
+   "kanji": "書",
+   "id": "VS-FM-02",
+   "subsection": "05.4",
+   "snippet": "components/SizeField/snippet.html",
+   "preview": "components/SizeField/preview.html",
+   "readme": "components/SizeField/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/SizeField/snippet.wpf.xaml",
+    "avalonia": "components/SizeField/snippet.avalonia.axaml"
+   }
+  },
+  {
    "name": "Navigation",
    "title": "06 Navigation/Overview",
    "subtitle": "Section 06: Moving around a site, a page and a list.",

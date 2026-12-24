@@ -744,6 +744,106 @@
       <Style Selector="^:panning"><Setter Property="Cursor" Value="SizeAll"/></Style>
     </ControlTheme>
 
+    <!-- ===================== values ===================== -->
+    <ControlTheme x:Key="Vs.RangeKnob" TargetType="vs:RangeKnob">
+      <Setter Property="Width" Value="16"/>
+      <Setter Property="Height" Value="16"/>
+      <Setter Property="Background" Value="{DynamicResource Vs.Brush.Panel}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.CarmineFill}"/>
+      <Setter Property="BorderThickness" Value="2"/>
+      <Setter Property="CornerRadius" Value="2"/>
+      <Setter Property="FocusAdorner"><FocusAdornerTemplate><Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/></FocusAdornerTemplate></Setter>
+    </ControlTheme>
+    <ControlTheme x:Key="{x:Type vs:RangeSlider}" TargetType="vs:RangeSlider">
+      <Setter Property="Focusable" Value="False"/>
+      <Setter Property="Height" Value="22"/>
+      <Setter Property="MinWidth" Value="80"/>
+      <Setter Property="ClipToBounds" Value="False"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel Background="Transparent">
+            <Border Name="Line" Height="2" Background="{DynamicResource Vs.Brush.LineStrong}" VerticalAlignment="Center"/>
+            <Canvas Name="PART_Rail" Height="16" VerticalAlignment="Center">
+              <Border Name="Before" Height="8" Canvas.Top="4" Background="{DynamicResource Vs.Brush.Panel}" Opacity="0.7" IsVisible="False"/>
+              <Border Name="After" Height="8" Canvas.Top="4" Background="{DynamicResource Vs.Brush.Panel}" Opacity="0.7" IsVisible="False"/>
+              <Border Name="Fill" Height="2" Canvas.Top="7" Background="{DynamicResource Vs.Brush.CarmineFill}"/>
+              <vs:RangeKnob x:Name="PART_Start" Theme="{StaticResource Vs.RangeKnob}"/>
+              <vs:RangeKnob x:Name="PART_End" Theme="{StaticResource Vs.RangeKnob}"/>
+            </Canvas>
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover /template/ vs|RangeKnob"><Setter Property="BoxShadow" Value="0 0 0 4 #1FA11F31"/></Style>
+      <Style Selector="^:ramp /template/ Border#Line"><Setter Property="Height" Value="8"/><Setter Property="Background" Value="{TemplateBinding Track}"/></Style>
+      <Style Selector="^:ramp /template/ Border#Fill"><Setter Property="IsVisible" Value="False"/></Style>
+      <Style Selector="^:ramp /template/ Border#Before"><Setter Property="IsVisible" Value="True"/></Style>
+      <Style Selector="^:ramp /template/ Border#After"><Setter Property="IsVisible" Value="True"/></Style>
+      <Style Selector="^:disabled"><Setter Property="Opacity" Value="0.4"/></Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type vs:SizeField}" TargetType="vs:SizeField">
+      <Setter Property="Focusable" Value="False"/>
+      <Setter Property="MinWidth" Value="200"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Grid ColumnDefinitions="*,Auto,*" ColumnSpacing="4">
+            <NumericUpDown Name="PART_Width" Minimum="1" Maximum="{TemplateBinding Maximum}" FormatString="0" ShowButtonSpinner="False" ToolTip.Tip="Width in pixels" AutomationProperties.Name="Width in pixels"><NumericUpDown.InnerLeftContent><TextBlock Classes="note" Text="W" Margin="12,0,0,0" VerticalAlignment="Center"/></NumericUpDown.InnerLeftContent></NumericUpDown>
+            <ToggleButton Name="Link" Grid.Column="1" vs:Icon.Lead="link" ToolTip.Tip="Keep the ratio" IsChecked="{TemplateBinding IsLinked, Mode=TwoWay}"/>
+            <NumericUpDown Name="PART_Height" Grid.Column="2" Minimum="1" Maximum="{TemplateBinding Maximum}" FormatString="0" ShowButtonSpinner="False" ToolTip.Tip="Height in pixels" AutomationProperties.Name="Height in pixels"><NumericUpDown.InnerLeftContent><TextBlock Classes="note" Text="H" Margin="12,0,0,0" VerticalAlignment="Center"/></NumericUpDown.InnerLeftContent></NumericUpDown>
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^[IsLinked=False] /template/ ToggleButton#Link"><Setter Property="(vs:Icon.Lead)" Value="unlink"/></Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="Vs.ColorPicker.Swatch" TargetType="ListBoxItem">
+      <Setter Property="Margin" Value="0,0,8,8"/>
+      <Setter Property="FocusAdorner"><FocusAdornerTemplate><Border Margin="-3" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/></FocusAdornerTemplate></Setter>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel>
+            <Border Name="On" Margin="-3" BorderBrush="{DynamicResource Vs.Brush.Ink}" BorderThickness="1" IsVisible="False"/>
+            <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" Background="Transparent"/>
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:selected /template/ Border#On"><Setter Property="IsVisible" Value="True"/></Style>
+    </ControlTheme>
+    <ControlTheme x:Key="{x:Type vs:ColorPicker}" TargetType="vs:ColorPicker">
+      <Setter Property="Focusable" Value="False"/>
+      <Setter Property="Width" Value="238"/>
+      <Setter Property="HorizontalAlignment" Value="Left"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <StackPanel Spacing="12">
+            <vs:ColorSquare x:Name="PART_Square" Height="140" AutomationProperties.Name="Strength and brightness">
+              <vs:ColorSquare.FocusAdorner><FocusAdornerTemplate><Border Margin="-3" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/></FocusAdornerTemplate></vs:ColorSquare.FocusAdorner>
+            </vs:ColorSquare>
+            <Slider Name="PART_Hue" Maximum="360" SmallChange="1" LargeChange="30" Margin="8,0" AutomationProperties.Name="Hue">
+              <vs:SliderTrack.Brush>
+                <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%"><GradientStop Offset="0" Color="#F00"/><GradientStop Offset="0.1667" Color="#FF0"/><GradientStop Offset="0.3333" Color="#0F0"/><GradientStop Offset="0.5" Color="#0FF"/><GradientStop Offset="0.6667" Color="#00F"/><GradientStop Offset="0.8333" Color="#F0F"/><GradientStop Offset="1" Color="#F00"/></LinearGradientBrush>
+              </vs:SliderTrack.Brush>
+            </Slider>
+            <DockPanel HorizontalSpacing="8">
+              <Border Width="32" Height="32" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="2" Name="PART_Now"/>
+              <Button Name="PART_Keep" DockPanel.Dock="Right" vs:Icon.Lead="plus" ToolTip.Tip="Keep this color" IsVisible="{TemplateBinding CanKeep}"/>
+              <TextBox Name="PART_Hex" MaxLength="7" FontFamily="{DynamicResource Vs.Font.Mono}" AutomationProperties.Name="Hex"/>
+            </DockPanel>
+            <ListBox Name="PART_Swatches" ItemsSource="{TemplateBinding Swatches}" ItemContainerTheme="{StaticResource Vs.ColorPicker.Swatch}" Background="Transparent" BorderThickness="0" Padding="0" Margin="3,3,-5,-5" ClipToBounds="False" AutomationProperties.Name="Saved colors"
+                     ScrollViewer.VerticalScrollBarVisibility="Disabled" ScrollViewer.HorizontalScrollBarVisibility="Disabled" IsVisible="{Binding $self.ItemCount}">
+              <ListBox.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ListBox.ItemsPanel>
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="Color">
+                  <Border Width="24" Height="24" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="2" ToolTip.Tip="{Binding}"><Border.Background><SolidColorBrush Color="{Binding}"/></Border.Background></Border>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </StackPanel>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+
     <!-- ===================== files ===================== -->
     <ControlTheme x:Key="Vs.FileDrop.Well" TargetType="Button">
       <Setter Property="Background" Value="{DynamicResource Vs.Brush.Well}"/>
@@ -961,6 +1061,9 @@
 
   <!-- Keys of a shortcut. -->
   <Style Selector="vs|KeyCaps TextBlock"><Setter Property="VerticalAlignment" Value="Center"/></Style>
+  <!-- A slider with a brush in its track. -->
+  <Style Selector="Slider.vs-ramp /template/ Border#Line"><Setter Property="Height" Value="8"/><Setter Property="Background" Value="{Binding $parent[Slider].(vs:SliderTrack.Brush)}"/></Style>
+  <Style Selector="Slider.vs-ramp /template/ RepeatButton#Fill"><Setter Property="Opacity" Value="0"/></Style>
   <Style Selector="vs|KeyCaps Border.cap">
     <Setter Property="Background" Value="{DynamicResource Vs.Brush.Panel}"/>
     <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>

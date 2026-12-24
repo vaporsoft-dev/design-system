@@ -9,7 +9,7 @@ namespace Sample;
 
 public partial class EditorPage : AppPage
 {
-    const int Side = 32, Paint = unchecked((int)0xFFA11F31), Nothing = 0;
+    const int Side = 32, Nothing = 0;
     readonly int[] _pixels = new int[Side * Side];
     int[] _before = [];
     (int X, int Y) _last;
@@ -34,8 +34,9 @@ public partial class EditorPage : AppPage
     {
         var (dx, dy) = (e.X - _last.X, e.Y - _last.Y);
         var steps = Math.Max(1, Math.Max(Math.Abs(dx), Math.Abs(dy)));
+        var with = Eraser.IsChecked == true ? Nothing : unchecked((int)Paint.Color.ToUInt32());
         for (var i = 0; i <= steps; i++)
-            _pixels[(_last.Y + dy * i / steps) * Side + _last.X + dx * i / steps] = Eraser.IsChecked == true ? Nothing : Paint;
+            _pixels[(_last.Y + dy * i / steps) * Side + _last.X + dx * i / steps] = with;
         _last = (e.X, e.Y);
         Show();
     }

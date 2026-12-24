@@ -1247,6 +1247,114 @@ public partial class PixelCanvas : TemplatedControl
     public object? Overlay { get => GetValue(OverlayProperty); set => SetValue(OverlayProperty, value); }
 }
 
+/// <summary>Two values on one track: from and to.</summary>
+/// <remarks><para>Use: For a range where the feel matters more than the numbers, such as the brightness that a mark may have.</para><para>Not: For one value; use Slider. For two dates; use DatePicker twice.</para></remarks>
+/// <example><code>
+/// &lt;vs:RangeSlider Minimum="0" Maximum="100" Start="{Binding Darkest}" End="{Binding Lightest}"/&gt;
+/// </code></example>
+public partial class RangeSlider : TemplatedControl
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(RangeSlider);
+
+    /// <summary>Defines the <see cref="Minimum"/> property.</summary>
+    public static readonly StyledProperty<double> MinimumProperty = AvaloniaProperty.Register<RangeSlider, double>(nameof(Minimum));
+    /// <summary>The lowest value.</summary>
+    public double Minimum { get => GetValue(MinimumProperty); set => SetValue(MinimumProperty, value); }
+
+    /// <summary>Defines the <see cref="Maximum"/> property.</summary>
+    public static readonly StyledProperty<double> MaximumProperty = AvaloniaProperty.Register<RangeSlider, double>(nameof(Maximum), 100);
+    /// <summary>The highest value.</summary>
+    public double Maximum { get => GetValue(MaximumProperty); set => SetValue(MaximumProperty, value); }
+
+    /// <summary>Defines the <see cref="Start"/> property.</summary>
+    public static readonly StyledProperty<double> StartProperty = AvaloniaProperty.Register<RangeSlider, double>(nameof(Start), defaultBindingMode: BindingMode.TwoWay);
+    /// <summary>Where the range starts. It never goes past End.</summary>
+    public double Start { get => GetValue(StartProperty); set => SetValue(StartProperty, value); }
+
+    /// <summary>Defines the <see cref="End"/> property.</summary>
+    public static readonly StyledProperty<double> EndProperty = AvaloniaProperty.Register<RangeSlider, double>(nameof(End), 100, defaultBindingMode: BindingMode.TwoWay);
+    /// <summary>Where the range ends. It never goes past Start.</summary>
+    public double End { get => GetValue(EndProperty); set => SetValue(EndProperty, value); }
+
+    /// <summary>Defines the <see cref="Step"/> property.</summary>
+    public static readonly StyledProperty<double> StepProperty = AvaloniaProperty.Register<RangeSlider, double>(nameof(Step));
+    /// <summary>The values it stops at, counted from Minimum. 0 for every value.</summary>
+    public double Step { get => GetValue(StepProperty); set => SetValue(StepProperty, value); }
+
+    /// <summary>Defines the <see cref="SmallChange"/> property.</summary>
+    public static readonly StyledProperty<double> SmallChangeProperty = AvaloniaProperty.Register<RangeSlider, double>(nameof(SmallChange), 1);
+    /// <summary>How far an arrow key goes.</summary>
+    public double SmallChange { get => GetValue(SmallChangeProperty); set => SetValue(SmallChangeProperty, value); }
+
+    /// <summary>Defines the <see cref="LargeChange"/> property.</summary>
+    public static readonly StyledProperty<double> LargeChangeProperty = AvaloniaProperty.Register<RangeSlider, double>(nameof(LargeChange), 10);
+    /// <summary>How far Page Up and Page Down go.</summary>
+    public double LargeChange { get => GetValue(LargeChangeProperty); set => SetValue(LargeChangeProperty, value); }
+
+    /// <summary>Defines the <see cref="Track"/> property.</summary>
+    public static readonly StyledProperty<IBrush?> TrackProperty = AvaloniaProperty.Register<RangeSlider, IBrush?>(nameof(Track));
+    /// <summary>What the track shows, such as the colours that it goes through. What is outside the range gets paler.</summary>
+    public IBrush? Track { get => GetValue(TrackProperty); set => SetValue(TrackProperty, value); }
+}
+
+/// <summary>A width and a height in whole numbers, with a link that keeps their ratio.</summary>
+/// <remarks><para>Use: For the size of a picture or a canvas.</para><para>Not: For one number; use NumericUpDown.</para></remarks>
+/// <example><code>
+/// &lt;vs:SizeField PixelWidth="{Binding Width}" PixelHeight="{Binding Height}"/&gt;
+/// </code></example>
+public partial class SizeField : TemplatedControl
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(SizeField);
+
+    /// <summary>Defines the <see cref="PixelWidth"/> property.</summary>
+    public static readonly StyledProperty<int> PixelWidthProperty = AvaloniaProperty.Register<SizeField, int>(nameof(PixelWidth), 32, defaultBindingMode: BindingMode.TwoWay);
+    /// <summary>The width, from 1 on.</summary>
+    public int PixelWidth { get => GetValue(PixelWidthProperty); set => SetValue(PixelWidthProperty, value); }
+
+    /// <summary>Defines the <see cref="PixelHeight"/> property.</summary>
+    public static readonly StyledProperty<int> PixelHeightProperty = AvaloniaProperty.Register<SizeField, int>(nameof(PixelHeight), 32, defaultBindingMode: BindingMode.TwoWay);
+    /// <summary>The height, from 1 on.</summary>
+    public int PixelHeight { get => GetValue(PixelHeightProperty); set => SetValue(PixelHeightProperty, value); }
+
+    /// <summary>Defines the <see cref="IsLinked"/> property.</summary>
+    public static readonly StyledProperty<bool> IsLinkedProperty = AvaloniaProperty.Register<SizeField, bool>(nameof(IsLinked), true, defaultBindingMode: BindingMode.TwoWay);
+    /// <summary>Whether one side follows the other when it is typed. Sizes that the app sets are left alone.</summary>
+    public bool IsLinked { get => GetValue(IsLinkedProperty); set => SetValue(IsLinkedProperty, value); }
+
+    /// <summary>Defines the <see cref="Maximum"/> property.</summary>
+    public static readonly StyledProperty<int> MaximumProperty = AvaloniaProperty.Register<SizeField, int>(nameof(Maximum), 16384);
+    /// <summary>The longest that a side can be.</summary>
+    public int Maximum { get => GetValue(MaximumProperty); set => SetValue(MaximumProperty, value); }
+}
+
+/// <summary>Any color: a square, a strip for the hue, a hex field and saved colors.</summary>
+/// <remarks><para>Use: For a free color, in a panel or in the Flyout of a button.</para><para>Not: For one of a few colors; use a ListBox of them.</para></remarks>
+/// <example><code>
+/// &lt;vs:ColorPicker Color="{Binding Paint}" Swatches="{Binding Saved}" CanKeep="True"/&gt;
+/// </code></example>
+public partial class ColorPicker : TemplatedControl
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(ColorPicker);
+
+    /// <summary>Defines the <see cref="Color"/> property.</summary>
+    public static readonly StyledProperty<Color> ColorProperty = AvaloniaProperty.Register<ColorPicker, Color>(nameof(Color), Color.FromUInt32(0xFFA11F31), defaultBindingMode: BindingMode.TwoWay);
+    /// <summary>The color. Its opacity stays as it is.</summary>
+    public Color Color { get => GetValue(ColorProperty); set => SetValue(ColorProperty, value); }
+
+    /// <summary>Defines the <see cref="Swatches"/> property.</summary>
+    public static readonly StyledProperty<IEnumerable?> SwatchesProperty = AvaloniaProperty.Register<ColorPicker, IEnumerable?>(nameof(Swatches));
+    /// <summary>Saved colors: a list of Color. An ObservableCollection can change while it is open.</summary>
+    public IEnumerable? Swatches { get => GetValue(SwatchesProperty); set => SetValue(SwatchesProperty, value); }
+
+    /// <summary>Defines the <see cref="CanKeep"/> property.</summary>
+    public static readonly StyledProperty<bool> CanKeepProperty = AvaloniaProperty.Register<ColorPicker, bool>(nameof(CanKeep));
+    /// <summary>Whether a button adds the color to Swatches, or takes it out when it is there.</summary>
+    public bool CanKeep { get => GetValue(CanKeepProperty); set => SetValue(CanKeepProperty, value); }
+}
+
 /// <summary>The files of the computer: places, folders, search, sorting and types, to open, save or choose a folder.</summary>
 /// <remarks><para>Use: From code: var paths = await FilePicker.ShowAsync(this, new() { Accept = "Images: .png .jpg" }). It is empty when the person cancels.</para><para>Not: For files dropped onto the app; use FileDrop. In a browser or on a phone, which have a picker of their own; use the StorageProvider.</para></remarks>
 /// <example><code>
