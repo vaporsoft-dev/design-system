@@ -245,7 +245,9 @@ function glyph16(name, group = 'interface') {
   const segs = [...svg.matchAll(/ d="([^"]*)"/g)].flatMap(([, d]) => absolutize(d));
   return `Data="${toXamlPath(transformSegs(segs, { a: 16 / 24, d: 16 / 24 }))}" StrokeThickness="1.33"`;
 }
+// The ring sits outside the control, and Avalonia clips it with the control.
 const FOCUS_AV = (indent) => [
+  `${indent}<Setter Property="ClipToBounds" Value="False"/>`,
   `${indent}<Setter Property="FocusAdorner">`,
   `${indent}  <FocusAdornerTemplate>`,
   `${indent}    <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>`,
@@ -333,7 +335,10 @@ function familyFor(n, path) {
   const cls = classes(n).filter((k) => k !== 'on' && k !== 'dis');
   const parent = path.at(-2);
   const where = parent?.cls?.length ? parent.cls.join('-') : parent?.tag || 'x';
-  const base0 = cls.length ? cls.join('-') : `${where}-${n.attrs.role || n.tag}`;
+  const classed = cls.length ? cls.join('-') : `${where}-${n.attrs.role || n.tag}`;
+  // A button that only looks like a control with a style of its own (a select
+  // in a filter bar) can't share that control's key.
+  const base0 = ['cbx', 'rdo', 'swi', 'iw', 'sel', 'sld'].includes(classed) ? `${classed}-button` : classed;
   const context = path.slice(0, -1).map(({ tag, cls: c, attrs }) => ({ tag, cls: c, attrs }));
   const self = (checked) => ({ tag: n.tag, cls: checked ? [...cls, 'on'] : cls, attrs: { ...n.attrs, ...(checked ? CHECKED_ATTRS : UNCHECKED_ATTRS) } });
   const base = computed([...PAGE_PATH_EARLY, ...context, self(false)]);

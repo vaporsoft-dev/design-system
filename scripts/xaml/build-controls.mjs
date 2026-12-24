@@ -43,6 +43,11 @@ export function buildControls(repo) {
       .map(styleSet),
   ];
 
+  // WPF and WinUI refuse a whole dictionary for one key used twice.
+  const keys = sets.flatMap((s) => [...s.wpf.matchAll(/^ {2}<\w+ x:Key="([^"]+)"/gm)].map(([, k]) => k));
+  const twice = keys.filter((k, i) => keys.indexOf(k) !== i);
+  if (twice.length) throw new Error(`Two WPF control styles share a key: ${twice.join(', ')}`);
+
   files.push([
     'platforms/xaml/wpf/Vaporsoft.Controls.xaml',
     `${head('control styles, used as Style="{StaticResource Vs.btn.p}"')}<ResourceDictionary xmlns="${PRESENTATION}" xmlns:x="${X}" xmlns:vs="clr-namespace:Vaporsoft">\n${sets.map((s) => s.wpf).join('\n')}\n</ResourceDictionary>\n`,

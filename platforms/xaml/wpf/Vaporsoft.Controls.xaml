@@ -1952,7 +1952,7 @@
       </Trigger>
     </Style.Triggers>
   </Style>
-  <Style x:Key="Vs.sel" TargetType="ButtonBase">
+  <Style x:Key="Vs.sel-button" TargetType="ButtonBase">
     <Setter Property="Background" Value="{DynamicResource Vs.Brush.Panel}"/>
     <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
     <Setter Property="BorderThickness" Value="1"/>

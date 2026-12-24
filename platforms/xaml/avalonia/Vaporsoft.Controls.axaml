@@ -6,6 +6,7 @@
     <Setter Property="VerticalContentAlignment" Value="Center"/>
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="CornerRadius" Value="2"/>
+    <Setter Property="ClipToBounds" Value="False"/>
     <Setter Property="FocusAdorner">
       <FocusAdornerTemplate>
         <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
@@ -180,6 +181,7 @@
     <Setter Property="MinHeight" Value="22.4"/>
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="ClipToBounds" Value="False"/>
     <Setter Property="FocusAdorner">
       <FocusAdornerTemplate>
         <Border Width="24" Height="24" Margin="-4,-4,0,-4" HorizontalAlignment="Left" VerticalAlignment="Center" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
@@ -208,6 +210,7 @@
     <Setter Property="MinHeight" Value="22.4"/>
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="ClipToBounds" Value="False"/>
     <Setter Property="FocusAdorner">
       <FocusAdornerTemplate>
         <Border Width="24" Height="24" Margin="-4,-4,0,-4" HorizontalAlignment="Left" VerticalAlignment="Center" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
@@ -234,6 +237,7 @@
     <Setter Property="MinHeight" Value="22.4"/>
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="ClipToBounds" Value="False"/>
     <Setter Property="FocusAdorner">
       <FocusAdornerTemplate>
         <Border Width="44" Height="28" Margin="-4,-4,0,-4" HorizontalAlignment="Left" VerticalAlignment="Center" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
@@ -339,6 +343,7 @@
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="CornerRadius" Value="2"/>
     <Setter Property="VerticalAlignment" Value="Center"/>
+    <Setter Property="ClipToBounds" Value="False"/>
     <Setter Property="FocusAdorner">
       <FocusAdornerTemplate>
         <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
@@ -390,6 +395,7 @@
   <Style Selector="Slider.sld">
     <Setter Property="Height" Value="22"/>
     <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="ClipToBounds" Value="False"/>
     <Setter Property="FocusAdorner">
       <FocusAdornerTemplate>
         <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
@@ -421,6 +427,7 @@
     <Setter Property="VerticalContentAlignment" Value="Center"/>
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="CornerRadius" Value="0"/>
+    <Setter Property="ClipToBounds" Value="False"/>
     <Setter Property="FocusAdorner">
       <FocusAdornerTemplate>
         <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
@@ -455,6 +462,7 @@
     <Setter Property="VerticalContentAlignment" Value="Center"/>
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="CornerRadius" Value="0"/>
+    <Setter Property="ClipToBounds" Value="False"/>
     <Setter Property="FocusAdorner">
       <FocusAdornerTemplate>
         <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
@@ -488,6 +496,7 @@
     <Setter Property="VerticalContentAlignment" Value="Center"/>
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="CornerRadius" Value="2"/>
+    <Setter Property="ClipToBounds" Value="False"/>
     <Setter Property="FocusAdorner">
       <FocusAdornerTemplate>
         <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
@@ -535,6 +544,7 @@
     <Setter Property="VerticalContentAlignment" Value="Center"/>
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="CornerRadius" Value="2"/>
+    <Setter Property="ClipToBounds" Value="False"/>
     <Setter Property="FocusAdorner">
       <FocusAdornerTemplate>
         <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
@@ -573,6 +583,7 @@
     <Setter Property="VerticalContentAlignment" Value="Center"/>
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="CornerRadius" Value="2"/>
+    <Setter Property="ClipToBounds" Value="False"/>
     <Setter Property="FocusAdorner">
       <FocusAdornerTemplate>
         <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
@@ -611,6 +622,7 @@
     <Setter Property="VerticalContentAlignment" Value="Center"/>
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="CornerRadius" Value="0"/>
+    <Setter Property="ClipToBounds" Value="False"/>
     <Setter Property="FocusAdorner">
       <FocusAdornerTemplate>
         <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
@@ -645,6 +657,7 @@
     <Setter Property="VerticalContentAlignment" Value="Center"/>
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="CornerRadius" Value="0"/>
+    <Setter Property="ClipToBounds" Value="False"/>
     <Setter Property="FocusAdorner">
       <FocusAdornerTemplate>
         <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
@@ -673,6 +686,7 @@
     <Setter Property="VerticalContentAlignment" Value="Center"/>
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="CornerRadius" Value="2"/>
+    <Setter Property="ClipToBounds" Value="False"/>
     <Setter Property="FocusAdorner">
       <FocusAdornerTemplate>
         <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
@@ -710,6 +724,7 @@
     <Setter Property="VerticalContentAlignment" Value="Center"/>
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="CornerRadius" Value="2"/>
+    <Setter Property="ClipToBounds" Value="False"/>
     <Setter Property="FocusAdorner">
       <FocusAdornerTemplate>
         <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
@@ -749,6 +764,7 @@
     <Setter Property="VerticalContentAlignment" Value="Center"/>
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="CornerRadius" Value="0"/>
+    <Setter Property="ClipToBounds" Value="False"/>
     <Setter Property="FocusAdorner">
       <FocusAdornerTemplate>
         <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
@@ -792,6 +808,7 @@
     <Setter Property="VerticalContentAlignment" Value="Center"/>
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="CornerRadius" Value="0"/>
+    <Setter Property="ClipToBounds" Value="False"/>
     <Setter Property="FocusAdorner">
       <FocusAdornerTemplate>
         <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
@@ -832,6 +849,7 @@
     <Setter Property="VerticalContentAlignment" Value="Center"/>
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="CornerRadius" Value="2"/>
+    <Setter Property="ClipToBounds" Value="False"/>
     <Setter Property="FocusAdorner">
       <FocusAdornerTemplate>
         <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
@@ -868,6 +886,7 @@
     <Setter Property="VerticalContentAlignment" Value="Center"/>
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="CornerRadius" Value="2"/>
+    <Setter Property="ClipToBounds" Value="False"/>
     <Setter Property="FocusAdorner">
       <FocusAdornerTemplate>
         <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
@@ -911,6 +930,7 @@
     <Setter Property="VerticalContentAlignment" Value="Center"/>
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="CornerRadius" Value="2"/>
+    <Setter Property="ClipToBounds" Value="False"/>
     <Setter Property="FocusAdorner">
       <FocusAdornerTemplate>
         <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
@@ -955,6 +975,7 @@
     <Setter Property="VerticalContentAlignment" Value="Center"/>
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="CornerRadius" Value="2"/>
+    <Setter Property="ClipToBounds" Value="False"/>
     <Setter Property="FocusAdorner">
       <FocusAdornerTemplate>
         <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
@@ -1000,6 +1021,7 @@
     <Setter Property="VerticalContentAlignment" Value="Center"/>
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="CornerRadius" Value="2"/>
+    <Setter Property="ClipToBounds" Value="False"/>
     <Setter Property="FocusAdorner">
       <FocusAdornerTemplate>
         <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
@@ -1044,6 +1066,7 @@
     <Setter Property="VerticalContentAlignment" Value="Center"/>
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="CornerRadius" Value="0"/>
+    <Setter Property="ClipToBounds" Value="False"/>
     <Setter Property="FocusAdorner">
       <FocusAdornerTemplate>
         <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
@@ -1078,6 +1101,7 @@
     <Setter Property="VerticalContentAlignment" Value="Center"/>
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="CornerRadius" Value="0"/>
+    <Setter Property="ClipToBounds" Value="False"/>
     <Setter Property="FocusAdorner">
       <FocusAdornerTemplate>
         <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
@@ -1120,6 +1144,7 @@
     <Setter Property="VerticalContentAlignment" Value="Center"/>
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="CornerRadius" Value="0"/>
+    <Setter Property="ClipToBounds" Value="False"/>
     <Setter Property="FocusAdorner">
       <FocusAdornerTemplate>
         <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
@@ -1158,11 +1183,12 @@
     <Setter Property="Background" Value="{DynamicResource Vs.Brush.Line}"/>
     <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
   </Style>
-  <Style Selector=":is(Button).sel">
+  <Style Selector=":is(Button).sel-button">
     <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
     <Setter Property="VerticalContentAlignment" Value="Center"/>
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="CornerRadius" Value="2"/>
+    <Setter Property="ClipToBounds" Value="False"/>
     <Setter Property="FocusAdorner">
       <FocusAdornerTemplate>
         <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
@@ -1176,7 +1202,7 @@
       </ControlTemplate>
     </Setter>
   </Style>
-  <Style Selector=":is(Button).sel">
+  <Style Selector=":is(Button).sel-button">
     <Setter Property="Background" Value="{DynamicResource Vs.Brush.Panel}"/>
     <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
     <Setter Property="BorderThickness" Value="1"/>
@@ -1187,10 +1213,10 @@
     <Setter Property="FontSize" Value="13"/>
     <Setter Property="FontWeight" Value="Normal"/>
   </Style>
-  <Style Selector=":is(Button).sel:pointerover">
+  <Style Selector=":is(Button).sel-button:pointerover">
     <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Ink}"/>
   </Style>
-  <Style Selector=":is(Button).sel:pressed">
+  <Style Selector=":is(Button).sel-button:pressed">
     <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
   </Style>
   <Style Selector=":is(Button).ta">
@@ -1198,6 +1224,7 @@
     <Setter Property="VerticalContentAlignment" Value="Center"/>
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="CornerRadius" Value="0"/>
+    <Setter Property="ClipToBounds" Value="False"/>
     <Setter Property="FocusAdorner">
       <FocusAdornerTemplate>
         <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
@@ -1233,6 +1260,7 @@
     <Setter Property="VerticalContentAlignment" Value="Center"/>
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="CornerRadius" Value="0"/>
+    <Setter Property="ClipToBounds" Value="False"/>
     <Setter Property="FocusAdorner">
       <FocusAdornerTemplate>
         <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
@@ -1274,6 +1302,7 @@
     <Setter Property="VerticalContentAlignment" Value="Center"/>
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="CornerRadius" Value="0"/>
+    <Setter Property="ClipToBounds" Value="False"/>
     <Setter Property="FocusAdorner">
       <FocusAdornerTemplate>
         <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
@@ -1316,6 +1345,7 @@
     <Setter Property="VerticalContentAlignment" Value="Center"/>
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="CornerRadius" Value="0"/>
+    <Setter Property="ClipToBounds" Value="False"/>
     <Setter Property="FocusAdorner">
       <FocusAdornerTemplate>
         <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
@@ -1358,6 +1388,7 @@
     <Setter Property="VerticalContentAlignment" Value="Center"/>
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="CornerRadius" Value="0"/>
+    <Setter Property="ClipToBounds" Value="False"/>
     <Setter Property="FocusAdorner">
       <FocusAdornerTemplate>
         <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
@@ -1392,6 +1423,7 @@
     <Setter Property="VerticalContentAlignment" Value="Center"/>
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="CornerRadius" Value="0"/>
+    <Setter Property="ClipToBounds" Value="False"/>
     <Setter Property="FocusAdorner">
       <FocusAdornerTemplate>
         <Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/>
