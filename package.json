@@ -5,13 +5,23 @@
   "license": "(MIT AND OFL-1.1)",
   "type": "module",
   "files": [
-    "css",
+    "css/*.css",
+    "css/parts",
     "tokens",
-    "components",
-    "icons",
-    "docs",
     "fonts",
-    "js"
+    "js",
+    "icons/glyphs",
+    "icons/files",
+    "icons/folders",
+    "icons/places",
+    "icons/manifest.json",
+    "icons/words.json",
+    "icons/README.md",
+    "components/index.json",
+    "components/*/snippet.html",
+    "components/*/README.md",
+    "docs/USING.md",
+    "docs/SNIPPETS.md"
   ],
   "exports": {
     "./css": "./css/vaporsoft.css",

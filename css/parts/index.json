@@ -1,5 +1,5 @@
 {
- "load": "Load core.min.css first, then the parts a page uses in the order listed here.",
+ "load": "Load core.min.css first, then the parts a page uses and the parts those need, in the order listed here. A part without a file needs only core.min.css.",
  "core": "core.min.css",
  "parts": {
   "Logo": {
@@ -33,7 +33,7 @@
    "needs": []
   },
   "Motion": {
-   "file": "motion.min.css",
+   "file": null,
    "needs": [
     "Seal"
    ]
@@ -47,91 +47,91 @@
    "needs": []
   },
   "GlyphsNavigation": {
-   "file": "glyphs-navigation.min.css",
+   "file": null,
    "needs": [
     "GlyphsInterface"
    ]
   },
   "GlyphsEditing": {
-   "file": "glyphs-editing.min.css",
+   "file": null,
    "needs": [
     "GlyphsInterface"
    ]
   },
   "GlyphsFiles": {
-   "file": "glyphs-files.min.css",
+   "file": null,
    "needs": [
     "GlyphsInterface"
    ]
   },
   "GlyphsCommunication": {
-   "file": "glyphs-communication.min.css",
+   "file": null,
    "needs": [
     "GlyphsInterface"
    ]
   },
   "GlyphsMedia": {
-   "file": "glyphs-media.min.css",
+   "file": null,
    "needs": [
     "GlyphsInterface"
    ]
   },
   "GlyphsDevices": {
-   "file": "glyphs-devices.min.css",
+   "file": null,
    "needs": [
     "GlyphsInterface"
    ]
   },
   "GlyphsCharts": {
-   "file": "glyphs-charts.min.css",
+   "file": null,
    "needs": [
     "GlyphsInterface"
    ]
   },
   "GlyphsDevelopment": {
-   "file": "glyphs-development.min.css",
+   "file": null,
    "needs": [
     "GlyphsInterface"
    ]
   },
   "GlyphsStatus": {
-   "file": "glyphs-status.min.css",
+   "file": null,
    "needs": [
     "GlyphsInterface"
    ]
   },
   "GlyphsSecurity": {
-   "file": "glyphs-security.min.css",
+   "file": null,
    "needs": [
     "GlyphsInterface"
    ]
   },
   "GlyphsCommerce": {
-   "file": "glyphs-commerce.min.css",
+   "file": null,
    "needs": [
     "GlyphsInterface"
    ]
   },
   "GlyphsPeople": {
-   "file": "glyphs-people.min.css",
+   "file": null,
    "needs": [
     "GlyphsInterface"
    ]
   },
   "GlyphsTime": {
-   "file": "glyphs-time.min.css",
+   "file": null,
    "needs": [
     "GlyphsInterface"
    ]
   },
   "GlyphsLayout": {
-   "file": "glyphs-layout.min.css",
+   "file": null,
    "needs": [
     "GlyphsInterface"
    ]
   },
   "GlyphsVaporsoft": {
-   "file": "glyphs-vaporsoft.min.css",
+   "file": null,
    "needs": [
     "GlyphsInterface"
    ]
@@ -141,49 +141,49 @@
    "needs": []
   },
   "FileIconsExecutables": {
-   "file": "file-icons-executables.min.css",
+   "file": null,
    "needs": [
     "FileIconsCode"
    ]
   },
   "FileIconsData": {
-   "file": "file-icons-data.min.css",
+   "file": null,
    "needs": [
     "FileIconsCode"
    ]
   },
   "FileIconsDocuments": {
-   "file": "file-icons-documents.min.css",
+   "file": null,
    "needs": [
     "FileIconsCode"
    ]
   },
   "FileIconsImages": {
-   "file": "file-icons-images.min.css",
+   "file": null,
    "needs": [
     "FileIconsCode"
    ]
   },
   "FileIconsMedia": {
-   "file": "file-icons-media.min.css",
+   "file": null,
    "needs": [
     "FileIconsCode"
    ]
   },
   "FileIconsArchives": {
-   "file": "file-icons-archives.min.css",
+   "file": null,
    "needs": [
     "FileIconsCode"
    ]
   },
   "FileIconsSystem": {
-   "file": "file-icons-system.min.css",
+   "file": null,
    "needs": [
     "FileIconsCode"
    ]
   },
   "FileIconsSecurity": {
-   "file": "file-icons-security.min.css",
+   "file": null,
    "needs": [
     "FileIconsCode"
    ]
@@ -201,7 +201,7 @@
    "needs": []
   },
   "Button": {
-   "file": "button.min.css",
+   "file": null,
    "needs": [
     "MotionSets"
    ]
@@ -239,7 +239,7 @@
    ]
   },
   "TextArea": {
-   "file": "text-area.min.css",
+   "file": null,
    "needs": [
     "TextField",
     "SearchField"
@@ -713,7 +713,7 @@
    ]
   },
   "Toast": {
-   "file": "toast.min.css",
+   "file": null,
    "needs": [
     "Notice"
    ]
@@ -744,7 +744,7 @@
    "needs": []
   },
   "DiffView": {
-   "file": "diff-view.min.css",
+   "file": null,
    "needs": [
     "CodeWindow"
    ]

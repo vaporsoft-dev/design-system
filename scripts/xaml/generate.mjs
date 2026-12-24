@@ -108,7 +108,7 @@ const FRAMEWORKS = {
     caps: (cap, join) => `StrokeLineCap="${cap}" StrokeJoin="${join}"`,
     swap: true,
     themeDictionaries: true,
-    pack: (dir, name) => `avares://Vaporsoft.DesignSystem.Avalonia/Fonts/${dir}#${name}`,
+    pack: (dir, name) => `avares://Vaporsoft.Fonts${dir === 'NotoSansJP' ? '.Japanese' : ''}/${dir}#${name}`,
   },
 };
 

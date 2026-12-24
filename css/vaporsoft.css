@@ -1,16 +1,5 @@
 /* Vaporsoft design system. Built from css/src by scripts/build-css.mjs. Load after tokens.css. */
 /* ===== 00-base.css ===== */
-/* Fonts, served from this package (SIL Open Font License, see fonts/). A browser fetches only the ones a page uses. */
-@font-face{font-family:"Michroma";font-weight:400;font-display:swap;src:url("../fonts/Michroma-Regular.woff2") format("woff2")}
-@font-face{font-family:"Space Grotesk";font-weight:500;font-display:swap;src:url("../fonts/SpaceGrotesk-Medium.woff2") format("woff2")}
-@font-face{font-family:"Space Grotesk";font-weight:600;font-display:swap;src:url("../fonts/SpaceGrotesk-SemiBold.woff2") format("woff2")}
-@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url("../fonts/Inter-Regular.woff2") format("woff2")}
-@font-face{font-family:"Inter";font-weight:500;font-display:swap;src:url("../fonts/Inter-Medium.woff2") format("woff2")}
-@font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url("../fonts/Inter-SemiBold.woff2") format("woff2")}
-@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url("../fonts/JetBrainsMono-Regular.woff2") format("woff2")}
-@font-face{font-family:"JetBrains Mono";font-weight:500;font-display:swap;src:url("../fonts/JetBrainsMono-Medium.woff2") format("woff2")}
-@font-face{font-family:"JetBrains Mono";font-weight:600;font-display:swap;src:url("../fonts/JetBrainsMono-SemiBold.woff2") format("woff2")}
-@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold.woff2") format("woff2")}
 /* Vaporsoft clean-room components. Load after tokens.css. */
 /* ---------- base ---------- */
 *{box-sizing:border-box;min-width:0}
@@ -2951,6 +2940,29 @@ p.legend span{display:flex;align-items:center;gap:8px}
 .sx9-sn{font:600 10px/20px var(--font-mono);color:var(--carmine)}.sx9-sub b{font:600 14px/20px var(--font-body);color:var(--ink)}.sx9-sub small{font:10px/20px var(--font-mono);color:var(--mute)}
 .sx9-sub ul{grid-column:1/-1;list-style:none;margin:12px 0 0;padding:0;display:grid;gap:4px}.sx9-sub li{font:12px/18px var(--font-mono);color:var(--soft)}
 @media (max-width:700px){.sx9-h{grid-template-columns:auto minmax(0,1fr)}.sx9-c{display:none}}
+
+/* ===== 00-fonts.css ===== */
+/* Fonts, served from this package (SIL Open Font License, see fonts/). A browser fetches only the ones a page uses. The Noto Sans JP lines are written by scripts/fonts/slice-kanji.mjs. */
+@font-face{font-family:"Michroma";font-weight:400;font-display:swap;src:url("../fonts/Michroma-Regular.woff2") format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:500;font-display:swap;src:url("../fonts/SpaceGrotesk-Medium.woff2") format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:600;font-display:swap;src:url("../fonts/SpaceGrotesk-SemiBold.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url("../fonts/Inter-Regular.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-weight:500;font-display:swap;src:url("../fonts/Inter-Medium.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url("../fonts/Inter-SemiBold.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url("../fonts/JetBrainsMono-Regular.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:500;font-display:swap;src:url("../fonts/JetBrainsMono-Medium.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:600;font-display:swap;src:url("../fonts/JetBrainsMono-SemiBold.woff2") format("woff2")}
+@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-1.woff2") format("woff2");unicode-range:U+A7-4F1A}
+@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-2.woff2") format("woff2");unicode-range:U+4F1D-548C}
+@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-3.woff2") format("woff2");unicode-range:U+54B2-5D0E}
+@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-4.woff2") format("woff2");unicode-range:U+5D16-63B2}
+@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-5.woff2") format("woff2");unicode-range:U+63B4-6B89}
+@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-6.woff2") format("woff2");unicode-range:U+6B8A-7554}
+@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-7.woff2") format("woff2");unicode-range:U+7559-7E26}
+@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-8.woff2") format("woff2");unicode-range:U+7E2B-88E1}
+@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-9.woff2") format("woff2");unicode-range:U+88F3-9244}
+@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-10.woff2") format("woff2");unicode-range:U+925B-FFE5}
+@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-0.woff2") format("woff2");unicode-range:U+4E88,U+4EEE,U+4F53,U+5177,U+51FA,U+52D5,U+5305,U+5370,U+554F,U+5668,U+578B,U+57FA,U+58C1,U+58CA,U+5B89,U+5B9F,U+5BC4,U+5C65,U+5E2F,U+5F62,U+5F69,U+5F70,U+60F3,U+614B,U+6210,U+6570,U+6587,U+65AD,U+65B0,U+660E,U+6620,U+6697,U+66F4,U+66F8,U+672D,U+6797,U+67A0,U+691C,U+6982,U+69CB,U+69D8,U+6A19,U+6A5F,U+6B21,U+6B74,U+6BBB,U+6CE8,U+6D88,U+6E08,U+70B9,U+7248,U+753B,U+76EE,U+7A3F,U+7A93,U+7AE0,U+7AEF,U+7B26,U+7CFB,U+7D19,U+7D20,U+7D22,U+7DB2,U+7E54,U+8272,U+8981,U+8A18,U+8A66,U+8AA4,U+8AAD,U+8D70,U+8FF7,U+9053,U+92AD,U+9375,U+968E,U+9759,U+9CE5}
 
 /* ===== 10-interaction.css ===== */
 /* ================================================================

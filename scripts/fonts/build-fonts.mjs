@@ -1,6 +1,6 @@
 // Builds the font files the packages carry, from the full fonts:
 //   platforms/xaml/fonts/<Family>/*.ttf   for WPF, Avalonia and WinUI
-//   fonts/*.woff2                         for the web
+//   fonts/*.woff2                         for the web (the Japanese font in slices, see slice-kanji.mjs)
 // Each file keeps the characters an interface needs and drops the rest, so all
 // the fonts together stay near 1.5 MB. Run it only to change a font or its
 // characters; the results are committed.
@@ -73,3 +73,4 @@ await Promise.all(FONTS.map(async ({ family, pkg, text, weights }) => {
     console.log(`${family}-${name}: ${kb(source)} -> ttf ${kb(ttf)}, woff2 ${kb(woff2)}`);
   }
 }));
+await import('./slice-kanji.mjs');

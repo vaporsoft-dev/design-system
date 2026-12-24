@@ -309,6 +309,15 @@ public class KitTests
         Assert.Equal(400 - 16, stage.Bounds(toast).Right);
     }
 
+    [AvaloniaTheory, InlineData("Display", "Michroma", "a"), InlineData("Heading", "Space Grotesk", "a"), InlineData("Body", "Inter", "a"), InlineData("Mono", "JetBrains Mono", "a"), InlineData("Kanji", "Noto Sans JP", "彩")]
+    public void The_fonts_come_with_the_package(string key, string family, string character)
+    {
+        Application.Current!.TryGetResource("Vs.Font." + key, null, out var font);
+        Assert.True(FontManager.Current.TryGetGlyphTypeface(new Typeface((FontFamily)font!, FontStyle.Normal, key == "Kanji" ? FontWeight.Bold : FontWeight.Normal), out var glyphs));
+        Assert.StartsWith(family, glyphs.FamilyName);
+        Assert.True(glyphs.CharacterToGlyphMap.TryGetGlyph(char.ConvertToUtf32(character, 0), out _));
+    }
+
     [AvaloniaTheory, InlineData("tr-TR", "ISTANBUL İŞ"), InlineData("en-US", "ISTANBUL IŞ")]
     public void Capitals_follow_the_language(string culture, string expected)
     {

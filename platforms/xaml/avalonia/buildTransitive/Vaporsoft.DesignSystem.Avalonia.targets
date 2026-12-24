@@ -1,0 +1,22 @@
+<Project>
+  <!-- Which fonts an app carries. Set it in the app's project file:
+         <VaporsoftFonts>All</VaporsoftFonts>     Latin and Japanese, the default
+         <VaporsoftFonts>Latin</VaporsoftFonts>   without the Japanese font
+         <VaporsoftFonts>None</VaporsoftFonts>    the fonts of the system -->
+  <PropertyGroup>
+    <VaporsoftFonts Condition="'$(VaporsoftFonts)' == ''">All</VaporsoftFonts>
+    <VaporsoftFontFolder Condition="'$(VaporsoftFontFolder)' == ''">$(MSBuildThisFileDirectory)fonts/</VaporsoftFontFolder>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(VaporsoftFonts)' == 'All' Or '$(VaporsoftFonts)' == 'Latin'">
+    <Reference Include="Vaporsoft.Fonts" HintPath="$(VaporsoftFontFolder)Vaporsoft.Fonts.dll" />
+    <TrimmerRootAssembly Include="Vaporsoft.Fonts" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(VaporsoftFonts)' == 'All'">
+    <Reference Include="Vaporsoft.Fonts.Japanese" HintPath="$(VaporsoftFontFolder)Vaporsoft.Fonts.Japanese.dll" />
+    <TrimmerRootAssembly Include="Vaporsoft.Fonts.Japanese" />
+  </ItemGroup>
+  <Target Name="VaporsoftCheckFonts" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="'$(VaporsoftFonts)' != 'All' And '$(VaporsoftFonts)' != 'Latin' And '$(VaporsoftFonts)' != 'None'"
+           Text="VaporsoftFonts is &quot;$(VaporsoftFonts)&quot;. Use All, Latin or None." />
+  </Target>
+</Project>

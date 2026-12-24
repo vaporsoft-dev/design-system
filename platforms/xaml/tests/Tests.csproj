@@ -22,4 +22,7 @@
     <Using Include="Xunit" />
     <ProjectReference Include="../avalonia/Vaporsoft.DesignSystem.Avalonia.csproj" />
   </ItemGroup>
+  <!-- The fonts, as an app gets them from the package. -->
+  <PropertyGroup><VaporsoftFontFolder>$(MSBuildThisFileDirectory)../avalonia/bin/fonts/</VaporsoftFontFolder></PropertyGroup>
+  <Import Project="../avalonia/buildTransitive/Vaporsoft.DesignSystem.Avalonia.targets" />
 </Project>

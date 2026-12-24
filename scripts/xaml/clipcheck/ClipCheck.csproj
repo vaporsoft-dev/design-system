@@ -18,4 +18,7 @@
     <None Include="chrome-sample.xml" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="../../../platforms/xaml/avalonia/Vaporsoft.DesignSystem.Avalonia.csproj" />
   </ItemGroup>
+  <!-- The fonts, as an app gets them from the package. -->
+  <PropertyGroup><VaporsoftFontFolder>$(MSBuildThisFileDirectory)../../../platforms/xaml/avalonia/bin/fonts/</VaporsoftFontFolder></PropertyGroup>
+  <Import Project="../../../platforms/xaml/avalonia/buildTransitive/Vaporsoft.DesignSystem.Avalonia.targets" />
 </Project>

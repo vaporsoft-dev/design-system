@@ -2,7 +2,7 @@
 //   css/vaporsoft.css       the full stylesheet, as written
 //   css/vaporsoft.min.css   the same rules, minified
 //   css/parts/core.min.css  what every page needs: base, shared classes, motion
-//   css/parts/<name>.min.css  one file per component with a snippet
+//   css/parts/<name>.min.css  one file per component with a snippet and rules of its own
 //   css/parts/index.json    each part's file and the parts it needs
 // A part holds every rule whose subject is one of its component's classes,
 // in source order, so core + the parts a page uses style it exactly as the
@@ -133,17 +133,17 @@ function split(full, order) {
   const dir = join(root, 'css/parts');
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
-  const index = { load: 'Load core.min.css first, then the parts a page uses in the order listed here.', core: 'core.min.css', parts: {} };
+  const index = { load: 'Load core.min.css first, then the parts a page uses and the parts those need, in the order listed here. A part without a file needs only core.min.css.', core: 'core.min.css', parts: {} };
   const sizes = {};
   writeFileSync(join(dir, 'core.min.css'), (sizes.core = minify(emit(buckets.get('core')))));
   for (const n of comps) {
     const rules = buckets.get(n);
     const needs = [...new Set(classesOf(snip[n]).map((c) => own[c]).filter((o) => o && o !== 'core' && o !== n))]
       .sort((a, b) => comps.indexOf(a) - comps.indexOf(b));
-    const file = `${kebab(n)}.min.css`;
-    const css = rules.length ? minify(emit(rules)) : '';
-    writeFileSync(join(dir, file), css);
-    sizes[n] = css;
+    // A component that core styles in full has no file of its own.
+    const file = rules.length ? `${kebab(n)}.min.css` : null;
+    sizes[n] = file ? minify(emit(rules)) : '';
+    if (file) writeFileSync(join(dir, file), sizes[n]);
     index.parts[n] = { file, needs };
   }
   writeFileSync(join(dir, 'index.json'), JSON.stringify(index, null, 1) + '\n');
