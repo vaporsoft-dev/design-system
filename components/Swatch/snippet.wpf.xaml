@@ -7,8 +7,8 @@
           <RowDefinition Height="Auto"/>
           <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <TextBlock Text="Carmine" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="13" FontWeight="Medium" LineHeight="20.8" TextWrapping="Wrap" Grid.Row="0" Margin="0,0,0,2" LineStackingStrategy="BlockLineHeight"/>
-        <TextBlock Text="--carmine" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="17.6" TextWrapping="Wrap" Grid.Row="1" LineStackingStrategy="BlockLineHeight"/>
+        <TextBlock Text="Carmine" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="13" FontWeight="Medium" LineHeight="20.8" TextWrapping="Wrap" Grid.Row="0" Margin="0,0,0,2" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
+        <TextBlock Text="--carmine" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="17.6" TextWrapping="Wrap" Grid.Row="1" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
       </Grid>
     </Border>
   </StackPanel>

@@ -393,6 +393,22 @@ public class KitTests
         Assert.Single(item.GetVisualDescendants().OfType<Icon>(), i => i.IsEffectivelyVisible);
         window.Close();
     }
+
+    [AvaloniaFact]
+    public void A_button_in_the_studio_bar_is_light_in_the_light_theme()
+    {
+        var help = new Button { Content = "Help", Classes = { "ghost", "small" } };
+        var window = new AppWindow { Title = "Sample", Width = 800, Height = 500, Look = WindowLook.Studio, Tools = { help } };
+        Application.Current!.RequestedThemeVariant = ThemeVariant.Light;
+        window.Show();
+        Stage.Run();
+        Assert.True(help.IsEffectivelyVisible && help.Bounds.Width > 0);
+        Assert.True(((ISolidColorBrush)help.Foreground!).Color.R > 128);
+        window.Look = WindowLook.Windows;
+        Stage.Run();
+        Assert.True(((ISolidColorBrush)help.Foreground!).Color.R < 128);
+        window.Close();
+    }
 }
 
 public class MeterTests

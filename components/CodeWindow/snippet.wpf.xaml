@@ -44,25 +44,25 @@
             <Border Padding="0,0,16,0">
               <StackPanel Orientation="Horizontal">
                 <Border Padding="0,0,15.6,0" Width="41.6" HorizontalAlignment="Left" Opacity="0.7">
-                  <TextBlock Text="1" Foreground="{DynamicResource Vs.Brush.CodeComment}" LineHeight="22.1" TextAlignment="Right" HorizontalAlignment="Stretch" LineStackingStrategy="BlockLineHeight"/>
+                  <TextBlock Text="1" Foreground="{DynamicResource Vs.Brush.CodeComment}" LineHeight="22.1" TextAlignment="Right" HorizontalAlignment="Stretch" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
                 </Border>
-                <TextBlock LineHeight="22.1" LineStackingStrategy="BlockLineHeight"><Run Text="// Comment" Foreground="{DynamicResource Vs.Brush.CodeComment}" FontStyle="Italic"/></TextBlock>
+                <TextBlock LineHeight="22.1" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"><Run Text="// Comment" Foreground="{DynamicResource Vs.Brush.CodeComment}" FontStyle="Italic"/></TextBlock>
               </StackPanel>
             </Border>
             <Border Padding="0,0,16,0">
               <StackPanel Orientation="Horizontal">
                 <Border Padding="0,0,15.6,0" Width="41.6" HorizontalAlignment="Left" Opacity="0.7">
-                  <TextBlock Text="2" Foreground="{DynamicResource Vs.Brush.CodeComment}" LineHeight="22.1" TextAlignment="Right" HorizontalAlignment="Stretch" LineStackingStrategy="BlockLineHeight"/>
+                  <TextBlock Text="2" Foreground="{DynamicResource Vs.Brush.CodeComment}" LineHeight="22.1" TextAlignment="Right" HorizontalAlignment="Stretch" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
                 </Border>
-                <TextBlock LineHeight="22.1" LineStackingStrategy="BlockLineHeight"><Run Text="const" Foreground="{DynamicResource Vs.Brush.CodeKeyword}"/><Run Text=" name = "/><Run Text="&quot;value&quot;" Foreground="{DynamicResource Vs.Brush.CodeString}"/><Run Text=";"/></TextBlock>
+                <TextBlock LineHeight="22.1" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"><Run Text="const" Foreground="{DynamicResource Vs.Brush.CodeKeyword}"/><Run Text=" name = "/><Run Text="&quot;value&quot;" Foreground="{DynamicResource Vs.Brush.CodeString}"/><Run Text=";"/></TextBlock>
               </StackPanel>
             </Border>
             <Border Padding="0,0,16,0">
               <StackPanel Orientation="Horizontal">
                 <Border Padding="0,0,15.6,0" Width="41.6" HorizontalAlignment="Left" Opacity="0.7">
-                  <TextBlock Text="3" Foreground="{DynamicResource Vs.Brush.CodeComment}" LineHeight="22.1" TextAlignment="Right" HorizontalAlignment="Stretch" LineStackingStrategy="BlockLineHeight"/>
+                  <TextBlock Text="3" Foreground="{DynamicResource Vs.Brush.CodeComment}" LineHeight="22.1" TextAlignment="Right" HorizontalAlignment="Stretch" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
                 </Border>
-                <TextBlock LineHeight="22.1" LineStackingStrategy="BlockLineHeight"><Run Text="console."/><Run Text="log" Foreground="{DynamicResource Vs.Brush.CodeFunc}"/><Run Text="(name);"/></TextBlock>
+                <TextBlock LineHeight="22.1" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"><Run Text="console."/><Run Text="log" Foreground="{DynamicResource Vs.Brush.CodeFunc}"/><Run Text="(name);"/></TextBlock>
               </StackPanel>
             </Border>
           </StackPanel>

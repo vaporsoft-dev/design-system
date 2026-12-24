@@ -1,6 +1,6 @@
 # Changelog
 
-Every package (npm `@vaporsoft-dev/design-system`, NuGet `Vaporsoft.DesignSystem.Wpf` and `Vaporsoft.DesignSystem.Avalonia`) shares one version, the one in `package.json`, tagged `v<version>` when released. Each change that raises the version adds its lines under that version's heading (see README, Versions).
+Every package (npm `@vaporsoft-dev/design-system`, NuGet `Vaporsoft.DesignSystem.Wpf`, `Vaporsoft.DesignSystem.WinUI` and `Vaporsoft.DesignSystem.Avalonia`) shares one version, the one in `package.json`, tagged `v<version>` when released. Each change that raises the version adds its lines under that version's heading (see README, Versions).
 
 ## 0.4.0-alpha
 
@@ -27,7 +27,34 @@ The parts an app had to draw itself, for the web and Avalonia:
 
 New look in Avalonia: `TreeView`, `GridSplitter` and `PipsPager` have the look of the design system. To keep the old one, set `Theme` on the control.
 
-Fixed: the buttons in `AppWindow.Tools` did not show in Avalonia.
+## 0.3.0-alpha
+
+New for WPF and WinUI 3:
+
+- WPF has the controls for whole pages that Avalonia has, with the same names and properties: `vs:AppWindow`, `AppPage`, `Section`, `SettingsRow`, `Sidebar`, `Table`, `DetailList`, `Stat`, `Meter`, `LineChart`, `Segments`, `ThemeSwitch`, `StatusBar`, `EmptyState`, `NotificationList`, `Toast` and the rest. A class of your own that derives from one keeps its look.
+- WPF's own `Menu`, `ContextMenu`, `ToolTip`, `ScrollBar`, `TabControl`, `ListBox`, `ProgressBar`, `Expander`, `PasswordBox`, `ToggleButton` and `Separator` have the look without a style.
+- `vs:Icon.Lead` puts an icon before the text of a WPF button or in a text field, and buttons write their labels in capitals.
+- WinUI 3 has a NuGet package, `Vaporsoft.DesignSystem.WinUI`, with one line of setup (`<vs:VaporsoftTheme/>`), its fonts, styles for the plain controls, `vs:Icon` and the same controls for whole pages.
+- `FilePicker` and `FileDrop` for WinUI 3, as in Avalonia and WPF: `await FilePicker.ShowAsync(this)` opens files, saves under a name or chooses a folder, and `vs:FileDrop` takes dropped files and shows the progress of each.
+- Recipes for WPF and WinUI 3: `agent/recipes/wpf` and `agent/recipes/winui`, a whole sample app each.
+
+Changed:
+
+- `Stat` and `Detail` have `Format`, such as `Format="{}{0:N0} MB"`, because a binding's own StringFormat does nothing on a value that is no text.
+- Folders and places have drawings for 16 and 32 px, so they stay sharp in lists.
+- The previews use a fictional person as sample content.
+
+Fixed:
+
+- Text in WPF and WinUI 3 stands in the middle of its line, as on the web. It stood one or two pixels too low beside a button, a field or an icon.
+- The checks of every platform fail when a button beside a text field is not level with it.
+- The text in a WPF text field starts where its placeholder stood; it stood 14 px too far to the right.
+- The places Desktop and Music in the file picker have an icon.
+- `Tools` of an Avalonia `AppWindow` show in the title bar; they never did.
+- Buttons in the Studio title bar are light in the light theme too, on every platform; they were black on ink.
+- WPF snippets keep the gaps between their columns (SectionHead, CommandPalette, ShortcutSheet, DetailList and others), and boxes of a set width are no longer cut off (Loader, Pager).
+- Snippets for WPF and Avalonia: the sort arrow of Table stands beside its title, the cells of a row share one middle, the line of ActivityList runs behind its icons, and the labels of CompareSlider can be read in the dark theme.
+- The WinUI sample hides the details when no device is selected.
 
 ## 0.2.0-alpha
 

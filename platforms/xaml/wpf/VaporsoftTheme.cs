@@ -1,7 +1,11 @@
 using System;
 using System.Diagnostics;
+using System.Linq;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Data;
 using System.Windows.Markup;
 using System.Windows.Media;
 using System.Windows.Shapes;
@@ -9,6 +13,8 @@ using Microsoft.Win32;
 
 [assembly: XmlnsDefinition("urn:vaporsoft", "Vaporsoft")]
 [assembly: XmlnsPrefix("urn:vaporsoft", "vs")]
+// The looks of the controls are in Themes/Generic.xaml, also for a class of your own that derives from one.
+[assembly: ThemeInfo(ResourceDictionaryLocation.None, ResourceDictionaryLocation.SourceAssembly)]
 
 namespace Vaporsoft
 {
@@ -39,7 +45,7 @@ namespace Vaporsoft
         public VaporsoftTheme()
         {
             var theme = Current;
-            foreach (var name in new[] { $"Colors.{theme}", $"Icons.{theme}", "Tokens", "Glyphs", "Controls", "Chrome", "Files" })
+            foreach (var name in new[] { $"Colors.{theme}", $"Icons.{theme}", "Tokens", "Glyphs", "Controls", "Base", "Chrome", "Files" })
                 MergedDictionaries.Add(new ResourceDictionary { Source = File(name) });
             HighContrast = SystemParameters.HighContrast;
             SystemParameters.StaticPropertyChanged += (_, e) =>
@@ -74,6 +80,15 @@ namespace Vaporsoft
             }
         }
 
+        /// <summary>The theme in the resources of the running app, or null.</summary>
+        public static VaporsoftTheme? OfApp => Find(Application.Current?.Resources);
+
+        static VaporsoftTheme? Find(ResourceDictionary? resources) =>
+            resources as VaporsoftTheme ?? resources?.MergedDictionaries.Select(Find).FirstOrDefault(t => t != null);
+
+        /// <summary>Gives an element made in code a style of the theme.</summary>
+        internal static void Dress(FrameworkElement element, string style) => element.SetResourceReference(FrameworkElement.StyleProperty, style);
+
         string Current => _choice switch
         {
             ThemeChoice.Light => "Light",
@@ -89,6 +104,9 @@ namespace Vaporsoft
             MergedDictionaries[Icons] = new ResourceDictionary { Source = File($"Icons.{Current}") };
             HighContrast = HighContrast;
         }
+
+        /// <summary>The colours of one theme, for a part that keeps them in both.</summary>
+        internal static ResourceDictionary ColorsOf(string theme) => new() { Source = File($"Colors.{theme}") };
 
         static Uri File(string name) => new($"pack://application:,,,/Vaporsoft.DesignSystem.Wpf;component/Vaporsoft.{name}.xaml");
     }
@@ -126,6 +144,34 @@ namespace Vaporsoft
         /// <summary>Its width and height. Up to 20 it uses the drawing made for 16 pixels.</summary>
         public double Size { get => (double)GetValue(SizeProperty); set => SetValue(SizeProperty, value); }
 
+        /// <summary>Defines the Lead property.</summary>
+        public static readonly DependencyProperty LeadProperty = DependencyProperty.RegisterAttached(
+            "Lead", typeof(string), typeof(Icon), new FrameworkPropertyMetadata(null, OnLead));
+        /// <summary>The name of an icon before the text of a button or in a text field. A button with only an icon is square; its ToolTip is also its accessible name.</summary>
+        public static string? GetLead(DependencyObject element) => (string?)element.GetValue(LeadProperty);
+        /// <summary>The name of an icon before the text of a button or in a text field. A button with only an icon is square; its ToolTip is also its accessible name.</summary>
+        public static void SetLead(DependencyObject element, string? value) => element.SetValue(LeadProperty, value);
+
+        // The template of a button draws it. A field has a place for it.
+        static void OnLead(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            if (d is TextBoxBase or PasswordBox)
+            {
+                var icon = new Icon { Kind = (string?)e.NewValue, Margin = new Thickness(12, 0, 0, 0) };
+                icon.SetResourceReference(ForegroundProperty, "Vs.Brush.Mute");
+                Vs.SetLeading(d, icon);
+            }
+            else if (d is ButtonBase button && e.OldValue == null) button.Loaded += (_, _) => Square(button);
+        }
+
+        static void Square(ButtonBase button)
+        {
+            if (button.HasContent || GetLead(button) == null) return;
+            button.Padding = new Thickness(0);
+            button.SetBinding(WidthProperty, new Binding { Source = button, Path = new PropertyPath(HeightProperty) });
+            if (button.ToolTip is string name && string.IsNullOrEmpty(AutomationProperties.GetName(button))) AutomationProperties.SetName(button, name);
+        }
+
         void Load()
         {
             Width = Height = Size;
@@ -137,7 +183,7 @@ namespace Vaporsoft
         {
             var slash = kind.IndexOf('/');
             var set = slash < 0 ? "Glyph" : char.ToUpperInvariant(kind[0]) + kind[1..slash];
-            var small = size <= 20 && set is not ("Folder" or "Place") ? "-16" : set == "File" && size <= 40 ? "-32" : "";
+            var small = size <= 20 ? "-16" : set is "File" or "Folder" or "Place" && size <= 40 ? "-32" : "";
             return $"Vs.{set}.{kind[(slash + 1)..]}{small}";
         }
 

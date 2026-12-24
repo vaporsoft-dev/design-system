@@ -4,6 +4,7 @@ using System.Runtime.InteropServices;
 #if WINUI
 using System.Linq;
 using Microsoft.UI.Input;
+using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml;
@@ -12,6 +13,7 @@ using Windows.System;
 using Windows.UI.Core;
 #else
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Input;
 using System.Windows.Media;
 #endif
@@ -53,6 +55,17 @@ static class Tree
         for (var at = from as DependencyObject; at != null; at = Parent(at)) if (at is T found) return found;
         return null;
     }
+
+    /// <summary>Names an element for a screen reader by its title and what stands below it.</summary>
+    public static void Say(DependencyObject element, string? title, string? more) => AutomationProperties.SetName(element, string.IsNullOrEmpty(more) ? title ?? "" : $"{title}, {more}");
+
+#if WINUI
+    /// <summary>Hides what lies outside an element. In WPF that is ClipToBounds.</summary>
+    public static void Clip(FrameworkElement? element)
+    {
+        if (element != null) element.SizeChanged += (_, e) => element.Clip = new() { Rect = new(new(), e.NewSize) };
+    }
+#endif
 
     /// <summary>Whether an element is in another one, or is it.</summary>
     public static bool IsIn(object? what, DependencyObject around)

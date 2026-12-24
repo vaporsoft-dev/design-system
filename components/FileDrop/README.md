@@ -31,7 +31,7 @@ drop.addEventListener('vs:files', (e) => e.detail.files.forEach(async (f) => {
 
 A file dropped beside the well does not replace the page.
 
-## Avalonia and WPF
+## Avalonia, WPF and WinUI 3
 
 The same well is a control, `vs:FileDrop`. A click on it opens the FilePicker.
 

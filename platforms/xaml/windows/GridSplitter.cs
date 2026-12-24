@@ -25,6 +25,14 @@ public sealed partial class GridSplitter : Control
 
     readonly Pointers _pointers;
     double _before, _after, _from;
+    bool _over;
+
+    /// <summary>Defines the <see cref="IsActive"/> property.</summary>
+    public static readonly DependencyProperty IsActiveProperty = Kit.State<GridSplitter>(nameof(IsActive));
+    /// <summary>Whether the pointer is over it, or it is being moved, or it has the focus of the keyboard.</summary>
+    public bool IsActive => (bool)GetValue(IsActiveProperty);
+
+    void Light() => SetValue(IsActiveProperty, _over || _pointers.Button != null || FocusState == FocusState.Keyboard);
 
     /// <summary>Makes a bar.</summary>
     public GridSplitter()
@@ -40,8 +48,14 @@ public sealed partial class GridSplitter : Control
                 _from = Flat ? at.Y : at.X;
                 return true;
             },
+            Released = _ => Light(),
+            Lost = Light,
             Dragged = at => Move((Flat ? at.Y : at.X) - _from),
         };
+        PointerEntered += (_, _) => { _over = true; Light(); };
+        PointerExited += (_, _) => { _over = false; Light(); };
+        GotFocus += (_, _) => Light();
+        LostFocus += (_, _) => Light();
         Loaded += (_, _) => ProtectedCursor = InputSystemCursor.Create(Flat ? InputSystemCursorShape.SizeNorthSouth : InputSystemCursorShape.SizeWestEast);
     }
 

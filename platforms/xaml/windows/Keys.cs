@@ -65,16 +65,18 @@ public partial class KeyCaps
     static TextBlock Words(string text)
     {
         var words = new TextBlock { Text = text, VerticalAlignment = VerticalAlignment.Center };
-        VaporsoftTheme.Dress(words, "Vs.KeyCaps.Text");
 #if WINUI
         AutomationProperties.SetAccessibilityView(words, AccessibilityView.Raw);
 #endif
         return words;
     }
 
-    Border Cap(KeyPart part)
+    // The box gives its text and icons their colour.
+    FrameworkElement Cap(KeyPart part)
     {
-        var row = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+        // The name stands in the corner of a large key.
+        var large = Look == KeyLook.Cap;
+        var row = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = large ? HorizontalAlignment.Left : HorizontalAlignment.Center, VerticalAlignment = large ? VerticalAlignment.Top : VerticalAlignment.Center };
         void Add(FrameworkElement what)
         {
             if (row.Children.Count > 0) what.Margin = new(2, 0, 0, 0);
@@ -82,7 +84,11 @@ public partial class KeyCaps
         }
         foreach (var icon in part.Icons) Add(new Icon { Kind = icon, Size = 12 });
         if (part.Text != null) Add(Words(part.Text));
+#if WINUI
+        var cap = new ContentPresenter { Content = row };
+#else
         var cap = new Border { Child = row };
+#endif
         VaporsoftTheme.Dress(cap, $"Vs.KeyCaps.{Look}");
         return cap;
     }

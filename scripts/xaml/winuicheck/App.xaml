@@ -1,0 +1,6 @@
+<Application xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vs="using:Vaporsoft" x:Class="WinUiCheck.App">
+  <Application.Resources>
+    <vs:VaporsoftTheme/>
+  </Application.Resources>
+</Application>

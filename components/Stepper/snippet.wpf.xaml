@@ -11,9 +11,9 @@
         <RowDefinition Height="Auto"/>
       </Grid.RowDefinitions>
       <Border Background="{DynamicResource Vs.Brush.CarmineFill}" BorderBrush="{DynamicResource Vs.Brush.CarmineFill}" BorderThickness="1" Width="26" Height="26" HorizontalAlignment="Center" Grid.Row="0" Margin="0,0,0,8">
-        <TextBlock Text="1" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource Vs.Brush.OnCarmine}" LineHeight="17.6" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center" LineStackingStrategy="BlockLineHeight"/>
+        <TextBlock Text="1" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource Vs.Brush.OnCarmine}" LineHeight="17.6" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
       </Border>
-      <TextBlock Text="Step" LineHeight="20.8" TextWrapping="Wrap" TextAlignment="Center" Grid.Row="1" HorizontalAlignment="Center" LineStackingStrategy="BlockLineHeight"/>
+      <TextBlock Text="Step" LineHeight="20.8" TextWrapping="Wrap" TextAlignment="Center" Grid.Row="1" HorizontalAlignment="Center" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-2"/>
     </Grid>
     <Border Background="{DynamicResource Vs.Brush.Carmine}" Height="1" vs:Layer.Left="50%+21" vs:Layer.Right="-50%+21" vs:Layer.Top="13"/>
   </vs:Layer>
@@ -24,9 +24,9 @@
         <RowDefinition Height="Auto"/>
       </Grid.RowDefinitions>
       <Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.Ink}" BorderThickness="1" Width="26" Height="26" HorizontalAlignment="Center" Grid.Row="0" Margin="0,0,0,8">
-        <TextBlock Text="2" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" FontWeight="SemiBold" LineHeight="17.6" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center" LineStackingStrategy="BlockLineHeight"/>
+        <TextBlock Text="2" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" FontWeight="SemiBold" LineHeight="17.6" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
       </Border>
-      <TextBlock Text="Step" LineHeight="20.8" TextWrapping="Wrap" TextAlignment="Center" Grid.Row="1" HorizontalAlignment="Center" LineStackingStrategy="BlockLineHeight"/>
+      <TextBlock Text="Step" LineHeight="20.8" TextWrapping="Wrap" TextAlignment="Center" Grid.Row="1" HorizontalAlignment="Center" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-2"/>
     </Grid>
     <Border Background="{DynamicResource Vs.Brush.LineStrong}" Height="1" vs:Layer.Left="50%+21" vs:Layer.Right="-50%+21" vs:Layer.Top="13"/>
   </vs:Layer>
@@ -36,8 +36,8 @@
       <RowDefinition Height="Auto"/>
     </Grid.RowDefinitions>
     <Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" Width="26" Height="26" HorizontalAlignment="Center" Grid.Row="0" Margin="0,0,0,8">
-      <TextBlock Text="3" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="17.6" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center" LineStackingStrategy="BlockLineHeight"/>
+      <TextBlock Text="3" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="17.6" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
     </Border>
-    <TextBlock Text="Step" LineHeight="20.8" TextWrapping="Wrap" TextAlignment="Center" Grid.Row="1" HorizontalAlignment="Center" LineStackingStrategy="BlockLineHeight"/>
+    <TextBlock Text="Step" LineHeight="20.8" TextWrapping="Wrap" TextAlignment="Center" Grid.Row="1" HorizontalAlignment="Center" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-2"/>
   </Grid>
 </Grid>

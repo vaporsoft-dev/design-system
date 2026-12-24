@@ -7,6 +7,9 @@ using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 
+// Members whose name says all have no summary.
+#pragma warning disable CS1591
+
 namespace Vaporsoft
 {
     /// <summary>The five platform looks of the window chrome, as on the web (.vc--win, --mac, --gnome, --studio, --tool).</summary>

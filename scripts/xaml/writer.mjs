@@ -49,10 +49,25 @@ function wpfGaps(n) {
       if (n.gap.Vertical) addMargin((k.a ??= {}), 3, n.gap.Vertical);
     }
   } else if (n.t === 'Grid') {
+    // A margin takes its room out of the column it stands in: right for a column as wide as its
+    // content, but it would cut a box in a column of set width and make shared widths unequal.
+    // There the gap is a column of its own.
+    const shares = n.tracks?.cols ?? [];
+    if (n.gap.Horizontal && (shares.some((w) => /^[\d.]+$/.test(w)) || shares.filter((w) => w.endsWith('*')).length > 1)) {
+      n.tracks = { ...n.tracks, cols: shares.flatMap((w, i) => (i ? [String(n.gap.Horizontal), w] : [w])) };
+      for (const k of n.c) {
+        const col = +(k.a?.['Grid.Column'] || 0), span = +(k.a?.['Grid.ColumnSpan'] || 1);
+        if (col) k.a['Grid.Column'] = String(col * 2);
+        if (span > 1) k.a['Grid.ColumnSpan'] = String(span * 2 - 1);
+      }
+      n.gap = { ...n.gap, Horizontal: 0 };
+    }
     const cols = n.tracks?.cols?.length || 1, rows = n.tracks?.rows?.length || 1;
+    // A * column with nothing in it only pushes the next one away, and needs no gap.
+    const filled = new Set(n.c.map((k) => +(k.a?.['Grid.Column'] || 0)));
     for (const k of n.c) {
-      const col = +(k.a?.['Grid.Column'] || 0), row = +(k.a?.['Grid.Row'] || 0);
-      if (n.gap.Horizontal && col < cols - 1 && n.tracks?.cols?.[col + 1] !== '*' ) addMargin((k.a ??= {}), 2, n.gap.Horizontal);
+      const col = +(k.a?.['Grid.Column'] || 0) + +(k.a?.['Grid.ColumnSpan'] || 1) - 1, row = +(k.a?.['Grid.Row'] || 0) + +(k.a?.['Grid.RowSpan'] || 1) - 1;
+      if (n.gap.Horizontal && col < cols - 1 && (n.tracks?.cols?.[col + 1] !== '*' || filled.has(col + 1))) addMargin((k.a ??= {}), 2, n.gap.Horizontal);
       if (n.gap.Vertical && row < rows - 1) addMargin((k.a ??= {}), 3, n.gap.Vertical);
     }
   }
@@ -138,11 +153,15 @@ export function write(tree, fw, { xmlns = '' } = {}) {
     }
     if (fw === 'avalonia' && n.tracks?.cols) attrs.push(`ColumnDefinitions="${n.tracks.cols.join(',')}"`);
     if (fw === 'avalonia' && n.tracks?.rows) attrs.push(`RowDefinitions="${n.tracks.rows.join(',')}"`);
-    if (fw === 'wpf' && n.t === 'TextBlock' && n.a.LineHeight) n.a.LineStackingStrategy = 'BlockLineHeight';
+    const { Raise, ...own } = n.a || {};
+    if (fw === 'wpf' && n.t === 'TextBlock' && own.LineHeight) {
+      own.LineStackingStrategy = 'BlockLineHeight';
+      if (Raise) own.RenderTransform ??= Raise;
+    }
     let text = null;
     if (n.t === 'TextBlock' && n.runs?.length === 1 && !Object.keys(n.runs[0].a).length) text = n.runs[0].text;
     if (text != null) attrs.push(`Text="${literal(text)}"`);
-    for (const [k, v] of Object.entries(n.a || {})) {
+    for (const [k, v] of Object.entries(own)) {
       const out = value(v, fw);
       if (out != null) attrs.push(`${k}="${typeof v === 'string' ? literal(out) : esc(out)}"`);
     }

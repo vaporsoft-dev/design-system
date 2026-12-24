@@ -1,0 +1,33 @@
+<!-- A small picture to draw on, with its tools above it. Fill gives the canvas the height that is left. -->
+<vs:AppPage xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:vs="urn:vaporsoft" x:Class="Sample.EditorPage" x:Name="Page"
+            Kanji="画" Number="03" Path="Sample / Editor" Title="Editor" Fill="True">
+  <DockPanel DataContext="{Binding ElementName=Page}">
+    <vs:Toolbar DockPanel.Dock="Top" AutomationProperties.Name="Drawing" Margin="0,0,0,-1">
+      <vs:ToolGroup>
+        <RadioButton Style="{StaticResource Vs.Button}" GroupName="tool" vs:Icon.Lead="brush" ToolTip="Brush" IsChecked="True"/>
+        <RadioButton x:Name="Eraser" Style="{StaticResource Vs.Button}" GroupName="tool" vs:Icon.Lead="eraser" ToolTip="Eraser"/>
+        <ToggleButton x:Name="Pick" Style="{StaticResource Vs.Button.Ghost.Icon}" ToolTip="Color" AutomationProperties.Name="Color">
+          <Border Width="16" Height="16">
+            <Border.Background><SolidColorBrush Color="{Binding Color, ElementName=Paint}"/></Border.Background>
+          </Border>
+        </ToggleButton>
+        <Popup PlacementTarget="{Binding ElementName=Pick}" IsOpen="{Binding IsChecked, ElementName=Pick}" StaysOpen="False">
+          <Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" Padding="12"><vs:ColorPicker x:Name="Paint" Color="#A11F31" CanKeep="True"/></Border>
+        </Popup>
+      </vs:ToolGroup>
+      <vs:ToolGroup>
+        <Button Style="{StaticResource Vs.Button.Ghost}" vs:Icon.Lead="zoom-out" ToolTip="Zoom out" Click="ZoomOut"/>
+        <TextBlock Style="{StaticResource Vs.Text.Note}" Text="{Binding Zoom, ElementName=Canvas, StringFormat={}{0:P0}}" MinWidth="48" TextAlignment="Center"/>
+        <Button Style="{StaticResource Vs.Button.Ghost}" vs:Icon.Lead="zoom-in" ToolTip="Zoom in" Click="ZoomIn"/>
+        <ToggleButton vs:Icon.Lead="grid" ToolTip="Grid" IsChecked="{Binding ShowGrid, ElementName=Canvas}"/>
+      </vs:ToolGroup>
+      <vs:ToolGroup AtEnd="True">
+        <TextBlock Style="{StaticResource Vs.Text.Note}" Text="{Binding Hovered, ElementName=Canvas, Mode=OneWay}" Margin="0,0,8,0"/>
+        <Button vs:Icon.Lead="trash" Content="Clear" Click="Clear"/>
+      </vs:ToolGroup>
+    </vs:Toolbar>
+    <vs:PixelCanvas x:Name="Canvas" Source="{Binding Picture}" ShowGrid="True" AutomationProperties.Name="Drawing"
+                    StrokeStarted="Start" StrokeMoved="Draw" StrokeCancelled="TakeBack"/>
+  </DockPanel>
+</vs:AppPage>

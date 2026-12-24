@@ -13,6 +13,8 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { halfLeading, tooLow } from './line-height.mjs';
+import { winuiControls } from './controls-winui.mjs';
 import { fileURLToPath } from 'node:url';
 import { parseSvg, flatten, toXamlPath, fmt } from './svg.mjs';
 import { textLayout } from './text.mjs';
@@ -94,11 +96,12 @@ const FRAMEWORKS = {
   },
   winui: {
     ext: 'xaml',
-    ns: `xmlns="${PRESENTATION}" xmlns:x="${X}"`,
+    ns: `xmlns="${PRESENTATION}" xmlns:x="${X}" xmlns:vs="using:Vaporsoft"`,
     dbl: 'x:Double',
     res: 'StaticResource',
     caps: (cap, join) => `StrokeStartLineCap="${cap}" StrokeEndLineCap="${cap}" StrokeLineJoin="${join}"`,
     themeDictionaries: true,
+    pack: (dir, name) => `ms-appx:///Vaporsoft.DesignSystem.WinUI/Fonts/${dir}.ttc#${name}`,
   },
   avalonia: {
     ext: 'axaml',
@@ -146,7 +149,7 @@ const fwName = (fw) => Object.keys(FRAMEWORKS).find((k) => FRAMEWORKS[k] === fw)
 function themeDictionaries(fw) {
   const darkKey = fw === FRAMEWORKS.winui ? 'Default' : 'Dark';
   const block = (theme, key) =>
-    `    <ResourceDictionary x:Key="${key}">\n${colorEntries(theme, '      ', fwName(fw))}    </ResourceDictionary>\n`;
+    `    <ResourceDictionary x:Key="${key}">\n${colorEntries(theme, '      ', fwName(fw))}${fw === FRAMEWORKS.winui ? winuiParts(theme) : ''}    </ResourceDictionary>\n`;
   return (
     `  <ResourceDictionary.ThemeDictionaries>\n` +
     block('light', 'Light') +
@@ -160,7 +163,7 @@ function themeDictionaries(fw) {
 function tokenEntries(fw) {
   const L = [];
   const fam = tokens.type.families;
-  L.push(fw.pack ? '  <!-- Font families. The package carries the fonts. -->' : '  <!-- Font families. Add the font files to your app and override these keys with their URIs. -->');
+  L.push('  <!-- Font families. The package carries the fonts. -->');
   for (const [k, stack] of Object.entries(fam)) L.push(`  <FontFamily x:Key="Vs.Font.${pascal(k)}">${esc(fontFamily(stack, fw))}</FontFamily>`);
 
   L.push('  <!-- Type scale (px = device-independent pixels) -->');
@@ -221,8 +224,16 @@ function textStyle(fw, s) {
     ['FontSize', fmt(size)],
     ['FontWeight', WEIGHTS[s.fontWeight]],
     ['LineHeight', fmt(size * s.lineHeight)],
-    ['LineStackingStrategy', 'BlockLineHeight'],
   ];
+  const room = halfLeading(pascal(s.family), size, size * s.lineHeight);
+  // WinUI: the first line as high as the font makes it, the next ones a line height further, and the room of CSS round them.
+  if (fw === FRAMEWORKS.winui && room > 0) setters.push(['LineStackingStrategy', 'BaselineToBaseline'], ['Padding', `0,${fmt(room)}`]);
+  else setters.push(['LineStackingStrategy', 'BlockLineHeight']);
+  const low = tooLow(pascal(s.family), size, size * s.lineHeight);
+  if (low && fw === FRAMEWORKS.wpf) setters.push(['RenderTransform', `1,0,0,1,0,${-low}`]);
+  // WinUI rounds the baseline itself down by up to a pixel.
+  const down = -low - 1;
+  const shift = down > 0 && fw === FRAMEWORKS.winui && room <= 0 ? `\n    <Setter Property="RenderTransform"><Setter.Value><TranslateTransform Y="${down}"/></Setter.Value></Setter>` : '';
   const em = parseFloat(s.letterSpacing);
   if (em && fw === FRAMEWORKS.winui) setters.push(['CharacterSpacing', String(Math.round(em * 1000))]);
   if (s.color) setters.push(['Foreground', `{${fw === FRAMEWORKS.winui ? 'ThemeResource' : 'DynamicResource'} Vs.Brush.${pascal(s.color)}}`], s.family === 'body' ? ['TextWrapping', 'Wrap'] : ['VerticalAlignment', 'Center']);
@@ -230,7 +241,7 @@ function textStyle(fw, s) {
   return (
     `  <Style x:Key="Vs.Text.${k}" TargetType="TextBlock">${note}\n` +
     setters.map(([p, v]) => `    <Setter Property="${p}" Value="${v}"/>`).join('\n') +
-    `\n  </Style>`
+    `${shift}\n  </Style>`
   );
 }
 
@@ -382,6 +393,28 @@ const FLUENT_PARTS = {
   ...states('TreeViewItemBackground', { 'PointerOver Pressed Selected SelectedPointerOver SelectedPressed SelectedDisabled': 'alt' }),
   ...states('HyperlinkButtonForeground', { '-': 'carmine', 'PointerOver Pressed': 'ink' }),
 };
+// WinUI 3 has the same parts, and lists, menus and boxes that differ from the rest of its look. The brushes that all
+// its controls share are coloured in VaporsoftTheme.cs.
+const WINUI_PARTS = {
+  ...FLUENT_PARTS,
+  ...states('TreeViewItemForeground', { '- PointerOver Pressed': 'soft', 'Selected SelectedPointerOver SelectedPressed': 'ink' }),
+  ...states('TreeViewItemSelectionIndicatorForeground', { '- PointerOver Pressed': 'carmine' }),
+  ...states('PipsPagerSelectionIndicatorForeground', { '-': 'line-strong', 'PointerOver Pressed': 'ink', Selected: 'carmine' }),
+  ...states('ComboBoxBackground', { '- PointerOver Pressed Focused Disabled': 'well' }),
+  ...states('ComboBoxBorderBrush', { '- Disabled': 'line-strong', 'PointerOver Pressed': 'ink' }),
+  ComboBoxPlaceHolderForeground: 'mute', ComboBoxDropDownBackground: 'panel',
+  MenuFlyoutPresenterBackground: 'panel', ToolTipBackgroundBrush: 'ink', ToolTipForegroundBrush: 'bg', ToolTipBorderBrush: 'ink',
+  ...states('SliderThumbBackground', { '- PointerOver Pressed': 'carmine-fill' }), SliderOuterThumbBackground: 'carmine-fill', SliderThumbBorderBrush: 'carmine-fill',
+  ...states('SliderTrackFill', { '- PointerOver Pressed': 'line-strong' }),
+  ProgressBarBackground: 'line-strong', FlyoutPresenterBackground: 'panel', ContentDialogBackground: 'panel', ContentDialogTopOverlay: 'panel',
+  InfoBarInformationalSeverityBackgroundBrush: 'panel', InfoBarSuccessSeverityBackgroundBrush: 'panel', InfoBarWarningSeverityBackgroundBrush: 'panel', InfoBarErrorSeverityBackgroundBrush: 'panel',
+  NavigationViewExpandedPaneBackground: 'alt', NavigationViewDefaultPaneBackground: 'alt', NavigationViewContentBackground: 'bg',
+};
+const winuiColor = (name, theme) => argb(colorTokens.find((t) => t.name === name).value[theme]);
+const winuiParts = (theme) => [
+  "      <!-- The parts of WinUI's own controls that its shared brushes can't reach. -->",
+  ...Object.entries(WINUI_PARTS).map(([k, name]) => `      <SolidColorBrush x:Key="${k}" Color="${winuiColor(name, theme)}"/>`),
+].map((l) => `${l}\n`).join('');
 function avaloniaTheme(fw) {
   const colour = (name, theme) => argb(colorTokens.find((t) => t.name === name).value[theme]);
   const palette = (key, theme) => `      <ColorPaletteResources x:Key="${key}" ${Object.entries(FLUENT).map(([k, name]) => `${k}="${colour(name, theme)}"`).join(' ')}/>\n`;
@@ -450,6 +483,7 @@ for (const [name, fw] of Object.entries(FRAMEWORKS)) {
   written.push(write(f('Glyphs'), glyphDictionary(fw)));
   written.push(write(f('Icons.Light'), iconDictionary(fw, 'light')));
   written.push(write(f('Icons.Dark'), iconDictionary(fw, 'dark')));
+  if (fw === FRAMEWORKS.winui) written.push(write(f('Controls'), dictionary(fw, 'buttons, used as Style="{StaticResource Vs.Button.Primary}"', winuiControls())));
 }
 
 // Keep NuGet package versions pinned to the design system version.

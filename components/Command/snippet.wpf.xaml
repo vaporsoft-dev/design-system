@@ -8,8 +8,8 @@
       <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
         <StackPanel HorizontalAlignment="Left" TextElement.FontFamily="{DynamicResource Vs.Font.Mono}" TextElement.FontSize="13" TextElement.Foreground="{DynamicResource Vs.Brush.CodeInk}">
           <StackPanel Orientation="Horizontal">
-            <TextBlock Text="$" LineHeight="40" Foreground="{DynamicResource Vs.Brush.Carmine}" Margin="0,0,8,0" LineStackingStrategy="BlockLineHeight"/>
-            <TextBlock Text="npm install example" LineHeight="40" LineStackingStrategy="BlockLineHeight"/>
+            <TextBlock Text="$" LineHeight="40" Foreground="{DynamicResource Vs.Brush.Carmine}" Margin="0,0,8,0" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-6"/>
+            <TextBlock Text="npm install example" LineHeight="40" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-6"/>
           </StackPanel>
         </StackPanel>
       </ScrollViewer>

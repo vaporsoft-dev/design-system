@@ -186,7 +186,7 @@ Properties and parts:
 - States, as visual state groups in every template: `ActiveStates` (`Active`, `Inactive`), `WindowStates` (`Restored`, `Maximised`, `FullScreen`), `PinStates` (`Unpinned`, `Pinned`; carmine only while the window is in use), `CollapseStates` (`Expanded`, `Collapsed`) and `KeyGroupStates` (`KeysIdle`, `KeysHover`, for the macOS glyphs).
 - Parts for the slots: `VsChromeButton` with `Vs.Chrome.Brand`, `Vs.Chrome.MenuItem`, `Vs.Chrome.ToolKey` (`IsOn` turns it carmine) and `Vs.Chrome.Find`; `ContentControl` with `Vs.Chrome.Seal`; `Rectangle` with `Vs.Chrome.Separator`; `RadioButton` with `Vs.Chrome.Tab`. Each has a `Vs.Chrome.Studio.*` twin for the ink bar. Chrome buttons in the slots go mute with the window, like the keys.
 
-WinUI can't be compiled or rendered off Windows. `npm run check` checks the XAML (`scripts/xaml/check-winui.mjs`: well-formed, every resource key, template binding and state resolves) and CI compiles the C# against the Windows App SDK (`dotnet build scripts/xaml/winuicheck`).
+WinUI can't be compiled or rendered off Windows. `npm run check` checks the XAML (`scripts/xaml/check-winui.mjs`: well-formed, every resource key, template binding and state resolves) and on Windows `npm run check:winui` runs it.
 
 ## WPF
 

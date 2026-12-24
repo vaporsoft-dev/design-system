@@ -8,7 +8,7 @@
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="Auto"/>
           </Grid.ColumnDefinitions>
-          <Button Style="{StaticResource Vs.vc-brand}" AutomationProperties.Name="App menu" HorizontalAlignment="Stretch" VerticalAlignment="Center" Grid.Column="0">
+          <Button Style="{StaticResource Vs.vc-brand}" AutomationProperties.Name="App menu" HorizontalAlignment="Stretch" VerticalAlignment="Center" Grid.Column="0" Margin="0,0,12,0">
             <StackPanel Orientation="Horizontal">
               <vs:Layer Width="20" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,8,0">
                 <Border Background="{DynamicResource Vs.Brush.Ink}">

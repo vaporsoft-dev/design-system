@@ -45,6 +45,10 @@ public partial class Dialog
     public static readonly DependencyProperty HasFootProperty = Kit.State<Dialog>(nameof(HasFoot));
     /// <summary>Whether it has buttons or a note, which stand below its content.</summary>
     public bool HasFoot => (bool)GetValue(HasFootProperty);
+    /// <summary>Defines the <see cref="ShownIcon"/> property.</summary>
+    public static readonly DependencyProperty ShownIconProperty = DependencyProperty.Register(nameof(ShownIcon), typeof(string), typeof(Dialog), new PropertyMetadata(null));
+    /// <summary>The icon that shows: the one that is set, or the warning of a dangerous step.</summary>
+    public string? ShownIcon => (string?)GetValue(ShownIconProperty);
 
     /// <summary>The person closes the dialog: with Esc, the close button, a Cancel button or a click outside. Set Cancel to keep it open, such as while it saves.</summary>
     public event EventHandler<CancelEventArgs>? Dismissing;
@@ -104,6 +108,7 @@ public partial class Dialog
     partial void Changed(DependencyPropertyChangedEventArgs e)
     {
         if (e.Property == NoteProperty) Foot();
+        else if (e.Property == IconProperty || e.Property == IsDangerProperty) SetValue(ShownIconProperty, !string.IsNullOrEmpty(Icon) ? Icon : IsDanger ? "warning" : null);
         else if (e.Property == TitleProperty) AutomationProperties.SetName(this, Title ?? "");
     }
 

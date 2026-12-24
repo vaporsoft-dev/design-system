@@ -70,7 +70,7 @@ jobs:
       - uses: actions/cache@v5
         with:
           path: ~/.nuget/packages
-          key: nuget-${{ runner.os }}-${{ hashFiles('platforms/xaml/**/*.csproj', 'platforms/xaml/Directory.Build.props', 'scripts/xaml/winuicheck/*.csproj') }}
+          key: nuget-${{ runner.os }}-${{ hashFiles('platforms/xaml/**/*.csproj', 'platforms/xaml/Directory.Build.props') }}
           restore-keys: nuget-${{ runner.os }}-
       # The same check for the Avalonia snippets, rendered headless with the
       # package's own fonts, then how its controls behave.
@@ -82,10 +82,6 @@ jobs:
         env:
           AVALONIA_TELEMETRY_OPTOUT: 1
         run: npm run check:xaml
-      # WinUI 3 XAML needs Windows to compile or render (npm run check reads it);
-      # its C# (VsTitleBar, VsChromeButton, VsChrome) compiles here against the Windows App SDK.
-      - name: Compile the WinUI chrome
-        run: dotnet build scripts/xaml/winuicheck -nologo -v q
       # Same rule as the web package: a push packs into a temp folder that is
       # thrown away, a release run packs into dist/ and keeps it.
       - name: Pack the XAML packages
@@ -104,13 +100,14 @@ jobs:
           AVALONIA_TELEMETRY_OPTOUT: 1
           OUT: ${{ inputs.release && format('{0}/dist', github.workspace) || format('{0}/nupkg', runner.temp) }}
         run: |
+          rm -rf ~/.nuget/packages/vaporsoft.designsystem.* # a cached build of this version would win
           cp -r agent/recipes/avalonia "$RUNNER_TEMP/recipe"
           dotnet build "$RUNNER_TEMP/recipe" -c Release -nologo -warnaserror "-p:RestoreAdditionalProjectSources=$OUT"
       - uses: actions/upload-pages-artifact@v5
         if: ${{ github.event_name != 'pull_request' }}
         with:
           path: storybook-static
-      # Every package from this release run, one version, in one download.
+      # Every package but WinUI, which the wpf job makes.
       - uses: actions/upload-artifact@v7
         if: ${{ inputs.release }}
         with:
@@ -118,8 +115,9 @@ jobs:
           path: dist/
           if-no-files-found: error
 
-  # WPF only runs on Windows: opens every snippet with the package's own
-  # dictionaries, so one that does not load can't be released.
+  # WPF and WinUI 3 only run on Windows: opens every snippet, control and
+  # recipe, so one that does not load can't be released. The WinUI package
+  # is made here, because its XAML only compiles on Windows.
   wpf:
     runs-on: windows-latest
     steps:
@@ -127,7 +125,39 @@ jobs:
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 10.0.x
-      - run: dotnet run --project scripts/xaml/wpfcheck -- .
+      - uses: actions/cache@v5
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('platforms/xaml/**/*.csproj', 'scripts/xaml/winuicheck/*.csproj') }}
+          restore-keys: nuget-${{ runner.os }}-
+      - name: Run the WPF controls and snippets
+        run: dotnet run --project scripts/xaml/wpfcheck -- .
+      - name: Build the WPF recipes with the packed package
+        shell: bash
+        run: |
+          out=$(cygpath -m "$RUNNER_TEMP")
+          rm -rf ~/.nuget/packages/vaporsoft.designsystem.* # a cached build of this version would win
+          dotnet pack platforms/xaml/wpf -c Release -o "$out/nupkg" -nologo
+          cp -r agent/recipes/wpf "$out/recipe"
+          dotnet build "$out/recipe" -c Release -nologo -warnaserror "-p:RestoreAdditionalProjectSources=$out/nupkg"
+      - name: Pack the WinUI package
+        run: dotnet pack platforms/xaml/winui -c Release -o dist -p:ContinuousIntegrationBuild=true -nologo
+      # From the package, not the source: one that lacks its resources builds
+      # into an app that does not start.
+      - name: Run the WinUI controls and the sample app from the package
+        run: node scripts/xaml/winuicheck/run.mjs --package dist
+      - name: Build the WinUI recipes with the packed package
+        shell: bash
+        run: |
+          out=$(cygpath -m "$RUNNER_TEMP")
+          cp -r agent/recipes/winui "$out/recipe-winui"
+          dotnet build "$out/recipe-winui" -c Release -nologo -warnaserror "-p:RestoreAdditionalProjectSources=$(cygpath -m "$PWD")/dist"
+      - uses: actions/upload-artifact@v7
+        if: ${{ inputs.release }}
+        with:
+          name: vaporsoft-design-system-winui
+          path: dist/*.nupkg
+          if-no-files-found: error
 
   pages:
     needs: [build, wpf]
@@ -228,7 +258,8 @@ jobs:
       - uses: actions/download-artifact@v7
         if: ${{ vars.NUGET_USER != '' }}
         with:
-          name: vaporsoft-design-system-${{ needs.build.outputs.version }}
+          pattern: vaporsoft-design-system-*
+          merge-multiple: true
           path: dist
       # Asked for right before the push: the key it returns lasts one hour.
       - id: login
@@ -254,7 +285,8 @@ jobs:
     steps:
       - uses: actions/download-artifact@v7
         with:
-          name: vaporsoft-design-system-${{ needs.build.outputs.version }}
+          pattern: vaporsoft-design-system-*
+          merge-multiple: true
           path: dist
       - name: Release v${{ needs.build.outputs.version }}
         run: |

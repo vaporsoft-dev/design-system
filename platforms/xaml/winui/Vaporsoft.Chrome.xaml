@@ -685,7 +685,8 @@
       <ContentPresenter x:Name="PART_Menu" Grid.Column="1" Content="{TemplateBinding Menu}" Foreground="{StaticResource Vs.Chrome.Studio.KeyInk}" VerticalAlignment="Center"/>
       <ContentPresenter x:Name="PART_Tabs" Grid.Column="2" Content="{TemplateBinding Tabs}" VerticalAlignment="Stretch" Margin="8,0,0,0"/>
       <ContentPresenter x:Name="PART_Center" Grid.Column="3" Content="{TemplateBinding Center}" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="8,0,8,0"/>
-      <ContentPresenter x:Name="PART_Tools" Grid.Column="4" Content="{TemplateBinding Tools}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+      <!-- The bar is ink in both themes, so the tools take the dark colours. -->
+      <ContentPresenter x:Name="PART_Tools" Grid.Column="4" Content="{TemplateBinding Tools}" RequestedTheme="Dark" VerticalAlignment="Center" Margin="0,0,8,0"/>
       <StackPanel x:Name="PART_Keys" Grid.Column="5" Orientation="Horizontal" Spacing="1" Margin="0,7,8,7">
         <vs:VsChromeButton x:Name="PART_Pin" Key="Pin" Style="{StaticResource Vs.Chrome.Studio.Key}" Glyph="{StaticResource Vs.Chrome.Glyph.Pin}"/>
         <vs:VsChromeButton x:Name="PART_FullScreen" Key="FullScreen" Style="{StaticResource Vs.Chrome.Studio.Key}" Glyph="{StaticResource Vs.Chrome.Glyph.FullScreen}" AltGlyph="{StaticResource Vs.Chrome.Glyph.ExitFullScreen}"/>

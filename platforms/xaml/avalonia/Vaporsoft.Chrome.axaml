@@ -64,7 +64,7 @@
                   <ContentPresenter Name="PART_Menu" Grid.Column="2" Content="{TemplateBinding Menu}" VerticalAlignment="Stretch" VerticalContentAlignment="Center"/>
                   <ContentPresenter Name="PART_Tabs" Grid.Column="3" Content="{TemplateBinding Tabs}" VerticalAlignment="Stretch" VerticalContentAlignment="Stretch"/>
                   <ContentPresenter Name="PART_Center" Grid.Column="4" Content="{TemplateBinding Center}" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="8,0,8,0"/>
-                  <ContentPresenter Name="PART_Tools" Grid.Column="5" Content="{TemplateBinding Tools}" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                  <ThemeVariantScope Name="PART_ToolsTheme" Grid.Column="5"><ContentPresenter Name="PART_Tools" Content="{TemplateBinding Tools}" VerticalAlignment="Center" Margin="0,0,4,0"/></ThemeVariantScope>
                   <Border Name="PART_CaptionBox" Grid.Column="6" VerticalAlignment="Stretch" BorderBrush="{DynamicResource Vs.Brush.LineStrong}">
                     <StackPanel Name="PART_Captions" Orientation="Horizontal">
                       <!-- macOS leads with close; the other styles end with it. -->
@@ -280,6 +280,8 @@
   <Style Selector="vs|VsWindowFrame.studio /template/ Border#PART_TitleBar">
     <Setter Property="Height" Value="42"/><Setter Property="Background" Value="{DynamicResource Vs.Brush.BrandInk}"/><Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.CarmineFill}"/>
   </Style>
+  <!-- The bar is ink in both themes, so the tools take the dark colours. -->
+  <Style Selector="vs|VsWindowFrame.studio /template/ ThemeVariantScope#PART_ToolsTheme"><Setter Property="RequestedThemeVariant" Value="Dark"/></Style>
   <Style Selector="vs|VsWindowFrame.studio /template/ Border#PART_Rule"><Setter Property="IsVisible" Value="False"/></Style>
   <Style Selector="vs|VsWindowFrame.studio /template/ StackPanel#PART_Brand"><Setter Property="Spacing" Value="14"/><Setter Property="Margin" Value="14,0,14,0"/></Style>
   <Style Selector="vs|VsWindowFrame.studio /template/ Border#PART_Seal"><Setter Property="Background" Value="{DynamicResource Vs.Brush.CarmineFill}"/></Style>

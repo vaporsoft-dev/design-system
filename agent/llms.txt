@@ -1,8 +1,8 @@
 # Vaporsoft design system 0.4.0-alpha
 
-> Clean-room look for apps and sites: white or ink grounds, 1 px lines, square corners, mono labels and one carmine accent. Light and dark. Packages for Avalonia, WPF and the web, and resources for WinUI 3.
+> Clean-room look for apps and sites: white or ink grounds, 1 px lines, square corners, mono labels and one carmine accent. Light and dark. Packages for Avalonia, WPF, WinUI 3 and the web.
 
-This file is enough to choose a component. For its properties, allowed values and an example, look it up in `agent/index.json`: one component per line, so `grep '"name":"Table"' agent/index.json` gives all there is to know. Whole screens to start from are in `agent/recipes/avalonia` and `agent/recipes/web`: settings, a list with details, a dashboard, sign-in, and the empty, loading and error states. Start from the closest one; it already looks right.
+This file is enough to choose a component. For its properties, allowed values and an example, look it up in `agent/index.json`: one component per line, so `grep '"name":"Table"' agent/index.json` gives all there is to know. Whole screens to start from are in `agent/recipes`, in a folder for each platform: settings, a list with details, a dashboard, sign-in, and the empty, loading and error states. Start from the closest one; it already looks right.
 
 Where the files are:
 
@@ -19,7 +19,8 @@ Where the files are:
 5. An icon that is a button needs a tooltip or an accessible name.
 6. Every list needs an empty state, every error says what to do next.
 7. No rounded pills, shadows on panels, gradients, or orange, yellow, green and blue as decoration.
-8. Space in steps of 4: 8 inside a group, 16 between rows of controls, 24 to 32 between sections.
+8. A button beside a text field has its height and stands level with it. Put both in one row, and when the field has a label above it, align the button to the bottom.
+9. Space in steps of 4: 8 inside a group, 16 between rows of controls, 24 to 32 between sections.
 
 ## Avalonia
 
@@ -174,7 +175,7 @@ Which control:
 
 ## WPF
 
-.NET 10 on Windows. Styles, icons and window frames; the page controls of Avalonia (AppPage, Table, SettingsRow, …) are not there yet, so build those from Grid and StackPanel.
+.NET 10 on Windows. The controls are those of the Avalonia list above, with the same names and properties.
 
 ```sh
 dotnet add package Vaporsoft.DesignSystem.Wpf --version 0.4.0-alpha
@@ -189,17 +190,30 @@ dotnet add package Vaporsoft.DesignSystem.Wpf --version 0.4.0-alpha
 </Application>
 ```
 
-- Give every window a frame, which also sets its colours and font: `Style="{DynamicResource Vs.Window}"` (or `Vs.Window.Mac`, `.Gnome`, `.Studio`, `.Tool`).
+- The main window is a `vs:AppWindow` and every screen a `vs:AppPage`, as in Avalonia. In the XAML, `xmlns` is WPF's own and `xmlns:vs="urn:vaporsoft"`; the classes derive from `AppWindow` and `AppPage`. `agent/recipes/wpf/MainWindow.xaml` is one to copy.
+- A window that is no `AppWindow` gets its frame, colours and font from `Style="{DynamicResource Vs.Window}"` (or `Vs.Window.Mac`, `.Gnome`, `.Studio`, `.Tool`).
 - Change the theme with `((VaporsoftTheme)Application.Current.Resources).Choice = ThemeChoice.Dark;`.
 - Plain controls have the look. Variants are styles: `Style="{StaticResource Vs.Button.Primary}"`, also `Ghost`, `Outline`, `Ink`, `Danger`, `DangerQuiet`, each with `.Small`, `.Large` and `.Icon`; `Vs.Switch` for a CheckBox and `Vs.TextArea` for a TextBox.
 - Text: `Style="{StaticResource Vs.Text.H2}"`, also `H1`, `H3`, `Lead`, `Body`, `Small`, `Row`, `Note`, `Key`, `Value`, `Mono`.
-- Icons: `<vs:Icon Kind="search"/>`. In a text field: `vs:Vs.Leading` and `vs:Vs.Placeholder`.
+- Icons: `<vs:Icon Kind="search"/>`. Before the text of a button or in a text field: `vs:Icon.Lead="search"`. The placeholder of a field: `vs:Vs.Placeholder`.
 - Files: `<vs:FileDrop Added="OnAdded"/>` takes dropped files, and `await FilePicker.ShowAsync(this, new() { Accept = "Images: .png .jpg" })` asks for them. Both as in Avalonia.
 - Other components: `agent/snippets/<Name>.xaml` in the package, ready to paste.
 
 ## WinUI 3
 
-Windows App SDK 1.4 or later. There is no package: copy `platforms/xaml/winui` from the repository and merge `Vaporsoft.Theme.xaml`, `Vaporsoft.Tokens.xaml` and `Vaporsoft.Glyphs.xaml`. It has colours, text styles, icons and the title bar `VsTitleBar`. There are no control styles.
+Windows App SDK 1.4 or later, .NET 10. The controls are those of the Avalonia list above, with the same names and properties.
+
+```sh
+dotnet add package Vaporsoft.DesignSystem.WinUI
+```
+
+- `App.xaml` needs `<vs:VaporsoftTheme/>` in `Application.Resources` and nothing else, no `XamlControlsResources`. In WinUI, `xmlns:vs="using:Vaporsoft"`.
+- Start from `agent/recipes/winui`: its project file runs as a plain exe.
+- A `Window` has no width in XAML: call `Resize(1100, 720)` after `InitializeComponent()`. Set `DataContext = this` before it.
+- Variants are styles: `Style="{StaticResource Vs.Button.Primary}"`, the same names as in WPF. A switch is a `ToggleSwitch`, several lines are `Vs.TextArea`.
+- Text: `Style="{StaticResource Vs.Text.Note}"`. Colours: `{ThemeResource Vs.Brush.Ink}`.
+- Icons: `<vs:Icon Kind="search"/>`, and `vs:Icon.Lead="search"` on a button or a text field.
+- Files: `<vs:FileDrop Added="OnAdded"/>` takes dropped files, and `await FilePicker.ShowAsync(this, new() { Accept = "Images: .png .jpg" })`, from a window or a page, asks for them. Both as in Avalonia.
 
 ## Web
 
@@ -410,7 +424,7 @@ Which component:
 - Time and weather: alarm bolt calendar-check calendar-plus calendar-x cloud droplet fog history hourglass moon-stars rain snow storm sunrise sunset timer umbrella wind
 - Vaporsoft: crop-marks fabric kanji-box loom plate registration specimen square-mark stamp weave
 
-File types are `file/pdf`, folders `folder/music`, places `place/trash`: folder/archive folder/cloud folder/code folder/data folder/documents folder/downloads folder/exports folder/folder-empty folder/folder-open folder/folder folder/locked folder/music folder/pictures folder/projects folder/repository folder/shared folder/videos folder/wallpapers place/applications place/cloud place/computer place/desktop place/documents place/downloads place/hard-drive place/home place/network place/sd-card place/ssd place/trash-full place/trash place/usb-drive.
+File types are `file/pdf`, folders `folder/music`, places `place/trash`: folder/archive folder/cloud folder/code folder/data folder/documents folder/downloads folder/exports folder/folder folder/folder-empty folder/folder-open folder/locked folder/music folder/pictures folder/projects folder/repository folder/shared folder/videos folder/wallpapers place/applications place/cloud place/computer place/desktop place/documents place/downloads place/hard-drive place/home place/network place/sd-card place/ssd place/trash place/trash-full place/usb-drive.
 
 ## Check your work
 

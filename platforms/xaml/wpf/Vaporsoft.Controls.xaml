@@ -33,8 +33,17 @@
       <Setter.Value>
         <ControlTemplate TargetType="ButtonBase">
           <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding vs:Vs.CornerRadius}" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
-            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True"/>
+            <DockPanel HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+              <vs:Icon x:Name="Lead" DockPanel.Dock="Left" Kind="{TemplateBinding vs:Icon.Lead}" Foreground="{TemplateBinding Foreground}" Margin="0,0,8,0"/>
+              <ContentPresenter VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True">
+                <ContentPresenter.Resources><DataTemplate xmlns:sys="clr-namespace:System;assembly=System.Runtime" DataType="{x:Type sys:String}"><AccessText Text="{Binding Converter={x:Static vs:KitConverter.Capitals}}"/></DataTemplate></ContentPresenter.Resources>
+              </ContentPresenter>
+            </DockPanel>
           </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="vs:Icon.Lead" Value="{x:Null}"><Setter TargetName="Lead" Property="Visibility" Value="Collapsed"/></Trigger>
+            <Trigger Property="HasContent" Value="False"><Setter TargetName="Lead" Property="Margin" Value="0"/></Trigger>
+          </ControlTemplate.Triggers>
         </ControlTemplate>
       </Setter.Value>
     </Setter>
@@ -853,7 +862,7 @@
             <Grid>
               <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
               <ContentPresenter Content="{TemplateBinding vs:Vs.Leading}" VerticalAlignment="Center"/>
-              <ScrollViewer x:Name="PART_ContentHost" Grid.Column="1" Margin="{TemplateBinding Padding}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="False" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+              <ScrollViewer x:Name="PART_ContentHost" Grid.Column="1" Margin="-2,0" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="False" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
               <TextBlock x:Name="Placeholder" Grid.Column="1" Margin="{TemplateBinding Padding}" Text="{TemplateBinding vs:Vs.Placeholder}" Foreground="{DynamicResource Vs.Brush.Mute}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" IsHitTestVisible="False" Visibility="Collapsed"/>
               <ContentPresenter Grid.Column="2" Content="{TemplateBinding vs:Vs.Trailing}" VerticalAlignment="Center"/>
             </Grid>
@@ -890,7 +899,7 @@
             <Grid>
               <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
               <ContentPresenter Content="{TemplateBinding vs:Vs.Leading}" VerticalAlignment="Center"/>
-              <ScrollViewer x:Name="PART_ContentHost" Grid.Column="1" Margin="{TemplateBinding Padding}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="False" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+              <ScrollViewer x:Name="PART_ContentHost" Grid.Column="1" Margin="-2,0" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="False" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
               <TextBlock x:Name="Placeholder" Grid.Column="1" Margin="{TemplateBinding Padding}" Text="{TemplateBinding vs:Vs.Placeholder}" Foreground="{DynamicResource Vs.Brush.Mute}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" IsHitTestVisible="False" Visibility="Collapsed"/>
               <ContentPresenter Grid.Column="2" Content="{TemplateBinding vs:Vs.Trailing}" VerticalAlignment="Center"/>
             </Grid>
@@ -1005,10 +1014,12 @@
         <ControlTemplate TargetType="Slider">
           <Grid Background="Transparent">
             <Border Height="2" Background="{DynamicResource Vs.Brush.LineStrong}" VerticalAlignment="Center"/>
+            <Border Height="8" Background="{TemplateBinding vs:SliderTrack.Brush}" VerticalAlignment="Center"/>
             <Track x:Name="PART_Track" Margin="-8,0">
               <Track.DecreaseRepeatButton>
                 <RepeatButton Command="Slider.DecreaseLarge" Focusable="False"><RepeatButton.Template><ControlTemplate TargetType="RepeatButton">
-                  <Border Background="Transparent"><Border Height="2" Margin="8,0,0,0" Background="{DynamicResource Vs.Brush.CarmineFill}" VerticalAlignment="Center"/></Border>
+                  <Border Background="Transparent"><Border x:Name="Fill" Height="2" Margin="8,0,0,0" Background="{DynamicResource Vs.Brush.CarmineFill}" VerticalAlignment="Center" Visibility="Collapsed"/></Border>
+                  <ControlTemplate.Triggers><DataTrigger Binding="{Binding (vs:SliderTrack.Brush), RelativeSource={RelativeSource AncestorType=Slider}}" Value="{x:Null}"><Setter TargetName="Fill" Property="Visibility" Value="Visible"/></DataTrigger></ControlTemplate.Triggers>
                 </ControlTemplate></RepeatButton.Template></RepeatButton>
               </Track.DecreaseRepeatButton>
               <Track.IncreaseRepeatButton>
@@ -2369,6 +2380,8 @@
   <!-- Controls without a style of their own, and readable names for the styles. -->
   <Style x:Key="Vs.Button" TargetType="ButtonBase" BasedOn="{StaticResource Vs.btn}"/>
   <Style TargetType="Button" BasedOn="{StaticResource Vs.btn}"/>
+  <Style TargetType="ToggleButton" BasedOn="{StaticResource Vs.btn}"/>
+  <Style TargetType="RepeatButton" BasedOn="{StaticResource Vs.btn}"/>
   <Style x:Key="Vs.Button.Icon" TargetType="ButtonBase" BasedOn="{StaticResource Vs.btn.ic}"/>
   <Style x:Key="Vs.Button.Small" TargetType="ButtonBase" BasedOn="{StaticResource Vs.btn.sm}"/>
   <Style x:Key="Vs.Button.Small.Icon" TargetType="ButtonBase" BasedOn="{StaticResource Vs.btn.sm.ic}"/>

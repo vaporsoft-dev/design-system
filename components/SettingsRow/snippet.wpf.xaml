@@ -9,8 +9,8 @@
         <RowDefinition Height="Auto"/>
         <RowDefinition Height="Auto"/>
       </Grid.RowDefinitions>
-      <TextBlock Text="Notifications" FontSize="13" FontWeight="Medium" LineHeight="20.02" TextWrapping="Wrap" Grid.Row="0" Margin="0,0,0,2" LineStackingStrategy="BlockLineHeight"/>
-      <TextBlock Text="Shows a message when work is done." FontSize="12" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="18" TextWrapping="Wrap" Grid.Row="1" LineStackingStrategy="BlockLineHeight"/>
+      <TextBlock Text="Notifications" FontSize="13" FontWeight="Medium" LineHeight="20.02" TextWrapping="Wrap" Grid.Row="0" Margin="0,0,0,2" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
+      <TextBlock Text="Shows a message when work is done." FontSize="12" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="18" TextWrapping="Wrap" Grid.Row="1" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
     </Grid>
     <CheckBox Style="{StaticResource Vs.swi}" IsChecked="True" AutomationProperties.Name="Notifications" VerticalAlignment="Center" Grid.Column="1"/>
   </Grid>

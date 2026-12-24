@@ -108,6 +108,26 @@ public partial class CompareView
     }
 }
 
+/// <summary>A line of a <see cref="CompareView"/>. Used by its template.</summary>
+public sealed partial class ComparedRow : Control
+{
+    /// <summary>Defines the <see cref="Row"/> property.</summary>
+    public static readonly DependencyProperty RowProperty = DependencyProperty.Register(nameof(Row), typeof(object), typeof(ComparedRow), new PropertyMetadata(null, (d, e) => AutomationProperties.SetName(d, (e.NewValue as Compared)?.Spoken ?? "")));
+    /// <summary>What it shows.</summary>
+    public Compared? Row { get => (Compared?)GetValue(RowProperty); set => SetValue(RowProperty, value); }
+
+#if WINUI
+    /// <summary>Makes a line.</summary>
+    public ComparedRow() => (DefaultStyleKey, IsTabStop) = (typeof(ComparedRow), false);
+#else
+    static ComparedRow()
+    {
+        DefaultStyleKeyProperty.OverrideMetadata(typeof(ComparedRow), new FrameworkPropertyMetadata(typeof(ComparedRow)));
+        FocusableProperty.OverrideMetadata(typeof(ComparedRow), new FrameworkPropertyMetadata(false));
+    }
+#endif
+}
+
 /// <summary>Names and values written in XAML, for a <see cref="CompareView"/>.</summary>
 public sealed partial class DetailSet : List<Detail>;
 
@@ -266,6 +286,9 @@ public partial class LockedContent
     override void OnApplyTemplate()
     {
         base.OnApplyTemplate();
+#if WINUI
+        Tree.Clip(GetTemplateChild("Room") as FrameworkElement);
+#endif
         if (GetTemplateChild("PART_Action") is ButtonBase action) action.Click += (_, e) => ActionClick?.Invoke(this, e);
     }
 }

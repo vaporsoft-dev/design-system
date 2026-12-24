@@ -38,14 +38,14 @@
                     <ColumnDefinition Width="20"/>
                   </Grid.ColumnDefinitions>
                   <Border Padding="0,0,8,0" Grid.Column="0">
-                    <TextBlock Text="1" LineHeight="22.1" TextAlignment="Right" LineStackingStrategy="BlockLineHeight"/>
+                    <TextBlock Text="1" LineHeight="22.1" TextAlignment="Right" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
                   </Border>
                   <Border Padding="0,0,8,0" Grid.Column="1">
-                    <TextBlock Text="1" LineHeight="22.1" TextAlignment="Right" LineStackingStrategy="BlockLineHeight"/>
+                    <TextBlock Text="1" LineHeight="22.1" TextAlignment="Right" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
                   </Border>
                   <Border Grid.Column="2"/>
                 </Grid>
-                <TextBlock Text="function name() {" LineHeight="22.1" LineStackingStrategy="BlockLineHeight"/>
+                <TextBlock Text="function name() {" LineHeight="22.1" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
               </StackPanel>
             </Border>
             <Border Background="{DynamicResource Vs.Brush.DiffDel}" BorderBrush="{DynamicResource Vs.Brush.Danger}" BorderThickness="2,0,0,0" Padding="0,0,16,0">
@@ -57,12 +57,12 @@
                     <ColumnDefinition Width="20"/>
                   </Grid.ColumnDefinitions>
                   <Border Padding="0,0,8,0" Grid.Column="0">
-                    <TextBlock Text="2" LineHeight="22.1" TextAlignment="Right" LineStackingStrategy="BlockLineHeight"/>
+                    <TextBlock Text="2" LineHeight="22.1" TextAlignment="Right" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
                   </Border>
                   <Border Padding="0,0,8,0" Grid.Column="1"/>
-                  <TextBlock Text="−" FontWeight="Medium" LineHeight="22.1" TextAlignment="Center" Grid.Column="2" LineStackingStrategy="BlockLineHeight"/>
+                  <TextBlock Text="−" FontWeight="Medium" LineHeight="22.1" TextAlignment="Center" Grid.Column="2" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
                 </Grid>
-                <TextBlock Text="  return 1;" LineHeight="22.1" LineStackingStrategy="BlockLineHeight"/>
+                <TextBlock Text="  return 1;" LineHeight="22.1" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
               </StackPanel>
             </Border>
             <Border Background="{DynamicResource Vs.Brush.DiffAdd}" BorderBrush="{DynamicResource Vs.Brush.Ok}" BorderThickness="2,0,0,0" Padding="0,0,16,0">
@@ -75,11 +75,11 @@
                   </Grid.ColumnDefinitions>
                   <Border Padding="0,0,8,0" Grid.Column="0"/>
                   <Border Padding="0,0,8,0" Grid.Column="1">
-                    <TextBlock Text="2" LineHeight="22.1" TextAlignment="Right" LineStackingStrategy="BlockLineHeight"/>
+                    <TextBlock Text="2" LineHeight="22.1" TextAlignment="Right" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
                   </Border>
-                  <TextBlock Text="+" FontWeight="Medium" LineHeight="22.1" TextAlignment="Center" Grid.Column="2" LineStackingStrategy="BlockLineHeight"/>
+                  <TextBlock Text="+" FontWeight="Medium" LineHeight="22.1" TextAlignment="Center" Grid.Column="2" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
                 </Grid>
-                <TextBlock Text="  return 2;" LineHeight="22.1" LineStackingStrategy="BlockLineHeight"/>
+                <TextBlock Text="  return 2;" LineHeight="22.1" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
               </StackPanel>
             </Border>
             <Border Padding="0,0,16,0">
@@ -91,14 +91,14 @@
                     <ColumnDefinition Width="20"/>
                   </Grid.ColumnDefinitions>
                   <Border Padding="0,0,8,0" Grid.Column="0">
-                    <TextBlock Text="3" LineHeight="22.1" TextAlignment="Right" LineStackingStrategy="BlockLineHeight"/>
+                    <TextBlock Text="3" LineHeight="22.1" TextAlignment="Right" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
                   </Border>
                   <Border Padding="0,0,8,0" Grid.Column="1">
-                    <TextBlock Text="3" LineHeight="22.1" TextAlignment="Right" LineStackingStrategy="BlockLineHeight"/>
+                    <TextBlock Text="3" LineHeight="22.1" TextAlignment="Right" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
                   </Border>
                   <Border Grid.Column="2"/>
                 </Grid>
-                <TextBlock Text="}" LineHeight="22.1" LineStackingStrategy="BlockLineHeight"/>
+                <TextBlock Text="}" LineHeight="22.1" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
               </StackPanel>
             </Border>
           </StackPanel>

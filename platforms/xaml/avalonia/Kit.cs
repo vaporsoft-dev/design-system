@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using Avalonia;
@@ -40,6 +41,10 @@ public static class Kit
 
     /// <summary>A shortcut as it is written on this computer: Ctrl+N, or ⌘N on a Mac.</summary>
     public static readonly IValueConverter Keys = new FuncValueConverter<KeyGesture?, string?>(k => k?.ToString("p", null));
+
+    // A value as text, in the language of the computer.
+    internal static string? Write(object? value, string? format) =>
+        value == null ? null : format == null ? Convert.ToString(value, CultureInfo.CurrentCulture) : string.Format(CultureInfo.CurrentCulture, format, value);
 
     // Gives the container of an item the part of the item that a binding names.
     internal static void Set(Control container, AvaloniaProperty property, BindingBase? binding)
@@ -276,10 +281,35 @@ public partial class Detail : IGrouped
     static Detail()
     {
         FocusableProperty.OverrideDefaultValue<Detail>(false);
+        ValueProperty.Changed.AddClassHandler<Detail>((d, _) => d.Write());
+        FormatProperty.Changed.AddClassHandler<Detail>((d, _) => d.Write());
         GroupProperty.Changed.AddClassHandler<Detail>((d, _) => (d.Parent as Rows ?? d.GetLogicalParent() as Layoutable)?.InvalidateMeasure());
     }
 
+    /// <summary>Defines the <see cref="ValueText"/> property.</summary>
+    public static readonly DirectProperty<Detail, string?> ValueTextProperty = AvaloniaProperty.RegisterDirect<Detail, string?>(nameof(ValueText), d => d.ValueText);
+    /// <summary>The value as it is written.</summary>
+    public string? ValueText { get; private set => SetAndRaise(ValueTextProperty, ref field, value); }
+
+    void Write() => ValueText = Kit.Write(Value, Format);
+
     bool IGrouped.StartsGroup { set => PseudoClasses.Set(":heading", value); }
+}
+
+public partial class Stat
+{
+    static Stat()
+    {
+        ValueProperty.Changed.AddClassHandler<Stat>((s, _) => s.Write());
+        FormatProperty.Changed.AddClassHandler<Stat>((s, _) => s.Write());
+    }
+
+    /// <summary>Defines the <see cref="ValueText"/> property.</summary>
+    public static readonly DirectProperty<Stat, string?> ValueTextProperty = AvaloniaProperty.RegisterDirect<Stat, string?>(nameof(ValueText), s => s.ValueText);
+    /// <summary>The number as it is written.</summary>
+    public string? ValueText { get; private set => SetAndRaise(ValueTextProperty, ref field, value); }
+
+    void Write() => ValueText = Kit.Write(Value, Format);
 }
 
 [PseudoClasses(":inner")]

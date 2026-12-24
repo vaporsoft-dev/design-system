@@ -3,6 +3,7 @@
     <TextBlock LineHeight="25.6" TextWrapping="Wrap"><Run Text="TODAY" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LetterSpacing="1.2"/></TextBlock>
   </Border>
   <vs:Layer Grid.Row="1">
+    <Border Background="{DynamicResource Vs.Brush.LineStrong}" Width="1" vs:Layer.Left="13.5" vs:Layer.Top="14" vs:Layer.Bottom="14"/>
     <StackPanel>
       <Border Padding="0,8">
         <Grid ColumnSpacing="12" ColumnDefinitions="28,*,Auto">
@@ -47,6 +48,5 @@
         </Grid>
       </Border>
     </StackPanel>
-    <Border Background="{DynamicResource Vs.Brush.LineStrong}" Width="1" vs:Layer.Left="13.5" vs:Layer.Top="14" vs:Layer.Bottom="14"/>
   </vs:Layer>
 </Grid>

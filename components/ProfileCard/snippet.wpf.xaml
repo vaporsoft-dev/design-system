@@ -7,25 +7,25 @@
     </Grid.RowDefinitions>
     <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,12">
       <Border Background="{DynamicResource Vs.Brush.CarmineFill}" BorderBrush="{DynamicResource Vs.Brush.CarmineFill}" BorderThickness="1" CornerRadius="2" Width="48" Height="48" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,12,0">
-        <TextBlock Text="AB" FontFamily="{DynamicResource Vs.Font.Heading}" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.OnCarmine}" LineHeight="25.6" TextWrapping="Wrap" VerticalAlignment="Center" TextAlignment="Center" HorizontalAlignment="Center" LineStackingStrategy="BlockLineHeight"/>
+        <TextBlock Text="AB" FontFamily="{DynamicResource Vs.Font.Heading}" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.OnCarmine}" LineHeight="25.6" TextWrapping="Wrap" VerticalAlignment="Center" TextAlignment="Center" HorizontalAlignment="Center" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
       </Border>
       <StackPanel HorizontalAlignment="Left" VerticalAlignment="Center">
-        <TextBlock Text="Name" FontFamily="{DynamicResource Vs.Font.Heading}" FontWeight="Medium" LineHeight="25.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
-        <TextBlock LineHeight="25.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"><Run Text="@handle" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" Foreground="{DynamicResource Vs.Brush.Mute}"/></TextBlock>
+        <TextBlock Text="Name" FontFamily="{DynamicResource Vs.Font.Heading}" FontWeight="Medium" LineHeight="25.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
+        <TextBlock LineHeight="25.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-2"><Run Text="@handle" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" Foreground="{DynamicResource Vs.Brush.Mute}"/></TextBlock>
       </StackPanel>
     </StackPanel>
     <StackPanel Orientation="Horizontal" TextElement.FontFamily="{DynamicResource Vs.Font.Mono}" TextElement.FontSize="11" TextElement.Foreground="{DynamicResource Vs.Brush.Mute}" Grid.Row="1" Margin="0,0,0,12">
       <StackPanel HorizontalAlignment="Left" Margin="0,0,16,0">
-        <TextBlock Text="128" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="16" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Ink}" LineHeight="25.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
-        <TextBlock Text="Supporters" LineHeight="17.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+        <TextBlock Text="128" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="16" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Ink}" LineHeight="25.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
+        <TextBlock Text="Supporters" LineHeight="17.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
       </StackPanel>
       <StackPanel HorizontalAlignment="Left" Margin="0,0,16,0">
-        <TextBlock Text="42" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="16" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Ink}" LineHeight="25.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
-        <TextBlock Text="Posts" LineHeight="17.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+        <TextBlock Text="42" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="16" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Ink}" LineHeight="25.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
+        <TextBlock Text="Posts" LineHeight="17.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
       </StackPanel>
       <StackPanel HorizontalAlignment="Left">
-        <TextBlock Text="6" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="16" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Ink}" LineHeight="25.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
-        <TextBlock Text="Tiers" LineHeight="17.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+        <TextBlock Text="6" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="16" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Ink}" LineHeight="25.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
+        <TextBlock Text="Tiers" LineHeight="17.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
       </StackPanel>
     </StackPanel>
     <WrapPanel Orientation="Horizontal" Grid.Row="2">

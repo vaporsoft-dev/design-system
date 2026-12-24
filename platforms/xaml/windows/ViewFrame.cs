@@ -162,6 +162,9 @@ public partial class ViewFrame
         On("PART_Top", Top);
         On("PART_Reset", Reset);
         _view = GetTemplateChild("PART_View") as FrameworkElement;
+#if WINUI
+        Tree.Clip(_view);
+#endif
         if (_view != null) _pointers = new(_view) { Pressed = Press, Dragged = Drag, Wheel = Wheel, Twice = Reset };
     }
 

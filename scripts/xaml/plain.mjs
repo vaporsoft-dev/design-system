@@ -70,7 +70,7 @@ export function wpfPlain(keys) {
     const [name, type] = WPF_NAMES[key] || (/^Vs\.btn(\.|$)/.test(key) ? [['Button', ...variants.map((v) => pascal(VARIANTS[v] || v))].join('.'), 'ButtonBase'] : []);
     if (!name) continue;
     out.push(`  <Style x:Key="Vs.${name}" TargetType="${type}" BasedOn="{StaticResource ${key}}"/>`);
-    if (type === 'ButtonBase' ? name === 'Button' : name === type) plain(type === 'ButtonBase' ? 'Button' : type, key);
+    if (type === 'ButtonBase' ? name === 'Button' : name === type) (type === 'ButtonBase' ? ['Button', 'ToggleButton', 'RepeatButton'] : [type]).forEach((t) => plain(t, key));
   }
   return `  <!-- Controls without a style of their own, and readable names for the styles. -->\n${out.join('\n')}\n`;
 }

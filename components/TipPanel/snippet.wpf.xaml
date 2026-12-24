@@ -48,6 +48,6 @@
       <TextBox Style="{StaticResource Vs.iw}" Grid.Row="1"/>
     </Grid>
     <Button Style="{StaticResource Vs.btn.p}" HorizontalAlignment="Stretch" Grid.Row="4" Margin="0,0,0,12" Content="TIP $4"/>
-    <TextBlock Text="Paid with Stripe" FontSize="12" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="19.2" TextWrapping="Wrap" Grid.Row="5" LineStackingStrategy="BlockLineHeight"/>
+    <TextBlock Text="Paid with Stripe" FontSize="12" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="19.2" TextWrapping="Wrap" Grid.Row="5" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
   </Grid>
 </Border>

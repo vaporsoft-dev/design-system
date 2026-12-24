@@ -5,6 +5,8 @@
 // document; no dependencies. Used by scripts/clipcheck.html, which
 // `npm run check:clip` and the /clipcheck.html page run.
 //
+// It also finds a button that does not stand level with the field beside it.
+//
 // What counts:
 // - Text is measured by its ink: the glyphs' real outline from canvas text
 //   metrics, so a font's tall line box or trailing letter spacing is not a
@@ -311,6 +313,29 @@ export async function findClipping(doc, opts = {}) {
       el.blur();
     }
     if (active && active.focus) active.focus({ preventScroll: true });
+  }
+
+  // Fields and the buttons beside them stand on one line.
+  const box = (el) => { const r = el.getBoundingClientRect(); return { el, l: r.left, r: r.right, t: r.top, b: r.bottom, h: r.height, mid: (r.top + r.bottom) / 2 }; };
+  const visible = (sel) => [...doc.querySelectorAll(sel)].filter((el) => !skipped(el)).map(box).filter((q) => q.h > 0 && q.r > q.l);
+  // A field is its box: what has the border round the input.
+  const fields = [...new Map(visible('input:not([type=hidden],[type=checkbox],[type=radio],[type=range],[type=file],[type=color]),select,[role=combobox]').map((q) => {
+    let el = q.el;
+    for (let up = el; up && up !== doc.body && up.getBoundingClientRect().height < 60; up = up.parentElement) if (parseFloat(style(up).borderTopWidth) && parseFloat(style(up).borderBottomWidth)) { el = up; break; }
+    return [el, box(el)];
+  })).values()];
+  for (const button of visible('button,[role=button],a.btn')) {
+    for (const f of fields) {
+      if (f.el.contains(button.el) || button.el.contains(f.el)) continue;
+      const gap = Math.max(button.l - f.r, f.l - button.r), overlap = Math.min(button.b, f.b) - Math.max(button.t, f.t);
+      const off = Math.abs(button.mid - f.mid);
+      if (gap < -1 || gap > 24 || overlap < Math.min(button.h, f.h) / 2 || off <= 0.75) continue;
+      // Beside each other in one row, and not in two columns or a stack of two half buttons.
+      let row = button.el.parentElement;
+      while (!row.contains(f.el)) row = row.parentElement;
+      if (button.h < 16 || row.getBoundingClientRect().height > Math.max(button.h, f.h) * 2.5) continue;
+      issues.push({ kind: 'align', px: Math.round(off * 10) / 10, side: button.mid > f.mid ? 'lower' : 'higher', el: button.el, note: `not level with the field beside it (${describe(f.el)})` });
+    }
   }
 
   // What a reader needs to see why: sizes and the clipping box's overflow.

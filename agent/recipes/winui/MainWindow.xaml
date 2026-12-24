@@ -1,0 +1,13 @@
+<!-- The window: pages in a sidebar, one page beside it, state at the bottom. -->
+<vs:AppWindow xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:vs="using:Vaporsoft" x:Class="Sample.MainWindow"
+              Title="Sample" Mark="彩">
+  <vs:AppWindow.Sidebar>
+    <vs:Sidebar ItemsSource="{Binding Pages}" SelectedIndex="0" x:Name="Navigation"
+                IconBinding="{Binding Icon}" TitleBinding="{Binding Title}" GroupBinding="{Binding Group}"/>
+  </vs:AppWindow.Sidebar>
+  <vs:AppWindow.StatusBar>
+    <vs:StatusBar End="1.0.0"><vs:Status Kind="Ok">Connected</vs:Status></vs:StatusBar>
+  </vs:AppWindow.StatusBar>
+  <ContentControl Content="{Binding SelectedItem.View, ElementName=Navigation}"/>
+</vs:AppWindow>

@@ -9,8 +9,8 @@
       <ColumnDefinition Width="*"/>
       <ColumnDefinition Width="Auto"/>
     </Grid.ColumnDefinitions>
-    <TextBlock Text="Progress" LineHeight="17.6" TextWrapping="Wrap" HorizontalAlignment="Left" Grid.Column="0" LineStackingStrategy="BlockLineHeight"/>
-    <TextBlock Text="40%" LineHeight="17.6" TextWrapping="Wrap" HorizontalAlignment="Left" Grid.Column="2" LineStackingStrategy="BlockLineHeight"/>
+    <TextBlock Text="Progress" LineHeight="17.6" TextWrapping="Wrap" HorizontalAlignment="Left" Grid.Column="0" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
+    <TextBlock Text="40%" LineHeight="17.6" TextWrapping="Wrap" HorizontalAlignment="Left" Grid.Column="2" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
   </Grid>
   <Border Background="{DynamicResource Vs.Brush.Line}" Height="4" ClipToBounds="True" Grid.Row="1">
     <Grid>

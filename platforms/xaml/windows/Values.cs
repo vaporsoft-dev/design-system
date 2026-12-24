@@ -37,7 +37,13 @@ namespace Vaporsoft;
 public static class SliderTrack
 {
     /// <summary>Defines the Brush property.</summary>
-    public static readonly DependencyProperty BrushProperty = DependencyProperty.RegisterAttached("Brush", typeof(Brush), typeof(SliderTrack), new PropertyMetadata(null));
+    public static readonly DependencyProperty BrushProperty = DependencyProperty.RegisterAttached("Brush", typeof(Brush), typeof(SliderTrack), new PropertyMetadata(null, (d, e) =>
+    {
+#if WINUI
+        // WinUI 3 has no template trigger for it, so such a slider has a style of its own.
+        if (d is Slider slider && e.OldValue == null) VaporsoftTheme.Dress(slider, "Vs.Slider.Ramp");
+#endif
+    }));
     /// <summary>The brush in the track.</summary>
     public static Brush? GetBrush(DependencyObject slider) => (Brush?)slider.GetValue(BrushProperty);
     /// <summary>Sets the brush in the track.</summary>
@@ -368,7 +374,13 @@ public partial class ColorPicker
         object? kept = Swatches?.Cast<object>().FirstOrDefault(s => s is Color c && c == Color);
         if (_list != null) _list.SelectedItem = kept;
         SetValue(IsKeptProperty, kept != null);
-        if (_keep != null) AutomationProperties.SetName(_keep, kept != null ? "Remove this color" : "Keep this color");
+        if (_list != null) _list.Visibility = Swatches?.Cast<object>().Any() == true ? Visibility.Visible : Visibility.Collapsed;
+        if (_keep != null)
+        {
+            var name = kept != null ? "Remove this color" : "Keep this color";
+            AutomationProperties.SetName(_keep, name);
+            ToolTipService.SetToolTip(_keep, name);
+        }
         _busy = false;
     }
 }

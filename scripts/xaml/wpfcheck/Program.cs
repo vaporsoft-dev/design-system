@@ -1,19 +1,21 @@
 // npm run check:wpf (Windows only): opens every components/*/snippet.wpf.xaml in a window with the
 // package's dictionaries, in light and dark, and fails if one does not load.
-//   dotnet run --project scripts/xaml/wpfcheck -- <repo> [--only Name,Name] [--shots folder]
+//   dotnet run --project scripts/xaml/wpfcheck -- <repo> [--only Name,Name | --kit] [--theme Light] [--shots folder]
 //   dotnet run --project scripts/xaml/wpfcheck -- <repo> --file page.xaml --shots folder [--size 640x400]
+// Kit.cs checks the controls for whole pages, with the recipes and examples of agent/.
 // In a page, the element named Focused gets the keyboard focus and shows its focus ring.
 using System.IO;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Markup;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 
-static class Program
+static partial class Program
 {
     [STAThread]
     static int Main(string[] args)
@@ -32,17 +34,20 @@ static class Program
         var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
         var errors = new List<string>();
         var count = 0;
-        foreach (var theme in new[] { "Light", "Dark" })
+        var kit = args.Contains("--kit");
+        foreach (var theme in new[] { "Light", "Dark" }.Where(t => (Option("--theme") ?? t) == t))
         {
             app.Resources = new Vaporsoft.VaporsoftTheme { Choice = Enum.Parse<Vaporsoft.ThemeChoice>(theme) };
-            if (only == null && Option("--file") == null) errors.AddRange(Plain(app).Select(e => $"plain controls ({theme.ToLower()}): {e}"));
-            if (only == null && Option("--file") == null) errors.AddRange(Files(shots, theme).Select(e => $"files ({theme.ToLower()}): {e}"));
+            var all = only == null && !kit && Option("--file") == null;
+            if (all) errors.AddRange(Plain(app).Select(e => $"plain controls ({theme.ToLower()}): {e}"));
+            if (all) errors.AddRange(Files(shots, theme).Select(e => $"files ({theme.ToLower()}): {e}"));
+            if (all || kit) errors.AddRange(Kit(repo, shots, theme).Select(e => $"kit ({theme.ToLower()}): {e}"));
             foreach (var page in pages)
             {
                 var name = page.EndsWith("snippet.wpf.xaml") ? Path.GetFileName(Path.GetDirectoryName(page))! : Path.GetFileNameWithoutExtension(page);
-                if (only != null && !only.Contains(name)) continue;
+                if (kit || only?.Contains(name) == false) continue;
                 count++;
-                try { Render(File.ReadAllText(page), size, shots == null ? null : Path.Combine(shots, $"{name}-{theme.ToLower()}.png")); }
+                try { errors.AddRange(Render(name, File.ReadAllText(page), size, shots == null ? null : Path.Combine(shots, $"{name}-{theme.ToLower()}.png")).Select(e => $"{name} ({theme.ToLower()}): {e}")); }
                 catch (Exception e) { errors.Add($"{name} ({theme.ToLower()}): {(e.InnerException ?? e).Message.Split('\n')[0]}"); }
             }
         }
@@ -58,6 +63,18 @@ static class Program
             if (app.TryFindResource(type) is not Style style || style.BasedOn == null || app.TryFindResource("Vs." + key) is not Style named || named.BasedOn != style.BasedOn)
                 yield return $"{key} has no style of its own";
         if (app.TryFindResource("Vs.Button.Primary.Small") is not Style) yield return "no Vs.Button.Primary.Small";
+
+        // Text stands in the middle of its line, as in CSS, and not a pixel or two low.
+        foreach (var key in ((ResourceDictionary)app.Resources).MergedDictionaries.SelectMany(d => d.Keys.OfType<string>()).Where(k => k.StartsWith("Vs.Text.")).Distinct())
+        {
+            var text = new TextBlock { Text = "Hx", Style = (Style)app.FindResource(key) };
+            text.Measure(new Size(1000, 1000));
+            var stands = text.BaselineOffset + text.RenderTransform.Value.OffsetY;
+            var natural = new TextBlock { Text = "Hx", FontFamily = text.FontFamily, FontSize = text.FontSize, FontWeight = text.FontWeight };
+            natural.Measure(new Size(1000, 1000));
+            var should = (text.DesiredSize.Height - natural.DesiredSize.Height) / 2 + natural.BaselineOffset;
+            if (Math.Abs(stands - should) > 0.6) yield return $"the text of {key} stands {Math.Abs(stands - should):0.#} px too {(stands > should ? "low" : "high")}";
+        }
 
         var icons = new StackPanel();
         foreach (var kind in new[] { "search", "file/pdf", "folder/music", "place/trash", "app/akira-win", "serach" })
@@ -173,24 +190,126 @@ static class Program
 
     static void Shoot(Window window, string? shots, string name)
     {
+        // The window's root visual holds the adorners, so focus rings are in the picture.
+        Save((Visual)VisualTreeHelper.GetChild(window, 0), window.Width, window.Height, shots, name);
+    }
+
+    static void ShootElement(FrameworkElement element, string? shots, string name) => Save(element, element.ActualWidth, element.ActualHeight, shots, name);
+
+    static void Save(Visual visual, double width, double height, string? shots, string name)
+    {
         if (shots == null) return;
         const double scale = 1.5;
-        var picture = new RenderTargetBitmap((int)(window.Width * scale), (int)(window.Height * scale), 96 * scale, 96 * scale, PixelFormats.Pbgra32);
-        // The window's root visual holds the adorners, so focus rings are in the picture.
-        picture.Render((Visual)VisualTreeHelper.GetChild(window, 0));
+        var picture = new RenderTargetBitmap((int)(width * scale), (int)(height * scale), 96 * scale, 96 * scale, PixelFormats.Pbgra32);
+        picture.Render(visual);
         var png = new PngBitmapEncoder { Frames = { BitmapFrame.Create(picture) } };
         using var stream = File.Create(Path.Combine(shots, name + ".png"));
         png.Save(stream);
     }
 
-    static void Render(string xaml, double[] size, string? shot)
+    /// <summary>The marks of a list that stand higher or lower than the text beside them.</summary>
+    static IEnumerable<string> Marks(DependencyObject inside)
     {
-        // Snippets are pasted into a page, so they carry no namespaces of their own.
+        foreach (var mark in All<TextBlock>(inside).Where(t => t.Text is "•" or "◦" or "▪" && t.Parent is Grid))
+            foreach (var text in ((Grid)mark.Parent).Children.OfType<TextBlock>().Where(t => t != mark))
+                if (mark.RenderTransform.Value.OffsetY != text.RenderTransform.Value.OffsetY)
+                    yield return $"the mark before \"{text.Text}\" is not level with it";
+    }
+
+    /// <summary>Text in nearly the colour of the box it stands in.</summary>
+    static IEnumerable<string> Unreadable(DependencyObject inside)
+    {
+        static double Light(Color c)
+        {
+            static double Part(byte v) => v / 255.0 <= 0.04045 ? v / 255.0 / 12.92 : Math.Pow((v / 255.0 + 0.055) / 1.055, 2.4);
+            return 0.2126 * Part(c.R) + 0.7152 * Part(c.G) + 0.0722 * Part(c.B);
+        }
+        static Color Over(Color top, Color under)
+        {
+            byte Mix(byte a, byte b) => (byte)Math.Round(b + (a - b) * top.A / 255.0);
+            return Color.FromRgb(Mix(top.R, under.R), Mix(top.G, under.G), Mix(top.B, under.B));
+        }
+        var texts = All<TextBlock>(inside).Select(t => (Of: (FrameworkElement)t, t.Text, t.Foreground)).Concat(All<AccessText>(inside).Select(t => (Of: (FrameworkElement)t, t.Text, t.Foreground)));
+        foreach (var (text, words, brush) in texts.Where(t => t.Of.IsVisible && t.Of.ActualWidth > 0 && !string.IsNullOrWhiteSpace(t.Text)))
+        {
+            if (brush is not SolidColorBrush { Color.A: 255 } ink) continue;
+            var tints = new Stack<Color>();
+            for (DependencyObject? up = text; up != null; up = VisualTreeHelper.GetParent(up))
+            {
+                // Beside or under the text in a layer, another box may paint: that is not known here.
+                if (up is Vaporsoft.Layer) break;
+                if (((up as Border)?.Background ?? (up as Panel)?.Background) is not SolidColorBrush { Color.A: > 0 } box) continue;
+                if (box.Color.A < 255) { tints.Push(box.Color); continue; }
+                var paper = box.Color;
+                while (tints.TryPop(out var tint)) paper = Over(tint, paper);
+                double a = Light(ink.Color), b = Light(paper);
+                if ((Math.Max(a, b) + 0.05) / (Math.Min(a, b) + 0.05) < 1.25) yield return $"\"{words}\" can't be read: {ink.Color} on {paper}";
+                break;
+            }
+        }
+    }
+
+    /// <summary>Boxes of a set size that are cut off because their place is smaller.</summary>
+    static IEnumerable<string> Cut(DependencyObject inside) =>
+        from box in All<Border>(inside)
+        where box.IsVisible && box.Width is > 0 and < 1000 && LayoutInformation.GetLayoutClip(box) is { } clip && clip.Bounds.Width < box.Width - 0.5
+        select $"a box {box.Width} px wide shows only {LayoutInformation.GetLayoutClip(box).Bounds.Width:0.#} px";
+
+    /// <summary>Snippets whose grid keeps a gap between its columns: what stands left and right of it, and how far apart.</summary>
+    static readonly Dictionary<string, (string Left, string Right, double Gap)> Gaps = new()
+    {
+        ["SectionHead"] = ("\u6982\u8981", "Title", 16),
+        ["ShortcutSheet"] = ("/", "Settings", 32),
+    };
+
+    static IEnumerable<string> Close(string name, FrameworkElement root)
+    {
+        if (!Gaps.TryGetValue(name, out var gap)) yield break;
+        Rect At(string text)
+        {
+            var t = All<TextBlock>(root).First(t => t.Text == text);
+            return t.TransformToAncestor(root).TransformBounds(new Rect(t.RenderSize));
+        }
+        var between = At(gap.Right).Left - At(gap.Left).Right;
+        if (between < gap.Gap - 0.5) yield return $"\"{gap.Right}\" stands {between:0.#} px after \"{gap.Left}\", not {gap.Gap}";
+    }
+
+    // The buttons that are not level with the field beside them.
+    static string[] Uneven(Window window)
+    {
+        Level.Box At(FrameworkElement e)
+        {
+            var r = e.TransformToAncestor(window).TransformBounds(new Rect(e.RenderSize));
+            return new(e, e is ButtonBase { Content: string text } ? text : e.Name, r.Left, r.Top, r.Right, r.Bottom);
+        }
+        var seen = All<FrameworkElement>(window).Where(e => e.IsVisible && e.ActualWidth > 0).ToArray();
+        bool Whole(FrameworkElement e)
+        {
+            for (var up = VisualTreeHelper.GetParent(e); up != null; up = VisualTreeHelper.GetParent(up)) if (up is TextBoxBase or PasswordBox or ComboBox or ButtonBase) return false;
+            return true;
+        }
+        double Row(object a, object b)
+        {
+            var up = (DependencyObject)a;
+            while (!((Visual)up).IsAncestorOf((DependencyObject)b)) up = VisualTreeHelper.GetParent(up);
+            return ((FrameworkElement)up).ActualHeight;
+        }
+        return [.. Marks(window), .. Unreadable(window), .. Cut(window), .. Level.Faults([.. seen.Where(e => e is TextBoxBase or PasswordBox or ComboBox && Whole(e)).Select(At)], seen.Where(e => e is ButtonBase and not (CheckBox or RadioButton) && Whole(e)).Select(At), Row)];
+    }
+
+    static object Parse(string xaml)
+    {
         var context = new ParserContext();
         context.XmlnsDictionary.Add("", "http://schemas.microsoft.com/winfx/2006/xaml/presentation");
         context.XmlnsDictionary.Add("x", "http://schemas.microsoft.com/winfx/2006/xaml");
         context.XmlnsDictionary.Add("vs", "clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Wpf");
-        var root = (FrameworkElement)XamlReader.Parse(xaml, context);
+        return XamlReader.Parse(xaml, context);
+    }
+
+    static string[] Render(string name, string xaml, double[] size, string? shot)
+    {
+        // Snippets are pasted into a page, so they carry no namespaces of their own.
+        var root = (FrameworkElement)Parse(xaml);
         var frame = new Border { Padding = new Thickness(32), Child = root };
         frame.SetResourceReference(Border.BackgroundProperty, "Vs.Brush.Bg");
         var window = new Window
@@ -202,7 +321,9 @@ static class Program
         if (root.FindName("Focused") is IInputElement focus) ShowFocus(focus);
         window.Dispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
         Shoot(window, Path.GetDirectoryName(shot), Path.GetFileNameWithoutExtension(shot) ?? "");
+        string[] uneven = [.. Uneven(window), .. Close(name, root)];
         window.Close();
+        return uneven;
     }
 
     // The focus ring shows only after a key press; WPF keeps that in an internal switch.

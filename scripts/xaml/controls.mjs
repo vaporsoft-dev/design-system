@@ -269,6 +269,24 @@ function boxTemplateWpf(indent, radius, targetType) {
     `${indent}</Setter>`,
   ];
 }
+// The same box for a button: a label in capitals and an icon before it, vs:Icon.Lead="plus".
+function labelTemplateWpf(indent, radius, targetType) {
+  const box = boxTemplateWpf(indent, radius, targetType);
+  const at = box.findIndex((l) => l.includes('<ContentPresenter'));
+  box.splice(at, 1,
+    `${indent}        <DockPanel HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">`,
+    `${indent}          <vs:Icon x:Name="Lead" DockPanel.Dock="Left" Kind="{TemplateBinding vs:Icon.Lead}" Foreground="{TemplateBinding Foreground}" Margin="0,0,8,0"/>`,
+    `${indent}          <ContentPresenter VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True">`,
+    `${indent}            <ContentPresenter.Resources><DataTemplate xmlns:sys="clr-namespace:System;assembly=System.Runtime" DataType="{x:Type sys:String}"><AccessText Text="{Binding Converter={x:Static vs:KitConverter.Capitals}}"/></DataTemplate></ContentPresenter.Resources>`,
+    `${indent}          </ContentPresenter>`,
+    `${indent}        </DockPanel>`);
+  box.splice(box.findIndex((l) => l.includes('</ControlTemplate>')), 0,
+    `${indent}      <ControlTemplate.Triggers>`,
+    `${indent}        <Trigger Property="vs:Icon.Lead" Value="{x:Null}"><Setter TargetName="Lead" Property="Visibility" Value="Collapsed"/></Trigger>`,
+    `${indent}        <Trigger Property="HasContent" Value="False"><Setter TargetName="Lead" Property="Margin" Value="0"/></Trigger>`,
+    `${indent}      </ControlTemplate.Triggers>`);
+  return box;
+}
 // The theme that all buttons share: the ring and the box.
 export const BOX_THEME = () => [
   '    <ControlTheme x:Key="Vs.Box" TargetType="Button">',
@@ -325,7 +343,7 @@ const button = {
     `${i}<Setter Property="SnapsToDevicePixels" Value="True"/>`,
     `${i}<Setter Property="vs:Vs.CornerRadius" Value="${fmt(px(computed([{ tag: 'button', cls: ['btn'] }])['border-radius']) ?? 0)}"/>`,
     ...FOCUS_WPF(i),
-    ...boxTemplateWpf(i, fmt(px(computed([{ tag: 'button', cls: ['btn'] }])['border-radius']) ?? 0), 'ButtonBase'),
+    ...labelTemplateWpf(i, fmt(px(computed([{ tag: 'button', cls: ['btn'] }])['border-radius']) ?? 0), 'ButtonBase'),
   ],
   avBase() {
     return [
@@ -705,7 +723,7 @@ function fieldStyles() {
       '          <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding vs:Vs.CornerRadius}" SnapsToDevicePixels="True">',
       '            <Grid>', '              <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>',
       '              <ContentPresenter Content="{TemplateBinding vs:Vs.Leading}" VerticalAlignment="Center"/>',
-      '              <ScrollViewer x:Name="PART_ContentHost" Grid.Column="1" Margin="{TemplateBinding Padding}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="False" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>',
+      '              <ScrollViewer x:Name="PART_ContentHost" Grid.Column="1" Margin="-2,0" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="False" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>',
       `              <TextBlock x:Name="Placeholder" Grid.Column="1" Margin="{TemplateBinding Padding}" Text="{TemplateBinding vs:Vs.Placeholder}" Foreground="${placeholder}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" IsHitTestVisible="False" Visibility="Collapsed"/>`,
       '              <ContentPresenter Grid.Column="2" Content="{TemplateBinding vs:Vs.Trailing}" VerticalAlignment="Center"/>',
       '            </Grid>', '          </Border>', '          <ControlTemplate.Triggers>',
@@ -887,10 +905,13 @@ function sliderStyles() {
     '    <Setter Property="Template">', '      <Setter.Value>', '        <ControlTemplate TargetType="Slider">',
     '          <Grid Background="Transparent">',
     `            <Border Height="${tkH}" Background="${trackBg}" VerticalAlignment="Center"/>`,
+    // The colours of vs:SliderTrack.Brush lie over the track, and the fill is not there then.
+    '            <Border Height="8" Background="{TemplateBinding vs:SliderTrack.Brush}" VerticalAlignment="Center"/>',
     `            <Track x:Name="PART_Track" Margin="-${half},0">`,
     '              <Track.DecreaseRepeatButton>',
     '                <RepeatButton Command="Slider.DecreaseLarge" Focusable="False"><RepeatButton.Template><ControlTemplate TargetType="RepeatButton">',
-    `                  <Border Background="Transparent"><Border Height="${tkH}" Margin="${half},0,0,0" Background="${fillBg}" VerticalAlignment="Center"/></Border>`,
+    `                  <Border Background="Transparent"><Border x:Name="Fill" Height="${tkH}" Margin="${half},0,0,0" Background="${fillBg}" VerticalAlignment="Center" Visibility="Collapsed"/></Border>`,
+    '                  <ControlTemplate.Triggers><DataTrigger Binding="{Binding (vs:SliderTrack.Brush), RelativeSource={RelativeSource AncestorType=Slider}}" Value="{x:Null}"><Setter TargetName="Fill" Property="Visibility" Value="Visible"/></DataTrigger></ControlTemplate.Triggers>',
     '                </ControlTemplate></RepeatButton.Template></RepeatButton>',
     '              </Track.DecreaseRepeatButton>',
     '              <Track.IncreaseRepeatButton>',

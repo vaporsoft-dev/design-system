@@ -131,6 +131,9 @@ public partial class PixelCanvas
         base.OnApplyTemplate();
         _surface = GetTemplateChild("PART_Surface") as PixelSurface;
         if (_surface == null) return;
+#if WINUI
+        Tree.Clip(_surface.Parent as FrameworkElement);
+#endif
         _surface.Canvas = this;
         _surface.SizeChanged += (_, _) => { Move(Pan.X, Pan.Y); Place(); };
         Place();

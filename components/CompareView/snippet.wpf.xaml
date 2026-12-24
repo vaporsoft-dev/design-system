@@ -27,19 +27,19 @@
         </Grid.RowDefinitions>
         <Border Background="{DynamicResource Vs.Brush.Well}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="0,0,0,1" Padding="12,5,8,5" Width="36" Grid.Row="0" Grid.Column="0"/>
         <Border Background="{DynamicResource Vs.Brush.Well}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="0,0,0,1" Padding="0,5,8,5" Grid.Row="0" Grid.Column="1">
-          <TextBlock Text="NAME" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="20" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+          <TextBlock Text="NAME" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="20" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-2"/>
         </Border>
         <Border Background="{DynamicResource Vs.Brush.Well}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="0,0,0,1" Padding="0,5,8,5" Grid.Row="0" Grid.Column="2">
-          <TextBlock Text="MONDAY" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="20" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+          <TextBlock Text="MONDAY" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="20" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-2"/>
         </Border>
         <Border Background="{DynamicResource Vs.Brush.Well}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="0,0,0,1" Padding="0,5,8,5" Grid.Row="0" Grid.Column="3">
-          <TextBlock Text="TODAY" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="20" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+          <TextBlock Text="TODAY" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="20" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-2"/>
         </Border>
         <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1" Padding="12,6,8,5" Width="36" Grid.Row="1" Grid.Column="0">
           <TextBlock Text="~" Foreground="{DynamicResource Vs.Brush.Carmine}" LineHeight="20" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
         </Border>
         <Border Background="{DynamicResource Vs.Brush.Well}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1" Padding="0,6,8,5" Grid.Row="1" Grid.Column="1">
-          <TextBlock Text="DISK" FontSize="10" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="20" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+          <TextBlock Text="DISK" FontSize="10" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="20" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-2"/>
         </Border>
         <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1" Padding="0,6,8,5" Grid.Row="1" Grid.Column="2">
           <TextBlock Text="512 GB" LineHeight="20" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
@@ -49,7 +49,7 @@
         </Border>
         <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1" Padding="12,6,8,5" Width="36" Grid.Row="2" Grid.Column="0"/>
         <Border Background="{DynamicResource Vs.Brush.Well}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1" Padding="0,6,8,5" Grid.Row="2" Grid.Column="1">
-          <TextBlock Text="PROCESSOR" FontSize="10" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="20" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+          <TextBlock Text="PROCESSOR" FontSize="10" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="20" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-2"/>
         </Border>
         <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1" Padding="0,6,8,5" Grid.Row="2" Grid.Column="2">
           <TextBlock Text="8 cores" LineHeight="20" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
@@ -61,7 +61,7 @@
           <TextBlock Text="~" Foreground="{DynamicResource Vs.Brush.Carmine}" LineHeight="20" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
         </Border>
         <Border Background="{DynamicResource Vs.Brush.Well}" Padding="0,6,8,5" Grid.Row="3" Grid.Column="1">
-          <TextBlock Text="MEMORY" FontSize="10" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="20" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+          <TextBlock Text="MEMORY" FontSize="10" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="20" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-2"/>
         </Border>
         <Border Padding="0,6,8,5" Grid.Row="3" Grid.Column="2">
           <TextBlock Text="16 GB" LineHeight="20" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>

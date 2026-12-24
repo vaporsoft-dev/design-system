@@ -1,0 +1,21 @@
+<!-- A form: a label above each field, one message for what is wrong, one primary button that Enter presses. -->
+<UserControl xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vs="using:Vaporsoft" x:Class="Sample.SignInPage">
+  <vs:PageStack Width="320" VerticalAlignment="Center" Spacing="16">
+    <vs:PageStack Spacing="4">
+      <TextBlock Style="{StaticResource Vs.Text.H2}" Text="Sign in"/>
+      <TextBlock Style="{StaticResource Vs.Text.Note}" Text="Use the account of your team."/>
+    </vs:PageStack>
+
+    <TextBox Header="Email" vs:Icon.Lead="mail" PlaceholderText="name@example.com" Text="{Binding Email, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+    <PasswordBox Header="Password" vs:Icon.Lead="key" Password="{Binding Password, Mode=TwoWay}"/>
+    <CheckBox Content="Keep me signed in" IsChecked="{Binding Remember, Mode=TwoWay}"/>
+
+    <TextBlock Style="{StaticResource Vs.Text.Note}" Foreground="{ThemeResource Vs.Brush.Danger}" Text="{Binding Error}" AutomationProperties.LiveSetting="Assertive"
+               Visibility="{Binding Error, Converter={StaticResource Vs.Shown}}"/>
+    <Button Style="{StaticResource Vs.Button.Primary.Large}" Content="Sign in" HorizontalAlignment="Stretch" Click="Submit">
+      <Button.KeyboardAccelerators><KeyboardAccelerator Key="Enter"/></Button.KeyboardAccelerators>
+    </Button>
+    <Button Style="{StaticResource Vs.Button.Ghost.Small}" Content="Forgot password" HorizontalAlignment="Center"/>
+  </vs:PageStack>
+</UserControl>

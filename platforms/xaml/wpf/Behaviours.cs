@@ -1,8 +1,11 @@
 using System;
+using System.Globalization;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Data;
+using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Threading;
 
@@ -201,5 +204,34 @@ namespace Vaporsoft
             if (!string.IsNullOrWhiteSpace(box.Text)) { Add(box, box.Text); box.Text = ""; }
             e.Handled = true;
         }
+    }
+
+    /// <summary>The room before a row of a TreeView, by how deep it is, and whether the focus came to it from the keyboard. Used by its template.</summary>
+    public sealed class TreeIndent : IValueConverter
+    {
+        /// <summary>The converter.</summary>
+        public static readonly TreeIndent Of = new();
+
+        static readonly DependencyPropertyKey ByKeysKey = DependencyProperty.RegisterAttachedReadOnly("ByKeys", typeof(bool), typeof(TreeIndent), new PropertyMetadata(false));
+        /// <summary>Defines the ByKeys property.</summary>
+        public static readonly DependencyProperty ByKeysProperty = ByKeysKey.DependencyProperty;
+        /// <summary>Whether the last focus came from the keyboard.</summary>
+        public static bool GetByKeys(DependencyObject item) => (bool)item.GetValue(ByKeysProperty);
+
+        static TreeIndent() => EventManager.RegisterClassHandler(typeof(TreeViewItem), UIElement.GotKeyboardFocusEvent, new KeyboardFocusChangedEventHandler((sender, e) =>
+        {
+            if (sender == e.OriginalSource) ((DependencyObject)sender).SetValue(ByKeysKey, InputManager.Current.MostRecentInputDevice is KeyboardDevice);
+        }), true);
+
+        /// <inheritdoc/>
+        public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
+        {
+            var depth = 0;
+            for (var item = value as TreeViewItem; item != null && ItemsControl.ItemsControlFromItemContainer(item) is TreeViewItem above; item = above) depth++;
+            return new Thickness(depth * 16, 0, 0, 0);
+        }
+
+        /// <inheritdoc/>
+        public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) => throw new NotSupportedException();
     }
 }

@@ -17,7 +17,7 @@
             <vs:VsWindowFrame Name="PART_Frame" DrivesWindow="True" Background="{TemplateBinding Background}" Title="{TemplateBinding Title}" Subtitle="{TemplateBinding Subtitle}"
                               Mark="{TemplateBinding Mark}" Menu="{TemplateBinding Menu}" Tabs="{TemplateBinding Tabs}" Footer="{TemplateBinding StatusBar}">
               <vs:VsWindowFrame.Tools>
-                <ItemsControl ItemsSource="{Binding $parent[vs:AppWindow].Tools}" Focusable="False"><ItemsControl.ItemsPanel><ItemsPanelTemplate><vs:Beside Spacing="0"/></ItemsPanelTemplate></ItemsControl.ItemsPanel></ItemsControl>
+                <ItemsControl Focusable="False"><ItemsControl.ItemsPanel><ItemsPanelTemplate><vs:Beside Spacing="0"/></ItemsPanelTemplate></ItemsControl.ItemsPanel></ItemsControl>
               </vs:VsWindowFrame.Tools>
               <Grid ColumnDefinitions="Auto,*">
                 <Border Width="{TemplateBinding SidebarWidth}" Background="{DynamicResource Vs.Brush.Alt}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,1,0"
@@ -164,7 +164,7 @@
                        AutomationProperties.AccessibilityView="Content" AutomationProperties.Name="{TemplateBinding Note}" IsVisible="{TemplateBinding Note, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
               <ContentPresenter Name="PART_ContentPresenter" DockPanel.Dock="Right" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" VerticalAlignment="Center" Margin="0,4"
                                 IsVisible="{TemplateBinding Content, Converter={x:Static ObjectConverters.IsNotNull}}"/>
-              <TextBlock DockPanel.Dock="Right" Classes="value" Text="{TemplateBinding Value}" TextTrimming="CharacterEllipsis" vs:Trim.Tip="True" IsVisible="{TemplateBinding Value, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+              <TextBlock DockPanel.Dock="Right" Classes="value" Text="{TemplateBinding ValueText}" TextTrimming="CharacterEllipsis" vs:Trim.Tip="True" IsVisible="{TemplateBinding Value, Converter={x:Static ObjectConverters.IsNotNull}}"/>
               <Border Height="1" VerticalAlignment="Center" Background="{DynamicResource Vs.Brush.dt.after.Edge}"/>
             </DockPanel>
           </StackPanel>
@@ -405,7 +405,7 @@
                 <TextBlock Classes="key" vs:Capitals.Text="{TemplateBinding Title}" TextTrimming="CharacterEllipsis" vs:Trim.Tip="True"/>
               </DockPanel>
               <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="6">
-                <TextBlock Text="{TemplateBinding Value}" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="30" FontWeight="Medium" LetterSpacing="-0.6" LineHeight="36" Foreground="{DynamicResource Vs.Brush.Ink}"/>
+                <TextBlock Text="{TemplateBinding ValueText}" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="30" FontWeight="Medium" LetterSpacing="-0.6" LineHeight="36" Foreground="{DynamicResource Vs.Brush.Ink}"/>
                 <TextBlock Text="{TemplateBinding Unit}" FontFamily="{DynamicResource Vs.Font.Body}" FontSize="12" Foreground="{DynamicResource Vs.Brush.Soft}" VerticalAlignment="Bottom" Margin="0,0,0,6"/>
               </StackPanel>
               <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" IsVisible="{TemplateBinding Content, Converter={x:Static ObjectConverters.IsNotNull}}"/>

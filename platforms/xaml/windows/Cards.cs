@@ -64,6 +64,15 @@ public sealed partial class CardPanel : Panel
 
     internal Tiles Fit { get; private set; } = new(1, 1, 0);
 
+    // The list around it says how wide a card is, and how many lines a page has.
+    void Ask(ItemsControl? owner)
+    {
+        if (owner is ChoiceCards choices) MinCardWidth = choices.MinCardWidth;
+        else if (owner is PackageCard package) (MinCardWidth, Lines) = (package.MinPartWidth, package.Lines);
+    }
+
+    internal static void Refit(DependencyObject owner) => Tree.Below<CardPanel>(owner).FirstOrDefault()?.InvalidateMeasure();
+
     // The children on this page, line by line.
     IEnumerable<UIElement[]> Shown => Seen.Skip(Lines > 0 ? Math.Clamp(Page, 0, Pages - 1) * Lines * Fit.Columns : 0).Take(Lines > 0 ? Lines * Fit.Columns : int.MaxValue).Chunk(Fit.Columns);
     IEnumerable<UIElement> Seen => Children.OfType<UIElement>().Where(c => c.Visibility == Visibility.Visible);
@@ -71,6 +80,8 @@ public sealed partial class CardPanel : Panel
     /// <inheritdoc/>
     protected override Size MeasureOverride(Size availableSize)
     {
+        var owner = ItemsControl.GetItemsOwner(this);
+        Ask(owner);
         var count = Seen.Count();
         Fit = Tiles.Fit(availableSize.Width, MinCardWidth, Spacing, stretch: true);
         // Fewer children than columns share the width.
@@ -78,7 +89,7 @@ public sealed partial class CardPanel : Panel
         var pages = Lines > 0 ? Math.Max(1, (count + Lines * Fit.Columns - 1) / (Lines * Fit.Columns)) : 1;
         var changed = pages != Pages;
         Pages = pages;
-        if (ItemsControl.GetItemsOwner(this) is PackageCard card) card.Follow(this, changed);
+        if (owner is PackageCard card) card.Follow(this, changed);
         double height = 0;
         foreach (var line in Shown)
         {
@@ -118,6 +129,8 @@ public partial class ChoiceCards
         Loaded += (_, _) => Choose();
     }
 
+    partial void Changed(DependencyPropertyChangedEventArgs e) => CardPanel.Refit(this);
+
 #if WINUI
     const ListViewSelectionMode Single = ListViewSelectionMode.Single;
 
@@ -151,9 +164,9 @@ public partial class ChoiceCards
     {
         base.PrepareContainerForItemOverride(element, item);
         if (ReferenceEquals(element, item) || element is not ChoiceCard card) return;
-        Part.Set(card, ChoiceCard.TitleProperty, TitleBinding, item);
-        Part.Set(card, ChoiceCard.TextProperty, TextBinding);
-        Part.Set(card, ChoiceCard.IconProperty, IconBinding);
+        Kit.SetTitle(card, ChoiceCard.TitleProperty, TitleBinding, item);
+        Kit.Set(card, ChoiceCard.TextProperty, TextBinding);
+        Kit.Set(card, ChoiceCard.IconProperty, IconBinding);
     }
 
     /// <summary>An arrow key chooses the card next to this one.</summary>
@@ -192,21 +205,7 @@ public partial class ChoiceCards
 
 public partial class ChoiceCard
 {
-    partial void Changed(DependencyPropertyChangedEventArgs e) => Part.Say(this, Title, Text);
-}
-
-/// <summary>What the parts of a list have in common.</summary>
-static class Part
-{
-    /// <summary>Gives a part the value of its item that a binding names. Without a binding its title is the item itself.</summary>
-    public static void Set(FrameworkElement part, DependencyProperty property, BindingBase? binding, object? item = null)
-    {
-        if (binding != null) part.SetBinding(property, binding);
-        else if (item != null) part.SetValue(property, Convert.ToString(item, CultureInfo.CurrentCulture));
-    }
-
-    /// <summary>What a screen reader says of it.</summary>
-    public static void Say(DependencyObject part, string? title, string? more) => AutomationProperties.SetName(part, string.IsNullOrEmpty(more) ? title ?? "" : $"{title}, {more}");
+    partial void Changed(DependencyPropertyChangedEventArgs e) => Tree.Say(this, Title, Text);
 }
 
 [TemplatePart(Name = "PART_Back", Type = typeof(ButtonBase))]
@@ -230,6 +229,8 @@ public partial class PackageCard
     public int Pages => _panel?.Pages ?? 1;
 
     partial void Made() => IsTabStop = false;
+
+    partial void Changed(DependencyPropertyChangedEventArgs e) => CardPanel.Refit(this);
 
     /// <inheritdoc/>
 #if WINUI
@@ -275,9 +276,9 @@ public partial class PackageCard
     {
         base.PrepareContainerForItemOverride(element, item);
         if (ReferenceEquals(element, item) || element is not PackagePart part) return;
-        Part.Set(part, PackagePart.TitleProperty, TitleBinding, item);
-        Part.Set(part, PackagePart.DetailProperty, DetailBinding);
-        Part.Set(part, PackagePart.IconProperty, IconBinding);
+        Kit.SetTitle(part, PackagePart.TitleProperty, TitleBinding, item);
+        Kit.Set(part, PackagePart.DetailProperty, DetailBinding);
+        Kit.Set(part, PackagePart.IconProperty, IconBinding);
     }
 }
 
@@ -293,6 +294,6 @@ public partial class PackagePart
     partial void Changed(DependencyPropertyChangedEventArgs e)
     {
         SetValue(ShownIconProperty, !string.IsNullOrEmpty(Icon) ? Icon : Title is not { Length: > 0 } name ? null : name.EndsWith('/') ? "folder" : name.IndexOf('.') is > -1 and var dot && dot < name.Length - 1 ? FileText.Icon(name) : null);
-        Part.Say(this, Title, Detail);
+        Tree.Say(this, Title, Detail);
     }
 }
