@@ -194,3 +194,47 @@ public sealed partial class Beside : Panel
         return finalSize;
     }
 }
+
+/// <summary>The drawing of the bar between two panes: a line on both sides, and a grip of two lines on its middle. It turns when it is wider than high. Used by templates.</summary>
+public sealed partial class SplitHandle : Panel
+{
+    const double Grip = 24;
+
+    /// <summary>Defines the <see cref="Edge"/> property.</summary>
+    public static readonly DependencyProperty EdgeProperty = Of(nameof(Edge), 0);
+    /// <summary>Defines the <see cref="Mark"/> property.</summary>
+    public static readonly DependencyProperty MarkProperty = Of(nameof(Mark), 2);
+    /// <summary>The colour of its sides.</summary>
+    public Brush? Edge { get => (Brush?)GetValue(EdgeProperty); set => SetValue(EdgeProperty, value); }
+    /// <summary>The colour of its grip.</summary>
+    public Brush? Mark { get => (Brush?)GetValue(MarkProperty); set => SetValue(MarkProperty, value); }
+
+    /// <summary>Makes the drawing.</summary>
+    public SplitHandle() { for (var i = 0; i < 4; i++) Children.Add(new Border { IsHitTestVisible = false }); }
+
+    static DependencyProperty Of(string name, int first) => DependencyProperty.Register(name, typeof(Brush), typeof(SplitHandle), new PropertyMetadata(null, (d, e) =>
+    {
+        for (var i = first; i < first + 2; i++) ((Border)((SplitHandle)d).Children[i]).Background = (Brush?)e.NewValue;
+    }));
+
+    /// <inheritdoc/>
+    protected override Size MeasureOverride(Size availableSize)
+    {
+        foreach (UIElement line in Children) line.Measure(availableSize);
+        return new(0, 0);
+    }
+
+    /// <inheritdoc/>
+    protected override Size ArrangeOverride(Size finalSize)
+    {
+        var flat = finalSize.Width > finalSize.Height;
+        var (across, along) = flat ? (finalSize.Height, finalSize.Width) : (finalSize.Width, finalSize.Height);
+        void Put(int line, double x, double y, double length) => Children[line].Arrange(flat ? new(y, x, length, 1) : new(x, y, 1, length));
+        var (left, top) = (Math.Max(0, Math.Floor(across / 2) - 1), Math.Max(0, Math.Floor((along - Grip) / 2)));
+        Put(0, 0, 0, along);
+        Put(1, Math.Max(0, across - 1), 0, along);
+        Put(2, left, top, Math.Min(Grip, along));
+        Put(3, left + 2, top, Math.Min(Grip, along));
+        return finalSize;
+    }
+}

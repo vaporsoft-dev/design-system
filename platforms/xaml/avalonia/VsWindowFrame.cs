@@ -46,7 +46,7 @@ namespace Vaporsoft
     [TemplatePart("PART_TitleBar", typeof(Control))]
     [TemplatePart("PART_Edges", typeof(Panel))]
     [TemplatePart("PART_Grip", typeof(Control))]
-    [PseudoClasses(":inactive", ":max", ":full", ":pinned", ":collapsed")]
+    [PseudoClasses(":inactive", ":max", ":full", ":pinned", ":collapsed", ":held")]
     public class VsWindowFrame : ContentControl
     {
         /// <summary>Defines the Title property.</summary>
@@ -258,6 +258,10 @@ namespace Vaporsoft
             _wired?.Dispose();
             _wired = null;
         }
+
+        // Where the page starts, and whether a dialog keeps the slots of the bar from being used.
+        internal double BarHeight => _bar?.Bounds.Bottom ?? 0;
+        internal void Hold(bool on) => PseudoClasses.Set(":held", on);
 
         private void Wire()
         {

@@ -905,10 +905,13 @@ function sliderStyles() {
     '    <Setter Property="Template">', '      <Setter.Value>', '        <ControlTemplate TargetType="Slider">',
     '          <Grid Background="Transparent">',
     `            <Border Height="${tkH}" Background="${trackBg}" VerticalAlignment="Center"/>`,
+    // The colours of vs:SliderTrack.Brush lie over the track, and the fill is not there then.
+    '            <Border Height="8" Background="{TemplateBinding vs:SliderTrack.Brush}" VerticalAlignment="Center"/>',
     `            <Track x:Name="PART_Track" Margin="-${half},0">`,
     '              <Track.DecreaseRepeatButton>',
     '                <RepeatButton Command="Slider.DecreaseLarge" Focusable="False"><RepeatButton.Template><ControlTemplate TargetType="RepeatButton">',
-    `                  <Border Background="Transparent"><Border Height="${tkH}" Margin="${half},0,0,0" Background="${fillBg}" VerticalAlignment="Center"/></Border>`,
+    `                  <Border Background="Transparent"><Border x:Name="Fill" Height="${tkH}" Margin="${half},0,0,0" Background="${fillBg}" VerticalAlignment="Center" Visibility="Collapsed"/></Border>`,
+    '                  <ControlTemplate.Triggers><DataTrigger Binding="{Binding (vs:SliderTrack.Brush), RelativeSource={RelativeSource AncestorType=Slider}}" Value="{x:Null}"><Setter TargetName="Fill" Property="Visibility" Value="Visible"/></DataTrigger></ControlTemplate.Triggers>',
     '                </ControlTemplate></RepeatButton.Template></RepeatButton>',
     '              </Track.DecreaseRepeatButton>',
     '              <Track.IncreaseRepeatButton>',
@@ -929,7 +932,7 @@ function sliderStyles() {
     '  <Style Selector="Slider.sld">',
     `    <Setter Property="Height" Value="${h}"/>`, '    <Setter Property="Cursor" Value="Hand"/>', ...FOCUS_AV('    '),
     '    <Setter Property="Template">', '      <ControlTemplate>', '        <Grid Background="Transparent">',
-    `          <Border Height="${tkH}" Background="${trackBg}" VerticalAlignment="Center"/>`,
+    `          <Border Name="Line" Height="${tkH}" Background="${trackBg}" VerticalAlignment="Center"/>`,
     `          <Track Name="PART_Track" Margin="-${half},0" Orientation="Horizontal" Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}" Value="{TemplateBinding Value, Mode=TwoWay}">`,
     '            <Track.DecreaseButton>',
     // Buttons shrink to their content unless told to stretch; the Track

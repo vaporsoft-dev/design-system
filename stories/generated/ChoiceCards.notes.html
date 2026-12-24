@@ -1,0 +1,5 @@
+<p>Two to four ways to do something as cards, one of them chosen. Each has a name and a sentence, and an icon if it helps.</p>
+<ul><li><strong>Use it for</strong> a few choices that need a sentence, such as presets.</li><li><strong>Not for</strong> short names; use ButtonGroup. More than about four; use Choice.</li></ul>
+<p>They are radio buttons, so they work in a form and by keys without a script. With less room the cards stand below each other; <code>--card</code> is the least width of one, 160 px if you leave it out.</p>
+<h3>In apps</h3>
+<p><code>&lt;vs:ChoiceCards SelectedIndex="0"&gt;</code> with <code>&lt;vs:ChoiceCard Title="…" Text="…" Icon="…"/&gt;</code> in it, or with an <code>ItemsSource</code> and <code>TitleBinding</code>, <code>TextBinding</code> and <code>IconBinding</code>. One is always chosen.</p>

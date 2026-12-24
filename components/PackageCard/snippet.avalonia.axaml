@@ -1,0 +1,6 @@
+<vs:PackageCard xmlns:vs="urn:vaporsoft" Title="cards.zip" Size="4.2 MB" Footer="Pictures stay as they are.">
+  <vs:PackagePart Title="cards/" Detail="120"/>
+  <vs:PackagePart Title="rarity.csv" Detail="1"/>
+  <vs:PackagePart Title="set.json" Detail="1"/>
+  <vs:PackagePart Title="cover.png" Detail="1"/>
+</vs:PackageCard>

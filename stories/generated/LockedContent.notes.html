@@ -1,0 +1,7 @@
+<p>Covers something, and says why and how to open it. What is covered can't be reached by Tab, the mouse or a screen reader.</p>
+<ul><li><strong>Use it for</strong> what comes with a tier or an account.</li><li><strong>Not for</strong> a secret. Something else for an empty page; use EmptyState.</li></ul>
+<p>What is covered is still in the page. So don't send what someone may not have yet: put a short preview there, and load the rest once it is open.</p>
+<h3>Behaviour</h3>
+<p>It works without a script: <code>inert</code> keeps everything out. <code>vsLock.set(el, false)</code> from <code>js/vaporsoft.js</code> opens it and <code>vsLock.set(el, true)</code> covers it again.</p>
+<h3>In apps</h3>
+<p><code>&lt;vs:LockedContent Title="For supporters" Reason="…" Action="See the tiers" ActionClick="…"&gt;</code> around the content. <code>IsLocked</code> opens it.</p>

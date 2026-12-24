@@ -46,7 +46,7 @@ public partial class App : Application
     protected override async void OnLaunched(LaunchActivatedEventArgs args)
     {
         VaporsoftTheme.OfApp!.Choice = Enum.Parse<ThemeChoice>(Theme);
-        try { await Gallery(); await Files(); await Kit(); }
+        try { await Gallery(); await Files(); await Kit(); await new Parts(new WinUiStage(this)).Run(); }
         catch (Exception e) { Fault(e.ToString()); }
         Finish();
     }

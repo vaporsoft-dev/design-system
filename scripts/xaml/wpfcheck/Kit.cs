@@ -23,7 +23,7 @@ static partial class Program
         IEnumerable<string> Said(string where) => complaints.Take().Select(c => $"{where}: {c}");
 
         // ---------- the recipes ----------
-        foreach (var (name, make) in new (string, Func<UIElement>)[] { ("Dashboard", () => new Sample.DashboardPage()), ("ListDetails", () => new Sample.ListDetailsPage()), ("States", () => new Sample.StatesPage()), ("SignIn", () => new Sample.SignInPage()), ("Settings", () => new Sample.SettingsPage()) })
+        foreach (var (name, make) in new (string, Func<UIElement>)[] { ("Dashboard", () => new Sample.DashboardPage()), ("ListDetails", () => new Sample.ListDetailsPage()), ("States", () => new Sample.StatesPage()), ("SignIn", () => new Sample.SignInPage()), ("Editor", () => new Sample.EditorPage()), ("Settings", () => new Sample.SettingsPage()) })
         {
             var page = (FrameworkElement)make();
             var at = OpenBare(page, 860, 640);
@@ -66,7 +66,7 @@ static partial class Program
             if (!All<Sidebar>(window).Any(s => s.IsVisible) || !All<Vaporsoft.StatusBar>(window).Any(s => s.IsVisible)) yield return $"the {look} window has no sidebar or status bar";
             var sidebar = All<Sidebar>(window).First();
             if (All<SidebarItem>(sidebar).Count(i => i.StartsGroup) != 2) yield return "the sidebar does not show two groups";
-            sidebar.SelectedIndex = 4;
+            sidebar.SelectedIndex = 5;
             Settle(window);
             if (!All<Sample.SettingsPage>(window).Any()) yield return "the sidebar does not change the page";
             if (look == WindowLook.System)

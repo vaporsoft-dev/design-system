@@ -206,6 +206,8 @@
   <Style Selector="vs|VsWindowFrame:full /template/ Button#PART_Maximise"><Setter Property="IsVisible" Value="False"/></Style>
   <Style Selector="vs|VsWindowFrame:collapsed /template/ Path#PART_CollapseGlyph"><Setter Property="IsVisible" Value="False"/></Style>
   <Style Selector="vs|VsWindowFrame:collapsed /template/ Path#PART_ExpandGlyph"><Setter Property="IsVisible" Value="True"/></Style>
+  <!-- A dialog lies over the page: the bar moves and closes the window, and nothing else. -->
+  <Style Selector="vs|VsWindowFrame:held /template/ ContentPresenter#PART_BrandSlot, vs|VsWindowFrame:held /template/ ContentPresenter#PART_Menu, vs|VsWindowFrame:held /template/ ContentPresenter#PART_Tabs, vs|VsWindowFrame:held /template/ ContentPresenter#PART_Center, vs|VsWindowFrame:held /template/ ContentPresenter#PART_Tools"><Setter Property="IsEnabled" Value="False"/></Style>
   <Style Selector="vs|VsWindowFrame:collapsed /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="IsVisible" Value="False"/></Style>
   <Style Selector="vs|VsWindowFrame:collapsed /template/ ContentPresenter#PART_Footer"><Setter Property="IsVisible" Value="False"/></Style>
   <!-- Maximised and full screen: the frame squares off to the screen; edges and grip switch off. -->

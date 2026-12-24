@@ -12,7 +12,7 @@
         <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1" Padding="16,0,8,0" Height="40" Grid.Row="0">
           <Grid ColumnSpacing="8" ColumnDefinitions="Auto,*,Auto" TextElement.FontFamily="{DynamicResource Vs.Font.Mono}" TextElement.FontSize="10" TextElement.FontWeight="Medium" TextElement.LetterSpacing="1.2">
             <TextBlock Text="TITLE" LineHeight="16" TextWrapping="Wrap" VerticalAlignment="Center" Grid.Column="0"/>
-            <Button Classes="ib2-pa-h" AutomationProperties.Name="Close" VerticalAlignment="Center" Grid.Column="2">
+            <Button Classes="ib2" AutomationProperties.Name="Close" VerticalAlignment="Center" Grid.Column="2">
               <vs:Icon Kind="close" Foreground="{DynamicResource Vs.Brush.Soft}"/>
             </Button>
           </Grid>

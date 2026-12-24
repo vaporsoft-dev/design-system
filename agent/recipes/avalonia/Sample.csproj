@@ -9,6 +9,6 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Avalonia.Desktop" Version="12.2.2" />
-    <PackageReference Include="Vaporsoft.DesignSystem.Avalonia" Version="0.3.0-alpha" />
+    <PackageReference Include="Vaporsoft.DesignSystem.Avalonia" Version="0.4.0-alpha" />
   </ItemGroup>
 </Project>

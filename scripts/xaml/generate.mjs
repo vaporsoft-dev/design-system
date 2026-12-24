@@ -397,6 +397,9 @@ const FLUENT_PARTS = {
 // its controls share are coloured in VaporsoftTheme.cs.
 const WINUI_PARTS = {
   ...FLUENT_PARTS,
+  ...states('TreeViewItemForeground', { '- PointerOver Pressed': 'soft', 'Selected SelectedPointerOver SelectedPressed': 'ink' }),
+  ...states('TreeViewItemSelectionIndicatorForeground', { '- PointerOver Pressed': 'carmine' }),
+  ...states('PipsPagerSelectionIndicatorForeground', { '-': 'line-strong', 'PointerOver Pressed': 'ink', Selected: 'carmine' }),
   ...states('ComboBoxBackground', { '- PointerOver Pressed Focused Disabled': 'well' }),
   ...states('ComboBoxBorderBrush', { '- Disabled': 'line-strong', 'PointerOver Pressed': 'ink' }),
   ComboBoxPlaceHolderForeground: 'mute', ComboBoxDropDownBackground: 'panel',

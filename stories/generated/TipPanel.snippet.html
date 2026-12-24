@@ -1,0 +1,13 @@
+<form class="tipp" data-min="1" data-max="500">
+  <b>Leave a tip</b>
+  <div class="amt" role="group" aria-label="Amount">
+    <button type="button" value="2" aria-pressed="false">$2</button>
+    <button type="button" value="4" aria-pressed="true">$4</button>
+    <button type="button" value="8" aria-pressed="false">$8</button>
+    <button type="button" value="16" aria-pressed="false">$16</button>
+  </div>
+  <label class="fld"><span class="f-l">Own amount</span><span class="iw"><input name="own" inputmode="decimal" autocomplete="off" value=""></span></label>
+  <label class="fld"><span class="f-l">Message<span class="f-o">Optional</span></span><span class="iw"><input name="message" maxlength="280"></span></label>
+  <button class="btn p" type="submit">Tip $4</button>
+  <small>Paid with Stripe</small>
+</form>

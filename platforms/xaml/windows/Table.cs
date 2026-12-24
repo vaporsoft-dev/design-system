@@ -14,6 +14,7 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Data;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Markup;
+using Microsoft.UI.Xaml.Media;
 using Windows.Foundation;
 using DispatcherQueuePriority = Microsoft.UI.Dispatching.DispatcherQueuePriority;
 using VirtualKey = Windows.System.VirtualKey;
@@ -28,6 +29,7 @@ using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Markup;
+using System.Windows.Media;
 using System.Windows.Threading;
 using ListBase = System.Windows.Controls.ListBox;
 using RowBase = System.Windows.Controls.ListBoxItem;
@@ -95,6 +97,9 @@ public partial class Table
     bool _live, _updating;
     double _rowWidth = double.NaN, _laidOut = double.NaN;
     double[] _edges = [0];
+
+    // The columns that show.
+    internal Column[] Shown { get; private set; } = [];
 
     /// <summary>The columns, from left to right.</summary>
     public ObservableCollection<Column> Columns { get; } = [];
@@ -243,7 +248,7 @@ public partial class Table
         if (SortColumn == column) Kit.Write(this, SortDescendingProperty, !SortDescending);
         else
         {
-            Kit.Write(this, SortDescendingProperty, column.IsNumber);
+            Kit.Write(this, SortDescendingProperty, column.FirstSort == SortOrder.None ? column.IsNumber : column.FirstSort == SortOrder.Descending);
             Kit.Write(this, SortColumnProperty, column);
         }
     }
@@ -290,6 +295,19 @@ public partial class Table
         e.Handled = true;
     }
 
+#if WINUI
+    // By right click it opens at the pointer, by its key below the row.
+    void Menu(UIElement sender, ContextRequestedEventArgs e)
+    {
+        if (RowMenu is not { } menu || (Tree.Above<TableRow>(e.OriginalSource) ?? _rows!.ContainerFromIndex(_rows.SelectedIndex) as TableRow) is not { } row) return;
+        Kit.Write(this, SelectedItemProperty, row.Item);
+        // The cells hold the item, so the menu can bind to it.
+        if (e.TryGetPosition(row.Cells, out var at)) menu.ShowAt(row.Cells, new() { Position = at });
+        else menu.ShowAt(row.Cells);
+        e.Handled = true;
+    }
+#endif
+
     internal void Activate(object? item) => Activated?.Invoke(this, new(item));
 
     // ---------- layout ----------
@@ -312,6 +330,9 @@ public partial class Table
         _rows.ItemsSource = _slots;
         _rows.SelectionChanged += RowSelected;
         _rows.PreviewKeyDown += KeyPressed;
+#if WINUI
+        _rows.ContextRequested += Menu;
+#endif
         ColumnsChanged();
         Select(scroll: true);
     }
@@ -324,13 +345,14 @@ public partial class Table
         if (double.IsInfinity(availableSize.Height))
             availableSize = new Size(availableSize.Width, HeaderHeight + frame.Top + frame.Bottom + (_slots.Count == 0 ? 260 : Math.Min(RowsInStack, _slots.Count) * RowHeight));
         if (_body != null && !double.IsInfinity(availableSize.Width))
-            _body.Width = Math.Max(0, Math.Max(availableSize.Width - frame.Left - frame.Right, Columns.Sum(c => c.Width.IsAbsolute ? c.Width.Value : c.MinWidth)));
+            _body.Width = Math.Max(0, Math.Max(availableSize.Width - frame.Left - frame.Right, Shown.Sum(c => c.Width.IsAbsolute ? c.Width.Value : c.MinWidth)));
         return base.MeasureOverride(availableSize);
     }
 
-    void ColumnsChanged()
+    internal void ColumnsChanged()
     {
         _laidOut = double.NaN;
+        Shown = Columns.Where(c => c.IsVisible).ToArray();
         foreach (var c in Columns) c.Table = this;
         if (SortColumn == null && Columns.FirstOrDefault(c => c.Sort != SortOrder.None) is { } first)
         {
@@ -339,7 +361,7 @@ public partial class Table
         }
         if (_header == null) return;
         _header.Children.Clear();
-        foreach (var c in Columns)
+        foreach (var c in Shown)
         {
             var h = new TableHeader(c);
             h.Click += (_, _) => SortBy(c);
@@ -365,7 +387,7 @@ public partial class Table
         else if (!header && width != _rowWidth) { _rowWidth = width; _header?.InvalidateMeasure(); }
         if (width == _laidOut) return _edges;
         _laidOut = width;
-        return _edges = Numbers.Edges(width, Columns.Select(c => (c.Width.IsAbsolute ? c.Width.Value : double.NaN, c.Width.IsStar ? Math.Max(0.01, c.Width.Value) : 1, c.MinWidth)).ToArray());
+        return _edges = Numbers.Edges(width, Shown.Select(c => (c.Width.IsAbsolute ? c.Width.Value : double.NaN, c.Width.IsStar ? Math.Max(0.01, c.Width.Value) : 1, c.MinWidth)).ToArray());
     }
 }
 
@@ -376,6 +398,7 @@ public partial class Column
     partial void Changed(DependencyPropertyChangedEventArgs e)
     {
         if (e.Property == WidthProperty || e.Property == MinWidthProperty) Table?.WidthsChanged();
+        else if (e.Property == IsVisibleProperty) Table?.ColumnsChanged();
     }
 
     internal FrameworkElement MakeCell()
@@ -433,6 +456,41 @@ public sealed partial class TableCells : Panel
         if (Table == null) return finalSize;
         var edges = Table.Edges(finalSize.Width, IsHeader);
         for (var i = 0; i < Children.Count; i++) Children[i].Arrange(new Rect(edges[i], 0, edges[i + 1] - edges[i], finalSize.Height));
+        return finalSize;
+    }
+}
+
+/// <summary>The share of a row of a <see cref="Table"/>, as a bar behind its cells. Used by its template.</summary>
+public sealed partial class TableShare : Panel
+{
+    /// <summary>Defines the <see cref="Share"/> property.</summary>
+    public static readonly DependencyProperty ShareProperty = DependencyProperty.Register(nameof(Share), typeof(double), typeof(TableShare), new PropertyMetadata(0.0, (d, _) => ((TableShare)d).InvalidateArrange()));
+    /// <summary>Defines the <see cref="Fill"/> property.</summary>
+    public static readonly DependencyProperty FillProperty = DependencyProperty.Register(nameof(Fill), typeof(Brush), typeof(TableShare), new PropertyMetadata(null, (d, e) => ((Border)((TableShare)d).Children[0]).Background = (Brush?)e.NewValue));
+
+    /// <summary>Makes the bar.</summary>
+    public TableShare()
+    {
+        IsHitTestVisible = false;
+        Children.Add(new Border());
+    }
+
+    /// <summary>How long it is, from 0 to 1.</summary>
+    public double Share { get => (double)GetValue(ShareProperty); set => SetValue(ShareProperty, value); }
+    /// <summary>Its colour.</summary>
+    public Brush? Fill { get => (Brush?)GetValue(FillProperty); set => SetValue(FillProperty, value); }
+
+    /// <inheritdoc/>
+    protected override Size MeasureOverride(Size availableSize)
+    {
+        Children[0].Measure(new(0, 0));
+        return new(0, 0);
+    }
+
+    /// <inheritdoc/>
+    protected override Size ArrangeOverride(Size finalSize)
+    {
+        Children[0].Arrange(new(0, 0, finalSize.Width * (double.IsFinite(Share) ? Math.Clamp(Share, 0, 1) : 0), finalSize.Height));
         return finalSize;
     }
 }
@@ -505,6 +563,9 @@ public sealed partial class TableRow : RowBase
 {
     readonly Table _table;
     Table.Slot? _slot;
+    TableShare? _share;
+
+    internal object? Item => _slot?.Item;
 
     internal TableRow(Table table)
     {
@@ -514,6 +575,13 @@ public sealed partial class TableRow : RowBase
         Cells = new TableCells { Table = table, DataContext = null };
 #if !WINUI
         Content = Cells;
+        SetBinding(ContextMenuProperty, new Binding { Source = table, Path = new PropertyPath(nameof(Table.RowMenu)) });
+        ContextMenuOpening += (_, _) =>
+        {
+            if (ContextMenu == null) return;
+            Kit.Write(_table, Table.SelectedItemProperty, Item);
+            ContextMenu.DataContext = Item;
+        };
 #endif
         SetBinding(HeightProperty, new Binding { Source = table, Path = new PropertyPath(nameof(Table.RowHeight)) });
         Rebuild();
@@ -530,12 +598,25 @@ public sealed partial class TableRow : RowBase
         Show(slot.Item);
     }
 
-    internal void Show(object? item) => Cells.DataContext = item;
+    internal void Show(object? item)
+    {
+        Cells.DataContext = item;
+        if (_share != null) _share.DataContext = item;
+    }
+
+    // The bar behind the cells.
+    void Share()
+    {
+        if (_table.RowShare is not { } share || GetTemplateChild("PART_Share") is not TableShare bar) return;
+        bar.DataContext = Item;
+        bar.SetBinding(TableShare.ShareProperty, share);
+        _share = bar;
+    }
 
     internal void Rebuild()
     {
         Cells.Children.Clear();
-        foreach (var c in _table.Columns) Cells.Children.Add(c.MakeCell());
+        foreach (var c in _table.Shown) Cells.Children.Add(c.MakeCell());
     }
 
     /// <inheritdoc/>
@@ -545,6 +626,7 @@ public sealed partial class TableRow : RowBase
     {
         base.OnApplyTemplate();
         ((Border)GetTemplateChild("PART_Cells")).Child = Cells;
+        Share();
     }
 
     /// <inheritdoc/>
@@ -563,6 +645,13 @@ public sealed partial class TableRow : RowBase
         protected override string GetNameCore() => row.Words;
     }
 #else
+    public override void OnApplyTemplate()
+    {
+        base.OnApplyTemplate();
+        Share();
+    }
+
+    /// <inheritdoc/>
     protected override void OnMouseDoubleClick(MouseButtonEventArgs e)
     {
         ArgumentNullException.ThrowIfNull(e);

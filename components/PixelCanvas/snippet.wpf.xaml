@@ -1,0 +1,1 @@
+<vs:PixelCanvas Height="240" ShowGrid="True" Source="{Binding Picture}"/>

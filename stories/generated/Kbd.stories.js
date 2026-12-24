@@ -13,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Kbd",
-  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Kbd","subtitle":"Single keys and shortcut combinations","id":"VS-AC-02"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Kbd","subtitle":"Keys, mouse buttons and shortcut combinations","id":"VS-AC-02"} }, context),
 };

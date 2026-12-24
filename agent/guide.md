@@ -83,7 +83,18 @@ public partial class MainWindow : AppWindow
 - Set `x:DataType` on the window or page for compiled bindings.
 - A web component without a control here is in `agent/snippets/<Name>.axaml`, ready to paste.
 - `Toast.Show(this, "Saved")` shows a message from any control.
+- Tools for the content below: `<vs:Toolbar>` with a `<vs:ToolGroup>` for each kind of tool. Groups wrap whole; `Stretch` fills the line, `AtEnd` goes to its far end.
+- A small picture to draw on or look at closely: `<vs:PixelCanvas Source="{Binding Picture}" StrokeStarted="…" StrokeMoved="…"/>`. Draw into your bitmap and call `Refresh()`. See the recipe `EditorPage`.
+- Many pictures: `<vs:Gallery ItemsSource="…" TileWidth="120" TileHeight="144">` with an `ItemTemplate`, never a WrapPanel in a ScrollViewer.
+- A 3D model: `<vs:ViewFrame Yaw="…" Pitch="…" ViewChanged="…">` around the control that draws it.
+- A few choices that need a sentence: `<vs:ChoiceCards>`. What an export holds: `<vs:PackageCard>`.
+- Before and after: `<vs:CompareView Before="…" After="…"/>`. A tip: `<vs:TipPanel/>`. What comes with a tier: `<vs:LockedContent>`.
+- An order that people change: `vs:Reorder.IsEnabled="True" vs:Reorder.Moved="Move"` on a ListBox, a TreeView or a Table, and `list.Move(e.From, e.To)` in the method.
+- The menu of a table row: `<vs:Table.RowMenu><MenuFlyout>…` with bindings to the item of the row.
+- From and to on one track: `<vs:RangeSlider Start="…" End="…"/>`. A picture size: `<vs:SizeField PixelWidth="…" PixelHeight="…"/>`. Any color: `<vs:ColorPicker Color="…"/>`.
+- `if (await Dialog.ConfirmAsync(this, "Delete 3 exports?", "You can’t undo this.", "Delete 3 files", danger: true))` asks for a yes. For a form: `await Dialog.ShowAsync<string>(this, dialog)`, which waits until `dialog.Close(name)`. A button with `IsCancel` closes by itself.
 - `await FilePicker.ShowAsync(this, new() { Accept = "Images: .png .jpg" })` asks for files and gives their paths. `Mode` also saves or chooses a folder.
+- An icon of your own: `Icons.Add("dice", "M4 4h16v16h-16Z")` when the app starts, then `Kind="dice"` like any other.
 - High contrast follows the computer. To offer it as a setting, set `HighContrast` on the theme.
 - The package carries its fonts. To leave them out, set `<VaporsoftFonts>Latin</VaporsoftFonts>` (no Japanese) or `None` in the project file.
 
@@ -115,6 +126,7 @@ dotnet add package Vaporsoft.DesignSystem.Wpf --version {{version}}
 - Text: `Style="{StaticResource Vs.Text.H2}"`, also `H1`, `H3`, `Lead`, `Body`, `Small`, `Row`, `Note`, `Key`, `Value`, `Mono`.
 - Icons: `<vs:Icon Kind="search"/>`. Before the text of a button or in a text field: `vs:Icon.Lead="search"`. The placeholder of a field: `vs:Vs.Placeholder`.
 - Files: `<vs:FileDrop Added="OnAdded"/>` takes dropped files, and `await FilePicker.ShowAsync(this, new() { Accept = "Images: .png .jpg" })` asks for them. Both as in Avalonia.
+- Tools, pictures, dialogs and the other parts for the content are used as in Avalonia. A `RowMenu` is a `ContextMenu`, and the picture of a `PixelCanvas` a `BitmapSource`. WPF has no `PipsPager`.
 - Other components: `agent/snippets/<Name>.xaml` in the package, ready to paste.
 
 ## WinUI 3
@@ -132,6 +144,8 @@ dotnet add package Vaporsoft.DesignSystem.WinUI
 - Text: `Style="{StaticResource Vs.Text.Note}"`. Colours: `{ThemeResource Vs.Brush.Ink}`.
 - Icons: `<vs:Icon Kind="search"/>`, and `vs:Icon.Lead="search"` on a button or a text field.
 - Files: `<vs:FileDrop Added="OnAdded"/>` takes dropped files, and `await FilePicker.ShowAsync(this, new() { Accept = "Images: .png .jpg" })`, from a window or a page, asks for them. Both as in Avalonia.
+- Tools, pictures, dialogs and the other parts for the content are used as in Avalonia, but for a few names: the buttons of a dialog say `vs:Dialog.IsCancel` and `vs:Dialog.IsDefault`, a bar between two panes is a `vs:GridSplitter`, and the picture of a `PixelCanvas` is a `WriteableBitmap`.
+- An order that people change: `vs:Reorder.IsEnabled="True"` on a ListView or a Table, and `Reorder.AddMovedHandler(list, Move)` in the code. A TreeView has `CanReorderItems` of its own.
 
 ## Web
 
@@ -173,7 +187,7 @@ npm install @vaporsoft-dev/design-system
 - Each component lists its stylesheets in `css`: load `core.min.css` first, then those. Or write the page and let the check print the lines: `npx vaporsoft-check page.html --css`. `css/vaporsoft.min.css` holds everything ({{cssAll}}) if you do not want to choose.
 - `data-theme` is `light` or `dark`, on `<html>` or on any wrapper.
 - Colours, when you draw something yourself: `var(--ink)`. The names are the same as for XAML, in lower case with dashes: `--line-strong`.
-- The script makes controls respond. It needs no setup, also for content added later. A `drop` gives its files with the event `vs:files`, and `vsFiles.open` asks for files your app lists; see the README of FileDrop and FilePicker.
+- The script makes controls respond. It needs no setup, also for content added later. A `drop` gives its files with the event `vs:files`, and `vsFiles.open` asks for files your app lists; see the README of FileDrop and FilePicker. `vsDialog.open(dialog)` shows a `dlg` over the page and gives the `value` of the button that was pressed.
 - An icon by name: `<svg class="i" aria-hidden="true"><use href="node_modules/@vaporsoft-dev/design-system/icons/glyphs.svg#search-16"/></svg>`. Leave out `-16` above 20 px. The file must come from the same site as the page.
 
 Which component:

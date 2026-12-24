@@ -3,7 +3,7 @@
             xmlns:vs="urn:vaporsoft" xmlns:app="using:Sample" x:Class="Sample.ListDetailsPage" x:DataType="app:Devices"
             Kanji="機" Number="02" Path="Sample / Devices" Title="Devices" Fill="True">
   <vs:AppPage.Actions>
-    <TextBox vs:Icon.Lead="search" PlaceholderText="Search devices" Text="{Binding Query}" Width="220"/>
+    <vs:SearchField PlaceholderText="Search devices" Shortcut="Mod K" Text="{Binding Query}" Width="220"/>
     <Button Classes="primary" vs:Icon.Lead="plus" Content="Add"/>
   </vs:AppPage.Actions>
 

@@ -99,6 +99,7 @@ const recipe = (name, text, page) => ({ name, text, avalonia: `agent/recipes/ava
 const recipes = [
   recipe('settings', 'A settings page: groups of rows, switches, choices, a row that opens.', 'SettingsPage'),
   recipe('list-details', 'A list with a search field, and the details of the selected row beside it.', 'ListDetailsPage'),
+  recipe('editor', 'A small picture to draw on, with a toolbar and a question before it is cleared.', 'EditorPage'),
   recipe('dashboard', 'Live numbers, a chart and meters.', 'DashboardPage'),
   recipe('sign-in', 'A form with labels, an error and one primary button.', 'SignInPage'),
   recipe('states', 'Empty, nothing found, loading and error.', 'StatesPage'),

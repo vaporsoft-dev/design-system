@@ -46,7 +46,7 @@ public sealed partial class VaporsoftTheme : ResourceDictionary
 
     static readonly List<WeakReference<Window>> Windows = [];
 
-    readonly ResourceDictionary _colors = File("Theme"), _glyphs = File("Glyphs"), _light = File("Icons.Light"), _dark = File("Icons.Dark");
+    readonly ResourceDictionary _colors = File("Theme"), _glyphs = File("Glyphs"), _own = new(), _light = File("Icons.Light"), _dark = File("Icons.Dark");
     ThemeChoice _choice;
 
     /// <summary>Makes the dictionary, in the theme of the computer.</summary>
@@ -59,6 +59,7 @@ public sealed partial class VaporsoftTheme : ResourceDictionary
         MergedDictionaries.Add(_colors);
         MergedDictionaries.Add(File("Tokens"));
         MergedDictionaries.Add(_glyphs);
+        MergedDictionaries.Add(_own);
         MergedDictionaries.Add(new ResourceDictionary { ThemeDictionaries = { ["Light"] = _light, ["Default"] = _dark } });
         foreach (var name in new[] { "Controls", "Base", "Chrome" }) MergedDictionaries.Add(File(name));
     }
@@ -97,6 +98,9 @@ public sealed partial class VaporsoftTheme : ResourceDictionary
     static VaporsoftTheme? Find(ResourceDictionary? resources) =>
         resources as VaporsoftTheme ?? resources?.MergedDictionaries.Select(Find).FirstOrDefault(t => t != null);
 
+    /// <summary>Adds an icon of the app. A dictionary that comes from a file takes nothing more, so these have their own.</summary>
+    internal bool Add(string key, ControlTemplate drawing) => !_glyphs.ContainsKey(key) && _own.TryAdd(key, drawing);
+
     /// <summary>Gives an element made in code a style of the theme.</summary>
     internal static void Dress(FrameworkElement element, string style) => element.Style = Application.Current.Resources[style] as Style;
 
@@ -109,7 +113,7 @@ public sealed partial class VaporsoftTheme : ResourceDictionary
     {
         if (OfApp is not { } app) return null;
         var from = key.StartsWith("Vs.Glyph.", StringComparison.Ordinal) ? app._glyphs : theme == ElementTheme.Dark ? app._dark : app._light;
-        return from.TryGetValue(key, out var drawing) ? drawing as ControlTemplate : null;
+        return from.TryGetValue(key, out var drawing) || app._own.TryGetValue(key, out drawing) ? drawing as ControlTemplate : null;
     }
 
     void Recolour(ResourceDictionary fluent, string theme)

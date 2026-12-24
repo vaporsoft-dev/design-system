@@ -79,6 +79,11 @@
   "wpf": "components/Choice/snippet.wpf.xaml",
   "avalonia": "components/Choice/snippet.avalonia.axaml"
  },
+ "ChoiceCards": {
+  "status": "converted",
+  "wpf": "components/ChoiceCards/snippet.wpf.xaml",
+  "avalonia": "components/ChoiceCards/snippet.avalonia.axaml"
+ },
  "CodeInput": {
   "status": "converted",
   "wpf": "components/CodeInput/snippet.wpf.xaml",
@@ -108,6 +113,11 @@
   "status": "converted",
   "wpf": "components/CompareSlider/snippet.wpf.xaml",
   "avalonia": "components/CompareSlider/snippet.avalonia.axaml"
+ },
+ "CompareView": {
+  "status": "converted",
+  "wpf": "components/CompareView/snippet.wpf.xaml",
+  "avalonia": "components/CompareView/snippet.avalonia.axaml"
  },
  "CopyButton": {
   "status": "converted",
@@ -244,6 +254,11 @@
   "wpf": "components/FormSection/snippet.wpf.xaml",
   "avalonia": "components/FormSection/snippet.avalonia.axaml"
  },
+ "Gallery": {
+  "status": "converted",
+  "wpf": "components/Gallery/snippet.wpf.xaml",
+  "avalonia": "components/Gallery/snippet.avalonia.axaml"
+ },
  "GlyphsCharts": {
   "status": "converted",
   "wpf": "components/GlyphsCharts/snippet.wpf.xaml",
@@ -379,6 +394,11 @@
   "wpf": "components/Loader/snippet.wpf.xaml",
   "avalonia": "components/Loader/snippet.avalonia.axaml"
  },
+ "LockedContent": {
+  "status": "converted",
+  "wpf": "components/LockedContent/snippet.wpf.xaml",
+  "avalonia": "components/LockedContent/snippet.avalonia.axaml"
+ },
  "Logo": {
   "status": "converted",
   "wpf": "components/Logo/snippet.wpf.xaml",
@@ -424,6 +444,11 @@
   "wpf": "components/NumberStepper/snippet.wpf.xaml",
   "avalonia": "components/NumberStepper/snippet.avalonia.axaml"
  },
+ "PackageCard": {
+  "status": "converted",
+  "wpf": "components/PackageCard/snippet.wpf.xaml",
+  "avalonia": "components/PackageCard/snippet.avalonia.axaml"
+ },
  "Pager": {
   "status": "converted",
   "wpf": "components/Pager/snippet.wpf.xaml",
@@ -438,6 +463,11 @@
   "status": "converted",
   "wpf": "components/Panel/snippet.wpf.xaml",
   "avalonia": "components/Panel/snippet.avalonia.axaml"
+ },
+ "PixelCanvas": {
+  "status": "converted",
+  "wpf": "components/PixelCanvas/snippet.wpf.xaml",
+  "avalonia": "components/PixelCanvas/snippet.avalonia.axaml"
  },
  "PlaceIcons": {
   "status": "converted",
@@ -479,6 +509,11 @@
   "wpf": "components/Progress/snippet.wpf.xaml",
   "avalonia": "components/Progress/snippet.avalonia.axaml"
  },
+ "RangeSlider": {
+  "status": "converted",
+  "wpf": "components/RangeSlider/snippet.wpf.xaml",
+  "avalonia": "components/RangeSlider/snippet.avalonia.axaml"
+ },
  "ReadmeView": {
   "status": "converted",
   "wpf": "components/ReadmeView/snippet.wpf.xaml",
@@ -488,6 +523,11 @@
   "status": "converted",
   "wpf": "components/ReleaseCard/snippet.wpf.xaml",
   "avalonia": "components/ReleaseCard/snippet.avalonia.axaml"
+ },
+ "Reorder": {
+  "status": "converted",
+  "wpf": "components/Reorder/snippet.wpf.xaml",
+  "avalonia": "components/Reorder/snippet.avalonia.axaml"
  },
  "RepoBadge": {
   "status": "converted",
@@ -533,6 +573,11 @@
   "status": "converted",
   "wpf": "components/Sidebar/snippet.wpf.xaml",
   "avalonia": "components/Sidebar/snippet.avalonia.axaml"
+ },
+ "SizeField": {
+  "status": "converted",
+  "wpf": "components/SizeField/snippet.wpf.xaml",
+  "avalonia": "components/SizeField/snippet.avalonia.axaml"
  },
  "Skeleton": {
   "status": "converted",
@@ -639,6 +684,11 @@
   "wpf": "components/Timeline/snippet.wpf.xaml",
   "avalonia": "components/Timeline/snippet.avalonia.axaml"
  },
+ "TipPanel": {
+  "status": "converted",
+  "wpf": "components/TipPanel/snippet.wpf.xaml",
+  "avalonia": "components/TipPanel/snippet.avalonia.axaml"
+ },
  "Toast": {
   "status": "converted",
   "wpf": "components/Toast/snippet.wpf.xaml",
@@ -663,6 +713,11 @@
   "status": "converted",
   "wpf": "components/UpdatePrompt/snippet.wpf.xaml",
   "avalonia": "components/UpdatePrompt/snippet.avalonia.axaml"
+ },
+ "ViewFrame": {
+  "status": "converted",
+  "wpf": "components/ViewFrame/snippet.wpf.xaml",
+  "avalonia": "components/ViewFrame/snippet.avalonia.axaml"
  },
  "ViewTypes": {
   "status": "converted",

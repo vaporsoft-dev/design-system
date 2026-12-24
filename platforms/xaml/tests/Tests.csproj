@@ -25,6 +25,8 @@
   </ItemGroup>
   <!-- The recipes of the agent guide: they compile here, and RecipeTests opens every page. -->
   <ItemGroup>
+    <!-- Plain sums for WinUI 3, which only runs on Windows. -->
+    <Compile Include="../windows/PixelPainter.cs" LinkBase="Windows" />
     <Compile Include="../../../agent/recipes/avalonia/*.cs" Exclude="../../../agent/recipes/avalonia/Program.cs" LinkBase="Recipes" />
     <AvaloniaXaml Include="../../../agent/recipes/avalonia/*.axaml" LinkBase="Recipes" />
     <AssemblyMetadata Include="AgentIndex" Value="$(MSBuildThisFileDirectory)../../../agent/index.json" />

@@ -1,16 +1,12 @@
-<Border xmlns:vs="urn:vaporsoft" Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="1" Padding="8,0" Height="48">
-  <Grid ColumnSpacing="4" ColumnDefinitions="Auto,Auto,Auto,Auto,*,Auto">
-    <ToggleButton Classes="ib2-tbar" IsChecked="True" AutomationProperties.Name="Select" VerticalAlignment="Center" Grid.Column="0">
-      <vs:Icon Kind="arrow-right" Foreground="{DynamicResource Vs.Brush.Carmine}"/>
-    </ToggleButton>
-    <ToggleButton Classes="ib2-tbar" AutomationProperties.Name="Crop" VerticalAlignment="Center" Grid.Column="1">
-      <vs:Icon Kind="expand" Foreground="{DynamicResource Vs.Brush.Soft}"/>
-    </ToggleButton>
-    <Border Background="{DynamicResource Vs.Brush.Line}" Width="1" Height="24" HorizontalAlignment="Left" Margin="4,0,4,0" VerticalAlignment="Center" Grid.Column="2"/>
-    <Button Classes="ib2-tbar" AutomationProperties.Name="Undo" VerticalAlignment="Center" Grid.Column="3">
-      <vs:Icon Kind="refresh" Foreground="{DynamicResource Vs.Brush.Soft}"/>
-    </Button>
-    <Border HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="4"/>
-    <Button Classes="primary small" VerticalAlignment="Center" Grid.Column="5" Content="SAVE"/>
-  </Grid>
-</Border>
+<vs:Toolbar xmlns:vs="urn:vaporsoft" AutomationProperties.Name="Tools">
+  <vs:ToolGroup>
+    <ToggleButton vs:Icon.Lead="cursor" ToolTip.Tip="Select" IsChecked="True"/>
+    <ToggleButton vs:Icon.Lead="crop" ToolTip.Tip="Crop"/>
+  </vs:ToolGroup>
+  <vs:ToolGroup>
+    <Button Classes="ghost" vs:Icon.Lead="undo" ToolTip.Tip="Undo"/>
+  </vs:ToolGroup>
+  <vs:ToolGroup AtEnd="True">
+    <Button Classes="primary" Content="Save"/>
+  </vs:ToolGroup>
+</vs:Toolbar>

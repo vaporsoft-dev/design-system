@@ -3,7 +3,7 @@
             xmlns:vs="urn:vaporsoft" xmlns:app="clr-namespace:Sample" x:Class="Sample.ListDetailsPage"
             Kanji="機" Number="02" Path="Sample / Devices" Title="Devices" Fill="True">
   <vs:AppPage.Actions>
-    <TextBox vs:Icon.Lead="search" vs:Vs.Placeholder="Search devices" Text="{Binding Query, UpdateSourceTrigger=PropertyChanged}" Width="220"/>
+    <vs:SearchField vs:Vs.Placeholder="Search devices" Shortcut="Mod K" Text="{Binding Query, UpdateSourceTrigger=PropertyChanged}" Width="220"/>
     <Button Style="{StaticResource Vs.Button.Primary}" vs:Icon.Lead="plus" Content="Add"/>
   </vs:AppPage.Actions>
 

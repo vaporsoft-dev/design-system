@@ -388,4 +388,78 @@
   </Style>
   <!-- What an icon with an unknown name looks like. -->
   <ControlTemplate x:Key="Vs.Icon.Unknown" TargetType="ContentControl"><Path Data="M0.5,0.5 H15.5 V15.5 H0.5 Z L15.5,15.5 M15.5,0.5 L0.5,15.5" Stretch="Uniform" Stroke="{TemplateBinding Foreground}"/></ControlTemplate>
+
+  <!-- ===================== the keys of a shortcut ===================== -->
+  <Style x:Key="Vs.KeyCaps.Key" TargetType="ContentPresenter">
+    <Setter Property="Background" Value="{ThemeResource Vs.Brush.Panel}"/>
+    <Setter Property="BorderBrush" Value="{ThemeResource Vs.Brush.LineStrong}"/>
+    <Setter Property="BorderThickness" Value="1,1,1,2"/>
+    <Setter Property="CornerRadius" Value="2"/>
+    <Setter Property="Padding" Value="4,0"/>
+    <Setter Property="MinWidth" Value="20"/>
+    <Setter Property="Height" Value="20"/>
+    <Setter Property="Foreground" Value="{ThemeResource Vs.Brush.Soft}"/>
+    <Setter Property="FontWeight" Value="Medium"/>
+  </Style>
+  <Style x:Key="Vs.KeyCaps.Flat" TargetType="ContentPresenter" BasedOn="{StaticResource Vs.KeyCaps.Key}">
+    <Setter Property="Background" Value="{ThemeResource Vs.Brush.Well}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+  </Style>
+  <Style x:Key="Vs.KeyCaps.Ink" TargetType="ContentPresenter" BasedOn="{StaticResource Vs.KeyCaps.Key}">
+    <Setter Property="Background" Value="{ThemeResource Vs.Brush.Ink}"/>
+    <Setter Property="BorderBrush" Value="{ThemeResource Vs.Brush.Ink}"/>
+    <Setter Property="Foreground" Value="{ThemeResource Vs.Brush.Bg}"/>
+  </Style>
+  <Style x:Key="Vs.KeyCaps.Cap" TargetType="ContentPresenter" BasedOn="{StaticResource Vs.KeyCaps.Key}">
+    <Setter Property="BorderThickness" Value="1,1,1,3"/>
+    <Setter Property="Padding" Value="5,3"/>
+    <Setter Property="MinWidth" Value="28"/>
+    <Setter Property="Height" Value="28"/>
+    <Setter Property="Foreground" Value="{ThemeResource Vs.Brush.Ink}"/>
+  </Style>
+  <Style x:Key="Vs.KeyCaps.Text" TargetType="ContentPresenter" BasedOn="{StaticResource Vs.KeyCaps.Key}">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderThickness" Value="0,0,0,1"/>
+    <Setter Property="CornerRadius" Value="0"/>
+    <Setter Property="Padding" Value="2,0"/>
+    <Setter Property="MinWidth" Value="0"/>
+    <Setter Property="Foreground" Value="{ThemeResource Vs.Brush.Ink}"/>
+  </Style>
+
+  <!-- ===================== a slider with colours in its track ===================== -->
+  <Style x:Key="Vs.Slider.Ramp" TargetType="Slider">
+    <Setter Property="Height" Value="22"/>
+    <Setter Property="IsThumbToolTipEnabled" Value="False"/>
+    <Setter Property="ManipulationMode" Value="None"/>
+    <Setter Property="UseSystemFocusVisuals" Value="True"/>
+    <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource Vs.Brush.Focus}"/>
+    <Setter Property="FocusVisualPrimaryThickness" Value="2"/>
+    <Setter Property="FocusVisualSecondaryThickness" Value="0"/>
+    <Setter Property="FocusVisualMargin" Value="-4"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Slider">
+          <Grid x:Name="SliderContainer" Background="Transparent">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal"/>
+                <VisualState x:Name="PointerOver"/>
+                <VisualState x:Name="Pressed"/>
+                <VisualState x:Name="Disabled"><VisualState.Setters><Setter Target="SliderContainer.Opacity" Value="0.4"/></VisualState.Setters></VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Grid x:Name="HorizontalTemplate">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <!-- Half a thumb narrower, so that each colour stands under the middle of the thumb. -->
+              <Rectangle x:Name="HorizontalTrackRect" Grid.ColumnSpan="3" Height="8" Margin="8,0" VerticalAlignment="Center" Fill="{Binding (vs:SliderTrack.Brush), RelativeSource={RelativeSource TemplatedParent}}"/>
+              <Rectangle x:Name="HorizontalDecreaseRect" Fill="Transparent"/>
+              <Thumb x:Name="HorizontalThumb" Grid.Column="1" Width="16" Height="16" AutomationProperties.AccessibilityView="Raw">
+                <Thumb.Template><ControlTemplate TargetType="Thumb"><Border Background="{ThemeResource Vs.Brush.Panel}" BorderBrush="{ThemeResource Vs.Brush.CarmineFill}" BorderThickness="2" CornerRadius="2"/></ControlTemplate></Thumb.Template>
+              </Thumb>
+            </Grid>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
 </ResourceDictionary>

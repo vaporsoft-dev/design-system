@@ -18,6 +18,7 @@ public partial class MainWindow : AppWindow
     [
         new("System", "Dashboard", "gauge", () => new DashboardPage()),
         new("System", "Devices", "server", () => new ListDetailsPage()),
+        new("System", "Editor", "brush", () => new EditorPage()),
         new("App", "States", "layers", () => new StatesPage()),
         new("App", "Sign in", "log-in", () => new SignInPage()),
         new("App", "Settings", "settings", () => new SettingsPage()),

@@ -1,10 +1,14 @@
-<div class="cp">
-  <div class="cp-sq"><i></i></div>
-  <div class="cp-hue"><i></i></div>
+<div class="cp" role="group" aria-label="Color">
+  <div class="cp-sq" tabindex="0" role="group" aria-label="Strength and brightness"><i></i></div>
+  <div class="cp-hue" tabindex="0" role="slider" aria-label="Hue" aria-valuemin="0" aria-valuemax="360" aria-valuenow="352"><i></i></div>
   <div class="cp-sw">
-    <i class="on" style="--c:var(--carmine)"></i>
-    <i style="--c:var(--ink)"></i>
-    <i style="--c:var(--info)"></i>
+    <button type="button" class="on" style="--c:#a11f31" aria-label="#A11F31"></button>
+    <button type="button" style="--c:#07080b" aria-label="#07080B"></button>
+    <button type="button" style="--c:#175cd3" aria-label="#175CD3"></button>
   </div>
-  <span class="iw"><input type="text" value="#A11F31" aria-label="Hex"></span>
+  <div class="cp-in">
+    <span class="cp-now"></span>
+    <span class="iw"><input type="text" value="#A11F31" maxlength="7" aria-label="Hex"></span>
+    <button class="ib2" data-keep type="button" aria-label="Keep this color"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M11.5 3.5V19.5M3.5 11.5H19.5"/></svg></button>
+  </div>
 </div>

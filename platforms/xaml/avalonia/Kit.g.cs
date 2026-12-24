@@ -9,6 +9,7 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
 using Avalonia.Data;
 using Avalonia.Media;
+using Avalonia.Media.Imaging;
 using Avalonia.Metadata;
 
 namespace Vaporsoft;
@@ -76,6 +77,58 @@ public enum SortOrder
     Descending,
 }
 
+/// <summary>How wide a dialog gets.</summary>
+public enum DialogSize
+{
+    /// <summary>420, for a question.</summary>
+    Small,
+    /// <summary>520, for a few fields.</summary>
+    Medium,
+    /// <summary>640, for a form.</summary>
+    Large,
+    /// <summary>800, for a form in two columns or a table.</summary>
+    Wide,
+}
+
+/// <summary>The mouse buttons that move a picture.</summary>
+public enum CanvasPan
+{
+    /// <summary>The middle one.</summary>
+    Middle,
+    /// <summary>The middle and the right one.</summary>
+    MiddleAndRight,
+    /// <summary>Every one, for a picture to look at.</summary>
+    Any,
+}
+
+/// <summary>What shows through a transparent picture.</summary>
+public enum CanvasBackdrop
+{
+    /// <summary>A checkerboard.</summary>
+    Checker,
+    /// <summary>White.</summary>
+    Light,
+    /// <summary>Near black.</summary>
+    Dark,
+    /// <summary>The background of the canvas.</summary>
+    None,
+}
+
+/// <summary>How the keys of a shortcut are drawn.</summary>
+public enum KeyLook
+{
+    /// <summary>On a frame with a thicker lower edge.</summary>
+    Key,
+    /// <summary>With an even frame, for menus and tables.</summary>
+    Flat,
+    /// <summary>On an ink plate, for a first start and an empty state.</summary>
+    Ink,
+    /// <summary>As a large key with its name in the corner, for a list of shortcuts.</summary>
+    Cap,
+    /// <summary>As text with a line below, for running text.</summary>
+    Text,
+}
+
 /// <summary>An operating system.</summary>
 public enum Platform
 {
@@ -88,7 +141,7 @@ public enum Platform
 }
 
 /// <summary>The window of an app: title bar, sidebar, page and status bar.</summary>
-/// <remarks><para>Use: As the main window of every app. It draws the title bar and shows toasts.</para><para>Not: For a dialog; use a plain Window.</para><para>Content: The page: an AppPage, or a ContentControl bound to the current one.</para></remarks>
+/// <remarks><para>Use: As the main window of every app. It draws the title bar and shows toasts.</para><para>Not: For a dialog; use Dialog.</para><para>Content: The page: an AppPage, or a ContentControl bound to the current one.</para></remarks>
 /// <example><code>
 /// &lt;vs:AppWindow xmlns="https://github.com/avaloniaui" xmlns:vs="urn:vaporsoft"
 ///               Title="Sample" Mark="彰" Look="Studio" Width="1200" Height="800"&gt;
@@ -498,6 +551,15 @@ public partial class Table : TemplatedControl
     /// <summary>The height of a row.</summary>
     public double RowHeight { get => GetValue(RowHeightProperty); set => SetValue(RowHeightProperty, value); }
 
+    /// <summary>Defines the <see cref="RowMenu"/> property.</summary>
+    public static readonly StyledProperty<FlyoutBase?> RowMenuProperty = AvaloniaProperty.Register<Table, FlyoutBase?>(nameof(RowMenu));
+    /// <summary>The menu of a row, by right click. Its lines bind to the item of the row.</summary>
+    public FlyoutBase? RowMenu { get => GetValue(RowMenuProperty); set => SetValue(RowMenuProperty, value); }
+
+    /// <summary>A share from 0 to 1, shown as a bar behind the row.</summary>
+    [AssignBinding, InheritDataTypeFromItems(nameof(ItemsSource))]
+    public BindingBase? RowShare { get; set; }
+
     /// <summary>Defines the <see cref="EmptyTitle"/> property.</summary>
     public static readonly StyledProperty<string?> EmptyTitleProperty = AvaloniaProperty.Register<Table, string?>(nameof(EmptyTitle), "Nothing here");
     /// <summary>What an empty table says.</summary>
@@ -561,6 +623,16 @@ public partial class Column : StyledElement
     public static readonly StyledProperty<bool> CanSortProperty = AvaloniaProperty.Register<Column, bool>(nameof(CanSort), true);
     /// <summary>Whether a click on the header sorts.</summary>
     public bool CanSort { get => GetValue(CanSortProperty); set => SetValue(CanSortProperty, value); }
+
+    /// <summary>Defines the <see cref="FirstSort"/> property.</summary>
+    public static readonly StyledProperty<SortOrder> FirstSortProperty = AvaloniaProperty.Register<Column, SortOrder>(nameof(FirstSort));
+    /// <summary>How the first click on the header sorts. None sorts numbers from high to low, and all else from low to high.</summary>
+    public SortOrder FirstSort { get => GetValue(FirstSortProperty); set => SetValue(FirstSortProperty, value); }
+
+    /// <summary>Defines the <see cref="IsVisible"/> property.</summary>
+    public static readonly StyledProperty<bool> IsVisibleProperty = AvaloniaProperty.Register<Column, bool>(nameof(IsVisible), true);
+    /// <summary>Shows the column.</summary>
+    public bool IsVisible { get => GetValue(IsVisibleProperty); set => SetValue(IsVisibleProperty, value); }
 
     /// <summary>Something else than text in the cells.</summary>
     [InheritDataTypeFromItems(nameof(Table.ItemsSource), AncestorType = typeof(Table))]
@@ -1052,6 +1124,619 @@ public partial class FileDrop : TemplatedControl
     public string? Hint { get => GetValue(HintProperty); set => SetValue(HintProperty, value); }
 }
 
+/// <summary>A question or a form over the dimmed page of the window. Dialogs can stack.</summary>
+/// <remarks><para>Use: For a decision that stops everything else. From code: if (await Dialog.ConfirmAsync(this, "Delete 3 exports?", "You can’t undo this.", "Delete 3 files", danger: true)). For a form: var name = await Dialog.ShowAsync&lt;string&gt;(this, dialog), which waits until dialog.Close(name).</para><para>Not: For a message; use Toast. For a long form; use a page. For files; use FilePicker.</para><para>Content: What happens, or the fields. It scrolls when the window is too low. A form starts in its first field, a question on its safest button.</para></remarks>
+/// <example><code>
+/// &lt;vs:Dialog Title="Rename recipe" xmlns="https://github.com/avaloniaui" xmlns:vs="urn:vaporsoft"&gt;
+///   &lt;TextBox Text="Neon alley"/&gt;
+///   &lt;vs:Dialog.Actions&gt;&lt;Button Content="Cancel" IsCancel="True"/&gt;&lt;Button Content="Rename" Classes="primary" IsDefault="True"/&gt;&lt;/vs:Dialog.Actions&gt;
+/// &lt;/vs:Dialog&gt;
+/// </code></example>
+public partial class Dialog : ContentControl
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(Dialog);
+
+    /// <summary>Defines the <see cref="Title"/> property.</summary>
+    public static readonly StyledProperty<string?> TitleProperty = AvaloniaProperty.Register<Dialog, string?>(nameof(Title));
+    /// <summary>The decision, such as Delete 3 exports?</summary>
+    public string? Title { get => GetValue(TitleProperty); set => SetValue(TitleProperty, value); }
+
+    /// <summary>Defines the <see cref="Icon"/> property.</summary>
+    public static readonly StyledProperty<string?> IconProperty = AvaloniaProperty.Register<Dialog, string?>(nameof(Icon));
+    /// <summary>The name of an icon before the title.</summary>
+    public string? Icon { get => GetValue(IconProperty); set => SetValue(IconProperty, value); }
+
+    /// <summary>Defines the <see cref="Size"/> property.</summary>
+    public static readonly StyledProperty<DialogSize> SizeProperty = AvaloniaProperty.Register<Dialog, DialogSize>(nameof(Size));
+    /// <summary>The widest it gets.</summary>
+    public DialogSize Size { get => GetValue(SizeProperty); set => SetValue(SizeProperty, value); }
+
+    /// <summary>Defines the <see cref="IsDanger"/> property.</summary>
+    public static readonly StyledProperty<bool> IsDangerProperty = AvaloniaProperty.Register<Dialog, bool>(nameof(IsDanger));
+    /// <summary>It can’t be undone: a warning before the title.</summary>
+    public bool IsDanger { get => GetValue(IsDangerProperty); set => SetValue(IsDangerProperty, value); }
+
+    /// <summary>Defines the <see cref="Actions"/> property.</summary>
+    public static readonly DirectProperty<Dialog, Controls> ActionsProperty = AvaloniaProperty.RegisterDirect<Dialog, Controls>(nameof(Actions), o => o.Actions);
+    /// <summary>The buttons at the end of the foot, the main one last. One with IsCancel closes the dialog, and Esc presses it. Enter presses the one with IsDefault.</summary>
+    public Controls Actions { get; } = [];
+
+    /// <summary>Defines the <see cref="Note"/> property.</summary>
+    public static readonly StyledProperty<object?> NoteProperty = AvaloniaProperty.Register<Dialog, object?>(nameof(Note));
+    /// <summary>What stands at the start of the foot: a hint, a status or a second action.</summary>
+    public object? Note { get => GetValue(NoteProperty); set => SetValue(NoteProperty, value); }
+
+    /// <summary>Defines the <see cref="ShowClose"/> property.</summary>
+    public static readonly StyledProperty<bool> ShowCloseProperty = AvaloniaProperty.Register<Dialog, bool>(nameof(ShowClose), true);
+    /// <summary>Whether there is a close button beside the title.</summary>
+    public bool ShowClose { get => GetValue(ShowCloseProperty); set => SetValue(ShowCloseProperty, value); }
+
+    /// <summary>Defines the <see cref="ClosesOutside"/> property.</summary>
+    public static readonly StyledProperty<bool> ClosesOutsideProperty = AvaloniaProperty.Register<Dialog, bool>(nameof(ClosesOutside));
+    /// <summary>Whether a click beside the dialog closes it too.</summary>
+    public bool ClosesOutside { get => GetValue(ClosesOutsideProperty); set => SetValue(ClosesOutsideProperty, value); }
+}
+
+/// <summary>A bar of tools in groups. When it gets narrow, whole groups move to the next line.</summary>
+/// <remarks><para>Use: For the tools for the content below it. Give it a name with AutomationProperties.Name.</para><para>Not: For the actions of a page; use AppPage.Actions.</para><para>Content: ToolGroup elements.</para></remarks>
+/// <example><code>
+/// &lt;vs:Toolbar AutomationProperties.Name="Drawing"&gt;
+///   &lt;vs:ToolGroup&gt;&lt;ToggleButton vs:Icon.Lead="brush" ToolTip.Tip="Brush"/&gt;&lt;ToggleButton vs:Icon.Lead="eraser" ToolTip.Tip="Eraser"/&gt;&lt;/vs:ToolGroup&gt;
+///   &lt;vs:ToolGroup Stretch="True" MaxWidth="320"&gt;&lt;TextBlock Classes="note" Text="Size"/&gt;&lt;Slider Minimum="1" Maximum="64"/&gt;&lt;/vs:ToolGroup&gt;
+///   &lt;vs:ToolGroup AtEnd="True"&gt;&lt;Button Classes="primary" Content="Save"/&gt;&lt;/vs:ToolGroup&gt;
+/// &lt;/vs:Toolbar&gt;
+/// </code></example>
+public partial class Toolbar : ItemsControl
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(Toolbar);
+
+}
+
+/// <summary>Tools that belong together in a Toolbar. They stay on one line.</summary>
+/// <remarks><para>Use: In a Toolbar, one for each kind of tool.</para><para>Not: For one choice out of a few with names; use Segments, which can stand in a group.</para><para>Content: Buttons and toggle buttons with an icon, a slider, a field, a short text.</para></remarks>
+/// <example><code>
+/// &lt;vs:ToolGroup&gt;&lt;Button vs:Icon.Lead="undo" ToolTip.Tip="Undo"/&gt;&lt;Button vs:Icon.Lead="redo" ToolTip.Tip="Redo"/&gt;&lt;/vs:ToolGroup&gt;
+/// </code></example>
+public partial class ToolGroup : ItemsControl
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(ToolGroup);
+
+    /// <summary>Defines the <see cref="Stretch"/> property.</summary>
+    public static readonly StyledProperty<bool> StretchProperty = AvaloniaProperty.Register<ToolGroup, bool>(nameof(Stretch));
+    /// <summary>Takes the space that is left on its line, up to its MaxWidth. The last tool in it gets wider. One on a line.</summary>
+    public bool Stretch { get => GetValue(StretchProperty); set => SetValue(StretchProperty, value); }
+
+    /// <summary>Defines the <see cref="AtEnd"/> property.</summary>
+    public static readonly StyledProperty<bool> AtEndProperty = AvaloniaProperty.Register<ToolGroup, bool>(nameof(AtEnd));
+    /// <summary>Stands at the far end of its line, with the groups after it.</summary>
+    public bool AtEnd { get => GetValue(AtEndProperty); set => SetValue(AtEndProperty, value); }
+}
+
+/// <summary>A picture pixel by pixel, to look at or to draw on: zoom, pan, a grid and a backdrop.</summary>
+/// <remarks><para>Use: In an editor and a viewer for small pictures. The wheel zooms at the pointer, + - and 0 zoom, the arrows and the middle button pan. For drawing handle StrokeStarted, StrokeMoved and StrokeEnded, change your bitmap and call Refresh().</para><para>Not: For a picture that only has to be seen; use Image.</para></remarks>
+/// <example><code>
+/// &lt;vs:PixelCanvas Source="{Binding Picture}" Zoom="{Binding Zoom}" ShowGrid="{Binding Grid}"/&gt;
+/// </code></example>
+public partial class PixelCanvas : TemplatedControl
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(PixelCanvas);
+
+    /// <summary>Defines the <see cref="Source"/> property.</summary>
+    public static readonly StyledProperty<Bitmap?> SourceProperty = AvaloniaProperty.Register<PixelCanvas, Bitmap?>(nameof(Source));
+    /// <summary>The picture. Its size in pixels is the size of the canvas.</summary>
+    public Bitmap? Source { get => GetValue(SourceProperty); set => SetValue(SourceProperty, value); }
+
+    /// <summary>Defines the <see cref="Layers"/> property.</summary>
+    public static readonly StyledProperty<IEnumerable?> LayersProperty = AvaloniaProperty.Register<PixelCanvas, IEnumerable?>(nameof(Layers));
+    /// <summary>More bitmaps over it, such as a selection. Each covers the whole picture.</summary>
+    public IEnumerable? Layers { get => GetValue(LayersProperty); set => SetValue(LayersProperty, value); }
+
+    /// <summary>Defines the <see cref="Zoom"/> property.</summary>
+    public static readonly StyledProperty<double> ZoomProperty = AvaloniaProperty.Register<PixelCanvas, double>(nameof(Zoom), 1, defaultBindingMode: BindingMode.TwoWay, coerce: KeepZoom);
+    /// <summary>How much larger than when it just fits.</summary>
+    public double Zoom { get => GetValue(ZoomProperty); set => SetValue(ZoomProperty, value); }
+
+    /// <summary>Defines the <see cref="MaxZoom"/> property.</summary>
+    public static readonly StyledProperty<double> MaxZoomProperty = AvaloniaProperty.Register<PixelCanvas, double>(nameof(MaxZoom), 16);
+    /// <summary>The most it zooms.</summary>
+    public double MaxZoom { get => GetValue(MaxZoomProperty); set => SetValue(MaxZoomProperty, value); }
+
+    /// <summary>Defines the <see cref="Pan"/> property.</summary>
+    public static readonly StyledProperty<Vector> PanProperty = AvaloniaProperty.Register<PixelCanvas, Vector>(nameof(Pan), defaultBindingMode: BindingMode.TwoWay);
+    /// <summary>How far the picture is moved from the middle.</summary>
+    public Vector Pan { get => GetValue(PanProperty); set => SetValue(PanProperty, value); }
+
+    /// <summary>Defines the <see cref="PanWith"/> property.</summary>
+    public static readonly StyledProperty<CanvasPan> PanWithProperty = AvaloniaProperty.Register<PixelCanvas, CanvasPan>(nameof(PanWith), CanvasPan.MiddleAndRight);
+    /// <summary>The mouse buttons that pan. The others draw.</summary>
+    public CanvasPan PanWith { get => GetValue(PanWithProperty); set => SetValue(PanWithProperty, value); }
+
+    /// <summary>Defines the <see cref="ShowGrid"/> property.</summary>
+    public static readonly StyledProperty<bool> ShowGridProperty = AvaloniaProperty.Register<PixelCanvas, bool>(nameof(ShowGrid));
+    /// <summary>Lines between the pixels, once they are large enough.</summary>
+    public bool ShowGrid { get => GetValue(ShowGridProperty); set => SetValue(ShowGridProperty, value); }
+
+    /// <summary>Defines the <see cref="Backdrop"/> property.</summary>
+    public static readonly StyledProperty<CanvasBackdrop> BackdropProperty = AvaloniaProperty.Register<PixelCanvas, CanvasBackdrop>(nameof(Backdrop));
+    /// <summary>What shows through a transparent picture.</summary>
+    public CanvasBackdrop Backdrop { get => GetValue(BackdropProperty); set => SetValue(BackdropProperty, value); }
+
+    /// <summary>Defines the <see cref="CheckerSize"/> property.</summary>
+    public static readonly StyledProperty<int> CheckerSizeProperty = AvaloniaProperty.Register<PixelCanvas, int>(nameof(CheckerSize), 1);
+    /// <summary>How many pixels of the picture a square of the checkerboard covers.</summary>
+    public int CheckerSize { get => GetValue(CheckerSizeProperty); set => SetValue(CheckerSizeProperty, value); }
+
+    /// <summary>Defines the <see cref="Overlay"/> property.</summary>
+    public static readonly StyledProperty<object?> OverlayProperty = AvaloniaProperty.Register<PixelCanvas, object?>(nameof(Overlay));
+    /// <summary>A control over the picture for what the app draws itself. Bind to Frame, which says where the pixels are.</summary>
+    public object? Overlay { get => GetValue(OverlayProperty); set => SetValue(OverlayProperty, value); }
+}
+
+/// <summary>Pictures or cards in as many columns as fit. Only the tiles in view exist, so it can hold many thousands.</summary>
+/// <remarks><para>Use: For a folder of pictures, or a set to choose from.</para><para>Not: For values to compare; use Table. For a few cards; use CardGrid.</para><para>Content: An ItemTemplate says what a tile shows.</para></remarks>
+/// <example><code>
+/// &lt;vs:Gallery ItemsSource="{Binding Pictures}" SelectedItem="{Binding Selected}" TileWidth="120" TileHeight="144"/&gt;
+/// </code></example>
+public partial class Gallery : ListBox
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(Gallery);
+
+    /// <summary>Defines the <see cref="TileWidth"/> property.</summary>
+    public static readonly StyledProperty<double> TileWidthProperty = AvaloniaProperty.Register<Gallery, double>(nameof(TileWidth), 128);
+    /// <summary>The width of a tile.</summary>
+    public double TileWidth { get => GetValue(TileWidthProperty); set => SetValue(TileWidthProperty, value); }
+
+    /// <summary>Defines the <see cref="TileHeight"/> property.</summary>
+    public static readonly StyledProperty<double> TileHeightProperty = AvaloniaProperty.Register<Gallery, double>(nameof(TileHeight), 128);
+    /// <summary>The height of a tile.</summary>
+    public double TileHeight { get => GetValue(TileHeightProperty); set => SetValue(TileHeightProperty, value); }
+
+    /// <summary>Defines the <see cref="Spacing"/> property.</summary>
+    public static readonly StyledProperty<double> SpacingProperty = AvaloniaProperty.Register<Gallery, double>(nameof(Spacing), 8);
+    /// <summary>The space between two tiles.</summary>
+    public double Spacing { get => GetValue(SpacingProperty); set => SetValue(SpacingProperty, value); }
+
+    /// <summary>Defines the <see cref="Stretch"/> property.</summary>
+    public static readonly StyledProperty<bool> StretchProperty = AvaloniaProperty.Register<Gallery, bool>(nameof(Stretch));
+    /// <summary>Makes the tiles wider, so that they fill the width.</summary>
+    public bool Stretch { get => GetValue(StretchProperty); set => SetValue(StretchProperty, value); }
+}
+
+/// <summary>A frame around a 3D view: a drag turns the model, the wheel zooms at the pointer, and buttons show its sides. Your view draws what the angles say.</summary>
+/// <remarks><para>Use: For one model that people look at from all sides.</para><para>Not: For flat pictures; use PixelCanvas.</para><para>Content: The control that draws. It redraws on ViewChanged.</para></remarks>
+/// <example><code>
+/// &lt;vs:ViewFrame Yaw="30" Pitch="20" Height="280" HorizontalContentAlignment="Center" AutomationProperties.Name="Box"&gt;&lt;vs:Icon Kind="cube" Size="96" VerticalAlignment="Center"/&gt;&lt;/vs:ViewFrame&gt;
+/// </code></example>
+public partial class ViewFrame : ContentControl
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(ViewFrame);
+
+    /// <summary>Defines the <see cref="Yaw"/> property.</summary>
+    public static readonly StyledProperty<double> YawProperty = AvaloniaProperty.Register<ViewFrame, double>(nameof(Yaw), defaultBindingMode: BindingMode.TwoWay, coerce: CoerceYaw);
+    /// <summary>How far around the model, in degrees from 0 to 360. 90 is its right side.</summary>
+    public double Yaw { get => GetValue(YawProperty); set => SetValue(YawProperty, value); }
+
+    /// <summary>Defines the <see cref="Pitch"/> property.</summary>
+    public static readonly StyledProperty<double> PitchProperty = AvaloniaProperty.Register<ViewFrame, double>(nameof(Pitch), defaultBindingMode: BindingMode.TwoWay, coerce: CoercePitch);
+    /// <summary>How far above the model, in degrees from -89 to 89.</summary>
+    public double Pitch { get => GetValue(PitchProperty); set => SetValue(PitchProperty, value); }
+
+    /// <summary>Defines the <see cref="Zoom"/> property.</summary>
+    public static readonly StyledProperty<double> ZoomProperty = AvaloniaProperty.Register<ViewFrame, double>(nameof(Zoom), 1, defaultBindingMode: BindingMode.TwoWay, coerce: CoerceZoom);
+    /// <summary>How large the model is.</summary>
+    public double Zoom { get => GetValue(ZoomProperty); set => SetValue(ZoomProperty, value); }
+
+    /// <summary>Defines the <see cref="Offset"/> property.</summary>
+    public static readonly StyledProperty<Vector> OffsetProperty = AvaloniaProperty.Register<ViewFrame, Vector>(nameof(Offset), defaultBindingMode: BindingMode.TwoWay);
+    /// <summary>How far the model is moved to the right and down, in heights of the view.</summary>
+    public Vector Offset { get => GetValue(OffsetProperty); set => SetValue(OffsetProperty, value); }
+
+    /// <summary>Defines the <see cref="MinZoom"/> property.</summary>
+    public static readonly StyledProperty<double> MinZoomProperty = AvaloniaProperty.Register<ViewFrame, double>(nameof(MinZoom), 0.25);
+    /// <summary>The smallest zoom.</summary>
+    public double MinZoom { get => GetValue(MinZoomProperty); set => SetValue(MinZoomProperty, value); }
+
+    /// <summary>Defines the <see cref="MaxZoom"/> property.</summary>
+    public static readonly StyledProperty<double> MaxZoomProperty = AvaloniaProperty.Register<ViewFrame, double>(nameof(MaxZoom), 8);
+    /// <summary>The largest zoom.</summary>
+    public double MaxZoom { get => GetValue(MaxZoomProperty); set => SetValue(MaxZoomProperty, value); }
+
+    /// <summary>Defines the <see cref="IsTurning"/> property.</summary>
+    public static readonly StyledProperty<bool> IsTurningProperty = AvaloniaProperty.Register<ViewFrame, bool>(nameof(IsTurning), defaultBindingMode: BindingMode.TwoWay);
+    /// <summary>Turns the model by itself. It stands still while it is hidden or held, and where less motion is wanted.</summary>
+    public bool IsTurning { get => GetValue(IsTurningProperty); set => SetValue(IsTurningProperty, value); }
+
+    /// <summary>Defines the <see cref="TurnSpeed"/> property.</summary>
+    public static readonly StyledProperty<double> TurnSpeedProperty = AvaloniaProperty.Register<ViewFrame, double>(nameof(TurnSpeed), 30);
+    /// <summary>How many degrees it turns in a second.</summary>
+    public double TurnSpeed { get => GetValue(TurnSpeedProperty); set => SetValue(TurnSpeedProperty, value); }
+
+    /// <summary>Defines the <see cref="ShowTools"/> property.</summary>
+    public static readonly StyledProperty<bool> ShowToolsProperty = AvaloniaProperty.Register<ViewFrame, bool>(nameof(ShowTools), true);
+    /// <summary>Shows the buttons below the view.</summary>
+    public bool ShowTools { get => GetValue(ShowToolsProperty); set => SetValue(ShowToolsProperty, value); }
+}
+
+/// <summary>Two to four ways to do something as cards, one of them chosen.</summary>
+/// <remarks><para>Use: When each choice needs a name and a sentence, such as the presets of an export.</para><para>Not: For short names; use Segments. For more than about four; use RadioButton.</para><para>Content: ChoiceCard elements, or items with the bindings.</para></remarks>
+/// <example><code>
+/// &lt;vs:ChoiceCards SelectedIndex="0"&gt;&lt;vs:ChoiceCard Title="Blank" Text="Start with nothing." Icon="file"/&gt;&lt;vs:ChoiceCard Title="From a picture" Text="Take its size and colors." Icon="image"/&gt;&lt;/vs:ChoiceCards&gt;
+/// </code></example>
+public partial class ChoiceCards : ListBox
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(ChoiceCards);
+
+    /// <summary>The name of a choice.</summary>
+    [AssignBinding, InheritDataTypeFromItems(nameof(ItemsSource))]
+    public BindingBase? TitleBinding { get; set; }
+
+    /// <summary>What it does.</summary>
+    [AssignBinding, InheritDataTypeFromItems(nameof(ItemsSource))]
+    public BindingBase? TextBinding { get; set; }
+
+    /// <summary>The name of its icon.</summary>
+    [AssignBinding, InheritDataTypeFromItems(nameof(ItemsSource))]
+    public BindingBase? IconBinding { get; set; }
+
+    /// <summary>Defines the <see cref="MinCardWidth"/> property.</summary>
+    public static readonly StyledProperty<double> MinCardWidthProperty = AvaloniaProperty.Register<ChoiceCards, double>(nameof(MinCardWidth), 160);
+    /// <summary>The least width of a card. With less room they stand below each other.</summary>
+    public double MinCardWidth { get => GetValue(MinCardWidthProperty); set => SetValue(MinCardWidthProperty, value); }
+}
+
+/// <summary>One choice of ChoiceCards.</summary>
+/// <remarks><para>Use: Inside ChoiceCards.</para><para>Not: Anywhere else.</para></remarks>
+/// <example><code>
+/// &lt;vs:ChoiceCard Title="Blank" Text="Start with nothing." Icon="file"/&gt;
+/// </code></example>
+public partial class ChoiceCard : ListBoxItem
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(ChoiceCard);
+
+    /// <summary>Defines the <see cref="Title"/> property.</summary>
+    public static readonly StyledProperty<string?> TitleProperty = AvaloniaProperty.Register<ChoiceCard, string?>(nameof(Title));
+    /// <summary>Its name.</summary>
+    public string? Title { get => GetValue(TitleProperty); set => SetValue(TitleProperty, value); }
+
+    /// <summary>Defines the <see cref="Text"/> property.</summary>
+    public static readonly StyledProperty<string?> TextProperty = AvaloniaProperty.Register<ChoiceCard, string?>(nameof(Text));
+    /// <summary>What it does, in a sentence.</summary>
+    public string? Text { get => GetValue(TextProperty); set => SetValue(TextProperty, value); }
+
+    /// <summary>Defines the <see cref="Icon"/> property.</summary>
+    public static readonly StyledProperty<string?> IconProperty = AvaloniaProperty.Register<ChoiceCard, string?>(nameof(Icon));
+    /// <summary>The name of its icon.</summary>
+    public string? Icon { get => GetValue(IconProperty); set => SetValue(IconProperty, value); }
+}
+
+/// <summary>What a package holds: its name, its size, and a part for each kind of file with its count.</summary>
+/// <remarks><para>Use: Before an export or an upload, so that people see what goes out.</para><para>Not: For files to choose from; use Table.</para><para>Content: PackagePart elements, or items with the bindings.</para></remarks>
+/// <example><code>
+/// &lt;vs:PackageCard Title="cards.zip" Size="4.2 MB"&gt;&lt;vs:PackagePart Title="cards/" Detail="120"/&gt;&lt;vs:PackagePart Title="rarity.csv" Detail="1"/&gt;&lt;/vs:PackageCard&gt;
+/// </code></example>
+public partial class PackageCard : ItemsControl
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(PackageCard);
+
+    /// <summary>Defines the <see cref="Title"/> property.</summary>
+    public static readonly StyledProperty<string?> TitleProperty = AvaloniaProperty.Register<PackageCard, string?>(nameof(Title));
+    /// <summary>The name of the package.</summary>
+    public string? Title { get => GetValue(TitleProperty); set => SetValue(TitleProperty, value); }
+
+    /// <summary>Defines the <see cref="Size"/> property.</summary>
+    public static readonly StyledProperty<string?> SizeProperty = AvaloniaProperty.Register<PackageCard, string?>(nameof(Size));
+    /// <summary>How large it is.</summary>
+    public string? Size { get => GetValue(SizeProperty); set => SetValue(SizeProperty, value); }
+
+    /// <summary>Defines the <see cref="SizeTip"/> property.</summary>
+    public static readonly StyledProperty<string?> SizeTipProperty = AvaloniaProperty.Register<PackageCard, string?>(nameof(SizeTip));
+    /// <summary>How the size came about, in a tooltip.</summary>
+    public string? SizeTip { get => GetValue(SizeTipProperty); set => SetValue(SizeTipProperty, value); }
+
+    /// <summary>Defines the <see cref="IsPending"/> property.</summary>
+    public static readonly StyledProperty<bool> IsPendingProperty = AvaloniaProperty.Register<PackageCard, bool>(nameof(IsPending));
+    /// <summary>The size is not known for sure yet.</summary>
+    public bool IsPending { get => GetValue(IsPendingProperty); set => SetValue(IsPendingProperty, value); }
+
+    /// <summary>The name of a part.</summary>
+    [AssignBinding, InheritDataTypeFromItems(nameof(ItemsSource))]
+    public BindingBase? TitleBinding { get; set; }
+
+    /// <summary>Its count.</summary>
+    [AssignBinding, InheritDataTypeFromItems(nameof(ItemsSource))]
+    public BindingBase? DetailBinding { get; set; }
+
+    /// <summary>The name of its icon.</summary>
+    [AssignBinding, InheritDataTypeFromItems(nameof(ItemsSource))]
+    public BindingBase? IconBinding { get; set; }
+
+    /// <summary>Defines the <see cref="Lines"/> property.</summary>
+    public static readonly StyledProperty<int> LinesProperty = AvaloniaProperty.Register<PackageCard, int>(nameof(Lines), 2);
+    /// <summary>How many lines of parts a page has. 0 shows all.</summary>
+    public int Lines { get => GetValue(LinesProperty); set => SetValue(LinesProperty, value); }
+
+    /// <summary>Defines the <see cref="MinPartWidth"/> property.</summary>
+    public static readonly StyledProperty<double> MinPartWidthProperty = AvaloniaProperty.Register<PackageCard, double>(nameof(MinPartWidth), 160);
+    /// <summary>The least width of a part.</summary>
+    public double MinPartWidth { get => GetValue(MinPartWidthProperty); set => SetValue(MinPartWidthProperty, value); }
+
+    /// <summary>Defines the <see cref="Footer"/> property.</summary>
+    public static readonly StyledProperty<object?> FooterProperty = AvaloniaProperty.Register<PackageCard, object?>(nameof(Footer));
+    /// <summary>What stands below the parts, such as a note.</summary>
+    public object? Footer { get => GetValue(FooterProperty); set => SetValue(FooterProperty, value); }
+}
+
+/// <summary>One kind of file in a PackageCard.</summary>
+/// <remarks><para>Use: Inside a PackageCard.</para><para>Not: Anywhere else.</para></remarks>
+/// <example><code>
+/// &lt;vs:PackagePart Title="cards/" Detail="120"/&gt;
+/// </code></example>
+public partial class PackagePart : TemplatedControl
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(PackagePart);
+
+    /// <summary>Defines the <see cref="Title"/> property.</summary>
+    public static readonly StyledProperty<string?> TitleProperty = AvaloniaProperty.Register<PackagePart, string?>(nameof(Title));
+    /// <summary>Its name. One that ends in / is a folder, one with an extension gets the icon of its type.</summary>
+    public string? Title { get => GetValue(TitleProperty); set => SetValue(TitleProperty, value); }
+
+    /// <summary>Defines the <see cref="Detail"/> property.</summary>
+    public static readonly StyledProperty<string?> DetailProperty = AvaloniaProperty.Register<PackagePart, string?>(nameof(Detail));
+    /// <summary>Its count.</summary>
+    public string? Detail { get => GetValue(DetailProperty); set => SetValue(DetailProperty, value); }
+
+    /// <summary>Defines the <see cref="Icon"/> property.</summary>
+    public static readonly StyledProperty<string?> IconProperty = AvaloniaProperty.Register<PackagePart, string?>(nameof(Icon));
+    /// <summary>The name of another icon.</summary>
+    public string? Icon { get => GetValue(IconProperty); set => SetValue(IconProperty, value); }
+}
+
+/// <summary>Two sets of values beside each other. It finds what was changed, added and removed, whatever the order.</summary>
+/// <remarks><para>Use: For two states of one thing, such as two snapshots or settings before and after.</para><para>Not: For two texts or two pictures; there is a snippet for each.</para></remarks>
+/// <example><code>
+/// &lt;vs:CompareView Before="{Binding First}" After="{Binding Second}" BeforeTitle="Monday" AfterTitle="Today"/&gt;
+/// </code></example>
+public partial class CompareView : TemplatedControl
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(CompareView);
+
+    /// <summary>Defines the <see cref="Before"/> property.</summary>
+    public static readonly StyledProperty<IEnumerable?> BeforeProperty = AvaloniaProperty.Register<CompareView, IEnumerable?>(nameof(Before));
+    /// <summary>The names and values from before: a dictionary, pairs, tuples, or a DetailSet with Detail elements.</summary>
+    public IEnumerable? Before { get => GetValue(BeforeProperty); set => SetValue(BeforeProperty, value); }
+
+    /// <summary>Defines the <see cref="After"/> property.</summary>
+    public static readonly StyledProperty<IEnumerable?> AfterProperty = AvaloniaProperty.Register<CompareView, IEnumerable?>(nameof(After));
+    /// <summary>The names and values from after.</summary>
+    public IEnumerable? After { get => GetValue(AfterProperty); set => SetValue(AfterProperty, value); }
+
+    /// <summary>Defines the <see cref="BeforeTitle"/> property.</summary>
+    public static readonly StyledProperty<string?> BeforeTitleProperty = AvaloniaProperty.Register<CompareView, string?>(nameof(BeforeTitle), "Before");
+    /// <summary>The heading of the first values.</summary>
+    public string? BeforeTitle { get => GetValue(BeforeTitleProperty); set => SetValue(BeforeTitleProperty, value); }
+
+    /// <summary>Defines the <see cref="AfterTitle"/> property.</summary>
+    public static readonly StyledProperty<string?> AfterTitleProperty = AvaloniaProperty.Register<CompareView, string?>(nameof(AfterTitle), "After");
+    /// <summary>The heading of the second values.</summary>
+    public string? AfterTitle { get => GetValue(AfterTitleProperty); set => SetValue(AfterTitleProperty, value); }
+
+    /// <summary>Defines the <see cref="OnlyChanges"/> property.</summary>
+    public static readonly StyledProperty<bool> OnlyChangesProperty = AvaloniaProperty.Register<CompareView, bool>(nameof(OnlyChanges), defaultBindingMode: BindingMode.TwoWay);
+    /// <summary>Hides what is the same. People can switch it.</summary>
+    public bool OnlyChanges { get => GetValue(OnlyChangesProperty); set => SetValue(OnlyChangesProperty, value); }
+}
+
+/// <summary>A few set amounts, a field for an own one, a message, and a button that names the amount. A wrong amount cannot go out.</summary>
+/// <remarks><para>Use: For a tip or a gift.</para><para>Not: For the price of something; a price is not up to the buyer.</para></remarks>
+/// <example><code>
+/// &lt;vs:TipPanel Amount="4" Note="Paid with Stripe"/&gt;
+/// </code></example>
+public partial class TipPanel : TemplatedControl
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(TipPanel);
+
+    /// <summary>Defines the <see cref="Title"/> property.</summary>
+    public static readonly StyledProperty<string?> TitleProperty = AvaloniaProperty.Register<TipPanel, string?>(nameof(Title), "Leave a tip");
+    /// <summary>The heading.</summary>
+    public string? Title { get => GetValue(TitleProperty); set => SetValue(TitleProperty, value); }
+
+    /// <summary>Defines the <see cref="Amounts"/> property.</summary>
+    public static readonly StyledProperty<string?> AmountsProperty = AvaloniaProperty.Register<TipPanel, string?>(nameof(Amounts), "2 4 8 16");
+    /// <summary>The set amounts, with spaces between them.</summary>
+    public string? Amounts { get => GetValue(AmountsProperty); set => SetValue(AmountsProperty, value); }
+
+    /// <summary>Defines the <see cref="Amount"/> property.</summary>
+    public static readonly StyledProperty<decimal> AmountProperty = AvaloniaProperty.Register<TipPanel, decimal>(nameof(Amount), 0m, defaultBindingMode: BindingMode.TwoWay);
+    /// <summary>The amount that is chosen. 0 is none.</summary>
+    public decimal Amount { get => GetValue(AmountProperty); set => SetValue(AmountProperty, value); }
+
+    /// <summary>Defines the <see cref="Format"/> property.</summary>
+    public static readonly StyledProperty<string?> FormatProperty = AvaloniaProperty.Register<TipPanel, string?>(nameof(Format), "${0}");
+    /// <summary>How an amount is written, such as {}{0} €.</summary>
+    public string? Format { get => GetValue(FormatProperty); set => SetValue(FormatProperty, value); }
+
+    /// <summary>Defines the <see cref="Min"/> property.</summary>
+    public static readonly StyledProperty<decimal> MinProperty = AvaloniaProperty.Register<TipPanel, decimal>(nameof(Min), 1m);
+    /// <summary>The smallest amount.</summary>
+    public decimal Min { get => GetValue(MinProperty); set => SetValue(MinProperty, value); }
+
+    /// <summary>Defines the <see cref="Max"/> property.</summary>
+    public static readonly StyledProperty<decimal> MaxProperty = AvaloniaProperty.Register<TipPanel, decimal>(nameof(Max), 500m);
+    /// <summary>The largest amount.</summary>
+    public decimal Max { get => GetValue(MaxProperty); set => SetValue(MaxProperty, value); }
+
+    /// <summary>Defines the <see cref="AllowOwn"/> property.</summary>
+    public static readonly StyledProperty<bool> AllowOwnProperty = AvaloniaProperty.Register<TipPanel, bool>(nameof(AllowOwn), true);
+    /// <summary>Has a field for an own amount.</summary>
+    public bool AllowOwn { get => GetValue(AllowOwnProperty); set => SetValue(AllowOwnProperty, value); }
+
+    /// <summary>Defines the <see cref="Message"/> property.</summary>
+    public static readonly StyledProperty<string?> MessageProperty = AvaloniaProperty.Register<TipPanel, string?>(nameof(Message), defaultBindingMode: BindingMode.TwoWay);
+    /// <summary>What people write with it.</summary>
+    public string? Message { get => GetValue(MessageProperty); set => SetValue(MessageProperty, value); }
+
+    /// <summary>Defines the <see cref="Note"/> property.</summary>
+    public static readonly StyledProperty<string?> NoteProperty = AvaloniaProperty.Register<TipPanel, string?>(nameof(Note));
+    /// <summary>A line below the button, such as who takes the payment.</summary>
+    public string? Note { get => GetValue(NoteProperty); set => SetValue(NoteProperty, value); }
+
+    /// <summary>Defines the <see cref="IsSending"/> property.</summary>
+    public static readonly StyledProperty<bool> IsSendingProperty = AvaloniaProperty.Register<TipPanel, bool>(nameof(IsSending));
+    /// <summary>The payment is on its way, so the button waits.</summary>
+    public bool IsSending { get => GetValue(IsSendingProperty); set => SetValue(IsSendingProperty, value); }
+}
+
+/// <summary>Covers something, and says why and how to open it. What is covered cannot be reached by Tab, the mouse or a screen reader.</summary>
+/// <remarks><para>Use: For what comes with a tier or an account.</para><para>Not: To keep a secret: do not load what people may not have yet, and show something else below the cover.</para><para>Content: What is covered.</para></remarks>
+/// <example><code>
+/// &lt;vs:LockedContent Title="For supporters" Reason="Source files come with the Patron tier." Action="See the tiers"&gt;&lt;TextBlock Classes="body" Text="Preview"/&gt;&lt;/vs:LockedContent&gt;
+/// </code></example>
+public partial class LockedContent : ContentControl
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(LockedContent);
+
+    /// <summary>Defines the <see cref="IsLocked"/> property.</summary>
+    public static readonly StyledProperty<bool> IsLockedProperty = AvaloniaProperty.Register<LockedContent, bool>(nameof(IsLocked), true);
+    /// <summary>Covers the content.</summary>
+    public bool IsLocked { get => GetValue(IsLockedProperty); set => SetValue(IsLockedProperty, value); }
+
+    /// <summary>Defines the <see cref="Title"/> property.</summary>
+    public static readonly StyledProperty<string?> TitleProperty = AvaloniaProperty.Register<LockedContent, string?>(nameof(Title));
+    /// <summary>What it takes, such as For supporters.</summary>
+    public string? Title { get => GetValue(TitleProperty); set => SetValue(TitleProperty, value); }
+
+    /// <summary>Defines the <see cref="Reason"/> property.</summary>
+    public static readonly StyledProperty<string?> ReasonProperty = AvaloniaProperty.Register<LockedContent, string?>(nameof(Reason));
+    /// <summary>A sentence about it.</summary>
+    public string? Reason { get => GetValue(ReasonProperty); set => SetValue(ReasonProperty, value); }
+
+    /// <summary>Defines the <see cref="Action"/> property.</summary>
+    public static readonly StyledProperty<string?> ActionProperty = AvaloniaProperty.Register<LockedContent, string?>(nameof(Action));
+    /// <summary>The text of the button. Without one there is no button.</summary>
+    public string? Action { get => GetValue(ActionProperty); set => SetValue(ActionProperty, value); }
+}
+
+/// <summary>Two values on one track: from and to.</summary>
+/// <remarks><para>Use: For a range where the feel matters more than the numbers, such as the brightness that a mark may have.</para><para>Not: For one value; use Slider. For two dates; use DatePicker twice.</para></remarks>
+/// <example><code>
+/// &lt;vs:RangeSlider Minimum="0" Maximum="100" Start="{Binding Darkest}" End="{Binding Lightest}"/&gt;
+/// </code></example>
+public partial class RangeSlider : TemplatedControl
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(RangeSlider);
+
+    /// <summary>Defines the <see cref="Minimum"/> property.</summary>
+    public static readonly StyledProperty<double> MinimumProperty = AvaloniaProperty.Register<RangeSlider, double>(nameof(Minimum));
+    /// <summary>The lowest value.</summary>
+    public double Minimum { get => GetValue(MinimumProperty); set => SetValue(MinimumProperty, value); }
+
+    /// <summary>Defines the <see cref="Maximum"/> property.</summary>
+    public static readonly StyledProperty<double> MaximumProperty = AvaloniaProperty.Register<RangeSlider, double>(nameof(Maximum), 100);
+    /// <summary>The highest value.</summary>
+    public double Maximum { get => GetValue(MaximumProperty); set => SetValue(MaximumProperty, value); }
+
+    /// <summary>Defines the <see cref="Start"/> property.</summary>
+    public static readonly StyledProperty<double> StartProperty = AvaloniaProperty.Register<RangeSlider, double>(nameof(Start), defaultBindingMode: BindingMode.TwoWay);
+    /// <summary>Where the range starts. It never goes past End.</summary>
+    public double Start { get => GetValue(StartProperty); set => SetValue(StartProperty, value); }
+
+    /// <summary>Defines the <see cref="End"/> property.</summary>
+    public static readonly StyledProperty<double> EndProperty = AvaloniaProperty.Register<RangeSlider, double>(nameof(End), 100, defaultBindingMode: BindingMode.TwoWay);
+    /// <summary>Where the range ends. It never goes past Start.</summary>
+    public double End { get => GetValue(EndProperty); set => SetValue(EndProperty, value); }
+
+    /// <summary>Defines the <see cref="Step"/> property.</summary>
+    public static readonly StyledProperty<double> StepProperty = AvaloniaProperty.Register<RangeSlider, double>(nameof(Step));
+    /// <summary>The values it stops at, counted from Minimum. 0 for every value.</summary>
+    public double Step { get => GetValue(StepProperty); set => SetValue(StepProperty, value); }
+
+    /// <summary>Defines the <see cref="SmallChange"/> property.</summary>
+    public static readonly StyledProperty<double> SmallChangeProperty = AvaloniaProperty.Register<RangeSlider, double>(nameof(SmallChange), 1);
+    /// <summary>How far an arrow key goes.</summary>
+    public double SmallChange { get => GetValue(SmallChangeProperty); set => SetValue(SmallChangeProperty, value); }
+
+    /// <summary>Defines the <see cref="LargeChange"/> property.</summary>
+    public static readonly StyledProperty<double> LargeChangeProperty = AvaloniaProperty.Register<RangeSlider, double>(nameof(LargeChange), 10);
+    /// <summary>How far Page Up and Page Down go.</summary>
+    public double LargeChange { get => GetValue(LargeChangeProperty); set => SetValue(LargeChangeProperty, value); }
+
+    /// <summary>Defines the <see cref="Track"/> property.</summary>
+    public static readonly StyledProperty<IBrush?> TrackProperty = AvaloniaProperty.Register<RangeSlider, IBrush?>(nameof(Track));
+    /// <summary>What the track shows, such as the colours that it goes through. What is outside the range gets paler.</summary>
+    public IBrush? Track { get => GetValue(TrackProperty); set => SetValue(TrackProperty, value); }
+}
+
+/// <summary>A width and a height in whole numbers, with a link that keeps their ratio.</summary>
+/// <remarks><para>Use: For the size of a picture or a canvas.</para><para>Not: For one number; use NumericUpDown.</para></remarks>
+/// <example><code>
+/// &lt;vs:SizeField PixelWidth="{Binding Width}" PixelHeight="{Binding Height}"/&gt;
+/// </code></example>
+public partial class SizeField : TemplatedControl
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(SizeField);
+
+    /// <summary>Defines the <see cref="PixelWidth"/> property.</summary>
+    public static readonly StyledProperty<int> PixelWidthProperty = AvaloniaProperty.Register<SizeField, int>(nameof(PixelWidth), 32, defaultBindingMode: BindingMode.TwoWay);
+    /// <summary>The width, from 1 on.</summary>
+    public int PixelWidth { get => GetValue(PixelWidthProperty); set => SetValue(PixelWidthProperty, value); }
+
+    /// <summary>Defines the <see cref="PixelHeight"/> property.</summary>
+    public static readonly StyledProperty<int> PixelHeightProperty = AvaloniaProperty.Register<SizeField, int>(nameof(PixelHeight), 32, defaultBindingMode: BindingMode.TwoWay);
+    /// <summary>The height, from 1 on.</summary>
+    public int PixelHeight { get => GetValue(PixelHeightProperty); set => SetValue(PixelHeightProperty, value); }
+
+    /// <summary>Defines the <see cref="IsLinked"/> property.</summary>
+    public static readonly StyledProperty<bool> IsLinkedProperty = AvaloniaProperty.Register<SizeField, bool>(nameof(IsLinked), true, defaultBindingMode: BindingMode.TwoWay);
+    /// <summary>Whether one side follows the other when it is typed. Sizes that the app sets are left alone.</summary>
+    public bool IsLinked { get => GetValue(IsLinkedProperty); set => SetValue(IsLinkedProperty, value); }
+
+    /// <summary>Defines the <see cref="Maximum"/> property.</summary>
+    public static readonly StyledProperty<int> MaximumProperty = AvaloniaProperty.Register<SizeField, int>(nameof(Maximum), 16384);
+    /// <summary>The longest that a side can be.</summary>
+    public int Maximum { get => GetValue(MaximumProperty); set => SetValue(MaximumProperty, value); }
+}
+
+/// <summary>Any color: a square, a strip for the hue, a hex field and saved colors.</summary>
+/// <remarks><para>Use: For a free color, in a panel or in the Flyout of a button.</para><para>Not: For one of a few colors; use a ListBox of them.</para></remarks>
+/// <example><code>
+/// &lt;vs:ColorPicker Color="{Binding Paint}" Swatches="{Binding Saved}" CanKeep="True"/&gt;
+/// </code></example>
+public partial class ColorPicker : TemplatedControl
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(ColorPicker);
+
+    /// <summary>Defines the <see cref="Color"/> property.</summary>
+    public static readonly StyledProperty<Color> ColorProperty = AvaloniaProperty.Register<ColorPicker, Color>(nameof(Color), Color.FromUInt32(0xFFA11F31), defaultBindingMode: BindingMode.TwoWay);
+    /// <summary>The color. Its opacity stays as it is.</summary>
+    public Color Color { get => GetValue(ColorProperty); set => SetValue(ColorProperty, value); }
+
+    /// <summary>Defines the <see cref="Swatches"/> property.</summary>
+    public static readonly StyledProperty<IEnumerable?> SwatchesProperty = AvaloniaProperty.Register<ColorPicker, IEnumerable?>(nameof(Swatches));
+    /// <summary>Saved colors: a list of Color. An ObservableCollection can change while it is open.</summary>
+    public IEnumerable? Swatches { get => GetValue(SwatchesProperty); set => SetValue(SwatchesProperty, value); }
+
+    /// <summary>Defines the <see cref="CanKeep"/> property.</summary>
+    public static readonly StyledProperty<bool> CanKeepProperty = AvaloniaProperty.Register<ColorPicker, bool>(nameof(CanKeep));
+    /// <summary>Whether a button adds the color to Swatches, or takes it out when it is there.</summary>
+    public bool CanKeep { get => GetValue(CanKeepProperty); set => SetValue(CanKeepProperty, value); }
+}
+
 /// <summary>The files of the computer: places, folders, search, sorting and types, to open, save or choose a folder.</summary>
 /// <remarks><para>Use: From code: var paths = await FilePicker.ShowAsync(this, new() { Accept = "Images: .png .jpg" }). It is empty when the person cancels.</para><para>Not: For files dropped onto the app; use FileDrop. In a browser or on a phone, which have a picker of their own; use the StorageProvider.</para></remarks>
 /// <example><code>
@@ -1091,6 +1776,43 @@ public partial class FilePicker : TemplatedControl
     public static readonly StyledProperty<string?> TitleProperty = AvaloniaProperty.Register<FilePicker, string?>(nameof(Title));
     /// <summary>The title of the window that ShowAsync opens, when Open file, Save as or Choose a folder does not say enough.</summary>
     public string? Title { get => GetValue(TitleProperty); set => SetValue(TitleProperty, value); }
+}
+
+/// <summary>A shortcut drawn as keys, with icons for the mouse, the arrows and the special keys.</summary>
+/// <remarks><para>Use: Beside an action, in a hint and in a list of shortcuts.</para><para>Not: In a menu; a MenuItem shows its InputGesture by itself.</para></remarks>
+/// <example><code>
+/// &lt;vs:KeyCaps Text="Ctrl Shift Z"/&gt;
+/// </code></example>
+public partial class KeyCaps : TemplatedControl
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(KeyCaps);
+
+    /// <summary>Defines the <see cref="Text"/> property.</summary>
+    public static readonly StyledProperty<string?> TextProperty = AvaloniaProperty.Register<KeyCaps, string?>(nameof(Text));
+    /// <summary>The shortcut: Ctrl Shift Z, Ctrl+K, Alt ↑↓, ⌘N, Middle drag, Wheel up. Mod is Ctrl, and ⌘ on a Mac. The words or, then and and stand between keys.</summary>
+    public string? Text { get => GetValue(TextProperty); set => SetValue(TextProperty, value); }
+
+    /// <summary>Defines the <see cref="Look"/> property.</summary>
+    public static readonly StyledProperty<KeyLook> LookProperty = AvaloniaProperty.Register<KeyCaps, KeyLook>(nameof(Look));
+    /// <summary>How the keys are drawn.</summary>
+    public KeyLook Look { get => GetValue(LookProperty); set => SetValue(LookProperty, value); }
+}
+
+/// <summary>A field to search with: an icon, its shortcut, a button that clears it, and Esc to clear.</summary>
+/// <remarks><para>Use: Above a list, a tree or a page. Bind Text and filter as it changes.</para><para>Not: For a value of a form; use a TextBox.</para></remarks>
+/// <example><code>
+/// &lt;vs:SearchField Text="{Binding Query}" PlaceholderText="Search recipes" Shortcut="Mod K"/&gt;
+/// </code></example>
+public partial class SearchField : TextBox
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(SearchField);
+
+    /// <summary>Defines the <see cref="Shortcut"/> property.</summary>
+    public static readonly StyledProperty<string?> ShortcutProperty = AvaloniaProperty.Register<SearchField, string?>(nameof(Shortcut));
+    /// <summary>The keys that go to the field from anywhere in the window, such as Mod K or /. Shown in the field while it is empty.</summary>
+    public string? Shortcut { get => GetValue(ShortcutProperty); set => SetValue(ShortcutProperty, value); }
 }
 
 /// <summary>An icon by name, in the colour of the text around it.</summary>

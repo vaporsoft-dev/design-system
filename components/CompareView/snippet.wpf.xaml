@@ -1,0 +1,8 @@
+<vs:CompareView BeforeTitle="Monday" AfterTitle="Today">
+  <vs:CompareView.Before>
+    <vs:DetailSet><vs:Detail Title="Processor" Value="8 cores"/><vs:Detail Title="Memory" Value="16 GB"/></vs:DetailSet>
+  </vs:CompareView.Before>
+  <vs:CompareView.After>
+    <vs:DetailSet><vs:Detail Title="Processor" Value="8 cores"/><vs:Detail Title="Memory" Value="32 GB"/></vs:DetailSet>
+  </vs:CompareView.After>
+</vs:CompareView>

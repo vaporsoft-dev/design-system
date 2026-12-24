@@ -2,7 +2,7 @@
 // package's dictionaries, in light and dark, and fails if one does not load.
 //   dotnet run --project scripts/xaml/wpfcheck -- <repo> [--only Name,Name | --kit] [--theme Light] [--shots folder]
 //   dotnet run --project scripts/xaml/wpfcheck -- <repo> --file page.xaml --shots folder [--size 640x400]
-// Kit.cs checks the controls for whole pages, with the recipes and examples of agent/.
+// Kit.cs checks the controls for whole pages, with the recipes and examples of agent/, and ../Parts.cs the parts for whole apps.
 // In a page, the element named Focused gets the keyboard focus and shows its focus ring.
 using System.IO;
 using System.Reflection;
@@ -41,6 +41,7 @@ static partial class Program
             var all = only == null && !kit && Option("--file") == null;
             if (all) errors.AddRange(Plain(app).Select(e => $"plain controls ({theme.ToLower()}): {e}"));
             if (all) errors.AddRange(Files(shots, theme).Select(e => $"files ({theme.ToLower()}): {e}"));
+            if (all || kit) errors.AddRange(Shared(shots, theme).Select(e => $"parts ({theme.ToLower()}): {e}"));
             if (all || kit) errors.AddRange(Kit(repo, shots, theme).Select(e => $"kit ({theme.ToLower()}): {e}"));
             foreach (var page in pages)
             {

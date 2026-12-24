@@ -1,2 +1,8 @@
 <p>A text field with a leading search glyph and a trailing shortcut hint (<code>/</code> or <code>Ctrl K</code>). Once there is text, the hint becomes a clear button. Results drop below in a list with the matching part in carmine and a count in the footer.</p>
 <ul><li><strong>Use it for</strong> finding something in a list, a page or a site.</li><li><strong>Not for</strong> narrowing a list by fixed values; use FilterBar.</li></ul>
+<h3>Behaviour</h3>
+<p>With <code>js/vaporsoft.js</code>, a field with the class <code>.srch</code>:</p>
+<ul><li>shows the clear button while it has text, and the hint while it is empty</li><li>clears on Esc or on the button, and sends <code>input</code>, so a list that filters follows</li><li>takes the focus when the keys in its hint are pressed anywhere on the page. A hint without Ctrl, Alt or ⌘ does nothing while someone types in another field</li></ul>
+<p>For a hint of two keys, write <code>&lt;span class="kc"&gt;&lt;kbd class="kbd"&gt;Ctrl&lt;/kbd&gt;&lt;kbd class="kbd"&gt;K&lt;/kbd&gt;&lt;/span&gt;</code>.</p>
+<h3>In apps</h3>
+<p><code>&lt;vs:SearchField Shortcut="Mod K"/&gt;</code> does the same. <code>Mod</code> is Ctrl, and ⌘ on a Mac.</p>

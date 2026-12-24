@@ -5,8 +5,12 @@ using System.Collections;
 using System.Collections.Generic;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Data;
 using Microsoft.UI.Xaml.Media;
+using Microsoft.UI.Xaml.Media.Imaging;
+using Windows.Foundation;
+using Windows.UI;
 
 namespace Vaporsoft;
 
@@ -71,6 +75,58 @@ public enum SortOrder
     Ascending,
     /// <summary>From high to low.</summary>
     Descending,
+}
+
+/// <summary>How wide a dialog gets.</summary>
+public enum DialogSize
+{
+    /// <summary>420, for a question.</summary>
+    Small,
+    /// <summary>520, for a few fields.</summary>
+    Medium,
+    /// <summary>640, for a form.</summary>
+    Large,
+    /// <summary>800, for a form in two columns or a table.</summary>
+    Wide,
+}
+
+/// <summary>The mouse buttons that move a picture.</summary>
+public enum CanvasPan
+{
+    /// <summary>The middle one.</summary>
+    Middle,
+    /// <summary>The middle and the right one.</summary>
+    MiddleAndRight,
+    /// <summary>Every one, for a picture to look at.</summary>
+    Any,
+}
+
+/// <summary>What shows through a transparent picture.</summary>
+public enum CanvasBackdrop
+{
+    /// <summary>A checkerboard.</summary>
+    Checker,
+    /// <summary>White.</summary>
+    Light,
+    /// <summary>Near black.</summary>
+    Dark,
+    /// <summary>The background of the canvas.</summary>
+    None,
+}
+
+/// <summary>How the keys of a shortcut are drawn.</summary>
+public enum KeyLook
+{
+    /// <summary>On a frame with a thicker lower edge.</summary>
+    Key,
+    /// <summary>With an even frame, for menus and tables.</summary>
+    Flat,
+    /// <summary>On an ink plate, for a first start and an empty state.</summary>
+    Ink,
+    /// <summary>As a large key with its name in the corner, for a list of shortcuts.</summary>
+    Cap,
+    /// <summary>As text with a line below, for running text.</summary>
+    Text,
 }
 
 /// <summary>An operating system.</summary>
@@ -531,6 +587,15 @@ public partial class Table : Control
     /// <summary>The height of a row.</summary>
     public double RowHeight { get => (double)GetValue(RowHeightProperty); set => SetValue(RowHeightProperty, value); }
 
+    /// <summary>Defines the <see cref="RowMenu"/> property.</summary>
+    public static readonly DependencyProperty RowMenuProperty = DependencyProperty.Register(
+        nameof(RowMenu), typeof(FlyoutBase), typeof(Table), new PropertyMetadata(null, OnChanged));
+    /// <summary>The menu of a row, by right click. Its lines bind to the item of the row.</summary>
+    public FlyoutBase? RowMenu { get => (FlyoutBase?)GetValue(RowMenuProperty); set => SetValue(RowMenuProperty, value); }
+
+    /// <summary>A share from 0 to 1, shown as a bar behind the row.</summary>
+    public Binding? RowShare { get; set; }
+
     /// <summary>Defines the <see cref="EmptyTitle"/> property.</summary>
     public static readonly DependencyProperty EmptyTitleProperty = DependencyProperty.Register(
         nameof(EmptyTitle), typeof(string), typeof(Table), new PropertyMetadata("Nothing here", OnChanged));
@@ -608,6 +673,18 @@ public partial class Column : DependencyObject
         nameof(CanSort), typeof(bool), typeof(Column), new PropertyMetadata(true, OnChanged));
     /// <summary>Whether a click on the header sorts.</summary>
     public bool CanSort { get => (bool)GetValue(CanSortProperty); set => SetValue(CanSortProperty, value); }
+
+    /// <summary>Defines the <see cref="FirstSort"/> property.</summary>
+    public static readonly DependencyProperty FirstSortProperty = DependencyProperty.Register(
+        nameof(FirstSort), typeof(SortOrder), typeof(Column), new PropertyMetadata(SortOrder.None, OnChanged));
+    /// <summary>How the first click on the header sorts. None sorts numbers from high to low, and all else from low to high.</summary>
+    public SortOrder FirstSort { get => (SortOrder)GetValue(FirstSortProperty); set => SetValue(FirstSortProperty, value); }
+
+    /// <summary>Defines the <see cref="IsVisible"/> property.</summary>
+    public static readonly DependencyProperty IsVisibleProperty = DependencyProperty.Register(
+        nameof(IsVisible), typeof(bool), typeof(Column), new PropertyMetadata(true, OnChanged));
+    /// <summary>Shows the column.</summary>
+    public bool IsVisible { get => (bool)GetValue(IsVisibleProperty); set => SetValue(IsVisibleProperty, value); }
 
     /// <summary>Something else than text in the cells.</summary>
     public DataTemplate? CellTemplate { get; set; }
@@ -1234,4 +1311,873 @@ public partial class Toast : Control
         nameof(Kind), typeof(StatusKind), typeof(Toast), new PropertyMetadata(StatusKind.Neutral, OnChanged));
     /// <summary>The colour of its icon.</summary>
     public StatusKind Kind { get => (StatusKind)GetValue(KindProperty); set => SetValue(KindProperty, value); }
+}
+
+/// <summary>A question or a form over the dimmed page of the window. Dialogs can stack.</summary>
+/// <remarks><para>Use: For a decision that stops everything else. From code: if (await Dialog.ConfirmAsync(this, "Delete 3 exports?", "You can’t undo this.", "Delete 3 files", danger: true)). For a form: var name = await Dialog.ShowAsync&lt;string&gt;(this, dialog), which waits until dialog.Close(name).</para><para>Not: For a message; use Toast. For a long form; use a page. For files; use FilePicker.</para><para>Content: What happens, or the fields. It scrolls when the window is too low. A form starts in its first field, a question on its safest button.</para></remarks>
+/// <example><code>
+/// &lt;vs:Dialog Title="Rename recipe" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:vs="using:Vaporsoft"&gt;
+///   &lt;TextBox Text="Neon alley"/&gt;
+///   &lt;vs:Dialog.Actions&gt;&lt;Button Content="Cancel" vs:Dialog.IsCancel="True"/&gt;&lt;Button Content="Rename" Style="{StaticResource Vs.Button.Primary}" vs:Dialog.IsDefault="True"/&gt;&lt;/vs:Dialog.Actions&gt;
+/// &lt;/vs:Dialog&gt;
+/// </code></example>
+public partial class Dialog : ContentControl
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public Dialog()
+    {
+        DefaultStyleKey = typeof(Dialog);
+        Made();
+    }
+
+    partial void Made();
+    partial void Changed(DependencyPropertyChangedEventArgs e);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((Dialog)o).Changed(e);
+
+    /// <summary>Defines the <see cref="Title"/> property.</summary>
+    public static readonly DependencyProperty TitleProperty = DependencyProperty.Register(
+        nameof(Title), typeof(string), typeof(Dialog), new PropertyMetadata(null, OnChanged));
+    /// <summary>The decision, such as Delete 3 exports?</summary>
+    public string? Title { get => (string?)GetValue(TitleProperty); set => SetValue(TitleProperty, value); }
+
+    /// <summary>Defines the <see cref="Icon"/> property.</summary>
+    public static readonly DependencyProperty IconProperty = DependencyProperty.Register(
+        nameof(Icon), typeof(string), typeof(Dialog), new PropertyMetadata(null, OnChanged));
+    /// <summary>The name of an icon before the title.</summary>
+    public string? Icon { get => (string?)GetValue(IconProperty); set => SetValue(IconProperty, value); }
+
+    /// <summary>Defines the <see cref="Size"/> property.</summary>
+    public static readonly DependencyProperty SizeProperty = DependencyProperty.Register(
+        nameof(Size), typeof(DialogSize), typeof(Dialog), new PropertyMetadata(DialogSize.Small, OnChanged));
+    /// <summary>The widest it gets.</summary>
+    public DialogSize Size { get => (DialogSize)GetValue(SizeProperty); set => SetValue(SizeProperty, value); }
+
+    /// <summary>Defines the <see cref="IsDanger"/> property.</summary>
+    public static readonly DependencyProperty IsDangerProperty = DependencyProperty.Register(
+        nameof(IsDanger), typeof(bool), typeof(Dialog), new PropertyMetadata(false, OnChanged));
+    /// <summary>It can’t be undone: a warning before the title.</summary>
+    public bool IsDanger { get => (bool)GetValue(IsDangerProperty); set => SetValue(IsDangerProperty, value); }
+
+    /// <summary>The buttons at the end of the foot, the main one last. One with IsCancel closes the dialog, and Esc presses it. Enter presses the one with IsDefault.</summary>
+    public ControlList Actions => field ??= [];
+
+    /// <summary>Defines the <see cref="Note"/> property.</summary>
+    public static readonly DependencyProperty NoteProperty = DependencyProperty.Register(
+        nameof(Note), typeof(object), typeof(Dialog), new PropertyMetadata(null, OnChanged));
+    /// <summary>What stands at the start of the foot: a hint, a status or a second action.</summary>
+    public object? Note { get => (object?)GetValue(NoteProperty); set => SetValue(NoteProperty, value); }
+
+    /// <summary>Defines the <see cref="ShowClose"/> property.</summary>
+    public static readonly DependencyProperty ShowCloseProperty = DependencyProperty.Register(
+        nameof(ShowClose), typeof(bool), typeof(Dialog), new PropertyMetadata(true, OnChanged));
+    /// <summary>Whether there is a close button beside the title.</summary>
+    public bool ShowClose { get => (bool)GetValue(ShowCloseProperty); set => SetValue(ShowCloseProperty, value); }
+
+    /// <summary>Defines the <see cref="ClosesOutside"/> property.</summary>
+    public static readonly DependencyProperty ClosesOutsideProperty = DependencyProperty.Register(
+        nameof(ClosesOutside), typeof(bool), typeof(Dialog), new PropertyMetadata(false, OnChanged));
+    /// <summary>Whether a click beside the dialog closes it too.</summary>
+    public bool ClosesOutside { get => (bool)GetValue(ClosesOutsideProperty); set => SetValue(ClosesOutsideProperty, value); }
+}
+
+/// <summary>A bar of tools in groups. When it gets narrow, whole groups move to the next line.</summary>
+/// <remarks><para>Use: For the tools for the content below it. Give it a name with AutomationProperties.Name.</para><para>Not: For the actions of a page; use AppPage.Actions.</para><para>Content: ToolGroup elements.</para></remarks>
+/// <example><code>
+/// &lt;vs:Toolbar AutomationProperties.Name="Drawing"&gt;
+///   &lt;vs:ToolGroup&gt;&lt;ToggleButton vs:Icon.Lead="brush" ToolTipService.ToolTip="Brush"/&gt;&lt;ToggleButton vs:Icon.Lead="eraser" ToolTipService.ToolTip="Eraser"/&gt;&lt;/vs:ToolGroup&gt;
+///   &lt;vs:ToolGroup Stretch="True" MaxWidth="320"&gt;&lt;TextBlock Style="{StaticResource Vs.Text.Note}" Text="Size"/&gt;&lt;Slider Minimum="1" Maximum="64"/&gt;&lt;/vs:ToolGroup&gt;
+///   &lt;vs:ToolGroup AtEnd="True"&gt;&lt;Button Style="{StaticResource Vs.Button.Primary}" Content="Save"/&gt;&lt;/vs:ToolGroup&gt;
+/// &lt;/vs:Toolbar&gt;
+/// </code></example>
+public partial class Toolbar : ItemsControl
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public Toolbar()
+    {
+        DefaultStyleKey = typeof(Toolbar);
+        Made();
+    }
+
+    partial void Made();
+    partial void Changed(DependencyPropertyChangedEventArgs e);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((Toolbar)o).Changed(e);
+
+}
+
+/// <summary>Tools that belong together in a Toolbar. They stay on one line.</summary>
+/// <remarks><para>Use: In a Toolbar, one for each kind of tool.</para><para>Not: For one choice out of a few with names; use Segments, which can stand in a group.</para><para>Content: Buttons and toggle buttons with an icon, a slider, a field, a short text.</para></remarks>
+/// <example><code>
+/// &lt;vs:ToolGroup&gt;&lt;Button vs:Icon.Lead="undo" ToolTipService.ToolTip="Undo"/&gt;&lt;Button vs:Icon.Lead="redo" ToolTipService.ToolTip="Redo"/&gt;&lt;/vs:ToolGroup&gt;
+/// </code></example>
+public partial class ToolGroup : ItemsControl
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public ToolGroup()
+    {
+        DefaultStyleKey = typeof(ToolGroup);
+        Made();
+    }
+
+    partial void Made();
+    partial void Changed(DependencyPropertyChangedEventArgs e);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((ToolGroup)o).Changed(e);
+
+    /// <summary>Defines the <see cref="Stretch"/> property.</summary>
+    public static readonly DependencyProperty StretchProperty = DependencyProperty.Register(
+        nameof(Stretch), typeof(bool), typeof(ToolGroup), new PropertyMetadata(false, OnChanged));
+    /// <summary>Takes the space that is left on its line, up to its MaxWidth. The last tool in it gets wider. One on a line.</summary>
+    public bool Stretch { get => (bool)GetValue(StretchProperty); set => SetValue(StretchProperty, value); }
+
+    /// <summary>Defines the <see cref="AtEnd"/> property.</summary>
+    public static readonly DependencyProperty AtEndProperty = DependencyProperty.Register(
+        nameof(AtEnd), typeof(bool), typeof(ToolGroup), new PropertyMetadata(false, OnChanged));
+    /// <summary>Stands at the far end of its line, with the groups after it.</summary>
+    public bool AtEnd { get => (bool)GetValue(AtEndProperty); set => SetValue(AtEndProperty, value); }
+}
+
+/// <summary>A picture pixel by pixel, to look at or to draw on: zoom, pan, a grid and a backdrop.</summary>
+/// <remarks><para>Use: In an editor and a viewer for small pictures. The wheel zooms at the pointer, + - and 0 zoom, the arrows and the middle button pan. For drawing handle StrokeStarted, StrokeMoved and StrokeEnded, change your bitmap and call Refresh().</para><para>Not: For a picture that only has to be seen; use Image.</para></remarks>
+/// <example><code>
+/// &lt;vs:PixelCanvas Source="{Binding Picture}" Zoom="{Binding Zoom, Mode=TwoWay}" ShowGrid="{Binding Grid}"/&gt;
+/// </code></example>
+public partial class PixelCanvas : Control
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public PixelCanvas()
+    {
+        DefaultStyleKey = typeof(PixelCanvas);
+        Made();
+    }
+
+    partial void Made();
+    partial void Changed(DependencyPropertyChangedEventArgs e);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((PixelCanvas)o).Changed(e);
+
+    /// <summary>Defines the <see cref="Source"/> property.</summary>
+    public static readonly DependencyProperty SourceProperty = DependencyProperty.Register(
+        nameof(Source), typeof(WriteableBitmap), typeof(PixelCanvas), new PropertyMetadata(null, OnChanged));
+    /// <summary>The picture. Its size in pixels is the size of the canvas.</summary>
+    public WriteableBitmap? Source { get => (WriteableBitmap?)GetValue(SourceProperty); set => SetValue(SourceProperty, value); }
+
+    /// <summary>Defines the <see cref="Layers"/> property.</summary>
+    public static readonly DependencyProperty LayersProperty = DependencyProperty.Register(
+        nameof(Layers), typeof(IEnumerable), typeof(PixelCanvas), new PropertyMetadata(null, OnChanged));
+    /// <summary>More bitmaps over it, such as a selection. Each covers the whole picture.</summary>
+    public IEnumerable? Layers { get => (IEnumerable?)GetValue(LayersProperty); set => SetValue(LayersProperty, value); }
+
+    /// <summary>Defines the <see cref="Zoom"/> property.</summary>
+    public static readonly DependencyProperty ZoomProperty = DependencyProperty.Register(
+        nameof(Zoom), typeof(double), typeof(PixelCanvas), new PropertyMetadata(1.0, OnChanged));
+    /// <summary>How much larger than when it just fits.</summary>
+    public double Zoom { get => (double)GetValue(ZoomProperty); set => SetValue(ZoomProperty, value); }
+
+    /// <summary>Defines the <see cref="MaxZoom"/> property.</summary>
+    public static readonly DependencyProperty MaxZoomProperty = DependencyProperty.Register(
+        nameof(MaxZoom), typeof(double), typeof(PixelCanvas), new PropertyMetadata(16.0, OnChanged));
+    /// <summary>The most it zooms.</summary>
+    public double MaxZoom { get => (double)GetValue(MaxZoomProperty); set => SetValue(MaxZoomProperty, value); }
+
+    /// <summary>Defines the <see cref="Pan"/> property.</summary>
+    public static readonly DependencyProperty PanProperty = DependencyProperty.Register(
+        nameof(Pan), typeof(Point), typeof(PixelCanvas), new PropertyMetadata(default(Point), OnChanged));
+    /// <summary>How far the picture is moved from the middle.</summary>
+    public Point Pan { get => (Point)GetValue(PanProperty); set => SetValue(PanProperty, value); }
+
+    /// <summary>Defines the <see cref="PanWith"/> property.</summary>
+    public static readonly DependencyProperty PanWithProperty = DependencyProperty.Register(
+        nameof(PanWith), typeof(CanvasPan), typeof(PixelCanvas), new PropertyMetadata(CanvasPan.MiddleAndRight, OnChanged));
+    /// <summary>The mouse buttons that pan. The others draw.</summary>
+    public CanvasPan PanWith { get => (CanvasPan)GetValue(PanWithProperty); set => SetValue(PanWithProperty, value); }
+
+    /// <summary>Defines the <see cref="ShowGrid"/> property.</summary>
+    public static readonly DependencyProperty ShowGridProperty = DependencyProperty.Register(
+        nameof(ShowGrid), typeof(bool), typeof(PixelCanvas), new PropertyMetadata(false, OnChanged));
+    /// <summary>Lines between the pixels, once they are large enough.</summary>
+    public bool ShowGrid { get => (bool)GetValue(ShowGridProperty); set => SetValue(ShowGridProperty, value); }
+
+    /// <summary>Defines the <see cref="Backdrop"/> property.</summary>
+    public static readonly DependencyProperty BackdropProperty = DependencyProperty.Register(
+        nameof(Backdrop), typeof(CanvasBackdrop), typeof(PixelCanvas), new PropertyMetadata(CanvasBackdrop.Checker, OnChanged));
+    /// <summary>What shows through a transparent picture.</summary>
+    public CanvasBackdrop Backdrop { get => (CanvasBackdrop)GetValue(BackdropProperty); set => SetValue(BackdropProperty, value); }
+
+    /// <summary>Defines the <see cref="CheckerSize"/> property.</summary>
+    public static readonly DependencyProperty CheckerSizeProperty = DependencyProperty.Register(
+        nameof(CheckerSize), typeof(int), typeof(PixelCanvas), new PropertyMetadata(1, OnChanged));
+    /// <summary>How many pixels of the picture a square of the checkerboard covers.</summary>
+    public int CheckerSize { get => (int)GetValue(CheckerSizeProperty); set => SetValue(CheckerSizeProperty, value); }
+
+    /// <summary>Defines the <see cref="Overlay"/> property.</summary>
+    public static readonly DependencyProperty OverlayProperty = DependencyProperty.Register(
+        nameof(Overlay), typeof(object), typeof(PixelCanvas), new PropertyMetadata(null, OnChanged));
+    /// <summary>A control over the picture for what the app draws itself. Bind to Frame, which says where the pixels are.</summary>
+    public object? Overlay { get => (object?)GetValue(OverlayProperty); set => SetValue(OverlayProperty, value); }
+}
+
+/// <summary>Pictures or cards in as many columns as fit. Only the tiles in view exist, so it can hold many thousands.</summary>
+/// <remarks><para>Use: For a folder of pictures, or a set to choose from.</para><para>Not: For values to compare; use Table. For a few cards; use CardGrid.</para><para>Content: An ItemTemplate says what a tile shows.</para></remarks>
+/// <example><code>
+/// &lt;vs:Gallery ItemsSource="{Binding Pictures}" SelectedItem="{Binding Selected, Mode=TwoWay}" TileWidth="120" TileHeight="144"/&gt;
+/// </code></example>
+public partial class Gallery : GridView
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public Gallery()
+    {
+        DefaultStyleKey = typeof(Gallery);
+        Made();
+    }
+
+    partial void Made();
+    partial void Changed(DependencyPropertyChangedEventArgs e);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((Gallery)o).Changed(e);
+
+    /// <summary>Defines the <see cref="TileWidth"/> property.</summary>
+    public static readonly DependencyProperty TileWidthProperty = DependencyProperty.Register(
+        nameof(TileWidth), typeof(double), typeof(Gallery), new PropertyMetadata(128.0, OnChanged));
+    /// <summary>The width of a tile.</summary>
+    public double TileWidth { get => (double)GetValue(TileWidthProperty); set => SetValue(TileWidthProperty, value); }
+
+    /// <summary>Defines the <see cref="TileHeight"/> property.</summary>
+    public static readonly DependencyProperty TileHeightProperty = DependencyProperty.Register(
+        nameof(TileHeight), typeof(double), typeof(Gallery), new PropertyMetadata(128.0, OnChanged));
+    /// <summary>The height of a tile.</summary>
+    public double TileHeight { get => (double)GetValue(TileHeightProperty); set => SetValue(TileHeightProperty, value); }
+
+    /// <summary>Defines the <see cref="Spacing"/> property.</summary>
+    public static readonly DependencyProperty SpacingProperty = DependencyProperty.Register(
+        nameof(Spacing), typeof(double), typeof(Gallery), new PropertyMetadata(8.0, OnChanged));
+    /// <summary>The space between two tiles.</summary>
+    public double Spacing { get => (double)GetValue(SpacingProperty); set => SetValue(SpacingProperty, value); }
+
+    /// <summary>Defines the <see cref="Stretch"/> property.</summary>
+    public static readonly DependencyProperty StretchProperty = DependencyProperty.Register(
+        nameof(Stretch), typeof(bool), typeof(Gallery), new PropertyMetadata(false, OnChanged));
+    /// <summary>Makes the tiles wider, so that they fill the width.</summary>
+    public bool Stretch { get => (bool)GetValue(StretchProperty); set => SetValue(StretchProperty, value); }
+}
+
+/// <summary>A frame around a 3D view: a drag turns the model, the wheel zooms at the pointer, and buttons show its sides. Your view draws what the angles say.</summary>
+/// <remarks><para>Use: For one model that people look at from all sides.</para><para>Not: For flat pictures; use PixelCanvas.</para><para>Content: The control that draws. It redraws on ViewChanged.</para></remarks>
+/// <example><code>
+/// &lt;vs:ViewFrame Yaw="30" Pitch="20" Height="280" HorizontalContentAlignment="Center" AutomationProperties.Name="Box"&gt;&lt;vs:Icon Kind="cube" Size="96" VerticalAlignment="Center"/&gt;&lt;/vs:ViewFrame&gt;
+/// </code></example>
+public partial class ViewFrame : ContentControl
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public ViewFrame()
+    {
+        DefaultStyleKey = typeof(ViewFrame);
+        Made();
+    }
+
+    partial void Made();
+    partial void Changed(DependencyPropertyChangedEventArgs e);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((ViewFrame)o).Changed(e);
+
+    /// <summary>Defines the <see cref="Yaw"/> property.</summary>
+    public static readonly DependencyProperty YawProperty = DependencyProperty.Register(
+        nameof(Yaw), typeof(double), typeof(ViewFrame), new PropertyMetadata(0.0, OnChanged));
+    /// <summary>How far around the model, in degrees from 0 to 360. 90 is its right side.</summary>
+    public double Yaw { get => (double)GetValue(YawProperty); set => SetValue(YawProperty, value); }
+
+    /// <summary>Defines the <see cref="Pitch"/> property.</summary>
+    public static readonly DependencyProperty PitchProperty = DependencyProperty.Register(
+        nameof(Pitch), typeof(double), typeof(ViewFrame), new PropertyMetadata(0.0, OnChanged));
+    /// <summary>How far above the model, in degrees from -89 to 89.</summary>
+    public double Pitch { get => (double)GetValue(PitchProperty); set => SetValue(PitchProperty, value); }
+
+    /// <summary>Defines the <see cref="Zoom"/> property.</summary>
+    public static readonly DependencyProperty ZoomProperty = DependencyProperty.Register(
+        nameof(Zoom), typeof(double), typeof(ViewFrame), new PropertyMetadata(1.0, OnChanged));
+    /// <summary>How large the model is.</summary>
+    public double Zoom { get => (double)GetValue(ZoomProperty); set => SetValue(ZoomProperty, value); }
+
+    /// <summary>Defines the <see cref="Offset"/> property.</summary>
+    public static readonly DependencyProperty OffsetProperty = DependencyProperty.Register(
+        nameof(Offset), typeof(Point), typeof(ViewFrame), new PropertyMetadata(default(Point), OnChanged));
+    /// <summary>How far the model is moved to the right and down, in heights of the view.</summary>
+    public Point Offset { get => (Point)GetValue(OffsetProperty); set => SetValue(OffsetProperty, value); }
+
+    /// <summary>Defines the <see cref="MinZoom"/> property.</summary>
+    public static readonly DependencyProperty MinZoomProperty = DependencyProperty.Register(
+        nameof(MinZoom), typeof(double), typeof(ViewFrame), new PropertyMetadata(0.25, OnChanged));
+    /// <summary>The smallest zoom.</summary>
+    public double MinZoom { get => (double)GetValue(MinZoomProperty); set => SetValue(MinZoomProperty, value); }
+
+    /// <summary>Defines the <see cref="MaxZoom"/> property.</summary>
+    public static readonly DependencyProperty MaxZoomProperty = DependencyProperty.Register(
+        nameof(MaxZoom), typeof(double), typeof(ViewFrame), new PropertyMetadata(8.0, OnChanged));
+    /// <summary>The largest zoom.</summary>
+    public double MaxZoom { get => (double)GetValue(MaxZoomProperty); set => SetValue(MaxZoomProperty, value); }
+
+    /// <summary>Defines the <see cref="IsTurning"/> property.</summary>
+    public static readonly DependencyProperty IsTurningProperty = DependencyProperty.Register(
+        nameof(IsTurning), typeof(bool), typeof(ViewFrame), new PropertyMetadata(false, OnChanged));
+    /// <summary>Turns the model by itself. It stands still while it is hidden or held, and where less motion is wanted.</summary>
+    public bool IsTurning { get => (bool)GetValue(IsTurningProperty); set => SetValue(IsTurningProperty, value); }
+
+    /// <summary>Defines the <see cref="TurnSpeed"/> property.</summary>
+    public static readonly DependencyProperty TurnSpeedProperty = DependencyProperty.Register(
+        nameof(TurnSpeed), typeof(double), typeof(ViewFrame), new PropertyMetadata(30.0, OnChanged));
+    /// <summary>How many degrees it turns in a second.</summary>
+    public double TurnSpeed { get => (double)GetValue(TurnSpeedProperty); set => SetValue(TurnSpeedProperty, value); }
+
+    /// <summary>Defines the <see cref="ShowTools"/> property.</summary>
+    public static readonly DependencyProperty ShowToolsProperty = DependencyProperty.Register(
+        nameof(ShowTools), typeof(bool), typeof(ViewFrame), new PropertyMetadata(true, OnChanged));
+    /// <summary>Shows the buttons below the view.</summary>
+    public bool ShowTools { get => (bool)GetValue(ShowToolsProperty); set => SetValue(ShowToolsProperty, value); }
+}
+
+/// <summary>Two to four ways to do something as cards, one of them chosen.</summary>
+/// <remarks><para>Use: When each choice needs a name and a sentence, such as the presets of an export.</para><para>Not: For short names; use Segments. For more than about four; use RadioButton.</para><para>Content: ChoiceCard elements, or items with the bindings.</para></remarks>
+/// <example><code>
+/// &lt;vs:ChoiceCards SelectedIndex="0"&gt;&lt;vs:ChoiceCard Title="Blank" Text="Start with nothing." Icon="file"/&gt;&lt;vs:ChoiceCard Title="From a picture" Text="Take its size and colors." Icon="image"/&gt;&lt;/vs:ChoiceCards&gt;
+/// </code></example>
+public partial class ChoiceCards : ListView
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public ChoiceCards()
+    {
+        DefaultStyleKey = typeof(ChoiceCards);
+        Made();
+    }
+
+    partial void Made();
+    partial void Changed(DependencyPropertyChangedEventArgs e);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((ChoiceCards)o).Changed(e);
+
+    /// <summary>The name of a choice.</summary>
+    public Binding? TitleBinding { get; set; }
+
+    /// <summary>What it does.</summary>
+    public Binding? TextBinding { get; set; }
+
+    /// <summary>The name of its icon.</summary>
+    public Binding? IconBinding { get; set; }
+
+    /// <summary>Defines the <see cref="MinCardWidth"/> property.</summary>
+    public static readonly DependencyProperty MinCardWidthProperty = DependencyProperty.Register(
+        nameof(MinCardWidth), typeof(double), typeof(ChoiceCards), new PropertyMetadata(160.0, OnChanged));
+    /// <summary>The least width of a card. With less room they stand below each other.</summary>
+    public double MinCardWidth { get => (double)GetValue(MinCardWidthProperty); set => SetValue(MinCardWidthProperty, value); }
+}
+
+/// <summary>One choice of ChoiceCards.</summary>
+/// <remarks><para>Use: Inside ChoiceCards.</para><para>Not: Anywhere else.</para></remarks>
+/// <example><code>
+/// &lt;vs:ChoiceCard Title="Blank" Text="Start with nothing." Icon="file"/&gt;
+/// </code></example>
+public partial class ChoiceCard : ListViewItem
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public ChoiceCard()
+    {
+        DefaultStyleKey = typeof(ChoiceCard);
+        Made();
+    }
+
+    partial void Made();
+    partial void Changed(DependencyPropertyChangedEventArgs e);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((ChoiceCard)o).Changed(e);
+
+    /// <summary>Defines the <see cref="Title"/> property.</summary>
+    public static readonly DependencyProperty TitleProperty = DependencyProperty.Register(
+        nameof(Title), typeof(string), typeof(ChoiceCard), new PropertyMetadata(null, OnChanged));
+    /// <summary>Its name.</summary>
+    public string? Title { get => (string?)GetValue(TitleProperty); set => SetValue(TitleProperty, value); }
+
+    /// <summary>Defines the <see cref="Text"/> property.</summary>
+    public static readonly DependencyProperty TextProperty = DependencyProperty.Register(
+        nameof(Text), typeof(string), typeof(ChoiceCard), new PropertyMetadata(null, OnChanged));
+    /// <summary>What it does, in a sentence.</summary>
+    public string? Text { get => (string?)GetValue(TextProperty); set => SetValue(TextProperty, value); }
+
+    /// <summary>Defines the <see cref="Icon"/> property.</summary>
+    public static readonly DependencyProperty IconProperty = DependencyProperty.Register(
+        nameof(Icon), typeof(string), typeof(ChoiceCard), new PropertyMetadata(null, OnChanged));
+    /// <summary>The name of its icon.</summary>
+    public string? Icon { get => (string?)GetValue(IconProperty); set => SetValue(IconProperty, value); }
+}
+
+/// <summary>What a package holds: its name, its size, and a part for each kind of file with its count.</summary>
+/// <remarks><para>Use: Before an export or an upload, so that people see what goes out.</para><para>Not: For files to choose from; use Table.</para><para>Content: PackagePart elements, or items with the bindings.</para></remarks>
+/// <example><code>
+/// &lt;vs:PackageCard Title="cards.zip" Size="4.2 MB"&gt;&lt;vs:PackagePart Title="cards/" Detail="120"/&gt;&lt;vs:PackagePart Title="rarity.csv" Detail="1"/&gt;&lt;/vs:PackageCard&gt;
+/// </code></example>
+public partial class PackageCard : ItemsControl
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public PackageCard()
+    {
+        DefaultStyleKey = typeof(PackageCard);
+        Made();
+    }
+
+    partial void Made();
+    partial void Changed(DependencyPropertyChangedEventArgs e);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((PackageCard)o).Changed(e);
+
+    /// <summary>Defines the <see cref="Title"/> property.</summary>
+    public static readonly DependencyProperty TitleProperty = DependencyProperty.Register(
+        nameof(Title), typeof(string), typeof(PackageCard), new PropertyMetadata(null, OnChanged));
+    /// <summary>The name of the package.</summary>
+    public string? Title { get => (string?)GetValue(TitleProperty); set => SetValue(TitleProperty, value); }
+
+    /// <summary>Defines the <see cref="Size"/> property.</summary>
+    public static readonly DependencyProperty SizeProperty = DependencyProperty.Register(
+        nameof(Size), typeof(string), typeof(PackageCard), new PropertyMetadata(null, OnChanged));
+    /// <summary>How large it is.</summary>
+    public string? Size { get => (string?)GetValue(SizeProperty); set => SetValue(SizeProperty, value); }
+
+    /// <summary>Defines the <see cref="SizeTip"/> property.</summary>
+    public static readonly DependencyProperty SizeTipProperty = DependencyProperty.Register(
+        nameof(SizeTip), typeof(string), typeof(PackageCard), new PropertyMetadata(null, OnChanged));
+    /// <summary>How the size came about, in a tooltip.</summary>
+    public string? SizeTip { get => (string?)GetValue(SizeTipProperty); set => SetValue(SizeTipProperty, value); }
+
+    /// <summary>Defines the <see cref="IsPending"/> property.</summary>
+    public static readonly DependencyProperty IsPendingProperty = DependencyProperty.Register(
+        nameof(IsPending), typeof(bool), typeof(PackageCard), new PropertyMetadata(false, OnChanged));
+    /// <summary>The size is not known for sure yet.</summary>
+    public bool IsPending { get => (bool)GetValue(IsPendingProperty); set => SetValue(IsPendingProperty, value); }
+
+    /// <summary>The name of a part.</summary>
+    public Binding? TitleBinding { get; set; }
+
+    /// <summary>Its count.</summary>
+    public Binding? DetailBinding { get; set; }
+
+    /// <summary>The name of its icon.</summary>
+    public Binding? IconBinding { get; set; }
+
+    /// <summary>Defines the <see cref="Lines"/> property.</summary>
+    public static readonly DependencyProperty LinesProperty = DependencyProperty.Register(
+        nameof(Lines), typeof(int), typeof(PackageCard), new PropertyMetadata(2, OnChanged));
+    /// <summary>How many lines of parts a page has. 0 shows all.</summary>
+    public int Lines { get => (int)GetValue(LinesProperty); set => SetValue(LinesProperty, value); }
+
+    /// <summary>Defines the <see cref="MinPartWidth"/> property.</summary>
+    public static readonly DependencyProperty MinPartWidthProperty = DependencyProperty.Register(
+        nameof(MinPartWidth), typeof(double), typeof(PackageCard), new PropertyMetadata(160.0, OnChanged));
+    /// <summary>The least width of a part.</summary>
+    public double MinPartWidth { get => (double)GetValue(MinPartWidthProperty); set => SetValue(MinPartWidthProperty, value); }
+
+    /// <summary>Defines the <see cref="Footer"/> property.</summary>
+    public static readonly DependencyProperty FooterProperty = DependencyProperty.Register(
+        nameof(Footer), typeof(object), typeof(PackageCard), new PropertyMetadata(null, OnChanged));
+    /// <summary>What stands below the parts, such as a note.</summary>
+    public object? Footer { get => (object?)GetValue(FooterProperty); set => SetValue(FooterProperty, value); }
+}
+
+/// <summary>One kind of file in a PackageCard.</summary>
+/// <remarks><para>Use: Inside a PackageCard.</para><para>Not: Anywhere else.</para></remarks>
+/// <example><code>
+/// &lt;vs:PackagePart Title="cards/" Detail="120"/&gt;
+/// </code></example>
+public partial class PackagePart : Control
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public PackagePart()
+    {
+        DefaultStyleKey = typeof(PackagePart);
+        Made();
+    }
+
+    partial void Made();
+    partial void Changed(DependencyPropertyChangedEventArgs e);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((PackagePart)o).Changed(e);
+
+    /// <summary>Defines the <see cref="Title"/> property.</summary>
+    public static readonly DependencyProperty TitleProperty = DependencyProperty.Register(
+        nameof(Title), typeof(string), typeof(PackagePart), new PropertyMetadata(null, OnChanged));
+    /// <summary>Its name. One that ends in / is a folder, one with an extension gets the icon of its type.</summary>
+    public string? Title { get => (string?)GetValue(TitleProperty); set => SetValue(TitleProperty, value); }
+
+    /// <summary>Defines the <see cref="Detail"/> property.</summary>
+    public static readonly DependencyProperty DetailProperty = DependencyProperty.Register(
+        nameof(Detail), typeof(string), typeof(PackagePart), new PropertyMetadata(null, OnChanged));
+    /// <summary>Its count.</summary>
+    public string? Detail { get => (string?)GetValue(DetailProperty); set => SetValue(DetailProperty, value); }
+
+    /// <summary>Defines the <see cref="Icon"/> property.</summary>
+    public static readonly DependencyProperty IconProperty = DependencyProperty.Register(
+        nameof(Icon), typeof(string), typeof(PackagePart), new PropertyMetadata(null, OnChanged));
+    /// <summary>The name of another icon.</summary>
+    public string? Icon { get => (string?)GetValue(IconProperty); set => SetValue(IconProperty, value); }
+}
+
+/// <summary>Two sets of values beside each other. It finds what was changed, added and removed, whatever the order.</summary>
+/// <remarks><para>Use: For two states of one thing, such as two snapshots or settings before and after.</para><para>Not: For two texts or two pictures; there is a snippet for each.</para></remarks>
+/// <example><code>
+/// &lt;vs:CompareView Before="{Binding First}" After="{Binding Second}" BeforeTitle="Monday" AfterTitle="Today"/&gt;
+/// </code></example>
+public partial class CompareView : Control
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public CompareView()
+    {
+        DefaultStyleKey = typeof(CompareView);
+        Made();
+    }
+
+    partial void Made();
+    partial void Changed(DependencyPropertyChangedEventArgs e);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((CompareView)o).Changed(e);
+
+    /// <summary>Defines the <see cref="Before"/> property.</summary>
+    public static readonly DependencyProperty BeforeProperty = DependencyProperty.Register(
+        nameof(Before), typeof(IEnumerable), typeof(CompareView), new PropertyMetadata(null, OnChanged));
+    /// <summary>The names and values from before: a dictionary, pairs, tuples, or a DetailSet with Detail elements.</summary>
+    public IEnumerable? Before { get => (IEnumerable?)GetValue(BeforeProperty); set => SetValue(BeforeProperty, value); }
+
+    /// <summary>Defines the <see cref="After"/> property.</summary>
+    public static readonly DependencyProperty AfterProperty = DependencyProperty.Register(
+        nameof(After), typeof(IEnumerable), typeof(CompareView), new PropertyMetadata(null, OnChanged));
+    /// <summary>The names and values from after.</summary>
+    public IEnumerable? After { get => (IEnumerable?)GetValue(AfterProperty); set => SetValue(AfterProperty, value); }
+
+    /// <summary>Defines the <see cref="BeforeTitle"/> property.</summary>
+    public static readonly DependencyProperty BeforeTitleProperty = DependencyProperty.Register(
+        nameof(BeforeTitle), typeof(string), typeof(CompareView), new PropertyMetadata("Before", OnChanged));
+    /// <summary>The heading of the first values.</summary>
+    public string? BeforeTitle { get => (string?)GetValue(BeforeTitleProperty); set => SetValue(BeforeTitleProperty, value); }
+
+    /// <summary>Defines the <see cref="AfterTitle"/> property.</summary>
+    public static readonly DependencyProperty AfterTitleProperty = DependencyProperty.Register(
+        nameof(AfterTitle), typeof(string), typeof(CompareView), new PropertyMetadata("After", OnChanged));
+    /// <summary>The heading of the second values.</summary>
+    public string? AfterTitle { get => (string?)GetValue(AfterTitleProperty); set => SetValue(AfterTitleProperty, value); }
+
+    /// <summary>Defines the <see cref="OnlyChanges"/> property.</summary>
+    public static readonly DependencyProperty OnlyChangesProperty = DependencyProperty.Register(
+        nameof(OnlyChanges), typeof(bool), typeof(CompareView), new PropertyMetadata(false, OnChanged));
+    /// <summary>Hides what is the same. People can switch it.</summary>
+    public bool OnlyChanges { get => (bool)GetValue(OnlyChangesProperty); set => SetValue(OnlyChangesProperty, value); }
+}
+
+/// <summary>A few set amounts, a field for an own one, a message, and a button that names the amount. A wrong amount cannot go out.</summary>
+/// <remarks><para>Use: For a tip or a gift.</para><para>Not: For the price of something; a price is not up to the buyer.</para></remarks>
+/// <example><code>
+/// &lt;vs:TipPanel Amount="4" Note="Paid with Stripe"/&gt;
+/// </code></example>
+public partial class TipPanel : Control
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public TipPanel()
+    {
+        DefaultStyleKey = typeof(TipPanel);
+        Made();
+    }
+
+    partial void Made();
+    partial void Changed(DependencyPropertyChangedEventArgs e);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((TipPanel)o).Changed(e);
+
+    /// <summary>Defines the <see cref="Title"/> property.</summary>
+    public static readonly DependencyProperty TitleProperty = DependencyProperty.Register(
+        nameof(Title), typeof(string), typeof(TipPanel), new PropertyMetadata("Leave a tip", OnChanged));
+    /// <summary>The heading.</summary>
+    public string? Title { get => (string?)GetValue(TitleProperty); set => SetValue(TitleProperty, value); }
+
+    /// <summary>Defines the <see cref="Amounts"/> property.</summary>
+    public static readonly DependencyProperty AmountsProperty = DependencyProperty.Register(
+        nameof(Amounts), typeof(string), typeof(TipPanel), new PropertyMetadata("2 4 8 16", OnChanged));
+    /// <summary>The set amounts, with spaces between them.</summary>
+    public string? Amounts { get => (string?)GetValue(AmountsProperty); set => SetValue(AmountsProperty, value); }
+
+    /// <summary>Defines the <see cref="Amount"/> property.</summary>
+    public static readonly DependencyProperty AmountProperty = DependencyProperty.Register(
+        nameof(Amount), typeof(double), typeof(TipPanel), new PropertyMetadata(0.0, OnChanged));
+    /// <summary>The amount that is chosen. 0 is none.</summary>
+    public double Amount { get => (double)GetValue(AmountProperty); set => SetValue(AmountProperty, value); }
+
+    /// <summary>Defines the <see cref="Format"/> property.</summary>
+    public static readonly DependencyProperty FormatProperty = DependencyProperty.Register(
+        nameof(Format), typeof(string), typeof(TipPanel), new PropertyMetadata("${0}", OnChanged));
+    /// <summary>How an amount is written, such as {}{0} €.</summary>
+    public string? Format { get => (string?)GetValue(FormatProperty); set => SetValue(FormatProperty, value); }
+
+    /// <summary>Defines the <see cref="Min"/> property.</summary>
+    public static readonly DependencyProperty MinProperty = DependencyProperty.Register(
+        nameof(Min), typeof(double), typeof(TipPanel), new PropertyMetadata(1.0, OnChanged));
+    /// <summary>The smallest amount.</summary>
+    public double Min { get => (double)GetValue(MinProperty); set => SetValue(MinProperty, value); }
+
+    /// <summary>Defines the <see cref="Max"/> property.</summary>
+    public static readonly DependencyProperty MaxProperty = DependencyProperty.Register(
+        nameof(Max), typeof(double), typeof(TipPanel), new PropertyMetadata(500.0, OnChanged));
+    /// <summary>The largest amount.</summary>
+    public double Max { get => (double)GetValue(MaxProperty); set => SetValue(MaxProperty, value); }
+
+    /// <summary>Defines the <see cref="AllowOwn"/> property.</summary>
+    public static readonly DependencyProperty AllowOwnProperty = DependencyProperty.Register(
+        nameof(AllowOwn), typeof(bool), typeof(TipPanel), new PropertyMetadata(true, OnChanged));
+    /// <summary>Has a field for an own amount.</summary>
+    public bool AllowOwn { get => (bool)GetValue(AllowOwnProperty); set => SetValue(AllowOwnProperty, value); }
+
+    /// <summary>Defines the <see cref="Message"/> property.</summary>
+    public static readonly DependencyProperty MessageProperty = DependencyProperty.Register(
+        nameof(Message), typeof(string), typeof(TipPanel), new PropertyMetadata(null, OnChanged));
+    /// <summary>What people write with it.</summary>
+    public string? Message { get => (string?)GetValue(MessageProperty); set => SetValue(MessageProperty, value); }
+
+    /// <summary>Defines the <see cref="Note"/> property.</summary>
+    public static readonly DependencyProperty NoteProperty = DependencyProperty.Register(
+        nameof(Note), typeof(string), typeof(TipPanel), new PropertyMetadata(null, OnChanged));
+    /// <summary>A line below the button, such as who takes the payment.</summary>
+    public string? Note { get => (string?)GetValue(NoteProperty); set => SetValue(NoteProperty, value); }
+
+    /// <summary>Defines the <see cref="IsSending"/> property.</summary>
+    public static readonly DependencyProperty IsSendingProperty = DependencyProperty.Register(
+        nameof(IsSending), typeof(bool), typeof(TipPanel), new PropertyMetadata(false, OnChanged));
+    /// <summary>The payment is on its way, so the button waits.</summary>
+    public bool IsSending { get => (bool)GetValue(IsSendingProperty); set => SetValue(IsSendingProperty, value); }
+}
+
+/// <summary>Covers something, and says why and how to open it. What is covered cannot be reached by Tab, the mouse or a screen reader.</summary>
+/// <remarks><para>Use: For what comes with a tier or an account.</para><para>Not: To keep a secret: do not load what people may not have yet, and show something else below the cover.</para><para>Content: What is covered.</para></remarks>
+/// <example><code>
+/// &lt;vs:LockedContent Title="For supporters" Reason="Source files come with the Patron tier." Action="See the tiers"&gt;&lt;TextBlock Style="{StaticResource Vs.Text.Body}" Text="Preview"/&gt;&lt;/vs:LockedContent&gt;
+/// </code></example>
+public partial class LockedContent : ContentControl
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public LockedContent()
+    {
+        DefaultStyleKey = typeof(LockedContent);
+        Made();
+    }
+
+    partial void Made();
+    partial void Changed(DependencyPropertyChangedEventArgs e);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((LockedContent)o).Changed(e);
+
+    /// <summary>Defines the <see cref="IsLocked"/> property.</summary>
+    public static readonly DependencyProperty IsLockedProperty = DependencyProperty.Register(
+        nameof(IsLocked), typeof(bool), typeof(LockedContent), new PropertyMetadata(true, OnChanged));
+    /// <summary>Covers the content.</summary>
+    public bool IsLocked { get => (bool)GetValue(IsLockedProperty); set => SetValue(IsLockedProperty, value); }
+
+    /// <summary>Defines the <see cref="Title"/> property.</summary>
+    public static readonly DependencyProperty TitleProperty = DependencyProperty.Register(
+        nameof(Title), typeof(string), typeof(LockedContent), new PropertyMetadata(null, OnChanged));
+    /// <summary>What it takes, such as For supporters.</summary>
+    public string? Title { get => (string?)GetValue(TitleProperty); set => SetValue(TitleProperty, value); }
+
+    /// <summary>Defines the <see cref="Reason"/> property.</summary>
+    public static readonly DependencyProperty ReasonProperty = DependencyProperty.Register(
+        nameof(Reason), typeof(string), typeof(LockedContent), new PropertyMetadata(null, OnChanged));
+    /// <summary>A sentence about it.</summary>
+    public string? Reason { get => (string?)GetValue(ReasonProperty); set => SetValue(ReasonProperty, value); }
+
+    /// <summary>Defines the <see cref="Action"/> property.</summary>
+    public static readonly DependencyProperty ActionProperty = DependencyProperty.Register(
+        nameof(Action), typeof(string), typeof(LockedContent), new PropertyMetadata(null, OnChanged));
+    /// <summary>The text of the button. Without one there is no button.</summary>
+    public string? Action { get => (string?)GetValue(ActionProperty); set => SetValue(ActionProperty, value); }
+}
+
+/// <summary>Two values on one track: from and to.</summary>
+/// <remarks><para>Use: For a range where the feel matters more than the numbers, such as the brightness that a mark may have.</para><para>Not: For one value; use Slider. For two dates; use DatePicker twice.</para></remarks>
+/// <example><code>
+/// &lt;vs:RangeSlider Minimum="0" Maximum="100" Start="{Binding Darkest, Mode=TwoWay}" End="{Binding Lightest, Mode=TwoWay}"/&gt;
+/// </code></example>
+public partial class RangeSlider : Control
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public RangeSlider()
+    {
+        DefaultStyleKey = typeof(RangeSlider);
+        Made();
+    }
+
+    partial void Made();
+    partial void Changed(DependencyPropertyChangedEventArgs e);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((RangeSlider)o).Changed(e);
+
+    /// <summary>Defines the <see cref="Minimum"/> property.</summary>
+    public static readonly DependencyProperty MinimumProperty = DependencyProperty.Register(
+        nameof(Minimum), typeof(double), typeof(RangeSlider), new PropertyMetadata(0.0, OnChanged));
+    /// <summary>The lowest value.</summary>
+    public double Minimum { get => (double)GetValue(MinimumProperty); set => SetValue(MinimumProperty, value); }
+
+    /// <summary>Defines the <see cref="Maximum"/> property.</summary>
+    public static readonly DependencyProperty MaximumProperty = DependencyProperty.Register(
+        nameof(Maximum), typeof(double), typeof(RangeSlider), new PropertyMetadata(100.0, OnChanged));
+    /// <summary>The highest value.</summary>
+    public double Maximum { get => (double)GetValue(MaximumProperty); set => SetValue(MaximumProperty, value); }
+
+    /// <summary>Defines the <see cref="Start"/> property.</summary>
+    public static readonly DependencyProperty StartProperty = DependencyProperty.Register(
+        nameof(Start), typeof(double), typeof(RangeSlider), new PropertyMetadata(0.0, OnChanged));
+    /// <summary>Where the range starts. It never goes past End.</summary>
+    public double Start { get => (double)GetValue(StartProperty); set => SetValue(StartProperty, value); }
+
+    /// <summary>Defines the <see cref="End"/> property.</summary>
+    public static readonly DependencyProperty EndProperty = DependencyProperty.Register(
+        nameof(End), typeof(double), typeof(RangeSlider), new PropertyMetadata(100.0, OnChanged));
+    /// <summary>Where the range ends. It never goes past Start.</summary>
+    public double End { get => (double)GetValue(EndProperty); set => SetValue(EndProperty, value); }
+
+    /// <summary>Defines the <see cref="Step"/> property.</summary>
+    public static readonly DependencyProperty StepProperty = DependencyProperty.Register(
+        nameof(Step), typeof(double), typeof(RangeSlider), new PropertyMetadata(0.0, OnChanged));
+    /// <summary>The values it stops at, counted from Minimum. 0 for every value.</summary>
+    public double Step { get => (double)GetValue(StepProperty); set => SetValue(StepProperty, value); }
+
+    /// <summary>Defines the <see cref="SmallChange"/> property.</summary>
+    public static readonly DependencyProperty SmallChangeProperty = DependencyProperty.Register(
+        nameof(SmallChange), typeof(double), typeof(RangeSlider), new PropertyMetadata(1.0, OnChanged));
+    /// <summary>How far an arrow key goes.</summary>
+    public double SmallChange { get => (double)GetValue(SmallChangeProperty); set => SetValue(SmallChangeProperty, value); }
+
+    /// <summary>Defines the <see cref="LargeChange"/> property.</summary>
+    public static readonly DependencyProperty LargeChangeProperty = DependencyProperty.Register(
+        nameof(LargeChange), typeof(double), typeof(RangeSlider), new PropertyMetadata(10.0, OnChanged));
+    /// <summary>How far Page Up and Page Down go.</summary>
+    public double LargeChange { get => (double)GetValue(LargeChangeProperty); set => SetValue(LargeChangeProperty, value); }
+
+    /// <summary>Defines the <see cref="Track"/> property.</summary>
+    public static readonly DependencyProperty TrackProperty = DependencyProperty.Register(
+        nameof(Track), typeof(Brush), typeof(RangeSlider), new PropertyMetadata(null, OnChanged));
+    /// <summary>What the track shows, such as the colours that it goes through. What is outside the range gets paler.</summary>
+    public Brush? Track { get => (Brush?)GetValue(TrackProperty); set => SetValue(TrackProperty, value); }
+}
+
+/// <summary>A width and a height in whole numbers, with a link that keeps their ratio.</summary>
+/// <remarks><para>Use: For the size of a picture or a canvas.</para><para>Not: For one number; use NumericUpDown.</para></remarks>
+/// <example><code>
+/// &lt;vs:SizeField PixelWidth="{Binding Width, Mode=TwoWay}" PixelHeight="{Binding Height, Mode=TwoWay}"/&gt;
+/// </code></example>
+public partial class SizeField : Control
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public SizeField()
+    {
+        DefaultStyleKey = typeof(SizeField);
+        Made();
+    }
+
+    partial void Made();
+    partial void Changed(DependencyPropertyChangedEventArgs e);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((SizeField)o).Changed(e);
+
+    /// <summary>Defines the <see cref="PixelWidth"/> property.</summary>
+    public static readonly DependencyProperty PixelWidthProperty = DependencyProperty.Register(
+        nameof(PixelWidth), typeof(int), typeof(SizeField), new PropertyMetadata(32, OnChanged));
+    /// <summary>The width, from 1 on.</summary>
+    public int PixelWidth { get => (int)GetValue(PixelWidthProperty); set => SetValue(PixelWidthProperty, value); }
+
+    /// <summary>Defines the <see cref="PixelHeight"/> property.</summary>
+    public static readonly DependencyProperty PixelHeightProperty = DependencyProperty.Register(
+        nameof(PixelHeight), typeof(int), typeof(SizeField), new PropertyMetadata(32, OnChanged));
+    /// <summary>The height, from 1 on.</summary>
+    public int PixelHeight { get => (int)GetValue(PixelHeightProperty); set => SetValue(PixelHeightProperty, value); }
+
+    /// <summary>Defines the <see cref="IsLinked"/> property.</summary>
+    public static readonly DependencyProperty IsLinkedProperty = DependencyProperty.Register(
+        nameof(IsLinked), typeof(bool), typeof(SizeField), new PropertyMetadata(true, OnChanged));
+    /// <summary>Whether one side follows the other when it is typed. Sizes that the app sets are left alone.</summary>
+    public bool IsLinked { get => (bool)GetValue(IsLinkedProperty); set => SetValue(IsLinkedProperty, value); }
+
+    /// <summary>Defines the <see cref="Maximum"/> property.</summary>
+    public static readonly DependencyProperty MaximumProperty = DependencyProperty.Register(
+        nameof(Maximum), typeof(int), typeof(SizeField), new PropertyMetadata(16384, OnChanged));
+    /// <summary>The longest that a side can be.</summary>
+    public int Maximum { get => (int)GetValue(MaximumProperty); set => SetValue(MaximumProperty, value); }
+}
+
+/// <summary>Any color: a square, a strip for the hue, a hex field and saved colors.</summary>
+/// <remarks><para>Use: For a free color, in a panel or in the Flyout of a button.</para><para>Not: For one of a few colors; use a ListBox of them.</para></remarks>
+/// <example><code>
+/// &lt;vs:ColorPicker Color="{Binding Paint, Mode=TwoWay}" Swatches="{Binding Saved}" CanKeep="True"/&gt;
+/// </code></example>
+public partial class ColorPicker : Control
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public ColorPicker()
+    {
+        DefaultStyleKey = typeof(ColorPicker);
+        Made();
+    }
+
+    partial void Made();
+    partial void Changed(DependencyPropertyChangedEventArgs e);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((ColorPicker)o).Changed(e);
+
+    /// <summary>Defines the <see cref="Color"/> property.</summary>
+    public static readonly DependencyProperty ColorProperty = DependencyProperty.Register(
+        nameof(Color), typeof(Color), typeof(ColorPicker), new PropertyMetadata(Color.FromArgb(255, 0xA1, 0x1F, 0x31), OnChanged));
+    /// <summary>The color. Its opacity stays as it is.</summary>
+    public Color Color { get => (Color)GetValue(ColorProperty); set => SetValue(ColorProperty, value); }
+
+    /// <summary>Defines the <see cref="Swatches"/> property.</summary>
+    public static readonly DependencyProperty SwatchesProperty = DependencyProperty.Register(
+        nameof(Swatches), typeof(IEnumerable), typeof(ColorPicker), new PropertyMetadata(null, OnChanged));
+    /// <summary>Saved colors: a list of Color. An ObservableCollection can change while it is open.</summary>
+    public IEnumerable? Swatches { get => (IEnumerable?)GetValue(SwatchesProperty); set => SetValue(SwatchesProperty, value); }
+
+    /// <summary>Defines the <see cref="CanKeep"/> property.</summary>
+    public static readonly DependencyProperty CanKeepProperty = DependencyProperty.Register(
+        nameof(CanKeep), typeof(bool), typeof(ColorPicker), new PropertyMetadata(false, OnChanged));
+    /// <summary>Whether a button adds the color to Swatches, or takes it out when it is there.</summary>
+    public bool CanKeep { get => (bool)GetValue(CanKeepProperty); set => SetValue(CanKeepProperty, value); }
+}
+
+/// <summary>A shortcut drawn as keys, with icons for the mouse, the arrows and the special keys.</summary>
+/// <remarks><para>Use: Beside an action, in a hint and in a list of shortcuts.</para><para>Not: In a menu; a MenuItem shows its InputGesture by itself.</para></remarks>
+/// <example><code>
+/// &lt;vs:KeyCaps Text="Ctrl Shift Z"/&gt;
+/// </code></example>
+public partial class KeyCaps : Control
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public KeyCaps()
+    {
+        DefaultStyleKey = typeof(KeyCaps);
+        Made();
+    }
+
+    partial void Made();
+    partial void Changed(DependencyPropertyChangedEventArgs e);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((KeyCaps)o).Changed(e);
+
+    /// <summary>Defines the <see cref="Text"/> property.</summary>
+    public static readonly DependencyProperty TextProperty = DependencyProperty.Register(
+        nameof(Text), typeof(string), typeof(KeyCaps), new PropertyMetadata(null, OnChanged));
+    /// <summary>The shortcut: Ctrl Shift Z, Ctrl+K, Alt ↑↓, ⌘N, Middle drag, Wheel up. Mod is Ctrl, and ⌘ on a Mac. The words or, then and and stand between keys.</summary>
+    public string? Text { get => (string?)GetValue(TextProperty); set => SetValue(TextProperty, value); }
+
+    /// <summary>Defines the <see cref="Look"/> property.</summary>
+    public static readonly DependencyProperty LookProperty = DependencyProperty.Register(
+        nameof(Look), typeof(KeyLook), typeof(KeyCaps), new PropertyMetadata(KeyLook.Key, OnChanged));
+    /// <summary>How the keys are drawn.</summary>
+    public KeyLook Look { get => (KeyLook)GetValue(LookProperty); set => SetValue(LookProperty, value); }
+}
+
+/// <summary>A field to search with: an icon, its shortcut, a button that clears it, and Esc to clear.</summary>
+/// <remarks><para>Use: Above a list, a tree or a page. Bind Text and filter as it changes.</para><para>Not: For a value of a form; use a TextBox.</para></remarks>
+/// <example><code>
+/// &lt;vs:SearchField Text="{Binding Query, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="Search recipes" Shortcut="Mod K"/&gt;
+/// </code></example>
+public partial class SearchField : TextBox
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public SearchField()
+    {
+        DefaultStyleKey = typeof(SearchField);
+        Made();
+    }
+
+    partial void Made();
+    partial void Changed(DependencyPropertyChangedEventArgs e);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((SearchField)o).Changed(e);
+
+    /// <summary>Defines the <see cref="Shortcut"/> property.</summary>
+    public static readonly DependencyProperty ShortcutProperty = DependencyProperty.Register(
+        nameof(Shortcut), typeof(string), typeof(SearchField), new PropertyMetadata(null, OnChanged));
+    /// <summary>The keys that go to the field from anywhere in the window, such as Mod K or /. Shown in the field while it is empty.</summary>
+    public string? Shortcut { get => (string?)GetValue(ShortcutProperty); set => SetValue(ShortcutProperty, value); }
 }

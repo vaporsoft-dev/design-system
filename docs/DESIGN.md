@@ -92,19 +92,19 @@ Icon and mark colours: light tiles are `brand-paper` #f2ede6 with `brand-ink` #0
 
 ## Component map
 
-158 cards in 12 sections, in this order on the page. Each section opens with a section card (Foundations, Iconography and so on) that lists its subsections; those opening cards are headers, not components. Every card shows one theme and follows the page’s Light and Dark switch, and opens with its section, subsection, plate id and a one-line summary.
+169 cards in 12 sections, in this order on the page. Each section opens with a section card (Foundations, Iconography and so on) that lists its subsections; those opening cards are headers, not components. Every card shows one theme and follows the page’s Light and Dark switch, and opens with its section, subsection, plate id and a one-line summary.
 
 - **01 Foundations** (基, `Foundations`): Brand: Logo, ProductMark, Seal, Motifs, Swatch; Colour: Palette, Contrast; Type and kanji: TypeScale, KanjiSet; Space and form: Spacing, Grid, Divider, CornersDepth; Motion: Motion, MotionKit, MotionSets
 - **02 Icons and glyphs** (印, `Iconography`): Rules: IconRules, GlyphRules; Glyphs: GlyphsInterface, GlyphsNavigation, GlyphsEditing, GlyphsFiles, GlyphsCommunication, GlyphsMedia, GlyphsDevices, GlyphsCharts, GlyphsDevelopment, GlyphsStatus, GlyphsSecurity, GlyphsCommerce, GlyphsPeople, GlyphsTime, GlyphsLayout, GlyphsVaporsoft; File icons: FileIconsCode, FileIconsExecutables, FileIconsData, FileIconsDocuments, FileIconsImages, FileIconsMedia, FileIconsArchives, FileIconsSystem, FileIconsSecurity; Folders, places and apps: FolderIcons, PlaceIcons, AppIcons; Brand graphics: BrandBanners
 - **03 Actions** (動, `Actions`): Buttons: Button, ButtonKit, ButtonGallery, ButtonGroup, CopyButton; Links and keys: Link, Kbd, ThemeToggle
 - **04 Controls** (器, `Controls`): Control kit: ControlKit, ControlSizes, ControlStates
-- **05 Forms** (書, `Forms`): Text entry: TextField, TextArea, SearchField, CodeInput, NumberStepper; Choices: Choice, Select, Slider, DatePicker, ColorPicker, TagInput; Form layout: FormSection, FileDrop
+- **05 Forms** (書, `Forms`): Text entry: TextField, TextArea, SearchField, CodeInput, NumberStepper; Choices: Choice, Select, Slider, DatePicker, ColorPicker, TagInput; Form layout: FormSection, FileDrop; Ranges, sizes and colours: RangeSlider, SizeField
 - **06 Navigation** (道, `Navigation`): Site: Header, Footer, TableOfContents; In page: Tabs, Accordion, Breadcrumb, Stepper; Paging and filters: Pager, Pagination, FilterBar
-- **07 Data** (数, `Data`): Tables and lists: Table, List, DetailList, TreeView, ViewTypes; Charts and figures: Chart, ChartKit, StatBlock, LanguageBar, SpecChip, FlowDiagram; Status and progress: StatusIndicator, Progress, Loader, LoaderKit, Skeleton, EmptyState; Activity and people: ActivityList, Timeline, Avatar, Tooltip, CompareSlider
+- **07 Data** (数, `Data`): Tables and lists: Table, List, DetailList, TreeView, ViewTypes; Charts and figures: Chart, ChartKit, StatBlock, LanguageBar, SpecChip, FlowDiagram; Status and progress: StatusIndicator, Progress, Loader, LoaderKit, Skeleton, EmptyState; Activity and people: ActivityList, Timeline, Avatar, Tooltip, CompareSlider; Pictures and 3D: PixelCanvas, Gallery, ViewFrame; Order: Reorder
 - **08 Badges and tags** (標, `Badges`): Badges and tags: Badge, Tag, LanguageChip, PlatformBadge, RepoBadge
-- **09 Cards** (札, `Cards`): Content cards: FeatureCard, MediaCard, AssetCard, ProfileCard, Callout, HoverCard; Product and release: ProductCard, ProductLoom, ReleaseCard, TierCard, DownloadRow
+- **09 Cards** (札, `Cards`): Content cards: FeatureCard, MediaCard, AssetCard, ProfileCard, Callout, HoverCard; Product and release: ProductCard, ProductLoom, ReleaseCard, TierCard, DownloadRow; Choices, packages and offers: ChoiceCards, PackageCard, TipPanel, LockedContent
 - **10 Windows and surfaces** (窓, `Surfaces`): Windows and panes: AppWindow, Panel, SplitPane, Sidebar, Inspector, Scrollbar; Bars: Toolbar, StatusBar; Overlays: Dialog, FilePicker, Drawer, Popover, Menu, CommandPalette, ShortcutSheet; Messages: Banner, Notice, Toast, NotificationCentre, UpdatePrompt
-- **11 Code** (符, `Code`): Code blocks: CodeWindow, InlineCode, DiffView; Shell: Command, Terminal; Documents and data: ReadmeView, DataInspector
+- **11 Code** (符, `Code`): Code blocks: CodeWindow, InlineCode, DiffView; Shell: Command, Terminal; Documents and data: ReadmeView, DataInspector, CompareView
 - **12 Layouts and pages** (構, `Layouts`): Page structure: SectionHead, SnapSection; Templates: AppShell, DocsPage, SettingsScreen, ErrorScreen, FirstRun; Product examples: ProductIndex, ReleasePage, KataConsole, NftyExport, SenCreator, SignInFlow
 
 ## Scales
@@ -140,7 +140,7 @@ Status never borrows the brand carmine. `ok` (jade), `warn` (signal amber), `dan
 
 Glyphs and icons each have their own group, one card per category, so the sidebar is the index. Both follow `ICONS.md`, written after reading the icon guides of Apple, Microsoft Fluent, GNOME, IBM Carbon, Lucide and Tabler.
 
-- **Glyphs**: 436 glyphs in 16 categories on the 24 grid. One stroke, square caps, mitred joins, 2 px gaps, square dots and square nodes. Shared parts (page, folder, user, node, arrowhead) are drawn once and reused. `currentColor`, so ink on light and paper on dark.
+- **Glyphs**: 451 glyphs in 16 categories on the 24 grid. One stroke, square caps, mitred joins, 2 px gaps, square dots and square nodes. Shared parts (page, folder, user, node, arrowhead) are drawn once and reused. `currentColor`, so ink on light and paper on dark.
 - **Files**: 135 types in nine families. A sheet, a fold in the family colour, a glyph of its own for every type and the extension in mono. Three masters: 64, 32 and 16. Each family colour is tuned twice, a deep tone for light and a bright tone for dark.
 - **Folders and places**: flat back plate and front panel with one emblem in paper; drives and devices drawn front on in ink with the carmine status square.
 - **Apps**: one master per product (ink plate, product kanji, product colour square) on the macOS, Windows and Linux plates.

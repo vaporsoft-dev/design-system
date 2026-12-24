@@ -365,7 +365,7 @@
                 <VisualState x:Name="PressedSelected"><VisualState.Setters><Setter Target="Row.Background" Value="{ThemeResource Vs.Brush.sb-i.Background}"/><Setter Target="Edge.Visibility" Value="Visible"/></VisualState.Setters></VisualState>
               </VisualStateGroup>
             </VisualStateManager.VisualStateGroups>
-            <Border x:Name="Row" Background="{TemplateBinding Background}" BorderBrush="{ThemeResource Vs.Brush.Line}" BorderThickness="0,0,0,1"><Border x:Name="PART_Cells"/></Border>
+            <Border x:Name="Row" Background="{TemplateBinding Background}" BorderBrush="{ThemeResource Vs.Brush.Line}" BorderThickness="0,0,0,1"><Grid><vs:TableShare x:Name="PART_Share" Fill="{ThemeResource Vs.Brush.CarmineTint}"/><Border x:Name="PART_Cells"/></Grid></Border>
             <Border x:Name="Edge" Width="2" HorizontalAlignment="Left" Background="{ThemeResource Vs.Brush.Carmine}" Visibility="Collapsed"/>
           </Grid>
         </ControlTemplate>
@@ -803,6 +803,724 @@
                 </StackPanel>
               </vs:DockPanel>
             </Border>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ===================== dialog ===================== -->
+  <Style TargetType="vs:Dialog">
+    <Setter Property="Background" Value="{ThemeResource Vs.Brush.Panel}"/>
+    <Setter Property="Foreground" Value="{ThemeResource Vs.Brush.Ink}"/>
+    <Setter Property="BorderBrush" Value="{ThemeResource Vs.Brush.LineStrong}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="FontFamily" Value="{ThemeResource Vs.Font.Body}"/>
+    <Setter Property="FontSize" Value="14"/>
+    <Setter Property="Padding" Value="24,8,24,16"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="vs:Dialog">
+          <Grid x:Name="Box" MaxWidth="420">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="SizeGroup">
+                <VisualState x:Name="AnySize"/>
+                <VisualState x:Name="Medium"><VisualState.StateTriggers><vs:When Value="{Binding Size, RelativeSource={RelativeSource TemplatedParent}}" Is="Medium"/></VisualState.StateTriggers><VisualState.Setters><Setter Target="Box.MaxWidth" Value="520"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="Large"><VisualState.StateTriggers><vs:When Value="{Binding Size, RelativeSource={RelativeSource TemplatedParent}}" Is="Large"/></VisualState.StateTriggers><VisualState.Setters><Setter Target="Box.MaxWidth" Value="640"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="Wide"><VisualState.StateTriggers><vs:When Value="{Binding Size, RelativeSource={RelativeSource TemplatedParent}}" Is="Wide"/></VisualState.StateTriggers><VisualState.Setters><Setter Target="Box.MaxWidth" Value="800"/></VisualState.Setters></VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="DangerGroup">
+                <VisualState x:Name="NotDanger"/>
+                <VisualState x:Name="Danger"><VisualState.StateTriggers><vs:When Value="{Binding IsDanger, RelativeSource={RelativeSource TemplatedParent}}" Is="True"/></VisualState.StateTriggers><VisualState.Setters><Setter Target="Glyph.Foreground" Value="{ThemeResource Vs.Brush.Danger}"/></VisualState.Setters></VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4" Translation="0,0,32">
+              <Border.Shadow><ThemeShadow/></Border.Shadow>
+              <vs:DockPanel>
+                <vs:DockPanel vs:DockPanel.Dock="Top" Margin="24,16,16,4">
+                  <vs:Icon x:Name="Glyph" Kind="{TemplateBinding ShownIcon}" Size="20" Margin="0,4,12,0" VerticalAlignment="Top" Visibility="{Binding ShownIcon, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"/>
+                  <Button x:Name="PART_Close" vs:DockPanel.Dock="Right" Style="{ThemeResource Vs.Button.Ghost.Small.Icon}" Margin="12,0,0,0" VerticalAlignment="Top" ToolTipService.ToolTip="Close" AutomationProperties.Name="Close" Visibility="{Binding ShowClose, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"><vs:Icon Kind="close"/></Button>
+                  <TextBlock Text="{TemplateBinding Title}" FontFamily="{ThemeResource Vs.Font.Heading}" FontSize="20" FontWeight="SemiBold" LineHeight="28" LineStackingStrategy="BlockLineHeight" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level1"/>
+                </vs:DockPanel>
+                <Border vs:DockPanel.Dock="Bottom" Background="{ThemeResource Vs.Brush.Well}" BorderBrush="{ThemeResource Vs.Brush.Line}" BorderThickness="0,1,0,0" Padding="16,12" CornerRadius="0,0,3,3" Visibility="{Binding HasFoot, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}">
+                  <vs:DockPanel>
+                    <ItemsControl vs:DockPanel.Dock="Right" ItemsSource="{Binding Actions, RelativeSource={RelativeSource TemplatedParent}}" IsTabStop="False" Margin="12,0,0,0"><ItemsControl.ItemsPanel><ItemsPanelTemplate><vs:Beside Spacing="12"/></ItemsPanelTemplate></ItemsControl.ItemsPanel></ItemsControl>
+                    <ContentPresenter Content="{TemplateBinding Note}" VerticalAlignment="Center" HorizontalAlignment="Left" FontSize="12" Foreground="{ThemeResource Vs.Brush.Soft}" Visibility="{Binding Note, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"/>
+                  </vs:DockPanel>
+                </Border>
+                <ScrollViewer IsTabStop="False" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                  <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" Margin="{TemplateBinding Padding}" Foreground="{ThemeResource Vs.Brush.Soft}" TextWrapping="Wrap" LineHeight="21"/>
+                </ScrollViewer>
+              </vs:DockPanel>
+            </Border>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ===================== toolbar ===================== -->
+  <Style TargetType="vs:Toolbar">
+    <Setter Property="IsTabStop" Value="False"/>
+    <Setter Property="Background" Value="{ThemeResource Vs.Brush.Panel}"/>
+    <Setter Property="BorderBrush" Value="{ThemeResource Vs.Brush.Line}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Padding" Value="8,7"/>
+    <Setter Property="ItemsPanel"><Setter.Value><ItemsPanelTemplate><vs:ToolStrip/></ItemsPanelTemplate></Setter.Value></Setter>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="vs:Toolbar">
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}"><ItemsPresenter/></Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style TargetType="vs:ToolGroup">
+    <Setter Property="Foreground" Value="{ThemeResource Vs.Brush.Ink}"/>
+    <Setter Property="IsTabStop" Value="False"/>
+    <Setter Property="ItemsPanel"><Setter.Value><ItemsPanelTemplate><vs:ToolRow/></ItemsPanelTemplate></Setter.Value></Setter>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="vs:ToolGroup">
+          <Grid>
+            <Border Width="1" Height="24" Margin="-9,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" Background="{ThemeResource Vs.Brush.Line}" Visibility="{Binding IsNext, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"/>
+            <ItemsPresenter/>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ===================== pictures ===================== -->
+  <Style TargetType="vs:PixelCanvas">
+    <Setter Property="Background" Value="{ThemeResource Vs.Brush.Well}"/>
+    <Setter Property="BorderBrush" Value="{ThemeResource Vs.Brush.LineStrong}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="MinHeight" Value="120"/>
+    <Setter Property="UseSystemFocusVisuals" Value="True"/>
+    <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource Vs.Brush.Focus}"/>
+    <Setter Property="FocusVisualPrimaryThickness" Value="2"/>
+    <Setter Property="FocusVisualSecondaryThickness" Value="0"/>
+    <Setter Property="FocusVisualMargin" Value="0"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="vs:PixelCanvas">
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+            <Grid>
+              <vs:PixelSurface x:Name="PART_Surface" Light="{ThemeResource Vs.Brush.Bg}" Dark="{ThemeResource Vs.Brush.Line}" Line="{ThemeResource Vs.Brush.LineStrong}"/>
+              <ContentPresenter Content="{TemplateBinding Overlay}" Visibility="{Binding Overlay, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"/>
+            </Grid>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ===================== ranges, sizes and colours ===================== -->
+  <Style TargetType="vs:RangeKnob">
+    <Setter Property="Width" Value="16"/>
+    <Setter Property="Height" Value="16"/>
+    <Setter Property="Background" Value="{ThemeResource Vs.Brush.Panel}"/>
+    <Setter Property="BorderBrush" Value="{ThemeResource Vs.Brush.CarmineFill}"/>
+    <Setter Property="BorderThickness" Value="2"/>
+    <Setter Property="UseSystemFocusVisuals" Value="True"/>
+    <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource Vs.Brush.Focus}"/>
+    <Setter Property="FocusVisualPrimaryThickness" Value="2"/>
+    <Setter Property="FocusVisualSecondaryThickness" Value="0"/>
+    <Setter Property="FocusVisualMargin" Value="-4"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="vs:RangeKnob">
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="2"/>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style TargetType="vs:RangeSlider">
+    <Setter Property="IsTabStop" Value="False"/>
+    <Setter Property="Height" Value="22"/>
+    <Setter Property="MinWidth" Value="80"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="vs:RangeSlider">
+          <Grid x:Name="Root" Background="Transparent">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="EnabledGroup">
+                <VisualState x:Name="Enabled"/>
+                <VisualState x:Name="NotEnabled"><VisualState.StateTriggers><vs:When Value="{Binding IsEnabled, RelativeSource={RelativeSource TemplatedParent}}" Is="False"/></VisualState.StateTriggers><VisualState.Setters><Setter Target="Root.Opacity" Value="0.4"/></VisualState.Setters></VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Border Height="2" Background="{ThemeResource Vs.Brush.LineStrong}" VerticalAlignment="Center"/>
+            <!-- A track with colours of its own lies over the line, and what is left out is veiled. -->
+            <Border x:Name="Ramp" Height="8" Background="{TemplateBinding Track}" VerticalAlignment="Center" Visibility="{Binding Track, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"/>
+            <Canvas x:Name="PART_Rail" Height="16" VerticalAlignment="Center">
+              <Grid Height="8" Canvas.Top="4" Visibility="{Binding Track, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"><Border x:Name="PART_Before" HorizontalAlignment="Left" Background="{ThemeResource Vs.Brush.Panel}" Opacity="0.7"/></Grid>
+              <Border x:Name="PART_After" Height="8" Canvas.Top="4" Background="{ThemeResource Vs.Brush.Panel}" Opacity="0.7" Visibility="{Binding Track, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"/>
+              <Border x:Name="PART_Fill" Height="2" Canvas.Top="7" Background="{ThemeResource Vs.Brush.CarmineFill}" Visibility="{Binding Track, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Hidden}}"/>
+              <vs:RangeKnob x:Name="PART_Start"/>
+              <vs:RangeKnob x:Name="PART_End"/>
+            </Canvas>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style TargetType="vs:SizeField">
+    <Setter Property="IsTabStop" Value="False"/>
+    <Setter Property="MinWidth" Value="200"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="vs:SizeField">
+          <Grid>
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="LinkedGroup">
+                <VisualState x:Name="Linked"/>
+                <VisualState x:Name="NotLinked"><VisualState.StateTriggers><vs:When Value="{Binding IsLinked, RelativeSource={RelativeSource TemplatedParent}}" Is="False"/></VisualState.StateTriggers><VisualState.Setters><Setter Target="Link.Kind" Value="unlink"/></VisualState.Setters></VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
+            <TextBox x:Name="PART_Width" Padding="32,0,12,0" ToolTipService.ToolTip="Width in pixels" AutomationProperties.Name="Width in pixels"/>
+            <TextBlock Style="{ThemeResource Vs.Text.Note}" Text="W" Margin="12,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" IsHitTestVisible="False"/>
+            <ToggleButton Grid.Column="1" Style="{ThemeResource Vs.Button.Icon}" Margin="4,0" ToolTipService.ToolTip="Keep the ratio" AutomationProperties.Name="Keep the ratio" IsChecked="{Binding IsLinked, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"><vs:Icon x:Name="Link" Kind="link"/></ToggleButton>
+            <TextBox x:Name="PART_Height" Grid.Column="2" Padding="32,0,12,0" ToolTipService.ToolTip="Height in pixels" AutomationProperties.Name="Height in pixels"/>
+            <TextBlock Grid.Column="2" Style="{ThemeResource Vs.Text.Note}" Text="H" Margin="12,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" IsHitTestVisible="False"/>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="Swatch" TargetType="GridViewItem">
+    <Setter Property="Margin" Value="0,0,8,8"/>
+    <Setter Property="Padding" Value="0"/>
+    <Setter Property="UseSystemFocusVisuals" Value="True"/>
+    <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource Vs.Brush.Focus}"/>
+    <Setter Property="FocusVisualPrimaryThickness" Value="2"/>
+    <Setter Property="FocusVisualSecondaryThickness" Value="0"/>
+    <Setter Property="FocusVisualMargin" Value="-4"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="GridViewItem">
+          <Grid Background="Transparent">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal"/>
+                <VisualState x:Name="PointerOver"/>
+                <VisualState x:Name="Pressed"/>
+                <VisualState x:Name="Selected"><VisualState.Setters><Setter Target="On.Visibility" Value="Visible"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="PointerOverSelected"><VisualState.Setters><Setter Target="On.Visibility" Value="Visible"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="PressedSelected"><VisualState.Setters><Setter Target="On.Visibility" Value="Visible"/></VisualState.Setters></VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Border x:Name="On" Margin="-3" BorderBrush="{ThemeResource Vs.Brush.Ink}" BorderThickness="1" Visibility="Collapsed"/>
+            <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"/>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style TargetType="vs:ColorPicker">
+    <Setter Property="IsTabStop" Value="False"/>
+    <Setter Property="Width" Value="238"/>
+    <Setter Property="HorizontalAlignment" Value="Left"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="vs:ColorPicker">
+          <StackPanel>
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="KeptGroup">
+                <VisualState x:Name="NotKept"/>
+                <VisualState x:Name="Kept"><VisualState.StateTriggers><vs:When Value="{Binding IsKept, RelativeSource={RelativeSource TemplatedParent}}" Is="True"/></VisualState.StateTriggers><VisualState.Setters><Setter Target="KeepSign.Kind" Value="minus"/></VisualState.Setters></VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <vs:ColorSquare x:Name="PART_Square" Height="140" FocusVisualPrimaryBrush="{ThemeResource Vs.Brush.Focus}" FocusVisualPrimaryThickness="2" FocusVisualSecondaryThickness="0" FocusVisualMargin="-4"/>
+            <Slider x:Name="PART_Hue" Maximum="360" SmallChange="1" LargeChange="30" Margin="0,12" AutomationProperties.Name="Hue">
+              <vs:SliderTrack.Brush>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Offset="0" Color="#F00"/><GradientStop Offset="0.1667" Color="#FF0"/><GradientStop Offset="0.3333" Color="#0F0"/><GradientStop Offset="0.5" Color="#0FF"/><GradientStop Offset="0.6667" Color="#00F"/><GradientStop Offset="0.8333" Color="#F0F"/><GradientStop Offset="1" Color="#F00"/></LinearGradientBrush>
+              </vs:SliderTrack.Brush>
+            </Slider>
+            <vs:DockPanel>
+              <Border x:Name="PART_Now" Width="32" Height="32" Margin="0,0,8,0" BorderBrush="{ThemeResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="2"/>
+              <Button x:Name="PART_Keep" vs:DockPanel.Dock="Right" Style="{ThemeResource Vs.Button.Icon}" Margin="8,0,0,0" Visibility="{Binding CanKeep, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"><vs:Icon x:Name="KeepSign" Kind="plus"/></Button>
+              <TextBox x:Name="PART_Hex" MaxLength="7" FontFamily="{ThemeResource Vs.Font.Mono}" AutomationProperties.Name="Hex"/>
+            </vs:DockPanel>
+            <GridView x:Name="PART_Swatches" ItemsSource="{TemplateBinding Swatches}" ItemContainerStyle="{StaticResource Swatch}" Margin="3,15,-5,-5" AutomationProperties.Name="Saved colors">
+              <GridView.Template><ControlTemplate TargetType="GridView"><ItemsPresenter/></ControlTemplate></GridView.Template>
+              <GridView.ItemsPanel><ItemsPanelTemplate><vs:WrapPanel/></ItemsPanelTemplate></GridView.ItemsPanel>
+              <GridView.ItemTemplate>
+                <DataTemplate>
+                  <Border Width="24" Height="24" BorderBrush="{ThemeResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="2" ToolTipService.ToolTip="{Binding}"><Border.Background><SolidColorBrush Color="{Binding}"/></Border.Background></Border>
+                </DataTemplate>
+              </GridView.ItemTemplate>
+            </GridView>
+          </StackPanel>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ===================== gallery ===================== -->
+  <Style x:Key="Tile" TargetType="GridViewItem">
+    <Setter Property="Background" Value="{ThemeResource Vs.Brush.Panel}"/>
+    <Setter Property="BorderBrush" Value="{ThemeResource Vs.Brush.Line}"/>
+    <Setter Property="Foreground" Value="{ThemeResource Vs.Brush.Ink}"/>
+    <Setter Property="FontFamily" Value="{ThemeResource Vs.Font.Body}"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="Padding" Value="8"/>
+    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+    <Setter Property="VerticalContentAlignment" Value="Stretch"/>
+    <Setter Property="UseSystemFocusVisuals" Value="True"/>
+    <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource Vs.Brush.Focus}"/>
+    <Setter Property="FocusVisualPrimaryThickness" Value="2"/>
+    <Setter Property="FocusVisualSecondaryThickness" Value="0"/>
+    <Setter Property="FocusVisualMargin" Value="-4"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="GridViewItem">
+          <Grid x:Name="Root">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal"/>
+                <VisualState x:Name="PointerOver"><VisualState.Setters><Setter Target="Edge.BorderBrush" Value="{ThemeResource Vs.Brush.LineStrong}"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="Pressed"><VisualState.Setters><Setter Target="Edge.BorderBrush" Value="{ThemeResource Vs.Brush.LineStrong}"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="Selected"><VisualState.Setters><Setter Target="Edge.BorderBrush" Value="{ThemeResource Vs.Brush.Carmine}"/><Setter Target="Edge.BorderThickness" Value="2"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="PointerOverSelected"><VisualState.Setters><Setter Target="Edge.BorderBrush" Value="{ThemeResource Vs.Brush.Carmine}"/><Setter Target="Edge.BorderThickness" Value="2"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="PressedSelected"><VisualState.Setters><Setter Target="Edge.BorderBrush" Value="{ThemeResource Vs.Brush.Carmine}"/><Setter Target="Edge.BorderThickness" Value="2"/></VisualState.Setters></VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="DisabledStates">
+                <VisualState x:Name="Enabled"/>
+                <VisualState x:Name="Disabled"><VisualState.Setters><Setter Target="Root.Opacity" Value="0.4"/></VisualState.Setters></VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Border Background="{TemplateBinding Background}" CornerRadius="2"><ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" Margin="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"/></Border>
+            <Border x:Name="Edge" IsHitTestVisible="False" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="2"/>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style TargetType="vs:Gallery">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="IsTabStop" Value="False"/>
+    <Setter Property="ItemContainerStyle" Value="{StaticResource Tile}"/>
+    <Setter Property="TabNavigation" Value="Once"/>
+    <Setter Property="ItemsPanel"><Setter.Value><ItemsPanelTemplate><ItemsWrapGrid Orientation="Horizontal"/></ItemsPanelTemplate></Setter.Value></Setter>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="vs:Gallery">
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+            <ScrollViewer x:Name="ScrollViewer" IsTabStop="False" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto"><ItemsPresenter Margin="{TemplateBinding Padding}"/></ScrollViewer>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ===================== 3D view ===================== -->
+  <Style TargetType="vs:ViewFrame">
+    <Setter Property="Foreground" Value="{ThemeResource Vs.Brush.Ink}"/>
+    <Setter Property="Background" Value="{ThemeResource Vs.Brush.Well}"/>
+    <Setter Property="BorderBrush" Value="{ThemeResource Vs.Brush.LineStrong}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="MinHeight" Value="160"/>
+    <Setter Property="MinWidth" Value="240"/>
+    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+    <Setter Property="VerticalContentAlignment" Value="Stretch"/>
+    <Setter Property="UseSystemFocusVisuals" Value="True"/>
+    <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource Vs.Brush.Focus}"/>
+    <Setter Property="FocusVisualPrimaryThickness" Value="2"/>
+    <Setter Property="FocusVisualSecondaryThickness" Value="0"/>
+    <Setter Property="FocusVisualMargin" Value="0"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="vs:ViewFrame">
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+            <vs:DockPanel>
+              <vs:Toolbar vs:DockPanel.Dock="Bottom" BorderThickness="0,1,0,0" Padding="4" AutomationProperties.Name="View" Visibility="{Binding ShowTools, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}">
+                <vs:ToolGroup><Button x:Name="PART_Front" Style="{ThemeResource Vs.Button.Ghost.Small}" Content="Front"/><Button x:Name="PART_Back" Style="{ThemeResource Vs.Button.Ghost.Small}" Content="Back"/><Button x:Name="PART_Side" Style="{ThemeResource Vs.Button.Ghost.Small}" Content="Side"/><Button x:Name="PART_Top" Style="{ThemeResource Vs.Button.Ghost.Small}" Content="Top"/></vs:ToolGroup>
+                <vs:ToolGroup AtEnd="True">
+                  <ToggleButton Style="{ThemeResource Vs.Button.Ghost.Small.Icon}" ToolTipService.ToolTip="Turntable" AutomationProperties.Name="Turntable" IsChecked="{Binding IsTurning, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"><vs:Icon Kind="refresh"/></ToggleButton>
+                  <Button x:Name="PART_Reset" Style="{ThemeResource Vs.Button.Ghost.Small.Icon}" ToolTipService.ToolTip="Reset the view" AutomationProperties.Name="Reset the view"><vs:Icon Kind="home"/></Button>
+                </vs:ToolGroup>
+              </vs:Toolbar>
+              <Grid x:Name="PART_View" Background="Transparent">
+                <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" Margin="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"/>
+              </Grid>
+            </vs:DockPanel>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ===================== choice and package cards ===================== -->
+  <Style TargetType="vs:ChoiceCards">
+    <Setter Property="IsTabStop" Value="False"/>
+    <Setter Property="TabNavigation" Value="Once"/>
+    <Setter Property="ItemsPanel"><Setter.Value><ItemsPanelTemplate><vs:CardPanel/></ItemsPanelTemplate></Setter.Value></Setter>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="vs:ChoiceCards"><ItemsPresenter/></ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="vs:ChoiceCard">
+    <Setter Property="Background" Value="{ThemeResource Vs.Brush.Panel}"/>
+    <Setter Property="BorderBrush" Value="{ThemeResource Vs.Brush.LineStrong}"/>
+    <Setter Property="Foreground" Value="{ThemeResource Vs.Brush.Ink}"/>
+    <Setter Property="Padding" Value="16"/>
+    <Setter Property="UseSystemFocusVisuals" Value="True"/>
+    <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource Vs.Brush.Focus}"/>
+    <Setter Property="FocusVisualPrimaryThickness" Value="2"/>
+    <Setter Property="FocusVisualSecondaryThickness" Value="0"/>
+    <Setter Property="FocusVisualMargin" Value="-4"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="vs:ChoiceCard">
+          <Grid x:Name="Root">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal"/>
+                <VisualState x:Name="PointerOver"><VisualState.Setters><Setter Target="Edge.BorderBrush" Value="{ThemeResource Vs.Brush.Carmine}"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="Pressed"><VisualState.Setters><Setter Target="Edge.BorderBrush" Value="{ThemeResource Vs.Brush.Carmine}"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="Selected"><VisualState.Setters><Setter Target="Edge.BorderBrush" Value="{ThemeResource Vs.Brush.Carmine}"/><Setter Target="Edge.BorderThickness" Value="2"/><Setter Target="Ring.Stroke" Value="{ThemeResource Vs.Brush.Carmine}"/><Setter Target="Dot.Visibility" Value="Visible"/><Setter Target="Glyph.Foreground" Value="{ThemeResource Vs.Brush.Carmine}"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="PointerOverSelected"><VisualState.Setters><Setter Target="Edge.BorderBrush" Value="{ThemeResource Vs.Brush.Carmine}"/><Setter Target="Edge.BorderThickness" Value="2"/><Setter Target="Ring.Stroke" Value="{ThemeResource Vs.Brush.Carmine}"/><Setter Target="Dot.Visibility" Value="Visible"/><Setter Target="Glyph.Foreground" Value="{ThemeResource Vs.Brush.Carmine}"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="PressedSelected"><VisualState.Setters><Setter Target="Edge.BorderBrush" Value="{ThemeResource Vs.Brush.Carmine}"/><Setter Target="Edge.BorderThickness" Value="2"/><Setter Target="Ring.Stroke" Value="{ThemeResource Vs.Brush.Carmine}"/><Setter Target="Dot.Visibility" Value="Visible"/><Setter Target="Glyph.Foreground" Value="{ThemeResource Vs.Brush.Carmine}"/></VisualState.Setters></VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="DisabledStates">
+                <VisualState x:Name="Enabled"/>
+                <VisualState x:Name="Disabled"><VisualState.Setters><Setter Target="Root.Opacity" Value="0.4"/></VisualState.Setters></VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Border Background="{TemplateBinding Background}" CornerRadius="2" Padding="{TemplateBinding Padding}">
+              <StackPanel>
+                <vs:DockPanel>
+                  <Grid vs:DockPanel.Dock="Right" Width="16" Height="16" Margin="8,0,0,0" VerticalAlignment="Top">
+                    <Ellipse x:Name="Ring" StrokeThickness="1" Stroke="{ThemeResource Vs.Brush.LineStrong}"/>
+                    <Ellipse x:Name="Dot" Width="8" Height="8" Fill="{ThemeResource Vs.Brush.CarmineFill}" Visibility="Collapsed"/>
+                  </Grid>
+                  <vs:Icon x:Name="Glyph" Kind="{TemplateBinding Icon}" Margin="0,0,8,0" Visibility="{Binding Icon, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"/>
+                  <TextBlock Text="{TemplateBinding Title}" FontFamily="{ThemeResource Vs.Font.Heading}" FontSize="14" FontWeight="Medium" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                </vs:DockPanel>
+                <TextBlock Margin="0,4,0,0" Text="{TemplateBinding Text}" FontFamily="{ThemeResource Vs.Font.Body}" FontSize="12" LineHeight="18" LineStackingStrategy="BlockLineHeight" Foreground="{ThemeResource Vs.Brush.Soft}" TextWrapping="Wrap" Visibility="{Binding Text, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"/>
+              </StackPanel>
+            </Border>
+            <Border x:Name="Edge" IsHitTestVisible="False" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="2"/>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style TargetType="vs:PackageCard">
+    <Setter Property="IsTabStop" Value="False"/>
+    <Setter Property="Background" Value="{ThemeResource Vs.Brush.Panel}"/>
+    <Setter Property="BorderBrush" Value="{ThemeResource Vs.Brush.LineStrong}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="ItemsPanel"><Setter.Value><ItemsPanelTemplate><vs:CardPanel Spacing="16" LineSpacing="0"/></ItemsPanelTemplate></Setter.Value></Setter>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="vs:PackageCard">
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="PendingGroup">
+                <VisualState x:Name="NotPending"/>
+                <VisualState x:Name="Pending"><VisualState.StateTriggers><vs:When Value="{Binding IsPending, RelativeSource={RelativeSource TemplatedParent}}" Is="True"/></VisualState.StateTriggers><VisualState.Setters><Setter Target="SizeText.Opacity" Value="0.6"/></VisualState.Setters></VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Grid>
+              <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+              <Border Background="{ThemeResource Vs.Brush.Well}" BorderBrush="{ThemeResource Vs.Brush.Line}" BorderThickness="0,0,0,1" Padding="12,0" Height="40">
+                <vs:DockPanel>
+                  <vs:Icon Kind="archive-box" Margin="0,0,12,0" Foreground="{ThemeResource Vs.Brush.Carmine}"/>
+                  <TextBlock x:Name="SizeText" vs:DockPanel.Dock="Right" Margin="12,0,0,0" Text="{TemplateBinding Size}" ToolTipService.ToolTip="{TemplateBinding SizeTip}" FontFamily="{ThemeResource Vs.Font.Mono}" FontSize="12" Foreground="{ThemeResource Vs.Brush.Soft}" VerticalAlignment="Center"/>
+                  <StackPanel vs:DockPanel.Dock="Right" Orientation="Horizontal" Margin="12,0,0,0" VerticalAlignment="Center" Visibility="{Binding HasPages, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}">
+                    <Button x:Name="PART_Back" Style="{ThemeResource Vs.Button.Ghost.Small.Icon}" ToolTipService.ToolTip="Previous parts" AutomationProperties.Name="Previous parts"><vs:Icon Kind="chevron-left"/></Button>
+                    <TextBlock x:Name="PART_Page" MinWidth="32" TextAlignment="Center" FontFamily="{ThemeResource Vs.Font.Mono}" FontSize="11" Foreground="{ThemeResource Vs.Brush.Mute}" VerticalAlignment="Center"/>
+                    <Button x:Name="PART_Next" Style="{ThemeResource Vs.Button.Ghost.Small.Icon}" ToolTipService.ToolTip="More parts" AutomationProperties.Name="More parts"><vs:Icon Kind="chevron-right"/></Button>
+                  </StackPanel>
+                  <TextBlock Text="{TemplateBinding Title}" FontFamily="{ThemeResource Vs.Font.Mono}" FontSize="12" FontWeight="Medium" Foreground="{ThemeResource Vs.Brush.Ink}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" vs:Trim.Tip="True"/>
+                </vs:DockPanel>
+              </Border>
+              <ItemsPresenter Grid.Row="1" Margin="8"/>
+              <Border Grid.Row="2" BorderBrush="{ThemeResource Vs.Brush.Line}" BorderThickness="0,1,0,0" Padding="12" Visibility="{Binding Footer, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}">
+                <ContentPresenter Content="{TemplateBinding Footer}" FontSize="12" Foreground="{ThemeResource Vs.Brush.Soft}"/>
+              </Border>
+            </Grid>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style TargetType="vs:PackagePart">
+    <Setter Property="IsTabStop" Value="False"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="vs:PackagePart">
+          <Border Background="Transparent" Height="28" Padding="4,0">
+            <vs:DockPanel>
+              <vs:Icon Kind="{TemplateBinding ShownIcon}" Margin="0,0,8,0" Foreground="{ThemeResource Vs.Brush.Mute}" Visibility="{Binding ShownIcon, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"/>
+              <TextBlock vs:DockPanel.Dock="Right" Margin="8,0,0,0" Text="{TemplateBinding Detail}" MaxWidth="96" TextTrimming="CharacterEllipsis" vs:Trim.Tip="True" FontFamily="{ThemeResource Vs.Font.Mono}" FontSize="12" Foreground="{ThemeResource Vs.Brush.Mute}" VerticalAlignment="Center"/>
+              <TextBlock Text="{TemplateBinding Title}" FontFamily="{ThemeResource Vs.Font.Mono}" FontSize="12" Foreground="{ThemeResource Vs.Brush.Ink}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" vs:Trim.Tip="True"/>
+            </vs:DockPanel>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ===================== comparing, tips and locked content ===================== -->
+  <Style TargetType="vs:ComparedRow">
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="vs:ComparedRow">
+          <Border x:Name="Line" MinHeight="32" Padding="12,6" BorderBrush="{ThemeResource Vs.Brush.Line}" BorderThickness="0,0,0,1">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="ChangeGroup">
+                <VisualState x:Name="AnyChange"/>
+                <VisualState x:Name="Added"><VisualState.StateTriggers><vs:When Value="{Binding Row.Change, RelativeSource={RelativeSource TemplatedParent}}" Is="Added"/></VisualState.StateTriggers><VisualState.Setters><Setter Target="Line.Background" Value="{ThemeResource Vs.Brush.DiffAdd}"/><Setter Target="Sign.Foreground" Value="{ThemeResource Vs.Brush.Ok}"/><Setter Target="Now.Foreground" Value="{ThemeResource Vs.Brush.Ink}"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="Removed"><VisualState.StateTriggers><vs:When Value="{Binding Row.Change, RelativeSource={RelativeSource TemplatedParent}}" Is="Removed"/></VisualState.StateTriggers><VisualState.Setters><Setter Target="Line.Background" Value="{ThemeResource Vs.Brush.DiffDel}"/><Setter Target="Sign.Foreground" Value="{ThemeResource Vs.Brush.Danger}"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="Changed"><VisualState.StateTriggers><vs:When Value="{Binding Row.Change, RelativeSource={RelativeSource TemplatedParent}}" Is="Changed"/></VisualState.StateTriggers><VisualState.Setters><Setter Target="Sign.Foreground" Value="{ThemeResource Vs.Brush.Carmine}"/><Setter Target="Now.Foreground" Value="{ThemeResource Vs.Brush.Ink}"/><Setter Target="Now.FontWeight" Value="Bold"/></VisualState.Setters></VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition Width="24"/><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <TextBlock x:Name="Sign" Text="{Binding Row.Sign, RelativeSource={RelativeSource TemplatedParent}}" VerticalAlignment="Center"/>
+              <TextBlock Grid.Column="1" Margin="0,0,8,0" Text="{Binding Row.Name, RelativeSource={RelativeSource TemplatedParent}}" Foreground="{ThemeResource Vs.Brush.Soft}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+              <TextBlock Grid.Column="2" Margin="0,0,8,0" Text="{Binding Row.Before, RelativeSource={RelativeSource TemplatedParent}}" Foreground="{ThemeResource Vs.Brush.Soft}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+              <TextBlock x:Name="Now" Grid.Column="3" Text="{Binding Row.After, RelativeSource={RelativeSource TemplatedParent}}" Foreground="{ThemeResource Vs.Brush.Soft}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+            </Grid>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="Plain" TargetType="ListViewItem">
+    <Setter Property="IsTabStop" Value="False"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListViewItem"><ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalContentAlignment="Stretch"/></ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="vs:CompareView">
+    <Setter Property="IsTabStop" Value="False"/>
+    <Setter Property="Background" Value="{ThemeResource Vs.Brush.Panel}"/>
+    <Setter Property="BorderBrush" Value="{ThemeResource Vs.Brush.LineStrong}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Foreground" Value="{ThemeResource Vs.Brush.Ink}"/>
+    <Setter Property="FontFamily" Value="{ThemeResource Vs.Font.Mono}"/>
+    <Setter Property="FontSize" Value="12"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="vs:CompareView">
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+            <vs:DockPanel>
+              <Border vs:DockPanel.Dock="Top" Height="44" Padding="12,0" BorderBrush="{ThemeResource Vs.Brush.Line}" BorderThickness="0,0,0,1">
+                <vs:DockPanel>
+                  <ToggleSwitch vs:DockPanel.Dock="Right" Margin="12,0,0,0" VerticalAlignment="Center" IsOn="{Binding OnlyChanges, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" AutomationProperties.Name="Only changes"/>
+                  <TextBlock vs:DockPanel.Dock="Right" Style="{ThemeResource Vs.Text.Note}" Text="Only changes" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                  <TextBlock x:Name="PART_Count" VerticalAlignment="Center" Foreground="{ThemeResource Vs.Brush.Soft}" TextTrimming="CharacterEllipsis" vs:Trim.Tip="True" AutomationProperties.LiveSetting="Polite"/>
+                </vs:DockPanel>
+              </Border>
+              <Border vs:DockPanel.Dock="Top" Height="32" Padding="12,0" Background="{ThemeResource Vs.Brush.Well}" BorderBrush="{ThemeResource Vs.Brush.LineStrong}" BorderThickness="0,0,0,1">
+                <Grid>
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="24"/><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="1" Style="{ThemeResource Vs.Text.Key}" vs:Capitals.Text="Name" VerticalAlignment="Center"/>
+                  <TextBlock Grid.Column="2" Style="{ThemeResource Vs.Text.Key}" vs:Capitals.Text="{TemplateBinding BeforeTitle}" Margin="0,0,8,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                  <TextBlock Grid.Column="3" Style="{ThemeResource Vs.Text.Key}" vs:Capitals.Text="{TemplateBinding AfterTitle}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                </Grid>
+              </Border>
+              <Grid>
+                <TextBlock Style="{ThemeResource Vs.Text.Note}" Text="Both are the same." HorizontalAlignment="Center" Margin="16" Visibility="{Binding IsSame, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"/>
+                <ListView x:Name="PART_Rows" SelectionMode="None" IsTabStop="False" ItemContainerStyle="{StaticResource Plain}">
+                  <ListView.Template><ControlTemplate TargetType="ListView"><ScrollViewer x:Name="ScrollViewer" IsTabStop="False" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto"><ItemsPresenter/></ScrollViewer></ControlTemplate></ListView.Template>
+                  <ListView.ItemTemplate><DataTemplate><vs:ComparedRow Row="{Binding}"/></DataTemplate></ListView.ItemTemplate>
+                </ListView>
+              </Grid>
+            </vs:DockPanel>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="Amount" TargetType="ListViewItem">
+    <Setter Property="Background" Value="{ThemeResource Vs.Brush.Panel}"/>
+    <Setter Property="Foreground" Value="{ThemeResource Vs.Brush.Ink}"/>
+    <Setter Property="BorderBrush" Value="{ThemeResource Vs.Brush.LineStrong}"/>
+    <Setter Property="FontFamily" Value="{ThemeResource Vs.Font.Mono}"/>
+    <Setter Property="FontSize" Value="14"/>
+    <Setter Property="FontWeight" Value="Medium"/>
+    <Setter Property="Height" Value="40"/>
+    <!-- Beside each other they share a border. -->
+    <Setter Property="Margin" Value="0,0,-1,0"/>
+    <Setter Property="Padding" Value="0"/>
+    <Setter Property="UseSystemFocusVisuals" Value="True"/>
+    <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource Vs.Brush.Focus}"/>
+    <Setter Property="FocusVisualPrimaryThickness" Value="2"/>
+    <Setter Property="FocusVisualSecondaryThickness" Value="0"/>
+    <Setter Property="FocusVisualMargin" Value="-4"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ListViewItem">
+          <Border x:Name="Row" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal"/>
+                <VisualState x:Name="PointerOver"><VisualState.Setters><Setter Target="Row.Background" Value="{ThemeResource Vs.Brush.Alt}"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="Pressed"><VisualState.Setters><Setter Target="Row.Background" Value="{ThemeResource Vs.Brush.Alt}"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="Selected"><VisualState.Setters><Setter Target="Row.Background" Value="{ThemeResource Vs.Brush.Ink}"/><Setter Target="Row.BorderBrush" Value="{ThemeResource Vs.Brush.Ink}"/><Setter Target="Label.Foreground" Value="{ThemeResource Vs.Brush.Bg}"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="PointerOverSelected"><VisualState.Setters><Setter Target="Row.Background" Value="{ThemeResource Vs.Brush.Ink}"/><Setter Target="Row.BorderBrush" Value="{ThemeResource Vs.Brush.Ink}"/><Setter Target="Label.Foreground" Value="{ThemeResource Vs.Brush.Bg}"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="PressedSelected"><VisualState.Setters><Setter Target="Row.Background" Value="{ThemeResource Vs.Brush.Ink}"/><Setter Target="Row.BorderBrush" Value="{ThemeResource Vs.Brush.Ink}"/><Setter Target="Label.Foreground" Value="{ThemeResource Vs.Brush.Bg}"/></VisualState.Setters></VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <TextBlock x:Name="Label" Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}" Foreground="{TemplateBinding Foreground}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style TargetType="vs:TipPanel">
+    <Setter Property="IsTabStop" Value="False"/>
+    <Setter Property="Background" Value="{ThemeResource Vs.Brush.Panel}"/>
+    <Setter Property="BorderBrush" Value="{ThemeResource Vs.Brush.LineStrong}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Padding" Value="16"/>
+    <Setter Property="MaxWidth" Value="420"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="vs:TipPanel">
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+            <StackPanel>
+              <TextBlock Style="{ThemeResource Vs.Text.H3}" Foreground="{ThemeResource Vs.Brush.Ink}" Text="{TemplateBinding Title}" Margin="0,0,0,12" Visibility="{Binding Title, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"/>
+              <ListView x:Name="PART_Amounts" ItemContainerStyle="{StaticResource Amount}" Margin="0,0,1,12" AutomationProperties.Name="Amount">
+                <ListView.Template><ControlTemplate TargetType="ListView"><ItemsPresenter/></ControlTemplate></ListView.Template>
+                <ListView.ItemsPanel><ItemsPanelTemplate><vs:CardPanel MinCardWidth="56" Spacing="0" LineSpacing="4"/></ItemsPanelTemplate></ListView.ItemsPanel>
+              </ListView>
+              <StackPanel Margin="0,0,0,12" Visibility="{Binding AllowOwn, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}">
+                <TextBox x:Name="PART_Own" PlaceholderText="Own amount" AutomationProperties.Name="Own amount"/>
+                <TextBlock Style="{ThemeResource Vs.Text.Note}" Foreground="{ThemeResource Vs.Brush.Danger}" Margin="0,8,0,0" Text="{TemplateBinding Limits}" Visibility="{Binding IsWrong, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}" AutomationProperties.LiveSetting="Assertive"/>
+              </StackPanel>
+              <TextBox Text="{Binding Message, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="Message, if you like" MaxLength="280" AutomationProperties.Name="Message"/>
+              <Button x:Name="PART_Send" Style="{ThemeResource Vs.Button.Primary}" Margin="0,12,0,0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+              <TextBlock Style="{ThemeResource Vs.Text.Note}" Margin="0,12,0,0" Text="{TemplateBinding Note}" TextWrapping="Wrap" Visibility="{Binding Note, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"/>
+            </StackPanel>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style TargetType="vs:LockedContent">
+    <Setter Property="Foreground" Value="{ThemeResource Vs.Brush.Ink}"/>
+    <Setter Property="IsTabStop" Value="False"/>
+    <Setter Property="Background" Value="{ThemeResource Vs.Brush.Panel}"/>
+    <Setter Property="BorderBrush" Value="{ThemeResource Vs.Brush.LineStrong}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Padding" Value="16"/>
+    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+    <Setter Property="VerticalContentAlignment" Value="Stretch"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="vs:LockedContent">
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+            <Grid x:Name="Room">
+              <vs:LockedBody x:Name="Body" IsLocked="{TemplateBinding IsLocked}">
+                <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" Margin="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"/>
+              </vs:LockedBody>
+              <!-- WinUI 3 has no blur for an element, so frosted glass lies over it. Where the computer shows no transparency it is a plain sheet. -->
+              <Border Visibility="{Binding IsLocked, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"><Border.Background><AcrylicBrush TintColor="{ThemeResource Vs.Color.Panel}" TintOpacity="0.2" TintLuminosityOpacity="0.4" FallbackColor="{ThemeResource Vs.Color.Panel}"/></Border.Background></Border>
+              <Border Margin="16" Padding="24" MaxWidth="368" HorizontalAlignment="Center" VerticalAlignment="Center" Background="{ThemeResource Vs.Brush.Panel}" BorderBrush="{ThemeResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="2" Visibility="{Binding IsLocked, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}">
+                <StackPanel>
+                  <vs:Icon Kind="lock" Size="24" HorizontalAlignment="Center" Foreground="{ThemeResource Vs.Brush.Carmine}"/>
+                  <TextBlock Style="{ThemeResource Vs.Text.H3}" Foreground="{ThemeResource Vs.Brush.Ink}" Margin="0,8,0,0" Text="{TemplateBinding Title}" TextAlignment="Center" TextWrapping="Wrap" Visibility="{Binding Title, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"/>
+                  <TextBlock Style="{ThemeResource Vs.Text.Body}" Foreground="{ThemeResource Vs.Brush.Soft}" Margin="0,8,0,0" Text="{TemplateBinding Reason}" TextAlignment="Center" TextWrapping="Wrap" Visibility="{Binding Reason, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"/>
+                  <Button x:Name="PART_Action" Style="{ThemeResource Vs.Button.Primary}" Content="{TemplateBinding Action}" HorizontalAlignment="Center" Margin="0,16,0,0" Visibility="{Binding Action, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"/>
+                </StackPanel>
+              </Border>
+            </Grid>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ===================== shortcuts and search ===================== -->
+  <Style TargetType="vs:KeyCaps">
+    <Setter Property="IsTabStop" Value="False"/>
+    <Setter Property="FontFamily" Value="{ThemeResource Vs.Font.Mono}"/>
+    <Setter Property="FontSize" Value="10"/>
+    <Setter Property="Foreground" Value="{ThemeResource Vs.Brush.Soft}"/>
+    <Setter Property="HorizontalAlignment" Value="Left"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="vs:KeyCaps"><StackPanel x:Name="PART_Keys" Orientation="Horizontal"/></ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="vs:SearchField" BasedOn="{StaticResource DefaultTextBoxStyle}">
+    <Setter Property="Foreground" Value="{ThemeResource Vs.Brush.Ink}"/>
+    <Setter Property="FontFamily" Value="{ThemeResource Vs.Font.Body}"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="Background" Value="{ThemeResource Vs.Brush.Well}"/>
+    <Setter Property="BorderBrush" Value="{ThemeResource Vs.Brush.LineStrong}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="2"/>
+    <Setter Property="Padding" Value="8,0,12,0"/>
+    <Setter Property="MinHeight" Value="32"/>
+    <Setter Property="MinWidth" Value="0"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="SelectionHighlightColor" Value="{ThemeResource Vs.Brush.CarmineFill}"/>
+    <Setter Property="UseSystemFocusVisuals" Value="True"/>
+    <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource Vs.Brush.Focus}"/>
+    <Setter Property="FocusVisualPrimaryThickness" Value="2"/>
+    <Setter Property="FocusVisualSecondaryThickness" Value="0"/>
+    <Setter Property="FocusVisualMargin" Value="-4"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="vs:SearchField">
+          <Grid x:Name="Root">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal"/>
+                <VisualState x:Name="PointerOver"><VisualState.Setters><Setter Target="Box.BorderBrush" Value="{ThemeResource Vs.Brush.Ink}"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="Focused"><VisualState.Setters><Setter Target="Box.BorderBrush" Value="{ThemeResource Vs.Brush.Ink}"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="Disabled"><VisualState.Setters><Setter Target="Root.Opacity" Value="0.4"/></VisualState.Setters></VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <ContentPresenter x:Name="HeaderContentPresenter" Grid.ColumnSpan="3" Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}" FontWeight="Medium" Margin="0,0,0,8" Visibility="{Binding Header, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"/>
+            <Border x:Name="Box" Grid.Row="1" Grid.ColumnSpan="3" MinHeight="{TemplateBinding MinHeight}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}"/>
+            <vs:Icon Grid.Row="1" Kind="search" Margin="13,0,0,0" Foreground="{ThemeResource Vs.Brush.Mute}"/>
+            <ScrollViewer x:Name="ContentElement" Grid.Row="1" Grid.Column="1" Margin="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" IsTabStop="False" ZoomMode="Disabled" AutomationProperties.AccessibilityView="Raw"
+                          HorizontalScrollMode="{TemplateBinding ScrollViewer.HorizontalScrollMode}" HorizontalScrollBarVisibility="{TemplateBinding ScrollViewer.HorizontalScrollBarVisibility}" VerticalScrollMode="{TemplateBinding ScrollViewer.VerticalScrollMode}" VerticalScrollBarVisibility="{TemplateBinding ScrollViewer.VerticalScrollBarVisibility}"/>
+            <TextBlock x:Name="PlaceholderTextContentPresenter" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Margin="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}" Text="{TemplateBinding PlaceholderText}" Foreground="{ThemeResource Vs.Brush.Mute}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" TextTrimming="CharacterEllipsis" IsHitTestVisible="False"/>
+            <vs:KeyCaps x:Name="PART_Hint" Grid.Row="1" Grid.Column="2" Margin="0,0,9,0" IsHitTestVisible="False" Visibility="Collapsed"/>
+            <Button x:Name="PART_Clear" Grid.Row="1" Grid.Column="2" Style="{ThemeResource Vs.Button.Ghost.Small.Icon}" Margin="0,0,3,0" IsTabStop="False" VerticalAlignment="Center" Visibility="Collapsed" ToolTipService.ToolTip="Clear" AutomationProperties.Name="Clear"><vs:Icon Kind="close"/></Button>
+            <ContentPresenter Grid.Row="2" Grid.ColumnSpan="3" Content="{TemplateBinding Description}" Foreground="{ThemeResource Vs.Brush.Mute}" FontSize="12" Margin="0,8,0,0" Visibility="{Binding Description, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"/>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ===================== split handle ===================== -->
+  <Style TargetType="vs:GridSplitter">
+    <Setter Property="Background" Value="{ThemeResource Vs.Brush.Alt}"/>
+    <Setter Property="BorderBrush" Value="{ThemeResource Vs.Brush.Line}"/>
+    <Setter Property="Foreground" Value="{ThemeResource Vs.Brush.LineStrong}"/>
+    <Setter Property="MinWidth" Value="7"/>
+    <Setter Property="MinHeight" Value="7"/>
+    <Setter Property="IsTabStop" Value="True"/>
+    <Setter Property="UseSystemFocusVisuals" Value="True"/>
+    <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource Vs.Brush.Focus}"/>
+    <Setter Property="FocusVisualPrimaryThickness" Value="2"/>
+    <Setter Property="FocusVisualSecondaryThickness" Value="0"/>
+    <Setter Property="FocusVisualMargin" Value="0"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="vs:GridSplitter">
+          <Grid>
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="ActiveGroup">
+                <VisualState x:Name="NotActive"/>
+                <VisualState x:Name="Active"><VisualState.StateTriggers><vs:When Value="{Binding IsActive, RelativeSource={RelativeSource TemplatedParent}}" Is="True"/></VisualState.StateTriggers><VisualState.Setters><Setter Target="Handle.Background" Value="{ThemeResource Vs.Brush.CarmineTint}"/><Setter Target="Handle.Mark" Value="{ThemeResource Vs.Brush.Carmine}"/></VisualState.Setters></VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <vs:SplitHandle x:Name="Handle" Background="{TemplateBinding Background}" Edge="{TemplateBinding BorderBrush}" Mark="{TemplateBinding Foreground}"/>
           </Grid>
         </ControlTemplate>
       </Setter.Value>

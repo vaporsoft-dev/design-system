@@ -13,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Toolbar",
-  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Toolbar","subtitle":"Tool groups, toggles and an overflow menu","id":"VS-WS-01"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Toolbar","subtitle":"Tool groups that move to the next line together","id":"VS-WS-01"} }, context),
 };

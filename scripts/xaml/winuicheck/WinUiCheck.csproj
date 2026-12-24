@@ -16,6 +16,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <DefineConstants>$(DefineConstants);WINUI</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.7.2" />
@@ -26,6 +27,6 @@
     <Page Include="../../../agent/recipes/winui/*.xaml" Exclude="../../../agent/recipes/winui/App.xaml" Link="Recipe/%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="../Level.cs" />
+    <Compile Include="../Level.cs;../Parts.cs" />
   </ItemGroup>
 </Project>

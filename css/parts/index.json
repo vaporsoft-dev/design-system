@@ -211,7 +211,7 @@
    ]
   },
   "SearchField": {
-   "file": null,
+   "file": "search-field.min.css",
    "needs": [
     "Kbd",
     "TextField"
@@ -271,6 +271,19 @@
    "file": "file-drop.min.css",
    "needs": [
     "Link"
+   ]
+  },
+  "RangeSlider": {
+   "file": "range-slider.min.css",
+   "needs": [
+    "Slider"
+   ]
+  },
+  "SizeField": {
+   "file": "size-field.min.css",
+   "needs": [
+    "TextField",
+    "Notice"
    ]
   },
   "Header": {
@@ -431,6 +444,26 @@
     "CodeWindow"
    ]
   },
+  "PixelCanvas": {
+   "file": "pixel-canvas.min.css",
+   "needs": []
+  },
+  "Gallery": {
+   "file": "gallery.min.css",
+   "needs": []
+  },
+  "ViewFrame": {
+   "file": "view-frame.min.css",
+   "needs": [
+    "Button"
+   ]
+  },
+  "Reorder": {
+   "file": "reorder.min.css",
+   "needs": [
+    "List"
+   ]
+  },
   "Badge": {
    "file": "badge.min.css",
    "needs": []
@@ -535,6 +568,29 @@
     "ReleaseCard"
    ]
   },
+  "ChoiceCards": {
+   "file": "choice-cards.min.css",
+   "needs": []
+  },
+  "PackageCard": {
+   "file": "package-card.min.css",
+   "needs": []
+  },
+  "TipPanel": {
+   "file": "tip-panel.min.css",
+   "needs": [
+    "MotionSets",
+    "Button",
+    "TextField"
+   ]
+  },
+  "LockedContent": {
+   "file": "locked-content.min.css",
+   "needs": [
+    "MotionSets",
+    "Button"
+   ]
+  },
   "AppWindow": {
    "file": "app-window.min.css",
    "needs": [
@@ -574,7 +630,6 @@
   "Scrollbar": {
    "file": "scrollbar.min.css",
    "needs": [
-    "Slider",
     "CodeWindow"
    ]
   },
@@ -684,7 +739,7 @@
    "needs": []
   },
   "DiffView": {
-   "file": null,
+   "file": "diff-view.min.css",
    "needs": [
     "CodeWindow"
    ]
@@ -709,7 +764,14 @@
   "DataInspector": {
    "file": "data-inspector.min.css",
    "needs": [
-    "ChartKit"
+    "ChartKit",
+    "Toolbar"
+   ]
+  },
+  "CompareView": {
+   "file": "compare-view.min.css",
+   "needs": [
+    "Choice"
    ]
   },
   "SectionHead": {

@@ -5,7 +5,7 @@ import { CONTROLS, ENUMS } from './kit.mjs';
 
 const TYPES = {
   string: 'string?', object: 'object?', bool: 'bool', double: 'double', int: 'int', brush: 'IBrush?', list: 'IEnumerable?',
-  slot: 'object?', numbers: 'IEnumerable<double>?', Column: 'Column?', GridLength: 'GridLength', template: 'IDataTemplate?',
+  slot: 'object?', numbers: 'IEnumerable<double>?', Column: 'Column?', GridLength: 'GridLength', template: 'IDataTemplate?', bitmap: 'Bitmap?', vector: 'Vector', color: 'Color', flyout: 'FlyoutBase?', decimal: 'decimal',
 };
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -20,12 +20,14 @@ function literal(type, value) {
   if (value === null || value === false) return '';
   if (Array.isArray(type)) return value === type[0] ? '' : `${enumOf(type)}.${value}`;
   if (value === 'NaN') return 'double.NaN';
+  if (type === 'decimal') return `${value}m`;
+  if (type === 'color') return `Color.FromUInt32(0xFF${value.slice(1)})`;
   if (type === 'GridLength') return 'new GridLength(1, GridUnitType.Star)';
   if (type === 'string') return JSON.stringify(value);
   return value === 0 ? '' : String(value);
 }
 
-function property(owner, name, [type, value, text, mode]) {
+function property(owner, name, [type, value, text, mode, coerce]) {
   if (type === 'binding' || type === 'template') {
     // A path into an item: kept as a binding, and compiled against the type of ItemsSource.
     const items = owner === 'Column' ? 'nameof(Table.ItemsSource), AncestorType = typeof(Table)' : 'nameof(ItemsSource)';
@@ -42,6 +44,7 @@ function property(owner, name, [type, value, text, mode]) {
   const args = [`nameof(${name})`];
   if (literal(type, value)) args.push(literal(type, value));
   if (mode) args.push(`defaultBindingMode: BindingMode.${mode}`);
+  if (coerce) args.push(`coerce: ${coerce}`);
   return `    /// <summary>Defines the <see cref="${name}"/> property.</summary>\n` +
     `    public static readonly StyledProperty<${cs}> ${name}Property = AvaloniaProperty.Register<${owner}, ${cs}>(${args.join(', ')});\n` +
     `    /// <summary>${esc(text)}</summary>\n` +
@@ -65,7 +68,8 @@ function control(name, c) {
 const BY_HAND = { wpf: ['Icon', 'FileDrop', 'FilePicker'], winui: ['Icon', 'FileDrop', 'FilePicker', 'AppWindow'] };
 const PLATFORMS = {
   wpf: {
-    using: ['System', 'System.Collections', 'System.Collections.Generic', 'System.Windows', 'System.Windows.Controls', 'System.Windows.Data', 'System.Windows.Media'],
+    using: ['System', 'System.Collections', 'System.Collections.Generic', 'System.Windows', 'System.Windows.Controls', 'System.Windows.Data', 'System.Windows.Media', 'System.Windows.Media.Imaging'],
+    types: { bitmap: 'BitmapSource?', flyout: 'ContextMenu?' },
     // ThemeChoice stands beside the theme.
     enums: (name) => name !== 'ThemeChoice',
     bases: { TemplatedControl: 'Control', Control: 'FrameworkElement', StyledElement: 'FrameworkContentElement' },
@@ -77,9 +81,11 @@ const PLATFORMS = {
       `    /// <summary>Makes one with every property at its default.</summary>\n    public ${name}() => Made();\n\n`,
   },
   winui: {
-    using: ['System', 'System.Collections', 'System.Collections.Generic', 'Microsoft.UI.Xaml', 'Microsoft.UI.Xaml.Controls', 'Microsoft.UI.Xaml.Data', 'Microsoft.UI.Xaml.Media'],
+    using: ['System', 'System.Collections', 'System.Collections.Generic', 'Microsoft.UI.Xaml', 'Microsoft.UI.Xaml.Controls', 'Microsoft.UI.Xaml.Controls.Primitives', 'Microsoft.UI.Xaml.Data', 'Microsoft.UI.Xaml.Media', 'Microsoft.UI.Xaml.Media.Imaging', 'Windows.Foundation', 'Windows.UI'],
+    // Its XAML can't write a decimal, and it has no Vector.
+    types: { bitmap: 'WriteableBitmap?', vector: 'Point', decimal: 'double' },
     enums: () => true,
-    bases: { TemplatedControl: 'Control', StyledElement: 'FrameworkElement', Column: 'DependencyObject', ListBox: 'ListView', ListBoxItem: 'ListViewItem' },
+    bases: { TemplatedControl: 'Control', StyledElement: 'FrameworkElement', Column: 'DependencyObject', Gallery: 'GridView', ListBox: 'ListView', ListBoxItem: 'ListViewItem' },
     binding: 'Binding?',
     meta: (value, flags, changed) => `new PropertyMetadata(${value}, ${changed})`,
     controls: '[]',
@@ -90,7 +96,10 @@ const PLATFORMS = {
 };
 const WINDOWS_TYPES = { ...TYPES, brush: 'Brush?', template: 'DataTemplate?', slot: 'object?' };
 
-function windowsDefault(type, value) {
+function windowsDefault(type, value, cs) {
+  if (type === 'decimal') return cs === 'double' ? `${value}.0` : `${value}m`;
+  if (type === 'color') return `Color.FromArgb(255, ${value.slice(1).match(/../g).map((c) => `0x${c}`).join(', ')})`;
+  if (type === 'vector') return `default(${cs})`;
   if (value === 'NaN') return 'double.NaN';
   if (Array.isArray(type)) return `${enumOf(type)}.${value}`;
   if (type === 'GridLength') return 'new GridLength(1, GridUnitType.Star)';
@@ -105,11 +114,11 @@ function windowsProperty(platform, owner, base, name, [type, value, text, mode])
   if (type === 'binding') return `${doc}    public ${p.binding} ${name} { get; set; }\n`;
   if (type === 'template') return `${doc}    public DataTemplate? ${name} { get; set; }\n`;
   if (type === 'controls') return `${doc}    public ControlList ${name} => field ??= ${p.controls};\n`;
-  const cs = Array.isArray(type) ? enumOf(type) : WINDOWS_TYPES[type];
+  const cs = Array.isArray(type) ? enumOf(type) : p.types[type] ?? WINDOWS_TYPES[type];
   if (!cs) throw new Error(`kit.mjs: ${owner}.${name} has the unknown type ${type}`);
   return `    /// <summary>Defines the <see cref="${name}"/> property.</summary>\n` +
     `    public static readonly DependencyProperty ${name}Property = DependencyProperty.Register(\n` +
-    `        nameof(${name}), typeof(${cs.replace('?', '')}), typeof(${owner}), ${p.meta(windowsDefault(type, value), p.flags(base, mode), platform === 'wpf' && type === 'slot' ? 'OnSlotChanged' : 'OnChanged')});\n` +
+    `        nameof(${name}), typeof(${cs.replace('?', '')}), typeof(${owner}), ${p.meta(windowsDefault(type, value, cs), p.flags(base, mode), platform === 'wpf' && type === 'slot' ? 'OnSlotChanged' : 'OnChanged')});\n` +
     `${doc}    public ${cs} ${name} { get => (${cs})GetValue(${name}Property); set => SetValue(${name}Property, value); }\n`;
 }
 
@@ -163,6 +172,7 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
 using Avalonia.Data;
 using Avalonia.Media;
+using Avalonia.Media.Imaging;
 using Avalonia.Metadata;
 
 namespace Vaporsoft;

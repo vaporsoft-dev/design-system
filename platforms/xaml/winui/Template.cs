@@ -107,3 +107,35 @@ public sealed partial class Dashes : Canvas
     /// <summary>How long a dash is, and the room after it.</summary>
     public double Length { get; set { field = value; _line.StrokeDashArray = [value, value]; } }
 }
+
+/// <summary>Children beside each other, and on the next line where the room ends. Like the WrapPanel of WPF.</summary>
+public sealed partial class WrapPanel : Panel
+{
+    /// <inheritdoc/>
+    protected override Size MeasureOverride(Size availableSize)
+    {
+        foreach (var child in Children) child.Measure(availableSize);
+        return Lay(availableSize.Width, null);
+    }
+
+    /// <inheritdoc/>
+    protected override Size ArrangeOverride(Size finalSize)
+    {
+        Lay(finalSize.Width, (child, at) => child.Arrange(at));
+        return finalSize;
+    }
+
+    Size Lay(double room, Action<UIElement, Rect>? put)
+    {
+        double x = 0, y = 0, line = 0, width = 0;
+        foreach (var child in Children)
+        {
+            var size = child.DesiredSize;
+            if (x > 0 && x + size.Width > room) (x, y, line) = (0, y + line, 0);
+            put?.Invoke(child, new(new Point(x, y), size));
+            x += size.Width;
+            (line, width) = (Math.Max(line, size.Height), Math.Max(width, x));
+        }
+        return new(width, y + line);
+    }
+}

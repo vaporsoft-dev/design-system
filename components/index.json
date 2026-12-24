@@ -294,7 +294,7 @@
   {
    "name": "GlyphRules",
    "title": "02 Icons and glyphs/Rules/Glyph Rules",
-   "subtitle": "How the 436 glyphs are drawn: the grid, the stroke and the checks",
+   "subtitle": "How the 451 glyphs are drawn: the grid, the stroke and the checks",
    "section": "IC",
    "kanji": "印",
    "id": "VS-IC-02",
@@ -340,7 +340,7 @@
   {
    "name": "GlyphsEditing",
    "title": "02 Icons and glyphs/Glyphs/Editing",
-   "subtitle": "Editing: 42 glyphs",
+   "subtitle": "Editing: 48 glyphs",
    "section": "IC",
    "kanji": "印",
    "id": "VS-IC-03",
@@ -408,7 +408,7 @@
   {
    "name": "GlyphsDevices",
    "title": "02 Icons and glyphs/Glyphs/Devices",
-   "subtitle": "Devices and hardware: 43 glyphs",
+   "subtitle": "Devices and hardware: 52 glyphs",
    "section": "IC",
    "kanji": "印",
    "id": "VS-IC-07",
@@ -897,7 +897,7 @@
   {
    "name": "Kbd",
    "title": "03 Actions/Links and keys/Kbd",
-   "subtitle": "Single keys and shortcut combinations",
+   "subtitle": "Keys, mouse buttons and shortcut combinations",
    "section": "AC",
    "kanji": "動",
    "id": "VS-AC-02",
@@ -1205,6 +1205,40 @@
     "status": "converted",
     "wpf": "components/FileDrop/snippet.wpf.xaml",
     "avalonia": "components/FileDrop/snippet.avalonia.axaml"
+   }
+  },
+  {
+   "name": "RangeSlider",
+   "title": "05 Forms/Ranges, sizes and colours/Range Slider",
+   "subtitle": "Two ends on one track, with a ramp or steps",
+   "section": "FM",
+   "kanji": "書",
+   "id": "VS-FM-01",
+   "subsection": "05.4",
+   "snippet": "components/RangeSlider/snippet.html",
+   "preview": "components/RangeSlider/preview.html",
+   "readme": "components/RangeSlider/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/RangeSlider/snippet.wpf.xaml",
+    "avalonia": "components/RangeSlider/snippet.avalonia.axaml"
+   }
+  },
+  {
+   "name": "SizeField",
+   "title": "05 Forms/Ranges, sizes and colours/Size Field",
+   "subtitle": "Width and height, linked by their ratio",
+   "section": "FM",
+   "kanji": "書",
+   "id": "VS-FM-02",
+   "subsection": "05.4",
+   "snippet": "components/SizeField/snippet.html",
+   "preview": "components/SizeField/preview.html",
+   "readme": "components/SizeField/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/SizeField/snippet.wpf.xaml",
+    "avalonia": "components/SizeField/snippet.avalonia.axaml"
    }
   },
   {
@@ -1769,6 +1803,74 @@
    }
   },
   {
+   "name": "PixelCanvas",
+   "title": "07 Data/Pictures and 3D/Pixel Canvas",
+   "subtitle": "A picture pixel by pixel, with zoom, pan and a grid",
+   "section": "DT",
+   "kanji": "数",
+   "id": "VS-DT-01",
+   "subsection": "07.5",
+   "snippet": "components/PixelCanvas/snippet.html",
+   "preview": "components/PixelCanvas/preview.html",
+   "readme": "components/PixelCanvas/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/PixelCanvas/snippet.wpf.xaml",
+    "avalonia": "components/PixelCanvas/snippet.avalonia.axaml"
+   }
+  },
+  {
+   "name": "Gallery",
+   "title": "07 Data/Pictures and 3D/Gallery",
+   "subtitle": "Pictures in as many columns as fit",
+   "section": "DT",
+   "kanji": "数",
+   "id": "VS-DT-02",
+   "subsection": "07.5",
+   "snippet": "components/Gallery/snippet.html",
+   "preview": "components/Gallery/preview.html",
+   "readme": "components/Gallery/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/Gallery/snippet.wpf.xaml",
+    "avalonia": "components/Gallery/snippet.avalonia.axaml"
+   }
+  },
+  {
+   "name": "ViewFrame",
+   "title": "07 Data/Pictures and 3D/View Frame",
+   "subtitle": "A 3D model that people turn, move and zoom",
+   "section": "DT",
+   "kanji": "数",
+   "id": "VS-DT-03",
+   "subsection": "07.5",
+   "snippet": "components/ViewFrame/snippet.html",
+   "preview": "components/ViewFrame/preview.html",
+   "readme": "components/ViewFrame/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/ViewFrame/snippet.wpf.xaml",
+    "avalonia": "components/ViewFrame/snippet.avalonia.axaml"
+   }
+  },
+  {
+   "name": "Reorder",
+   "title": "07 Data/Order/Reorder",
+   "subtitle": "Rows that people put in another order",
+   "section": "DT",
+   "kanji": "数",
+   "id": "VS-DT-01",
+   "subsection": "07.6",
+   "snippet": "components/Reorder/snippet.html",
+   "preview": "components/Reorder/preview.html",
+   "readme": "components/Reorder/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/Reorder/snippet.wpf.xaml",
+    "avalonia": "components/Reorder/snippet.avalonia.axaml"
+   }
+  },
+  {
    "name": "Badges",
    "title": "08 Badges and tags/Overview",
    "subtitle": "Section 08: Small labels: status, language, platform, repository and tags.",
@@ -2063,6 +2165,74 @@
    }
   },
   {
+   "name": "ChoiceCards",
+   "title": "09 Cards/Choices, packages and offers/Choice Cards",
+   "subtitle": "Two to four ways to start, as cards",
+   "section": "CD",
+   "kanji": "札",
+   "id": "VS-CD-01",
+   "subsection": "09.3",
+   "snippet": "components/ChoiceCards/snippet.html",
+   "preview": "components/ChoiceCards/preview.html",
+   "readme": "components/ChoiceCards/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/ChoiceCards/snippet.wpf.xaml",
+    "avalonia": "components/ChoiceCards/snippet.avalonia.axaml"
+   }
+  },
+  {
+   "name": "PackageCard",
+   "title": "09 Cards/Choices, packages and offers/Package Card",
+   "subtitle": "What a package holds, before it goes out",
+   "section": "CD",
+   "kanji": "札",
+   "id": "VS-CD-02",
+   "subsection": "09.3",
+   "snippet": "components/PackageCard/snippet.html",
+   "preview": "components/PackageCard/preview.html",
+   "readme": "components/PackageCard/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/PackageCard/snippet.wpf.xaml",
+    "avalonia": "components/PackageCard/snippet.avalonia.axaml"
+   }
+  },
+  {
+   "name": "TipPanel",
+   "title": "09 Cards/Choices, packages and offers/Tip Panel",
+   "subtitle": "Set amounts, an own one, and a button that names it",
+   "section": "CD",
+   "kanji": "札",
+   "id": "VS-CD-03",
+   "subsection": "09.3",
+   "snippet": "components/TipPanel/snippet.html",
+   "preview": "components/TipPanel/preview.html",
+   "readme": "components/TipPanel/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/TipPanel/snippet.wpf.xaml",
+    "avalonia": "components/TipPanel/snippet.avalonia.axaml"
+   }
+  },
+  {
+   "name": "LockedContent",
+   "title": "09 Cards/Choices, packages and offers/Locked Content",
+   "subtitle": "What comes with a tier, and how to get it",
+   "section": "CD",
+   "kanji": "札",
+   "id": "VS-CD-04",
+   "subsection": "09.3",
+   "snippet": "components/LockedContent/snippet.html",
+   "preview": "components/LockedContent/preview.html",
+   "readme": "components/LockedContent/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/LockedContent/snippet.wpf.xaml",
+    "avalonia": "components/LockedContent/snippet.avalonia.axaml"
+   }
+  },
+  {
    "name": "Surfaces",
    "title": "10 Windows and surfaces/Overview",
    "subtitle": "Section 10: Windows, panes, bars, overlays and messages.",
@@ -2195,7 +2365,7 @@
   {
    "name": "Toolbar",
    "title": "10 Windows and surfaces/Bars/Toolbar",
-   "subtitle": "Tool groups, toggles and an overflow menu",
+   "subtitle": "Tool groups that move to the next line together",
    "section": "WS",
    "kanji": "窓",
    "id": "VS-WS-01",
@@ -2558,6 +2728,23 @@
     "status": "converted",
     "wpf": "components/DataInspector/snippet.wpf.xaml",
     "avalonia": "components/DataInspector/snippet.avalonia.axaml"
+   }
+  },
+  {
+   "name": "CompareView",
+   "title": "11 Code/Documents and data/Compare View",
+   "subtitle": "Two sets of values, and what changed between them",
+   "section": "CO",
+   "kanji": "符",
+   "id": "VS-CO-03",
+   "subsection": "11.3",
+   "snippet": "components/CompareView/snippet.html",
+   "preview": "components/CompareView/preview.html",
+   "readme": "components/CompareView/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/CompareView/snippet.wpf.xaml",
+    "avalonia": "components/CompareView/snippet.avalonia.axaml"
    }
   },
   {

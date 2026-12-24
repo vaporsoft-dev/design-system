@@ -1,0 +1,1 @@
+.cmpv .add{background:var(--diff-add)}.cmpv .add td{color:var(--ink)}.cmpv .add td:first-child{color:var(--ok)}.cmpv .del{background:var(--diff-del)}.cmpv .del td:first-child{color:var(--danger)}

@@ -23,12 +23,36 @@ public static class Icons
 
     static readonly Lazy<Dictionary<string, string>> Lines = new(Read);
     static readonly Dictionary<string, Drawing?> Drawings = [];
+    static string[]? _names;
 
     /// <summary>The names of all icons, in alphabetical order.</summary>
-    public static IReadOnlyList<string> Names => field ??= [.. Lines.Value.Keys.Where(k => k[0] != '?').Select(NameOf).Where(n => n != null).Select(n => n!).Distinct().Order(StringComparer.Ordinal)];
+    public static IReadOnlyList<string> Names => _names ??= [.. Lines.Value.Keys.Where(k => k[0] != '?').Select(NameOf).Where(n => n != null).Select(n => n!).Distinct().Order(StringComparer.Ordinal)];
 
     /// <summary>Whether there is an icon with this name.</summary>
     public static bool Exists(string name) => Lines.Value.ContainsKey(KeyOf(name));
+
+    /// <summary>
+    /// Adds an icon of your own, once, when the app starts: <c>Icons.Add("dice", "M4 4h16v16h-16Z")</c>. After that
+    /// it works by its name like all others, in the colour of the text around it.
+    /// </summary>
+    /// <param name="name">Its name, in small letters and dashes. A name that is taken is refused.</param>
+    /// <param name="lines">The lines, as SVG path data on a grid of 24 by 24. Keep 2 free on every side.</param>
+    /// <param name="fill">Areas that are filled, on the same grid.</param>
+    public static void Add(string name, string? lines, string? fill = null)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(name);
+        if (Exists(name)) throw new ArgumentException($"There is an icon named \"{name}\" already.", nameof(name));
+        // The same drawing with the stroke of each size, as the icons of the package have.
+        foreach (var (size, width) in new[] { ("", "1.5"), ("-16", "2") })
+        {
+            var shapes = new[] { lines == null ? null : $";c;{width};S;;;;;{lines}", fill == null ? null : $"c;;;;;;;;{fill}" }.Where(s => s != null).ToArray();
+            if (shapes.Length == 0) throw new ArgumentException("An icon needs lines or a fill.", nameof(lines));
+            var line = $"{KeyOf(name)}{size}\t24 24\t{string.Join('|', shapes)}";
+            _ = Drawing.Parse(line); // wrong path data fails here, not when it is shown
+            Lines.Value[KeyOf(name) + size] = line;
+        }
+        _names = null;
+    }
 
     /// <summary>
     /// The icons for a word, the best first: <c>Search("network")</c> gives ethernet-port, wifi and router.

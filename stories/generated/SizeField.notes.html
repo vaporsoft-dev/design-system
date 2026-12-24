@@ -1,0 +1,6 @@
+<p>A width and a height in whole pixels. While they are linked, typing one changes the other so that the ratio stays. Neither gets smaller than 1 or larger than its <code>max</code>.</p>
+<ul><li><strong>Use it for</strong> the size of a picture or a canvas.</li><li><strong>Not for</strong> one number; use NumberStepper.</li></ul>
+<h3>Behaviour</h3>
+<p><code>js/vaporsoft.js</code> keeps the ratio from before the typing, so rounding never adds up. When the other side would get longer than its <code>max</code>, both stop at the largest size with that ratio. The fields send <code>input</code> as always, and the element sends <code>vs:size</code> with <code>width</code> and <code>height</code>. After you set a field from code, call <code>vsSize.refresh(el)</code>.</p>
+<h3>In apps</h3>
+<p><code>&lt;vs:SizeField PixelWidth="{Binding Width}" PixelHeight="{Binding Height}"/&gt;</code>. A size that the app sets is never changed by the link.</p>
