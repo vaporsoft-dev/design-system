@@ -170,8 +170,12 @@ sealed class Parts(Stage stage)
         // It can be shown again, and the app can keep it open.
         var busy = true;
         first.Dismissing += (_, e) => e.Cancel = busy;
-        var again = Dialog.ShowAsync<string>(button, first);
+        _ = Dialog.ShowAsync<string>(button, first);
         await stage.Settle();
+        first.Close();
+        var again = Dialog.ShowAsync<string>(button, first);
+        await stage.Pause();
+        Expect(first.IsOpen, "a dialog that is shown again right away closes");
         await Press(Part<ButtonBase>(first, "PART_Close"));
         await stage.Settle();
         Expect(first.IsOpen, "a dialog that is busy closes");

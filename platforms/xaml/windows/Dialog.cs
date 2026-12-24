@@ -250,8 +250,8 @@ sealed partial class DialogLayer : Grid
         _before = Focused;
         stack.Add(this);
         Loaded += (_, _) => { if (IsTop && !Holds(Focused)) Take(_dialog.First()); };
-        // The window closed with the dialog still open.
-        Unloaded += (_, _) => _dialog.Close();
+        // The window closed with the dialog still open. This also comes, a little later, for a layer that is done, when the dialog may be open again.
+        Unloaded += (_, _) => { if (!_left) _dialog.Close(); };
         KeyDown += Pressed;
         Open(near);
         Order();
