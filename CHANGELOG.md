@@ -25,6 +25,11 @@ Fixed:
 - The checks of every platform fail when a button beside a text field is not level with it.
 - The text in a WPF text field starts where its placeholder stood; it stood 14 px too far to the right.
 - The places Desktop and Music in the file picker have an icon.
+- `Tools` of an Avalonia `AppWindow` show in the title bar; they never did.
+- Buttons in the Studio title bar are light in the light theme too, on every platform; they were black on ink.
+- WPF snippets keep the gaps between their columns (SectionHead, CommandPalette, ShortcutSheet, DetailList and others), and boxes of a set width are no longer cut off (Loader, Pager).
+- Snippets for WPF and Avalonia: the sort arrow of Table stands beside its title, the cells of a row share one middle, the line of ActivityList runs behind its icons, and the labels of CompareSlider can be read in the dark theme.
+- The WinUI sample hides the details when no device is selected.
 
 ## 0.2.0-alpha
 
