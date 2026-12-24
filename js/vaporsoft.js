@@ -123,7 +123,8 @@
     // Tag input: a click on the field's empty space goes to its input.
     if ((el = closest(t, '.iw.tags')) && t === el) { var ti = el.querySelector('input'); if (ti) ti.focus(); return; }
 
-    // Window chrome: caption keys (see the Window chrome kit block at the end).
+    // Window chrome: menus in the bar, caption keys (see the Window chrome kit block).
+    if (vwMenus(t)) return;
     if ((el = closest(t, '.vc-b[data-act]'))) { vwCaption(el); return; }
     if ((el = closest(t, '.vw.is-closed'))) { el.classList.remove('is-closed', 'is-min'); return; }
     if ((el = closest(t, '.vw'))) {
@@ -140,6 +141,8 @@
     }
     // Plain tags toggle when they are links.
     if ((el = closest(t, 'a.tag'))) { el.classList.toggle('on'); return; }
+    // The side panel key of a window. The key itself is a toggle button, below.
+    if ((el = closest(t, '.vc-k[data-vw-panel]')) && closest(el, '.vw')) closest(el, '.vw').classList.toggle('no-side', el.getAttribute('aria-pressed') === 'true');
     // Stand-alone toggle buttons.
     if ((el = closest(t, '.btn[aria-pressed],button[aria-pressed]'))) {
       if (!disabled(el)) { var on = el.getAttribute('aria-pressed') !== 'true'; el.setAttribute('aria-pressed', on); el.classList.toggle('on', on); }
@@ -464,8 +467,9 @@
   // ---- Window chrome kit (components/WindowChrome) ------------------------
   // Caption keys send a cancelable "vs:window" event from their .vw frame,
   // detail { action, frame, button }, action one of minimise, maximise,
-  // restore, close, pin, fullscreen, collapse, and "resize" (with detail.edge)
-  // from the resize edges. A host (Electron, Tauri, WebView2) listens and calls
+  // restore, close, pin, fullscreen, collapse, "snap" (with detail.zone, the
+  // x, y, width and height in shares of the screen) and "resize" (with
+  // detail.edge) from the resize edges. A host (Electron, Tauri, WebView2) listens and calls
   // preventDefault() to act on its real window; otherwise the in-page window
   // changes itself. The host reports the real state back with a
   // "vs:window-state" event on the frame, detail { maximised, fullscreen,
@@ -520,6 +524,42 @@
     var win = closest(bar, '.vw'), key = win && win.querySelector('.vc-b[data-act=max]');
     if (key && !win.classList.contains('is-full')) vwCaption(key);
   });
+  // A key with aria-haspopup=menu in a .vc-mw opens the .mnu after it. Escape and a click elsewhere close it.
+  var VW_OPEN = '.vc-mw>[aria-haspopup=menu][aria-expanded=true]';
+  function vwOpen(key, on, focus) {
+    key.setAttribute('aria-expanded', on ? 'true' : 'false');
+    var first = on && focus && key.nextElementSibling && key.nextElementSibling.querySelector('[role=menuitem]');
+    if (first) first.focus();
+  }
+  function vwMenus(t) {
+    var key = closest(t, '.vc-mw>[aria-haspopup=menu]'), was = key && key.getAttribute('aria-expanded') === 'true';
+    var item = closest(t, '.vc-mw>.mnu [role=menuitem]'), stays = closest(t, '.vc-mw>.mnu') && !item;
+    if (!stays) doc.querySelectorAll(VW_OPEN).forEach(function (k) { vwOpen(k, false); });
+    if (key && !disabled(key)) { if (closest(key, '.vc-more')) vwMore(closest(key, '.vc-more')); vwOpen(key, !was); return true; }
+    if (item && closest(item, '.vc-snap')) vwSnap(item);
+    return !!item;
+  }
+  doc.addEventListener('keydown', function (e) {
+    var box = closest(e.target, '.vc-mw'), key = box && box.querySelector(':scope>[aria-haspopup=menu]');
+    if (!key || !box.querySelector(':scope>.mnu')) return;
+    var open = key.getAttribute('aria-expanded') === 'true', down = e.key === 'ArrowDown', up = e.key === 'ArrowUp';
+    if (e.key === 'Escape' && open) { vwOpen(key, false); key.focus(); e.preventDefault(); return; }
+    if (!down && !up) { if (open && (e.key === 'Enter' || e.key === ' ') && e.target.matches('.mi')) { e.preventDefault(); e.target.click(); } return; }
+    e.preventDefault();
+    if (!open) { if (key.closest('.vc-more')) vwMore(key.closest('.vc-more')); vwOpen(key, true, true); return; }
+    var items = Array.prototype.slice.call(box.querySelectorAll('.mnu [role=menuitem]')), at = items.indexOf(doc.activeElement);
+    if (items.length) items[(at + (down ? 1 : at < 0 ? 0 : -1) + items.length) % items.length].focus();
+  });
+  // A place on the screen. In a page the window goes there inside its parent.
+  function vwSnap(btn) {
+    var win = closest(btn, '.vw'); if (!win) return;
+    var zone = {}; ['x', 'y', 'w', 'h'].forEach(function (k) { zone[k] = +btn.style.getPropertyValue('--' + k) || 0; });
+    if (!vwSend(win, 'snap', { zone: zone, button: btn }) || !win.hasAttribute('data-vw-resize') || !win.offsetParent) return;
+    var room = win.offsetParent, w = room.clientWidth, h = room.clientHeight;
+    vwState(win, { maximised: false, minimised: false });
+    win.style.width = Math.round(zone.w * w) + 'px'; win.style.height = Math.round(zone.h * h) + 'px';
+    vwMove(win, Math.round(zone.x * w) - win.offsetLeft, Math.round(zone.y * h) - win.offsetTop);
+  }
   function vwXY(win) { var m = (win.style.translate || '').match(/-?[\d.]+/g) || []; return [+m[0] || 0, +m[1] || 0]; }
   function vwMove(win, x, y) { win.style.translate = Math.round(x) + 'px ' + Math.round(y) + 'px'; }
   doc.addEventListener('pointerdown', function (e) {
@@ -1510,4 +1550,49 @@
   function lockSet(el, on) { el.classList.toggle('is-locked', on); el.querySelector('.lckd-c').inert = on; if (on && el.querySelector('.lckd-c').contains(doc.activeElement)) doc.activeElement.blur(); }
   each('lckd', function (el) { lockSet(el, el.classList.contains('is-locked')); });
   window.vsLock = { set: lockSet };
+
+  // ---- Chrome parts that don't fit (components/ChromeParts) ---------------------
+  // A bar with a More key (.vc-more) keeps what fits in its own width. First the views lose their names,
+  // then the parts below go, in this order, and what they do moves into the menu of the More key.
+  var VW_GIVE = ['.vc-s', '.vc-acct', '.vc-id', '.vc-loom', '.vc-menu', '.vc-k:has(>.vc-n)', '.vc-mw:has(>[data-act=snap])', '[data-act=full]', '[data-act=fold]', '.vc-mw:has(>.vc-tk)', '[data-vw-panel]', '.vc-tabs', '.vc-find', '.vc-path', '.vc-tk', '.vc-views', '.vc-g', '[data-act=pin]'];
+  function vwFit(bar) {
+    var more = bar.querySelector('.vc-more');
+    if (!bar.clientWidth || bar.querySelector(VW_OPEN) || (doc.activeElement && doc.activeElement.matches('.vc-find input') && bar.contains(doc.activeElement))) return;
+    (bar.__gone || []).forEach(function (el) { el.hidden = false; });
+    bar.__gone = []; more.hidden = true; bar.classList.remove('is-tight');
+    function over() { return bar.scrollWidth > bar.clientWidth + 1; }
+    if (over()) bar.classList.add('is-tight');
+    for (var i = 0; i < VW_GIVE.length && over(); i++) bar.querySelectorAll(VW_GIVE[i]).forEach(function (el) {
+      if (el.hidden || closest(el, '.vc-more') || closest(el.parentElement, '[hidden]')) return;
+      if (el.matches('.vc-tabs') && el.nextElementSibling && el.nextElementSibling.matches('.vc-add')) { el.nextElementSibling.hidden = true; bar.__gone.push(el.nextElementSibling); }
+      el.hidden = true; bar.__gone.push(el);
+      if (el.matches('button,label,.vc-mw') || el.querySelector('button')) more.hidden = false;
+    });
+  }
+  // One line for each thing the hidden parts can do. It presses the hidden key.
+  function vwMore(more) {
+    var menu = more.querySelector('.mnu'), bar = closest(more, '.vc'); menu.textContent = '';
+    (bar.__gone || []).forEach(function (el) {
+      var own = el.matches('.vc-mw') ? el.querySelectorAll('.mnu [role=menuitem]') : el.matches('button,label') ? [el] : el.querySelectorAll('button');
+      Array.prototype.forEach.call(own, function (b, i) {
+        if (disabled(b) || closest(b, '.vc-snap') && i > 1) return;
+        var line = make('div', 'mi'), icon = b.querySelector('svg'), name = b.getAttribute('aria-label') || (b.querySelector(b.getAttribute('aria-pressed') === 'true' ? '.vc-g-alt+span' : '.vc-g-rest+span') || b).textContent.trim();
+        if (icon) { icon = icon.cloneNode(true); icon.setAttribute('class', 'i'); if (icon.getAttribute('viewBox') === '0 0 12 12') icon.setAttribute('stroke-width', '1'); line.append(icon); }
+        line.append(name); line.setAttribute('role', 'menuitem'); line.tabIndex = -1;
+        line.addEventListener('click', function (e) {
+          e.stopPropagation(); vwOpen(more.firstElementChild, false);
+          if (b.matches('label')) { el.hidden = false; b.querySelector('input').focus(); } else b.click();
+          vwFit(bar);
+        });
+        menu.append(line);
+      });
+    });
+  }
+  each('vc-more', function (more) {
+    var bar = closest(more, '.vc'); if (!bar) return;
+    vwFit(bar);
+    if (window.ResizeObserver) new ResizeObserver(function () { vwFit(bar); }).observe(bar);
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () { vwFit(bar); });
+    bar.addEventListener('focusout', function (e) { if (e.target.matches('.vc-find input')) setTimeout(function () { vwFit(bar); }); });
+  });
 })();

@@ -3119,8 +3119,6 @@ dl>div:hover .dl-ed,.dl-ed:focus-visible{opacity:1}
 .cbx:not(.on):not(.mid):hover,.rdo:not(.on):hover{border-color:var(--ink)}
 .cbx.on:hover,.cbx.mid:hover,.rdo.on:hover{filter:brightness(1.12)}
 button.ta:hover{opacity:1;text-decoration-thickness:2px}
-.vc--mac .vc-b:not([data-act=close]):not([data-act=min]):hover{border-color:var(--ink)}
-.vc--mac .vc-b[data-act=min]:hover{border-color:var(--brand-graphite)}
 
 /* ===== 20-chrome.css ===== */
 /* ================================================================
@@ -3129,15 +3127,15 @@ button.ta:hover{opacity:1;text-decoration-thickness:2px}
    every control is square, every window carries a kanji seal, and the
    carmine marks the window you are working in.
    .vw          the window frame        .vc        the title bar
-   .vc--win     Windows                 .vc--mac   macOS
-   .vc--gnome   Linux (GNOME header)    .vc--studio Vaporsoft Studio
-   .vc--tool    tool palette            .vc--term  terminal
-   .vc--dlg     dialog                  .vc--web   browser
+   .vc--plate, .vc--shoji, .vc--perch, .vc--selvedge   70-chrome.css
+   .vc--studio  Vaporsoft Studio        .vc--tool  tool palette
+   .vc--term    terminal                .vc--dlg   dialog
+   .vc--web     browser
    ================================================================ */
 .vw{position:relative;display:flex;flex-direction:column;width:100%;min-width:0;background:var(--panel);
   border:1px solid var(--line-strong);box-shadow:var(--shadow-lift);color:var(--ink);
   transition:box-shadow var(--dur-base,.2s) var(--ease-out,ease),opacity var(--dur-base,.2s)}
-.vw::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:2px;background:var(--carmine-fill);z-index:2}
+.vw::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:var(--vw-rule,2px);background:var(--carmine-fill);z-index:2}
 .vw.un{box-shadow:none}
 .vw.un::before{background:var(--line-strong)}
 .vw-body{min-height:0;display:flex;min-width:0;flex:1}
@@ -3164,84 +3162,33 @@ button.ta:hover{opacity:1;text-decoration-thickness:2px}
 .vc-b:hover,.vc-b.is-hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
 .vc-b:active,.vc-b.is-press{background:color-mix(in srgb,var(--ink) 14%,transparent)}
 .vc-b[data-act=close]:hover,.vc-b[data-act=close].is-hover{background:var(--carmine-fill);color:var(--on-carmine)}
-.vc-b[data-act=close]:active,.vc-b[data-act=close].is-press{background:var(--carmine-500)}
+.vc-b[data-act=close]:active,.vc-b[data-act=close].is-press{background:var(--carmine-500);color:var(--on-carmine)}
 .vc-b:focus-visible{outline:2px solid var(--focus,var(--carmine));outline-offset:-3px}
-.vc-b.on{color:var(--carmine)}
+.vc-b.on,.vc-b[aria-pressed=true]{color:var(--carmine)}
 .vw.un .vc{background:var(--bg);color:var(--mute)}
 .vw.un .vc-seal{background:var(--line-strong);color:var(--panel)}
 .vw.un .vc-seal::after{background:var(--mute)}
 .vw.un .vc-t{color:var(--soft)}
 .vw.un .vc-b{color:var(--mute)}
 
-/* ---------- 01 Windows: Mica bar, seal, 46 px caption keys ---------- */
-.vc--win{height:36px}
-.vc--win .vc-b{width:46px}
-
-/* ---------- 02 macOS: three square keys, centred title ----------
-   The traffic lights become three square plates: close in carmine,
-   the other two in ink. Glyphs appear when the pointer is on the group. */
-.vc--mac{position:relative;justify-content:center;height:36px;padding:0 12px;background:var(--panel)}
-.vc--mac .vc-ctl{position:absolute;left:12px;top:0;bottom:0;margin:0;align-items:center;gap:8px}
-.vc--mac .vc-b{width:13px;height:13px;border:1px solid var(--line-strong);background:var(--well);color:transparent}
-.vc--mac .vc-b svg{width:9px;height:9px;stroke-width:1.2}
-.vc--mac .vc-b[data-act=close]{background:var(--carmine-fill);border-color:var(--carmine-fill)}
-.vc--mac .vc-b[data-act=min]{background:var(--ink);border-color:var(--ink)}
-.vc--mac .vc-ctl:hover .vc-b,.vc--mac .vc-ctl.is-hover .vc-b{color:var(--bg)}
-.vc--mac .vc-ctl:hover .vc-b[data-act=max],.vc--mac .vc-ctl.is-hover .vc-b[data-act=max]{color:var(--ink)}
-.vc--mac .vc-ctl:hover .vc-b[data-act=close],.vc--mac .vc-ctl.is-hover .vc-b[data-act=close]{color:var(--on-carmine)}
-.vc--mac .vc-b:hover,.vc--mac .vc-b.is-hover{background:var(--well)}
-.vc--mac .vc-b[data-act=close]:hover{background:var(--carmine-500)}
-.vc--mac .vc-b[data-act=min]:hover{background:var(--brand-graphite)}
-.vc--mac .vc-b:active,.vc--mac .vc-b.is-press{filter:brightness(.85)}
-.vc--mac .vc-mid{display:flex;align-items:center;gap:8px;min-width:0}
-.vc--mac .vc-seal{width:16px;height:16px;font-size:9px}
-.vw.un .vc--mac .vc-b{background:var(--line);border-color:var(--line);color:transparent}
-
-/* ---------- 03 Linux · GNOME header bar ----------
-   Tall bar that holds the app's own buttons. Window keys sit in one
-   square cluster at the right, separated by hairlines. */
-.vc--gnome{height:46px;padding:0 8px;gap:8px;background:var(--panel)}
-.vc--gnome .vc-k{display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--line-strong);background:var(--panel);color:var(--soft)}
-.vc--gnome .vc-k svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square}
-.vc--gnome .vc-k:hover{border-color:var(--ink);color:var(--ink)}
-.vc--gnome .vc-mid{flex:1;display:grid;justify-items:center;gap:4px;min-width:0}
-.vc--gnome .vc-mid .vc-t{font-size:13px}
-.vc--gnome .vc-ctl{margin:0;align-self:center;height:32px;border:1px solid var(--line-strong)}
-.vc--gnome .vc-b{width:32px;border-left:1px solid var(--line)}
-.vc--gnome .vc-b:first-child{border-left:0}
-
-/* ---------- 04 Vaporsoft Studio: the signature ----------
-   Ink bar in both themes, display type, plate id, tabs in the bar,
-   a carmine hairline under it and crop marks on the frame. */
+/* ---------- Vaporsoft Studio: the signature ----------
+   Ink bar in both themes, display type and a carmine hairline under it. */
 .vw--studio{border-color:var(--line-strong)}
 .vw--studio::before{display:none}
-.vw--studio .vw-crop{position:absolute;inset:-7px;pointer-events:none;
-  background:linear-gradient(var(--carmine),var(--carmine)) 0 0/8px 1px no-repeat,linear-gradient(var(--carmine),var(--carmine)) 0 0/1px 8px no-repeat,
-  linear-gradient(var(--carmine),var(--carmine)) 100% 100%/8px 1px no-repeat,linear-gradient(var(--carmine),var(--carmine)) 100% 100%/1px 8px no-repeat}
 .vc--studio{height:42px;padding:0 0 0 14px;background:var(--brand-ink);color:var(--brand-paper);border-bottom:1px solid var(--carmine-fill);gap:14px}
 .vc--studio .vc-seal{background:var(--carmine-fill);color:var(--brand-paper)}
 .vc--studio .vc-seal::after{background:var(--brand-paper)}
 .vc--studio .vc-t{font:400 12px/1 var(--font-display);letter-spacing:.24em;text-transform:uppercase}
-.vc--studio .vc-id{font:500 10px/1 var(--font-mono);letter-spacing:.12em;color:#8b8a86;padding:5px 7px;position:relative}
-.vc--studio .vc-id::before,.vc--studio .vc-id::after{content:"";position:absolute;width:5px;height:5px;border:1px solid #5b5a57}
-.vc--studio .vc-id::before{left:0;top:0;border-right:0;border-bottom:0}
-.vc--studio .vc-id::after{right:0;bottom:0;border-left:0;border-top:0}
-.vc--studio .vc-tabs{display:flex;align-self:stretch;margin-left:8px}
-.vc--studio .vc-tab{display:flex;align-items:center;gap:8px;padding:0 14px;border:0;background:none;color:#8b8a86;font:500 11px/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;position:relative}
-.vc--studio .vc-tab:hover{color:var(--brand-paper)}
-.vc--studio .vc-tab[aria-selected=true]{color:var(--brand-paper)}
-.vc--studio .vc-tab[aria-selected=true]::after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:2px;background:var(--carmine-fill)}
-.vc--studio .vc-tab kbd{font:500 9px var(--font-mono);color:#5b5a57}
 .vc--studio .vc-ctl{gap:1px;padding:7px 8px 7px 0;background:none}
 .vc--studio .vc-b{width:28px;background:#16171c;color:#b9b6b0}
 .vc--studio .vc-b:hover,.vc--studio .vc-b.is-hover{background:#24252c;color:var(--brand-paper)}
 .vc--studio .vc-b[data-act=close]:hover,.vc--studio .vc-b[data-act=close].is-hover{background:var(--carmine-fill);color:var(--brand-paper)}
-.vc--studio .vc-b.on{color:var(--carmine-200)}
+.vc--studio :is(.vc-b.on,.vc-b[aria-pressed=true]){color:var(--carmine-200)}
 .vw--studio.un .vc--studio{background:#1b1c21;color:#8b8a86;border-bottom-color:#2c2d35}
 .vw--studio.un .vc--studio .vc-t{color:#8b8a86}
 .vw--studio.un .vc-seal{background:#2c2d35}
 
-/* ---------- 05 Tool palette ---------- */
+/* ---------- Tool palette ---------- */
 .vw--tool{box-shadow:var(--shadow-lift);width:auto}
 .vw--tool::before{height:1px;background:var(--line-strong)}
 .vc--tool{height:26px;padding:0 0 0 8px;gap:8px;background:var(--well)}
@@ -3251,7 +3198,7 @@ button.ta:hover{opacity:1;text-decoration-thickness:2px}
 .vc--tool .vc-b svg{width:10px;height:10px}
 .vw--tool.float{border-style:dashed}
 
-/* ---------- 06 Terminal: tab strip is the title bar ---------- */
+/* ---------- Terminal: tab strip is the title bar ---------- */
 .vw--term{background:var(--code-bg)}
 .vc--term{height:38px;padding:0;gap:0;background:var(--code-bar);color:var(--code-ink)}
 .vc--term .vc-tabs{display:flex;align-self:stretch;min-width:0}
@@ -3269,7 +3216,7 @@ button.ta:hover{opacity:1;text-decoration-thickness:2px}
 @keyframes vcblink{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.vw--term pre .cur{animation:none}}
 
-/* ---------- 07 Dialog: close only, kanji, carmine rule ---------- */
+/* ---------- Dialog: close only, kanji, carmine rule ---------- */
 .vw--dlg{max-width:440px}
 .vw--dlg::before{left:-1px;top:-1px;bottom:-1px;right:auto;width:3px;height:auto}
 .vc--dlg{height:48px;padding:0 0 0 18px;background:var(--panel);border-bottom:0}
@@ -3279,7 +3226,7 @@ button.ta:hover{opacity:1;text-decoration-thickness:2px}
 .vw-dlg-b{padding:0 18px 16px 18px;color:var(--soft);font-size:14px;line-height:1.5}
 .vw-dlg-f{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--line);background:var(--alt)}
 
-/* ---------- 08 Browser: square tabs over an address bar ---------- */
+/* ---------- Browser: square tabs over an address bar ---------- */
 .vc--web{height:36px;padding:0 0 0 8px;gap:0;background:var(--well);align-items:flex-end}
 .vc--web .vc-tabs{display:flex;align-self:stretch;align-items:flex-end;gap:0;min-width:0;padding-top:6px}
 .vc--web .vc-tab{display:flex;align-items:center;gap:8px;height:30px;max-width:200px;padding:0 12px;border:1px solid transparent;border-bottom:0;background:none;color:var(--mute);font:500 12px/1 var(--font-body);white-space:nowrap}
@@ -3288,9 +3235,6 @@ button.ta:hover{opacity:1;text-decoration-thickness:2px}
 .vc--web .vc-tab[aria-selected=true]{background:var(--panel);color:var(--ink);border-color:var(--line);margin-bottom:-1px;height:31px;box-shadow:inset 0 2px var(--carmine)}
 .vc--web .vc-ctl{align-self:stretch}
 .vw-addr{display:flex;align-items:center;gap:8px;height:40px;padding:0 8px;border-bottom:1px solid var(--line);background:var(--panel)}
-.vw-addr .vc-k{display:grid;place-items:center;width:28px;height:28px;color:var(--soft);border:0;background:none}
-.vw-addr .vc-k:hover{background:var(--alt);color:var(--ink)}
-.vw-addr .vc-k svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square}
 .vw-url{flex:1;display:flex;align-items:center;gap:8px;height:28px;padding:0 10px;border:1px solid var(--line-strong);background:var(--well);font:400 12px var(--font-mono);color:var(--soft);min-width:0}
 .vw-url b{color:var(--ink);font-weight:500}
 .vw-url svg{width:12px;height:12px;fill:none;stroke:var(--ok);stroke-width:1.5;flex:none}
@@ -3353,14 +3297,9 @@ button.ta:hover{opacity:1;text-decoration-thickness:2px}
 .vst .lbl{font:500 10px var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .vst .vc{height:32px;border:0;background:none;padding:0;width:auto}
 .vst .vc .vc-ctl{margin:0;height:32px}
-.vst .vc--win .vc-b{width:36px}
-.vst .vc--mac{position:static;height:32px;justify-content:flex-start;padding:0}
-.vst .vc--mac .vc-ctl{position:static}
-.vst .vc--gnome .vc-b{width:28px}.vst .vc--gnome .vc-ctl{height:28px}
 .vst .vc--studio{background:var(--brand-ink);padding:0 4px;height:32px}.vst .vc--studio .vc-ctl{padding:4px 0}
 .vst .vc--tool .vc-b{width:24px}.vst .vc--tool{background:none}
 .vst .un .vc-b{color:var(--mute)}
-.vst .un.vc--mac .vc-b{background:var(--line);border-color:var(--line);color:transparent}
 .vst .un.vc--studio .vc-b{background:#1b1c21;color:#5b5a57}
 
 /* ===== 30-props.css ===== */
@@ -4245,18 +4184,18 @@ html[data-theme-fx=open]::view-transition-new(root){animation:vm-open .48s var(-
 
 /* ===== 70-chrome.css ===== */
 /* ================================================================
-   Window chrome kit (components/WindowChrome)
-   The parts for a custom title bar and frame, on top of the .vw/.vc
-   window chrome in 20-chrome.css: drag region, brand block, menu bar,
-   tabs, search field, square caption keys for every action, resize
-   edges and grip, and the maximised, full screen, unfocused and
-   disabled states. Works in a page (data-vw-drag, data-vw-resize) and
-   as the real window of an Electron, Tauri or WebView2 shell
-   (.vw--shell). Behaviour: the "Window chrome kit" block in
-   js/vaporsoft.js.
+   Window chrome kit (components/WindowChrome, components/ChromeParts)
+   The chromes for a window of your own and the parts you add to them,
+   on top of the .vw/.vc window chrome in 20-chrome.css.
+   1  Shell    the frame as the real window of an Electron, Tauri or WebView2 app
+   2  Skins    each chrome sets the same few variables
+   3  Parts    each drawn once, from those variables, so every part fits every chrome
+   4  Keys     caption keys, resize edges and grip
+   5  Chromes  Plate, Shoji, Perch and Selvedge, and what Studio and Tool add
+   Behaviour: the "Window chrome kit" block in js/vaporsoft.js.
    ================================================================ */
 
-/* ---------- the frame as the host's window ----------
+/* ---------- 1  shell ----------
    .vw--shell fills its host (give html, body and the frame height 100%).
    The title bar is the OS drag region; controls in it are not. */
 .vw.vw--shell{height:100%;box-shadow:none;--vw-out:0px}
@@ -4268,70 +4207,130 @@ html[data-theme-fx=open]::view-transition-new(root){animation:vm-open .48s var(-
 .vw[data-vw-resize]{min-width:220px;min-height:120px}
 .vw[data-vw-resize] .vw-body{overflow:auto}
 
-/* ---------- title bar parts ---------- */
-.vc-drag{flex:1 1 0;align-self:stretch;min-width:8px}
-.vc>.vc-t{flex-shrink:0}
-.vc-sep{flex:none;width:1px;height:18px;background:var(--line-strong)}
-.vc-brand{display:flex;align-items:center;gap:8px;flex:none;height:28px;margin:0;padding:0 8px 0 4px;border:0;background:none;color:inherit;font:inherit;cursor:default;
-  transition:background-color var(--dur-quick,.12s) var(--ease-out,ease)}
-.vc-brand:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
-.vc-brand:focus-visible,.vc-mi:focus-visible,:where(.vc) .vc-k:focus-visible,:where(.vc:not(.vc--studio,.vc--term,.vc--web)) .vc-tab:focus-visible{outline:2px solid var(--focus,var(--carmine));outline-offset:-2px}
-.vc:has(>.vc-brand:first-child){padding-left:6px}
+/* ---------- 2  skins ----------
+   --k-h --k-w  height and width of a key     --k-x  padding of a key with text    --k-i  icon
+   --k-ink --k-bg --k-bd     at rest          --k-hover --k-press  grounds          --k-hi  ink on hover and of what you are on
+   --k-on  a switch that is on                --k-mute  quiet text, and all of it while the window isn't in use
+   --k-line  hairlines       --k-field --k-sel  grounds of the field and of the tab you are on
+   --k-font --k-track        type */
+.vc,.vw-addr{--k-h:28px;--k-w:28px;--k-x:9px;--k-i:14px;--k-ink:var(--soft);--k-bg:transparent;--k-bd:transparent;--k-hover:color-mix(in srgb,var(--ink) 7%,transparent);--k-press:color-mix(in srgb,var(--ink) 14%,transparent);
+  --k-hi:var(--ink);--k-on:var(--carmine);--k-mute:var(--mute);--k-line:var(--line-strong);--k-field:var(--well);--k-sel:color-mix(in srgb,var(--ink) 8%,transparent);--k-font:400 12px/1 var(--font-body);--k-track:0}
+.vc--plate{--k-h:auto;--k-w:38px;--k-x:12px}
+.vc--shoji{--k-w:32px;--k-x:10px;--k-bg:var(--panel);--k-bd:var(--line-strong);--k-hover:var(--alt)}
+.vc--perch{--k-h:32px;--k-w:32px;--k-x:11px;--k-bg:color-mix(in srgb,var(--ink) 6%,transparent);--k-hover:color-mix(in srgb,var(--ink) 12%,transparent);--k-press:color-mix(in srgb,var(--ink) 18%,transparent);--k-field:var(--k-bg)}
+.vc--selvedge{--k-h:auto;--k-w:38px;--k-x:11px;--k-font:500 11px/1 var(--font-mono);--k-track:.02em}
+.vc--studio,.vc--spine{--k-ink:#b9b6b0;--k-bg:#16171c;--k-hover:#24252c;--k-press:#2c2d35;--k-hi:var(--brand-paper);--k-on:var(--carmine-200);--k-mute:#8b8a86;--k-line:#2c2d35;--k-field:#16171c;--k-sel:#24252c;--k-font:500 11px/1 var(--font-mono);--k-track:.06em}
+.vc--spine{--k-h:40px;--k-w:46px;--k-i:16px;--k-bg:transparent;--k-hover:#1b1c22;--k-sel:#1b1c22}
+.vc--tool{--k-h:20px;--k-w:22px;--k-x:6px;--k-i:12px;--k-font:500 10px/1 var(--font-mono);--k-track:.04em}
+.vw.un .vc{--k-ink:var(--k-mute);--k-hi:var(--k-mute);--k-on:var(--k-mute)}
 
-/* menu bar: role=menubar, buttons role=menuitem; the open one has aria-expanded=true */
-.vc-menu{display:flex;align-items:center;align-self:stretch;flex:none;min-width:0}
-.vc-mw{position:relative;display:flex;align-self:stretch}
-.vc-mw>.mnu{position:absolute;left:0;top:100%;z-index:5;margin-top:1px}
-.vc-mi{display:flex;align-items:center;align-self:center;height:28px;margin:0;padding:0 9px;border:0;background:none;color:var(--soft);font:400 12px/1 var(--font-body);white-space:nowrap;cursor:default;
-  transition:background-color var(--dur-quick,.12s) var(--ease-out,ease),color var(--dur-quick,.12s) var(--ease-out,ease)}
-.vc-mi:hover,.vc-mi.is-hover{background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink)}
-.vc-mi[aria-expanded=true]{background:color-mix(in srgb,var(--ink) 12%,transparent);color:var(--ink);box-shadow:inset 0 -2px var(--carmine-fill)}
+/* ---------- 3  parts ---------- */
+.vc-drag{flex:1 1 0;align-self:stretch;min-width:8px}
+.vc>.vc-t,.vc>.vc-s{flex-shrink:0}
+.vc-sep{flex:none;width:1px;height:18px;background:var(--k-line)}
+.vc-g{display:flex;align-items:center;flex:none;gap:2px}
+
+/* every key: square with an icon (.vc-k), or with text */
+.vc-k,.vc-tk,.vc-brand,.vc-step,.vc-mi,.vc-view{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none;height:var(--k-h);margin:0;padding:0 var(--k-x);border:1px solid var(--k-bd);background:var(--k-bg);color:var(--k-ink);
+  font:var(--k-font);letter-spacing:var(--k-track);white-space:nowrap;text-decoration:none;cursor:default;transition:background-color var(--dur-quick,.12s) var(--ease-out,ease),color var(--dur-quick,.12s) var(--ease-out,ease)}
+.vc-k{width:var(--k-w);padding:0}
+.vc-k svg,.vc-tk svg,.vc-view svg,.vc-find svg{width:var(--k-i);height:var(--k-i);flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square;stroke-linejoin:miter}
+.vc-k:hover,.vc-k.is-hover,.vc-tk:hover,.vc-brand:hover,.vc-step:hover,.vc-mi:hover,.vc-mi.is-hover,.vc-view:hover{background:var(--k-hover);color:var(--k-hi)}
+.vc-k:active,.vc-k.is-press,.vc-k[aria-expanded=true],.vc-tk:active,.vc-tk[aria-expanded=true],.vc-brand:active,.vc-brand[aria-expanded=true],.vc-step:active,.vc-view:active{background:var(--k-press);color:var(--k-hi)}
+.vc-k[aria-pressed=true],.vc-tk[aria-pressed=true]{color:var(--k-on)}
+.vc-k:disabled,.vc-tk:disabled{color:var(--k-line);background:var(--k-bg);pointer-events:none}
+.vc-k:focus-visible,.vc-k.is-focus,.vc-tk:focus-visible,.vc-brand:focus-visible,.vc-step:focus-visible,.vc-mi:focus-visible,.vc-view:focus-visible,.vc-tab:focus-visible,.vc-add:focus-visible{outline:2px solid var(--focus,var(--carmine));outline-offset:-2px;z-index:1}
+
+/* a menu under its key: the key has aria-haspopup=menu and opens the .mnu after it */
+.vc-mw{position:relative;display:flex;align-items:center;flex:none}
+.vc-mw>.mnu{display:none;position:absolute;left:0;top:calc(100% + 4px);z-index:20;font:400 13px/1 var(--font-body);letter-spacing:0;text-transform:none;color:var(--ink)}
+.vc-mw>.mnu.at-end{left:auto;right:0}
+.vc-mw>[aria-expanded=true]+.mnu{display:block}
+
+/* app menu: the mark and name of the app, with an arrow when it opens a menu */
+.vc-brand{gap:8px;padding:0 8px 0 4px;color:var(--k-hi)}
+.vc-brand .vc-cv{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square;opacity:.75}
+/* path: each step a button, the last one where you are */
+.vc-path{display:flex;align-items:center;flex:none}
+.vc-path>svg{width:10px;height:10px;flex:none;fill:none;stroke:var(--k-mute);stroke-width:2;stroke-linecap:square}
+.vc-step{padding:0 6px;background:none;border-color:transparent}
+.vc-step[aria-current]{color:var(--k-hi);font-weight:600}
+/* plate id: a document number between two corner marks */
+.vc-id{position:relative;flex:none;padding:5px 7px;font:500 10px/1 var(--font-mono);letter-spacing:.12em;color:var(--k-mute);white-space:nowrap}
+.vc-id::before,.vc-id::after{content:"";position:absolute;width:5px;height:5px;border:1px solid currentColor;opacity:.65}
+.vc-id::before{left:0;top:0;border-right:0;border-bottom:0}
+.vc-id::after{right:0;bottom:0;border-left:0;border-top:0}
+/* menu bar: role=menubar, buttons role=menuitem */
+.vc-menu{display:flex;align-items:center;flex:none}
+.vc-mi{gap:0;background:none;border-color:transparent}
+.vc-mi[aria-expanded=true]{background:var(--k-press);color:var(--k-hi);box-shadow:inset 0 -2px var(--carmine-fill)}
 .vc-mi u{text-decoration:none}
 .vc-menu:focus-within .vc-mi u,.vc-menu.keys .vc-mi u{text-decoration:underline;text-underline-offset:2px}
-
-/* tabs in the title bar (Windows and plain bars; Studio, Terminal and Browser have their own).
-   The strip scrolls sideways when the tabs outgrow it. */
-:where(.vc:not(.vc--studio,.vc--term,.vc--web)) .vc-tabs{display:flex;align-self:stretch;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
-:where(.vc:not(.vc--studio,.vc--term,.vc--web)) .vc-tab{position:relative;display:flex;align-items:center;gap:8px;flex:none;max-width:200px;padding:0 14px;margin:0;border:0;border-right:1px solid var(--line);background:none;
-  color:var(--mute);font:400 12px/1 var(--font-body);white-space:nowrap;cursor:default;transition:background-color var(--dur-quick,.12s) var(--ease-out,ease),color var(--dur-quick,.12s) var(--ease-out,ease)}
-:where(.vc:not(.vc--studio,.vc--term,.vc--web)) .vc-tabs>.vc-tab:first-child{border-left:1px solid var(--line)}
-:where(.vc:not(.vc--studio,.vc--term,.vc--web)) .vc-tab:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 5%,transparent)}
-:where(.vc:not(.vc--studio,.vc--term,.vc--web)) .vc-tab[aria-selected=true]{background:var(--panel);color:var(--ink);box-shadow:inset 0 2px var(--carmine-fill)}
-:where(.vc:not(.vc--studio,.vc--term,.vc--web)) .vc-tab .vc-seal{width:14px;height:14px;font-size:8px}
-:where(.vc:not(.vc--term)) .vc-add{display:grid;place-items:center;flex:none;width:36px;align-self:stretch;margin:0;padding:0;border:0;background:none;color:var(--mute)}
-:where(.vc:not(.vc--term)) .vc-add:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 5%,transparent)}
+/* tabs and views share one selection: a wash and a 2 px carmine edge. Terminal and Browser bars have tabs of their own. */
+:where(.vc:not(.vc--term,.vc--web)) .vc-tabs{display:flex;align-self:stretch;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+:where(.vc:not(.vc--term,.vc--web)) .vc-tab{position:relative;display:flex;align-items:center;gap:8px;flex:none;max-width:200px;margin:0;padding:0 calc(var(--k-x) + 3px);border:0;border-right:1px solid var(--k-line);background:none;color:var(--k-ink);
+  font:var(--k-font);letter-spacing:var(--k-track);white-space:nowrap;cursor:default;transition:background-color var(--dur-quick,.12s) var(--ease-out,ease),color var(--dur-quick,.12s) var(--ease-out,ease)}
+:where(.vc:not(.vc--term,.vc--web)) .vc-tabs>.vc-tab:first-child{border-left:1px solid var(--k-line)}
+:where(.vc:not(.vc--term,.vc--web)) .vc-tab:hover{background:var(--k-hover);color:var(--k-hi)}
+:where(.vc:not(.vc--term,.vc--web)) .vc-tab[aria-selected=true],.vc-view[aria-selected=true]{background:var(--k-sel);color:var(--k-hi)}
+:where(.vc:not(.vc--term,.vc--web)) .vc-tab[aria-selected=true]::after,.vc-view[aria-selected=true]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--carmine-fill)}
+:where(.vc:not(.vc--term,.vc--web)) .vc-tab .vc-seal{width:14px;height:14px;font-size:8px}
+:where(.vc:not(.vc--term)) .vc-add{display:grid;place-items:center;flex:none;width:32px;align-self:stretch;margin:0;padding:0;border:0;background:none;color:var(--k-ink)}
+:where(.vc:not(.vc--term)) .vc-add:hover{background:var(--k-hover);color:var(--k-hi)}
 :where(.vc:not(.vc--term)) .vc-add svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:square}
-
-/* tool keys in the bar */
-:where(.vc) .vc-k{display:grid;place-items:center;flex:none;width:28px;height:28px;margin:0;padding:0;border:0;background:none;color:var(--soft)}
-:where(.vc) .vc-k:hover{background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink)}
-:where(.vc) .vc-k[aria-pressed=true]{color:var(--carmine)}
-:where(.vc) .vc-k svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square;stroke-linejoin:miter}
-
-/* search / command field: a real input, or a button that opens the command palette */
-.vc-find{display:flex;align-items:center;gap:8px;flex:0 1 320px;min-width:0;height:26px;margin:0 8px;padding:0 4px 0 8px;border:1px solid var(--line-strong);background:var(--well);
-  color:var(--mute);font:400 12px/1 var(--font-body);cursor:text}
-.vc-find:hover{border-color:var(--mute)}
-.vc-find:focus-within{border-color:var(--ink);outline:2px solid var(--focus,var(--carmine));outline-offset:1px}
-.vc-find svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square;stroke-linejoin:miter}
-.vc-find input{flex:1;min-width:0;height:22px;margin:0;padding:0;border:0;background:none;color:var(--ink);font:inherit;outline:0}
-.vc-find input::placeholder{color:var(--mute)}
-.vc-find>span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:16px}
-.vc-find .kbd{height:18px;min-width:18px;padding:0 5px;font-size:10px;border-bottom-width:1px;flex:none}
+.vc:has(.vc-more) .vc-tabs{flex-shrink:0}
+.vc-views{display:flex;align-items:center;flex:none;border:1px solid var(--k-line)}
+.vc-view{height:calc(var(--k-h) - 2px);border:0}
+.vc-view+.vc-view{border-left:1px solid var(--k-line)}
+.vc.is-tight .vc-view>span{display:none}
+/* search or command field: a real input, or a button that opens the command palette */
+.vc-find{display:flex;align-items:center;gap:8px;flex:0 1 280px;min-width:150px;height:26px;margin:0;padding:0 4px 0 8px;border:1px solid var(--k-line);background:var(--k-field);color:var(--k-mute);font:400 12px/1 var(--font-body);cursor:text}
+.vc-find:hover{border-color:var(--k-mute)}
+.vc-find:focus-within{border-color:var(--k-hi);outline:2px solid var(--focus,var(--carmine));outline-offset:1px}
+.vc-find input{flex:1;min-width:0;height:22px;margin:0;padding:0;border:0;background:none;color:var(--k-hi);font:inherit;outline:0}
+.vc-find input::placeholder{color:var(--k-mute)}
+.vc-find>span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:16px;text-align:left}
+.vc-find .kbd{height:18px;min-width:18px;padding:0 5px;font-size:10px;border:1px solid var(--k-line);background:none;color:inherit;flex:none}
 label.vc-find{letter-spacing:.12em;text-transform:uppercase}
-button.vc-find{text-align:left;cursor:default}
+button.vc-find{cursor:default}
+/* counts: beside the text of a key, or in the corner of a square one */
+.vc-n{display:grid;place-items:center;min-width:15px;height:15px;padding:0 3px;font:600 10px/1 var(--font-mono);letter-spacing:0;background:var(--k-hi);color:var(--bg)}
+.vc-k>.vc-n{position:absolute;right:1px;top:1px;min-width:12px;height:12px;padding:0 2px;font-size:9px;background:var(--carmine-fill);color:var(--on-carmine)}
+.vw.un .vc-n{background:var(--k-mute);color:var(--bg)}
+/* a switch in words: what it is now, .vc-g-rest while off and .vc-g-alt while on */
+.vc-tk .vc-g-alt,.vc-tk[aria-pressed=true] .vc-g-rest{display:none}
+.vc-tk[aria-pressed=true] .vc-g-alt{display:block}
+/* loom progress: nine squares that fill one after the other. --v is the share done, from 0 to 1 */
+.vc-loom{display:flex;align-items:center;gap:8px;flex:none;padding:0 6px;font:500 11px/1 var(--font-mono);color:var(--k-ink)}
+.vc-loom>i{--z:4px;display:grid;grid-template-columns:repeat(3,var(--z));gap:1px}
+.vc-loom b{width:var(--z);height:var(--z);background:var(--k-line)}
+.vc-loom b::before{content:"";display:block;width:var(--z);height:var(--z);background:var(--carmine-fill);opacity:clamp(0,calc(var(--v,0)*9 - var(--n,0)),1)}
+.vc-loom b:nth-child(2){--n:1}.vc-loom b:nth-child(3){--n:2}.vc-loom b:nth-child(4){--n:3}.vc-loom b:nth-child(5){--n:4}
+.vc-loom b:nth-child(6){--n:5}.vc-loom b:nth-child(7){--n:6}.vc-loom b:nth-child(8){--n:7}.vc-loom b:nth-child(9){--n:8}
+.vw.un .vc-loom b::before{background:var(--k-mute)}
+/* account: who is signed in, as a square tile */
+.vc-acct>i{display:grid;place-items:center;width:20px;height:20px;background:var(--k-hi);color:var(--bg);font:600 9px/1 var(--font-mono);letter-spacing:.02em}
+/* snap layouts: places on the screen, each a button with data-zone="x y width height" in shares of the screen */
+.vc-mw>.vc-snap{width:auto;padding:8px}
+.vc-mw>[aria-expanded=true]+.vc-snap{display:grid;grid-template-columns:repeat(2,64px);gap:8px}
+.vc-snap>div{position:relative;height:42px}
+.vc-snap button{position:absolute;margin:0;padding:0;border:1px solid var(--line-strong);background:var(--alt);left:calc(var(--x)*100%);top:calc(var(--y)*100%);width:calc(var(--w)*100% - 2px);height:calc(var(--h)*100% - 2px)}
+.vc-snap button:hover,.vc-snap button:focus-visible{background:var(--carmine-fill);border-color:var(--carmine-fill)}
+/* crop marks: two carmine corners outside the frame */
+.vw-crop{position:absolute;inset:-7px;pointer-events:none;background:linear-gradient(var(--carmine),var(--carmine)) 0 0/8px 1px no-repeat,linear-gradient(var(--carmine),var(--carmine)) 0 0/1px 8px no-repeat,
+  linear-gradient(var(--carmine),var(--carmine)) 100% 100%/8px 1px no-repeat,linear-gradient(var(--carmine),var(--carmine)) 100% 100%/1px 8px no-repeat}
 
-/* ---------- caption keys: every action ----------
-   data-act: min, max, full, pin, fold, close. A key that toggles holds two
+/* ---------- 4  caption keys ----------
+   data-act: snap, pin, full, fold, min, max, close. A key that toggles holds two
    glyphs, .vc-g-rest and .vc-g-alt (toggled): Maximise/Restore, Full screen/Exit,
    Collapse/Expand. */
 .vc-b .vc-g-alt{display:none}
 .vw.is-max .vc-b[data-act=max] .vc-g-rest,.vw.is-full .vc-b[data-act=full] .vc-g-rest,.vw.is-min .vc-b[data-act=fold] .vc-g-rest{display:none}
 .vw.is-max .vc-b[data-act=max] .vc-g-alt,.vw.is-full .vc-b[data-act=full] .vc-g-alt,.vw.is-min .vc-b[data-act=fold] .vc-g-alt{display:block}
 .vw.is-full .vc-b[data-act=max]{display:none}
-.vc-b[aria-pressed=true]{color:var(--carmine)}
+.vc-b[aria-expanded=true][data-act=snap]{background:var(--k-press)}
+.vc-ctl .vc-mw{align-self:stretch;align-items:stretch}
 .vc-b:disabled,.vc-b[aria-disabled=true]{color:var(--line-strong);background:none;pointer-events:none}
-.vc--mac .vc-b:disabled,.vc--mac .vc-b[aria-disabled=true]{background:var(--line);border-color:var(--line);color:transparent}
 .vc--studio .vc-b:disabled,.vc--studio .vc-b[aria-disabled=true]{background:#16171c;color:#3a3b44}
 
 /* ---------- resize edges and grip ----------
@@ -4353,33 +4352,172 @@ button.vc-find{text-align:left;cursor:default}
 .vw-grip svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:1;stroke-linecap:square}
 .vw.is-max .vw-edges,.vw.is-full .vw-edges,.vw.is-max .vw-grip,.vw.is-full .vw-grip,.vw.is-min .vw-edges,.vw.is-min .vw-grip{display:none}
 
-/* ---------- unfocused ---------- */
-.vw.un .vc-mi,.vw.un .vc-find,.vw.un :where(.vc:not(.vc--gnome)) .vc-k,.vw.un :where(.vc:not(.vc--studio,.vc--term,.vc--web)) .vc-tab{color:var(--mute)}
-.vw.un :where(.vc:not(.vc--studio,.vc--term,.vc--web)) .vc-tab[aria-selected=true]{box-shadow:inset 0 2px var(--line-strong)}
+/* ---------- 5  chromes ---------- */
+/* The four draw their own mark of the window in use instead of the rule on top. */
+.vw:has(>.vc--plate),.vw:has(>.vc--perch),.vw:has(>.vc--spine){--vw-rule:0}
 
-/* ---------- platform touches for the new parts ---------- */
-.vc--mac .vc-find,.vc--gnome .vc-find{flex-basis:260px}
-.vc--gnome .vc-mi{height:32px}
-.vc--studio .vc-mi,.vc--studio .vc-brand{color:#b9b6b0;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em}
-.vc--studio .vc-mi:hover,.vc--studio .vc-mi[aria-expanded=true],.vc--studio .vc-brand:hover{background:#24252c;color:var(--brand-paper)}
-.vc--studio .vc-sep{background:#2c2d35}
-.vc--studio .vc-find{background:#16171c;border-color:#2c2d35;color:#8b8a86}
-.vc--studio .vc-find input{color:var(--brand-paper)}
-.vc--studio .vc-find .kbd{background:none;border-color:#3a3b44;color:#8b8a86}
-.vc--studio .vc-k{color:#b9b6b0}
-.vc--studio .vc-k:hover{background:#24252c;color:var(--brand-paper)}
-.vc--tool .vc-k{width:22px;height:22px}
-.vc--tool .vc-k svg{width:12px;height:12px}
+/* Plate, for Windows: a strip of cells split by hairlines, like a spec chip, with the
+   mark flush in the corner. One carmine line closes the frame of the window in use. */
+.vw:has(>.vc--plate){border-color:var(--carmine-fill)}
+.vw.un:has(>.vc--plate){border-color:var(--line-strong)}
+.vc--plate{height:36px;padding:0;gap:0}
+.vc--plate>.vc-t,.vc--plate>.vc-s{padding:0 12px}
+.vc--plate>.vc-t+.vc-s{padding-left:0}
+.vc--plate .vc-seal{width:36px;height:35px;font-size:17px;background:var(--brand-ink);color:var(--brand-paper)}
+.vc--plate .vc-seal::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--carmine-fill)}
+.vc--plate .vc-seal::after{right:4px;top:4px;width:4px;height:4px;background:var(--carmine-fill)}
+.vw.un .vc--plate .vc-seal::before,.vw.un .vc--plate .vc-seal::after{background:var(--mute)}
+.vc--plate .vc-brand{gap:11px;padding:0 11px 0 0}
+.vc--plate .vc-g{gap:0}
+.vc--plate .vc-g,.vc--plate .vc-mw,.vc--plate .vc-path,.vc--plate .vc-menu,.vc--plate .vc-views,.vc--plate .vc-k,.vc--plate .vc-tk,.vc--plate .vc-brand,.vc--plate .vc-step,.vc--plate .vc-mi,.vc--plate .vc-view,.vc--plate .vc-loom{align-self:stretch;border:0}
+.vc--plate .vc-path{padding:0 6px}
+.vc--plate .vc-loom{padding:0 12px}
+.vc--plate .vc-id{margin:0 12px}
+.vc--plate .vc-find{margin:0 10px}
+.vc--plate>.vc-brand,.vc--plate>.vc-g,.vc--plate>.vc-mw,.vc--plate>.vc-path,.vc--plate>.vc-menu{border-right:1px solid var(--line)}
+.vc--plate>.vc-drag~.vc-g,.vc--plate>.vc-drag~.vc-mw,.vc--plate>.vc-drag~.vc-k,.vc--plate>.vc-drag~.vc-tk,.vc--plate>.vc-drag~.vc-loom,.vc--plate>.vc-ctl{border:0;border-left:1px solid var(--line)}
+.vc--plate .vc-views{border:solid var(--line);border-width:0 1px}
+.vc--plate .vc-view+.vc-view{border-left:1px solid var(--line)}
+.vc--plate .vc-tk[aria-pressed=true]{box-shadow:inset 0 -2px var(--carmine-fill)}
+.vc--plate .vc-k>.vc-n{right:6px;top:5px}
+.vc--plate .vc-ctl{margin-left:0}
+.vc--plate .vc-b:not([data-act=min],[data-act=max],[data-act=close]){width:38px}
 
-/* ---------- narrow screens: keep the bar to what fits ---------- */
+/* Shoji, for macOS: two screens side by side. The side panel runs up through the bar and
+   holds three square lights that differ by shape as well as colour. Set --vw-side to the
+   width of the panel and mark the panel data-vw-side; .no-side on the frame puts it away. */
+.vc--shoji{height:52px;padding:0 12px 0 0;gap:10px;background:var(--panel)}
+.vc-lead{display:flex;align-items:center;align-self:stretch;flex:none;width:var(--vw-side,190px);padding:0 10px 0 14px;border-right:1px solid var(--line);background:var(--well);--k-bg:transparent;--k-bd:transparent}
+.vw.no-side .vc-lead{width:auto;gap:12px;padding-right:0;border-right:0;background:none}
+.vw.no-side [data-vw-side]{display:none}
+.vc-lead .vc-ctl{align-self:center;margin:0}
+.vc-lead .vc-b{width:23px;height:28px;background:none}
+.vc-lead .vc-b::before{content:"";width:14px;height:14px;border:1px solid var(--ink);background:linear-gradient(var(--ink),var(--ink)) center/8px 8px no-repeat var(--panel);grid-area:1/1}
+.vc-lead .vc-b[data-act=min]::before{background-size:8px 3px;background-position:center bottom 2px}
+.vc-lead .vc-b[data-act=close]::before{border-color:var(--carmine-fill);background:var(--carmine-fill)}
+.vc-lead .vc-b svg{display:none;position:relative;grid-area:1/1;stroke-width:1.3;color:var(--on-carmine)}
+.vc-lead .vc-b[data-act=close] svg{display:block}
+.vc-lead .vc-b:hover,.vc-lead .vc-b.is-hover{background:none}
+.vc-lead .vc-b:hover::before,.vc-lead .vc-b.is-hover::before{background-color:var(--line-strong)}
+.vc-lead .vc-b[data-act=close]:hover::before,.vc-lead .vc-b[data-act=close].is-hover::before,.vc-lead .vc-b:active::before,.vc-lead .vc-b.is-press::before{border-color:var(--carmine-500);background-color:var(--carmine-500)}
+.vw.un .vc-lead .vc-b::before{border-color:var(--line-strong);background-image:linear-gradient(var(--line-strong),var(--line-strong));background-color:var(--panel)}
+.vw.un .vc-lead .vc-b[data-act=close]::before{background-image:none}
+.vw.un .vc-lead .vc-b svg{color:var(--mute)}
+.vc-lead .vc-b:disabled::before{opacity:.35}
+.vc--shoji>.vc-mid{display:grid;gap:5px;flex:none}
+.vc--shoji>.vc-mid .vc-t{font-size:14px;letter-spacing:0}
+.vc--shoji>.vc-g{gap:0}
+.vc--shoji>.vc-g>*+*{margin-left:-1px}
+.vc--shoji .vc-k:hover{z-index:1}
+.vc--shoji .vc-k>.vc-n{right:3px;top:3px}
+.vc--shoji>.vc-ctl{align-self:center;margin:0}
+.vc--shoji>.vc-ctl .vc-b{width:32px;height:28px;border:1px solid var(--k-bd)}
+.vc--shoji>.vc-ctl>*+*{margin-left:-1px}
+.vc--shoji>.vc-ctl .vc-b:hover{background:var(--k-hover);z-index:1}
+
+/* Perch, for Linux: one tall header with no line under it and plates in a faint wash. Close is
+   the one solid plate, and the carmine line sits under the page or the title you are on. */
+.vc--perch{height:48px;padding:0 8px;gap:8px;border-bottom:0;background:var(--panel)}
+.vc--perch .vc-seal{width:24px;height:24px;font-size:13px}
+.vc--perch>.vc-seal{margin:0 4px}
+.vc--perch .vc-brand{padding-right:10px}
+.vc--perch .vc-t{font-size:13px}
+.vc--perch>.vc-mid{position:relative;display:grid;justify-items:center;align-content:center;align-self:stretch;gap:4px;flex:none;padding:0 12px}
+.vc--perch>.vc-mid::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--carmine-fill)}
+.vc--perch .vc-views{align-self:stretch;border:0}
+.vc--perch .vc-view{align-self:stretch;height:auto;padding:0 13px;border:0;background:none}
+.vc--perch .vc-view:hover{background:var(--k-hover)}
+.vc--perch .vc-view[aria-selected=true]{font-weight:600}
+.vc--perch .vc-find{height:32px;border-color:transparent}
+.vc--perch .vc-step,.vc--perch .vc-mi{background:none}
+.vc--perch .vc-ctl{align-self:center;margin:0;gap:4px}
+.vc--perch .vc-b{width:28px;height:28px;background:var(--k-bg)}
+.vc--perch .vc-b:hover,.vc--perch .vc-b.is-hover{background:var(--k-hover)}
+.vc--perch .vc-b:active,.vc--perch .vc-b.is-press{background:var(--k-press)}
+.vc--perch .vc-b[data-act=close]{background:var(--ink);color:var(--bg)}
+.vc--perch .vc-b[data-act=close]:hover,.vc--perch .vc-b[data-act=close].is-hover,.vc--perch .vc-b[data-act=close].is-press{background:var(--carmine-fill);color:var(--on-carmine)}
+.vw.un .vc--perch .vc-b[data-act=close]{background:var(--k-bg);color:var(--mute)}
+
+/* Selvedge, ours: the window is the logo. A dark spine with the carmine bar on its edge runs
+   down the left with the name, the pages and the work under way; a small carmine square marks
+   the top right. The spine is a second .vc before the bar: <div class="vc vc--spine">. */
+.vw:has(>.vc--spine){display:grid;grid-template:36px minmax(0,1fr) auto/46px minmax(0,1fr)}
+.vw>.vc--spine{grid-row:1/4}
+.vc--spine{position:relative;flex-direction:column;align-items:stretch;gap:0;width:46px;height:auto;padding:0 0 6px;border:0;background:var(--brand-ink);color:var(--brand-paper)}
+.vc--spine::before{content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:4px;background:var(--carmine-fill);z-index:1}
+.vc--spine .vc-seal{width:46px;height:46px;padding-left:3px;background:none;color:var(--brand-paper);font-size:20px}
+.vc--spine .vc-seal::after{content:none}
+.vc--spine .vc-brand{flex-direction:column;height:62px;gap:0}
+.vc--spine .vc-brand .vc-t{display:none}
+.vc--spine .vc-brand .vc-cv{margin:-6px 0 0 3px}
+.vc--spine .vc-k,.vc--spine .vc-view,.vc--spine .vc-brand{width:46px;border:0}
+.vc--spine .vc-k,.vc--spine .vc-view{height:var(--k-h);padding:0 0 0 3px}
+.vc--spine .vc-brand{padding:0}
+/* a name that is too long for the spine wraps out of sight as a whole, never cut */
+.vc-nm{display:flex;flex-flow:column wrap;flex:0 1 auto;align-content:flex-start;min-height:0;width:100%;overflow:hidden}
+.vc-nm::before{content:"";width:100%;height:6px}
+.vc-nm>span{display:flex;align-items:center;width:100%;padding:0 0 14px 3px;writing-mode:vertical-rl;font:400 11px/1 var(--font-display);letter-spacing:.26em;text-transform:uppercase;white-space:nowrap}
+.vc--spine .vc-views{flex-direction:column;border:0;border-top:1px solid #24252c}
+.vc--spine .vc-view+.vc-view{border:0}
+.vc--spine .vc-view>span{display:none}
+.vc--spine .vc-view[aria-selected=true]::after{left:auto;right:0;top:0;bottom:0;width:2px;height:auto}
+.vc--spine .vc-loom{flex-direction:column;gap:7px;padding:8px 0 8px 3px;font-size:9px}
+.vc--spine .vc-loom>i{--z:6px;gap:2px}
+.vc--spine .vc-loom b{background:#33343d}
+.vc--spine .vc-loom b::before{background:var(--carmine-300)}
+.vc--spine .vc-k>.vc-n{right:7px;top:6px}
+.vc--spine .vc-mw>.mnu{left:calc(100% + 4px);top:4px}
+[data-theme=dark] .vc--spine{background:#0b0c10}
+.vw.un .vc--spine{background:#1b1c21;color:#8b8a86}
+.vw.un .vc--spine::before{background:#4a4b54}
+.vw.un .vc--spine .vc-seal{background:none;color:#8b8a86}
+.vc--selvedge{height:36px;padding:0;gap:0;background:var(--panel)}
+.vc--selvedge>.vc-s{display:flex;align-items:baseline;gap:9px;padding:0 14px;font:500 12px/16px var(--font-mono);color:var(--k-hi)}
+.vc--selvedge>.vc-s small{font:500 9.5px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.vc--selvedge .vc-g{gap:0}
+.vc--selvedge .vc-g,.vc--selvedge .vc-mw,.vc--selvedge .vc-path,.vc--selvedge .vc-menu,.vc--selvedge .vc-k,.vc--selvedge .vc-tk,.vc--selvedge .vc-step,.vc--selvedge .vc-mi{align-self:stretch}
+.vc--selvedge .vc-path{padding:0 8px}
+.vc--selvedge .vc-id{margin-right:8px}
+.vc--selvedge .vc-find{margin:0 10px}
+.vc--selvedge .vc-ctl{margin:0}
+.vc--selvedge .vc-b{width:40px}
+.vc--selvedge .vc-b[data-act=close]::after{content:"";position:absolute;right:0;top:0;width:6px;height:6px;background:var(--carmine-fill)}
+.vc--selvedge .vc-b[data-act=close]:hover::after{background:var(--on-carmine)}
+.vw.un .vc--selvedge .vc-b[data-act=close]::after{background:var(--line-strong)}
+.vw.is-min:has(>.vc--spine){grid-template-rows:36px}
+.vw.is-min>.vc--spine{height:36px;padding:0}
+.vw.is-min>.vc--spine>:not(.vc-seal,.vc-mw:first-child,.vc-brand),.vw.is-min>.vc--spine .vc-cv{display:none}
+.vw.is-min>.vc--spine .vc-seal,.vw.is-min>.vc--spine .vc-brand{height:36px}
+
+/* Studio and Tool: their own type for the parts */
+.vc--studio{gap:10px}
+.vc--studio .vc-ctl .vc-mw,.vc--studio .vc-ctl .vc-b{height:28px}
+.vc--studio .vc-tab{padding:0 14px;border:0!important;letter-spacing:.1em;text-transform:uppercase;color:var(--k-mute)}
+.vc--studio .vc-tab:hover,.vc--studio .vc-tab[aria-selected=true]{background:none;color:var(--k-hi)}
+.vc--studio .vc-tab[aria-selected=true]::after{left:14px;right:14px}
+.vc--studio .vc-tab kbd{font:500 9px var(--font-mono);color:#5b5a57}
+.vc--studio .vc-n,.vc--studio .vc-acct>i,.vc--spine .vc-acct>i{color:var(--brand-ink)}
+.vc--studio .vc-k>.vc-n,.vc--spine .vc-k>.vc-n{color:var(--on-carmine)}
+.vc--tool{gap:5px}
+.vc--tool .vc-brand{gap:6px;padding:0 5px 0 2px}
+.vc--tool .vc-seal{width:14px;height:14px;font-size:8px}
+.vc--tool .vc-find{min-width:100px;height:20px}
+.vc--tool .vc-find .kbd{height:14px;min-width:14px}
+.vc--tool .vc-k>.vc-n{right:-3px;top:-1px;min-width:10px;height:10px;font-size:8px}
+.vc--tool .vc-acct>i{width:14px;height:14px;font-size:7px}
+
+/* the window isn't in use */
+.vw.un .vc-find{color:var(--k-mute)}
+.vw.un .vc-tab[aria-selected=true]::after,.vw.un .vc-view[aria-selected=true]::after,.vw.un .vc--perch>.vc-mid::after{background:var(--k-line)}
+
+/* a bar without a More key (.vc-more) on a narrow screen: keep what fits */
 @media (max-width:640px){
-  .vc-menu,.vc-find .kbd{display:none}
-  .vc-find{flex:0 0 26px;width:26px;padding:0;justify-content:center;margin:0 4px}
-  .vc-find input,.vc-find>span{display:none}
-  :where(.vc:not(.vc--studio,.vc--term,.vc--web)) .vc-tab{padding:0 10px}
+  .vc:not(:has(.vc-more)) .vc-menu,.vc:not(:has(.vc-more)) .vc-find .kbd{display:none}
+  .vc:not(:has(.vc-more)) .vc-find{flex:0 0 26px;min-width:0;width:26px;padding:0;justify-content:center;margin:0 4px}
+  .vc:not(:has(.vc-more)) .vc-find input,.vc:not(:has(.vc-more)) .vc-find>span{display:none}
 }
 
-/* ---------- showcase only (components/WindowChrome/preview.html) ---------- */
+/* ---------- showcase only (the previews of WindowChrome and ChromeParts) ---------- */
 .vc-b.is-focus{outline:2px solid var(--focus,var(--carmine));outline-offset:-3px}
 .wc-themes{display:grid;gap:24px;align-self:stretch;width:100%}
 .wc-th{background:var(--bg);color:var(--ink);padding:16px 20px 28px;border:1px solid var(--line-strong)}
@@ -4387,7 +4525,33 @@ button.vc-find{text-align:left;cursor:default}
 .wc-p{margin:0;padding:14px 16px;font-size:13px;line-height:1.5;color:var(--soft)}
 .wc-cap{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:0 0 8px;font-size:12px;line-height:1.4;color:var(--mute)}
 .wc-cap b{font:500 10px/1.4 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
-.wc-stack{display:grid;gap:20px}
+.wc-stack{display:grid;gap:20px;min-width:0}
+.wc-stack>div{min-width:0}
+.wc-pair{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.wc-pair--even{grid-template-columns:minmax(0,300px) minmax(0,300px)}
+.wc-pair .vb-grid,.wc-pair .vb-stats{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+.wc-w--l{max-width:1100px}.wc-w--m{max-width:680px}.wc-w--s{max-width:320px}
+.wc-part{border-top:1px solid var(--line);padding-top:14px}
+.wc-cells{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-start;padding:7px}
+.wc-cell{display:grid;gap:8px;justify-items:start;max-width:100%;min-width:0}
+.wc-cell small{font:400 11px/1.3 var(--font-mono);color:var(--mute)}
+.wc-cell>.vc{border:1px solid var(--line);width:auto;max-width:100%}
+.wc-cell>.vc:not(.vc--plate,.vc--spine){padding-inline:8px}
+.wc-cell>.vc--spine{border:0;width:46px}
+.wc-cell .vc-ctl{margin:0}
+.wc-cell>.vw{width:180px}
+.wc-blank{height:34px}
+.wc-states{display:grid;grid-template-columns:90px repeat(7,minmax(96px,1fr));border:1px solid var(--line-strong);min-width:800px}
+.wc-states>*{display:flex;align-items:center;min-height:60px;padding:0 10px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.wc-states>:nth-child(8n+1){border-left:0}
+.wc-states>:nth-child(-n+8){border-top:0;min-height:32px;background:var(--well);font:500 10px var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.wc-states .lbl{font:500 12px var(--font-body);color:var(--ink)}
+.wc-states .vw{width:auto;border:0!important;box-shadow:none}
+.wc-states .vw::before{display:none}
+.wc-states .vc{border-bottom:0}
+.wc-states .vc-ctl{margin:0}
+.vb-two{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.vb-two>.vb-kv{border:1px solid var(--line);margin:0}
 .wc-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 24px;align-items:start}
 .wc-anat{display:grid;grid-template-columns:340px minmax(0,1fr);min-height:230px;flex:1}
 .wc-menu-room{border-right:1px solid var(--line);background:var(--well)}
@@ -4407,7 +4571,7 @@ button.vc-find{text-align:left;cursor:default}
 .wc-host{position:relative;height:320px;padding-top:22px}
 .wc-host-l{position:absolute;left:0;top:0;font:500 10px/1.4 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .wc-host>.vw{height:100%}
-@media (max-width:1100px){.wc-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1100px){.wc-pair{grid-template-columns:minmax(0,1fr)}.wc-pair>.un{max-width:340px}.wc-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){
   .wc-tiles{grid-template-columns:minmax(0,1fr)}
   .wc-anat{grid-template-columns:minmax(0,1fr)}
@@ -4417,8 +4581,6 @@ button.vc-find{text-align:left;cursor:default}
   .wc-th{padding:12px 12px 20px}
   .wc-w2{left:24px;top:262px}
   .wc-desk{height:420px}
-  .wc-th .vc .vc-s,.wc-th .vc:not(.vc--gnome) .vc-k,.wc-th .vc-sep,.wc-th .vw .vc-b[data-act=pin],.wc-th .vw .vc-b[data-act=full]{display:none}
-  .wc-th .vc:not(.vc--mac,.vc--gnome,.vc--studio,.vc--tool) .vc-b{width:34px}
 }
 
 /* ===== 80-app.css ===== */

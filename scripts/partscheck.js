@@ -304,4 +304,29 @@ window.partsCheck = {};
     vsLock.set(el, false); is('open it does', [takes(), el.classList.contains('is-locked')], [true, false]);
     secret.focus(); vsLock.set(el, true); is('locked again the focus is gone', document.activeElement === secret, false);
   };
+
+  parts.ChromeParts = async (page, is) => {
+    const bar = page.querySelector('.vc'), more = bar.querySelector('.vc-more'), $ = (s) => bar.querySelector(s), heard = [], wait = () => new Promise((r) => setTimeout(r, 60)), frame = document.createElement('div');
+    frame.className = 'vw'; frame.setAttribute('data-vw-resize', ''); bar.before(frame); frame.append(bar);
+    frame.insertAdjacentHTML('beforeend', '<div class="vw-body"><div data-vw-side>Side</div></div>');
+    bar.querySelector('.vc-ctl').insertAdjacentHTML('beforebegin', '<button class="vc-k" type="button" aria-label="Side panel" data-vw-panel aria-pressed="true"></button><div class="vc-mw"><button class="vc-b" type="button" data-act="snap" aria-label="Snap layouts" aria-haspopup="menu" aria-expanded="false"></button><div class="mnu vc-snap at-end" role="menu"><div><button type="button" role="menuitem" aria-label="Left half" style="--x:0;--y:0;--w:.5;--h:1"></button><button type="button" role="menuitem" aria-label="Right half" style="--x:.5;--y:0;--w:.5;--h:1"></button></div></div></div>');
+    frame.addEventListener('vs:window', (e) => { heard.push([e.detail.action, e.detail.zone]); e.preventDefault(); });
+    const lock = $('.vc-tk'); lock.click(); is('the switch turns', lock.getAttribute('aria-pressed'), 'true'); lock.click();
+    const side = $('[data-vw-panel]'); side.click(); is('the side panel goes', [side.getAttribute('aria-pressed'), frame.classList.contains('no-side')], ['false', true]); side.click();
+    const snap = $('[data-act=snap]'), at = () => document.activeElement.getAttribute('aria-label');
+    snap.focus(); key(snap, 'ArrowDown'); is('a menu opens from the keyboard', [snap.getAttribute('aria-expanded'), at()], ['true', 'Left half']);
+    key(document.activeElement, 'ArrowDown'); is('the arrows move in it', at(), 'Right half');
+    key(document.activeElement, 'Escape'); is('Escape closes it', [snap.getAttribute('aria-expanded'), at()], ['false', 'Snap layouts']);
+    snap.click(); document.activeElement.blur(); bar.querySelectorAll('.vc-snap button')[1].click();
+    is('a place is sent', [heard.pop(), snap.getAttribute('aria-expanded')], [['snap', { x: 0.5, y: 0, w: 0.5, h: 1 }], 'false']);
+    if (!bar.clientWidth) return;
+    const seen = (s) => [...bar.querySelectorAll(s)].some((el) => el.offsetWidth > 0), fits = () => bar.scrollWidth <= bar.clientWidth + 1;
+    frame.style.width = '1200px'; await wait(); is('with room all parts show', [seen('.vc-loom'), seen('.vc-path'), seen('.vc-more')], [true, true, false]);
+    for (const width of [700, 480, 340, 260]) { frame.style.width = width + 'px'; await wait(); is('it fits in ' + width, [fits(), seen('[data-act=close]')], [true, true]); }
+    is('the rest is under More', seen('.vc-more'), true);
+    more.firstElementChild.click(); const lines = [...more.querySelectorAll('.mi')], line = lines.find((l) => l.textContent === 'Read-only');
+    is('each once', lines.length, new Set(lines.map((l) => l.textContent)).size); line.click();
+    is('a line does what the key does', [lock.getAttribute('aria-pressed'), more.firstElementChild.getAttribute('aria-expanded')], ['true', 'false']);
+    frame.style.width = '1200px'; await wait(); is('and back with more room', [seen('.vc-path'), seen('.vc-more')], [true, false]);
+  };
 })(window.partsCheck);

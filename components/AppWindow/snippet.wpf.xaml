@@ -1,12 +1,12 @@
 <vs:Layer xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Wpf">
-  <Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1">
+  <Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.CarmineFill}" BorderThickness="1">
     <Grid TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
       <Grid.RowDefinitions>
         <RowDefinition Height="Auto"/>
         <RowDefinition Height="*"/>
         <RowDefinition Height="Auto"/>
       </Grid.RowDefinitions>
-      <Border Background="{DynamicResource Vs.Brush.Alt}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1" Padding="12,0,0,0" Height="36" Grid.Row="0">
+      <Border Background="{DynamicResource Vs.Brush.Alt}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1" Height="36" Grid.Row="0">
         <Grid TextElement.FontSize="12" TextElement.FontWeight="Medium">
           <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto"/>
@@ -15,39 +15,45 @@
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="Auto"/>
           </Grid.ColumnDefinitions>
-          <vs:Layer Width="20" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="0" Margin="0,0,12,0">
-            <Border Background="{DynamicResource Vs.Brush.Ink}">
-              <TextBlock Text="仮" FontFamily="{DynamicResource Vs.Font.Kanji}" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource Vs.Brush.Bg}" TextWrapping="Wrap" VerticalAlignment="Center" TextAlignment="Center" HorizontalAlignment="Center"/>
+          <vs:Layer Width="36" Height="35" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="0">
+            <Border Background="{DynamicResource Vs.Brush.BrandInk}">
+              <TextBlock Text="仮" FontFamily="{DynamicResource Vs.Font.Kanji}" FontSize="17" FontWeight="Bold" Foreground="{DynamicResource Vs.Brush.BrandPaper}" TextWrapping="Wrap" VerticalAlignment="Center" TextAlignment="Center" HorizontalAlignment="Center"/>
             </Border>
-            <Border Background="{DynamicResource Vs.Brush.Carmine}" Width="3" Height="3" vs:Layer.Right="2" vs:Layer.Top="2"/>
+            <Border Background="{DynamicResource Vs.Brush.CarmineFill}" Width="3" vs:Layer.Left="0" vs:Layer.Top="0" vs:Layer.Bottom="0"/>
+            <Border Background="{DynamicResource Vs.Brush.CarmineFill}" Width="4" Height="4" vs:Layer.Right="4" vs:Layer.Top="4"/>
           </vs:Layer>
-          <TextBlock Text="Title" FontFamily="{DynamicResource Vs.Font.Heading}" FontWeight="SemiBold" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="1" Margin="0,0,12,0"/>
-          <Border HorizontalAlignment="Left" ClipToBounds="True" VerticalAlignment="Center" Grid.Column="2">
+          <Border Padding="12,0" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="1">
+            <TextBlock Text="Title" FontFamily="{DynamicResource Vs.Font.Heading}" FontWeight="SemiBold"/>
+          </Border>
+          <Border Padding="0,0,12,0" HorizontalAlignment="Left" ClipToBounds="True" VerticalAlignment="Center" Grid.Column="2">
             <TextBlock Text="Subtitle" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" FontWeight="Normal" Foreground="{DynamicResource Vs.Brush.Mute}"/>
           </Border>
-          <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Grid.Column="4">
-            <Button Style="{StaticResource Vs.vc-b}" AutomationProperties.Name="Minimise" VerticalAlignment="Stretch">
-              <Viewbox Width="12" Height="12">
-                <Canvas Width="12" Height="12">
-                  <Path Data="F1 M2,6.5 L10,6.5" Stroke="{DynamicResource Vs.Brush.Soft}" StrokeThickness="1" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
-                </Canvas>
-              </Viewbox>
-            </Button>
-            <Button Style="{StaticResource Vs.vc-b}" AutomationProperties.Name="Maximise" VerticalAlignment="Stretch">
-              <Viewbox Width="12" Height="12">
-                <Canvas Width="12" Height="12">
-                  <Path Data="F1 M2.5,2.5 L9.5,2.5 L9.5,9.5 L2.5,9.5 Z" Stroke="{DynamicResource Vs.Brush.Soft}" StrokeThickness="1" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
-                </Canvas>
-              </Viewbox>
-            </Button>
-            <Button Style="{StaticResource Vs.vc-b-vc-ctl}" AutomationProperties.Name="Close" VerticalAlignment="Stretch">
-              <Viewbox Width="12" Height="12">
-                <Canvas Width="12" Height="12">
-                  <Path Data="F1 M2.5,2.5 L9.5,9.5 M9.5,2.5 L2.5,9.5" Stroke="{DynamicResource Vs.Brush.Soft}" StrokeThickness="1" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
-                </Canvas>
-              </Viewbox>
-            </Button>
-          </StackPanel>
+          <Border MinWidth="8" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="3"/>
+          <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="1,0,0,0" VerticalAlignment="Center" Grid.Column="4">
+            <StackPanel Orientation="Horizontal">
+              <Button Style="{StaticResource Vs.vc-b}" AutomationProperties.Name="Minimise" VerticalAlignment="Stretch">
+                <Viewbox Width="12" Height="12">
+                  <Canvas Width="12" Height="12">
+                    <Path Data="F1 M2,6.5 L10,6.5" Stroke="{DynamicResource Vs.Brush.Soft}" StrokeThickness="1" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+                  </Canvas>
+                </Viewbox>
+              </Button>
+              <Button Style="{StaticResource Vs.vc-b}" AutomationProperties.Name="Maximise" VerticalAlignment="Stretch">
+                <Viewbox Width="12" Height="12">
+                  <Canvas Width="12" Height="12">
+                    <Path Data="F1 M2.5,2.5 L9.5,2.5 L9.5,9.5 L2.5,9.5 Z" Stroke="{DynamicResource Vs.Brush.Soft}" StrokeThickness="1" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+                  </Canvas>
+                </Viewbox>
+              </Button>
+              <Button Style="{StaticResource Vs.vc-b-vc-ctl}" AutomationProperties.Name="Close" VerticalAlignment="Stretch">
+                <Viewbox Width="12" Height="12">
+                  <Canvas Width="12" Height="12">
+                    <Path Data="F1 M2.5,2.5 L9.5,9.5 M9.5,2.5 L2.5,9.5" Stroke="{DynamicResource Vs.Brush.Soft}" StrokeThickness="1" StrokeStartLineCap="Square" StrokeEndLineCap="Square" StrokeLineJoin="Miter" StrokeMiterLimit="4"/>
+                  </Canvas>
+                </Viewbox>
+              </Button>
+            </StackPanel>
+          </Border>
         </Grid>
       </Border>
       <Grid Grid.Row="1">
@@ -79,5 +85,5 @@
       </Border>
     </Grid>
   </Border>
-  <Border Background="{DynamicResource Vs.Brush.CarmineFill}" Height="2" vs:Layer.Left="0" vs:Layer.Right="0" vs:Layer.Top="0"/>
+  <Border Background="{DynamicResource Vs.Brush.CarmineFill}" vs:Layer.Left="0" vs:Layer.Right="0" vs:Layer.Top="0"/>
 </vs:Layer>
