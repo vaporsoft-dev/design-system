@@ -19,9 +19,6 @@ public partial class AppWindow
     }
 
     /// <inheritdoc/>
-    protected override Type StyleKeyOverride => typeof(AppWindow);
-
-    /// <inheritdoc/>
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);

@@ -272,9 +272,6 @@ public partial class DetailList
 public partial class Sidebar
 {
     /// <inheritdoc/>
-    protected override Type StyleKeyOverride => typeof(Sidebar);
-
-    /// <inheritdoc/>
     protected override bool NeedsContainerOverride(object? item, int index, out object? recycleKey) => NeedsContainer<SidebarItem>(item, out recycleKey);
 
     /// <inheritdoc/>
@@ -306,9 +303,6 @@ public partial class SidebarItem : IGrouped
 
 public partial class Segments
 {
-    /// <inheritdoc/>
-    protected override Type StyleKeyOverride => typeof(Segments);
-
     /// <inheritdoc/>
     protected override bool NeedsContainerOverride(object? item, int index, out object? recycleKey) => NeedsContainer<Segment>(item, out recycleKey);
 

@@ -449,3 +449,45 @@ export const ENUMS = {
   'None,Ascending,Descending': ['SortOrder', 'How a column is sorted.', ['Not.', 'From low to high.', 'From high to low.']],
   'Windows,Mac,Linux': ['Platform', 'An operating system.', ['Windows.', 'macOS.', 'Linux.']],
 };
+
+// Avalonia's own controls that the theme styles. Only what is special here is
+// listed: everything else works as Avalonia documents it.
+//   classes  name: what it does, set as Classes="primary small"
+export const PLATFORM_CONTROLS = {
+  Button: {
+    summary: 'A button. Its text is shown in capitals.', use: 'For an action. One primary button per view.', not: 'For going to a page; use Sidebar. For one choice out of a few; use Segments.',
+    classes: { primary: 'The one main action of the view.', ghost: 'No frame, for small actions in rows and bars.', outline: 'A second brand action beside a primary one.', ink: 'The main action on a photo or a carmine ground.', danger: 'Cannot be undone.', 'danger-quiet': 'A quieter button for the same.', small: '28 high.', large: '40 high.' },
+    props: { 'vs:Icon.Lead': 'The name of an icon before the text. With only an icon the button is square; give it a ToolTip.Tip, which is also its accessible name.' },
+    example: '<Button Classes="primary" vs:Icon.Lead="save" Content="Save" Command="{Binding Save}"/>',
+  },
+  DropDownButton: { summary: 'A button that opens a menu.', use: 'For three or more actions that belong together.', not: 'For choosing a value; use ComboBox.', classes: 'Button', example: '<DropDownButton Content="Export"><DropDownButton.Flyout><MenuFlyout><MenuItem Header="PNG" Icon="image"/></MenuFlyout></DropDownButton.Flyout></DropDownButton>' },
+  ToggleButton: { summary: 'A button that stays down.', use: 'In toolbars, for a mode such as bold.', not: 'For a setting; use ToggleSwitch.', classes: 'Button', example: '<ToggleButton vs:Icon.Lead="pushpin" ToolTip.Tip="Keep on top" IsChecked="{Binding Pinned}"/>' },
+  ToggleSwitch: { summary: 'On or off, at once.', use: 'For a setting that works without saving, in a SettingsRow.', not: 'In a form with a save button; use CheckBox.', example: '<ToggleSwitch IsChecked="{Binding AutoStart}"/>' },
+  CheckBox: { summary: 'One thing that is on, off or mixed.', use: 'In forms, and for several choices out of a list.', not: 'For a setting that works at once; use ToggleSwitch.', example: '<CheckBox Content="Remember me" IsChecked="{Binding Remember}"/>' },
+  RadioButton: { summary: 'One choice out of a few, each on a line.', use: 'When every choice needs a sentence.', not: 'For short names; use Segments. For more than about seven; use ComboBox.', example: '<RadioButton GroupName="plan" Content="Every day"/>' },
+  TextBox: {
+    summary: 'A field for text. With AcceptsReturn="True" it is a text area.', use: 'For names, paths, numbers and search.', not: 'For a value out of a list; use ComboBox.',
+    props: { PlaceholderText: 'What to type, shown while the field is empty.', 'vs:Icon.Lead': 'The name of an icon in the field, such as search.', PasswordChar: 'Hides the text, such as •.' },
+    example: '<TextBox vs:Icon.Lead="search" PlaceholderText="Search processes" Text="{Binding Query}"/>',
+  },
+  ComboBox: { summary: 'One choice out of a list that opens.', use: 'For more than five choices, or long names.', not: 'For two to five short names; use Segments.', example: '<ComboBox ItemsSource="{Binding Intervals}" SelectedItem="{Binding Interval}"/>' },
+  Slider: { summary: 'A value in a range.', use: 'When the feel matters more than the number.', not: 'For an exact number; use NumericUpDown.', example: '<Slider Minimum="0" Maximum="100" Value="{Binding Volume}"/>' },
+  NumericUpDown: { summary: 'A number with up and down keys.', use: 'For an exact number.', not: 'For text; use TextBox.', example: '<NumericUpDown Value="{Binding Seconds}" Minimum="1" Maximum="60"/>' },
+  TabControl: { summary: 'Two to six views of the same thing.', use: 'Inside a page.', not: 'For the pages of an app; use Sidebar.', example: '<TabControl><TabItem Header="Overview"/><TabItem Header="Files"/></TabControl>' },
+  ListBox: { summary: 'A list of simple rows with a selection.', use: 'For one text per row.', not: 'For values to compare; use Table.', example: '<ListBox ItemsSource="{Binding Names}" SelectedItem="{Binding Name}"/>' },
+  Expander: { summary: 'A box that opens.', use: 'For something few people need.', not: 'In settings; use SettingsRow.Details.', example: '<Expander Header="Advanced"><TextBlock Classes="body" Text="More"/></Expander>' },
+  ProgressBar: { summary: 'Work that ends.', use: 'While something loads or runs. Without a measure set IsIndeterminate.', not: 'For how full something is; use Meter.', example: '<ProgressBar Value="{Binding Percent}"/>' },
+  Menu: { summary: 'The menus of a window.', use: 'In AppWindow.Menu.', not: 'For the actions of one thing; use ContextMenu.', example: '<Menu><MenuItem Header="_File"><MenuItem Header="_Open" Icon="folder-open" InputGesture="Ctrl+O"/><Separator/><MenuItem Header="_Quit"/></MenuItem></Menu>' },
+  ContextMenu: { summary: 'The actions of a thing, by right click.', use: 'On rows and tiles. The same actions must be elsewhere too.', not: 'As the only way to an action.', example: '<Border.ContextMenu><ContextMenu><MenuItem Header="Copy" Icon="copy"/><MenuItem Header="Delete" Icon="trash" Classes="danger"/></ContextMenu></Border.ContextMenu>' },
+  MenuItem: { summary: 'One line of a menu.', use: 'In Menu, ContextMenu and MenuFlyout.', not: 'On its own.', classes: { danger: 'Cannot be undone.' }, props: { Icon: 'The name of an icon.', InputGesture: 'The shortcut, such as Ctrl+S.', ToggleType: 'CheckBox or Radio, for a line with a mark.' }, example: '<MenuItem Header="Copy" Icon="copy" InputGesture="Ctrl+C"/>' },
+  ToolTip: { summary: 'A short name or hint on hover and focus.', use: 'ToolTip.Tip on every button with only an icon.', not: 'For anything people must read.', example: '<Button vs:Icon.Lead="refresh" ToolTip.Tip="Refresh"/>' },
+  TextBlock: {
+    summary: 'Text. A class sets its style, a second one its colour.', use: 'For all text. Never set a font, a size or a colour by hand.', not: 'For a page title; use AppPage.',
+    classes: {
+      h1: 'Large title, on a start page.', h2: 'Title.', h3: 'Small title, above a group.', lead: 'An opening sentence.', body: 'Running text.', small: 'Small running text.', row: 'The main text of a row, 13 px.', note: 'Help under it, 12 px.', key: 'The name of a value, 10 px mono. Use vs:Capitals.Text to show it in capitals.', value: 'A value, 12 px mono.', mono: 'Code and paths.',
+      strong: 'Heavier.', ink: 'The main text colour.', soft: 'A softer one.', mute: 'The quietest.', carmine: 'The brand colour.', ok: 'Good.', warn: 'Needs attention.', danger: 'Wrong.', info: 'Worth knowing.', invert: 'On an ink ground.',
+    },
+    props: { 'vs:Capitals.Text': 'The text, shown in the capitals of the language.', 'vs:Trim.Tip': 'With TextTrimming: shows cut text in full in a tooltip.' },
+    example: '<TextBlock Classes="value ok" Text="Running"/>',
+  },
+};
