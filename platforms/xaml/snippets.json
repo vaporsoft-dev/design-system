@@ -439,6 +439,11 @@
   "wpf": "components/Panel/snippet.wpf.xaml",
   "avalonia": "components/Panel/snippet.avalonia.axaml"
  },
+ "PixelCanvas": {
+  "status": "converted",
+  "wpf": "components/PixelCanvas/snippet.wpf.xaml",
+  "avalonia": "components/PixelCanvas/snippet.avalonia.axaml"
+ },
  "PlaceIcons": {
   "status": "converted",
   "wpf": "components/PlaceIcons/snippet.wpf.xaml",

@@ -1,0 +1,25 @@
+<!-- A small picture to draw on, with its tools above it. Fill gives the canvas the height that is left. -->
+<vs:AppPage xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:vs="urn:vaporsoft" xmlns:app="using:Sample" x:Class="Sample.EditorPage" x:DataType="app:EditorPage"
+            Kanji="画" Number="03" Path="Sample / Editor" Title="Editor" Fill="True">
+  <DockPanel>
+    <vs:Toolbar DockPanel.Dock="Top" AutomationProperties.Name="Drawing" Margin="0,0,0,-1">
+      <vs:ToolGroup>
+        <RadioButton Theme="{StaticResource {x:Type ToggleButton}}" GroupName="tool" vs:Icon.Lead="brush" ToolTip.Tip="Brush" IsChecked="True"/>
+        <RadioButton Name="Eraser" Theme="{StaticResource {x:Type ToggleButton}}" GroupName="tool" vs:Icon.Lead="eraser" ToolTip.Tip="Eraser"/>
+      </vs:ToolGroup>
+      <vs:ToolGroup>
+        <Button Classes="ghost" vs:Icon.Lead="zoom-out" ToolTip.Tip="Zoom out" Click="ZoomOut"/>
+        <TextBlock Classes="note" Text="{Binding #Canvas.Zoom, StringFormat={}{0:P0}}" MinWidth="48" TextAlignment="Center"/>
+        <Button Classes="ghost" vs:Icon.Lead="zoom-in" ToolTip.Tip="Zoom in" Click="ZoomIn"/>
+        <ToggleButton vs:Icon.Lead="grid" ToolTip.Tip="Grid" IsChecked="{Binding #Canvas.ShowGrid}"/>
+      </vs:ToolGroup>
+      <vs:ToolGroup AtEnd="True">
+        <TextBlock Classes="note" Text="{Binding #Canvas.Hovered, TargetNullValue='', FallbackValue=''}" Margin="0,0,8,0"/>
+        <Button vs:Icon.Lead="trash" Content="Clear" Click="Clear"/>
+      </vs:ToolGroup>
+    </vs:Toolbar>
+    <vs:PixelCanvas Name="Canvas" Source="{Binding Picture}" ShowGrid="True" AutomationProperties.Name="Drawing"
+                    StrokeStarted="Start" StrokeMoved="Draw" StrokeCancelled="TakeBack"/>
+  </DockPanel>
+</vs:AppPage>

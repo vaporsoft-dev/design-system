@@ -431,6 +431,10 @@
     "CodeWindow"
    ]
   },
+  "PixelCanvas": {
+   "file": "pixel-canvas.min.css",
+   "needs": []
+  },
   "Badge": {
    "file": "badge.min.css",
    "needs": []

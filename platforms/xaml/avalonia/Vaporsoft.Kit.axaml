@@ -720,6 +720,30 @@
       <Style Selector="^:next /template/ Border#Hair"><Setter Property="IsVisible" Value="True"/></Style>
     </ControlTheme>
 
+    <!-- ===================== pictures ===================== -->
+    <ControlTheme x:Key="{x:Type vs:PixelCanvas}" TargetType="vs:PixelCanvas">
+      <Setter Property="Background" Value="{DynamicResource Vs.Brush.Well}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="MinHeight" Value="120"/>
+      <Setter Property="FocusAdorner" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel>
+            <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+              <Panel ClipToBounds="True">
+                <vs:PixelSurface Name="PART_Surface" Light="{DynamicResource Vs.Brush.Bg}" Dark="{DynamicResource Vs.Brush.Line}" Line="{DynamicResource Vs.Brush.LineStrong}"/>
+                <ContentPresenter Name="PART_Overlay" Content="{TemplateBinding Overlay}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+              </Panel>
+            </Border>
+            <Border Name="Ring" BorderBrush="{DynamicResource Vs.Brush.Focus}" BorderThickness="2" IsVisible="False" IsHitTestVisible="False"/>
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:focus-visible /template/ Border#Ring"><Setter Property="IsVisible" Value="True"/></Style>
+      <Style Selector="^:panning"><Setter Property="Cursor" Value="SizeAll"/></Style>
+    </ControlTheme>
+
     <!-- ===================== files ===================== -->
     <ControlTheme x:Key="Vs.FileDrop.Well" TargetType="Button">
       <Setter Property="Background" Value="{DynamicResource Vs.Brush.Well}"/>

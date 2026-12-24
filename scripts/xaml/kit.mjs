@@ -7,6 +7,8 @@
 //   use/not  when to pick the control, and what to pick instead
 //   props    name: [type, default, what it does]. "binding" is a path into an
 //            item of ItemsSource, "brush" a colour, an [array] the allowed values.
+//            After the text: "TwoWay" for a value the control changes, and the
+//            method in the .cs file that keeps a value within its limits.
 //   content  what goes between the tags
 //   events   name: what happened
 
@@ -493,6 +495,26 @@ export const CONTROLS = {
     },
     example: `<vs:ToolGroup><Button vs:Icon.Lead="undo" ToolTip.Tip="Undo"/><Button vs:Icon.Lead="redo" ToolTip.Tip="Redo"/></vs:ToolGroup>`,
   },
+  PixelCanvas: {
+    base: 'TemplatedControl', web: 'PixelCanvas',
+    summary: 'A picture pixel by pixel, to look at or to draw on: zoom, pan, a grid and a backdrop.',
+    use: 'In an editor and a viewer for small pictures. The wheel zooms at the pointer, + - and 0 zoom, the arrows and the middle button pan. For drawing handle StrokeStarted, StrokeMoved and StrokeEnded, change your bitmap and call Refresh().',
+    not: 'For a picture that only has to be seen; use Image.',
+    props: {
+      Source: ['bitmap', null, 'The picture. Its size in pixels is the size of the canvas.'],
+      Layers: ['list', null, 'More bitmaps over it, such as a selection. Each covers the whole picture.'],
+      Zoom: ['double', 1, 'How much larger than when it just fits.', 'TwoWay', 'KeepZoom'],
+      MaxZoom: ['double', 16, 'The most it zooms.'],
+      Pan: ['vector', null, 'How far the picture is moved from the middle.', 'TwoWay'],
+      PanWith: [['Middle', 'MiddleAndRight', 'Any'], 'MiddleAndRight', 'The mouse buttons that pan. The others draw.'],
+      ShowGrid: ['bool', false, 'Lines between the pixels, once they are large enough.'],
+      Backdrop: [['Checker', 'Light', 'Dark', 'None'], 'Checker', 'What shows through a transparent picture.'],
+      CheckerSize: ['int', 1, 'How many pixels of the picture a square of the checkerboard covers.'],
+      Overlay: ['object', null, 'A control over the picture for what the app draws itself. Bind to Frame, which says where the pixels are.'],
+    },
+    events: { StrokeStarted: 'A button was pressed on the picture. X and Y are the pixel.', StrokeMoved: 'The stroke came to another pixel.', StrokeEnded: 'The button was let go.', StrokeCancelled: 'Esc was pressed or the pointer was lost: take back what was drawn.' },
+    example: `<vs:PixelCanvas Source="{Binding Picture}" Zoom="{Binding Zoom}" ShowGrid="{Binding Grid}"/>`,
+  },
   FilePicker: {
     base: 'TemplatedControl', web: 'FilePicker',
     summary: 'The files of the computer: places, folders, search, sorting and types, to open, save or choose a folder.',
@@ -550,6 +572,8 @@ export const ENUMS = {
   'None,Ascending,Descending': ['SortOrder', 'How a column is sorted.', ['Not.', 'From low to high.', 'From high to low.']],
   'Open,Save,Folder': ['FilePickerMode', 'What a file picker is for.', null], // in shared/Files.cs
   'Small,Medium,Large,Wide': ['DialogSize', 'How wide a dialog gets.', ['420, for a question.', '520, for a few fields.', '640, for a form.', '800, for a form in two columns or a table.']],
+  'Middle,MiddleAndRight,Any': ['CanvasPan', 'The mouse buttons that move a picture.', ['The middle one.', 'The middle and the right one.', 'Every one, for a picture to look at.']],
+  'Checker,Light,Dark,None': ['CanvasBackdrop', 'What shows through a transparent picture.', ['A checkerboard.', 'White.', 'Near black.', 'The background of the canvas.']],
   'Key,Flat,Ink,Cap,Text': ['KeyLook', 'How the keys of a shortcut are drawn.', ['On a frame with a thicker lower edge.', 'With an even frame, for menus and tables.', 'On an ink plate, for a first start and an empty state.', 'As a large key with its name in the corner, for a list of shortcuts.', 'As text with a line below, for running text.']],
   'Windows,Mac,Linux': ['Platform', 'An operating system.', ['Windows.', 'macOS.', 'Linux.']],
 };

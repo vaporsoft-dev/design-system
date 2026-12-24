@@ -37,6 +37,7 @@ const AS_CONTROL = {
     <Button Classes="primary" Content="Save"/>
   </vs:ToolGroup>
 </vs:Toolbar>` },
+  PixelCanvas: { wpf: '<Image Source="{Binding Picture}" Height="240" Stretch="Uniform" RenderOptions.BitmapScalingMode="NearestNeighbor"/>', avalonia: '<vs:PixelCanvas Height="240" ShowGrid="True" Source="{Binding Picture}"/>' },
   FileDrop: '<vs:FileDrop Accept="Images: .png .svg; Archives: .zip" MaxSize="50" Hint="PNG, SVG or ZIP, up to 50 MB"/>',
   FilePicker: '<vs:FilePicker Accept="Images: .png .jpg; Documents: .pdf" Multiple="True" Height="480" BorderThickness="1"/>',
 };

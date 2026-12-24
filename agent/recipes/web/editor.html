@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Editor</title>
+  <!-- ../../../ is the folder of the package. -->
+  <link rel="stylesheet" href="../../../tokens/tokens.css">
+  <link rel="stylesheet" href="../../../css/parts/core.min.css">
+  <link rel="stylesheet" href="../../../css/parts/button.min.css">
+  <link rel="stylesheet" href="../../../css/parts/pixel-canvas.min.css">
+  <link rel="stylesheet" href="../../../css/parts/sidebar.min.css">
+  <link rel="stylesheet" href="../../../css/parts/toolbar.min.css">
+  <link rel="stylesheet" href="../../../css/parts/status-bar.min.css">
+  <link rel="stylesheet" href="../../../css/parts/dialog.min.css">
+  <link rel="stylesheet" href="../../../css/parts/notice.min.css">
+  <link rel="stylesheet" href="../../../css/parts/app-page.min.css">
+  <script src="../../../js/vaporsoft.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <nav class="sb" aria-label="Pages">
+      <a class="sb-i" href="dashboard.html"><svg class="i" aria-hidden="true"><use href="../../../icons/glyphs.svg#gauge-16"/></svg>Dashboard</a>
+      <a class="sb-i" href="list-details.html"><svg class="i" aria-hidden="true"><use href="../../../icons/glyphs.svg#server-16"/></svg>Devices</a>
+      <a class="sb-i on" href="editor.html" aria-current="page"><svg class="i" aria-hidden="true"><use href="../../../icons/glyphs.svg#brush-16"/></svg>Editor</a>
+      <a class="sb-i" href="states.html"><svg class="i" aria-hidden="true"><use href="../../../icons/glyphs.svg#layers-16"/></svg>States</a>
+      <a class="sb-i" href="settings.html"><svg class="i" aria-hidden="true"><use href="../../../icons/glyphs.svg#settings-16"/></svg>Settings</a>
+    </nav>
+    <main class="app-page">
+      <header class="app-head">
+        <p class="app-id"><b lang="ja" aria-hidden="true">画</b><i>03</i>Sample / Editor</p>
+        <h1>Editor</h1>
+      </header>
+      <div class="tbar" role="toolbar" aria-label="Drawing">
+        <div class="tg" role="group" aria-label="Tool">
+          <button class="ib2 on" type="button" aria-label="Brush" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="../../../icons/glyphs.svg#brush-16"/></svg></button>
+          <button class="ib2" id="eraser" type="button" aria-label="Eraser" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="../../../icons/glyphs.svg#eraser-16"/></svg></button>
+        </div>
+        <div class="tg" role="group" aria-label="View">
+          <button class="ib2" id="fit" type="button" aria-label="Show all of it"><svg class="i" aria-hidden="true"><use href="../../../icons/glyphs.svg#fullscreen-16"/></svg></button>
+        </div>
+        <div class="tg end"><button class="btn sm" id="clear" type="button"><svg class="i" aria-hidden="true"><use href="../../../icons/glyphs.svg#trash-16"/></svg>Clear</button></div>
+      </div>
+      <div class="pxc" style="height:56vh" tabindex="0" role="group" aria-label="Drawing" data-grid>
+        <div class="pxc-p"><canvas width="32" height="32"></canvas></div>
+      </div>
+    </main>
+    <footer class="sbar"><span><i class="dot ok"></i>Connected</span><span class="r">1.0.0</span></footer>
+  </div>
+  <dialog class="dlg" id="sure" aria-labelledby="sure-title">
+    <div class="dlg-h"><h3 id="sure-title">Clear the picture?</h3></div>
+    <div class="dlg-b">Everything you drew goes away. You can’t undo this.</div>
+    <div class="dlg-f">
+      <button class="btn sm" type="button" data-close>Cancel</button>
+      <button class="btn sm d" type="button" value="clear">Clear it</button>
+    </div>
+  </dialog>
+  <script>
+    const el = document.querySelector('.pxc'), draw = el.querySelector('canvas').getContext('2d');
+    let last, before;
+    el.addEventListener('vs:stroke', ({ detail: { phase, x, y } }) => {
+      if (phase === 'cancel') return draw.putImageData(before, 0, 0);
+      if (phase === 'start') { before = draw.getImageData(0, 0, 32, 32); last = { x, y }; }
+      // From the last pixel to this one, since a fast stroke skips some.
+      const steps = Math.max(1, Math.abs(x - last.x), Math.abs(y - last.y));
+      draw.fillStyle = '#a11f31';
+      for (let i = 0; i <= steps; i++) {
+        const at = [Math.round(last.x + (x - last.x) * i / steps), Math.round(last.y + (y - last.y) * i / steps), 1, 1];
+        if (document.getElementById('eraser').getAttribute('aria-pressed') === 'true') draw.clearRect(...at); else draw.fillRect(...at);
+      }
+      last = { x, y };
+    });
+    document.getElementById('fit').addEventListener('click', () => vsPixels.fit(el));
+    document.getElementById('clear').addEventListener('click', async () => {
+      if (await vsDialog.open(document.getElementById('sure')) === 'clear') draw.clearRect(0, 0, 32, 32);
+    });
+  </script>
+</body>
+</html>

@@ -10,6 +10,7 @@ The parts an app had to draw itself, for the web and Avalonia:
 - **SearchField** works: its hint gives its place to a clear button, Esc clears, and its shortcut goes to the field from anywhere. On the web add the class `srch` to the field.
 - **Dialog** asks a question or shows a form over the dimmed page and waits for the answer: `await Dialog.ConfirmAsync(…)` or `ShowAsync` in Avalonia, `vsDialog.open(dialog)` on the web. Dialogs stack, keep the focus inside and give it back, scroll in a small window, and come in four widths. On the web the snippet is now a `<dialog>`.
 - **Toolbar** holds its tools in groups that move to the next line together when the bar gets narrow. One group can stretch, another stands at the end, and the arrow keys go from button to button. `<vs:Toolbar>` with `<vs:ToolGroup>` in Avalonia, `.tg` on the web.
+- **PixelCanvas** shows a small picture pixel by pixel: zoom at the pointer, pan, a grid, a checkerboard or a plain backdrop, and layers. It tells the app which pixel is under the pointer and when a stroke starts, moves, ends or is cancelled. The new `editor` recipe draws on one.
 - `Icons.Add("dice", "M4 4h16v16h-16Z")` adds an icon of your own to an Avalonia app, which then works by its name like all others.
 - 15 glyphs: `paint-bucket`, `line`, `rectangle`, `circle`, `triangle`, `checkerboard`, `key-space`, and the buttons and the wheel of the mouse from `mouse-left` to `mouse-scroll-down`.
 

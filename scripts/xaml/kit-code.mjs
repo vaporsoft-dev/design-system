@@ -4,7 +4,7 @@ import { CONTROLS, ENUMS } from './kit.mjs';
 
 const TYPES = {
   string: 'string?', object: 'object?', bool: 'bool', double: 'double', int: 'int', brush: 'IBrush?', list: 'IEnumerable?',
-  numbers: 'IEnumerable<double>?', Column: 'Column?', GridLength: 'GridLength', template: 'IDataTemplate?',
+  numbers: 'IEnumerable<double>?', Column: 'Column?', GridLength: 'GridLength', template: 'IDataTemplate?', bitmap: 'Bitmap?', vector: 'Vector',
 };
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -24,7 +24,7 @@ function literal(type, value) {
   return value === 0 ? '' : String(value);
 }
 
-function property(owner, name, [type, value, text, mode]) {
+function property(owner, name, [type, value, text, mode, coerce]) {
   if (type === 'binding' || type === 'template') {
     // A path into an item: kept as a binding, and compiled against the type of ItemsSource.
     const items = owner === 'Column' ? 'nameof(Table.ItemsSource), AncestorType = typeof(Table)' : 'nameof(ItemsSource)';
@@ -41,6 +41,7 @@ function property(owner, name, [type, value, text, mode]) {
   const args = [`nameof(${name})`];
   if (literal(type, value)) args.push(literal(type, value));
   if (mode) args.push(`defaultBindingMode: BindingMode.${mode}`);
+  if (coerce) args.push(`coerce: ${coerce}`);
   return `    /// <summary>Defines the <see cref="${name}"/> property.</summary>\n` +
     `    public static readonly StyledProperty<${cs}> ${name}Property = AvaloniaProperty.Register<${owner}, ${cs}>(${args.join(', ')});\n` +
     `    /// <summary>${esc(text)}</summary>\n` +
@@ -73,6 +74,7 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
 using Avalonia.Data;
 using Avalonia.Media;
+using Avalonia.Media.Imaging;
 using Avalonia.Metadata;
 
 namespace Vaporsoft;

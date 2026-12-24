@@ -966,4 +966,104 @@
     var to = all[Math.max(0, Math.min(all.length - 1, all.indexOf(closest(e.target, 'button,a')) + step))];
     e.preventDefault(); to.focus();
   });
+
+  // Runs start once for every element with the class, also for those added later.
+  var starts = [];
+  function each(name, start) {
+    var all = doc.getElementsByClassName(name), mark = '__' + name;
+    starts.push(function () { for (var i = 0; i < all.length; i++) if (!all[i][mark]) { all[i][mark] = true; start(all[i]); } });
+    starts[starts.length - 1]();
+  }
+  new MutationObserver(function () { starts.forEach(function (s) { s(); }); }).observe(doc.documentElement, { childList: true, subtree: true });
+  function tell(el, name, detail) { el.dispatchEvent(new CustomEvent(name, { bubbles: true, detail: detail })); }
+
+  // ---- PixelCanvas --------------------------------------------------------------
+  // .pxc: a picture that fits at zoom 1. The wheel zooms at the pointer, some buttons pan and the others draw.
+  function pixSize(el) { var m = el.querySelector('.pxc-p>img,.pxc-p>canvas'); return { w: m && (m.naturalWidth || m.width) || 0, h: m && (m.naturalHeight || m.height) || 0 }; }
+  // Where the picture is: how wide a pixel of it is, and its corner.
+  function pixView(el) {
+    var v = el.__view, s = pixSize(el), scale = Math.min(el.clientWidth / s.w, el.clientHeight / s.h) * v.zoom;
+    if (!s.w || !s.h || !(scale > 0)) return null;
+    return { zoom: v.zoom, scale: scale, left: (el.clientWidth - s.w * scale) / 2 + v.x, top: (el.clientHeight - s.h * scale) / 2 + v.y, w: s.w, h: s.h };
+  }
+  function pixPlace(el) {
+    var v = el.__view; v.x = v.y = 0;
+    var mid = pixView(el), p = el.querySelector('.pxc-p'), sq = 1; v.x = v.wantX; v.y = v.wantY;
+    if (!mid) return;
+    // Larger than its frame it covers all of it, smaller it stays inside.
+    v.wantX = v.x = Math.max(-Math.abs(mid.left), Math.min(Math.abs(mid.left), v.x)); v.wantY = v.y = Math.max(-Math.abs(mid.top), Math.min(Math.abs(mid.top), v.y));
+    var f = pixView(el), st = p.style;
+    st.left = f.left + 'px'; st.top = f.top + 'px'; st.right = st.bottom = 'auto'; st.width = f.w * f.scale + 'px'; st.height = f.h * f.scale + 'px';
+    while (sq * f.scale < 4) sq *= 2;
+    st.setProperty('--px', f.scale + 'px'); st.setProperty('--sq', 2 * sq * f.scale + 'px');
+    el.classList.toggle('lines', el.hasAttribute('data-grid') && f.scale >= 6);
+    el.classList.toggle('tiny', f.scale * (window.devicePixelRatio || 1) < 1);
+    tell(el, 'vs:view', { zoom: f.zoom, scale: f.scale, left: f.left, top: f.top });
+  }
+  function pixZoom(el, factor, atX, atY) {
+    var f = pixView(el), v = el.__view, to; if (!f) return;
+    to = Math.max(1, Math.min(+el.getAttribute('data-max') || 16, v.zoom * factor)); if (to < 1.001) to = 1;
+    var by = to / v.zoom, scale = f.scale * by; if (by === 1) return;
+    v.zoom = to; v.wantX = atX - (atX - f.left) * by - (el.clientWidth - f.w * scale) / 2; v.wantY = atY - (atY - f.top) * by - (el.clientHeight - f.h * scale) / 2;
+    pixPlace(el);
+  }
+  function pixPan(el, x, y) { var v = el.__view, wasX = v.x, wasY = v.y; v.wantX = x; v.wantY = y; pixPlace(el); return v.x !== wasX || v.y !== wasY; }
+  // The pixel under a point of the window, or with near the nearest one.
+  function pixAt(el, e, near) {
+    var f = pixView(el), r = el.getBoundingClientRect(); if (!f) return null;
+    var x = Math.floor((e.clientX - r.left - el.clientLeft - f.left) / f.scale), y = Math.floor((e.clientY - r.top - el.clientTop - f.top) / f.scale);
+    if (near) return { x: Math.max(0, Math.min(f.w - 1, x)), y: Math.max(0, Math.min(f.h - 1, y)) };
+    return x >= 0 && y >= 0 && x < f.w && y < f.h ? { x: x, y: y } : null;
+  }
+  function pixStroke(el, phase) { var s = el.__stroke; tell(el, 'vs:stroke', { phase: phase, x: s.x, y: s.y, button: s.button }); }
+  function pixStop(el, phase) { if (el.__stroke) { pixStroke(el, phase); el.__stroke = null; } el.__drag = null; el.classList.remove('panning'); }
+  each('pxc', function (el) {
+    el.__view = { zoom: 1, x: 0, y: 0, wantX: 0, wantY: 0 };
+    el.addEventListener('load', function () { pixPlace(el); }, true); // of its images
+    if (window.ResizeObserver) new ResizeObserver(function () { pixPlace(el); }).observe(el);
+    new MutationObserver(function () { pixPlace(el); }).observe(el, { attributes: true, attributeFilter: ['data-grid', 'data-max', 'data-backdrop'] });
+    pixPlace(el);
+    el.addEventListener('wheel', function (e) {
+      var r = el.getBoundingClientRect(); if (!e.deltaY || !pixView(el)) return;
+      e.preventDefault(); pixZoom(el, Math.pow(1.25, -e.deltaY / (e.deltaMode ? 3 : 100)), e.clientX - r.left - el.clientLeft, e.clientY - r.top - el.clientTop);
+    }, { passive: false });
+    el.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    el.addEventListener('pointerdown', function (e) {
+      var pan = el.getAttribute('data-pan'), pans = e.button === 1 || pan === 'any' || e.button === 2 && pan !== 'middle', at = pixAt(el, e);
+      if (el.__stroke || el.__drag) return;
+      if (e.button === 1) e.preventDefault(); // no scrolling by the middle button
+      if (pans) { el.__drag = { id: e.pointerId, x: e.clientX - el.__view.x, y: e.clientY - el.__view.y }; el.classList.add('panning'); }
+      else if (at && (e.button === 0 || e.button === 2)) { el.__stroke = { id: e.pointerId, x: at.x, y: at.y, button: e.button }; pixStroke(el, 'start'); }
+      else return;
+      if (el.setPointerCapture && e.isTrusted) el.setPointerCapture(e.pointerId);
+    });
+    el.addEventListener('pointermove', function (e) {
+      var s = el.__stroke, d = el.__drag, at = pixAt(el, e), was = el.__hover;
+      if (d && d.id === e.pointerId) pixPan(el, e.clientX - d.x, e.clientY - d.y);
+      if (s && s.id === e.pointerId) (e.getCoalescedEvents && e.getCoalescedEvents().length ? e.getCoalescedEvents() : [e]).forEach(function (c) {
+        var to = pixAt(el, c, true); if (!el.__stroke || !to || to.x === s.x && to.y === s.y) return;
+        s.x = to.x; s.y = to.y; pixStroke(el, 'move');
+      });
+      if (!at !== !was || at && (at.x !== was.x || at.y !== was.y)) { el.__hover = at; tell(el, 'vs:hover', at); }
+    });
+    el.addEventListener('pointerup', function (e) { var w = el.__stroke || el.__drag; if (w && w.id === e.pointerId && (w.button == null || w.button === e.button)) pixStop(el, 'end'); });
+    el.addEventListener('pointercancel', function () { pixStop(el, 'cancel'); });
+    el.addEventListener('lostpointercapture', function () { pixStop(el, 'cancel'); });
+    el.addEventListener('pointerleave', function () { if (el.__hover) { el.__hover = null; tell(el, 'vs:hover', null); } });
+    el.addEventListener('keydown', function (e) {
+      var v = el.__view, k = e.key, x = el.clientWidth / 2, y = el.clientHeight / 2; if (e.target !== el || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (k === 'Escape') { if (!el.__stroke) return; pixStop(el, 'cancel'); }
+      else if (k === '+' || k === '=') pixZoom(el, 1.25, x, y);
+      else if (k === '-') pixZoom(el, 1 / 1.25, x, y);
+      else if (k === '0') window.vsPixels.fit(el);
+      else if (/^Arrow/.test(k)) { if (!pixPan(el, v.x + (k === 'ArrowLeft' ? 24 : k === 'ArrowRight' ? -24 : 0), v.y + (k === 'ArrowUp' ? 24 : k === 'ArrowDown' ? -24 : 0))) return; }
+      else return;
+      e.preventDefault(); e.stopPropagation();
+    });
+  });
+  window.vsPixels = {
+    view: pixView, refresh: pixPlace,
+    set: function (el, o) { var v = el.__view; if (o.zoom) v.zoom = Math.max(1, Math.min(+el.getAttribute('data-max') || 16, o.zoom)); if (o.x != null) v.wantX = o.x; if (o.y != null) v.wantY = o.y; pixPlace(el); },
+    fit: function (el) { window.vsPixels.set(el, { zoom: 1, x: 0, y: 0 }); },
+  };
 })();

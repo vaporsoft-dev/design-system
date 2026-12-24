@@ -83,6 +83,7 @@ public partial class MainWindow : AppWindow
 - A web component without a control here is in `agent/snippets/<Name>.axaml`, ready to paste.
 - `Toast.Show(this, "Saved")` shows a message from any control.
 - Tools for the content below: `<vs:Toolbar>` with a `<vs:ToolGroup>` for each kind of tool. Groups wrap whole; `Stretch` fills the line, `AtEnd` goes to its far end.
+- A small picture to draw on or look at closely: `<vs:PixelCanvas Source="{Binding Picture}" StrokeStarted="…" StrokeMoved="…"/>`. Draw into your bitmap and call `Refresh()`. See the recipe `EditorPage`.
 - `if (await Dialog.ConfirmAsync(this, "Delete 3 exports?", "You can’t undo this.", "Delete 3 files", danger: true))` asks for a yes. For a form: `await Dialog.ShowAsync<string>(this, dialog)`, which waits until `dialog.Close(name)`. A button with `IsCancel` closes by itself.
 - `await FilePicker.ShowAsync(this, new() { Accept = "Images: .png .jpg" })` asks for files and gives their paths. `Mode` also saves or chooses a folder.
 - An icon of your own: `Icons.Add("dice", "M4 4h16v16h-16Z")` when the app starts, then `Kind="dice"` like any other.
@@ -123,6 +124,7 @@ Which control:
 - `vs:Dialog`: a question or a form over the dimmed page of the window. Dialogs can stack. For a decision that stops everything else. From code: if (await Dialog.ConfirmAsync(this, "Delete 3 exports?", "You can’t undo this.", "Delete 3 files", danger: true)). For a form: var name = await Dialog.ShowAsync<string>(this, dialog), which waits until dialog.Close(name).
 - `vs:Toolbar`: a bar of tools in groups. When it gets narrow, whole groups move to the next line. For the tools for the content below it. Give it a name with AutomationProperties.Name.
 - `vs:ToolGroup`: tools that belong together in a Toolbar. They stay on one line. In a Toolbar, one for each kind of tool.
+- `vs:PixelCanvas`: a picture pixel by pixel, to look at or to draw on: zoom, pan, a grid and a backdrop. In an editor and a viewer for small pictures. The wheel zooms at the pointer, + - and 0 zoom, the arrows and the middle button pan. For drawing handle StrokeStarted, StrokeMoved and StrokeEnded, change your bitmap and call Refresh().
 - `vs:FilePicker`: the files of the computer: places, folders, search, sorting and types, to open, save or choose a folder. From code: var paths = await FilePicker.ShowAsync(this, new() { Accept = "Images: .png .jpg" }). It is empty when the person cancels.
 - `vs:KeyCaps`: a shortcut drawn as keys, with icons for the mouse, the arrows and the special keys. Beside an action, in a hint and in a list of shortcuts.
 - `vs:SearchField`: a field to search with: an icon, its shortcut, a button that clears it, and Esc to clear. Above a list, a tree or a page. Bind Text and filter as it changes.
@@ -213,7 +215,7 @@ npm install @vaporsoft-dev/design-system
 
 - A page of an app is `app-page`; `app` puts a sidebar and a status bar around it. See AppPage and SettingsRow in the index, and `agent/recipes/web`.
 - Copy the `html` of a component from the index and change the text. Do not invent classes: the ones that exist are in `classes`, and `variants` shows how they combine.
-- Each component lists its stylesheets in `css`: load `core.min.css` first, then those. Or write the page and let the check print the lines: `npx vaporsoft-check page.html --css`. `css/vaporsoft.min.css` holds everything (358 KB, 64 KB compressed) if you do not want to choose.
+- Each component lists its stylesheets in `css`: load `core.min.css` first, then those. Or write the page and let the check print the lines: `npx vaporsoft-check page.html --css`. `css/vaporsoft.min.css` holds everything (359 KB, 64 KB compressed) if you do not want to choose.
 - `data-theme` is `light` or `dark`, on `<html>` or on any wrapper.
 - Colours, when you draw something yourself: `var(--ink)`. The names are the same as for XAML, in lower case with dashes: `--line-strong`.
 - The script makes controls respond. It needs no setup, also for content added later. A `drop` gives its files with the event `vs:files`, and `vsFiles.open` asks for files your app lists; see the README of FileDrop and FilePicker. `vsDialog.open(dialog)` shows a `dlg` over the page and gives the `value` of the button that was pressed.
@@ -294,6 +296,7 @@ Which component:
 - Avatar: a person, a group or an account.
 - Tooltip: naming an icon button, or the full text of a cut one.
 - CompareSlider: two pictures of the same thing, before and after.
+- PixelCanvas: drawing on or looking closely at a small picture.
 
 **Badges and tags**
 - Badge: a fixed meaning: new, beta, stable, deprecated.

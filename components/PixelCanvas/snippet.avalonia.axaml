@@ -1,0 +1,1 @@
+<vs:PixelCanvas xmlns:vs="urn:vaporsoft" Height="240" ShowGrid="True" Source="{Binding Picture}"/>

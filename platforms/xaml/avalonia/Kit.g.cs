@@ -9,6 +9,7 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
 using Avalonia.Data;
 using Avalonia.Media;
+using Avalonia.Media.Imaging;
 using Avalonia.Metadata;
 
 namespace Vaporsoft;
@@ -87,6 +88,30 @@ public enum DialogSize
     Large,
     /// <summary>800, for a form in two columns or a table.</summary>
     Wide,
+}
+
+/// <summary>The mouse buttons that move a picture.</summary>
+public enum CanvasPan
+{
+    /// <summary>The middle one.</summary>
+    Middle,
+    /// <summary>The middle and the right one.</summary>
+    MiddleAndRight,
+    /// <summary>Every one, for a picture to look at.</summary>
+    Any,
+}
+
+/// <summary>What shows through a transparent picture.</summary>
+public enum CanvasBackdrop
+{
+    /// <summary>A checkerboard.</summary>
+    Checker,
+    /// <summary>White.</summary>
+    Light,
+    /// <summary>Near black.</summary>
+    Dark,
+    /// <summary>The background of the canvas.</summary>
+    None,
 }
 
 /// <summary>How the keys of a shortcut are drawn.</summary>
@@ -1159,6 +1184,67 @@ public partial class ToolGroup : ItemsControl
     public static readonly StyledProperty<bool> AtEndProperty = AvaloniaProperty.Register<ToolGroup, bool>(nameof(AtEnd));
     /// <summary>Stands at the far end of its line, with the groups after it.</summary>
     public bool AtEnd { get => GetValue(AtEndProperty); set => SetValue(AtEndProperty, value); }
+}
+
+/// <summary>A picture pixel by pixel, to look at or to draw on: zoom, pan, a grid and a backdrop.</summary>
+/// <remarks><para>Use: In an editor and a viewer for small pictures. The wheel zooms at the pointer, + - and 0 zoom, the arrows and the middle button pan. For drawing handle StrokeStarted, StrokeMoved and StrokeEnded, change your bitmap and call Refresh().</para><para>Not: For a picture that only has to be seen; use Image.</para></remarks>
+/// <example><code>
+/// &lt;vs:PixelCanvas Source="{Binding Picture}" Zoom="{Binding Zoom}" ShowGrid="{Binding Grid}"/&gt;
+/// </code></example>
+public partial class PixelCanvas : TemplatedControl
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(PixelCanvas);
+
+    /// <summary>Defines the <see cref="Source"/> property.</summary>
+    public static readonly StyledProperty<Bitmap?> SourceProperty = AvaloniaProperty.Register<PixelCanvas, Bitmap?>(nameof(Source));
+    /// <summary>The picture. Its size in pixels is the size of the canvas.</summary>
+    public Bitmap? Source { get => GetValue(SourceProperty); set => SetValue(SourceProperty, value); }
+
+    /// <summary>Defines the <see cref="Layers"/> property.</summary>
+    public static readonly StyledProperty<IEnumerable?> LayersProperty = AvaloniaProperty.Register<PixelCanvas, IEnumerable?>(nameof(Layers));
+    /// <summary>More bitmaps over it, such as a selection. Each covers the whole picture.</summary>
+    public IEnumerable? Layers { get => GetValue(LayersProperty); set => SetValue(LayersProperty, value); }
+
+    /// <summary>Defines the <see cref="Zoom"/> property.</summary>
+    public static readonly StyledProperty<double> ZoomProperty = AvaloniaProperty.Register<PixelCanvas, double>(nameof(Zoom), 1, defaultBindingMode: BindingMode.TwoWay, coerce: KeepZoom);
+    /// <summary>How much larger than when it just fits.</summary>
+    public double Zoom { get => GetValue(ZoomProperty); set => SetValue(ZoomProperty, value); }
+
+    /// <summary>Defines the <see cref="MaxZoom"/> property.</summary>
+    public static readonly StyledProperty<double> MaxZoomProperty = AvaloniaProperty.Register<PixelCanvas, double>(nameof(MaxZoom), 16);
+    /// <summary>The most it zooms.</summary>
+    public double MaxZoom { get => GetValue(MaxZoomProperty); set => SetValue(MaxZoomProperty, value); }
+
+    /// <summary>Defines the <see cref="Pan"/> property.</summary>
+    public static readonly StyledProperty<Vector> PanProperty = AvaloniaProperty.Register<PixelCanvas, Vector>(nameof(Pan), defaultBindingMode: BindingMode.TwoWay);
+    /// <summary>How far the picture is moved from the middle.</summary>
+    public Vector Pan { get => GetValue(PanProperty); set => SetValue(PanProperty, value); }
+
+    /// <summary>Defines the <see cref="PanWith"/> property.</summary>
+    public static readonly StyledProperty<CanvasPan> PanWithProperty = AvaloniaProperty.Register<PixelCanvas, CanvasPan>(nameof(PanWith), CanvasPan.MiddleAndRight);
+    /// <summary>The mouse buttons that pan. The others draw.</summary>
+    public CanvasPan PanWith { get => GetValue(PanWithProperty); set => SetValue(PanWithProperty, value); }
+
+    /// <summary>Defines the <see cref="ShowGrid"/> property.</summary>
+    public static readonly StyledProperty<bool> ShowGridProperty = AvaloniaProperty.Register<PixelCanvas, bool>(nameof(ShowGrid));
+    /// <summary>Lines between the pixels, once they are large enough.</summary>
+    public bool ShowGrid { get => GetValue(ShowGridProperty); set => SetValue(ShowGridProperty, value); }
+
+    /// <summary>Defines the <see cref="Backdrop"/> property.</summary>
+    public static readonly StyledProperty<CanvasBackdrop> BackdropProperty = AvaloniaProperty.Register<PixelCanvas, CanvasBackdrop>(nameof(Backdrop));
+    /// <summary>What shows through a transparent picture.</summary>
+    public CanvasBackdrop Backdrop { get => GetValue(BackdropProperty); set => SetValue(BackdropProperty, value); }
+
+    /// <summary>Defines the <see cref="CheckerSize"/> property.</summary>
+    public static readonly StyledProperty<int> CheckerSizeProperty = AvaloniaProperty.Register<PixelCanvas, int>(nameof(CheckerSize), 1);
+    /// <summary>How many pixels of the picture a square of the checkerboard covers.</summary>
+    public int CheckerSize { get => GetValue(CheckerSizeProperty); set => SetValue(CheckerSizeProperty, value); }
+
+    /// <summary>Defines the <see cref="Overlay"/> property.</summary>
+    public static readonly StyledProperty<object?> OverlayProperty = AvaloniaProperty.Register<PixelCanvas, object?>(nameof(Overlay));
+    /// <summary>A control over the picture for what the app draws itself. Bind to Frame, which says where the pixels are.</summary>
+    public object? Overlay { get => GetValue(OverlayProperty); set => SetValue(OverlayProperty, value); }
 }
 
 /// <summary>The files of the computer: places, folders, search, sorting and types, to open, save or choose a folder.</summary>
