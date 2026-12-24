@@ -52,5 +52,11 @@
     "<path d=\"M2.25 21.75H21.75\"/><path d=\"M6 4.5h4.5v13.5h-4.5Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M13.5 10.5h4.5v7.5h-4.5Z\" fill=\"currentColor\" stroke=\"none\"/>"
   ],
   "shapes": "<path d=\"M12 4L15.5 10.5H8.5ZM3 14h7v7h-7ZM13.75 17.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0\"/>",
-  "select": "<path d=\"M3 3H6M9 3H15M18 3H21V6M21 9V15M21 18V21H18M15 21H9M6 21H3V18M3 15V9M3 6V3\"/>"
+  "select": "<path d=\"M3 3H6M9 3H15M18 3H21V6M21 9V15M21 18V21H18M15 21H9M6 21H3V18M3 15V9M3 6V3\"/>",
+  "paint-bucket": "<path d=\"M8 2.5L18 12.5L10.5 20L3 12.5L10.5 5M3.5 12.5H17.5\"/><path d=\"M19 16h3v5h-3Z\" fill=\"currentColor\" stroke=\"none\"/>",
+  "line": "<path d=\"M3 17h4v4h-4ZM17 3h4v4h-4ZM7 17L17 7\"/>",
+  "rectangle": "<path d=\"M3 5h18v14h-18Z\"/>",
+  "circle": "<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\"/>",
+  "triangle": "<path d=\"M12 4L21 20H3Z\"/>",
+  "checkerboard": "<path d=\"M3 3h18v18h-18Z\"/><path d=\"M3 3h6v6h-6ZM15 3h6v6h-6ZM9 9h6v6h-6ZM3 15h6v6h-6ZM15 15h6v6h-6Z\" fill=\"currentColor\" stroke=\"none\"/>"
 }

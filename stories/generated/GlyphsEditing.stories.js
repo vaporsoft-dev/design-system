@@ -13,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Editing",
-  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Editing","subtitle":"Editing: 42 glyphs","id":"VS-IC-03"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Editing","subtitle":"Editing: 48 glyphs","id":"VS-IC-03"} }, context),
 };
