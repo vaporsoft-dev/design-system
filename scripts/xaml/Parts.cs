@@ -354,6 +354,10 @@ sealed class Parts(Stage stage)
         Same((60.0, 60.0), (range.Start, range.End), "a range whose start moved past its end");
         knobs[1].SetValue(9999);
         Same(100.0, range.End, "the end of a range that went too far");
+        range.Step = 30;
+        knobs[1].SetValue(90);
+        knobs[1].SetValue(100);
+        Same((100.0, 100.0), (range.End, knobs[1].Value), "the partial last step reaches the accessible maximum");
         Same("From To", string.Join(" ", All<RangeKnob>(range).Select(k => Peer(k).GetName())), "the names of the ends");
         await stage.Settle();
         var places = All<RangeKnob>(range).Select(k => At(k, range)).ToArray();

@@ -1,4 +1,4 @@
-# Vaporsoft design system 0.5.0-alpha
+# Vaporsoft design system 0.6.0-alpha
 
 > Clean-room look for apps and sites: white or ink grounds, 1 px lines, square corners, mono labels and one carmine accent. Light and dark. Packages for Avalonia, WPF, WinUI 3 and the web.
 
@@ -7,7 +7,7 @@ This file is enough to choose a component. For its properties, allowed values an
 Where the files are:
 
 - npm: `node_modules/@vaporsoft-dev/design-system/agent/`
-- NuGet: `~/.nuget/packages/vaporsoft.designsystem.avalonia/0.5.0-alpha/agent/` (or `vaporsoft.designsystem.wpf`)
+- NuGet: `~/.nuget/packages/vaporsoft.designsystem.avalonia/0.6.0-alpha/agent/` (or `vaporsoft.designsystem.wpf`)
 - Web: https://vaporsoft-dev.github.io/design-system/agent/index.json
 
 ## Rules
@@ -27,7 +27,7 @@ Where the files are:
 Avalonia 12.2 or later in 12, .NET 10. Works with trimming and native AOT.
 
 ```sh
-dotnet add package Vaporsoft.DesignSystem.Avalonia --version 0.5.0-alpha
+dotnet add package Vaporsoft.DesignSystem.Avalonia --version 0.6.0-alpha
 ```
 
 `App.axaml` needs one line and nothing else, no FluentTheme:
@@ -194,7 +194,7 @@ Which control:
 .NET 10 on Windows. The controls are those of the Avalonia list above, with the same names and properties.
 
 ```sh
-dotnet add package Vaporsoft.DesignSystem.Wpf --version 0.5.0-alpha
+dotnet add package Vaporsoft.DesignSystem.Wpf --version 0.6.0-alpha
 ```
 
 ```xml

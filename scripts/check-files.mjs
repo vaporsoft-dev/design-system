@@ -35,6 +35,8 @@ try {
       await window.partsCheck['${name}'](page, is);
       return wrong;`));
   }
+  await load();
+  wrong.push(...await run("return (await import('/scripts/exportcheck.js')).checkExport(document.getElementById('page'));"));
   if (shots) {
     mkdirSync(shots, { recursive: true });
     for (const name of ['FileDrop', 'FilePicker', 'Loader', 'Progress', ...parts]) for (const theme of ['light', 'dark']) for (const width of [900, 390]) {
@@ -47,5 +49,5 @@ try {
   }
 } finally { await close(); }
 for (const w of wrong) console.log(`✗ ${w}`);
-console.log(`${wrong.length ? 'FAIL' : 'PASS'}: ${['FileDrop', 'FilePicker', ...parts].join(', ')}, ${wrong.length} wrong answers.`);
+console.log(`${wrong.length ? 'FAIL' : 'PASS'}: ${['FileDrop', 'FilePicker', ...parts, 'NftyExport'].join(', ')}, ${wrong.length} wrong answers.`);
 process.exit(wrong.length ? 1 : 0);

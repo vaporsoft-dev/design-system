@@ -12,5 +12,5 @@ export default {
 
 export const Preview = {
   name: "Nfty Export",
-  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Nfty Export","subtitle":"NFTY exporting three images: gallery, inspector and a stamped toast","id":"VS-LY-04"} }, context),
+  render: (args, context) => viewer({ html, code, notes, meta: {"title":"Nfty Export","subtitle":"Export a selection of public sample IDs","id":"VS-LY-04"} }, context),
 };

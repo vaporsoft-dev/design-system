@@ -54,6 +54,31 @@ Text then uses the system's fonts. `All` adds 2.2 MB to an app, `Latin` 1.0 MB.
 
 An app that sets its theme up by hand can include the files one by one instead: `Vaporsoft.Theme`, `Tokens` and `Glyphs` in the resources, `Text`, `Controls` and `Chrome` in the styles, each as `avares://Vaporsoft.DesignSystem.Avalonia/Vaporsoft.<Name>.axaml`.
 
+### Add one control to an existing Fluent app
+
+For a gradual migration, keep the app's existing theme as the single owner. Do not add `VaporsoftTheme` alongside `FluentTheme`: the kit already includes Fluent, and a global replacement can change template parts and measurements that existing editors and dialogs depend on.
+
+For a `RangeSlider`, put this panel in the view that needs it. The panel imports the two resource dictionaries (`Vaporsoft.Theme` for light/dark brushes and `Vaporsoft.Tokens` for measurements and type), then adds `Vaporsoft.Kit` to its own styles. The host still owns theme selection and ordinary controls outside the panel do not see the kit resources.
+
+```xml
+<StackPanel xmlns="https://github.com/avaloniaui" xmlns:vs="urn:vaporsoft">
+  <StackPanel.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://Vaporsoft.DesignSystem.Avalonia/Vaporsoft.Theme.axaml"/>
+        <ResourceInclude Source="avares://Vaporsoft.DesignSystem.Avalonia/Vaporsoft.Tokens.axaml"/>
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </StackPanel.Resources>
+  <StackPanel.Styles>
+    <StyleInclude Source="avares://Vaporsoft.DesignSystem.Avalonia/Vaporsoft.Kit.axaml"/>
+  </StackPanel.Styles>
+  <vs:RangeSlider Width="220" Minimum="0" Maximum="100" Start="20" End="80" Step="1"/>
+</StackPanel>
+```
+
+Keep the Avalonia package family aligned, including the headless test host. The example exercises both handles, keyboard input, focus returning to the original editor field and switching from light to dark and back. The panel does not install the automatic high-contrast override of the full theme or establish that popups and detached windows inherit panel resources. Check those paths and each additional control in the real host before adopting more of the kit.
+
 ## WPF
 
 ```sh

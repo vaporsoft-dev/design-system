@@ -171,6 +171,31 @@
       <Style Selector="^:heading /template/ Border#Heading"><Setter Property="IsVisible" Value="True"/></Style>
     </ControlTheme>
 
+    <!-- Opt-in, value-only Detail for narrow read-only inspectors. Group travels with the
+         row so an identical property under another component is never ambiguous. -->
+    <ControlTheme x:Key="Vs.Detail.Inspect" TargetType="vs:Detail">
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Expander Padding="12,8" BorderThickness="0,0,0,1" AutomationProperties.Name="{TemplateBinding Title}">
+            <Expander.Header>
+              <StackPanel Spacing="2" Margin="0,6">
+                <TextBlock Classes="note" Text="{TemplateBinding Group}" TextWrapping="Wrap"
+                           IsVisible="{TemplateBinding Group, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+                <TextBlock Classes="value" Text="{TemplateBinding Title}" TextWrapping="Wrap"/>
+                <TextBlock Classes="note" Text="{TemplateBinding ValueText}" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis"/>
+              </StackPanel>
+            </Expander.Header>
+            <StackPanel Spacing="4">
+              <SelectableTextBlock Text="{TemplateBinding Title}" TextWrapping="Wrap" SelectionBrush="{DynamicResource Vs.Brush.CarmineFill}"
+                                   SelectionForegroundBrush="{DynamicResource Vs.Brush.OnCarmine}" Foreground="{DynamicResource Vs.Brush.Soft}" FontFamily="{DynamicResource Vs.Font.Mono}" AutomationProperties.Name="Field path"/>
+              <SelectableTextBlock Text="{TemplateBinding ValueText}" TextWrapping="Wrap" SelectionBrush="{DynamicResource Vs.Brush.CarmineFill}"
+                                   SelectionForegroundBrush="{DynamicResource Vs.Brush.OnCarmine}" Foreground="{DynamicResource Vs.Brush.Ink}" FontFamily="{DynamicResource Vs.Font.Mono}" AutomationProperties.Name="{TemplateBinding Title}"/>
+            </StackPanel>
+          </Expander>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+
     <ControlTheme x:Key="{x:Type vs:DetailList}" TargetType="vs:DetailList">
       <Setter Property="Focusable" Value="False"/>
       <Setter Property="Background" Value="{DynamicResource Vs.Brush.Panel}"/>

@@ -114,6 +114,39 @@ public class GalleryTests
     }
 
     [AvaloniaFact]
+    public void Batch_selection_tracks_items_not_recycled_tiles()
+    {
+        var (g, items) = Many(10_000);
+        g.SelectionMode = SelectionMode.Multiple;
+        using var stage = new Stage(g, width: 600, height: 400);
+        g.Selection.Select(2);
+        g.Selection.Select(9_995);
+        g.ScrollIntoView(9_995);
+        Stage.Run();
+        var tile = (ListBoxItem)g.ContainerFromIndex(9_995)!;
+        Assert.True(tile.IsSelected);
+        Assert.Equal("9995", Shown(g, tile));
+        Assert.InRange(Tiles_(g).Length, 1, 20);
+        object? activated = null;
+        g.Activated += (_, e) => activated = e.Item;
+        tile.Focus();
+        stage.Press(Key.Enter);
+        Assert.Equal("9995", activated);
+        Assert.Equal(["2", "9995"], g.SelectedItems!.Cast<string>().Order().ToArray());
+
+        // A filter removes an unrelated item; both choices keep their identities.
+        items.RemoveAt(1);
+        Stage.Run();
+        g.Scroll!.Offset = default;
+        Stage.Run();
+        Assert.Equal(["2", "9995"], g.SelectedItems!.Cast<string>().Order().ToArray());
+        var firstChoice = (ListBoxItem)g.ContainerFromIndex(1)!;
+        Assert.Equal("2", Shown(g, firstChoice));
+        Assert.True(firstChoice.IsSelected);
+        Assert.All(Tiles_(g), t => Assert.Equal(Shown(g, t) is "2" or "9995", t.IsSelected));
+    }
+
+    [AvaloniaFact]
     public void Page_dots_follow_the_page()
     {
         var pager = new PipsPager { NumberOfPages = 5, SelectedPageIndex = 1 };

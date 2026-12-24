@@ -125,6 +125,31 @@ window.partsCheck = {};
     el.dataset.step = '25'; vsRange.set(el, 0, 100); key(b, 'ArrowLeft'); is('steps', now(), [0, 75]);
     is('it says so', log.pop(), [0, 75]);
     is('where it shows', [el.style.getPropertyValue('--from'), el.style.getPropertyValue('--v')], ['0%', '75%']);
+
+    // A partial final step must not leave the far edge unreachable.
+    el.dataset.step = '30'; key(b, 'End'); is('End at a partial step', now(), [0, 100]);
+    key(a, 'End'); is('both thumbs can reach the exact maximum', now(), [100, 100]);
+    key(a, 'Home'); is('Home at a partial step', now(), [0, 100]);
+    vsRange.set(el, 30, 60); is('drag to far edge', drag(60, 100), [30, 100]);
+    for (const thumb of [a, b]) {
+      thumb.setAttribute('aria-valuemin', '0.25'); thumb.setAttribute('aria-valuemax', '2.25');
+    }
+    el.dataset.step = '0.6'; vsRange.set(el, 0.85, 1.45);
+    key(a, 'Home'); key(b, 'End'); is('decimal steps with a nonzero minimum', now(), [0.25, 2.25]);
+
+    // API writes describe a pair, not a user move. Accept off-grid values.
+    vsRange.set(el, 1.75, 0.75);
+    is('sorted API values match the event and paint', [now(), log.at(-1), el.style.getPropertyValue('--from'), el.style.getPropertyValue('--v')], [[0.75, 1.75], [0.75, 1.75], '25%', '50%']);
+    vsRange.set(el, -5, 120);
+    is('limited API values match the event, fill and ARIA', [now(), log.at(-1), el.style.getPropertyValue('--v'), a.getAttribute('aria-valuenow'), b.getAttribute('aria-valuenow')], [[0.25, 2.25], [0.25, 2.25], '100%', '0.25', '2.25']);
+    const count = log.length;
+    vsRange.set(el, Infinity, 1); vsRange.set(el, 1, NaN); vsRange.set(el, -5, 120);
+    is('invalid or unchanged pair sends no event', [now(), log.length], [[0.25, 2.25], count]);
+    for (const thumb of [a, b]) {
+      thumb.setAttribute('aria-valuemin', '-9.5'); thumb.setAttribute('aria-valuemax', '0.28');
+    }
+    el.dataset.step = '3'; vsRange.set(el, -9.5, -3.5);
+    is('the rail edge maps to the exact decimal endpoint', drag(60, 100), [-9.5, 0.28]);
   };
 
   parts.SizeField = async (page, is) => {
@@ -138,6 +163,28 @@ window.partsCheck = {};
     put(h, 20); el.querySelector('button').click();
     let told; el.addEventListener('vs:size', (e) => { told = e.detail; });
     is('linked again with the new ratio', [put(h, 40), told], [[20, 40], { width: 20, height: 40 }]);
+    const reset = (width, height) => { w.value = width; h.value = height; vsSize.refresh(el); };
+    const clearAndLeave = (f) => { type(f, ''); f.dispatchEvent(new FocusEvent('focusout', { bubbles: true })); };
+    const pairAndEvent = (label, f, input, width, height) => {
+      told = null;
+      is(label, [put(f, input), told], [[width, height], { width, height }]);
+    };
+    reset(64, 48);
+    pairAndEvent('an even half pixel rounds down as in XAML', w, 6, 6, 4);
+    told = null; clearAndLeave(w);
+    is('clearing restores the accepted width without committing a different size', [now(), told], [[6, 4], null]);
+    pairAndEvent('an odd half pixel rounds up', w, 2, 2, 2);
+    reset(48, 64);
+    pairAndEvent('editing height uses the same rounding', h, 6, 4, 6);
+    clearAndLeave(h); is('the accepted height comes back exactly', now(), [4, 6]);
+    h.max = '80'; reset(20, 40);
+    pairAndEvent('the height limit constrains linked width', w, 100, 40, 80);
+    el.querySelector('button').click();
+    pairAndEvent('typing unlinked height respects its own limit', h, 200, 40, 80);
+    w.max = '30'; pairAndEvent('typing unlinked width respects its own limit', w, 60, 30, 80);
+    el.querySelector('button').click();
+    pairAndEvent('relink captures the new ratio', h, 40, 15, 40);
+    w.max = '20'; pairAndEvent('the width limit constrains linked height', h, 80, 20, 53);
   };
 
   parts.ColorPicker = async (page, is) => {
@@ -226,6 +273,27 @@ window.partsCheck = {};
     is('the arrows', [go('ArrowDown'), go('ArrowRight'), go('ArrowDown'), go('ArrowDown')], [6, 7, 10, 10]);
     is('up and the ends', [go('ArrowUp'), go('End'), go('Home'), go('ArrowUp')], [6, 10, 0, 0]);
     go('Enter'); is('Enter opens', log, [0]);
+    // Multiple selection is opt-in: arrows move focus; Space toggles and Enter opens.
+    el.setAttribute('aria-multiselectable', 'true');
+    const selected = () => [...el.children].flatMap((t, i) => t.getAttribute('aria-selected') === 'true' ? [i] : []);
+    el.children[3].click(); is('click adds without clearing', selected(), [0, 3]);
+    go('ArrowRight'); is('multiple focus without selection', [now(), selected()], [4, [0, 3]]);
+    go(' '); is('Space toggles', selected(), [0, 3, 4]);
+    go('Enter'); is('Enter activates without changing the selection', [log.at(-1), selected()], [4, [0, 3, 4]]);
+    el.children[3].hidden = true; el.children[5].hidden = true;
+    await new Promise((r) => setTimeout(r));
+    is('navigation skips filtered tiles', go('ArrowRight'), 6);
+    go(' '); el.children[3].hidden = false;
+    is('filtering preserves membership', selected(), [0, 3, 4, 6]);
+    el.children[3].click(); is('click removes a selected tile', selected(), [0, 4, 6]);
+    el.children[3].hidden = true; await new Promise((r) => setTimeout(r));
+    is('filtering the tab stop keeps the list reachable', [...el.children].filter((t) => !t.hidden && t.tabIndex === 0).length, 1);
+    el.children[3].hidden = el.children[5].hidden = false;
+    el.children[1].setAttribute('aria-disabled', 'true');
+    el.children[4].click();
+    is('unavailable tiles still occupy their grid column', [go('ArrowDown'), go('ArrowUp')], [8, 4]);
+    el.children[1].click(); is('disabled tile ignores a click', now(), 4);
+
   };
 
   parts.ViewFrame = async (page, is) => {
