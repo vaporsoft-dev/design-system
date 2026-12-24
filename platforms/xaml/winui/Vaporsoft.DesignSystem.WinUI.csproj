@@ -16,8 +16,9 @@
     <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.7.2" />
   </ItemGroup>
   <ItemGroup>
-    <!-- The code WPF and WinUI 3 share. -->
+    <!-- The code WPF and WinUI 3 share, and what all three share. -->
     <Compile Include="../windows/*.cs" Link="Shared/%(Filename)%(Extension)" />
+    <Compile Include="../shared/*.cs" Link="Shared/%(Filename)%(Extension)" />
     <Content Include="Fonts/*.ttc;Fonts/*.OFL.txt" />
   </ItemGroup>
 </Project>

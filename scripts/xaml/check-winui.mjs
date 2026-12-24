@@ -1,4 +1,4 @@
-// Checks the WinUI 3 dictionaries without Windows: Base, Controls and Kit are well-formed and name only keys that
+// Checks the WinUI 3 dictionaries without Windows: Base, Controls, Kit and Files are well-formed and name only keys that
 // exist, and in the hand-written chrome (platforms/xaml/winui/Vaporsoft.Chrome.xaml):
 //   - the XAML is well-formed;
 //   - every {StaticResource} and {ThemeResource} key exists in it or in the generated winui dictionaries;
@@ -112,7 +112,7 @@ for (const k of ['WindowsTemplate', 'MacTemplate', 'GnomeTemplate', 'StudioTempl
   if (!chrome.includes(`<Setter Property="${k}" Value="{StaticResource Vs.TitleBar.${k}}"/>`)) fail(`${chromeFile}: the default style doesn't set ${k}`);
 
 // ---------- the controls ----------
-const parts = ['Vaporsoft.Base.xaml', 'Vaporsoft.Controls.xaml', 'Vaporsoft.Kit.xaml'].map((file) => [file, read(file).replace(/<!--[\s\S]*?-->/g, (c) => c.replace(/[^\n]/g, ' '))]);
+const parts = ['Vaporsoft.Base.xaml', 'Vaporsoft.Controls.xaml', 'Vaporsoft.Kit.xaml', 'Vaporsoft.Files.xaml'].map((file) => [file, read(file).replace(/<!--[\s\S]*?-->/g, (c) => c.replace(/[^\n]/g, ' '))]);
 const every = new Set([...external, ...own.keys(), ...parts.flatMap(([, text]) => [...keysIn(text)])]);
 for (const [file, text] of parts) {
   wellFormed(text, file);

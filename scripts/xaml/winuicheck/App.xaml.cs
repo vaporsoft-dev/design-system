@@ -46,7 +46,7 @@ public partial class App : Application
     protected override async void OnLaunched(LaunchActivatedEventArgs args)
     {
         VaporsoftTheme.OfApp!.Choice = Enum.Parse<ThemeChoice>(Theme);
-        try { await Gallery(); await Kit(); }
+        try { await Gallery(); await Files(); await Kit(); }
         catch (Exception e) { Fault(e.ToString()); }
         Finish();
     }
@@ -119,13 +119,13 @@ public partial class App : Application
         return Level.Faults([.. whole.Where(Field).Select(At)], whole.Where(e => e is ButtonBase).Select(At), Row);
     }
 
-    async Task Shoot(UIElement element, string name)
+    async Task Shoot(UIElement element, string name, nint window = 0)
     {
         foreach (var fault in Uneven(element)) Fault($"{name}: {fault}");
         if (Shots == null) return;
         Directory.CreateDirectory(Shots);
         // A menu is a window of its own, so it is drawn by itself.
-        var (pixels, width, height) = element is MenuFlyoutPresenter ? await Drawn(element) : Picture.Of(WinRT.Interop.WindowNative.GetWindowHandle(_last!));
+        var (pixels, width, height) = element is MenuFlyoutPresenter ? await Drawn(element) : Picture.Of(window != 0 ? window : WinRT.Interop.WindowNative.GetWindowHandle(_last!));
         using var file = File.Create(Path.Combine(Shots, $"{name}-{Theme}.png"));
         var encoder = await BitmapEncoder.CreateAsync(BitmapEncoder.PngEncoderId, file.AsRandomAccessStream());
         encoder.SetPixelData(BitmapPixelFormat.Bgra8, BitmapAlphaMode.Premultiplied, (uint)width, (uint)height, 96, 96, pixels);

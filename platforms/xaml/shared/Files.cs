@@ -1,4 +1,4 @@
-// What FileDrop and FilePicker do, for WPF and Avalonia alike: names, sizes and types of files,
+// What FileDrop and FilePicker do, for WPF, WinUI 3 and Avalonia alike: names, sizes and types of files,
 // the state of a dropped file, and the folder a picker is in. The looks are with each package.
 #nullable enable
 using System;
@@ -43,10 +43,14 @@ namespace Vaporsoft
     }
 
     /// <summary>One file in a <see cref="FileDrop"/>, and how far your app is with it. Its members work from any thread.</summary>
-    public sealed class DroppedFile : INotifyPropertyChanged
+    public sealed partial class DroppedFile : INotifyPropertyChanged
     {
         readonly CancellationTokenSource _stop = new();
         double _progress;
+#if WINUI
+        // A binding of WinUI may only hear of a change on the thread of its window.
+        readonly Microsoft.UI.Dispatching.DispatcherQueue? _window = Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread();
+#endif
 
         internal DroppedFile(string path)
         {
@@ -110,6 +114,9 @@ namespace Vaporsoft
         void Show(string note, bool sending = false, bool done = false, bool failed = false, bool retry = false)
         {
             (Note, IsSending, IsDone, IsFailed, CanRetry) = (note, sending, done, failed, retry);
+#if WINUI
+            if (_window is { HasThreadAccess: false }) { _window.TryEnqueue(() => PropertyChanged?.Invoke(this, new(null))); return; }
+#endif
             PropertyChanged?.Invoke(this, new(null));
         }
     }
@@ -251,7 +258,7 @@ namespace Vaporsoft
     enum FileSort { Name, Modified, Size }
 
     // The folder a picker is in, what its list shows and what it says.
-    sealed class FileBrowser : INotifyPropertyChanged
+    sealed partial class FileBrowser : INotifyPropertyChanged
     {
         static readonly StringComparer Names = StringComparer.Create(CultureInfo.CurrentCulture, CompareOptions.IgnoreCase | CompareOptions.NumericOrdering);
         static readonly StringComparison PathCase = OperatingSystem.IsLinux() ? StringComparison.Ordinal : StringComparison.OrdinalIgnoreCase;
