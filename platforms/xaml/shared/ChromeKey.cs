@@ -34,7 +34,7 @@ internal interface IChromePart
     /// <summary>Takes the looks of a bar, or of none.</summary>
     void Wear(ChromeSkin? skin);
     /// <summary>What it can do, for the More menu when it does not fit.</summary>
-    IEnumerable<ChromeEntry> Entries { get; }
+    ChromeEntry[] Entries { get; }
 }
 
 /// <summary>A line in a menu that a chrome fills itself. Zone is a place on the screen, in shares of it.</summary>
@@ -89,7 +89,7 @@ public partial class ChromeKey : IChromePart
     /// <summary>The name for a screen reader and for the More menu.</summary>
     internal string Called => Says ?? Chrome.NameOf(this) ?? Words ?? Lead ?? "";
 
-    IEnumerable<ChromeEntry> IChromePart.Entries => IsEnabled ? [new(Lead, Called, Press)] : [];
+    ChromeEntry[] IChromePart.Entries => IsEnabled ? [new(Lead, Called, Press)] : [];
 
     /// <summary>Does what a click does.</summary>
     internal void Press() => Chrome.Click(this);

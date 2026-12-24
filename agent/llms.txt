@@ -271,7 +271,7 @@ npm install @vaporsoft-dev/design-system
 
 - A page of an app is `app-page`; `app` puts a sidebar and a status bar around it. See AppPage and SettingsRow in the index, and `agent/recipes/web`.
 - Copy the `html` of a component from the index and change the text. Do not invent classes: the ones that exist are in `classes`, and `variants` shows how they combine.
-- Each component lists its stylesheets in `css`: load `core.min.css` first, then those. Or write the page and let the check print the lines: `npx vaporsoft-check page.html --css`. `css/vaporsoft.min.css` holds everything (380 KB, 69 KB compressed) if you do not want to choose.
+- Each component lists its stylesheets in `css`: load `core.min.css` first, then those. Or write the page and let the check print the lines: `npx vaporsoft-check page.html --css`. `css/vaporsoft.min.css` holds everything (381 KB, 69 KB compressed) if you do not want to choose.
 - `data-theme` is `light` or `dark`, on `<html>` or on any wrapper.
 - Colours, when you draw something yourself: `var(--ink)`. The names are the same as for XAML, in lower case with dashes: `--line-strong`.
 - The script makes controls respond. It needs no setup, also for content added later. A `drop` gives its files with the event `vs:files`, and `vsFiles.open` asks for files your app lists; see the README of FileDrop and FilePicker. `vsDialog.open(dialog)` shows a `dlg` over the page and gives the `value` of the button that was pressed.

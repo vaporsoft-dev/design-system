@@ -99,12 +99,12 @@ static class Chrome
         if (dark) held.SetValue(ThemeVariantScope.RequestedThemeVariantProperty, ThemeVariant.Dark); else held.ClearValue(ThemeVariantScope.RequestedThemeVariantProperty);
     }
     /// <summary>A menu bar has no keys to list: it leaves the bar last.</summary>
-    public static IEnumerable<ChromeEntry> EntriesOf(Control held) =>
+    public static ChromeEntry[] EntriesOf(Control held) =>
         held is Button { IsEnabled: true } button ? [new(Icon.GetLead(button), NameOf(button) ?? button.Content?.ToString() ?? "", () => { button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); if (button.Command?.CanExecute(button.CommandParameter) == true) button.Command.Execute(button.CommandParameter); })] : [];
 
     // ---------- menus and windows ----------
 
-    public static MenuFlyout Make(IReadOnlyList<ChromeEntry> entries)
+    public static MenuFlyout Make(ChromeEntry[] entries)
     {
         var menu = new MenuFlyout { Placement = PlacementMode.BottomEdgeAlignedRight };
         foreach (var entry in entries)
@@ -131,7 +131,7 @@ static class Chrome
     public static void Open(FlyoutBase menu, Control at) => menu.ShowAt(at);
 
     /// <summary>The other windows of the app.</summary>
-    public static IReadOnlyList<(string Title, Action Show)> Others(Control at)
+    public static (string Title, Action Show)[] Others(Control at)
     {
         var mine = TopLevel.GetTopLevel(at);
         return Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime app

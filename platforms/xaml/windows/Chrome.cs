@@ -159,7 +159,7 @@ static class Chrome
     public static void Empty(FrameworkElement box) { if (box is Border border) { if (border.Child is Grid both) both.Children.Clear(); border.Child = null; } }
 
     /// <summary>A menu bar has no keys to list: it leaves the bar last.</summary>
-    public static IEnumerable<ChromeEntry> EntriesOf(FrameworkElement held) =>
+    public static ChromeEntry[] EntriesOf(FrameworkElement held) =>
         held is Button { IsEnabled: true } button ? [new(Icon.GetLead(button), NameOf(button) ?? button.Content?.ToString() ?? "", () => Press(button))] : [];
 
 #if WINUI
@@ -174,7 +174,7 @@ static class Chrome
 
     // ---------- menus and windows ----------
 
-    public static Menu Make(IReadOnlyList<ChromeEntry> entries)
+    public static Menu Make(ChromeEntry[] entries)
     {
         var menu = new Menu();
         foreach (var entry in entries)
@@ -210,13 +210,13 @@ static class Chrome
     public static void Open(FlyoutBase menu, FrameworkElement at) => menu.ShowAt(at, new() { Placement = FlyoutPlacementMode.BottomEdgeAlignedRight });
 
     /// <summary>The other windows of the app: those that follow its theme.</summary>
-    public static IReadOnlyList<(string Title, Action Show)> Others(FrameworkElement at) =>
+    public static (string Title, Action Show)[] Others(FrameworkElement at) =>
         [.. VaporsoftTheme.Open.Where(w => at.XamlRoot != null && w.Content?.XamlRoot != at.XamlRoot).Select(w => (w.Title, (Action)w.Activate))];
 #else
     public static void Open(ContextMenu menu, FrameworkElement at) => (menu.PlacementTarget, menu.Placement, menu.IsOpen) = (at, PlacementMode.Bottom, true);
 
     /// <summary>The other windows of the app.</summary>
-    public static IReadOnlyList<(string Title, Action Show)> Others(FrameworkElement at)
+    public static (string Title, Action Show)[] Others(FrameworkElement at)
     {
         var mine = Window.GetWindow(at);
         return Application.Current is not { } app ? [] : [.. app.Windows.OfType<Window>().Where(w => w != mine && w.IsVisible && w.Owner == null).Select(w => (w.Title, (Action)(() =>

@@ -465,7 +465,7 @@ public partial class ChromeKey : Button
 /// <summary>The mark and name of the app as one key, with an arrow because it opens a menu.</summary>
 /// <remarks><para>Use: In AppWindow.Tools, for what belongs to the whole app: settings, updates, about. It takes the place of the seal and the title.</para><para>Not: For a menu bar with File and Edit; use AppWindow.Menu.</para></remarks>
 /// <example><code>
-/// &lt;vs:AppMenu&gt;&lt;vs:AppMenu.Menu&gt;&lt;MenuFlyout&gt;&lt;MenuItem Header="Settings"/&gt;&lt;MenuItem Header="About Sample"/&gt;&lt;/MenuFlyout&gt;&lt;/vs:AppMenu.Menu&gt;&lt;/vs:AppMenu&gt;
+/// &lt;vs:AppMenu&gt;&lt;vs:AppMenu.Menu&gt;&lt;ContextMenu&gt;&lt;MenuItem Header="Settings"/&gt;&lt;MenuItem Header="About Sample"/&gt;&lt;/ContextMenu&gt;&lt;/vs:AppMenu.Menu&gt;&lt;/vs:AppMenu&gt;
 /// </code></example>
 public partial class AppMenu : ChromeKey
 {

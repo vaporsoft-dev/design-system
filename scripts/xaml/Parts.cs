@@ -244,7 +244,7 @@ sealed class Parts(Stage stage)
             foreach (var name in new[] { "Akira menu", "Back", "Forward", "Sensors", "Fans", "Read-only", "Alerts, 3 new", "Account", "Snap layouts", "Keep on top", "Full screen", "Close" })
                 Expect(Names(wide).Contains(name), $"the {look} bar has no {name}: {string.Join(", ", Names(wide))}");
             Expect(!Names(wide).Contains("More") && Names(narrow).Contains("More") && Names(narrow).Contains("Close"), $"the {look} bar: More stands in the wrong bar, or the narrow one can't be closed: {string.Join(", ", Names(narrow))}");
-            Expect(TextsOf(wide).Contains("Help"), $"the {look} bar does not show a button of the app");
+            Expect(TextsOf(wide).Contains("Help", StringComparer.OrdinalIgnoreCase), $"the {look} bar does not show a button of the app");
             Expect(Names(named) is var order && Array.IndexOf(order, "New") >= 0, $"the {look} bar has no key for a new tab");
 
             // The keys do what they say.

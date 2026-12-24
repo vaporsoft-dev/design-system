@@ -75,7 +75,7 @@ public partial class WindowList
     /// <summary>Counts again. The bar asks for it when its window gets or loses the focus.</summary>
     internal void Recount()
     {
-        _others = Chrome.Others(this).Count;
+        _others = Chrome.Others(this).Length;
         if (Count != _others) Chrome.Set(this, CountProperty, _others);
         Chrome.Show(this, _others > 0);
     }
@@ -89,7 +89,7 @@ public partial class LoomProgress : IChromePart
     readonly TextBlock _text = Chrome.Text("", "Mono", 11, 0, FontWeights.Medium);
     ChromeSkin _skin = Chrome.Plain;
 
-    IEnumerable<ChromeEntry> IChromePart.Entries => [];
+    ChromeEntry[] IChromePart.Entries => [];
 
     void Init()
     {
@@ -151,7 +151,7 @@ public partial class PlateId : IChromePart
     readonly TextBlock _text = Chrome.Text("", "Mono", 10, 0.12, FontWeights.Medium);
     readonly Border _start = new() { BorderThickness = new Thickness(1, 1, 0, 0), Opacity = 0.65 }, _end = new() { BorderThickness = new Thickness(0, 0, 1, 1), Opacity = 0.65 };
 
-    IEnumerable<ChromeEntry> IChromePart.Entries => [];
+    ChromeEntry[] IChromePart.Entries => [];
 
     void Init()
     {
@@ -231,7 +231,7 @@ public partial class HistoryKeys : IChromePart
     /// <summary>Forward was pressed.</summary>
     public event EventHandler? Forward;
 
-    IEnumerable<ChromeEntry> IChromePart.Entries => [.. ((IChromePart)_back).Entries, .. ((IChromePart)_forward).Entries];
+    ChromeEntry[] IChromePart.Entries => [.. ((IChromePart)_back).Entries, .. ((IChromePart)_forward).Entries];
 
     void Init()
     {
@@ -271,7 +271,7 @@ public partial class ChromeGroup : IChromePart
     /// <summary>Hides the texts of keys with an icon.</summary>
     internal bool Tight { get; set { if (field == value) return; field = value; Set(); } }
 
-    IEnumerable<ChromeEntry> IChromePart.Entries => KeyRow.Of(this).Where(k => k != Last || Kind == KeyRole.Tab).SelectMany(k => ((IChromePart)k).Entries);
+    ChromeEntry[] IChromePart.Entries => [.. KeyRow.Of(this).Where(k => k != Last || Kind == KeyRole.Tab).SelectMany(k => ((IChromePart)k).Entries)];
 
     void Init()
     {

@@ -149,14 +149,14 @@ public partial class VsTitleBar
     }
 
     /// <summary>The places on the screen, as the web has them.</summary>
-    IReadOnlyList<ChromeEntry> Places =>
+    ChromeEntry[] Places =>
     [
         Place("Left half", 0, 0, 0.5, 1), Place("Right half", 0.5, 0, 0.5, 1), Place("Left two thirds", 0, 0, 2 / 3.0, 1), Place("Right third", 2 / 3.0, 0, 1 / 3.0, 1),
         Place("Left third", 0, 0, 1 / 3.0, 1), Place("Middle third", 1 / 3.0, 0, 1 / 3.0, 1), Place("Top right", 0.5, 0, 0.5, 0.5), Place("Bottom right", 0.5, 0.5, 0.5, 0.5),
     ];
     ChromeEntry Place(string name, double x, double y, double w, double h) { var zone = new Rect(x, y, w, h); return new(null, name, () => Request(VsWindowAction.Snap, zone), zone); }
 
-    static IEnumerable<ChromeEntry> Entries(Item item) => (item.Element as IChromePart)?.Entries ?? Chrome.EntriesOf(item.Element);
+    static ChromeEntry[] Entries(Item item) => (item.Element as IChromePart)?.Entries ?? Chrome.EntriesOf(item.Element);
 
     // ---------- state ----------
 
