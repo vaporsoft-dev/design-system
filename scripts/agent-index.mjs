@@ -9,6 +9,7 @@ import { join, dirname } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { CONTROLS, PLATFORM_CONTROLS } from './xaml/kit.mjs';
+import { dialect } from './xaml/dialect.mjs';
 import { variants } from './variants.mjs';
 import { partsFor, usedClasses } from '../agent/check.mjs';
 
@@ -19,7 +20,7 @@ const { version } = json('package.json');
 
 // ---------- Avalonia ----------
 const property = ([type, value, text, mode]) => {
-  const p = { type: Array.isArray(type) ? type.join(' | ') : type };
+  const p = { type: Array.isArray(type) ? type.join(' | ') : type === 'slot' ? 'object' : type };
   if (value !== null && value !== undefined) p.default = value;
   if (mode) p.mode = mode;
   return { ...p, text };
@@ -86,7 +87,9 @@ const icons = Object.fromEntries(manifest.map((i) => [i.name, [i.group.toLowerCa
 
 // ---------- WPF ----------
 const styles = [...read('platforms/xaml/wpf/Vaporsoft.Controls.xaml').matchAll(/x:Key="(Vs\.(?:Button|CheckBox|RadioButton|Switch|TextBox|TextArea|ComboBox|Slider)[\w.-]*)" TargetType="(\w+)"/g)].map(([, k]) => k);
-const wpf = { styles, snippets: Object.fromEntries(components.filter((c) => c.xaml?.wpf).map((c) => [c.name, `agent/snippets/${c.name}.xaml`])) };
+// The vs: controls are the same as in Avalonia; only what stands around them is written differently.
+const examples = (platform) => Object.fromEntries(Object.entries(CONTROLS).map(([name, c]) => [`vs:${name}`, dialect(platform, c.example)]));
+const wpf = { examples: examples('wpf'), styles, snippets: Object.fromEntries(components.filter((c) => c.xaml?.wpf).map((c) => [c.name, `agent/snippets/${c.name}.xaml`])) };
 
 // ---------- write ----------
 const lines = (items) => items.map((i) => JSON.stringify(i)).join(',\n');
@@ -101,7 +104,7 @@ const recipes = [
 for (const r of recipes) for (const f of [r.avalonia, r.web]) if (!existsSync(join(root, f))) throw new Error(`The recipe ${f} is missing`);
 const out = `{
 "name": "Vaporsoft design system", "version": "${version}",
-"about": "One component per line. avalonia: controls for Avalonia, properties with type, default and allowed values. web: HTML to copy, the stylesheets it needs and its classes. icons: name, then its group and words to search by.",
+"about": "One component per line. avalonia: controls for Avalonia, properties with type, default and allowed values. wpf: the vs: controls have the same names and properties there; its examples, styles and snippets. web: HTML to copy, the stylesheets it needs and its classes. icons: name, then its group and words to search by.",
 "recipes": ${JSON.stringify(recipes)},
 "avalonia": [
 ${lines(avalonia)}

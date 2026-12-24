@@ -27,7 +27,7 @@
           <vs:Section.Actions><vs:Status Kind="{Binding Kind}" Content="{Binding State}"/></vs:Section.Actions>
           <vs:Detail Title="Address" Value="{Binding Address}"/>
           <vs:Detail Title="System" Value="{Binding System}"/>
-          <vs:Detail Title="Memory" Value="{Binding Memory, StringFormat={}{0:N0} MB}"/>
+          <vs:Detail Title="Memory" Value="{Binding Memory}" Format="{}{0:N0} MB"/>
           <vs:Detail Title="Last seen" Value="{Binding LastSeen}"/>
         </vs:Section>
         <StackPanel Orientation="Horizontal" Spacing="8">

@@ -2,6 +2,26 @@
 
 Every package (npm `@vaporsoft-dev/design-system`, NuGet `Vaporsoft.DesignSystem.Wpf` and `Vaporsoft.DesignSystem.Avalonia`) shares one version, the one in `package.json`, tagged `v<version>` when released. Each change that raises the version adds its lines under that version's heading (see README, Versions).
 
+## 0.3.0-alpha
+
+New for WPF and WinUI 3:
+
+- WPF has the controls for whole pages that Avalonia has, with the same names and properties: `vs:AppWindow`, `AppPage`, `Section`, `SettingsRow`, `Sidebar`, `Table`, `DetailList`, `Stat`, `Meter`, `LineChart`, `Segments`, `ThemeSwitch`, `StatusBar`, `EmptyState`, `NotificationList`, `Toast` and the rest. A class of your own that derives from one keeps its look.
+- WPF's own `Menu`, `ContextMenu`, `ToolTip`, `ScrollBar`, `TabControl`, `ListBox`, `ProgressBar`, `Expander`, `PasswordBox`, `ToggleButton` and `Separator` have the look without a style.
+- `vs:Icon.Lead` puts an icon before the text of a WPF button or in a text field, and buttons write their labels in capitals.
+- Recipes for WPF: `agent/recipes/wpf`, a whole sample app.
+
+Changed:
+
+- `Stat` and `Detail` have `Format`, such as `Format="{}{0:N0} MB"`, because a binding's own StringFormat does nothing on a value that is no text.
+- Folders and places have drawings for 16 and 32 px, so they stay sharp in lists.
+- The previews use a fictional person as sample content.
+
+Fixed:
+
+- The text in a WPF text field starts where its placeholder stood; it stood 14 px too far to the right.
+- The places Desktop and Music in the file picker have an icon.
+
 ## 0.2.0-alpha
 
 New on the web, for Avalonia and for WPF:

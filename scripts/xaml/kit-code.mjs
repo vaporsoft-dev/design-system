@@ -1,10 +1,11 @@
-// Writes the properties of the Avalonia controls, with XML docs, from kit.mjs.
-// Behaviour is in the .cs files beside it, looks in Vaporsoft.Kit.axaml.
+// Writes the properties of the controls, with XML docs, from kit.mjs: Kit.g.cs for Avalonia, WPF and WinUI 3.
+// Behaviour is in the .cs files beside it and in windows/, looks in Vaporsoft.Kit.axaml or .xaml.
+import { dialect } from './dialect.mjs';
 import { CONTROLS, ENUMS } from './kit.mjs';
 
 const TYPES = {
   string: 'string?', object: 'object?', bool: 'bool', double: 'double', int: 'int', brush: 'IBrush?', list: 'IEnumerable?',
-  numbers: 'IEnumerable<double>?', Column: 'Column?', GridLength: 'GridLength', template: 'IDataTemplate?',
+  slot: 'object?', numbers: 'IEnumerable<double>?', Column: 'Column?', GridLength: 'GridLength', template: 'IDataTemplate?',
 };
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -47,21 +48,110 @@ function property(owner, name, [type, value, text, mode]) {
     `    public ${cs} ${name} { get => GetValue(${name}Property); set => SetValue(${name}Property, value); }\n`;
 }
 
+const docs = (platform, c) => [
+  `/// <summary>${esc(c.summary)}</summary>`,
+  `/// <remarks><para>Use: ${esc(c.use)}</para><para>Not: ${esc(c.not)}</para>${c.content ? `<para>Content: ${esc(c.content)}</para>` : ''}</remarks>`,
+  `/// <example><code>\n${esc(dialect(platform, c.example)).split('\n').map((l) => `/// ${l}`).join('\n')}\n/// </code></example>`,
+];
+
 function control(name, c) {
-  const doc = [
-    `/// <summary>${esc(c.summary)}</summary>`,
-    `/// <remarks><para>Use: ${esc(c.use)}</para><para>Not: ${esc(c.not)}</para>${c.content ? `<para>Content: ${esc(c.content)}</para>` : ''}</remarks>`,
-    `/// <example><code>\n${esc(c.example).split('\n').map((l) => `/// ${l}`).join('\n')}\n/// </code></example>`,
-  ];
+  const doc = docs('avalonia', c);
   const props = Object.entries(c.props || {}).map(([p, def]) => property(name, p, def));
   return `${doc.join('\n')}\npublic partial class ${name} : ${c.base}\n{\n    /// <summary>A class of your own that derives from this one keeps its look.</summary>\n    protected override Type StyleKeyOverride => typeof(${name});\n\n${props.join('\n')}}\n`;
 }
 
+// ---------- WPF and WinUI 3: dependency properties ----------
+// Written by hand there: Icon beside the theme, the file controls in Files.cs.
+const BY_HAND = { wpf: ['Icon', 'FileDrop', 'FilePicker'], winui: ['Icon', 'FileDrop', 'FilePicker', 'AppWindow'] };
+const PLATFORMS = {
+  wpf: {
+    using: ['System', 'System.Collections', 'System.Collections.Generic', 'System.Windows', 'System.Windows.Controls', 'System.Windows.Data', 'System.Windows.Media'],
+    // ThemeChoice stands beside the theme.
+    enums: (name) => name !== 'ThemeChoice',
+    bases: { TemplatedControl: 'Control', Control: 'FrameworkElement', StyledElement: 'FrameworkContentElement' },
+    binding: 'BindingBase?',
+    meta: (value, flags, changed) => `new FrameworkPropertyMetadata(${[value, flags, changed].filter(Boolean).join(', ')})`,
+    controls: 'new(AddLogicalChild, RemoveLogicalChild)',
+    flags: (base, mode) => [mode === 'TwoWay' && 'FrameworkPropertyMetadataOptions.BindsTwoWayByDefault', base === 'Control' && 'FrameworkPropertyMetadataOptions.AffectsRender'].filter(Boolean).join(' | '),
+    made: (name, base) => (['StyledElement', 'Window'].includes(base) ? '' : `    static ${name}() => DefaultStyleKeyProperty.OverrideMetadata(typeof(${name}), new FrameworkPropertyMetadata(typeof(${name})));\n\n`) +
+      `    /// <summary>Makes one with every property at its default.</summary>\n    public ${name}() => Made();\n\n`,
+  },
+  winui: {
+    using: ['System', 'System.Collections', 'System.Collections.Generic', 'Microsoft.UI.Xaml', 'Microsoft.UI.Xaml.Controls', 'Microsoft.UI.Xaml.Data', 'Microsoft.UI.Xaml.Media'],
+    enums: () => true,
+    bases: { TemplatedControl: 'Control', StyledElement: 'FrameworkElement', ListBox: 'ListView', ListBoxItem: 'ListViewItem' },
+    binding: 'Binding?',
+    meta: (value, flags, changed) => `new PropertyMetadata(${value}, ${changed})`,
+    controls: '[]',
+    flags: () => '',
+    made: (name, base) => `    /// <summary>Makes one with every property at its default.</summary>\n    public ${name}()\n    {\n` +
+      (base === 'StyledElement' ? '' : `        DefaultStyleKey = typeof(${name});\n`) + '        Made();\n    }\n\n',
+  },
+};
+const WINDOWS_TYPES = { ...TYPES, brush: 'Brush?', template: 'DataTemplate?', slot: 'object?' };
+
+function windowsDefault(type, value) {
+  if (value === 'NaN') return 'double.NaN';
+  if (Array.isArray(type)) return `${enumOf(type)}.${value}`;
+  if (type === 'GridLength') return 'new GridLength(1, GridUnitType.Star)';
+  if (type === 'string' && value !== null) return JSON.stringify(value);
+  if (type === 'double') return Number.isInteger(value) ? `${value}.0` : String(value);
+  return value === null ? 'null' : String(value);
+}
+
+function windowsProperty(platform, owner, base, name, [type, value, text, mode]) {
+  const p = PLATFORMS[platform];
+  const doc = `    /// <summary>${esc(text)}</summary>\n`;
+  if (type === 'binding') return `${doc}    public ${p.binding} ${name} { get; set; }\n`;
+  if (type === 'template') return `${doc}    public DataTemplate? ${name} { get; set; }\n`;
+  if (type === 'controls') return `${doc}    public ControlList ${name} => field ??= ${p.controls};\n`;
+  const cs = Array.isArray(type) ? enumOf(type) : WINDOWS_TYPES[type];
+  if (!cs) throw new Error(`kit.mjs: ${owner}.${name} has the unknown type ${type}`);
+  return `    /// <summary>Defines the <see cref="${name}"/> property.</summary>\n` +
+    `    public static readonly DependencyProperty ${name}Property = DependencyProperty.Register(\n` +
+    `        nameof(${name}), typeof(${cs.replace('?', '')}), typeof(${owner}), ${p.meta(windowsDefault(type, value), p.flags(base, mode), platform === 'wpf' && type === 'slot' ? 'OnSlotChanged' : 'OnChanged')});\n` +
+    `${doc}    public ${cs} ${name} { get => (${cs})GetValue(${name}Property); set => SetValue(${name}Property, value); }\n`;
+}
+
+// WPF: what a property holds belongs to the control, so names, resources and the data context reach it.
+function logical(name, c) {
+  const of = (...types) => Object.entries(c.props || {}).filter(([, [type]]) => types.includes(type)).map(([k]) => k);
+  if (!of('slot', 'controls').length) return '';
+  return (of('slot').length ? '    static void OnSlotChanged(DependencyObject o, DependencyPropertyChangedEventArgs e)\n    {\n' +
+    `        var owner = (${name})o;\n` +
+    '        if (e.OldValue is DependencyObject old && LogicalTreeHelper.GetParent(old) == owner) owner.RemoveLogicalChild(old);\n' +
+    '        if (e.NewValue is DependencyObject now && LogicalTreeHelper.GetParent(now) == null) owner.AddLogicalChild(now);\n' +
+    '        owner.Changed(e);\n    }\n' : '') +
+    `    /// <inheritdoc/>\n    protected override IEnumerator LogicalChildren => Kit.Children(this, base.LogicalChildren, [${[...of('slot'), ...of('controls').map((k) => `.. ${k}`)].join(', ')}]);\n\n`;
+}
+
+function windowsControl(platform, name, c) {
+  const p = PLATFORMS[platform];
+  const props = Object.entries(c.props || {}).map(([k, def]) => windowsProperty(platform, name, c.base, k, def));
+  return `${docs(platform, c).join('\n')}\npublic partial class ${name} : ${p.bases[c.base] || c.base}\n{\n${p.made(name, c.base)}` +
+    `    partial void Made();\n    partial void Changed(DependencyPropertyChangedEventArgs e);\n` +
+    `    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((${name})o).Changed(e);\n${platform === 'wpf' ? logical(name, c) : ''}\n${props.join('\n')}}\n`;
+}
+
+function windowsCode(platform) {
+  const p = PLATFORMS[platform];
+  const controls = Object.entries(CONTROLS).filter(([n]) => !BY_HAND[platform].includes(n));
+  return `// Generated by scripts/xaml/kit-code.mjs from scripts/xaml/kit.mjs. Do not edit.
+#nullable enable
+${p.using.map((u) => `using ${u};`).join('\n')}
+
+namespace Vaporsoft;
+
+${[...enumCode(p.enums), ...controls.map(([n, c]) => windowsControl(platform, n, c))].join('\n')}`;
+}
+
+// members without texts are written by hand elsewhere.
+const enumCode = (wanted = () => true) => Object.entries(ENUMS).filter(([, e]) => e[2] && wanted(e[0])).map(([values, [name, text, members]]) =>
+  `/// <summary>${esc(text)}</summary>\npublic enum ${name}\n{\n` +
+  values.split(',').map((m, k) => `    /// <summary>${esc(members[k])}</summary>\n    ${m},\n`).join('') + '}\n');
+
 /** [[path below platforms/xaml, text]] */
 export function kitCode() {
-  const enums = Object.entries(ENUMS).filter(([, e]) => e[2]).map(([values, [name, text, members]]) =>
-    `/// <summary>${esc(text)}</summary>\npublic enum ${name}\n{\n` +
-    values.split(',').map((m, k) => `    /// <summary>${esc(members[k])}</summary>\n    ${m},\n`).join('') + '}\n');
   const text = `// Generated by scripts/xaml/kit-code.mjs from scripts/xaml/kit.mjs. Do not edit.
 #nullable enable
 using System;
@@ -77,6 +167,6 @@ using Avalonia.Metadata;
 
 namespace Vaporsoft;
 
-${[...enums, ...Object.entries(CONTROLS).map(([n, c]) => control(n, c))].join('\n')}`;
-  return [['avalonia/Kit.g.cs', text]];
+${[...enumCode(), ...Object.entries(CONTROLS).map(([n, c]) => control(n, c))].join('\n')}`;
+  return [['avalonia/Kit.g.cs', text], ['wpf/Kit.g.cs', windowsCode('wpf')], ['winui/Kit.g.cs', windowsCode('winui')]];
 }

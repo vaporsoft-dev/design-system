@@ -14,6 +14,8 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../shared/*.cs" />
+    <!-- The code WPF and WinUI 3 share. -->
+    <Compile Include="../windows/*.cs" Link="%(Filename)%(Extension)" />
     <None Include="../README.md" Pack="true" PackagePath="/" />
     <!-- For AI agents: the guide, the index and every component, ready to paste. -->
     <None Include="../../../agent/llms.txt;../../../agent/index.json" Pack="true" PackagePath="agent" Visible="false" />

@@ -1,4 +1,4 @@
-// The controls of the WPF and Avalonia packages: the one place that says what
+// The controls for Avalonia, WPF and WinUI 3: the one place that says what
 // each is called, what it is for and which properties it has. From it come
 // the property code with its XML docs (kit-code.mjs) and the index agents read
 // (scripts/agent-index.mjs), so the two can't differ.
@@ -6,7 +6,8 @@
 //   web      the component in components/ with the same look
 //   use/not  when to pick the control, and what to pick instead
 //   props    name: [type, default, what it does]. "binding" is a path into an
-//            item of ItemsSource, "brush" a colour, an [array] the allowed values.
+//            item of ItemsSource, "brush" a colour, an [array] the allowed values,
+//            "slot" a control that stands in a place of its own.
 //   content  what goes between the tags
 //   events   name: what happened
 
@@ -22,12 +23,12 @@ export const CONTROLS = {
       Mark: ['string', null, 'The kanji on the seal in the title bar.'],
       Subtitle: ['string', null, 'Small text after the title, such as the document or the version.'],
       Look: [['System', 'Windows', 'Mac', 'Gnome', 'Studio'], 'System', 'How the title bar looks. System follows the computer; Studio is the ink bar of the Vaporsoft apps.'],
-      Menu: ['object', null, 'What stands after the title, such as a Menu.'],
-      Tabs: ['object', null, 'Tabs in the title bar: a TabStrip.'],
+      Menu: ['slot', null, 'What stands after the title, such as a Menu.'],
+      Tabs: ['slot', null, 'Tabs in the title bar: a TabStrip.'],
       Tools: ['controls', null, 'Buttons before the window keys.'],
-      Sidebar: ['object', null, 'What stands left of the page, usually a Sidebar.'],
+      Sidebar: ['slot', null, 'What stands left of the page, usually a Sidebar.'],
       SidebarWidth: ['double', 240, 'The width of the sidebar.'],
-      StatusBar: ['object', null, 'What stands below the page, usually a StatusBar.'],
+      StatusBar: ['slot', null, 'What stands below the page, usually a StatusBar.'],
     },
     example: `<vs:AppWindow xmlns="https://github.com/avaloniaui" xmlns:vs="urn:vaporsoft"
               Title="Sample" Mark="彰" Look="Studio" Width="1200" Height="800">
@@ -136,6 +137,7 @@ export const CONTROLS = {
     props: {
       Title: ['string', null, 'The name of the value.'],
       Value: ['object', null, 'The value.'],
+      Format: ['string', null, 'How the value is written, such as {}{0:N0} MB.'],
       Note: ['string', null, 'An explanation, shown by an info icon after the value.'],
       Group: ['string', null, 'The heading the row stands under. Set by DetailList.'],
     },
@@ -270,12 +272,13 @@ export const CONTROLS = {
     props: {
       Title: ['string', null, 'The name of the number. Shown in capitals.'],
       Value: ['object', null, 'The number.'],
+      Format: ['string', null, 'How the number is written, such as {}{0:0}.'],
       Unit: ['string', null, 'The unit, small after the number.'],
       Change: ['string', null, 'How it changed, such as +4 %.'],
       ChangeKind: [['Neutral', 'Ok', 'Warn', 'Danger', 'Info'], 'Neutral', 'The colour of the change.'],
       Icon: ['string', null, 'The name of an icon before the title.'],
     },
-    example: `<vs:Stat Title="Processor" Value="{Binding Load}" Unit="%" Icon="cpu"/>`,
+    example: `<vs:Stat Title="Processor" Value="{Binding Load}" Format="{}{0:0}" Unit="%" Icon="cpu"/>`,
   },
   Meter: {
     base: 'Control', web: 'Progress',
@@ -352,7 +355,7 @@ export const CONTROLS = {
     use: 'In AppWindow.StatusBar, for state that is always true: connection, counts, version.',
     not: 'For a message that passes; use a toast.',
     content: 'Status elements or text, from the left.',
-    props: { End: ['object', null, 'What stands at the far end.'] },
+    props: { End: ['slot', null, 'What stands at the far end.'] },
     example: `<vs:StatusBar End="1.4.1"><vs:Status Kind="Ok">Connected</vs:Status><TextBlock Text="312 processes"/></vs:StatusBar>`,
   },
   PlatformBadge: {

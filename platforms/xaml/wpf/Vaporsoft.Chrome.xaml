@@ -529,6 +529,9 @@
             <ContentPresenter Margin="12,0,0,0" VerticalAlignment="Stretch" WindowChrome.IsHitTestVisibleInChrome="True"
                               Content="{Binding (vs:VsChrome.TitleContent), RelativeSource={RelativeSource AncestorType=Window}}"
                               Visibility="{Binding (vs:VsChrome.TitleContent), RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Vs.Chrome.Visible}}"/>
+            <ContentPresenter Margin="12,0,0,0" VerticalAlignment="Stretch" WindowChrome.IsHitTestVisibleInChrome="True"
+                              Content="{Binding (vs:VsChrome.Tabs), RelativeSource={RelativeSource AncestorType=Window}}"
+                              Visibility="{Binding (vs:VsChrome.Tabs), RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Vs.Chrome.Visible}}"/>
           </StackPanel>
         </DockPanel>
       </Border>
@@ -567,6 +570,9 @@
             <ContentPresenter Margin="4,0,0,0" VerticalAlignment="Stretch" WindowChrome.IsHitTestVisibleInChrome="True"
                               Content="{Binding (vs:VsChrome.TitleContent), RelativeSource={RelativeSource AncestorType=Window}}"
                               Visibility="{Binding (vs:VsChrome.TitleContent), RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Vs.Chrome.Visible}}"/>
+            <ContentPresenter Margin="4,0,0,0" VerticalAlignment="Stretch" WindowChrome.IsHitTestVisibleInChrome="True"
+                              Content="{Binding (vs:VsChrome.Tabs), RelativeSource={RelativeSource AncestorType=Window}}"
+                              Visibility="{Binding (vs:VsChrome.Tabs), RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Vs.Chrome.Visible}}"/>
           </StackPanel>
           <ContentPresenter HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,8,0" WindowChrome.IsHitTestVisibleInChrome="True"
                             Content="{Binding (vs:VsChrome.Tools), RelativeSource={RelativeSource AncestorType=Window}}"/>
@@ -610,6 +616,9 @@
           <ContentPresenter Grid.Column="1" Margin="0,0,8,0" VerticalAlignment="Center" WindowChrome.IsHitTestVisibleInChrome="True"
                             Content="{Binding (vs:VsChrome.TitleContent), RelativeSource={RelativeSource AncestorType=Window}}"
                             Visibility="{Binding (vs:VsChrome.TitleContent), RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Vs.Chrome.Visible}}"/>
+          <ContentPresenter Grid.Column="1" Margin="0,0,8,0" VerticalAlignment="Center" WindowChrome.IsHitTestVisibleInChrome="True"
+                            Content="{Binding (vs:VsChrome.Tabs), RelativeSource={RelativeSource AncestorType=Window}}"
+                            Visibility="{Binding (vs:VsChrome.Tabs), RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Vs.Chrome.Visible}}"/>
           <StackPanel Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Center">
             <TextBlock x:Name="TitleText" Text="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}}" HorizontalAlignment="Center" FontFamily="{DynamicResource Vs.Font.Heading}"
                        FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource Vs.Brush.Ink}" TextTrimming="CharacterEllipsis"/>
@@ -711,6 +720,9 @@
             <ContentPresenter Margin="8,0,0,0" VerticalAlignment="Stretch" WindowChrome.IsHitTestVisibleInChrome="True"
                               Content="{Binding (vs:VsChrome.TitleContent), RelativeSource={RelativeSource AncestorType=Window}}"
                               Visibility="{Binding (vs:VsChrome.TitleContent), RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Vs.Chrome.Visible}}"/>
+            <ContentPresenter Margin="8,0,0,0" VerticalAlignment="Stretch" WindowChrome.IsHitTestVisibleInChrome="True"
+                              Content="{Binding (vs:VsChrome.Tabs), RelativeSource={RelativeSource AncestorType=Window}}"
+                              Visibility="{Binding (vs:VsChrome.Tabs), RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource Vs.Chrome.Visible}}"/>
           </StackPanel>
         </DockPanel>
       </Border>
@@ -734,7 +746,14 @@
         </Grid.RowDefinitions>
         <Control Focusable="False" IsTabStop="False" Template="{Binding (vs:VsChrome.BarTemplate), RelativeSource={RelativeSource TemplatedParent}}"/>
         <AdornerDecorator x:Name="Body" Grid.Row="1">
-          <ContentPresenter/>
+          <DockPanel>
+            <ContentPresenter DockPanel.Dock="Bottom" Content="{TemplateBinding vs:VsChrome.Footer}"/>
+            <Border DockPanel.Dock="Left" Width="{TemplateBinding vs:VsChrome.SidebarWidth}" Background="{DynamicResource Vs.Brush.Alt}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,1,0"
+                    Visibility="{TemplateBinding vs:VsChrome.Sidebar, Converter={StaticResource Vs.Chrome.Visible}}">
+              <ContentPresenter Content="{TemplateBinding vs:VsChrome.Sidebar}"/>
+            </Border>
+            <ContentPresenter/>
+          </DockPanel>
         </AdornerDecorator>
         <!-- ResizeMode="CanResizeWithGrip": a corner grip that resizes through the system. -->
         <Border x:Name="Grip" Grid.Row="1" Width="16" Height="16" HorizontalAlignment="Right" VerticalAlignment="Bottom" Background="Transparent" Visibility="Collapsed"

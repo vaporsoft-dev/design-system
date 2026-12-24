@@ -4,10 +4,16 @@
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <IsPackable>false</IsPackable>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../../platforms/xaml/wpf/Vaporsoft.DesignSystem.Wpf.csproj" />
+  </ItemGroup>
+  <!-- The recipes of the agent guide: they compile here, and Kit.cs opens every page. -->
+  <ItemGroup>
+    <Compile Include="../../../agent/recipes/wpf/*.cs" LinkBase="Recipes" />
+    <Page Include="../../../agent/recipes/wpf/*.xaml" LinkBase="Recipes" />
   </ItemGroup>
 </Project>

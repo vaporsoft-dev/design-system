@@ -1,7 +1,8 @@
 // npm run check:wpf (Windows only): opens every components/*/snippet.wpf.xaml in a window with the
 // package's dictionaries, in light and dark, and fails if one does not load.
-//   dotnet run --project scripts/xaml/wpfcheck -- <repo> [--only Name,Name] [--shots folder]
+//   dotnet run --project scripts/xaml/wpfcheck -- <repo> [--only Name,Name | --kit] [--theme Light] [--shots folder]
 //   dotnet run --project scripts/xaml/wpfcheck -- <repo> --file page.xaml --shots folder [--size 640x400]
+// Kit.cs checks the controls for whole pages, with the recipes and examples of agent/.
 // In a page, the element named Focused gets the keyboard focus and shows its focus ring.
 using System.IO;
 using System.Reflection;
@@ -13,7 +14,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 
-static class Program
+static partial class Program
 {
     [STAThread]
     static int Main(string[] args)
@@ -32,15 +33,18 @@ static class Program
         var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
         var errors = new List<string>();
         var count = 0;
-        foreach (var theme in new[] { "Light", "Dark" })
+        var kit = args.Contains("--kit");
+        foreach (var theme in new[] { "Light", "Dark" }.Where(t => (Option("--theme") ?? t) == t))
         {
             app.Resources = new Vaporsoft.VaporsoftTheme { Choice = Enum.Parse<Vaporsoft.ThemeChoice>(theme) };
-            if (only == null && Option("--file") == null) errors.AddRange(Plain(app).Select(e => $"plain controls ({theme.ToLower()}): {e}"));
-            if (only == null && Option("--file") == null) errors.AddRange(Files(shots, theme).Select(e => $"files ({theme.ToLower()}): {e}"));
+            var all = only == null && !kit && Option("--file") == null;
+            if (all) errors.AddRange(Plain(app).Select(e => $"plain controls ({theme.ToLower()}): {e}"));
+            if (all) errors.AddRange(Files(shots, theme).Select(e => $"files ({theme.ToLower()}): {e}"));
+            if (all || kit) errors.AddRange(Kit(repo, shots, theme).Select(e => $"kit ({theme.ToLower()}): {e}"));
             foreach (var page in pages)
             {
                 var name = page.EndsWith("snippet.wpf.xaml") ? Path.GetFileName(Path.GetDirectoryName(page))! : Path.GetFileNameWithoutExtension(page);
-                if (only != null && !only.Contains(name)) continue;
+                if (kit || only?.Contains(name) == false) continue;
                 count++;
                 try { Render(File.ReadAllText(page), size, shots == null ? null : Path.Combine(shots, $"{name}-{theme.ToLower()}.png")); }
                 catch (Exception e) { errors.Add($"{name} ({theme.ToLower()}): {(e.InnerException ?? e).Message.Split('\n')[0]}"); }
@@ -173,24 +177,36 @@ static class Program
 
     static void Shoot(Window window, string? shots, string name)
     {
+        // The window's root visual holds the adorners, so focus rings are in the picture.
+        Save((Visual)VisualTreeHelper.GetChild(window, 0), window.Width, window.Height, shots, name);
+    }
+
+    static void ShootElement(FrameworkElement element, string? shots, string name) => Save(element, element.ActualWidth, element.ActualHeight, shots, name);
+
+    static void Save(Visual visual, double width, double height, string? shots, string name)
+    {
         if (shots == null) return;
         const double scale = 1.5;
-        var picture = new RenderTargetBitmap((int)(window.Width * scale), (int)(window.Height * scale), 96 * scale, 96 * scale, PixelFormats.Pbgra32);
-        // The window's root visual holds the adorners, so focus rings are in the picture.
-        picture.Render((Visual)VisualTreeHelper.GetChild(window, 0));
+        var picture = new RenderTargetBitmap((int)(width * scale), (int)(height * scale), 96 * scale, 96 * scale, PixelFormats.Pbgra32);
+        picture.Render(visual);
         var png = new PngBitmapEncoder { Frames = { BitmapFrame.Create(picture) } };
         using var stream = File.Create(Path.Combine(shots, name + ".png"));
         png.Save(stream);
     }
 
-    static void Render(string xaml, double[] size, string? shot)
+    static object Parse(string xaml)
     {
-        // Snippets are pasted into a page, so they carry no namespaces of their own.
         var context = new ParserContext();
         context.XmlnsDictionary.Add("", "http://schemas.microsoft.com/winfx/2006/xaml/presentation");
         context.XmlnsDictionary.Add("x", "http://schemas.microsoft.com/winfx/2006/xaml");
         context.XmlnsDictionary.Add("vs", "clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Wpf");
-        var root = (FrameworkElement)XamlReader.Parse(xaml, context);
+        return XamlReader.Parse(xaml, context);
+    }
+
+    static void Render(string xaml, double[] size, string? shot)
+    {
+        // Snippets are pasted into a page, so they carry no namespaces of their own.
+        var root = (FrameworkElement)Parse(xaml);
         var frame = new Border { Padding = new Thickness(32), Child = root };
         frame.SetResourceReference(Border.BackgroundProperty, "Vs.Brush.Bg");
         var window = new Window
