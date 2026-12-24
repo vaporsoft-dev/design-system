@@ -1924,7 +1924,7 @@ p.legend span{display:flex;align-items:center;gap:8px}
 .dl-ps dl>div{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;min-height:36px;padding:0 12px;border-bottom:1px dashed var(--line)}
 .dl-ps dl>div:last-child{border-bottom:0}
 .dl-ps dt{font:12px var(--font-body);color:var(--soft)}
-.dl-ps dd{margin:0;display:flex;align-items:center;gap:8px;font:13px var(--font-body);color:var(--ink);min-width:0;overflow:clip visible;white-space:nowrap}
+.dl-ps dd{margin:0 0 0 -2px;padding-left:2px;display:flex;align-items:center;gap:8px;font:13px var(--font-body);color:var(--ink);min-width:0;overflow:clip visible;white-space:nowrap}
 .dl-ps dd>.i{width:12px;height:12px;color:var(--mute)}
 .dl-ps dd s{color:var(--mute);font:12px var(--font-mono)}
 .dl-ps .swc{width:10px;height:10px;background:var(--c);display:inline-block}
