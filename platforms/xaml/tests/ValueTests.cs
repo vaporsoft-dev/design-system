@@ -74,6 +74,31 @@ public class RangeSliderTests
         Assert.Equal(100, range.End);
     }
 
+    [AvaloniaTheory]
+    [InlineData(0, 100, 30)]
+    [InlineData(0.25, 2.25, 0.6)]
+    [InlineData(-9.5, 0.28, 3)]
+    public void A_partial_last_step_preserves_both_endpoints(double min, double max, double step)
+    {
+        var (stage, range) = Show(min, min + step, step);
+        using var _ = stage;
+        range.Minimum = min;
+        range.Maximum = max;
+        var knobs = range.GetVisualDescendants().OfType<RangeKnob>().ToList();
+        stage.Focus(knobs[1]);
+        stage.Press(Key.End);
+        var upper = (IRangeValueProvider)ControlAutomationPeer.CreatePeerForElement(knobs[1]);
+        Assert.Equal((max, max, max), (range.End, upper.Value, upper.Maximum));
+        stage.Focus(knobs[0]);
+        stage.Press(Key.End);
+        Assert.Equal(max, range.Start);
+        stage.Press(Key.Home);
+        Assert.Equal(min, range.Start);
+        upper.SetValue(min + step);
+        Drag(stage, range, step / (max - min) * 100, 100);
+        Assert.Equal(max, upper.Value);
+    }
+
     [AvaloniaFact]
     public void A_ramp_shows_in_both_sliders()
     {

@@ -1081,13 +1081,17 @@
   function rangeOf(el) { var t = el.querySelectorAll('.th'), n = function (a, d) { var v = t[0].getAttribute(a); return v == null ? d : +v; }; return { ends: t, min: n('aria-valuemin', 0), max: n('aria-valuemax', 100), start: +t[0].getAttribute('aria-valuenow'), end: +t[1].getAttribute('aria-valuenow') }; }
   function rangeSet(el, start, end) {
     var r = rangeOf(el), pc = function (v) { return r.max > r.min ? Math.max(0, Math.min(100, (v - r.min) / (r.max - r.min) * 100)) : 0; };
+    if (!Number.isFinite(start) || !Number.isFinite(end)) return;
+    var low = Math.min(start, end), high = Math.max(start, end);
+    start = Math.max(r.min, Math.min(r.max, low));
+    end = Math.max(r.min, Math.min(r.max, high));
     r.ends[0].setAttribute('aria-valuenow', start); r.ends[1].setAttribute('aria-valuenow', end);
     el.style.setProperty('--from', pc(start) + '%'); el.style.setProperty('--v', pc(end) - pc(start) + '%');
     if (start !== r.start || end !== r.end) tell(el, 'vs:range', { start: start, end: end });
   }
   function rangePut(el, i, v) {
     var r = rangeOf(el), step = +el.getAttribute('data-step') || 0;
-    if (step) v = +(r.min + Math.round((v - r.min) / step) * step).toFixed(10);
+    if (step > 0 && Number.isFinite(step) && v > r.min && v < r.max) v = +(r.min + Math.round((v - r.min) / step) * step).toFixed(10);
     v = Math.max(r.min, Math.min(r.max, v));
     if (i) rangeSet(el, r.start, Math.max(v, r.start)); else rangeSet(el, Math.min(v, r.end), r.end);
   }
@@ -1095,7 +1099,7 @@
     var el = closest(e.target, '.rng'), take = null; if (!el || disabled(el)) return;
     var from = rangeOf(el);
     follow(el, e, function (x) {
-      var v = from.min + (from.max - from.min) * x, a = Math.abs(v - from.start), b = Math.abs(v - from.end);
+      var v = x === 1 ? from.max : from.min + (from.max - from.min) * x, a = Math.abs(v - from.start), b = Math.abs(v - from.end);
       // The nearer end; when both are at one place the way it goes decides.
       if (take === null) take = a < b ? 0 : a > b ? 1 : v < from.start ? 0 : v > from.end ? 1 : from.start < from.end ? 0 : null;
       if (take === null) return;

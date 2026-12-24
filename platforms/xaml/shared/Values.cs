@@ -8,10 +8,16 @@ namespace Vaporsoft
     /// <summary>A range between two limits.</summary>
     internal static class RangeSums
     {
+        /// <summary>A pointer position on the rail, preserving the exact decimal endpoints.</summary>
+        internal static double At(double fraction, double min, double max) =>
+            fraction <= 0 ? min : fraction >= 1 ? max : min + (max - min) * fraction;
+
         /// <summary>The value on a step, counted from the minimum, and within the limits.</summary>
         internal static double Snap(double value, double min, double max, double step)
         {
-            if (!(max > min)) return min;
+            if (!(max > min) || value <= min) return min;
+            // The endpoint is reachable even if it is not a whole step from min.
+            if (value >= max) return max;
             // As a decimal, or a step of 0.1 would give 0.30000000000000004.
             if (step > 0) value = Math.Round(min + Math.Round((value - min) / step) * step, 10);
             return Math.Max(min, Math.Min(max, value));

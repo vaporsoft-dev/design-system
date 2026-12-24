@@ -125,6 +125,31 @@ window.partsCheck = {};
     el.dataset.step = '25'; vsRange.set(el, 0, 100); key(b, 'ArrowLeft'); is('steps', now(), [0, 75]);
     is('it says so', log.pop(), [0, 75]);
     is('where it shows', [el.style.getPropertyValue('--from'), el.style.getPropertyValue('--v')], ['0%', '75%']);
+
+    // A partial final step must not leave the far edge unreachable.
+    el.dataset.step = '30'; key(b, 'End'); is('End at a partial step', now(), [0, 100]);
+    key(a, 'End'); is('both thumbs can reach the exact maximum', now(), [100, 100]);
+    key(a, 'Home'); is('Home at a partial step', now(), [0, 100]);
+    vsRange.set(el, 30, 60); is('drag to far edge', drag(60, 100), [30, 100]);
+    for (const thumb of [a, b]) {
+      thumb.setAttribute('aria-valuemin', '0.25'); thumb.setAttribute('aria-valuemax', '2.25');
+    }
+    el.dataset.step = '0.6'; vsRange.set(el, 0.85, 1.45);
+    key(a, 'Home'); key(b, 'End'); is('decimal steps with a nonzero minimum', now(), [0.25, 2.25]);
+
+    // API writes describe a pair, not a user move. Accept off-grid values.
+    vsRange.set(el, 1.75, 0.75);
+    is('sorted API values match the event and paint', [now(), log.at(-1), el.style.getPropertyValue('--from'), el.style.getPropertyValue('--v')], [[0.75, 1.75], [0.75, 1.75], '25%', '50%']);
+    vsRange.set(el, -5, 120);
+    is('limited API values match the event, fill and ARIA', [now(), log.at(-1), el.style.getPropertyValue('--v'), a.getAttribute('aria-valuenow'), b.getAttribute('aria-valuenow')], [[0.25, 2.25], [0.25, 2.25], '100%', '0.25', '2.25']);
+    const count = log.length;
+    vsRange.set(el, Infinity, 1); vsRange.set(el, 1, NaN); vsRange.set(el, -5, 120);
+    is('invalid or unchanged pair sends no event', [now(), log.length], [[0.25, 2.25], count]);
+    for (const thumb of [a, b]) {
+      thumb.setAttribute('aria-valuemin', '-9.5'); thumb.setAttribute('aria-valuemax', '0.28');
+    }
+    el.dataset.step = '3'; vsRange.set(el, -9.5, -3.5);
+    is('the rail edge maps to the exact decimal endpoint', drag(60, 100), [-9.5, 0.28]);
   };
 
   parts.SizeField = async (page, is) => {

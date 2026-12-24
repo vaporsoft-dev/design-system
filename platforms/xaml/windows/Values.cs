@@ -157,7 +157,7 @@ public partial class RangeSlider
         else Kit.Write(this, EndProperty, Math.Max(value, Math.Min(Start, End)));
     }
 
-    double ValueAt(Point at) => _rail is { ActualWidth: > 0 } ? Minimum + (Maximum - Minimum) * Math.Clamp(at.X / _rail.ActualWidth, 0, 1) : Minimum;
+    double ValueAt(Point at) => _rail is { ActualWidth: > 0 } ? RangeSums.At(at.X / _rail.ActualWidth, Minimum, Maximum) : Minimum;
 
     void Drag(double at)
     {
