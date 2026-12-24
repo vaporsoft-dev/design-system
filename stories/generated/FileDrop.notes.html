@@ -12,7 +12,7 @@
 }));</code></pre>
 <p><code>f.signal</code> is aborted by Cancel and Remove. <code>f.done('Imported')</code> replaces the word Done.</p>
 <p>A file dropped beside the well does not replace the page.</p>
-<h3>Avalonia and WPF</h3>
+<h3>Avalonia, WPF and WinUI 3</h3>
 <p>The same well is a control, <code>vs:FileDrop</code>. A click on it opens the FilePicker.</p>
 <pre><code>&lt;vs:FileDrop Accept="Images: .png .svg; Archives: .zip" MaxSize="50" Hint="PNG, SVG or ZIP, up to 50 MB" Added="OnAdded"/&gt;</code></pre>
 <pre><code>async void OnAdded(object? sender, FilesAddedEventArgs e)

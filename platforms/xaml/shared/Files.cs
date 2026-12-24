@@ -1,4 +1,4 @@
-// What FileDrop and FilePicker do, for WPF and Avalonia alike: names, sizes and types of files,
+// What FileDrop and FilePicker do, for WPF, WinUI 3 and Avalonia alike: names, sizes and types of files,
 // the state of a dropped file, and the folder a picker is in. The looks are with each package.
 #nullable enable
 using System;
@@ -43,10 +43,14 @@ namespace Vaporsoft
     }
 
     /// <summary>One file in a <see cref="FileDrop"/>, and how far your app is with it. Its members work from any thread.</summary>
-    public sealed class DroppedFile : INotifyPropertyChanged
+    public sealed partial class DroppedFile : INotifyPropertyChanged
     {
         readonly CancellationTokenSource _stop = new();
         double _progress;
+#if WINUI
+        // A binding of WinUI may only hear of a change on the thread of its window.
+        readonly Microsoft.UI.Dispatching.DispatcherQueue? _window = Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread();
+#endif
 
         internal DroppedFile(string path)
         {
@@ -110,6 +114,9 @@ namespace Vaporsoft
         void Show(string note, bool sending = false, bool done = false, bool failed = false, bool retry = false)
         {
             (Note, IsSending, IsDone, IsFailed, CanRetry) = (note, sending, done, failed, retry);
+#if WINUI
+            if (_window is { HasThreadAccess: false }) { _window.TryEnqueue(() => PropertyChanged?.Invoke(this, new(null))); return; }
+#endif
             PropertyChanged?.Invoke(this, new(null));
         }
     }
@@ -153,7 +160,7 @@ namespace Vaporsoft
         void Retry(DroppedFile file)
         {
             file.Again();
-            Added?.Invoke(this, new([file]));
+            Added?.Invoke(this, new(new[] { file }));
         }
 
         string Release(int count) => count > 1 && Multiple ? $"Release to add {count} files" : "Release to add the file";
@@ -251,7 +258,7 @@ namespace Vaporsoft
     enum FileSort { Name, Modified, Size }
 
     // The folder a picker is in, what its list shows and what it says.
-    sealed class FileBrowser : INotifyPropertyChanged
+    sealed partial class FileBrowser : INotifyPropertyChanged
     {
         static readonly StringComparer Names = StringComparer.Create(CultureInfo.CurrentCulture, CompareOptions.IgnoreCase | CompareOptions.NumericOrdering);
         static readonly StringComparison PathCase = OperatingSystem.IsLinux() ? StringComparison.Ordinal : StringComparison.OrdinalIgnoreCase;
@@ -278,7 +285,7 @@ namespace Vaporsoft
             var types = mode == FilePickerMode.Folder ? [] : FileType.Parse(accept);
             if (types.Count > 0 && mode == FilePickerMode.Open)
             {
-                if (types.Count > 1) types.Insert(0, new("All of these types", [.. types.SelectMany(t => t.Types)]));
+                if (types.Count > 1) types.Insert(0, new("All of these types", types.SelectMany(t => t.Types).ToArray()));
                 types.Add(new("All files", []));
             }
             (Mode, Types, Multiple, _type) = (mode, types, multiple && mode == FilePickerMode.Open, types.FirstOrDefault());
@@ -354,7 +361,7 @@ namespace Vaporsoft
             Places = await Task.Run(Folders);
             Changed(nameof(Places));
             Changed(nameof(Place));
-            try { Places = [.. Places, .. await Task.Run(Drives)]; }
+            try { Places = Places.Concat(await Task.Run(Drives)).ToArray(); }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return; }
             Changed(nameof(Places));
             Changed(nameof(Place));
@@ -366,11 +373,11 @@ namespace Vaporsoft
             var all = new[]
             {
                 new FilePlace("Home", Home, "home"),
-                Of("Desktop", Environment.SpecialFolder.DesktopDirectory, "desktop"),
+                Of("Desktop", Environment.SpecialFolder.DesktopDirectory, "monitor"),
                 Of("Documents", Environment.SpecialFolder.MyDocuments, "file-text"),
                 new FilePlace("Downloads", System.IO.Path.Combine(Home, "Downloads"), "download"),
                 Of("Pictures", Environment.SpecialFolder.MyPictures, "image"),
-                Of("Music", Environment.SpecialFolder.MyMusic, "music"),
+                Of("Music", Environment.SpecialFolder.MyMusic, "headphones"),
                 Of("Videos", Environment.SpecialFolder.MyVideos, "film"),
             };
             return [.. all.Where(f => Directory.Exists(f.Path)).DistinctBy(f => f.Path)];
@@ -427,7 +434,7 @@ namespace Vaporsoft
                 (_, true) => ordered.ThenByDescending(f => f.Name, Names),
                 _ => ordered,
             };
-            Entries = [.. ordered.ThenBy(f => f.Name, Names)];
+            Entries = ordered.ThenBy(f => f.Name, Names).ToArray();
             Selection = [];
             Ask(null);
             if (!read || Entries.Count > 0) Say(null, null);
@@ -490,19 +497,19 @@ namespace Vaporsoft
             if (chosen.Length > 0 && Mode != FilePickerMode.Save) return chosen;
 
             var name = _name.Trim();
-            if (name.Length == 0) return Mode == FilePickerMode.Folder ? [Path] : null;
+            if (name.Length == 0) return Mode == FilePickerMode.Folder ? new[] { Path } : null;
             // A whole path works too.
             var path = System.IO.Path.GetFullPath(name.Replace("\0", ""), Path);
             if (Directory.Exists(path))
             {
-                if (Mode == FilePickerMode.Folder) return [path];
+                if (Mode == FilePickerMode.Folder) return new[] { path };
                 _ = Go(path);
                 return null;
             }
             if (Mode == FilePickerMode.Folder) { Ask($"There is no folder “{name}” here."); return null; }
             if (Mode == FilePickerMode.Open)
             {
-                if (File.Exists(path)) return [path];
+                if (File.Exists(path)) return new[] { path };
                 Ask($"There is no “{name}” here.");
                 return null;
             }
@@ -511,7 +518,7 @@ namespace Vaporsoft
             if (file.Length == 0 || file.AsSpan().IndexOfAny("\\/:*?\"<>|") >= 0) { Ask("A name can’t have any of these: \\ / : * ? \" < > |"); return null; }
             if (!Directory.Exists(System.IO.Path.GetDirectoryName(path))) { Ask($"There is no folder “{System.IO.Path.GetDirectoryName(path)}”."); return null; }
             if (_type is { Types: [var first, ..] } && !_type.Has(file)) path += "." + first;
-            if (!File.Exists(path) || _replace) return [path];
+            if (!File.Exists(path) || _replace) return new[] { path };
             Ask($"{System.IO.Path.GetFileName(path)} is already here. Replace it?", replace: true);
             return null;
         }

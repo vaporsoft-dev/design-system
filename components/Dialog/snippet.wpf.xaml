@@ -13,7 +13,7 @@
       </Grid>
     </Border>
     <Border Padding="24,8,24,16">
-      <TextBlock Text="Description text." FontSize="14" Foreground="{DynamicResource Vs.Brush.Soft}" LineHeight="22.4" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+      <TextBlock Text="Description text." FontSize="14" Foreground="{DynamicResource Vs.Brush.Soft}" LineHeight="22.4" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-2"/>
     </Border>
     <Border Background="{DynamicResource Vs.Brush.Well}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,1,0,0" Padding="16,12">
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">

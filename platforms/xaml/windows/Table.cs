@@ -1,0 +1,584 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Collections.Specialized;
+using System.ComponentModel;
+using System.Linq;
+using System.Threading;
+#if WINUI
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation;
+using Microsoft.UI.Xaml.Automation.Peers;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Data;
+using Microsoft.UI.Xaml.Input;
+using Microsoft.UI.Xaml.Markup;
+using Windows.Foundation;
+using DispatcherQueuePriority = Microsoft.UI.Dispatching.DispatcherQueuePriority;
+using VirtualKey = Windows.System.VirtualKey;
+using BindingBase = Microsoft.UI.Xaml.Data.Binding;
+using ListBase = Microsoft.UI.Xaml.Controls.ListView;
+using RowBase = Microsoft.UI.Xaml.Controls.ListViewItem;
+#else
+using System.Windows;
+using System.Windows.Automation;
+using System.Windows.Automation.Peers;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Input;
+using System.Windows.Markup;
+using System.Windows.Threading;
+using ListBase = System.Windows.Controls.ListBox;
+using RowBase = System.Windows.Controls.ListBoxItem;
+#endif
+
+namespace Vaporsoft;
+
+/// <summary>Says which row of a <see cref="Table"/> was activated.</summary>
+/// <param name="item">The item of the row.</param>
+public sealed partial class TableRowEventArgs(object? item) : EventArgs
+{
+    /// <summary>The item of the row.</summary>
+    public object? Item => item;
+}
+
+[TemplatePart(Name = "PART_Body", Type = typeof(FrameworkElement))]
+[TemplatePart(Name = "PART_Header", Type = typeof(TableCells))]
+[TemplatePart(Name = "PART_Rows", Type = typeof(TableRows))]
+#if WINUI
+[ContentProperty(Name = nameof(Columns))]
+#else
+[ContentProperty(nameof(Columns))]
+#endif
+public partial class Table
+{
+    // The list shows slots, one for each place in it. Sorting puts another item
+    // in a slot, so the rows on screen stay and only their texts change.
+    internal sealed partial class Slot
+    {
+        public object? Item;
+        public TableRow? Row;
+    }
+
+    // Many slots at once cost one message, not one each.
+    sealed partial class Slots : ObservableCollection<Slot>
+    {
+        const int Few = 32;
+
+        public void Fit(object?[] items)
+        {
+            if (Math.Abs(items.Length - Count) <= Few)
+            {
+                while (Count > items.Length) RemoveAt(Count - 1);
+                while (Count < items.Length) Add(new Slot { Item = items[Count] });
+                return;
+            }
+            while (Items.Count > items.Length) Items.RemoveAt(Items.Count - 1);
+            while (Items.Count < items.Length) Items.Add(new Slot { Item = items[Items.Count] });
+            OnPropertyChanged(new(nameof(Count)));
+            OnPropertyChanged(new("Item[]"));
+            OnCollectionChanged(new(NotifyCollectionChangedAction.Reset));
+        }
+    }
+
+    const double HeaderHeight = 32;
+    const int RowsInStack = 12;
+
+    readonly Slots _slots = [];
+    readonly HashSet<INotifyPropertyChanged> _watched = new(ReferenceEqualityComparer.Instance);
+    readonly Probe _probe = new();
+    TableRows? _rows;
+    TableCells? _header;
+    FrameworkElement? _body;
+    int _waiting;
+    bool _live, _updating;
+    double _rowWidth = double.NaN, _laidOut = double.NaN;
+    double[] _edges = [0];
+
+    /// <summary>The columns, from left to right.</summary>
+    public ObservableCollection<Column> Columns { get; } = [];
+
+    /// <summary>A row was double-clicked, or Enter was pressed on it.</summary>
+    public event EventHandler<TableRowEventArgs>? Activated;
+
+    /// <summary>Defines the <see cref="IsEmpty"/> property.</summary>
+    public static readonly DependencyProperty IsEmptyProperty = Kit.State<Table>(nameof(IsEmpty), true);
+    /// <summary>Whether there are no rows.</summary>
+    public bool IsEmpty => (bool)GetValue(IsEmptyProperty);
+
+    /// <summary>Defines the <see cref="IsInner"/> property.</summary>
+    public static readonly DependencyProperty IsInnerProperty = Kit.State<Table>(nameof(IsInner));
+    /// <summary>Whether it stands in a section, which has the box.</summary>
+    public bool IsInner => (bool)GetValue(IsInnerProperty);
+
+    /// <summary>The items in the order in which they are shown.</summary>
+    public IEnumerable<object?> Items => _slots.Select(s => s.Item);
+
+    partial void Made()
+    {
+        Columns.CollectionChanged += (_, e) =>
+        {
+#if !WINUI
+            foreach (var gone in e.OldItems?.OfType<Column>() ?? []) RemoveLogicalChild(gone);
+            foreach (var column in e.NewItems?.OfType<Column>() ?? []) AddLogicalChild(column);
+#endif
+            ColumnsChanged();
+        };
+        Loaded += (_, _) => Live(true);
+        Unloaded += (_, _) => Live(false);
+    }
+
+#if !WINUI
+    /// <inheritdoc/>
+    protected override IEnumerator LogicalChildren => Kit.Children(this, base.LogicalChildren, [.. Columns]);
+#endif
+
+    partial void Changed(DependencyPropertyChangedEventArgs e)
+    {
+        if (e.Property == ItemsSourceProperty)
+        {
+            if (e.OldValue is INotifyCollectionChanged before) before.CollectionChanged -= SourceChanged;
+            if (_live && e.NewValue is INotifyCollectionChanged now) now.CollectionChanged += SourceChanged;
+            Refresh();
+        }
+        else if (e.Property == SortColumnProperty || e.Property == SortDescendingProperty) Sorted();
+        else if (e.Property == SelectedItemProperty) Select(scroll: true);
+        else if (e.Property == RowHeightProperty) InvalidateMeasure();
+    }
+
+    // ---------- rows ----------
+
+    // Listens to the items only while the table is on screen, so it does not keep them alive.
+    void Live(bool live)
+    {
+        if (live == _live) return;
+        _live = live;
+        if (ItemsSource is INotifyCollectionChanged source)
+        {
+            if (live) source.CollectionChanged += SourceChanged;
+            else source.CollectionChanged -= SourceChanged;
+        }
+        if (live)
+        {
+            SetValue(IsInnerProperty, Kit.IsInner(this));
+            Refresh();
+        }
+        else Watch([]);
+    }
+
+    void SourceChanged(object? sender, NotifyCollectionChangedEventArgs e) => RefreshSoon();
+
+    void ItemChanged(object? sender, PropertyChangedEventArgs e) => RefreshSoon();
+
+    // Many changes in a row cost one refresh. Items may change on any thread.
+    void RefreshSoon()
+    {
+        if (Interlocked.Exchange(ref _waiting, 1) != 0) return;
+#if WINUI
+        DispatcherQueue.TryEnqueue(DispatcherQueuePriority.Low, Refresh);
+#else
+        Dispatcher.BeginInvoke(Refresh, DispatcherPriority.Background);
+#endif
+    }
+
+    void Refresh()
+    {
+        Volatile.Write(ref _waiting, 0);
+        var items = Sort(ItemsSource?.Cast<object?>().ToArray() ?? []);
+        _updating = true;
+        for (var i = 0; i < Math.Min(_slots.Count, items.Length); i++)
+        {
+            if (ReferenceEquals(_slots[i].Item, items[i])) continue;
+            _slots[i].Item = items[i];
+            _slots[i].Row?.Show(items[i]);
+        }
+        _slots.Fit(items);
+        SetValue(IsEmptyProperty, items.Length == 0);
+        // The order can change with a value, but only in a sorted table.
+        Watch(_live && SortColumn != null ? items : []);
+        _updating = false;
+        if (SelectedItem != null && Array.IndexOf(items, SelectedItem) < 0) Kit.Write(this, SelectedItemProperty, null);
+        else Select(scroll: false);
+        InvalidateMeasure();
+    }
+
+    void Watch(object?[] items)
+    {
+        var now = new HashSet<INotifyPropertyChanged>(items.OfType<INotifyPropertyChanged>(), ReferenceEqualityComparer.Instance);
+        foreach (var gone in _watched.Where(w => !now.Contains(w)).ToArray()) { gone.PropertyChanged -= ItemChanged; _watched.Remove(gone); }
+        foreach (var item in now) if (_watched.Add(item)) item.PropertyChanged += ItemChanged;
+    }
+
+    // ---------- sorting ----------
+
+    object?[] Sort(object?[] items) =>
+        SortColumn is { } column && (column.SortBinding ?? column.Binding) is { } binding ? Numbers.Sort(items, _probe.Read(binding, items), SortDescending) : items;
+
+    // Reads a binding for one item after the other.
+    sealed partial class Probe : FrameworkElement
+    {
+        static readonly DependencyProperty ValueProperty = DependencyProperty.Register("Value", typeof(object), typeof(Probe), new PropertyMetadata(null));
+
+        public object?[] Read(BindingBase binding, object?[] items)
+        {
+            var values = new object?[items.Length];
+            if (items.Length == 0) return values;
+            DataContext = items[0];
+            SetBinding(ValueProperty, binding);
+            for (var i = 0; i < items.Length; i++)
+            {
+                DataContext = items[i];
+                values[i] = GetValue(ValueProperty);
+            }
+            ClearValue(ValueProperty);
+            DataContext = null;
+            return values;
+        }
+    }
+
+    internal void SortBy(Column column)
+    {
+        if (!column.CanSort) return;
+        if (SortColumn == column) Kit.Write(this, SortDescendingProperty, !SortDescending);
+        else
+        {
+            Kit.Write(this, SortDescendingProperty, column.IsNumber);
+            Kit.Write(this, SortColumnProperty, column);
+        }
+    }
+
+    void Sorted()
+    {
+        if (_header != null) foreach (var h in _header.Children.OfType<TableHeader>()) h.ShowSort(SortColumn == h.Column, SortDescending);
+        Refresh();
+    }
+
+    // ---------- selection and keys ----------
+
+    void Select(bool scroll)
+    {
+        if (_rows == null || _updating) return;
+        var index = -1;
+        for (var i = 0; SelectedItem != null && index < 0 && i < _slots.Count; i++) if (Equals(_slots[i].Item, SelectedItem)) index = i;
+        _updating = true;
+        _rows.SelectedIndex = index;
+        if (scroll && index >= 0) _rows.ScrollIntoView(_slots[index]);
+        _updating = false;
+    }
+
+    void RowSelected(object sender, SelectionChangedEventArgs e)
+    {
+        if (_updating) return;
+        var index = _rows!.SelectedIndex;
+        _updating = true;
+        Kit.Write(this, SelectedItemProperty, index >= 0 && index < _slots.Count ? _slots[index].Item : null);
+        _updating = false;
+    }
+
+#if WINUI
+    void KeyPressed(object sender, KeyRoutedEventArgs e)
+    {
+        var enter = e.Key == VirtualKey.Enter;
+#else
+    void KeyPressed(object sender, KeyEventArgs e)
+    {
+        var enter = e.Key == Key.Enter;
+#endif
+        if (!enter || _rows!.SelectedIndex < 0) return;
+        Activate(_slots[_rows.SelectedIndex].Item);
+        e.Handled = true;
+    }
+
+    internal void Activate(object? item) => Activated?.Invoke(this, new(item));
+
+    // ---------- layout ----------
+
+    /// <inheritdoc/>
+#if WINUI
+    protected
+#else
+    public
+#endif
+    override void OnApplyTemplate()
+    {
+        base.OnApplyTemplate();
+        _header = (TableCells)GetTemplateChild("PART_Header");
+        _header.Table = this;
+        _header.IsHeader = true;
+        _body = (FrameworkElement)GetTemplateChild("PART_Body");
+        _rows = (TableRows)GetTemplateChild("PART_Rows");
+        _rows.Table = this;
+        _rows.ItemsSource = _slots;
+        _rows.SelectionChanged += RowSelected;
+        _rows.PreviewKeyDown += KeyPressed;
+        ColumnsChanged();
+        Select(scroll: true);
+    }
+
+    /// <inheritdoc/>
+    protected override Size MeasureOverride(Size availableSize)
+    {
+        // In a stack a table has no height to fill: it is as high as its rows, up to a dozen, and scrolls the rest.
+        var frame = BorderThickness;
+        if (double.IsInfinity(availableSize.Height))
+            availableSize = new Size(availableSize.Width, HeaderHeight + frame.Top + frame.Bottom + (_slots.Count == 0 ? 260 : Math.Min(RowsInStack, _slots.Count) * RowHeight));
+        if (_body != null && !double.IsInfinity(availableSize.Width))
+            _body.Width = Math.Max(0, Math.Max(availableSize.Width - frame.Left - frame.Right, Columns.Sum(c => c.Width.IsAbsolute ? c.Width.Value : c.MinWidth)));
+        return base.MeasureOverride(availableSize);
+    }
+
+    void ColumnsChanged()
+    {
+        _laidOut = double.NaN;
+        foreach (var c in Columns) c.Table = this;
+        if (SortColumn == null && Columns.FirstOrDefault(c => c.Sort != SortOrder.None) is { } first)
+        {
+            Kit.Write(this, SortDescendingProperty, first.Sort == SortOrder.Descending);
+            Kit.Write(this, SortColumnProperty, first);
+        }
+        if (_header == null) return;
+        _header.Children.Clear();
+        foreach (var c in Columns)
+        {
+            var h = new TableHeader(c);
+            h.Click += (_, _) => SortBy(c);
+            h.ShowSort(SortColumn == c, SortDescending);
+            _header.Children.Add(h);
+        }
+        foreach (var slot in _slots) slot.Row?.Rebuild();
+        InvalidateMeasure();
+    }
+
+    internal void WidthsChanged()
+    {
+        _laidOut = double.NaN;
+        InvalidateMeasure();
+        _header?.InvalidateMeasure();
+        foreach (var slot in _slots) slot.Row?.Cells.InvalidateMeasure();
+    }
+
+    /// <summary>The left edges of the columns, and the right edge of the last one. The rows decide the width: a scrollbar can stand beside them.</summary>
+    internal double[] Edges(double width, bool header)
+    {
+        if (header && !double.IsNaN(_rowWidth) && _slots.Count > 0) width = _rowWidth;
+        else if (!header && width != _rowWidth) { _rowWidth = width; _header?.InvalidateMeasure(); }
+        if (width == _laidOut) return _edges;
+        _laidOut = width;
+        return _edges = Numbers.Edges(width, Columns.Select(c => (c.Width.IsAbsolute ? c.Width.Value : double.NaN, c.Width.IsStar ? Math.Max(0.01, c.Width.Value) : 1, c.MinWidth)).ToArray());
+    }
+}
+
+public partial class Column
+{
+    internal Table? Table { get; set; }
+
+    partial void Changed(DependencyPropertyChangedEventArgs e)
+    {
+        if (e.Property == WidthProperty || e.Property == MinWidthProperty) Table?.WidthsChanged();
+    }
+
+    internal FrameworkElement MakeCell()
+    {
+        if (CellTemplate != null)
+        {
+            var cell = new ContentControl { ContentTemplate = CellTemplate, Margin = new Thickness(12, 0, 12, 0), VerticalAlignment = VerticalAlignment.Center, IsTabStop = false };
+            cell.SetBinding(ContentControl.ContentProperty, new Binding());
+            return cell;
+        }
+        var text = new TextBlock();
+        TableText.SetFormat(text, Format);
+        VaporsoftTheme.Dress(text, IsNumber ? "Vs.Table.Number" : "Vs.Table.Text");
+        if (Binding != null) text.SetBinding(TableText.ValueProperty, Binding);
+        return text;
+    }
+}
+
+/// <summary>Writes the value of a cell of a <see cref="Table"/> in a TextBlock.</summary>
+static class TableText
+{
+    public static readonly DependencyProperty ValueProperty = DependencyProperty.RegisterAttached("Value", typeof(object), typeof(TableText), new PropertyMetadata(null, (d, e) =>
+    {
+        var text = (TextBlock)d;
+        text.Text = Kit.Write(e.NewValue, (string?)text.GetValue(FormatProperty)) ?? "";
+    }));
+
+    static readonly DependencyProperty FormatProperty = DependencyProperty.RegisterAttached("Format", typeof(string), typeof(TableText), new PropertyMetadata(null));
+    public static void SetFormat(TextBlock text, string? format) => text.SetValue(FormatProperty, format);
+}
+
+/// <summary>The cells of a row or the headers of a <see cref="Table"/>, beside each other. Used by its template.</summary>
+public sealed partial class TableCells : Panel
+{
+    internal Table? Table { get; set; }
+    internal bool IsHeader { get; set; }
+
+    /// <inheritdoc/>
+    protected override Size MeasureOverride(Size availableSize)
+    {
+        if (Table == null || double.IsInfinity(availableSize.Width)) return default;
+        var edges = Table.Edges(availableSize.Width, IsHeader);
+        double height = 0;
+        for (var i = 0; i < Children.Count; i++)
+        {
+            Children[i].Measure(new Size(edges[i + 1] - edges[i], availableSize.Height));
+            height = Math.Max(height, Children[i].DesiredSize.Height);
+        }
+        return new Size(Math.Min(edges[^1], availableSize.Width), height);
+    }
+
+    /// <inheritdoc/>
+    protected override Size ArrangeOverride(Size finalSize)
+    {
+        if (Table == null) return finalSize;
+        var edges = Table.Edges(finalSize.Width, IsHeader);
+        for (var i = 0; i < Children.Count; i++) Children[i].Arrange(new Rect(edges[i], 0, edges[i + 1] - edges[i], finalSize.Height));
+        return finalSize;
+    }
+}
+
+/// <summary>The header of a column of a <see cref="Table"/>. A click sorts.</summary>
+public sealed partial class TableHeader : Button
+{
+    /// <summary>Defines the <see cref="IsSorted"/> property.</summary>
+    public static readonly DependencyProperty IsSortedProperty = Kit.State<TableHeader>(nameof(IsSorted));
+    /// <summary>Whether the table is sorted by this column.</summary>
+    public bool IsSorted => (bool)GetValue(IsSortedProperty);
+
+    /// <summary>Defines the <see cref="Arrow"/> property.</summary>
+    public static readonly DependencyProperty ArrowProperty = DependencyProperty.Register(nameof(Arrow), typeof(string), typeof(TableHeader), new PropertyMetadata("chevron-up"));
+    /// <summary>The icon that shows the direction.</summary>
+    public string Arrow => (string)GetValue(ArrowProperty);
+
+    internal TableHeader(Column column)
+    {
+        DefaultStyleKey = typeof(TableHeader);
+        Column = column;
+        IsTabStop = column.CanSort;
+        IsHitTestVisible = column.CanSort;
+        HorizontalContentAlignment = column.IsNumber ? HorizontalAlignment.Right : HorizontalAlignment.Left;
+        SetBinding(ContentProperty, new Binding { Source = column, Path = new PropertyPath(nameof(Column.Title)) });
+    }
+
+    /// <summary>The column.</summary>
+    public Column Column { get; }
+
+    internal void ShowSort(bool sorted, bool descending)
+    {
+        SetValue(IsSortedProperty, sorted);
+        SetValue(ArrowProperty, descending ? "chevron-down" : "chevron-up");
+        AutomationProperties.SetName(this, sorted ? $"{Column.Title}, sorted from {(descending ? "high to low" : "low to high")}" : Column.Title ?? "");
+    }
+}
+
+/// <summary>The rows of a <see cref="Table"/>. Used by its template; only the rows in view exist.</summary>
+public sealed partial class TableRows : ListBase
+{
+    internal Table? Table { get; set; }
+
+    /// <summary>Makes the list.</summary>
+    public TableRows() => DefaultStyleKey = typeof(TableRows);
+
+    /// <inheritdoc/>
+    protected override bool IsItemItsOwnContainerOverride(object item) => false;
+
+    /// <inheritdoc/>
+    protected override DependencyObject GetContainerForItemOverride() => new TableRow(Table!);
+
+    /// <inheritdoc/>
+    protected override void PrepareContainerForItemOverride(DependencyObject element, object item)
+    {
+        base.PrepareContainerForItemOverride(element, item);
+        ((TableRow)element).Take((Table.Slot)item);
+    }
+
+    /// <inheritdoc/>
+    protected override void ClearContainerForItemOverride(DependencyObject element, object item)
+    {
+        ((TableRow)element).Take(null);
+        base.ClearContainerForItemOverride(element, item);
+    }
+}
+
+/// <summary>A row of a <see cref="Table"/>.</summary>
+public sealed partial class TableRow : RowBase
+{
+    readonly Table _table;
+    Table.Slot? _slot;
+
+    internal TableRow(Table table)
+    {
+        DefaultStyleKey = typeof(TableRow);
+        _table = table;
+        // Without a context of their own the cells would look for their values in the slot.
+        Cells = new TableCells { Table = table, DataContext = null };
+#if !WINUI
+        Content = Cells;
+#endif
+        SetBinding(HeightProperty, new Binding { Source = table, Path = new PropertyPath(nameof(Table.RowHeight)) });
+        Rebuild();
+    }
+
+    internal TableCells Cells { get; }
+
+    internal void Take(Table.Slot? slot)
+    {
+        if (_slot?.Row == this) _slot.Row = null;
+        _slot = slot;
+        if (slot == null) return;
+        slot.Row = this;
+        Show(slot.Item);
+    }
+
+    internal void Show(object? item) => Cells.DataContext = item;
+
+    internal void Rebuild()
+    {
+        Cells.Children.Clear();
+        foreach (var c in _table.Columns) Cells.Children.Add(c.MakeCell());
+    }
+
+    /// <inheritdoc/>
+#if WINUI
+    // The list of WinUI keeps putting the slot in Content, so the template has a place for the cells.
+    protected override void OnApplyTemplate()
+    {
+        base.OnApplyTemplate();
+        ((Border)GetTemplateChild("PART_Cells")).Child = Cells;
+    }
+
+    /// <inheritdoc/>
+    protected override void OnDoubleTapped(DoubleTappedRoutedEventArgs e)
+    {
+        base.OnDoubleTapped(e);
+        _table.Activate(_slot?.Item);
+    }
+
+    /// <inheritdoc/>
+    protected override AutomationPeer OnCreateAutomationPeer() => new Peer(this);
+
+    // A screen reader says the texts of the cells.
+    sealed partial class Peer(TableRow row) : ListViewItemAutomationPeer(row)
+    {
+        protected override string GetNameCore() => row.Words;
+    }
+#else
+    protected override void OnMouseDoubleClick(MouseButtonEventArgs e)
+    {
+        ArgumentNullException.ThrowIfNull(e);
+        base.OnMouseDoubleClick(e);
+        if (e.ChangedButton == MouseButton.Left) _table.Activate(_slot?.Item);
+    }
+
+    /// <inheritdoc/>
+    protected override AutomationPeer OnCreateAutomationPeer() => new Peer(this);
+
+    // A screen reader says the texts of the cells.
+    sealed class Peer(TableRow row) : ListBoxItemWrapperAutomationPeer(row)
+    {
+        protected override string GetNameCore() => row.Words;
+    }
+#endif
+
+    internal string Words => string.Join(", ", Cells.Children.OfType<TextBlock>().Select(t => t.Text).Where(t => !string.IsNullOrEmpty(t)));
+}

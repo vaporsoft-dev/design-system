@@ -10,5 +10,5 @@ The tokens, styles and icons are plain files, so other tools can read them.
 | `icons/` | Any tool that opens SVG | Glyphs in the text colour, and in ink and paper for design tools; file, folder, place and app icons in light and dark. |
 | `icons/glyphs.svg` | Websites | Every glyph in one file, drawn by name. |
 | `icons/apps/ico`, `icons/apps/png` | Installers and desktop apps | App and tray icons. |
-| `platforms/xaml/` | WPF, WinUI 3 and Avalonia | The tokens, icons and controls in XAML. WPF and Avalonia have a NuGet package. |
+| `platforms/xaml/` | WPF, WinUI 3 and Avalonia | The tokens, icons and controls in XAML. Each has a NuGet package. |
 | `agent/llms.txt`, `agent/index.json` | AI agents | A short guide, and every component and icon as data. |

@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The design system for WinUI 3 as a class library. Pack it on Windows, where the XAML compiles: dotnet pack -c Release -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <RootNamespace>Vaporsoft</RootNamespace>
+    <UseWinUI>true</UseWinUI>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <DefineConstants>$(DefineConstants);WINUI</DefineConstants>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <PackageId>Vaporsoft.DesignSystem.WinUI</PackageId>
+    <Description>Vaporsoft design system for WinUI 3: one line in App.xaml gives an app the colours, type, fonts, icons and styles of the plain controls, generated from the web tokens, plus controls for whole pages (window, page, sidebar, settings rows, table, charts), a file picker, a drop area for files and a window title bar in five looks.</Description>
+    <PackageTags>vaporsoft;design-system;winui;winui3;theme;icons</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <TargetsForTfmSpecificBuildOutput>$(TargetsForTfmSpecificBuildOutput);PackResources</TargetsForTfmSpecificBuildOutput>
+    <AllowedOutputExtensionsInPackageBuildOutputFolder>$(AllowedOutputExtensionsInPackageBuildOutputFolder);.pri;.ttc;.txt</AllowedOutputExtensionsInPackageBuildOutputFolder>
+    <!-- Some SDKs pack the resource index themselves. PackResources adds it for all others, and then it is there already. -->
+    <NoWarn>$(NoWarn);NU5118</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.7.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The code WPF and WinUI 3 share, and what all three share. -->
+    <Compile Include="../windows/*.cs" Link="Shared/%(Filename)%(Extension)" />
+    <Compile Include="../shared/*.cs" Link="Shared/%(Filename)%(Extension)" />
+    <Content Include="Fonts/*.ttc;Fonts/*.OFL.txt" Pack="false" />
+    <None Include="../README.md" Pack="true" PackagePath="/" />
+    <!-- For AI agents: the guide and the index. -->
+    <None Include="../../../agent/llms.txt;../../../agent/index.json" Pack="true" PackagePath="agent" Visible="false" />
+  </ItemGroup>
+  <!-- An app finds the XAML and the fonts through the resource index (.pri) beside the dll. The SDK packs neither that nor
+       the fonts in their place, and an app made without them builds but does not start. -->
+  <Target Name="PackResources">
+    <ItemGroup>
+      <BuildOutputInPackage Include="$(OutputPath)$(AssemblyName).pri" />
+      <_Font Include="Fonts/*.ttc;Fonts/*.OFL.txt" />
+      <BuildOutputInPackage Include="@(_Font->'%(FullPath)')" TargetPath="$(AssemblyName)/Fonts/%(Filename)%(Extension)" />
+    </ItemGroup>
+  </Target>
+</Project>

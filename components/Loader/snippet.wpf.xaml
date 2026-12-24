@@ -1,7 +1,9 @@
 <Grid HorizontalAlignment="Left">
   <Grid.ColumnDefinitions>
     <ColumnDefinition Width="6"/>
+    <ColumnDefinition Width="2"/>
     <ColumnDefinition Width="6"/>
+    <ColumnDefinition Width="2"/>
     <ColumnDefinition Width="6"/>
   </Grid.ColumnDefinitions>
   <Grid.RowDefinitions>
@@ -9,7 +11,7 @@
     <RowDefinition Height="Auto"/>
     <RowDefinition Height="Auto"/>
   </Grid.RowDefinitions>
-  <Border Background="{DynamicResource Vs.Brush.LineStrong}" Width="6" Height="6" HorizontalAlignment="Left" Grid.Column="0" Grid.Row="0" Margin="0,0,2,2">
+  <Border Background="{DynamicResource Vs.Brush.LineStrong}" Width="6" Height="6" HorizontalAlignment="Left" Grid.Column="0" Grid.Row="0" Margin="0,0,0,2">
     <Border Background="{DynamicResource Vs.Brush.CarmineFill}" Opacity="0">
       <Border.Triggers>
         <EventTrigger RoutedEvent="FrameworkElement.Loaded">
@@ -26,7 +28,7 @@
       </Border.Triggers>
     </Border>
   </Border>
-  <Border Background="{DynamicResource Vs.Brush.LineStrong}" Width="6" Height="6" HorizontalAlignment="Left" Grid.Column="1" Grid.Row="0" Margin="0,0,2,2">
+  <Border Background="{DynamicResource Vs.Brush.LineStrong}" Width="6" Height="6" HorizontalAlignment="Left" Grid.Column="2" Grid.Row="0" Margin="0,0,0,2">
     <Border Background="{DynamicResource Vs.Brush.CarmineFill}" Opacity="0">
       <Border.Triggers>
         <EventTrigger RoutedEvent="FrameworkElement.Loaded">
@@ -44,7 +46,7 @@
       </Border.Triggers>
     </Border>
   </Border>
-  <Border Background="{DynamicResource Vs.Brush.LineStrong}" Width="6" Height="6" HorizontalAlignment="Left" Grid.Column="2" Grid.Row="0" Margin="0,0,0,2">
+  <Border Background="{DynamicResource Vs.Brush.LineStrong}" Width="6" Height="6" HorizontalAlignment="Left" Grid.Column="4" Grid.Row="0" Margin="0,0,0,2">
     <Border Background="{DynamicResource Vs.Brush.CarmineFill}" Opacity="0">
       <Border.Triggers>
         <EventTrigger RoutedEvent="FrameworkElement.Loaded">
@@ -62,7 +64,7 @@
       </Border.Triggers>
     </Border>
   </Border>
-  <Border Background="{DynamicResource Vs.Brush.LineStrong}" Width="6" Height="6" HorizontalAlignment="Left" Grid.Column="0" Grid.Row="1" Margin="0,0,2,2">
+  <Border Background="{DynamicResource Vs.Brush.LineStrong}" Width="6" Height="6" HorizontalAlignment="Left" Grid.Column="0" Grid.Row="1" Margin="0,0,0,2">
     <Border Background="{DynamicResource Vs.Brush.CarmineFill}" Opacity="0">
       <Border.Triggers>
         <EventTrigger RoutedEvent="FrameworkElement.Loaded">
@@ -80,7 +82,7 @@
       </Border.Triggers>
     </Border>
   </Border>
-  <Border Background="{DynamicResource Vs.Brush.LineStrong}" Width="6" Height="6" HorizontalAlignment="Left" Grid.Column="1" Grid.Row="1" Margin="0,0,2,2">
+  <Border Background="{DynamicResource Vs.Brush.LineStrong}" Width="6" Height="6" HorizontalAlignment="Left" Grid.Column="2" Grid.Row="1" Margin="0,0,0,2">
     <Border Background="{DynamicResource Vs.Brush.CarmineFill}" Opacity="0">
       <Border.Triggers>
         <EventTrigger RoutedEvent="FrameworkElement.Loaded">
@@ -98,7 +100,7 @@
       </Border.Triggers>
     </Border>
   </Border>
-  <Border Background="{DynamicResource Vs.Brush.LineStrong}" Width="6" Height="6" HorizontalAlignment="Left" Grid.Column="2" Grid.Row="1" Margin="0,0,0,2">
+  <Border Background="{DynamicResource Vs.Brush.LineStrong}" Width="6" Height="6" HorizontalAlignment="Left" Grid.Column="4" Grid.Row="1" Margin="0,0,0,2">
     <Border Background="{DynamicResource Vs.Brush.CarmineFill}" Opacity="0">
       <Border.Triggers>
         <EventTrigger RoutedEvent="FrameworkElement.Loaded">
@@ -116,7 +118,7 @@
       </Border.Triggers>
     </Border>
   </Border>
-  <Border Background="{DynamicResource Vs.Brush.LineStrong}" Width="6" Height="6" HorizontalAlignment="Left" Grid.Column="0" Grid.Row="2" Margin="0,0,2,0">
+  <Border Background="{DynamicResource Vs.Brush.LineStrong}" Width="6" Height="6" HorizontalAlignment="Left" Grid.Column="0" Grid.Row="2">
     <Border Background="{DynamicResource Vs.Brush.CarmineFill}" Opacity="0">
       <Border.Triggers>
         <EventTrigger RoutedEvent="FrameworkElement.Loaded">
@@ -134,7 +136,7 @@
       </Border.Triggers>
     </Border>
   </Border>
-  <Border Background="{DynamicResource Vs.Brush.LineStrong}" Width="6" Height="6" HorizontalAlignment="Left" Grid.Column="1" Grid.Row="2" Margin="0,0,2,0">
+  <Border Background="{DynamicResource Vs.Brush.LineStrong}" Width="6" Height="6" HorizontalAlignment="Left" Grid.Column="2" Grid.Row="2">
     <Border Background="{DynamicResource Vs.Brush.CarmineFill}" Opacity="0">
       <Border.Triggers>
         <EventTrigger RoutedEvent="FrameworkElement.Loaded">
@@ -152,7 +154,7 @@
       </Border.Triggers>
     </Border>
   </Border>
-  <Border Background="{DynamicResource Vs.Brush.LineStrong}" Width="6" Height="6" HorizontalAlignment="Left" Grid.Column="2" Grid.Row="2">
+  <Border Background="{DynamicResource Vs.Brush.LineStrong}" Width="6" Height="6" HorizontalAlignment="Left" Grid.Column="4" Grid.Row="2">
     <Border Background="{DynamicResource Vs.Brush.CarmineFill}" Opacity="0">
       <Border.Triggers>
         <EventTrigger RoutedEvent="FrameworkElement.Loaded">

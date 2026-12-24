@@ -1,0 +1,66 @@
+{
+  "about": "Small drawings of the folders and places. emblem: the glyph on the front, group/name. mark: the same idea in whole pixels for 16 px, 7 rows at most and an even width. open: its own drawing has the front, so only the back plate is added. 32 and 16: a drawing of its own, in the colours of the light 64 px master.",
+  "folders": {
+    "archive": { "emblem": "files-and-storage/archive-box", "mark": ["########", "#......#", "########", "#......#", "#..##..#", "#......#", "########"] },
+    "cloud": { "emblem": "time-and-weather/cloud", "mark": ["...####...", "..#...##..", ".#......#.", "#........#", "#........#", ".########."] },
+    "code": { "emblem": "interface/code", "mark": ["..#....#..", ".#......#.", "#........#", ".#......#.", "..#....#.."] },
+    "data": { "emblem": "files-and-storage/database", "mark": [".######.", "#......#", "########", "#......#", "########", "#......#", ".######."] },
+    "documents": { "emblem": "files-and-storage/file-text", "mark": ["####..", "#..##.", "#..###", "#....#", "#.##.#", "#....#", "######"] },
+    "downloads": { "emblem": "interface/download", "mark": ["...##...", "...##...", ".#.##.#.", "..####..", "...##...", "........", "########"] },
+    "exports": { "emblem": "interface/upload", "mark": ["...##...", "..####..", ".#.##.#.", "...##...", "...##...", "........", "########"] },
+    "folder": {},
+    "folder-empty": { "32": "<path d=\"M12 18.5h8\" stroke=\"#ffffff\" stroke-opacity=\".5\"/>", "16": "<path d=\"M6 9.5h4\" stroke=\"#ffffff\" stroke-opacity=\".5\"/>" },
+    "folder-open": { "open": true, "32": "<path d=\"M5.5 7.5h21v14h-21z\" fill=\"#ffffff\" stroke=\"#16181d\"/><path d=\"M5 13h25l-3 15H2z\" fill=\"#1d1f26\"/>", "16": "<path d=\"M2.5 3.5h11v5h-11z\" fill=\"#ffffff\" stroke=\"#16181d\"/><path d=\"M3 7h12l-2 7H1z\" fill=\"#1d1f26\"/>" },
+    "locked": { "emblem": "interface/lock", "mark": ["..####..", ".#....#.", ".#....#.", "########", "###..###", "###..###", "########"] },
+    "music": { "emblem": "media/note", "mark": ["..######", "..#....#", "..#....#", "..#....#", "###..###", "###..###"] },
+    "pictures": { "emblem": "interface/image", "mark": ["##########", "#........#", "#.##..#..#", "#.##.###.#", "#...######", "#.########", "##########"] },
+    "projects": { "emblem": "interface/star", "mark": ["...##...", "...##...", "########", ".######.", "..####..", ".##..##.", ".#....#."] },
+    "repository": { "emblem": "interface/branch", "mark": ["##....##", "##....##", "#......#", "#.....#.", "######..", "##......", "##......"] },
+    "shared": { "emblem": "people/users", "mark": ["..##......", "..##...##.", ".......##.", ".####.....", "######.###", "######.###"] },
+    "videos": { "emblem": "media/film", "mark": ["##########", "#.#....#.#", "###....###", "#.######.#", "###....###", "#.#....#.#", "##########"] },
+    "wallpapers": { "emblem": "media/gallery", "mark": ["..########", "..#......#", "#.#.#....#", "#.#....#.#", "#.#...####", "#.########", "########.."] }
+  },
+  "places": {
+    "applications": { "emblem": "interface/grid", "mark": ["###..###", "#.#..#.#", "###..###", "........", "###..###", "#.#..#.#", "###..###"] },
+    "cloud": {
+      "32": "<path d=\"M9 25h14.5a5.5 5.5 0 0 0 .8-10.95A7.5 7.5 0 0 0 9.8 13.4 5.8 5.8 0 0 0 9 25z\" fill=\"#1d1f26\"/><rect x=\"20\" y=\"20\" width=\"2\" height=\"2\" fill=\"#a11f31\"/>",
+      "16": "<path d=\"M4 13h8.5a2.75 2.75 0 0 0 .4-5.47A4 4 0 0 0 5.1 7.1 3 3 0 0 0 4 13z\" fill=\"#1d1f26\"/><rect x=\"11\" y=\"10\" width=\"1\" height=\"1\" fill=\"#a11f31\"/>"
+    },
+    "computer": {
+      "32": "<rect x=\"3\" y=\"4\" width=\"26\" height=\"18\" fill=\"#1d1f26\"/><rect x=\"5\" y=\"6\" width=\"22\" height=\"14\" fill=\"#16181d\"/><rect x=\"13\" y=\"22\" width=\"6\" height=\"4\" fill=\"#1d1f26\"/><rect x=\"9\" y=\"26\" width=\"14\" height=\"2\" fill=\"#1d1f26\"/><rect x=\"23\" y=\"16\" width=\"2\" height=\"2\" fill=\"#a11f31\"/>",
+      "16": "<rect x=\"1\" y=\"2\" width=\"14\" height=\"9\" fill=\"#1d1f26\"/><rect x=\"2\" y=\"3\" width=\"12\" height=\"7\" fill=\"#16181d\"/><rect x=\"7\" y=\"11\" width=\"2\" height=\"2\" fill=\"#1d1f26\"/><rect x=\"4\" y=\"13\" width=\"8\" height=\"1\" fill=\"#1d1f26\"/><rect x=\"12\" y=\"8\" width=\"1\" height=\"1\" fill=\"#a11f31\"/>"
+    },
+    "desktop": { "emblem": "interface/monitor", "mark": ["##########", "#........#", "#........#", "#........#", "##########", "....##....", "..######.."] },
+    "documents": { "like": "folders/documents" },
+    "downloads": { "like": "folders/downloads" },
+    "hard-drive": {
+      "32": "<rect x=\"2\" y=\"9\" width=\"28\" height=\"14\" fill=\"#1d1f26\"/><rect x=\"2\" y=\"19\" width=\"28\" height=\"1\" fill=\"#16181d\"/><rect x=\"25\" y=\"13\" width=\"2\" height=\"2\" fill=\"#a11f31\"/><circle cx=\"9\" cy=\"14\" r=\"2.5\" fill=\"none\" stroke=\"#ffffff\"/><path d=\"M14 13.5h7\" stroke=\"#ffffff\" stroke-opacity=\".5\"/>",
+      "16": "<rect x=\"1\" y=\"4\" width=\"14\" height=\"8\" fill=\"#1d1f26\"/><rect x=\"1\" y=\"9\" width=\"14\" height=\"1\" fill=\"#16181d\"/><rect x=\"12\" y=\"6\" width=\"1\" height=\"1\" fill=\"#a11f31\"/><path d=\"M3.5 5.5h2v2h-2z\" fill=\"none\" stroke=\"#ffffff\"/>"
+    },
+    "home": { "emblem": "interface/home", "mark": ["...##...", "..####..", ".######.", "########", ".##..##.", ".##..##.", ".##..##."] },
+    "network": {
+      "32": "<rect x=\"2\" y=\"8\" width=\"28\" height=\"14\" fill=\"#1d1f26\"/><rect x=\"2\" y=\"18\" width=\"28\" height=\"1\" fill=\"#16181d\"/><rect x=\"25\" y=\"12\" width=\"2\" height=\"2\" fill=\"#a11f31\"/><path d=\"M8.5 9.5a3 3 0 1 0 0 6a3 3 0 1 0 0-6M8.5 10v5M6 12.5h5\" fill=\"none\" stroke=\"#ffffff\"/><path d=\"M15 22h2v4h-2zM10 26h12v1h-12z\" fill=\"#1d1f26\"/>",
+      "16": "<rect x=\"1\" y=\"3\" width=\"14\" height=\"8\" fill=\"#1d1f26\"/><rect x=\"1\" y=\"8\" width=\"14\" height=\"1\" fill=\"#16181d\"/><rect x=\"12\" y=\"5\" width=\"1\" height=\"1\" fill=\"#a11f31\"/><path d=\"M3 5.5h6\" stroke=\"#ffffff\"/><path d=\"M7 11h2v2h-2zM4 13h8v1h-8z\" fill=\"#1d1f26\"/>"
+    },
+    "sd-card": {
+      "32": "<path d=\"M7 2h13l5 5v23H7z\" fill=\"#1d1f26\"/><path d=\"M10.5 4v4M12.5 4v4M14.5 4v4M16.5 4v4\" stroke=\"#ffffff\" stroke-opacity=\".6\"/><rect x=\"20\" y=\"25\" width=\"2\" height=\"2\" fill=\"#a11f31\"/>",
+      "16": "<path d=\"M3 1h7l3 3v11H3z\" fill=\"#1d1f26\"/><path d=\"M5.5 3v2M7.5 3v2M9.5 3v2\" stroke=\"#ffffff\" stroke-opacity=\".6\"/><rect x=\"10\" y=\"12\" width=\"1\" height=\"1\" fill=\"#a11f31\"/>"
+    },
+    "ssd": {
+      "32": "<rect x=\"2\" y=\"9\" width=\"28\" height=\"14\" fill=\"#1d1f26\"/><rect x=\"2\" y=\"19\" width=\"28\" height=\"1\" fill=\"#16181d\"/><rect x=\"25\" y=\"13\" width=\"2\" height=\"2\" fill=\"#a11f31\"/><path d=\"M5 13.5h14\" stroke=\"#ffffff\"/><path d=\"M5 15.5h9\" stroke=\"#ffffff\" stroke-opacity=\".5\"/>",
+      "16": "<rect x=\"1\" y=\"4\" width=\"14\" height=\"8\" fill=\"#1d1f26\"/><rect x=\"1\" y=\"9\" width=\"14\" height=\"1\" fill=\"#16181d\"/><rect x=\"12\" y=\"6\" width=\"1\" height=\"1\" fill=\"#a11f31\"/><path d=\"M3 6.5h6\" stroke=\"#ffffff\"/>"
+    },
+    "trash": {
+      "32": "<path d=\"M5 9h22v3H5zM7 13h18l-1.5 16h-15z\" fill=\"#1d1f26\"/><path d=\"M13.5 16v9M18.5 16v9\" stroke=\"#ffffff\" stroke-opacity=\".5\"/>",
+      "16": "<path d=\"M2 4h12v2H2zM3 7h10l-1 8H4z\" fill=\"#1d1f26\"/><path d=\"M6.5 9v4M9.5 9v4\" stroke=\"#ffffff\" stroke-opacity=\".5\"/>"
+    },
+    "trash-full": {
+      "32": "<path d=\"M10.5 3.5h8v6h-8z\" fill=\"#ffffff\" stroke=\"#1d1f26\"/><path d=\"M13 6.5h3\" stroke=\"#1d1f26\"/><path d=\"M5 9h22v3H5zM7 13h18l-1.5 16h-15z\" fill=\"#1d1f26\"/><path d=\"M13.5 16v9M18.5 16v9\" stroke=\"#ffffff\" stroke-opacity=\".5\"/>",
+      "16": "<path d=\"M5.5 1.5h4v3h-4z\" fill=\"#ffffff\" stroke=\"#1d1f26\"/><path d=\"M2 4h12v2H2zM3 7h10l-1 8H4z\" fill=\"#1d1f26\"/><path d=\"M6.5 9v4M9.5 9v4\" stroke=\"#ffffff\" stroke-opacity=\".5\"/>"
+    },
+    "usb-drive": {
+      "32": "<path d=\"M12.5 3.5h7v6h-7z\" fill=\"none\" stroke=\"#1d1f26\"/><path d=\"M14 5h1v2h-1zM17 5h1v2h-1zM9 9h14v20H9z\" fill=\"#1d1f26\"/><rect x=\"19\" y=\"24\" width=\"2\" height=\"2\" fill=\"#a11f31\"/>",
+      "16": "<path d=\"M5.5 1.5h5v4h-5z\" fill=\"none\" stroke=\"#1d1f26\"/><path d=\"M4 5h8v10H4z\" fill=\"#1d1f26\"/><rect x=\"9\" y=\"12\" width=\"1\" height=\"1\" fill=\"#a11f31\"/>"
+    }
+  }
+}

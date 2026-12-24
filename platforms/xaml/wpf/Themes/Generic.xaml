@@ -1,0 +1,6 @@
+<!-- Vaporsoft design system: gives the controls their looks. WPF looks for a file with this name. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+  <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="/Vaporsoft.DesignSystem.Wpf;component/Vaporsoft.Kit.xaml"/>
+  </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>

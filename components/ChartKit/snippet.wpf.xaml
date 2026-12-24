@@ -14,7 +14,7 @@
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="Auto"/>
           </Grid.ColumnDefinitions>
-          <TextBlock Text="Title" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="13" FontWeight="Medium" LineHeight="20.8" TextWrapping="Wrap" HorizontalAlignment="Left" Grid.Column="0" LineStackingStrategy="BlockLineHeight"/>
+          <TextBlock Text="Title" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="13" FontWeight="Medium" LineHeight="20.8" TextWrapping="Wrap" HorizontalAlignment="Left" Grid.Column="0" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
           <TextBlock Text="UNIT" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="12" TextWrapping="Wrap" HorizontalAlignment="Left" Grid.Column="2" LineStackingStrategy="BlockLineHeight"/>
         </Grid>
       </Border>

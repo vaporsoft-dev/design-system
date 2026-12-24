@@ -1,0 +1,391 @@
+<!-- Vaporsoft design system: the looks of WinUI's own controls: checks, switches, fields and menus, and the sizes and
+     corners of all others. Hand-written, not generated. Buttons are in Vaporsoft.Controls.xaml; the colours of the
+     controls without a look here are set in VaporsoftTheme.cs and Vaporsoft.Theme.xaml. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:vs="using:Vaporsoft">
+  <!-- For Visibility: shown, or hidden, when the value says something. -->
+  <vs:KitConverter x:Key="Vs.Shown" To="Shown"/>
+  <vs:KitConverter x:Key="Vs.Hidden" To="Hidden"/>
+
+  <!-- ===================== sizes, corners and type of all controls ===================== -->
+  <FontFamily x:Key="ContentControlThemeFontFamily">ms-appx:///Vaporsoft.DesignSystem.WinUI/Fonts/Inter.ttc#Inter, Segoe UI</FontFamily>
+  <x:Double x:Key="ControlContentThemeFontSize">13</x:Double>
+  <x:Double x:Key="ContentControlFontSize">13</x:Double>
+  <x:Double x:Key="ToolTipContentThemeFontSize">12</x:Double>
+  <x:Double x:Key="SliderTrackThemeHeight">2</x:Double>
+  <x:Double x:Key="SliderHorizontalThumbWidth">16</x:Double>
+  <x:Double x:Key="SliderHorizontalThumbHeight">16</x:Double>
+  <x:Double x:Key="SliderVerticalThumbWidth">16</x:Double>
+  <x:Double x:Key="SliderVerticalThumbHeight">16</x:Double>
+  <x:Double x:Key="SliderInnerThumbWidth">10</x:Double>
+  <x:Double x:Key="SliderInnerThumbHeight">10</x:Double>
+  <x:Double x:Key="ProgressBarMinHeight">4</x:Double>
+  <x:Double x:Key="ProgressBarTrackHeight">4</x:Double>
+  <x:Double x:Key="ListViewItemMinHeight">32</x:Double>
+  <x:Double x:Key="MenuBarHeight">32</x:Double>
+  <x:Double x:Key="ExpanderMinHeight">40</x:Double>
+  <CornerRadius x:Key="ControlCornerRadius">2</CornerRadius>
+  <CornerRadius x:Key="OverlayCornerRadius">2</CornerRadius>
+  <CornerRadius x:Key="ComboBoxDropDownButtonBackgroundCornerRadius">0</CornerRadius>
+  <CornerRadius x:Key="ComboBoxHiglightBorderCornerRadius">0</CornerRadius>
+  <CornerRadius x:Key="ComboBoxItemCornerRadius">0</CornerRadius>
+  <CornerRadius x:Key="ComboBoxItemPillCornerRadius">0</CornerRadius>
+  <CornerRadius x:Key="GridViewItemCheckBoxCornerRadius">0</CornerRadius>
+  <CornerRadius x:Key="GridViewItemCornerRadius">0</CornerRadius>
+  <CornerRadius x:Key="HyperlinkFocusRectCornerRadius">0</CornerRadius>
+  <CornerRadius x:Key="InfoBarActionButtonCornerRadius">2</CornerRadius>
+  <CornerRadius x:Key="ListViewItemCheckBoxCornerRadius">2</CornerRadius>
+  <CornerRadius x:Key="ListViewItemCornerRadius">0</CornerRadius>
+  <CornerRadius x:Key="ListViewItemSelectionIndicatorCornerRadius">0</CornerRadius>
+  <CornerRadius x:Key="NavigationViewContentGridCornerRadius">0</CornerRadius>
+  <CornerRadius x:Key="PivotHeaderItemSelectedPipeCornerRadius">0</CornerRadius>
+  <CornerRadius x:Key="ProgressBarCornerRadius">0</CornerRadius>
+  <CornerRadius x:Key="ProgressBarTrackCornerRadius">0</CornerRadius>
+  <CornerRadius x:Key="ScrollBarCornerRadius">0</CornerRadius>
+  <CornerRadius x:Key="SliderThumbCornerRadius">2</CornerRadius>
+  <CornerRadius x:Key="SliderTrackCornerRadius">0</CornerRadius>
+  <CornerRadius x:Key="ThumbCornerRadius">0</CornerRadius>
+  <CornerRadius x:Key="ColorPickerSliderCornerRadius">0</CornerRadius>
+  <Thickness x:Key="TextControlBorderThemeThicknessFocused">1</Thickness>
+  <Thickness x:Key="ComboBoxBackgroundBorderThicknessFocused">1</Thickness>
+  <Thickness x:Key="ComboBoxPadding">12,5,0,6</Thickness>
+  <Thickness x:Key="ToolTipBorderPadding">12,8</Thickness>
+
+  <!-- ===================== checks, choices and switches ===================== -->
+  <Style TargetType="CheckBox">
+    <Setter Property="Foreground" Value="{ThemeResource Vs.Brush.Ink}"/>
+    <Setter Property="FontFamily" Value="{ThemeResource Vs.Font.Body}"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="MinHeight" Value="22.4"/>
+    <Setter Property="MinWidth" Value="0"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+    <Setter Property="UseSystemFocusVisuals" Value="True"/>
+    <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource Vs.Brush.Focus}"/>
+    <Setter Property="FocusVisualPrimaryThickness" Value="2"/>
+    <Setter Property="FocusVisualSecondaryThickness" Value="0"/>
+    <Setter Property="FocusVisualMargin" Value="-4"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="CheckBox">
+          <Grid x:Name="Root" Background="Transparent">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CombinedStates">
+                <VisualState x:Name="UncheckedNormal"/>
+                <VisualState x:Name="UncheckedPointerOver"><VisualState.Setters><Setter Target="Box.BorderBrush" Value="{ThemeResource Vs.Brush.Ink}"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="UncheckedPressed"><VisualState.Setters><Setter Target="Box.BorderBrush" Value="{ThemeResource Vs.Brush.Ink}"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="UncheckedDisabled"><VisualState.Setters><Setter Target="Root.Opacity" Value="0.4"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="CheckedNormal"><VisualState.Setters><Setter Target="Box.Background" Value="{ThemeResource Vs.Brush.CarmineFill}"/><Setter Target="Box.BorderBrush" Value="{ThemeResource Vs.Brush.CarmineFill}"/><Setter Target="Check.Visibility" Value="Visible"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="CheckedPointerOver"><VisualState.Setters><Setter Target="Box.Background" Value="{ThemeResource Vs.Brush.CarmineFill}"/><Setter Target="Box.BorderBrush" Value="{ThemeResource Vs.Brush.CarmineFill}"/><Setter Target="Check.Visibility" Value="Visible"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="CheckedPressed"><VisualState.Setters><Setter Target="Box.Background" Value="{ThemeResource Vs.Brush.CarmineFill}"/><Setter Target="Box.BorderBrush" Value="{ThemeResource Vs.Brush.CarmineFill}"/><Setter Target="Check.Visibility" Value="Visible"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="CheckedDisabled"><VisualState.Setters><Setter Target="Box.Background" Value="{ThemeResource Vs.Brush.CarmineFill}"/><Setter Target="Box.BorderBrush" Value="{ThemeResource Vs.Brush.CarmineFill}"/><Setter Target="Check.Visibility" Value="Visible"/><Setter Target="Root.Opacity" Value="0.4"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="IndeterminateNormal"><VisualState.Setters><Setter Target="Box.Background" Value="{ThemeResource Vs.Brush.CarmineFill}"/><Setter Target="Box.BorderBrush" Value="{ThemeResource Vs.Brush.CarmineFill}"/><Setter Target="Bar.Visibility" Value="Visible"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="IndeterminatePointerOver"><VisualState.Setters><Setter Target="Box.Background" Value="{ThemeResource Vs.Brush.CarmineFill}"/><Setter Target="Box.BorderBrush" Value="{ThemeResource Vs.Brush.CarmineFill}"/><Setter Target="Bar.Visibility" Value="Visible"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="IndeterminatePressed"><VisualState.Setters><Setter Target="Box.Background" Value="{ThemeResource Vs.Brush.CarmineFill}"/><Setter Target="Box.BorderBrush" Value="{ThemeResource Vs.Brush.CarmineFill}"/><Setter Target="Bar.Visibility" Value="Visible"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="IndeterminateDisabled"><VisualState.Setters><Setter Target="Box.Background" Value="{ThemeResource Vs.Brush.CarmineFill}"/><Setter Target="Box.BorderBrush" Value="{ThemeResource Vs.Brush.CarmineFill}"/><Setter Target="Bar.Visibility" Value="Visible"/><Setter Target="Root.Opacity" Value="0.4"/></VisualState.Setters></VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
+            <Grid Width="16" Height="16" VerticalAlignment="Center"><Border x:Name="Box" CornerRadius="2" BorderThickness="1.5" Background="{ThemeResource Vs.Brush.Panel}" BorderBrush="{ThemeResource Vs.Brush.LineStrong}"/><Path x:Name="Check" Data="F1 M2.667,8.333 L6,11.667 L13.333,4.333" StrokeThickness="1.33" Stroke="{ThemeResource Vs.Brush.OnCarmine}" StrokeStartLineCap="Square" StrokeEndLineCap="Square" Visibility="Collapsed"/><Rectangle x:Name="Bar" Width="8" Height="2" Fill="{ThemeResource Vs.Brush.OnCarmine}" Visibility="Collapsed"/></Grid>
+            <ContentPresenter x:Name="Label" Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" TextWrapping="Wrap" Visibility="{Binding Content, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"/>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style TargetType="RadioButton">
+    <Setter Property="Foreground" Value="{ThemeResource Vs.Brush.Ink}"/>
+    <Setter Property="FontFamily" Value="{ThemeResource Vs.Font.Body}"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="MinHeight" Value="22.4"/>
+    <Setter Property="MinWidth" Value="0"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+    <Setter Property="UseSystemFocusVisuals" Value="True"/>
+    <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource Vs.Brush.Focus}"/>
+    <Setter Property="FocusVisualPrimaryThickness" Value="2"/>
+    <Setter Property="FocusVisualSecondaryThickness" Value="0"/>
+    <Setter Property="FocusVisualMargin" Value="-4"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="RadioButton">
+          <Grid x:Name="Root" Background="Transparent">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal"/>
+                <VisualState x:Name="PointerOver"><VisualState.Setters><Setter Target="Ring.Visibility" Value="Visible"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="Pressed"><VisualState.Setters><Setter Target="Ring.Visibility" Value="Visible"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="Disabled"><VisualState.Setters><Setter Target="Root.Opacity" Value="0.4"/></VisualState.Setters></VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="CheckStates">
+                <VisualState x:Name="Unchecked"/>
+                <VisualState x:Name="Checked"><VisualState.Setters><Setter Target="On.Visibility" Value="Visible"/><Setter Target="Dot.Visibility" Value="Visible"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="Indeterminate"/>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
+            <Grid Width="16" Height="16" VerticalAlignment="Center"><Ellipse x:Name="Box" Fill="{ThemeResource Vs.Brush.Panel}" Stroke="{ThemeResource Vs.Brush.LineStrong}" StrokeThickness="1.5"/><Ellipse x:Name="Ring" Stroke="{ThemeResource Vs.Brush.Ink}" StrokeThickness="1.5" Visibility="Collapsed"/><Ellipse x:Name="On" Stroke="{ThemeResource Vs.Brush.CarmineFill}" StrokeThickness="1.5" Visibility="Collapsed"/><Ellipse x:Name="Dot" Width="8" Height="8" Fill="{ThemeResource Vs.Brush.CarmineFill}" Visibility="Collapsed"/></Grid>
+            <ContentPresenter x:Name="Label" Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" TextWrapping="Wrap" Visibility="{Binding Content, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"/>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <!-- The block stands right for off and left for on, as on the web. The names of the parts are those WinUI looks for. -->
+  <Style TargetType="ToggleSwitch">
+    <Setter Property="Foreground" Value="{ThemeResource Vs.Brush.Ink}"/>
+    <Setter Property="FontFamily" Value="{ThemeResource Vs.Font.Body}"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="MinWidth" Value="0"/>
+    <Setter Property="HorizontalAlignment" Value="Left"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+    <Setter Property="OnContent" Value=""/>
+    <Setter Property="OffContent" Value=""/>
+    <Setter Property="ManipulationMode" Value="System,TranslateX"/>
+    <Setter Property="UseSystemFocusVisuals" Value="True"/>
+    <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource Vs.Brush.Focus}"/>
+    <Setter Property="FocusVisualPrimaryThickness" Value="2"/>
+    <Setter Property="FocusVisualSecondaryThickness" Value="0"/>
+    <Setter Property="FocusVisualMargin" Value="-4"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ToggleSwitch">
+          <StackPanel x:Name="Root" Background="Transparent">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal"/>
+                <VisualState x:Name="PointerOver"><VisualState.Setters><Setter Target="Hover.Visibility" Value="Visible"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="Pressed"><VisualState.Setters><Setter Target="Hover.Visibility" Value="Visible"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="Disabled"><VisualState.Setters><Setter Target="Root.Opacity" Value="0.4"/></VisualState.Setters></VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="ToggleStates">
+                <VisualState x:Name="Dragging"/>
+                <VisualState x:Name="Off"/>
+                <VisualState x:Name="On"><VisualState.Setters><Setter Target="Track.BorderBrush" Value="{ThemeResource Vs.Brush.CarmineFill}"/><Setter Target="Track.Background" Value="{ThemeResource Vs.Brush.OnCarmine}"/><Setter Target="Block.Background" Value="{ThemeResource Vs.Brush.CarmineFill}"/><Setter Target="Block.HorizontalAlignment" Value="Left"/><Setter Target="Hover.Opacity" Value="0"/></VisualState.Setters></VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="ContentStates">
+                <VisualState x:Name="OffContent"><VisualState.Setters><Setter Target="OffContentPresenter.Visibility" Value="Visible"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="OnContent"><VisualState.Setters><Setter Target="OnContentPresenter.Visibility" Value="Visible"/></VisualState.Setters></VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <ContentPresenter x:Name="HeaderContentPresenter" Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}" Margin="0,0,0,8" Visibility="{Binding Header, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"/>
+            <vs:Beside>
+              <Grid Width="36" Height="20">
+                <Border x:Name="Track" CornerRadius="2" BorderThickness="2" BorderBrush="{ThemeResource Vs.Brush.LineStrong}" Background="{ThemeResource Vs.Brush.Panel}"><Border x:Name="Block" Width="16" HorizontalAlignment="Right" Background="{ThemeResource Vs.Brush.LineStrong}"/></Border>
+                <Border x:Name="Hover" CornerRadius="2" BorderThickness="2" BorderBrush="{ThemeResource Vs.Brush.Mute}" Visibility="Collapsed"><Border Width="16" HorizontalAlignment="Right" Background="{ThemeResource Vs.Brush.Mute}"/></Border>
+                <Thumb x:Name="SwitchThumb" AutomationProperties.AccessibilityView="Raw"><Thumb.Template><ControlTemplate TargetType="Thumb"><Rectangle Fill="Transparent"/></ControlTemplate></Thumb.Template></Thumb>
+              </Grid>
+              <Grid Visibility="{Binding OffContent, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"><ContentPresenter x:Name="OffContentPresenter" Content="{TemplateBinding OffContent}" ContentTemplate="{TemplateBinding OffContentTemplate}" Visibility="Collapsed" AutomationProperties.AccessibilityView="Raw"/></Grid>
+              <Grid Visibility="{Binding OnContent, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"><ContentPresenter x:Name="OnContentPresenter" Content="{TemplateBinding OnContent}" ContentTemplate="{TemplateBinding OnContentTemplate}" Visibility="Collapsed" AutomationProperties.AccessibilityView="Raw"/></Grid>
+            </vs:Beside>
+          </StackPanel>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ===================== text fields ===================== -->
+  <Style TargetType="TextBox" BasedOn="{StaticResource DefaultTextBoxStyle}">
+    <Setter Property="Foreground" Value="{ThemeResource Vs.Brush.Ink}"/>
+    <Setter Property="FontFamily" Value="{ThemeResource Vs.Font.Body}"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="Background" Value="{ThemeResource Vs.Brush.Well}"/>
+    <Setter Property="BorderBrush" Value="{ThemeResource Vs.Brush.LineStrong}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="2"/>
+    <Setter Property="Padding" Value="12,0"/>
+    <Setter Property="MinHeight" Value="32"/>
+    <Setter Property="MinWidth" Value="0"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="SelectionHighlightColor" Value="{ThemeResource Vs.Brush.CarmineFill}"/>
+    <Setter Property="UseSystemFocusVisuals" Value="True"/>
+    <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource Vs.Brush.Focus}"/>
+    <Setter Property="FocusVisualPrimaryThickness" Value="2"/>
+    <Setter Property="FocusVisualSecondaryThickness" Value="0"/>
+    <Setter Property="FocusVisualMargin" Value="-4"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="TextBox">
+          <Grid x:Name="Root">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal"/>
+                <VisualState x:Name="PointerOver"><VisualState.Setters><Setter Target="Box.BorderBrush" Value="{ThemeResource Vs.Brush.Ink}"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="Focused"><VisualState.Setters><Setter Target="Box.BorderBrush" Value="{ThemeResource Vs.Brush.Ink}"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="Disabled"><VisualState.Setters><Setter Target="Root.Opacity" Value="0.4"/></VisualState.Setters></VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="ButtonStates">
+                <VisualState x:Name="ButtonVisible"><VisualState.Setters><Setter Target="DeleteButton.Visibility" Value="Visible"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="ButtonCollapsed"/>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <ContentPresenter x:Name="HeaderContentPresenter" Grid.ColumnSpan="3" Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}" FontWeight="Medium" Margin="0,0,0,8" Visibility="{Binding Header, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"/>
+            <Border x:Name="Box" Grid.Row="1" Grid.ColumnSpan="3" MinHeight="{TemplateBinding MinHeight}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}"/>
+            <vs:Icon Grid.Row="1" Kind="{Binding (vs:Icon.Lead), RelativeSource={RelativeSource TemplatedParent}}" Margin="13,0,0,0" Foreground="{ThemeResource Vs.Brush.Mute}" Visibility="{Binding (vs:Icon.Lead), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"/>
+            <ScrollViewer x:Name="ContentElement" Grid.Row="1" Grid.Column="1" Margin="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" IsTabStop="False" ZoomMode="Disabled" AutomationProperties.AccessibilityView="Raw"
+                          HorizontalScrollMode="{TemplateBinding ScrollViewer.HorizontalScrollMode}" HorizontalScrollBarVisibility="{TemplateBinding ScrollViewer.HorizontalScrollBarVisibility}" VerticalScrollMode="{TemplateBinding ScrollViewer.VerticalScrollMode}" VerticalScrollBarVisibility="{TemplateBinding ScrollViewer.VerticalScrollBarVisibility}"/>
+            <TextBlock x:Name="PlaceholderTextContentPresenter" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Margin="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}" Text="{TemplateBinding PlaceholderText}" Foreground="{ThemeResource Vs.Brush.Mute}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" TextTrimming="CharacterEllipsis" IsHitTestVisible="False"/>
+            <Button x:Name="DeleteButton" Grid.Row="1" Grid.Column="2" Style="{ThemeResource Vs.Button.Ghost.Small.Icon}" Margin="0,0,3,0" IsTabStop="False" VerticalAlignment="Center" Visibility="Collapsed" AutomationProperties.AccessibilityView="Raw"><vs:Icon Kind="close"/></Button>
+            <ContentPresenter Grid.Row="2" Grid.ColumnSpan="3" Content="{TemplateBinding Description}" Foreground="{ThemeResource Vs.Brush.Mute}" FontSize="12" Margin="0,8,0,0" Visibility="{Binding Description, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"/>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <!-- A field for several lines. -->
+  <Style x:Key="Vs.TextArea" TargetType="TextBox" BasedOn="{StaticResource DefaultTextBoxStyle}">
+    <Setter Property="Foreground" Value="{ThemeResource Vs.Brush.Ink}"/>
+    <Setter Property="FontFamily" Value="{ThemeResource Vs.Font.Body}"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="Background" Value="{ThemeResource Vs.Brush.Well}"/>
+    <Setter Property="BorderBrush" Value="{ThemeResource Vs.Brush.LineStrong}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="2"/>
+    <Setter Property="MinWidth" Value="0"/>
+    <Setter Property="SelectionHighlightColor" Value="{ThemeResource Vs.Brush.CarmineFill}"/>
+    <Setter Property="UseSystemFocusVisuals" Value="True"/>
+    <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource Vs.Brush.Focus}"/>
+    <Setter Property="FocusVisualPrimaryThickness" Value="2"/>
+    <Setter Property="FocusVisualSecondaryThickness" Value="0"/>
+    <Setter Property="FocusVisualMargin" Value="-4"/>
+    <Setter Property="Padding" Value="12,8"/>
+    <Setter Property="MinHeight" Value="96"/>
+    <Setter Property="AcceptsReturn" Value="True"/>
+    <Setter Property="TextWrapping" Value="Wrap"/>
+    <Setter Property="VerticalContentAlignment" Value="Top"/>
+  </Style>
+  <Style TargetType="PasswordBox" BasedOn="{StaticResource DefaultPasswordBoxStyle}">
+    <Setter Property="Foreground" Value="{ThemeResource Vs.Brush.Ink}"/>
+    <Setter Property="FontFamily" Value="{ThemeResource Vs.Font.Body}"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="Background" Value="{ThemeResource Vs.Brush.Well}"/>
+    <Setter Property="BorderBrush" Value="{ThemeResource Vs.Brush.LineStrong}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="2"/>
+    <Setter Property="Padding" Value="12,0"/>
+    <Setter Property="MinHeight" Value="32"/>
+    <Setter Property="MinWidth" Value="0"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="SelectionHighlightColor" Value="{ThemeResource Vs.Brush.CarmineFill}"/>
+    <Setter Property="UseSystemFocusVisuals" Value="True"/>
+    <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource Vs.Brush.Focus}"/>
+    <Setter Property="FocusVisualPrimaryThickness" Value="2"/>
+    <Setter Property="FocusVisualSecondaryThickness" Value="0"/>
+    <Setter Property="FocusVisualMargin" Value="-4"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="PasswordBox">
+          <Grid x:Name="Root">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal"/>
+                <VisualState x:Name="PointerOver"><VisualState.Setters><Setter Target="Box.BorderBrush" Value="{ThemeResource Vs.Brush.Ink}"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="Focused"><VisualState.Setters><Setter Target="Box.BorderBrush" Value="{ThemeResource Vs.Brush.Ink}"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="Disabled"><VisualState.Setters><Setter Target="Root.Opacity" Value="0.4"/></VisualState.Setters></VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="ButtonStates">
+                <VisualState x:Name="ButtonVisible"><VisualState.Setters><Setter Target="RevealButton.Visibility" Value="Visible"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="ButtonCollapsed"/>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <ContentPresenter x:Name="HeaderContentPresenter" Grid.ColumnSpan="3" Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}" FontWeight="Medium" Margin="0,0,0,8" Visibility="{Binding Header, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"/>
+            <Border x:Name="Box" Grid.Row="1" Grid.ColumnSpan="3" MinHeight="{TemplateBinding MinHeight}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}"/>
+            <vs:Icon Grid.Row="1" Kind="{Binding (vs:Icon.Lead), RelativeSource={RelativeSource TemplatedParent}}" Margin="13,0,0,0" Foreground="{ThemeResource Vs.Brush.Mute}" Visibility="{Binding (vs:Icon.Lead), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"/>
+            <ScrollViewer x:Name="ContentElement" Grid.Row="1" Grid.Column="1" Margin="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" IsTabStop="False" ZoomMode="Disabled" AutomationProperties.AccessibilityView="Raw"
+                          HorizontalScrollMode="{TemplateBinding ScrollViewer.HorizontalScrollMode}" HorizontalScrollBarVisibility="{TemplateBinding ScrollViewer.HorizontalScrollBarVisibility}" VerticalScrollMode="{TemplateBinding ScrollViewer.VerticalScrollMode}" VerticalScrollBarVisibility="{TemplateBinding ScrollViewer.VerticalScrollBarVisibility}"/>
+            <TextBlock x:Name="PlaceholderTextContentPresenter" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Margin="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}" Text="{TemplateBinding PlaceholderText}" Foreground="{ThemeResource Vs.Brush.Mute}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" TextTrimming="CharacterEllipsis" IsHitTestVisible="False"/>
+            <ToggleButton x:Name="RevealButton" Grid.Row="1" Grid.Column="2" Style="{ThemeResource Vs.Button.Ghost.Small.Icon}" Margin="0,0,3,0" IsTabStop="False" VerticalAlignment="Center" Visibility="Collapsed" AutomationProperties.AccessibilityView="Raw"><vs:Icon Kind="eye"/></ToggleButton>
+            <ContentPresenter Grid.Row="2" Grid.ColumnSpan="3" Content="{TemplateBinding Description}" Foreground="{ThemeResource Vs.Brush.Mute}" FontSize="12" Margin="0,8,0,0" Visibility="{Binding Description, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"/>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ===================== menus and tooltips ===================== -->
+  <!-- An icon before the text of a line: vs:Icon.Lead="copy". -->
+  <Style x:Key="Vs.MenuItem" TargetType="MenuFlyoutItem">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Foreground" Value="{ThemeResource Vs.Brush.Ink}"/>
+    <Setter Property="FontFamily" Value="{ThemeResource Vs.Font.Body}"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="KeyboardAcceleratorPlacementMode" Value="Hidden"/>
+    <Setter Property="AllowFocusOnInteraction" Value="False"/>
+    <Setter Property="UseSystemFocusVisuals" Value="True"/>
+    <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource Vs.Brush.Focus}"/>
+    <Setter Property="FocusVisualSecondaryThickness" Value="0"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="MenuFlyoutItem">
+          <Border x:Name="Row" Background="{TemplateBinding Background}" MinHeight="32" Padding="8,0">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal"/>
+                <VisualState x:Name="PointerOver"><VisualState.Setters><Setter Target="Row.Background" Value="{ThemeResource Vs.Brush.sb-i.Background}"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="Pressed"><VisualState.Setters><Setter Target="Row.Background" Value="{ThemeResource Vs.Brush.sb-i.Background}"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="Disabled"><VisualState.Setters><Setter Target="Row.Opacity" Value="0.4"/></VisualState.Setters></VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="KeyboardAcceleratorTextVisibility">
+                <VisualState x:Name="KeyboardAcceleratorTextCollapsed"/>
+                <VisualState x:Name="KeyboardAcceleratorTextVisible"><VisualState.Setters><Setter Target="KeyboardAcceleratorTextBlock.Visibility" Value="Visible"/></VisualState.Setters></VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <vs:DockPanel>
+              <vs:Icon Kind="{Binding (vs:Icon.Lead), RelativeSource={RelativeSource TemplatedParent}}" Margin="0,0,12,0" Foreground="{ThemeResource Vs.Brush.Soft}" Visibility="{Binding (vs:Icon.Lead), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"/>
+              <TextBlock x:Name="KeyboardAcceleratorTextBlock" vs:DockPanel.Dock="Right" Margin="24,0,0,0" Text="{TemplateBinding KeyboardAcceleratorTextOverride}" FontFamily="{ThemeResource Vs.Font.Mono}" FontSize="11" Foreground="{ThemeResource Vs.Brush.Mute}" VerticalAlignment="Center" Visibility="Collapsed" AutomationProperties.AccessibilityView="Raw"/>
+              <TextBlock x:Name="TextBlock" Text="{TemplateBinding Text}" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+            </vs:DockPanel>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style TargetType="MenuFlyoutItem" BasedOn="{StaticResource Vs.MenuItem}"/>
+  <!-- For what cannot be undone. -->
+  <Style x:Key="Vs.MenuItem.Danger" TargetType="MenuFlyoutItem" BasedOn="{StaticResource Vs.MenuItem}">
+    <Setter Property="Foreground" Value="{ThemeResource Vs.Brush.Danger}"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="MenuFlyoutItem">
+          <Border x:Name="Row" Background="{TemplateBinding Background}" MinHeight="32" Padding="8,0">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal"/>
+                <VisualState x:Name="PointerOver"><VisualState.Setters><Setter Target="Row.Background" Value="{ThemeResource Vs.Brush.sb-i.Background}"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="Pressed"><VisualState.Setters><Setter Target="Row.Background" Value="{ThemeResource Vs.Brush.sb-i.Background}"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="Disabled"><VisualState.Setters><Setter Target="Row.Opacity" Value="0.4"/></VisualState.Setters></VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="KeyboardAcceleratorTextVisibility">
+                <VisualState x:Name="KeyboardAcceleratorTextCollapsed"/>
+                <VisualState x:Name="KeyboardAcceleratorTextVisible"><VisualState.Setters><Setter Target="KeyboardAcceleratorTextBlock.Visibility" Value="Visible"/></VisualState.Setters></VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <vs:DockPanel>
+              <vs:Icon Kind="{Binding (vs:Icon.Lead), RelativeSource={RelativeSource TemplatedParent}}" Margin="0,0,12,0" Foreground="{ThemeResource Vs.Brush.Danger}" Visibility="{Binding (vs:Icon.Lead), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"/>
+              <TextBlock x:Name="KeyboardAcceleratorTextBlock" vs:DockPanel.Dock="Right" Margin="24,0,0,0" Text="{TemplateBinding KeyboardAcceleratorTextOverride}" FontFamily="{ThemeResource Vs.Font.Mono}" FontSize="11" Foreground="{ThemeResource Vs.Brush.Mute}" VerticalAlignment="Center" Visibility="Collapsed" AutomationProperties.AccessibilityView="Raw"/>
+              <TextBlock x:Name="TextBlock" Text="{TemplateBinding Text}" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+            </vs:DockPanel>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ===================== tables and icons ===================== -->
+  <Style x:Key="Vs.Table.Text" TargetType="TextBlock">
+    <Setter Property="Margin" Value="12,0"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+    <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+    <Setter Property="vs:Trim.Tip" Value="True"/>
+  </Style>
+  <Style x:Key="Vs.Table.Number" TargetType="TextBlock" BasedOn="{StaticResource Vs.Table.Text}">
+    <Setter Property="FontFamily" Value="{ThemeResource Vs.Font.Mono}"/>
+    <Setter Property="FontSize" Value="12"/>
+    <Setter Property="Foreground" Value="{ThemeResource Vs.Brush.Soft}"/>
+    <Setter Property="TextAlignment" Value="Right"/>
+  </Style>
+  <!-- What an icon with an unknown name looks like. -->
+  <ControlTemplate x:Key="Vs.Icon.Unknown" TargetType="ContentControl"><Path Data="M0.5,0.5 H15.5 V15.5 H0.5 Z L15.5,15.5 M15.5,0.5 L0.5,15.5" Stretch="Uniform" Stroke="{TemplateBinding Foreground}"/></ControlTemplate>
+</ResourceDictionary>

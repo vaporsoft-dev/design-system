@@ -1,0 +1,331 @@
+<!-- Vaporsoft design system: the looks of FileDrop and FilePicker for WinUI 3. Hand-written, not generated.
+     The WPF ones are in ../wpf/Vaporsoft.Files.xaml, what they do is in ../shared/Files.cs. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:vs="using:Vaporsoft">
+  <vs:KitConverter x:Key="Vs.Shown" To="Shown"/>
+
+  <!-- ===================== the well and its rows ===================== -->
+  <Style x:Key="Vs.FileDrop.Well" TargetType="vs:FileButton">
+    <Setter Property="Background" Value="{ThemeResource Vs.Brush.Well}"/>
+    <Setter Property="BorderBrush" Value="{ThemeResource Vs.Brush.LineStrong}"/>
+    <Setter Property="Foreground" Value="{ThemeResource Vs.Brush.Soft}"/>
+    <Setter Property="FontFamily" Value="{ThemeResource Vs.Font.Body}"/>
+    <Setter Property="FontSize" Value="14"/>
+    <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    <Setter Property="UseSystemFocusVisuals" Value="True"/>
+    <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource Vs.Brush.Focus}"/>
+    <Setter Property="FocusVisualPrimaryThickness" Value="2"/>
+    <Setter Property="FocusVisualSecondaryThickness" Value="0"/>
+    <Setter Property="FocusVisualMargin" Value="-4"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="vs:FileButton">
+          <Grid>
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal"/>
+                <VisualState x:Name="PointerOver"><VisualState.Setters><Setter Target="Edge.Stroke" Value="{ThemeResource Vs.Brush.Soft}"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="Pressed"><VisualState.Setters><Setter Target="Edge.Stroke" Value="{ThemeResource Vs.Brush.Soft}"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="Disabled"/>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Rectangle x:Name="Edge" Fill="{TemplateBinding Background}" Stroke="{TemplateBinding BorderBrush}" StrokeThickness="1.5" StrokeDashArray="4,3" RadiusX="2" RadiusY="2"/>
+            <ContentPresenter Margin="24" Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"/>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- The line under the name, in the colour of how it went. -->
+  <Style x:Key="Vs.FileDrop.Note" TargetType="ContentControl">
+    <Setter Property="IsTabStop" Value="False"/>
+    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ContentControl">
+          <Grid>
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="EndGroup">
+                <VisualState x:Name="Open"/>
+                <VisualState x:Name="Done"><VisualState.StateTriggers><vs:When Value="{Binding DataContext.IsDone, RelativeSource={RelativeSource TemplatedParent}}" Is="True"/></VisualState.StateTriggers><VisualState.Setters><Setter Target="Note.Foreground" Value="{ThemeResource Vs.Brush.Ok}"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="Failed"><VisualState.StateTriggers><vs:When Value="{Binding DataContext.IsFailed, RelativeSource={RelativeSource TemplatedParent}}" Is="True"/></VisualState.StateTriggers><VisualState.Setters><Setter Target="Note.Foreground" Value="{ThemeResource Vs.Brush.Danger}"/></VisualState.Setters></VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <TextBlock x:Name="Note" Text="{Binding Note}" FontFamily="{ThemeResource Vs.Font.Mono}" FontSize="11" LineHeight="18" LineStackingStrategy="BaselineToBaseline" Padding="0,1.74" Foreground="{ThemeResource Vs.Brush.Mute}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <DataTemplate x:Key="Vs.FileDrop.File">
+    <Border Margin="0,8,0,0" Background="{ThemeResource Vs.Brush.Panel}" BorderBrush="{ThemeResource Vs.Brush.Line}" BorderThickness="1" CornerRadius="2" Padding="12">
+      <vs:DockPanel>
+        <vs:Icon Kind="{Binding Icon}" Size="48" Margin="0,0,12,0"/>
+        <StackPanel vs:DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
+          <vs:FileButton x:Name="Retry" Style="{ThemeResource Vs.Button.Small}" Margin="0,0,4,0" Content="Retry" Visibility="{Binding CanRetry, Converter={StaticResource Vs.Shown}}"/>
+          <vs:FileButton x:Name="Remove" Style="{ThemeResource Vs.Button.Ghost.Small.Icon}" ToolTipService.ToolTip="Remove" AutomationProperties.Name="Remove"><vs:Icon Kind="close"/></vs:FileButton>
+        </StackPanel>
+        <StackPanel VerticalAlignment="Center">
+          <TextBlock Text="{Binding Name}" ToolTipService.ToolTip="{Binding Path}" FontFamily="{ThemeResource Vs.Font.Body}" FontSize="13" FontWeight="Medium" Foreground="{ThemeResource Vs.Brush.Ink}" TextTrimming="CharacterEllipsis"/>
+          <ContentControl Style="{StaticResource Vs.FileDrop.Note}"/>
+          <ProgressBar Margin="0,8,0,0" Maximum="1" Value="{Binding Progress}" AutomationProperties.Name="{Binding Name}" Visibility="{Binding IsSending, Converter={StaticResource Vs.Shown}}">
+            <ProgressBar.Resources><x:Double x:Key="ProgressBarMinHeight">3</x:Double><x:Double x:Key="ProgressBarTrackHeight">3</x:Double></ProgressBar.Resources>
+          </ProgressBar>
+        </StackPanel>
+      </vs:DockPanel>
+    </Border>
+  </DataTemplate>
+
+  <Style TargetType="vs:FileDrop">
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="vs:FileDrop">
+          <StackPanel x:Name="Root">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="OverGroup">
+                <VisualState x:Name="Waiting"/>
+                <VisualState x:Name="Over">
+                  <VisualState.StateTriggers><vs:When Value="{Binding IsOver, RelativeSource={RelativeSource TemplatedParent}}" Is="True"/></VisualState.StateTriggers>
+                  <VisualState.Setters>
+                    <Setter Target="PART_Well.Background" Value="{ThemeResource Vs.Brush.CarmineTint}"/>
+                    <Setter Target="PART_Well.BorderBrush" Value="{ThemeResource Vs.Brush.Carmine}"/>
+                    <Setter Target="PART_Well.Foreground" Value="{ThemeResource Vs.Brush.Carmine}"/>
+                    <Setter Target="Ask.Visibility" Value="Collapsed"/>
+                    <Setter Target="PART_Over.Visibility" Value="Visible"/>
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="EnabledGroup">
+                <VisualState x:Name="On"/>
+                <VisualState x:Name="Off"><VisualState.StateTriggers><vs:When Value="{Binding IsEnabled, RelativeSource={RelativeSource TemplatedParent}}" Is="False"/></VisualState.StateTriggers><VisualState.Setters><Setter Target="Root.Opacity" Value="0.4"/></VisualState.Setters></VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <vs:FileButton x:Name="PART_Well" Style="{StaticResource Vs.FileDrop.Well}">
+              <StackPanel>
+                <vs:Icon Kind="upload" Size="24" HorizontalAlignment="Center"/>
+                <TextBlock x:Name="Ask" Margin="0,8,0,0" TextAlignment="Center" TextWrapping="Wrap" LineHeight="22" LineStackingStrategy="BaselineToBaseline" Padding="0,2.53">Drop files here or <Run Text="browse" Foreground="{ThemeResource Vs.Brush.Carmine}" TextDecorations="Underline"/></TextBlock>
+                <TextBlock x:Name="PART_Over" Margin="0,8,0,0" TextAlignment="Center" TextWrapping="Wrap" LineHeight="22" LineStackingStrategy="BaselineToBaseline" Padding="0,2.53" Visibility="Collapsed"/>
+                <TextBlock Margin="0,8,0,0" Text="{TemplateBinding Hint}" TextAlignment="Center" TextWrapping="Wrap" FontSize="12" Foreground="{ThemeResource Vs.Brush.Mute}" Visibility="{Binding Hint, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"/>
+              </StackPanel>
+            </vs:FileButton>
+            <ItemsControl x:Name="PART_Files" IsTabStop="False" ItemTemplate="{StaticResource Vs.FileDrop.File}" AutomationProperties.Name="Files"/>
+          </StackPanel>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ===================== the picker ===================== -->
+  <!-- A folder on the way to the open one. -->
+  <Style x:Key="Vs.FilePicker.Way" TargetType="vs:FileButton">
+    <Setter Property="Foreground" Value="{ThemeResource Vs.Brush.Soft}"/>
+    <Setter Property="FontFamily" Value="{ThemeResource Vs.Font.Mono}"/>
+    <Setter Property="FontSize" Value="11"/>
+    <Setter Property="UseSystemFocusVisuals" Value="True"/>
+    <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource Vs.Brush.Focus}"/>
+    <Setter Property="FocusVisualPrimaryThickness" Value="2"/>
+    <Setter Property="FocusVisualSecondaryThickness" Value="0"/>
+    <Setter Property="FocusVisualMargin" Value="0"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="vs:FileButton">
+          <Border Background="Transparent" Padding="4">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal"/>
+                <VisualState x:Name="PointerOver"><VisualState.Setters><Setter Target="Label.Foreground" Value="{ThemeResource Vs.Brush.Carmine}"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="Pressed"><VisualState.Setters><Setter Target="Label.Foreground" Value="{ThemeResource Vs.Brush.Carmine}"/></VisualState.Setters></VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <TextBlock x:Name="Label" Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}"/>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- A column head. Tag is True while the list is sorted by it. -->
+  <Style x:Key="Vs.FilePicker.Head" TargetType="vs:FileButton">
+    <Setter Property="Foreground" Value="{ThemeResource Vs.Brush.Mute}"/>
+    <Setter Property="HorizontalAlignment" Value="Left"/>
+    <Setter Property="UseSystemFocusVisuals" Value="True"/>
+    <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource Vs.Brush.Focus}"/>
+    <Setter Property="FocusVisualPrimaryThickness" Value="2"/>
+    <Setter Property="FocusVisualSecondaryThickness" Value="0"/>
+    <Setter Property="FocusVisualMargin" Value="0"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="vs:FileButton">
+          <Border Background="Transparent" Height="32">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal"/>
+                <VisualState x:Name="PointerOver"><VisualState.Setters><Setter Target="Label.Foreground" Value="{ThemeResource Vs.Brush.Ink}"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="Pressed"><VisualState.Setters><Setter Target="Label.Foreground" Value="{ThemeResource Vs.Brush.Ink}"/></VisualState.Setters></VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="SortGroup">
+                <VisualState x:Name="Unsorted"/>
+                <VisualState x:Name="Sorted"><VisualState.StateTriggers><vs:When Value="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Is="True"/></VisualState.StateTriggers><VisualState.Setters><Setter Target="Label.Opacity" Value="0"/><Setter Target="Strong.Visibility" Value="Visible"/><Setter Target="Arrow.Visibility" Value="Visible"/></VisualState.Setters></VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="OrderGroup">
+                <VisualState x:Name="Ascending"/>
+                <VisualState x:Name="Descending"><VisualState.StateTriggers><vs:When Value="{Binding DataContext.Descending, RelativeSource={RelativeSource TemplatedParent}}" Is="True"/></VisualState.StateTriggers><VisualState.Setters><Setter Target="Arrow.Kind" Value="chevron-down"/></VisualState.Setters></VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <StackPanel Orientation="Horizontal">
+              <Grid>
+                <TextBlock x:Name="Label" vs:Capitals.Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}" FontFamily="{ThemeResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" VerticalAlignment="Center"/>
+                <!-- A visual state cannot give back the colour of another, so the name of the sorted column is a text of its own. -->
+                <TextBlock x:Name="Strong" Visibility="Collapsed" vs:Capitals.Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}" Foreground="{ThemeResource Vs.Brush.Ink}" FontFamily="{ThemeResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw"/>
+              </Grid>
+              <vs:Icon x:Name="Arrow" Kind="chevron-up" Size="12" Margin="4,0,0,0" Foreground="{ThemeResource Vs.Brush.Carmine}" Visibility="Collapsed"/>
+            </StackPanel>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="Vs.FilePicker.List" TargetType="ListView">
+    <Setter Property="IsTabStop" Value="False"/>
+    <Setter Property="TabNavigation" Value="Once"/>
+    <Setter Property="ItemContainerTransitions"><Setter.Value><TransitionCollection/></Setter.Value></Setter>
+    <Setter Property="ItemsPanel"><Setter.Value><ItemsPanelTemplate><ItemsStackPanel/></ItemsPanelTemplate></Setter.Value></Setter>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ListView">
+          <ScrollViewer x:Name="ScrollViewer" IsTabStop="False" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto"><ItemsPresenter Padding="{TemplateBinding Padding}"/></ScrollViewer>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="Vs.FilePicker.Row" TargetType="ListViewItem">
+    <Setter Property="Foreground" Value="{ThemeResource Vs.Brush.Ink}"/>
+    <Setter Property="FontFamily" Value="{ThemeResource Vs.Font.Body}"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="MinHeight" Value="0"/>
+    <Setter Property="MinWidth" Value="0"/>
+    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+    <Setter Property="UseSystemFocusVisuals" Value="True"/>
+    <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource Vs.Brush.Focus}"/>
+    <Setter Property="FocusVisualPrimaryThickness" Value="2"/>
+    <Setter Property="FocusVisualSecondaryThickness" Value="0"/>
+    <Setter Property="FocusVisualMargin" Value="0"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ListViewItem">
+          <Grid x:Name="Row" Background="Transparent">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal"/>
+                <VisualState x:Name="PointerOver"><VisualState.Setters><Setter Target="Row.Background" Value="{ThemeResource Vs.Brush.sb-i.Background}"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="Pressed"><VisualState.Setters><Setter Target="Row.Background" Value="{ThemeResource Vs.Brush.sb-i.Background}"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="Selected"><VisualState.Setters><Setter Target="Row.Background" Value="{ThemeResource Vs.Brush.sb-i.Background}"/><Setter Target="Edge.Visibility" Value="Visible"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="PointerOverSelected"><VisualState.Setters><Setter Target="Row.Background" Value="{ThemeResource Vs.Brush.sb-i.Background}"/><Setter Target="Edge.Visibility" Value="Visible"/></VisualState.Setters></VisualState>
+                <VisualState x:Name="PressedSelected"><VisualState.Setters><Setter Target="Row.Background" Value="{ThemeResource Vs.Brush.sb-i.Background}"/><Setter Target="Edge.Visibility" Value="Visible"/></VisualState.Setters></VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"/>
+            <Border x:Name="Edge" Width="2" HorizontalAlignment="Left" Background="{ThemeResource Vs.Brush.Carmine}" Visibility="Collapsed"/>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <DataTemplate x:Key="Vs.FilePicker.Place">
+    <vs:DockPanel Height="32" Margin="10,0,8,0">
+      <vs:Icon Kind="{Binding Icon}" Foreground="{ThemeResource Vs.Brush.Soft}"/>
+      <TextBlock Text="{Binding Name}" ToolTipService.ToolTip="{Binding Path}" Margin="12,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+    </vs:DockPanel>
+  </DataTemplate>
+  <DataTemplate x:Key="Vs.FilePicker.File">
+    <Border BorderBrush="{ThemeResource Vs.Brush.Line}" BorderThickness="0,0,0,1" Height="36" Padding="16,0">
+      <Grid>
+        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="116"/><ColumnDefinition Width="80"/></Grid.ColumnDefinitions>
+        <vs:DockPanel Margin="0,0,12,0">
+          <vs:Icon Kind="{Binding Icon}" Foreground="{ThemeResource Vs.Brush.Soft}" Margin="0,0,12,0"/>
+          <TextBlock Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" vs:Trim.Tip="True"/>
+        </vs:DockPanel>
+        <TextBlock Grid.Column="1" Text="{Binding ModifiedText}" FontFamily="{ThemeResource Vs.Font.Mono}" FontSize="12" Foreground="{ThemeResource Vs.Brush.Soft}" VerticalAlignment="Center"/>
+        <TextBlock Grid.Column="2" Text="{Binding SizeText}" FontFamily="{ThemeResource Vs.Font.Mono}" FontSize="12" Foreground="{ThemeResource Vs.Brush.Soft}" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+      </Grid>
+    </Border>
+  </DataTemplate>
+  <DataTemplate x:Key="Vs.FilePicker.Step">
+    <StackPanel Orientation="Horizontal">
+      <vs:FileButton Style="{StaticResource Vs.FilePicker.Way}" Content="{Binding Name}" ToolTipService.ToolTip="{Binding Path}"/>
+      <TextBlock Text="/" FontFamily="{ThemeResource Vs.Font.Mono}" FontSize="11" Foreground="{ThemeResource Vs.Brush.Mute}" VerticalAlignment="Center"/>
+    </StackPanel>
+  </DataTemplate>
+
+  <Style TargetType="vs:FilePicker">
+    <Setter Property="Background" Value="{ThemeResource Vs.Brush.Panel}"/>
+    <Setter Property="BorderBrush" Value="{ThemeResource Vs.Brush.LineStrong}"/>
+    <Setter Property="Foreground" Value="{ThemeResource Vs.Brush.Ink}"/>
+    <Setter Property="FontFamily" Value="{ThemeResource Vs.Font.Body}"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="MinHeight" Value="280"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="vs:FilePicker">
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+            <!-- No data until the control gives its own, or the bindings would look at that of the page. -->
+            <vs:DockPanel x:Name="PART_Root" DataContext="{x:Null}">
+              <Border vs:DockPanel.Dock="Top" BorderBrush="{ThemeResource Vs.Brush.Line}" BorderThickness="0,0,0,1" Padding="12,8">
+                <vs:DockPanel>
+                  <vs:FileButton x:Name="Back" Style="{ThemeResource Vs.Button.Ghost.Small.Icon}" ToolTipService.ToolTip="Back" AutomationProperties.Name="Back" IsEnabled="{Binding CanGoBack}"><vs:Icon Kind="chevron-left"/></vs:FileButton>
+                  <vs:FileButton x:Name="Up" Style="{ThemeResource Vs.Button.Ghost.Small.Icon}" Margin="8,0,8,0" ToolTipService.ToolTip="Up one folder" AutomationProperties.Name="Up one folder" IsEnabled="{Binding CanGoUp}"><vs:Icon Kind="arrow-up"/></vs:FileButton>
+                  <TextBox x:Name="Query" vs:DockPanel.Dock="Right" Width="180" Margin="8,0,0,0" vs:Icon.Lead="search" PlaceholderText="Search" Text="{Binding Query, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Search this folder"/>
+                  <vs:DockPanel>
+                    <ItemsControl ItemsSource="{Binding Way}" ItemTemplate="{StaticResource Vs.FilePicker.Step}" IsTabStop="False" VerticalAlignment="Center" AutomationProperties.Name="Folder">
+                      <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                    </ItemsControl>
+                    <TextBlock Text="{Binding Here}" ToolTipService.ToolTip="{Binding Path}" FontFamily="{ThemeResource Vs.Font.Mono}" FontSize="11" Margin="4" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                  </vs:DockPanel>
+                </vs:DockPanel>
+              </Border>
+
+              <Border vs:DockPanel.Dock="Bottom" Background="{ThemeResource Vs.Brush.Well}" BorderBrush="{ThemeResource Vs.Brush.Line}" BorderThickness="0,1,0,0" Padding="12">
+                <StackPanel>
+                  <TextBlock Margin="0,0,0,8" Text="{Binding Note}" FontSize="12" TextWrapping="Wrap" Foreground="{ThemeResource Vs.Brush.Danger}" AutomationProperties.LiveSetting="Assertive" Visibility="{Binding Note, Converter={StaticResource Vs.Shown}}"/>
+                  <vs:DockPanel>
+                    <vs:FileButton x:Name="Accept" vs:DockPanel.Dock="Right" Style="{ThemeResource Vs.Button.Primary.Small}" Height="32" Margin="8,0,0,0" Content="{Binding AcceptText}" IsEnabled="{Binding CanAccept}"/>
+                    <vs:FileButton x:Name="Cancel" vs:DockPanel.Dock="Right" Style="{ThemeResource Vs.Button.Small}" Height="32" Margin="8,0,0,0" Content="Cancel"/>
+                    <ComboBox x:Name="Type" vs:DockPanel.Dock="Right" Width="180" Margin="8,0,0,0" ItemsSource="{Binding Types}" SelectedItem="{Binding Type, Mode=TwoWay}" AutomationProperties.Name="File type" Visibility="{Binding HasTypes, Converter={StaticResource Vs.Shown}}"/>
+                    <TextBox x:Name="PART_Name" PlaceholderText="Name" Text="{Binding Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Name"/>
+                  </vs:DockPanel>
+                </StackPanel>
+              </Border>
+
+              <Border Width="176" Background="{ThemeResource Vs.Brush.Alt}" BorderBrush="{ThemeResource Vs.Brush.Line}" BorderThickness="0,0,1,0">
+                <ListView Style="{StaticResource Vs.FilePicker.List}" Padding="8" ItemContainerStyle="{StaticResource Vs.FilePicker.Row}" ItemTemplate="{StaticResource Vs.FilePicker.Place}"
+                          ItemsSource="{Binding Places}" SelectedItem="{Binding Place, Mode=TwoWay}" AutomationProperties.Name="Places"/>
+              </Border>
+
+              <Grid>
+                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+                <Border Background="{ThemeResource Vs.Brush.Well}" BorderBrush="{ThemeResource Vs.Brush.LineStrong}" BorderThickness="0,0,0,1" Padding="16,0">
+                  <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="116"/><ColumnDefinition Width="80"/></Grid.ColumnDefinitions>
+                    <vs:FileButton x:Name="ByName" Style="{StaticResource Vs.FilePicker.Head}" Content="Name" Tag="{Binding IsByName}"/>
+                    <vs:FileButton x:Name="ByModified" Grid.Column="1" Style="{StaticResource Vs.FilePicker.Head}" Content="Changed" Tag="{Binding IsByModified}"/>
+                    <vs:FileButton x:Name="BySize" Grid.Column="2" Style="{StaticResource Vs.FilePicker.Head}" HorizontalAlignment="Right" Content="Size" Tag="{Binding IsBySize}"/>
+                  </Grid>
+                </Border>
+                <ListView x:Name="PART_List" Grid.Row="1" Style="{StaticResource Vs.FilePicker.List}" ItemContainerStyle="{StaticResource Vs.FilePicker.Row}" ItemTemplate="{StaticResource Vs.FilePicker.File}"
+                          ItemsSource="{Binding Entries}" AutomationProperties.Name="Files"/>
+                <StackPanel Grid.Row="1" Margin="16" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="{Binding Title, Converter={StaticResource Vs.Shown}}">
+                  <TextBlock Text="{Binding Title}" FontFamily="{ThemeResource Vs.Font.Heading}" FontSize="14" FontWeight="Medium" TextAlignment="Center" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+                  <TextBlock Margin="0,8,0,0" Text="{Binding Message}" MaxWidth="380" TextAlignment="Center" TextWrapping="Wrap" Foreground="{ThemeResource Vs.Brush.Soft}" Visibility="{Binding Message, Converter={StaticResource Vs.Shown}}"/>
+                  <vs:FileButton x:Name="Again" Style="{ThemeResource Vs.Button.Small}" Margin="0,16,0,0" HorizontalAlignment="Center" Content="Try again" Visibility="{Binding HasFailed, Converter={StaticResource Vs.Shown}}"/>
+                </StackPanel>
+              </Grid>
+            </vs:DockPanel>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+</ResourceDictionary>

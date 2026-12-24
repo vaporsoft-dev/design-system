@@ -7,7 +7,7 @@
           <ColumnDefinition Width="*"/>
           <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
-        <TextBlock LineHeight="16" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="0" LineStackingStrategy="BlockLineHeight"><Run Text="PF-01" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Carmine}"/><Run Text=" · TITLE"/></TextBlock>
+        <TextBlock LineHeight="16" TextWrapping="Wrap" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="0" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"><Run Text="PF-01" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Carmine}"/><Run Text=" · TITLE"/></TextBlock>
         <WrapPanel Orientation="Horizontal" TextElement.FontSize="11" TextElement.Foreground="{DynamicResource Vs.Brush.Soft}" Margin="0,8,0,0" VerticalAlignment="Center" Grid.Column="2">
           <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,0,12,12">
             <Border Background="{DynamicResource Vs.Brush.CarmineTint}" BorderBrush="{DynamicResource Vs.Brush.Carmine}" BorderThickness="1" Width="10" Height="10" HorizontalAlignment="Left" Margin="0,0,16,0" VerticalAlignment="Center"/>

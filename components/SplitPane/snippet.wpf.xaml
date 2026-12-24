@@ -6,7 +6,7 @@
       <ColumnDefinition Width="1.4*"/>
     </Grid.ColumnDefinitions>
     <Border Background="{DynamicResource Vs.Brush.Panel}" Padding="12" Grid.Column="0">
-      <TextBlock Text="Start" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="17.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+      <TextBlock Text="Start" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="17.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
     </Border>
     <Border Background="{DynamicResource Vs.Brush.Alt}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="1,0" Grid.Column="1">
       <Grid>
@@ -14,7 +14,7 @@
       </Grid>
     </Border>
     <Border Background="{DynamicResource Vs.Brush.Panel}" Padding="12" Grid.Column="2">
-      <TextBlock Text="End" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="17.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
+      <TextBlock Text="End" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="17.6" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
     </Border>
   </Grid>
 </Border>

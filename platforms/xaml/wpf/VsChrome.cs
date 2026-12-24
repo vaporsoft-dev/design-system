@@ -85,7 +85,31 @@ namespace Vaporsoft
         /// <summary>What stands in place of the title.</summary>
         public static void SetTitleContent(DependencyObject o, object? value) => o.SetValue(TitleContentProperty, value);
 
-        /// <summary>Tabs in the Studio bar, after the plate id: RadioButtons with Style="{StaticResource Vs.ChromeTab.Studio}".</summary>
+        /// <summary>What stands left of the content of the window, in a column of its own.</summary>
+        public static readonly DependencyProperty SidebarProperty = DependencyProperty.RegisterAttached(
+            "Sidebar", typeof(object), typeof(VsChrome), new FrameworkPropertyMetadata(null));
+        /// <summary>What stands left of the content of the window, in a column of its own.</summary>
+        public static object? GetSidebar(DependencyObject o) => o.GetValue(SidebarProperty);
+        /// <summary>What stands left of the content of the window, in a column of its own.</summary>
+        public static void SetSidebar(DependencyObject o, object? value) => o.SetValue(SidebarProperty, value);
+
+        /// <summary>The width of the sidebar.</summary>
+        public static readonly DependencyProperty SidebarWidthProperty = DependencyProperty.RegisterAttached(
+            "SidebarWidth", typeof(double), typeof(VsChrome), new FrameworkPropertyMetadata(240.0));
+        /// <summary>The width of the sidebar.</summary>
+        public static double GetSidebarWidth(DependencyObject o) => (double)o.GetValue(SidebarWidthProperty);
+        /// <summary>The width of the sidebar.</summary>
+        public static void SetSidebarWidth(DependencyObject o, double value) => o.SetValue(SidebarWidthProperty, value);
+
+        /// <summary>What stands below the content, such as a StatusBar.</summary>
+        public static readonly DependencyProperty FooterProperty = DependencyProperty.RegisterAttached(
+            "Footer", typeof(object), typeof(VsChrome), new FrameworkPropertyMetadata(null));
+        /// <summary>What stands below the content, such as a StatusBar.</summary>
+        public static object? GetFooter(DependencyObject o) => o.GetValue(FooterProperty);
+        /// <summary>What stands below the content, such as a StatusBar.</summary>
+        public static void SetFooter(DependencyObject o, object? value) => o.SetValue(FooterProperty, value);
+
+        /// <summary>Tabs in the bar: RadioButtons with Style="{StaticResource Vs.ChromeTab}", or Vs.ChromeTab.Studio in the Studio bar.</summary>
         public static readonly DependencyProperty TabsProperty = DependencyProperty.RegisterAttached(
             "Tabs", typeof(object), typeof(VsChrome), new FrameworkPropertyMetadata(null));
         /// <summary>Tabs in the title bar.</summary>

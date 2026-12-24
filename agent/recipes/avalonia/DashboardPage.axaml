@@ -3,9 +3,9 @@
             xmlns:vs="urn:vaporsoft" xmlns:app="using:Sample" x:Class="Sample.DashboardPage" x:DataType="app:Load"
             Kanji="計" Number="01" Path="Sample / Dashboard" Title="Dashboard">
   <UniformGrid Rows="1" ColumnSpacing="16">
-    <vs:Stat Title="Processor" Icon="cpu" Value="{Binding Processor, StringFormat={}{0:0}}" Unit="%" Change="8 cores"/>
-    <vs:Stat Title="Memory" Icon="ram" Value="{Binding Memory, StringFormat={}{0:0}}" Unit="%" Change="32 GB"/>
-    <vs:Stat Title="Temperature" Icon="thermometer" Value="{Binding Temperature, StringFormat={}{0:0}}" Unit="°C" Change="Normal" ChangeKind="Ok"/>
+    <vs:Stat Title="Processor" Icon="cpu" Value="{Binding Processor}" Format="{}{0:0}" Unit="%" Change="8 cores"/>
+    <vs:Stat Title="Memory" Icon="ram" Value="{Binding Memory}" Format="{}{0:0}" Unit="%" Change="32 GB"/>
+    <vs:Stat Title="Temperature" Icon="thermometer" Value="{Binding Temperature}" Format="{}{0:0}" Unit="°C" Change="Normal" ChangeKind="Ok"/>
   </UniformGrid>
 
   <vs:Section Number="01" Title="Last minute" Boxed="False">

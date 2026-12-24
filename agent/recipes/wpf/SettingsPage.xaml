@@ -1,0 +1,36 @@
+<!-- Settings: groups of rows. Every choice works at once, so there is no save button. -->
+<vs:AppPage xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:vs="urn:vaporsoft" xmlns:app="clr-namespace:Sample" x:Class="Sample.SettingsPage"
+            Kanji="設" Number="05" Path="Sample / Settings" Title="Settings">
+  <vs:Section Number="01" Title="General">
+    <vs:SettingsRow Title="Theme" Help="System follows the computer."><vs:ThemeSwitch/></vs:SettingsRow>
+    <vs:SettingsRow Title="Start with the computer" Help="Opens in the background when you sign in.">
+      <CheckBox Style="{StaticResource Vs.Switch}" IsChecked="{Binding AutoStart}"/>
+    </vs:SettingsRow>
+    <vs:SettingsRow Title="Language">
+      <ComboBox ItemsSource="{Binding Languages}" SelectedItem="{Binding Language}" MinWidth="180"/>
+    </vs:SettingsRow>
+  </vs:Section>
+
+  <vs:Section Number="02" Title="Measuring" Note="Measuring more often uses more power.">
+    <vs:SettingsRow Title="Interval" Help="The time between two readings.">
+      <ComboBox ItemsSource="{Binding Intervals}" SelectedItem="{Binding Interval}" MinWidth="80"/>
+      <TextBlock Style="{StaticResource Vs.Text.Note}" Text="seconds"/>
+    </vs:SettingsRow>
+    <vs:SettingsRow Title="Temperature">
+      <vs:Segments SelectedIndex="{Binding Unit}"><vs:Segment Title="°C"/><vs:Segment Title="°F"/></vs:Segments>
+    </vs:SettingsRow>
+    <vs:SettingsRow Title="Warn me" Help="Shows a message when a value passes its limit.">
+      <CheckBox Style="{StaticResource Vs.Switch}" IsChecked="{Binding Warn}"/>
+      <vs:SettingsRow.Details>
+        <vs:SettingsRow Title="Memory"><Slider Value="{Binding MemoryLimit}" Minimum="50" Maximum="100" Width="200"/></vs:SettingsRow>
+        <vs:SettingsRow Title="Disk"><Slider Value="{Binding DiskLimit}" Minimum="50" Maximum="100" Width="200"/></vs:SettingsRow>
+      </vs:SettingsRow.Details>
+    </vs:SettingsRow>
+  </vs:Section>
+
+  <vs:Section Number="03" Title="Data">
+    <vs:SettingsRow Title="Export" Help="All readings, as one file."><Button vs:Icon.Lead="download" Content="Export" Click="Export"/></vs:SettingsRow>
+    <vs:SettingsRow Title="Delete all readings" Help="This cannot be undone."><Button Style="{StaticResource Vs.Button.DangerQuiet}" Content="Delete"/></vs:SettingsRow>
+  </vs:Section>
+</vs:AppPage>

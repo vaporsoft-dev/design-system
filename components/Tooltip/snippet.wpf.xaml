@@ -1,6 +1,6 @@
 <vs:Layer xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Wpf" HorizontalAlignment="Left">
   <Border Background="{DynamicResource Vs.Brush.Ink}" CornerRadius="2" Padding="12,8">
-    <TextBlock Text="Label" FontFamily="{DynamicResource Vs.Font.Body}" FontSize="12" FontWeight="Normal" Foreground="{DynamicResource Vs.Brush.Bg}" LineHeight="19.2" VerticalAlignment="Center" LineStackingStrategy="BlockLineHeight"/>
+    <TextBlock Text="Label" FontFamily="{DynamicResource Vs.Font.Body}" FontSize="12" FontWeight="Normal" Foreground="{DynamicResource Vs.Brush.Bg}" LineHeight="19.2" VerticalAlignment="Center" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
   </Border>
   <Border Background="{DynamicResource Vs.Brush.Ink}" Width="8" Height="8" RenderTransform="0.7071,0.7071,-0.7071,0.7071,0,0" RenderTransformOrigin="0.5,0.5" vs:Layer.Left="50%-4" vs:Layer.Bottom="-4"/>
 </vs:Layer>

@@ -67,7 +67,7 @@
         </StackPanel>
         <StackPanel VerticalAlignment="Center">
           <TextBlock Text="{Binding Name}" ToolTip="{Binding Path}" FontFamily="{DynamicResource Vs.Font.Body}" FontSize="13" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Ink}" TextTrimming="CharacterEllipsis"/>
-          <TextBlock Text="{Binding Note}" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" LineHeight="18" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite">
+          <TextBlock Text="{Binding Note}" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" LineHeight="18" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite">
             <TextBlock.Style>
               <Style TargetType="TextBlock">
                 <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Mute}"/>
@@ -92,8 +92,8 @@
             <Button x:Name="PART_Well" Style="{StaticResource Vs.FileDrop.Well}">
               <StackPanel>
                 <vs:Icon Kind="upload" Size="24" HorizontalAlignment="Center"/>
-                <TextBlock x:Name="Ask" Margin="0,8,0,0" TextAlignment="Center" TextWrapping="Wrap" LineHeight="22">Drop files here or <Run Text="browse" Foreground="{DynamicResource Vs.Brush.Carmine}" TextDecorations="Underline"/></TextBlock>
-                <TextBlock x:Name="PART_Over" Margin="0,8,0,0" TextAlignment="Center" TextWrapping="Wrap" LineHeight="22" Visibility="Collapsed"/>
+                <TextBlock x:Name="Ask" Margin="0,8,0,0" TextAlignment="Center" TextWrapping="Wrap" LineHeight="22" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-2">Drop files here or <Run Text="browse" Foreground="{DynamicResource Vs.Brush.Carmine}" TextDecorations="Underline"/></TextBlock>
+                <TextBlock x:Name="PART_Over" Margin="0,8,0,0" TextAlignment="Center" TextWrapping="Wrap" LineHeight="22" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-2" Visibility="Collapsed"/>
                 <TextBlock Margin="0,8,0,0" Text="{TemplateBinding Hint}" TextAlignment="Center" TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource Vs.Brush.Mute}"
                            Visibility="{TemplateBinding Hint, Converter={StaticResource Vs.Files.Visible}}"/>
               </StackPanel>

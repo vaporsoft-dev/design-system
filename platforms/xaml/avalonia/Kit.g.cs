@@ -358,6 +358,11 @@ public partial class Detail : ContentControl
     /// <summary>The value.</summary>
     public object? Value { get => GetValue(ValueProperty); set => SetValue(ValueProperty, value); }
 
+    /// <summary>Defines the <see cref="Format"/> property.</summary>
+    public static readonly StyledProperty<string?> FormatProperty = AvaloniaProperty.Register<Detail, string?>(nameof(Format));
+    /// <summary>How the value is written, such as {}{0:N0} MB.</summary>
+    public string? Format { get => GetValue(FormatProperty); set => SetValue(FormatProperty, value); }
+
     /// <summary>Defines the <see cref="Note"/> property.</summary>
     public static readonly StyledProperty<string?> NoteProperty = AvaloniaProperty.Register<Detail, string?>(nameof(Note));
     /// <summary>An explanation, shown by an info icon after the value.</summary>
@@ -626,7 +631,7 @@ public partial class ThemeSwitch : TemplatedControl
 /// <summary>One number with its name, unit and change, and room for a chart.</summary>
 /// <remarks><para>Use: On a dashboard, two to four beside each other in a UniformGrid.</para><para>Not: For a row of facts; use Detail.</para><para>Content: A LineChart or Meter below the number.</para></remarks>
 /// <example><code>
-/// &lt;vs:Stat Title="Processor" Value="{Binding Load}" Unit="%" Icon="cpu"/&gt;
+/// &lt;vs:Stat Title="Processor" Value="{Binding Load}" Format="{}{0:0}" Unit="%" Icon="cpu"/&gt;
 /// </code></example>
 public partial class Stat : ContentControl
 {
@@ -642,6 +647,11 @@ public partial class Stat : ContentControl
     public static readonly StyledProperty<object?> ValueProperty = AvaloniaProperty.Register<Stat, object?>(nameof(Value));
     /// <summary>The number.</summary>
     public object? Value { get => GetValue(ValueProperty); set => SetValue(ValueProperty, value); }
+
+    /// <summary>Defines the <see cref="Format"/> property.</summary>
+    public static readonly StyledProperty<string?> FormatProperty = AvaloniaProperty.Register<Stat, string?>(nameof(Format));
+    /// <summary>How the number is written, such as {}{0:0}.</summary>
+    public string? Format { get => GetValue(FormatProperty); set => SetValue(FormatProperty, value); }
 
     /// <summary>Defines the <see cref="Unit"/> property.</summary>
     public static readonly StyledProperty<string?> UnitProperty = AvaloniaProperty.Register<Stat, string?>(nameof(Unit));
