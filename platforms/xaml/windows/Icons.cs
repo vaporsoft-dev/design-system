@@ -1,4 +1,5 @@
 using System;
+using System.Security;
 #if WINUI
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -38,23 +39,28 @@ public static class Icons
 #endif
         if (taken) throw new ArgumentException($"There is an icon named \"{name}\" already.", nameof(name));
         if (lines == null && fill == null) throw new ArgumentException("An icon needs lines or a fill.", nameof(lines));
+        // A template reads its drawing only when it shows, so a wrong one is found here.
+        foreach (var path in new[] { lines, fill }) if (path != null) Read($"<Path xmlns=\"{Presentation}\" Data=\"{Data(path)}\"/>");
         // The same drawing with the stroke of each size, as the icons of the package have.
         var (thin, thick) = (Make(lines, fill, "1.5"), Make(lines, fill, "2"));
         all[key] = thin;
         all[key + "-16"] = thick;
     }
 
-    // Wrong path data fails here, not when it is shown.
+    const string Presentation = "http://schemas.microsoft.com/winfx/2006/xaml/presentation";
+
+#if WINUI
+    static object Read(string xaml) => XamlReader.Load(xaml);
+#else
+    static object Read(string xaml) => XamlReader.Parse(xaml);
+#endif
+
+    static string Data(string path) => "F1 " + SecurityElement.Escape(path);
+
     static ControlTemplate Make(string? lines, string? fill, string width)
     {
-        static string Data(string path) => path.Replace("&", "", StringComparison.Ordinal).Replace("\"", "", StringComparison.Ordinal).Replace("<", "", StringComparison.Ordinal);
-        var filled = fill == null ? "" : $"<Path Data=\"F1 {Data(fill)}\" Fill=\"{{TemplateBinding Foreground}}\"/>";
-        var drawn = lines == null ? "" : $"<Path Data=\"F1 {Data(lines)}\" Stroke=\"{{TemplateBinding Foreground}}\" StrokeThickness=\"{width}\" StrokeStartLineCap=\"Square\" StrokeEndLineCap=\"Square\" StrokeLineJoin=\"Miter\" StrokeMiterLimit=\"4\"/>";
-        var xaml = $"<ControlTemplate xmlns=\"http://schemas.microsoft.com/winfx/2006/xaml/presentation\" TargetType=\"ContentControl\"><Viewbox><Canvas Width=\"24\" Height=\"24\">{filled}{drawn}</Canvas></Viewbox></ControlTemplate>";
-#if WINUI
-        return (ControlTemplate)XamlReader.Load(xaml);
-#else
-        return (ControlTemplate)XamlReader.Parse(xaml);
-#endif
+        var filled = fill == null ? "" : $"<Path Data=\"{Data(fill)}\" Fill=\"{{TemplateBinding Foreground}}\"/>";
+        var drawn = lines == null ? "" : $"<Path Data=\"{Data(lines)}\" Stroke=\"{{TemplateBinding Foreground}}\" StrokeThickness=\"{width}\" StrokeStartLineCap=\"Square\" StrokeEndLineCap=\"Square\" StrokeLineJoin=\"Miter\" StrokeMiterLimit=\"4\"/>";
+        return (ControlTemplate)Read($"<ControlTemplate xmlns=\"{Presentation}\" TargetType=\"ContentControl\"><Viewbox><Canvas Width=\"24\" Height=\"24\">{filled}{drawn}</Canvas></Viewbox></ControlTemplate>");
     }
 }

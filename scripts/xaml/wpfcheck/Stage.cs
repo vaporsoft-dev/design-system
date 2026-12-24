@@ -36,14 +36,14 @@ static partial class Program
 
         public override Task<(byte[] Pixels, int Width, int Height)> Draw(FrameworkElement element)
         {
-            // A picture of the element itself would start where it stands in its parent.
-            var (width, height) = ((int)Math.Round(element.ActualWidth), (int)Math.Round(element.ActualHeight));
-            var paper = new DrawingVisual();
-            using (var to = paper.RenderOpen()) to.DrawRectangle(new VisualBrush(element) { ViewboxUnits = BrushMappingMode.Absolute, Viewbox = new(0, 0, width, height), Stretch = Stretch.None }, null, new(0, 0, width, height));
-            var picture = new RenderTargetBitmap(width, height, 96, 96, PixelFormats.Pbgra32);
-            picture.Render(paper);
+            // Of the whole window, and then the part where the element stands.
+            var root = (FrameworkElement)VisualTreeHelper.GetChild(_window!, 0);
+            var picture = new RenderTargetBitmap((int)root.ActualWidth, (int)root.ActualHeight, 96, 96, PixelFormats.Pbgra32);
+            picture.Render(root);
+            var at = element.TransformToVisual(root).Transform(new());
+            var (width, height) = ((int)element.ActualWidth, (int)element.ActualHeight);
             var pixels = new byte[width * height * 4];
-            picture.CopyPixels(pixels, width * 4, 0);
+            picture.CopyPixels(new((int)Math.Round(at.X), (int)Math.Round(at.Y), width, height), pixels, width * 4, 0);
             return Task.FromResult((pixels, width, height));
         }
 

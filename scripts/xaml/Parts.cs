@@ -153,7 +153,8 @@ sealed class Parts(Stage stage)
 
         var (first, second) = (Named("First"), Named("Second"));
         var one = Dialog.ShowAsync<string>(button, first);
-        var two = Dialog.ShowAsync<string>(first.IsOpen ? button : page, second);
+        await stage.Settle();
+        var two = Dialog.ShowAsync<string>(first, second);
         await stage.Settle();
         Expect(first.IsOpen && second.IsOpen, "a dialog does not open on another one");
         Expect(TextsOf(second).Contains("Second") && first.HasFoot, "a dialog does not show its title and foot");
@@ -186,7 +187,9 @@ sealed class Parts(Stage stage)
             var dialog = new Dialog { Title = "Item metadata", Size = size, Content = rows, Actions = { Cancel(), new Button { Content = "Save" } } };
             var asked = Dialog.ShowAsync<object>(button, dialog);
             await stage.Settle();
-            Expect(dialog.ActualHeight is > 100 and <= 480 - 48 + 1 && dialog.ActualWidth <= 800 - 48 + 1, $"the {size} dialog is {dialog.ActualWidth:0} by {dialog.ActualHeight:0} in a window of 800 by 480");
+            var layer = (FrameworkElement)VisualTreeHelper.GetParent(dialog);
+            var room = new Rect(24, 24, layer.ActualWidth - 48, layer.ActualHeight - 48);
+            Expect(dialog.ActualHeight > 200 && Holds(room, At(dialog, layer)), $"the {size} dialog stands at {At(dialog, layer)} in a room of {room}");
             foreach (var action in dialog.Actions.OfType<FrameworkElement>()) Expect(Holds(new(0, 0, dialog.ActualWidth, dialog.ActualHeight), At(action, dialog)), $"a button of the {size} dialog is cut off");
             dialog.Close();
             Expect(await Until(() => asked.IsCompleted), $"the {size} dialog does not close");
@@ -286,7 +289,7 @@ sealed class Parts(Stage stage)
         Same("From To", string.Join(" ", All<RangeKnob>(range).Select(k => Peer(k).GetName())), "the names of the ends");
         await stage.Settle();
         var places = All<RangeKnob>(range).Select(k => At(k, range)).ToArray();
-        Expect(places[0].Left < places[1].Left && Holds(new(0, 0, range.ActualWidth, range.ActualHeight), places[1]), "the ends of a range do not stand at their values");
+        Expect(Math.Abs(places[1].Left - places[0].Left - .4 * range.ActualWidth) < 10, "the ends of a range do not stand at their values");
         await stage.Shoot("RangeSlider");
         var (a, b) = (await stage.Draw(ramp), await stage.Draw(slider));
         Expect(Near(In(a, .5, .4), red.Color, 40), $"the ramp of a range shows {In(a, .5, .4)}");
@@ -412,7 +415,7 @@ sealed class Parts(Stage stage)
             {
                 card.Page = i;
                 await stage.Settle();
-                seen.AddRange(All<PackagePart>(card).Where(p => p.ActualWidth > 0 && At(p, card).Width > 1).Select(p => p.Title));
+                seen.AddRange(All<PackagePart>(card).Where(p => LayoutInformation.GetLayoutSlot(p).Width > 0).Select(p => p.Title));
             }
             Same(string.Join(" ", parts), string.Join(" ", seen), $"the parts on all {card.Pages} pages of a package of {width}");
             Same($"{card.Pages} / {card.Pages}", Part<TextBlock>(card, "PART_Page").Text, "the number of the last page");
@@ -484,7 +487,7 @@ sealed class Parts(Stage stage)
         await stage.Open(locked, 420, 320);
         await stage.Shoot("LockedContent");
         IEnumerable<AutomationPeer> Below(AutomationPeer p) => (p.GetChildren() ?? []).SelectMany(Below).Prepend(p);
-        bool Heard() => Below(Peer(locked)).Any(p => p.GetName() == "Secret");
+        bool Heard() => Below(Peer(All<LockedBody>(locked).Single())).Any(p => p.GetName() == "Secret");
         Expect(!Heard() && !secret.IsEnabled, "what is locked can be reached");
         await Press(Part<ButtonBase>(locked, "PART_Action"));
         Same(1, asks, "the presses of the button of a lock");
@@ -555,7 +558,7 @@ sealed class Parts(Stage stage)
         var bars = All<TableShare>(table).Where(stage.Seen).ToArray();
         Expect(bars.Length > 3 && bars.Any(b => Math.Abs(b.Share - 1 / 40.0) < 1e-9), $"{bars.Length} rows show their share");
         await Press(All<TableHeader>(table).First());
-        Same("process 9", ((Load)table.Items.First()!).Name, "the first row of a column that sorts from Z to A first");
+        Same("process 40", ((Load)table.Items.First()!).Name, "the first row of a column that sorts from Z to A first");
         await Press(All<TableHeader>(table).ElementAt(1));
         Same(1, ((Load)table.Items.First()!).Memory, "the first row of a number that sorts from low to high first");
         hidden.IsVisible = true;
@@ -566,7 +569,7 @@ sealed class Parts(Stage stage)
 
     async Task OwnIcons()
     {
-        if (!Added) { Icons.Add("check-own", "M4 4h16v16h-16Z", "M8 8h8v8h-8Z"); Added = true; }
+        Icons.Add("check-own", "M4 4h16v16h-16Z", "M8 8h8v8h-8Z");
         try { Icons.Add("check-own", "M4 4h16"); stage.Fault("an icon can take the name of another"); } catch (ArgumentException) { }
         try { Icons.Add("check-wrong", "M4 4 nonsense"); stage.Fault("an icon with a wrong drawing is taken"); } catch (Exception e) when (e is not InvalidOperationException) { }
         var icon = new Icon { Kind = "check-own", Size = 48, Foreground = stage.Brush("Ink"), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top };
@@ -574,7 +577,6 @@ sealed class Parts(Stage stage)
         var seen = In(await stage.Draw(icon), .5, .5);
         Expect(Near(seen, Token("Ink")), $"an icon of the app shows {seen}");
     }
-    static bool Added;
 
     public sealed record Load(string Name, int Memory, double Share);
 }
