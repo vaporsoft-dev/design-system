@@ -1,1 +1,1 @@
-<ContentControl Template="{DynamicResource Vs.File.md}" Width="64" Height="64" Focusable="False"/>
+<vs:Icon xmlns:vs="urn:vaporsoft" Kind="file/md" Size="64"/>

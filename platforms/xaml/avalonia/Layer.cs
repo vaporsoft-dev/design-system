@@ -19,17 +19,26 @@ namespace Vaporsoft;
 /// </summary>
 public class Layer : Panel
 {
+    /// <summary>Defines the Left property.</summary>
     public static readonly AttachedProperty<string?> LeftProperty = AvaloniaProperty.RegisterAttached<Layer, Control, string?>("Left");
+    /// <summary>Defines the Top property.</summary>
     public static readonly AttachedProperty<string?> TopProperty = AvaloniaProperty.RegisterAttached<Layer, Control, string?>("Top");
+    /// <summary>Defines the Right property.</summary>
     public static readonly AttachedProperty<string?> RightProperty = AvaloniaProperty.RegisterAttached<Layer, Control, string?>("Right");
+    /// <summary>Defines the Bottom property.</summary>
     public static readonly AttachedProperty<string?> BottomProperty = AvaloniaProperty.RegisterAttached<Layer, Control, string?>("Bottom");
+    /// <summary>Defines the BoxWidth property.</summary>
     public static readonly AttachedProperty<string?> BoxWidthProperty = AvaloniaProperty.RegisterAttached<Layer, Control, string?>("BoxWidth");
+    /// <summary>Defines the BoxHeight property.</summary>
     public static readonly AttachedProperty<string?> BoxHeightProperty = AvaloniaProperty.RegisterAttached<Layer, Control, string?>("BoxHeight");
+    /// <summary>Defines the ShiftX property.</summary>
     public static readonly AttachedProperty<string?> ShiftXProperty = AvaloniaProperty.RegisterAttached<Layer, Control, string?>("ShiftX");
+    /// <summary>Defines the ShiftY property.</summary>
     public static readonly AttachedProperty<string?> ShiftYProperty = AvaloniaProperty.RegisterAttached<Layer, Control, string?>("ShiftY");
 
     /// <summary>Width over height (CSS aspect-ratio): the layer takes the height that keeps it. 0 for none.</summary>
     public static readonly StyledProperty<double> RatioProperty = AvaloniaProperty.Register<Layer, double>(nameof(Ratio));
+    /// <summary>Width over height: the layer takes the height that keeps it. 0 for none.</summary>
     public double Ratio { get => GetValue(RatioProperty); set => SetValue(RatioProperty, value); }
 
     static Layer()
@@ -39,21 +48,37 @@ public class Layer : Panel
         AffectsParentMeasure<Layer>(LeftProperty, TopProperty, RightProperty, BottomProperty, BoxWidthProperty, BoxHeightProperty);
     }
 
+    /// <summary>The distance from the left edge of the layer.</summary>
     public static string? GetLeft(Control c) => c.GetValue(LeftProperty);
+    /// <summary>Sets the distance from the left edge of the layer.</summary>
     public static void SetLeft(Control c, string? v) => c.SetValue(LeftProperty, v);
+    /// <summary>The distance from the top edge of the layer.</summary>
     public static string? GetTop(Control c) => c.GetValue(TopProperty);
+    /// <summary>Sets the distance from the top edge of the layer.</summary>
     public static void SetTop(Control c, string? v) => c.SetValue(TopProperty, v);
+    /// <summary>The distance from the right edge of the layer.</summary>
     public static string? GetRight(Control c) => c.GetValue(RightProperty);
+    /// <summary>Sets the distance from the right edge of the layer.</summary>
     public static void SetRight(Control c, string? v) => c.SetValue(RightProperty, v);
+    /// <summary>The distance from the bottom edge of the layer.</summary>
     public static string? GetBottom(Control c) => c.GetValue(BottomProperty);
+    /// <summary>Sets the distance from the bottom edge of the layer.</summary>
     public static void SetBottom(Control c, string? v) => c.SetValue(BottomProperty, v);
+    /// <summary>The width, as a share of the layer, plus pixels.</summary>
     public static string? GetBoxWidth(Control c) => c.GetValue(BoxWidthProperty);
+    /// <summary>Sets the width, as a share of the layer, plus pixels.</summary>
     public static void SetBoxWidth(Control c, string? v) => c.SetValue(BoxWidthProperty, v);
+    /// <summary>The height, as a share of the layer, plus pixels.</summary>
     public static string? GetBoxHeight(Control c) => c.GetValue(BoxHeightProperty);
+    /// <summary>Sets the height, as a share of the layer, plus pixels.</summary>
     public static void SetBoxHeight(Control c, string? v) => c.SetValue(BoxHeightProperty, v);
+    /// <summary>How far the child moves sideways, as a share of its own width.</summary>
     public static string? GetShiftX(Control c) => c.GetValue(ShiftXProperty);
+    /// <summary>Sets how far the child moves sideways, as a share of its own width.</summary>
     public static void SetShiftX(Control c, string? v) => c.SetValue(ShiftXProperty, v);
+    /// <summary>How far the child moves down, as a share of its own height.</summary>
     public static string? GetShiftY(Control c) => c.GetValue(ShiftYProperty);
+    /// <summary>Sets how far the child moves down, as a share of its own height.</summary>
     public static void SetShiftY(Control c, string? v) => c.SetValue(ShiftYProperty, v);
 
     static bool Placed(Control c) =>
@@ -79,6 +104,7 @@ public class Layer : Panel
         return sum;
     }
 
+    /// <inheritdoc/>
     protected override Size MeasureOverride(Size available)
     {
         // A kept ratio fixes the height from the width the parent offers.
@@ -107,6 +133,7 @@ public class Layer : Panel
         return new Size(w, h);
     }
 
+    /// <inheritdoc/>
     protected override Size ArrangeOverride(Size size)
     {
         foreach (var c in Children)

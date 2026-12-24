@@ -1,1 +1,1 @@
-<ContentControl Template="{StaticResource Vs.Glyph.key-16}" Width="16" Height="16" Foreground="{DynamicResource Vs.Brush.Ink}" Focusable="False"/>
+<vs:Icon xmlns:vs="urn:vaporsoft" Kind="key" Foreground="{DynamicResource Vs.Brush.Ink}"/>

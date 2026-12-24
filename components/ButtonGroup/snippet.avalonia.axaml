@@ -1,4 +1,4 @@
 <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
-  <Button Classes="btn" CornerRadius="2,0,0,2" VerticalAlignment="Stretch" Content="COPY"/>
-  <Button Classes="btn" CornerRadius="0,2,2,0" Margin="-1,0,0,0" VerticalAlignment="Stretch" Content="SHARE"/>
+  <Button CornerRadius="2,0,0,2" VerticalAlignment="Stretch" Content="COPY"/>
+  <Button CornerRadius="0,2,2,0" Margin="-1,0,0,0" VerticalAlignment="Stretch" Content="SHARE"/>
 </StackPanel>

@@ -2462,7 +2462,7 @@ p.legend span{display:flex;align-items:center;gap:8px}
 .btn .i,.btn svg{width:16px;height:16px}
 .btn.xs .i,.btn.xs svg{width:12px;height:12px}.btn.sm .i,.btn.sm svg{width:14px;height:14px}.btn.lg .i,.btn.lg svg{width:16px;height:16px}
 .btn.ic{width:var(--h-md);padding:0}.btn.xs.ic{width:var(--h-xs)}.btn.sm.ic{width:var(--h-sm)}.btn.lg.ic{width:var(--h-lg)}
-.btn.g{padding:0 8px}.btn.g.sm{padding:0 8px}.btn.g.lg{padding:0 12px}
+.btn.g{padding:0 8px}.btn.g.lg{padding:0 12px}.btn.g.ic,.btn.g.sm.ic,.btn.g.lg.ic{padding:0}
 .btn.d{background:var(--danger);border-color:var(--danger);color:#fff}
 .splt{display:inline-flex}.splt .btn+.btn{width:var(--h-md);padding:0}.splt .btn.sm+.btn.sm{width:var(--h-sm)}.splt .btn.lg+.btn.lg{width:var(--h-lg)}
 /* fields and selects */

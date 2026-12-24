@@ -1,4 +1,4 @@
-<vs:Layer xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Avalonia">
+<vs:Layer xmlns:vs="urn:vaporsoft">
   <Border Background="{DynamicResource Vs.Brush.empty.Edge}" vs:Layer.Left="0" vs:Layer.Right="0" Height="1" vs:Layer.Top="0"/>
   <Border Background="{DynamicResource Vs.Brush.empty.Edge2}" vs:Layer.Top="0" vs:Layer.Bottom="0" Width="1" vs:Layer.Right="0"/>
   <Border Background="{DynamicResource Vs.Brush.empty.Edge}" vs:Layer.Left="0" vs:Layer.Right="0" Height="1" vs:Layer.Bottom="0"/>
@@ -18,7 +18,7 @@
       </vs:Layer>
       <TextBlock Text="Title" FontFamily="{DynamicResource Vs.Font.Heading}" FontWeight="SemiBold" LetterSpacing="-0.32" TextWrapping="Wrap" TextAlignment="Center" Grid.Row="1" HorizontalAlignment="Center"/>
       <TextBlock Text="One sentence on what will appear here and how." FontSize="14" Foreground="{DynamicResource Vs.Brush.Soft}" LineHeight="22.4" TextWrapping="Wrap" TextAlignment="Center" MaxWidth="300" Width="300" HorizontalAlignment="Center" Grid.Row="2"/>
-      <Button Classes="btn sm" Grid.Row="3" HorizontalAlignment="Center" Content="ADD ITEM"/>
+      <Button Classes="small" Grid.Row="3" HorizontalAlignment="Center" Content="ADD ITEM"/>
     </Grid>
   </Border>
 </vs:Layer>

@@ -4,17 +4,14 @@ using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Shapes;
 using Avalonia.Headless;
 using Avalonia.Markup.Xaml;
-using Avalonia.Markup.Xaml.Styling;
 using Avalonia.Media;
 using Avalonia.Styling;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
-using Avalonia.Themes.Fluent;
 using System.Text.RegularExpressions;
 
 // The Avalonia side of the clipping check (scripts/clip-detect.js is the web
-// side). Loads the generated theme the way an app would (Fluent, then the
-// Vaporsoft resources and styles), renders every components/*/snippet.avalonia.axaml
+// side). Loads the theme the way an app does, renders every components/*/snippet.avalonia.axaml
 // in light and dark, and measures text (by its ink), shapes (with their
 // stroke) and borders against every ancestor that clips. It also catches text
 // that got less room than it needs. It also renders the hand-written window
@@ -35,15 +32,7 @@ static class P
         var only = args.Length > 2 ? new HashSet<string>(args[2].Split(',')) : null;
         AppBuilder.Configure<App>().UseSkia().UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false }).SetupWithoutStarting();
         var app = Application.Current!;
-        var av = System.IO.Path.Combine(repo, "platforms/xaml/avalonia");
-        app.Styles.Add(new FluentTheme());
-        foreach (var f in new[] { "Vaporsoft.Theme.axaml", "Vaporsoft.Tokens.axaml", "Vaporsoft.Glyphs.axaml", "Vaporsoft.Icons.Light.axaml" })
-            app.Resources.MergedDictionaries.Add((IResourceProvider)AvaloniaRuntimeXamlLoader.Load(File.ReadAllText(System.IO.Path.Combine(av, f))));
-        foreach (var f in new[] { "Vaporsoft.Text.axaml", "Vaporsoft.Controls.axaml" })
-            app.Styles.Add((IStyle)AvaloniaRuntimeXamlLoader.Load(File.ReadAllText(System.IO.Path.Combine(av, f))));
-        // The window chrome is compiled into the package, so it is loaded as an app would.
-        _ = typeof(Vaporsoft.VsWindowFrame);
-        app.Styles.Add(new StyleInclude(new Uri("avares://ClipCheck/")) { Source = new Uri("avares://Vaporsoft.DesignSystem.Avalonia/Vaporsoft.Chrome.axaml") });
+        app.Styles.Add(new Vaporsoft.VaporsoftTheme());
 
         int count = 0;
         foreach (var dir in Directory.GetDirectories(System.IO.Path.Combine(repo, "components")).OrderBy(d => d))

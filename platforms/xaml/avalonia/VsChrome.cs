@@ -12,10 +12,11 @@ namespace Vaporsoft
     /// keeps the frame's focused, maximised, full screen and pinned looks in step with the window.
     /// <code>VsChrome.Attach(this, Frame);   // in the window's constructor, after InitializeComponent()</code>
     /// Dispose the result to unwire. When a view model takes the keys through the frame's ActionCommand,
-    /// pass <paramref name="captionKeys"/> false so the window is left to it.
+    /// pass captionKeys: false so the window is left to it.
     /// </summary>
     public static class VsChrome
     {
+        /// <summary>Wires the frame to the window. Dispose the result to undo it.</summary>
         public static IDisposable Attach(Window window, VsWindowFrame frame, bool captionKeys = true)
         {
             window.WindowDecorations = WindowDecorations.None;

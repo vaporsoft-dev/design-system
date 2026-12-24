@@ -1,0 +1,25 @@
+<!-- Vaporsoft design system: everything in one line. In App.axaml:
+     <Application.Styles><vs:VaporsoftTheme/></Application.Styles>   with xmlns:vs="urn:vaporsoft" -->
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:vs="using:Vaporsoft" x:Class="Vaporsoft.VaporsoftTheme">
+  <Styles.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <vs:IconResources/>
+        <ResourceInclude Source="Vaporsoft.Theme.axaml"/>
+        <ResourceInclude Source="Vaporsoft.Tokens.axaml"/>
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </Styles.Resources>
+  <!-- The controls that have no look of their own here, in the colours of the design system. -->
+  <FluentTheme>
+    <FluentTheme.Palettes>
+      <ColorPaletteResources x:Key="Light"/>
+      <ColorPaletteResources x:Key="Dark"/>
+    </FluentTheme.Palettes>
+  </FluentTheme>
+  <StyleInclude Source="Vaporsoft.Text.axaml"/>
+  <StyleInclude Source="Vaporsoft.Base.axaml"/>
+  <StyleInclude Source="Vaporsoft.Controls.axaml"/>
+  <StyleInclude Source="Vaporsoft.Chrome.axaml"/>
+  <StyleInclude Source="Vaporsoft.Kit.axaml"/>
+</Styles>

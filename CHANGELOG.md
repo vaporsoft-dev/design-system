@@ -2,6 +2,35 @@
 
 Every package (npm `@vaporsoft-dev/design-system`, NuGet `Vaporsoft.DesignSystem.Wpf` and `Vaporsoft.DesignSystem.Avalonia`) shares one version, the one in `package.json`, tagged `v<version>` when released. Each change that raises the version adds its lines under that version's heading (see README, Versions).
 
+## 0.1.0-alpha
+
+An Avalonia app can now be built from the package alone.
+
+**Breaking for Avalonia apps:**
+
+- `Vaporsoft.Controls.axaml` now styles plain controls. A `Button`, `CheckBox`, `RadioButton`, `ToggleSwitch`, `TextBox`, `ComboBox` or `Slider` without a class gets the look of the design system. To keep another look on one control, set its `Theme`.
+- `Vaporsoft.Icons.Light.axaml` and `Vaporsoft.Icons.Dark.axaml` hold the same icons, and both follow the theme of the app. One of them is enough.
+- The package needs `Avalonia.Themes.Fluent`, which NuGet installs with it.
+
+New for Avalonia:
+
+- One line sets everything up: `<vs:VaporsoftTheme/>` in `Application.Styles`, with `xmlns:vs="urn:vaporsoft"`.
+- Icons by name: `<vs:Icon Kind="search"/>`, and `vs:Icon.Lead="plus"` before the text of a button or in front of a text box. An unknown name draws a crossed box and logs the closest name.
+- Whole screens: `AppWindow`, `AppPage`, `PageHeader`, `Section`, `Caption`, `Sidebar` and `StatusBar`.
+- Lists that take their rows from a list: `Table` (sorting, selection, keyboard, only the rows in view are made), `DetailList`, `Segments` and `NotificationList`.
+- `SettingsRow`, `ThemeSwitch`, `Stat`, `Meter`, `LineChart`, `SpecChip`, `Status`, `PlatformBadge`, `Seal`, `EmptyState` and `Toast`.
+- Menus, tooltips, flyouts, scrollbars, tabs, list boxes, progress bars and expanders have the look of the design system.
+- Readable names for variants: `Classes="primary small"`. The short names of the web (`btn p sm`) still work.
+- Every public type and member has documentation, which the package now carries, and the package can be trimmed and compiled ahead of time.
+
+New for all XAML platforms:
+
+- Text styles for apps: `row`, `note`, `key` and `value`.
+
+Fixed:
+
+- The icon in a small ghost icon button was squeezed to 12 px, on the web and in XAML.
+
 ## 0.0.3-alpha
 
 **Breaking if you copy the CSS files by hand:** the stylesheet now loads its fonts from the package's `fonts` folder instead of Google Fonts. Copy `fonts` next to `css`, or the text falls back to the system's fonts. Pages that load the stylesheet from npm or a CDN need no change.

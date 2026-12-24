@@ -19,6 +19,8 @@ import { textLayout } from './text.mjs';
 import { buildControls } from './build-controls.mjs';
 import { derivedBrushes } from './resources.mjs';
 import { brushXaml } from './paint.mjs';
+import { argb, iconData } from './icon-data.mjs';
+import { kitCode } from './kit-code.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.resolve(here, '../..');
@@ -37,12 +39,6 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').repl
 const px = (v) => parseFloat(v);
 const WEIGHTS = { 100: 'Thin', 200: 'ExtraLight', 300: 'Light', 400: 'Normal', 500: 'Medium', 600: 'SemiBold', 700: 'Bold', 800: 'ExtraBold', 900: 'Black' };
 
-function argb(hex, opacity = 1) {
-  const h = hex.toLowerCase();
-  if (opacity >= 1) return '#FF' + h.slice(1).toUpperCase();
-  const a = Math.round(opacity * 255).toString(16).padStart(2, '0');
-  return ('#' + a + h.slice(1)).toUpperCase();
-}
 
 function rgbaToArgb(css) {
   const m = /rgba?\(([^)]+)\)/.exec(css);
@@ -229,6 +225,7 @@ function textStyle(fw, s) {
   ];
   const em = parseFloat(s.letterSpacing);
   if (em && fw === FRAMEWORKS.winui) setters.push(['CharacterSpacing', String(Math.round(em * 1000))]);
+  if (s.color) setters.push(['Foreground', `{${fw === FRAMEWORKS.winui ? 'ThemeResource' : 'DynamicResource'} Vs.Brush.${pascal(s.color)}}`], s.family === 'body' ? ['TextWrapping', 'Wrap'] : ['VerticalAlignment', 'Center']);
   const note = em && fw === FRAMEWORKS.wpf ? `\n    <!-- letter-spacing ${s.letterSpacing}: WPF TextBlock has no letter spacing. -->` : '';
   return (
     `  <Style x:Key="Vs.Text.${k}" TargetType="TextBlock">${note}\n` +
@@ -236,6 +233,9 @@ function textStyle(fw, s) {
     `\n  </Style>`
   );
 }
+
+// Class -> colour. invert is for text on Ink.
+const TEXT_COLOURS = [['ink', 'Ink'], ['soft', 'Soft'], ['mute', 'Mute'], ['carmine', 'Carmine'], ['ok', 'Ok'], ['warn', 'Warn'], ['danger', 'Danger'], ['info', 'Info'], ['invert', 'Bg']];
 
 function avaloniaTextStyles(fw) {
   const styles = tokens.type.groups.flatMap((g) => g.styles);
@@ -250,6 +250,10 @@ function avaloniaTextStyles(fw) {
       ];
       const em = parseFloat(s.letterSpacing);
       if (em) setters.push(['LetterSpacing', fmt(em * size)]);
+      if (s.color) setters.push(['Foreground', `{DynamicResource Vs.Brush.${pascal(s.color)}}`]);
+      if (s.color) setters.push(s.family === 'body' ? ['TextWrapping', 'Wrap'] : ['VerticalAlignment', 'Center']);
+      // Lines closer together than the letters are tall: let the tails of g and y show.
+      if (s.lineHeight < 1.3) setters.push(['ClipToBounds', 'False']);
       return (
         `  <Style Selector="TextBlock.${s.name}">\n` +
         setters.map(([p, v]) => `    <Setter Property="${p}" Value="${v}"/>`).join('\n') +
@@ -257,7 +261,9 @@ function avaloniaTextStyles(fw) {
       );
     })
     .join('\n');
-  return `${header(fw, 'text styles, used as <TextBlock Classes="h1"/>')}<Styles ${fw.ns}>\n${body}\n</Styles>\n`;
+  const colours = TEXT_COLOURS.map(([cls, key]) => `  <Style Selector="TextBlock.${cls}"><Setter Property="Foreground" Value="{DynamicResource Vs.Brush.${key}}"/></Style>`).join('\n');
+  const strong = '  <Style Selector="TextBlock.strong"><Setter Property="FontWeight" Value="SemiBold"/></Style>';
+  return `${header(fw, 'text styles, used as <TextBlock Classes="h1"/>')}<Styles ${fw.ns}>\n${body}\n  <!-- A second class for another colour or weight: <TextBlock Classes="note danger"/> -->\n${colours}\n${strong}\n</Styles>\n`;
 }
 
 // ---------- icons ----------
@@ -342,6 +348,11 @@ function iconDictionary(fw, theme) {
   return dictionary(fw, `${theme} icons`, body);
 }
 
+// Avalonia draws every icon with vs:Icon from one compact file. These two keep
+// the names of the resources that apps already use.
+const iconResources = (fw, what) =>
+  `${header(fw, what)}<ResourceDictionary ${fw.ns} xmlns:vs="using:Vaporsoft">\n  <ResourceDictionary.MergedDictionaries>\n    <vs:IconResources/>\n  </ResourceDictionary.MergedDictionaries>\n</ResourceDictionary>\n`;
+
 // ---------- write ----------
 
 function write(rel, text) {
@@ -356,6 +367,15 @@ function write(rel, text) {
 // colours that the colour dictionaries below must hold.
 const controls = buildControls(repo);
 
+// One compact file with every icon, for vs:Icon on WPF and Avalonia.
+const packed = iconData([
+  ...glyphs.map((g) => ({ key: g.key.slice(3), light: loadIcon(g.file()) })),
+  ...colourIcons.map((c) => ({ key: c.key.slice(3), light: loadIcon(c.file('light')), dark: loadIcon(c.file('dark')) })),
+]);
+const packedFile = path.join(OUT, 'shared/icons.bin');
+if (!fs.existsSync(packedFile) || !fs.readFileSync(packedFile).equals(packed.bytes)) fs.writeFileSync(packedFile, packed.bytes);
+for (const [rel, text] of kitCode()) write(rel, text);
+
 const written = controls.files.map(([rel, text]) => write(path.relative(OUT, path.join(repo, rel)), text));
 for (const [name, fw] of Object.entries(FRAMEWORKS)) {
   const f = (base) => `${name}/Vaporsoft.${base}.${fw.ext}`;
@@ -366,6 +386,11 @@ for (const [name, fw] of Object.entries(FRAMEWORKS)) {
   if (fw.themeDictionaries) written.push(write(f('Theme'), dictionary(fw, 'colours for both themes, following the app theme', themeDictionaries(fw))));
   written.push(write(f('Tokens'), dictionary(fw, 'type, spacing, radius and shadow tokens', tokenEntries(fw))));
   if (fw === FRAMEWORKS.avalonia) written.push(write(f('Text'), avaloniaTextStyles(fw)));
+  if (fw === FRAMEWORKS.avalonia) {
+    written.push(write(f('Glyphs'), iconResources(fw, 'glyphs by key, for apps that do not use vs:Icon')));
+    for (const theme of ['Light', 'Dark']) written.push(write(f(`Icons.${theme}`), iconResources(fw, 'icons by key, for apps that do not use vs:Icon. They follow the theme')));
+    continue;
+  }
   written.push(write(f('Glyphs'), glyphDictionary(fw)));
   written.push(write(f('Icons.Light'), iconDictionary(fw, 'light')));
   written.push(write(f('Icons.Dark'), iconDictionary(fw, 'dark')));

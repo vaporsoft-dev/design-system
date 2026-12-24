@@ -22,8 +22,8 @@
       </StackPanel>
     </Border>
     <StackPanel Spacing="8" Orientation="Horizontal" HorizontalAlignment="Right" Grid.Row="2">
-      <Button Classes="btn g sm" VerticalAlignment="Stretch" Content="LATER"/>
-      <Button Classes="btn p sm" VerticalAlignment="Stretch" Content="RESTART NOW"/>
+      <Button Classes="ghost small" VerticalAlignment="Stretch" Content="LATER"/>
+      <Button Classes="primary small" VerticalAlignment="Stretch" Content="RESTART NOW"/>
     </StackPanel>
   </Grid>
 </Border>

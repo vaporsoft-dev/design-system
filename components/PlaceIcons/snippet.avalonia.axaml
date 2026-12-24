@@ -1,1 +1,1 @@
-<ContentControl Template="{DynamicResource Vs.Place.computer}" Width="64" Height="64" Focusable="False"/>
+<vs:Icon xmlns:vs="urn:vaporsoft" Kind="place/computer" Size="64"/>

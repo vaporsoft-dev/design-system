@@ -9,6 +9,7 @@
 //   style  control style classes, e.g. ['btn', 'p']
 
 import { avaloniaAnimation, wpfAnimation } from './motion.mjs';
+import { VARIANTS } from './plain.mjs';
 
 // Line breaks in an attribute (code to copy) are written out, or XAML reads them as spaces.
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/\n/g, '&#10;');
@@ -57,13 +58,31 @@ function wpfGaps(n) {
   }
 }
 
+// Avalonia has an icon control, and its theme styles plain controls: the
+// markup says what a thing is and leaves out what it gets by itself.
+const ICON_KEY = /^Vs\.(Glyph|File|Folder|Place|App)\.(.+?)(?:-(?:16|20|24|32|48))?$/;
+const PLAIN = new Set(['btn', 'cbx', 'rdo', 'iw', 'sel', 'sld', 'swi']);
+function avaloniaNode(n) {
+  const a = n.a || {};
+  const [, set, name] = ICON_KEY.exec(a.Template?.static || a.Template?.res || '') || [];
+  if (n.t === 'ContentControl' && name && a.Width === a.Height) {
+    const { Template, Width, Height, Focusable, ...rest } = a;
+    return { ...n, t: 'vs:Icon', a: { Kind: set === 'Glyph' ? name : `${set.toLowerCase()}/${name}`, ...(Width === '16' ? {} : { Size: Width }), ...rest } };
+  }
+  const [family, ...rest] = n.style || [];
+  if (!PLAIN.has(family)) return n;
+  if (family === 'swi') return { ...n, t: 'ToggleSwitch', style: rest };
+  if (family === 'iw' && rest[0] === 'area') return { ...n, style: rest.slice(1), a: { AcceptsReturn: 'True', ...a } };
+  return { ...n, style: rest.map((c) => VARIANTS[c] || c) };
+}
+
 function clone(n) {
   return n && { ...n, a: { ...(n.a || {}) }, c: n.c?.map(clone), runs: n.runs?.map((r) => ({ ...r, a: { ...r.a } })) };
 }
 
 
 const usesVs = (n, fw) =>
-  n.t.startsWith('vs:') || Object.values(n.slots?.[fw] || {}).some((k) => usesVs(k, fw)) || Object.entries(n.a || {}).some(([k, v]) => k.startsWith('vs:') && value(v, fw) != null) || (fw === 'wpf' && Object.keys(n.slots?.wpf || {}).length > 0) || (n.c || []).some((k) => usesVs(k, fw));
+  (fw === 'avalonia' ? avaloniaNode(n) : n).t.startsWith('vs:') || Object.values(n.slots?.[fw] || {}).some((k) => usesVs(k, fw)) || Object.entries(n.a || {}).some(([k, v]) => k.startsWith('vs:') && value(v, fw) != null) || (fw === 'wpf' && Object.keys(n.slots?.wpf || {}).length > 0) || (n.c || []).some((k) => usesVs(k, fw));
 
 // A hard-edged opacity mask that keeps one part of the box (clip-path: inset).
 function maskLines(m, type, fw, pad) {
@@ -82,9 +101,9 @@ export function write(tree, fw, { xmlns = '' } = {}) {
   if (fw === 'wpf' && usesVs(tree, fw)) xmlns = `${xmlns} xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Wpf"`.trim();
   const usesSys = (n) => n.ns?.[fw] === 'sys' || (n.c || []).some(usesSys) || Object.values(n.slots?.[fw] || {}).some(usesSys);
   if (fw === 'wpf' && usesSys(tree)) xmlns = `${xmlns} xmlns:sys="clr-namespace:System;assembly=mscorlib"`.trim();
-  if (fw === 'avalonia' && usesVs(tree, fw)) xmlns = `${xmlns} xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Avalonia"`.trim();
+  if (fw === 'avalonia' && usesVs(tree, fw)) xmlns = `${xmlns} xmlns:vs="urn:vaporsoft"`.trim();
   const emit = (n, depth, isRoot) => {
-    n = clone(n);
+    n = fw === 'avalonia' ? avaloniaNode(clone(n)) : clone(n);
     if (fw === 'wpf') wpfGaps(n);
     const pad = '  '.repeat(depth);
     const attrs = [];

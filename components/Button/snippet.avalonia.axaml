@@ -1,1 +1,1 @@
-<Button Classes="btn p" Content="SAVE"/>
+<Button Classes="primary" Content="SAVE"/>
