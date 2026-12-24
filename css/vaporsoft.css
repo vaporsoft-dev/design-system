@@ -4482,7 +4482,8 @@ label.drop{cursor:pointer}
 .drop.ov .drop-o~span:not(.cap){display:none}
 .upl{display:grid;gap:8px;width:100%;margin-top:8px}
 .upl:empty{display:none}
-.upr b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* tall enough that a trimmed name keeps its tails */
+.upr b{line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .upr .ft2+span{min-width:0}
 
 /* ---------- FilePicker: a dialog with places, a list and a foot ---------- */
@@ -4537,11 +4538,13 @@ label.drop{cursor:pointer}
 .fpk-t .sel[aria-haspopup]+.lb{top:auto;bottom:100%;margin:0 0 4px;left:auto;right:0;width:max-content;min-width:100%}
 .fpk-n{flex:1 0 100%;order:-1;color:var(--danger);font-size:12px}
 .fpk-n:empty{display:none}
-/* on a phone the places go and a row keeps its name and size */
+/* on a phone the places go, the way gets a line of its own, and a row keeps its name and size */
 @container (max-width:600px){
   .fpk-s{display:none}
   .fpk-l{grid-column:1/-1}
   .fpk-c,.fpk-r{grid-template-columns:minmax(0,1fr) 72px}
   .fpk-c button:nth-child(2),.fpk-r>:nth-child(2){display:none}
-  .fpk-b .iw{width:120px}
+  .fpk-b{flex-wrap:wrap}
+  .fpk-b .iw{flex:1;width:auto;min-width:0}
+  .fpk-b .bc{order:1;flex:1 0 100%}
 }
