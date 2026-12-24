@@ -645,6 +645,197 @@
         </ControlTemplate>
       </Setter>
     </ControlTheme>
+
+    <!-- ===================== files ===================== -->
+    <ControlTheme x:Key="Vs.FileDrop.Well" TargetType="Button">
+      <Setter Property="Background" Value="{DynamicResource Vs.Brush.Well}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
+      <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+      <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Body}"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="ClipToBounds" Value="False"/>
+      <Setter Property="FocusAdorner"><FocusAdornerTemplate><Border Margin="-4" BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/></FocusAdornerTemplate></Setter>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel>
+            <Rectangle Fill="{TemplateBinding Background}" Stroke="{TemplateBinding BorderBrush}" StrokeThickness="1.5" StrokeDashArray="4,3" RadiusX="2" RadiusY="2"/>
+            <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" Margin="24"/>
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover"><Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Soft}"/></Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type vs:FileDrop}" TargetType="vs:FileDrop">
+      <Setter Property="Template">
+        <ControlTemplate>
+          <StackPanel Spacing="8">
+            <Button Name="PART_Well" Theme="{StaticResource Vs.FileDrop.Well}">
+              <StackPanel Spacing="8">
+                <vs:Icon Kind="upload" Size="24" HorizontalAlignment="Center"/>
+                <TextBlock Name="Ask" TextAlignment="Center" TextWrapping="Wrap" LineHeight="22">Drop files here or <Run Text="browse" Foreground="{DynamicResource Vs.Brush.Carmine}" TextDecorations="Underline"/></TextBlock>
+                <TextBlock Name="PART_Over" TextAlignment="Center" TextWrapping="Wrap" LineHeight="22" IsVisible="False"/>
+                <TextBlock Classes="note" TextAlignment="Center" Text="{TemplateBinding Hint}" IsVisible="{TemplateBinding Hint, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+              </StackPanel>
+            </Button>
+            <ItemsControl Name="PART_Files" Focusable="False" AutomationProperties.Name="Files" IsVisible="{Binding $self.ItemCount}">
+              <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="8"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vs:DroppedFile">
+                  <Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="1" CornerRadius="2" Padding="12">
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                      <vs:Icon Kind="{Binding Icon}" Size="48"/>
+                      <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Classes="row" FontWeight="Medium" Text="{Binding Name}" TextTrimming="CharacterEllipsis" vs:Trim.Tip="True"/>
+                        <TextBlock Text="{Binding Note}" Classes.ok="{Binding IsDone}" Classes.danger="{Binding IsFailed}" Classes="mute" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" LineHeight="18" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+                        <ProgressBar Height="3" Margin="0,8,0,0" Maximum="1" Value="{Binding Progress, Mode=OneWay}" IsVisible="{Binding IsSending}" AutomationProperties.Name="{Binding Name}"/>
+                      </StackPanel>
+                      <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                        <Button Name="Retry" Classes="small" Content="Retry" IsVisible="{Binding CanRetry}"/>
+                        <Button Name="Remove" Classes="ghost small" vs:Icon.Lead="close" ToolTip.Tip="Remove"/>
+                      </StackPanel>
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:over /template/ Button#PART_Well">
+        <Setter Property="Background" Value="{DynamicResource Vs.Brush.CarmineTint}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.Carmine}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Carmine}"/>
+      </Style>
+      <Style Selector="^:over /template/ TextBlock#PART_Over"><Setter Property="IsVisible" Value="True"/></Style>
+      <Style Selector="^:over /template/ TextBlock#Ask"><Setter Property="IsVisible" Value="False"/></Style>
+      <Style Selector="^:disabled"><Setter Property="Opacity" Value="0.4"/></Style>
+    </ControlTheme>
+
+    <!-- A folder on the way to the open one. -->
+    <ControlTheme x:Key="Vs.FilePicker.Way" TargetType="Button">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Soft}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusAdorner"><FocusAdornerTemplate><Border BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/></FocusAdornerTemplate></Setter>
+      <Setter Property="Template"><ControlTemplate><ContentPresenter Name="PART_ContentPresenter" Background="{TemplateBinding Background}" Content="{TemplateBinding Content}" Padding="4"/></ControlTemplate></Setter>
+      <Style Selector="^:pointerover"><Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Carmine}"/></Style>
+    </ControlTheme>
+
+    <!-- A column head. It is down while the list is sorted by it. -->
+    <ControlTheme x:Key="Vs.FilePicker.Head" TargetType="Button">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Mute}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusAdorner"><FocusAdornerTemplate><Border BorderThickness="2" BorderBrush="{DynamicResource Vs.Brush.Focus}"/></FocusAdornerTemplate></Setter>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Background="{TemplateBinding Background}" Height="32">
+            <StackPanel Orientation="Horizontal" Spacing="4">
+              <TextBlock vs:Capitals.Text="{TemplateBinding Content}" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" LetterSpacing="1.2" VerticalAlignment="Center"/>
+              <vs:Icon Name="Arrow" Size="12" Kind="chevron-up" IsVisible="False" VerticalAlignment="Center" Foreground="{DynamicResource Vs.Brush.Carmine}"/>
+            </StackPanel>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover, ^.on"><Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/></Style>
+      <Style Selector="^.on /template/ vs|Icon#Arrow"><Setter Property="IsVisible" Value="True"/></Style>
+      <Style Selector="^.down /template/ vs|Icon#Arrow"><Setter Property="Kind" Value="chevron-down"/></Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="Vs.FilePicker.Row" TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="Cursor" Value="Arrow"/>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type vs:FilePicker}" TargetType="vs:FilePicker">
+      <Setter Property="Background" Value="{DynamicResource Vs.Brush.Panel}"/>
+      <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
+      <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Body}"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="MinHeight" Value="280"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+            <Grid Name="PART_Root" RowDefinitions="Auto,*,Auto" x:DataType="vs:FileBrowser">
+              <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1" Padding="12,8">
+                <DockPanel HorizontalSpacing="8">
+                  <Button Name="Back" Classes="ghost small" vs:Icon.Lead="chevron-left" ToolTip.Tip="Back" IsEnabled="{Binding CanGoBack}"/>
+                  <Button Name="Up" Classes="ghost small" vs:Icon.Lead="arrow-up" ToolTip.Tip="Up one folder" IsEnabled="{Binding CanGoUp}"/>
+                  <TextBox DockPanel.Dock="Right" Width="180" vs:Icon.Lead="search" PlaceholderText="Search" Text="{Binding Query}" AutomationProperties.Name="Search this folder"/>
+                  <DockPanel TextElement.FontFamily="{DynamicResource Vs.Font.Mono}" TextElement.FontSize="11" AutomationProperties.Name="Folder">
+                    <ItemsControl ItemsSource="{Binding Way}" Focusable="False">
+                      <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vs:FilePlace">
+                          <StackPanel Orientation="Horizontal">
+                            <Button Theme="{StaticResource Vs.FilePicker.Way}" Content="{Binding Name}" ToolTip.Tip="{Binding Path}" VerticalAlignment="Center"/>
+                            <TextBlock Text="/" Foreground="{DynamicResource Vs.Brush.Mute}" VerticalAlignment="Center"/>
+                          </StackPanel>
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="{Binding Here}" Margin="4" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" vs:Trim.Tip="True"/>
+                  </DockPanel>
+                </DockPanel>
+              </Border>
+
+              <Grid Grid.Row="1" ColumnDefinitions="176,*">
+                <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,1,0">
+                  <vs:Sidebar SelectionMode="Single" AutomationProperties.Name="Places" ItemsSource="{Binding Places}" SelectedItem="{Binding Place, Mode=TwoWay}" IconBinding="{Binding Icon}" TitleBinding="{Binding Name}"/>
+                </Border>
+                <Grid Grid.Column="1" RowDefinitions="Auto,*">
+                  <Border Background="{DynamicResource Vs.Brush.Well}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="0,0,0,1" Padding="16,0">
+                    <Grid ColumnDefinitions="*,104,80" ColumnSpacing="12">
+                      <Button Name="ByName" Theme="{StaticResource Vs.FilePicker.Head}" Content="Name" HorizontalAlignment="Left" Classes.on="{Binding IsByName}" Classes.down="{Binding Descending}"/>
+                      <Button Name="ByModified" Grid.Column="1" Theme="{StaticResource Vs.FilePicker.Head}" Content="Changed" HorizontalAlignment="Left" Classes.on="{Binding IsByModified}" Classes.down="{Binding Descending}"/>
+                      <Button Name="BySize" Grid.Column="2" Theme="{StaticResource Vs.FilePicker.Head}" Content="Size" HorizontalAlignment="Right" Classes.on="{Binding IsBySize}" Classes.down="{Binding Descending}"/>
+                    </Grid>
+                  </Border>
+                  <ListBox Name="PART_List" Grid.Row="1" Background="Transparent" BorderThickness="0" Padding="0" CornerRadius="0" ItemsSource="{Binding Entries}" ItemContainerTheme="{StaticResource Vs.FilePicker.Row}"
+                           IsTextSearchEnabled="True" TextSearch.TextBinding="{Binding Name, DataType=vs:FileEntry}" AutomationProperties.Name="Files">
+                    <ListBox.ItemTemplate>
+                      <DataTemplate x:DataType="vs:FileEntry">
+                        <Border BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,0,1" Height="36" Padding="16,0">
+                          <Grid ColumnDefinitions="*,104,80" ColumnSpacing="12">
+                            <DockPanel HorizontalSpacing="12">
+                              <vs:Icon Kind="{Binding Icon}" VerticalAlignment="Center" Foreground="{DynamicResource Vs.Brush.Soft}"/>
+                              <TextBlock Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" vs:Trim.Tip="True"/>
+                            </DockPanel>
+                            <TextBlock Grid.Column="1" Text="{Binding ModifiedText}" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" Foreground="{DynamicResource Vs.Brush.Soft}" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="2" Text="{Binding SizeText}" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" Foreground="{DynamicResource Vs.Brush.Soft}" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+                          </Grid>
+                        </Border>
+                      </DataTemplate>
+                    </ListBox.ItemTemplate>
+                  </ListBox>
+                  <StackPanel Grid.Row="1" Spacing="8" Margin="16" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding Title, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                    <ProgressBar IsIndeterminate="True" Width="80" IsVisible="{Binding IsReading}"/>
+                    <TextBlock Text="{Binding Title}" FontFamily="{DynamicResource Vs.Font.Heading}" FontSize="14" FontWeight="Medium" TextAlignment="Center" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+                    <TextBlock Text="{Binding Message}" Foreground="{DynamicResource Vs.Brush.Soft}" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="380" IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+                    <Button Name="Again" Classes="small" Content="Try again" HorizontalAlignment="Center" Margin="0,8,0,0" IsVisible="{Binding HasFailed}"/>
+                  </StackPanel>
+                </Grid>
+              </Grid>
+
+              <Border Grid.Row="2" Background="{DynamicResource Vs.Brush.Well}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,1,0,0" Padding="12">
+                <StackPanel Spacing="8">
+                  <TextBlock Name="Note" Classes="note danger" Text="{Binding Note}" IsVisible="{Binding Note, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" AutomationProperties.LiveSetting="Assertive"/>
+                  <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="8">
+                    <TextBox Name="PART_Name" PlaceholderText="Name" Text="{Binding Name}" AutomationProperties.Name="Name"/>
+                    <ComboBox Name="Type" Grid.Column="1" Width="180" ItemsSource="{Binding Types}" SelectedItem="{Binding Type, Mode=TwoWay}" IsVisible="{Binding HasTypes}" AutomationProperties.Name="File type"/>
+                    <Button Name="Cancel" Grid.Column="2" Classes="small" Height="32" Content="Cancel"/>
+                    <Button Name="Accept" Grid.Column="3" Classes="primary small" Height="32" Content="{Binding AcceptText}" IsEnabled="{Binding CanAccept}"/>
+                  </Grid>
+                </StackPanel>
+              </Border>
+            </Grid>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
   </Styles.Resources>
 
   <Style Selector="vs|ThemeSwitch[ShowText=False] /template/ vs|Segment /template/ TextBlock"><Setter Property="IsVisible" Value="False"/></Style>

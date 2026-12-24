@@ -39,7 +39,7 @@ namespace Vaporsoft
         public VaporsoftTheme()
         {
             var theme = Current;
-            foreach (var name in new[] { $"Colors.{theme}", $"Icons.{theme}", "Tokens", "Glyphs", "Controls", "Chrome" })
+            foreach (var name in new[] { $"Colors.{theme}", $"Icons.{theme}", "Tokens", "Glyphs", "Controls", "Chrome", "Files" })
                 MergedDictionaries.Add(new ResourceDictionary { Source = File(name) });
             HighContrast = SystemParameters.HighContrast;
             SystemParameters.StaticPropertyChanged += (_, e) =>

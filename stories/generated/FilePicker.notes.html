@@ -1,0 +1,18 @@
+<p>A dialog over folders and files: places at the side, the way to the open folder, search, a list that sorts by name, date and size, and a foot with the name, the file type and the two buttons. One frame for three jobs: open files, save under a name, choose a folder. It says why a list is empty, and asks before it replaces a file.</p>
+<ul><li><strong>Use it for</strong> files the app itself knows: a media library, a project, a server, or the disk in a desktop app.</li><li><strong>Not for</strong> files on a visitor's own computer, which a web page can't list; use FileDrop, or a file input.</li></ul>
+<h3>Behaviour</h3>
+<p><code>js/vaporsoft.js</code> runs it. Put the dialog in the page without <code>open</code>, and say what is in a folder:</p>
+<pre><code>const files = await vsFiles.open(document.querySelector('.fpk'), {
+  read: (path, signal) =&gt; fetch('/files?in=' + encodeURIComponent(path), { signal }).then((r) =&gt; r.json()),
+  path: '/Pictures',
+  accept: 'Images: .png .jpg; Documents: .pdf',
+  multiple: true,
+});</code></pre>
+<p>It gives a list of <code>{ name, path }</code> with everything <code>read</code> gave for the file, or an empty list when the person cancels.</p>
+<table><thead><tr><th>Option</th><th>What it does</th></tr></thead><tbody><tr><td><code>read(path, signal)</code></td><td>Gives <code>[{ name, folder, size, modified }]</code>, or a promise of it. <code>folder: true</code> marks a folder, <code>size</code> is in bytes. An error shows its message with Try again.</td></tr><tr><td><code>path</code></td><td>The folder it starts in. <code>/</code> when it is not set.</td></tr><tr><td><code>mode</code></td><td><code>open</code>, <code>save</code> or <code>folder</code>.</td></tr><tr><td><code>accept</code></td><td>The types, each list with its name, parted by semicolons. When saving, the first type is added to a name without one.</td></tr><tr><td><code>multiple</code></td><td>Opens more than one file.</td></tr><tr><td><code>name</code></td><td>The name to save as.</td></tr><tr><td><code>places</code></td><td><code>[{ name, path }]</code> for the side. Without it the ones in the markup stay.</td></tr><tr><td><code>root</code>, <code>title</code></td><td>What the top folder and the dialog are called.</td></tr></tbody></table>
+<p>Keys: the arrows, Home and End move, Shift and Ctrl select more, Enter opens, Backspace goes back, Alt and the up arrow go up, and a letter goes to the next name that starts with it.</p>
+<h3>Avalonia and WPF</h3>
+<p>There it shows the disk of the computer. <code>Accept</code> is written the same way.</p>
+<pre><code>var paths = await FilePicker.ShowAsync(this, new() { Accept = "Images: .png .jpg; Documents: .pdf", Multiple = true });
+var target = await FilePicker.ShowAsync(this, new() { Mode = FilePickerMode.Save, FileName = "report.pdf", Accept = "PDF: .pdf" });</code></pre>
+<p>Both give the whole paths, and none when the person cancels. The control <code>vs:FilePicker</code> is the same picker inside a page, with the events <code>Accepted</code> and <code>Cancelled</code>.</p>

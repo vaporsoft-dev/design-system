@@ -5,7 +5,7 @@
     <UseWPF>true</UseWPF>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <PackageId>Vaporsoft.DesignSystem.Wpf</PackageId>
-    <Description>Vaporsoft design system for WPF: colours, type, spacing, radius, glyphs, icons and control styles generated from the web tokens, plus custom window chrome in five looks (Vs.Window, Vs.Window.Mac, .Gnome, .Studio, .Tool), the Layer panel the component snippets place parts with, and copy and code-input behaviours.</Description>
+    <Description>Vaporsoft design system for WPF: colours, type, spacing, radius, glyphs, icons and control styles generated from the web tokens, plus a file picker, a drop area for files, custom window chrome in five looks (Vs.Window, Vs.Window.Mac, .Gnome, .Studio, .Tool), the Layer panel the component snippets place parts with, and copy and code-input behaviours.</Description>
     <PackageTags>vaporsoft;design-system;wpf;theme;icons</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <Nullable>enable</Nullable>
@@ -13,6 +13,7 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../shared/*.cs" />
     <None Include="../README.md" Pack="true" PackagePath="/" />
     <!-- For AI agents: the guide, the index and every component, ready to paste. -->
     <None Include="../../../agent/llms.txt;../../../agent/index.json" Pack="true" PackagePath="agent" Visible="false" />

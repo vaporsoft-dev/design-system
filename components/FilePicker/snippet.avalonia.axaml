@@ -1,0 +1,1 @@
+<vs:FilePicker xmlns:vs="urn:vaporsoft" Accept="Images: .png .jpg; Documents: .pdf" Multiple="True" Height="480" BorderThickness="1"/>

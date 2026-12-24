@@ -11,6 +11,7 @@ The colours, type, icons and components of the web system, in XAML.
 | Plain controls with the look | all of them | buttons, choices, fields, select, slider | no |
 | Window frame | `vs:AppWindow` | `Vs.Window` styles | `VsTitleBar` |
 | Controls for whole apps | yes: page, sidebar, settings rows, table, charts, … | no | no |
+| File picker, drop area for files | `vs:FilePicker`, `vs:FileDrop` | `vs:FilePicker`, `vs:FileDrop` | no |
 | Trimming and native AOT | yes | no, WPF cannot | not tested |
 
 **For an AI agent:** `agent/llms.txt` in the package says how to set up and which control is for what. `agent/index.json` has every control with its properties and an example, `agent/recipes` whole screens (Avalonia), and `agent/snippets` the components that are not controls, ready to paste.

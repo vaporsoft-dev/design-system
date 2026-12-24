@@ -51,6 +51,7 @@ npm run build-storybook  # static site in storybook-static/
 npm run check            # sections.json, generated files, snippets, recipes and icons are in order
 npm run check:clip       # nothing is cut off (needs Chrome; run after build-storybook)
 npm run check:clip:xaml  # the same for the Avalonia snippets (needs .NET 10)
+npm run check:files      # the drop area and the file picker answer as they should (needs Chrome)
 npm run check:xaml       # how the Avalonia controls behave, and every recipe (needs .NET 10)
 npm run check:wpf        # every WPF snippet and style (needs Windows)
 npm run check:winui      # the WinUI resources and title bar (needs .NET 10)

@@ -1,4 +1,4 @@
-# Vaporsoft design system 0.1.0-alpha
+# Vaporsoft design system 0.2.0-alpha
 
 > Clean-room look for apps and sites: white or ink grounds, 1 px lines, square corners, mono labels and one carmine accent. Light and dark. Packages for Avalonia, WPF and the web, and resources for WinUI 3.
 
@@ -7,7 +7,7 @@ This file is enough to choose a component. For its properties, allowed values an
 Where the files are:
 
 - npm: `node_modules/@vaporsoft-dev/design-system/agent/`
-- NuGet: `~/.nuget/packages/vaporsoft.designsystem.avalonia/0.1.0-alpha/agent/` (or `vaporsoft.designsystem.wpf`)
+- NuGet: `~/.nuget/packages/vaporsoft.designsystem.avalonia/0.2.0-alpha/agent/` (or `vaporsoft.designsystem.wpf`)
 - Web: https://vaporsoft-dev.github.io/design-system/agent/index.json
 
 ## Rules
@@ -26,7 +26,7 @@ Where the files are:
 Avalonia 12.2 or later in 12, .NET 10. Works with trimming and native AOT.
 
 ```sh
-dotnet add package Vaporsoft.DesignSystem.Avalonia --version 0.1.0-alpha
+dotnet add package Vaporsoft.DesignSystem.Avalonia --version 0.2.0-alpha
 ```
 
 `App.axaml` needs one line and nothing else, no FluentTheme:
@@ -82,6 +82,7 @@ public partial class MainWindow : AppWindow
 - Set `x:DataType` on the window or page for compiled bindings.
 - A web component without a control here is in `agent/snippets/<Name>.axaml`, ready to paste.
 - `Toast.Show(this, "Saved")` shows a message from any control.
+- `await FilePicker.ShowAsync(this, new() { Accept = "Images: .png .jpg" })` asks for files and gives their paths. `Mode` also saves or chooses a folder.
 - High contrast follows the computer. To offer it as a setting, set `HighContrast` on the theme.
 - The package carries its fonts. To leave them out, set `<VaporsoftFonts>Latin</VaporsoftFonts>` (no Japanese) or `None` in the project file.
 
@@ -115,6 +116,8 @@ Which control:
 - `vs:NotificationList`: messages from a list, with an unread mark, a button that marks all as read, and an empty state. For messages that stay until they are read.
 - `vs:Notification`: one message in a NotificationList. Inside a NotificationList with fixed messages.
 - `vs:Toast`: a short message that passes. After something the user did. In an AppWindow call Toast.Show(this, "Saved").
+- `vs:FileDrop`: a well that takes files by drop or by click, and lists them with their progress. For adding files to something: an upload, an import. Handle Added, then set Progress and call Done or Fail on each file.
+- `vs:FilePicker`: the files of the computer: places, folders, search, sorting and types, to open, save or choose a folder. From code: var paths = await FilePicker.ShowAsync(this, new() { Accept = "Images: .png .jpg" }). It is empty when the person cancels.
 - `vs:Icon`: an icon by name, in the colour of the text around it. For every icon. Names are in the icon list; file types, folders, places and apps have a prefix: file/pdf, folder/music, place/trash, app/akira-win.
 - `Button`: a button. Its text is shown in capitals. For an action. One primary button per view.
 - `DropDownButton`: a button that opens a menu. For three or more actions that belong together.
@@ -141,7 +144,7 @@ Which control:
 .NET 10 on Windows. Styles, icons and window frames; the page controls of Avalonia (AppPage, Table, SettingsRow, …) are not there yet, so build those from Grid and StackPanel.
 
 ```sh
-dotnet add package Vaporsoft.DesignSystem.Wpf --version 0.1.0-alpha
+dotnet add package Vaporsoft.DesignSystem.Wpf --version 0.2.0-alpha
 ```
 
 ```xml
@@ -158,6 +161,7 @@ dotnet add package Vaporsoft.DesignSystem.Wpf --version 0.1.0-alpha
 - Plain controls have the look. Variants are styles: `Style="{StaticResource Vs.Button.Primary}"`, also `Ghost`, `Outline`, `Ink`, `Danger`, `DangerQuiet`, each with `.Small`, `.Large` and `.Icon`; `Vs.Switch` for a CheckBox and `Vs.TextArea` for a TextBox.
 - Text: `Style="{StaticResource Vs.Text.H2}"`, also `H1`, `H3`, `Lead`, `Body`, `Small`, `Row`, `Note`, `Key`, `Value`, `Mono`.
 - Icons: `<vs:Icon Kind="search"/>`. In a text field: `vs:Vs.Leading` and `vs:Vs.Placeholder`.
+- Files: `<vs:FileDrop Added="OnAdded"/>` takes dropped files, and `await FilePicker.ShowAsync(this, new() { Accept = "Images: .png .jpg" })` asks for them. Both as in Avalonia.
 - Other components: `agent/snippets/<Name>.xaml` in the package, ready to paste.
 
 ## WinUI 3
@@ -201,10 +205,10 @@ npm install @vaporsoft-dev/design-system
 
 - A page of an app is `app-page`; `app` puts a sidebar and a status bar around it. See AppPage and SettingsRow in the index, and `agent/recipes/web`.
 - Copy the `html` of a component from the index and change the text. Do not invent classes: the ones that exist are in `classes`, and `variants` shows how they combine.
-- Each component lists its stylesheets in `css`: load `core.min.css` first, then those. Or write the page and let the check print the lines: `npx vaporsoft-check page.html --css`. `css/vaporsoft.min.css` holds everything (351 KB, 63 KB compressed) if you do not want to choose.
+- Each component lists its stylesheets in `css`: load `core.min.css` first, then those. Or write the page and let the check print the lines: `npx vaporsoft-check page.html --css`. `css/vaporsoft.min.css` holds everything (357 KB, 64 KB compressed) if you do not want to choose.
 - `data-theme` is `light` or `dark`, on `<html>` or on any wrapper.
 - Colours, when you draw something yourself: `var(--ink)`. The names are the same as for XAML, in lower case with dashes: `--line-strong`.
-- The script makes controls respond. It needs no setup, also for content added later.
+- The script makes controls respond. It needs no setup, also for content added later. A `drop` gives its files with the event `vs:files`, and `vsFiles.open` asks for files your app lists; see the README of FileDrop and FilePicker.
 - An icon by name: `<svg class="i" aria-hidden="true"><use href="node_modules/@vaporsoft-dev/design-system/icons/glyphs.svg#search-16"/></svg>`. Leave out `-16` above 20 px. The file must come from the same site as the page.
 
 Which component:
@@ -314,6 +318,7 @@ Which component:
 - Toolbar: the tools for the content below it.
 - StatusBar: state that is always true, at the bottom of an app.
 - Dialog: a decision that stops everything else.
+- FilePicker: files the app itself knows: a media library, a project, a server, or the disk in a desktop app.
 - Drawer: details or a form beside the page it belongs to.
 - Popover: a few controls that belong to one button.
 - Menu: a list of actions for a button or a thing.

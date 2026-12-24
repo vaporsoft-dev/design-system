@@ -394,3 +394,19 @@ public class KitTests
         window.Close();
     }
 }
+
+public class MeterTests
+{
+    [AvaloniaFact]
+    public void The_loom_fills_one_square_after_the_other()
+    {
+        // Half way through the fifth of nine squares.
+        var loom = new Meter { Look = MeterLook.Loom, Value = 50, Width = 96, Height = 96, Fill = Brushes.Black, Track = Brushes.White };
+        using var stage = new Stage(loom);
+        var at = stage.Bounds(loom);
+        Color Square(int i) => stage.Pixel(at.X + 16 + i % 3 * 33, at.Y + 16 + i / 3 * 33);
+        Assert.Equal([Colors.Black, Colors.Black, Colors.Black, Colors.Black], Enumerable.Range(0, 4).Select(Square));
+        Assert.InRange(Square(4).R, 120, 135);
+        Assert.Equal([Colors.White, Colors.White, Colors.White, Colors.White], Enumerable.Range(5, 4).Select(Square));
+    }
+}
