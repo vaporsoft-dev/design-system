@@ -4734,7 +4734,7 @@ dialog.dlg:modal{position:fixed;inset:0;margin:auto;width:calc(100% - 32px)}
 .cmpv.only tbody tr:not([class]){display:none}
 
 /* ---------- TipPanel ---------- */
-.tipp{display:grid;gap:16px;width:100%;max-width:420px;padding:16px;border:1px solid var(--line-strong);background:var(--panel);color:var(--ink)}
+.tipp{display:grid;gap:12px;width:100%;max-width:420px;padding:16px;border:1px solid var(--line-strong);background:var(--panel);color:var(--ink)}
 .tipp>b{font:600 18px/1.3 var(--font-heading)}
 .tipp .fld{max-width:none}
 .tipp .f-err{color:var(--danger);font-size:12px}

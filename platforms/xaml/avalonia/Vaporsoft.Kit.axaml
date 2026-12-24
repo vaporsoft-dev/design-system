@@ -1104,7 +1104,7 @@
       <Setter Property="Template">
         <ControlTemplate>
           <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
-            <StackPanel Spacing="16">
+            <StackPanel Spacing="12">
               <TextBlock Classes="h3" Text="{TemplateBinding Title}" IsVisible="{TemplateBinding Title, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
               <ListBox Name="PART_Amounts" Background="Transparent" BorderThickness="0" ClipToBounds="False" ItemContainerTheme="{StaticResource Vs.TipPanel.Amount}" ScrollViewer.VerticalScrollBarVisibility="Disabled" AutomationProperties.Name="Amount">
                 <ListBox.Template><ControlTemplate><ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" ClipToBounds="False" Margin="0,0,1,0"/></ControlTemplate></ListBox.Template>
