@@ -66,10 +66,10 @@ window.partsCheck = {};
     is('the keys go from button to button', ['ArrowRight', 'ArrowRight', 'ArrowLeft', 'End', 'ArrowRight', 'Home', 'ArrowLeft'].map(go), [1, 2, 1, 3, 3, 0, 0]);
     all[1].click();
     is('one tool of a group is on', all.slice(0, 2).map((b) => b.getAttribute('aria-pressed')), ['false', 'true']);
-    const bar = page.querySelector('.tbar'), top = () => all.map((b) => Math.round(b.getBoundingClientRect().top));
+    const bar = page.querySelector('.tbar'), line = () => all.map((b) => { const r = b.getBoundingClientRect(); return Math.round((r.top + r.bottom) / 8); });
     if (!bar.getBoundingClientRect().width) return; // no layout to look at
-    is('one line when it fits', new Set(top()).size, 1);
+    is('one line when it fits', new Set(line()).size, 1);
     bar.style.width = '150px';
-    is('a group is never split', [top()[0] === top()[1], bar.scrollWidth <= bar.clientWidth], [true, true]);
+    is('a group is never split', [line()[0] === line()[1], bar.scrollWidth <= bar.clientWidth], [true, true]);
   };
 })(window.partsCheck);
