@@ -3,6 +3,10 @@ import '../css/vaporsoft.css';
 import './storybook.css';
 import '../js/vaporsoft.js';
 import { runScripts } from '../stories/card.js';
+import version from '../build/version.json';
+import { recoverStaleStories } from './recover-stale-stories.js';
+
+if (import.meta.env.PROD) recoverStaleStories(version.buildId);
 
 // Theme: light, dark, or both side by side. Components follow
 // html[data-theme], exactly as on vaporsoft.dev and in the design canvas.

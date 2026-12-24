@@ -16,6 +16,9 @@ export function version(root) {
   const base = `${CDN}@${commit}`;
   return {
     commit,
+    // Pages can be redeployed at the same package version or even the same
+    // commit. Identify the CI artifact, not only its package/version pin.
+    buildId: [commit, process.env.GITHUB_RUN_ID, process.env.GITHUB_RUN_ATTEMPT].filter(Boolean).join(':'),
     short: commit.slice(0, 7),
     date,
     base,

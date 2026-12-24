@@ -1,6 +1,6 @@
 {
   "name": "@vaporsoft-dev/design-system",
-  "version": "0.5.0-alpha",
+  "version": "0.5.1-alpha",
   "description": "Vaporsoft clean-room design system: tokens, CSS, components and icons for apps and sites, light and dark, with a guide and an index for AI agents.",
   "license": "(MIT AND OFL-1.1)",
   "type": "module",
@@ -62,6 +62,8 @@
     "agent": "node scripts/agent-index.mjs",
     "check": "node scripts/check.mjs && node scripts/check-snippets.mjs && node agent/check.mjs agent/recipes && node scripts/icons/build-glyphs.mjs --check && node scripts/icons/build-file-icons.mjs --check && node scripts/icons/build-folder-icons.mjs --check && node scripts/icons/build-app-icons.mjs --check && node scripts/xaml/check-winui.mjs",
     "check:winui": "node scripts/xaml/check-winui.mjs && node scripts/xaml/winuicheck/run.mjs",
+    "check:deployment": "node scripts/check-storybook-deployment.mjs",
+    "check:sidebar": "node scripts/check-sidebar.mjs",
     "check:clip": "node scripts/check-clip.mjs",
     "check:files": "node scripts/check-files.mjs",
     "check:clip:xaml": "dotnet run --project scripts/xaml/clipcheck -- .",
