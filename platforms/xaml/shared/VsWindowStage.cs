@@ -335,7 +335,9 @@ public sealed partial class VsWindowStage : Panel
             if (foot) Put(_foot!, 0, high - tail, wide, tail);
             if (Is(Spot.Float))
             {
-                var span = Need(strips[Spot.Float], wide - 2 * pad - 24);
+                // While it is a line it keeps its length: to measure it, it would have to show.
+                var most = wide - 2 * pad - 24;
+                var span = _idle && _float.Width > 0 ? Math.Min(_float.Width, most) : Need(strips[Spot.Float], most);
                 _float = new(Math.Round((wide - span) / 2), high - end - (small ? 12 : 20) - 48, span, 48);
                 if (_idle) Rule(_float.X, _float.Bottom - 3, _float.Width, Hue.Strong, 3);
                 else Put(strips[Spot.Float], _float.X, _float.Y, _float.Width, 48);

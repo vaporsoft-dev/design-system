@@ -220,7 +220,7 @@ sealed class Parts(Stage stage)
             foreach (var part in parts) bar.Tools.Add(part);
             return bar;
         }
-        string[] Names(VsTitleBar bar) => [.. All<ChromeKey>(bar).Where(stage.Seen).Select(AutomationProperties.GetName)];
+        string[] Names(FrameworkElement bar) => [.. All<ChromeKey>(bar).Where(stage.Seen).Select(AutomationProperties.GetName)];
         void Fits(VsTitleBar bar, string where)
         {
             var last = 0.0;
@@ -268,6 +268,36 @@ sealed class Parts(Stage stage)
             await stage.Settle();
             Expect(Names(narrow).Contains("Account"), $"the {look} bar loses its parts in another chrome");
             Fits(narrow, $"the {look} bar in another chrome");
+
+            // A whole window with every part, with a sidebar and without, gets wide and small and wide again.
+            foreach (var sided in new[] { false, true })
+            {
+                var top = Bar(look, double.NaN, Every());
+                (top.HorizontalAlignment, top.Margin, top.Note) = (HorizontalAlignment.Stretch, default, "A long note under the heading of the page, longer than a small window is");
+                var page = new Border { Child = new TextBlock { Text = "The page" } };
+                var pages = new Sidebar { Items = { new SidebarItem { Title = "Overview", Icon = "house" }, new SidebarItem { Title = "Processes", Icon = "cpu" } } };
+                var frame = new VsWindowStage { Width = 1100, Height = 560, Children = { top, new ContentPresenter { Content = sided ? pages : null }, new ContentPresenter { Content = page }, new ContentPresenter { Content = new Vaporsoft.StatusBar { Items = { "Ready", "26 sensors" }, End = "1.4.1" } } } };
+                await stage.Open(new Canvas { Children = { frame } }, 1140, 600);
+                foreach (var width in sided ? new[] { 1100, 700, 440, 1100 } : [1100, 700, 440, 300, 1100])
+                {
+                    frame.Width = width;
+                    await stage.Settle();
+                    var where = $"the {look} window of {width}{(sided ? " with a sidebar" : "")}";
+                    Fits(top, where);
+                    Expect(Names(frame).Contains("Close"), $"{where} can't be closed");
+                    Expect(stage.Seen(page) && page.ActualWidth > 100 && page.ActualHeight > 100, $"{where} leaves {page.ActualWidth:0} x {page.ActualHeight:0} for the page");
+                    Expect(Holds(new Rect(0, 0, width, 560), At(page, frame)), $"{where}: the page lies at {At(page, frame)}");
+                    if (width is 440) await stage.Shoot($"Window-{look}-small{(sided ? "-sidebar" : "")}");
+                }
+                await stage.Shoot($"Window-{look}-parts{(sided ? "-sidebar" : "")}");
+                if (look != WindowLook.Slide || sided) continue;
+                // Its instrument steps back to a line after four seconds.
+                for (var end = DateTime.Now.AddSeconds(6); Names(frame).Contains("Account") && DateTime.Now < end;) await stage.Pause();
+                Expect(!Names(frame).Contains("Account"), "the instrument of Slide does not step back");
+                frame.Width = 900;
+                await stage.Settle();
+                Expect(stage.Seen(page), "the page of Slide does not show while the instrument is a line");
+            }
         }
     }
 
