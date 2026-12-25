@@ -153,16 +153,6 @@ public sealed partial class VsWindowStage : Panel
         if (_bar == null) return finalSize;
         if (Math.Abs(finalSize.Width - _laid.Width) > 0.5 || Math.Abs(finalSize.Height - _laid.Height) > 0.5) _laid = Lay(finalSize.Width, finalSize.Height);
         foreach (var (element, at) in _places) element.Arrange(at);
-        // What belongs to the app stands in the room that a row has kept for it.
-        foreach (var strip in _strips.Values.Where(Chrome.Shows))
-            foreach (var (role, given) in new[] { (ChromeRole.Status, _foot!), (ChromeRole.Sidebar, _side!) })
-                if (Chrome.Shows(given) && strip.Plan.Slots.Any(s => s.Role == role) && strip.HoleAt is { Width: > 0 } hole)
-                {
-                    var (x, y) = _places.Where(p => p.Element == strip).Select(p => (p.At.X, p.At.Y)).FirstOrDefault();
-                    given.Measure(new(hole.Width, hole.Height));
-                    // On the note of Bench it is as wide as its words.
-                    given.Arrange(new(x + hole.X, y + hole.Y, strip.Plan.Spot == Spot.Float ? Math.Min(hole.Width, given.DesiredSize.Width) : hole.Width, hole.Height));
-                }
         return finalSize;
     }
 
@@ -357,6 +347,18 @@ public sealed partial class VsWindowStage : Panel
         var were = strips.Values.Where(Chrome.Shows).ToHashSet();
         foreach (var element in (Element[])[.. strips.Values, _paper, _panel, _line, _side!, _page!, _foot!, .. _crop])
             if (Chrome.Shows(element) != shown.Contains(element)) Chrome.Show(element, shown.Contains(element));
+        // What belongs to the app stands in the room that a row keeps for it.
+        foreach (var (strip, at) in _places.Where(p => p.Element is ChromeStrip).Select(p => ((ChromeStrip)p.Element, p.At)).ToList())
+            foreach (var (role, given) in new[] { (ChromeRole.Status, _foot!), (ChromeRole.Sidebar, _side!) })
+            {
+                if (!Chrome.Shows(given) || strip.Plan.Slots.All(s => s.Role != role)) continue;
+                strip.Stand(new(at.Width, at.Height));
+                var hole = strip.HoleAt;
+                if (hole.Width <= 0) continue;
+                given.Measure(new(hole.Width, hole.Height));
+                // On the note of Bench it is as wide as its words.
+                _places.Add((given, new(at.X + hole.X, at.Y + hole.Y, strip.Plan.Spot == Spot.Float ? Math.Min(hole.Width, given.DesiredSize.Width) : hole.Width, hole.Height)));
+            }
         if (!were.SetEquals(strips.Values.Where(Chrome.Shows))) bar.Refold();
         return new(wide, high);
 

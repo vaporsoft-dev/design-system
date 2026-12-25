@@ -36,6 +36,7 @@ internal sealed partial class ChromeStrip : Panel
         public Element? Name;    // on the line of a pane
         public double Length;    // along the row, also while it is hidden
         public double Full;      // and with the names of its keys
+        public double Whole;     // and before it gets narrower
         public bool Hidden;
         public Rect At;
         public ChromeRole Role => Slot.Role;
@@ -160,7 +161,8 @@ internal sealed partial class ChromeStrip : Panel
     bool IsRoom(Item item) => item.Role == ChromeRole.Space || item.Slot.Grow || item.Role == ChromeRole.Status && Plan.Spot == Spot.Foot;
     static bool IsKey(Item item) => item.Element is ChromeKey { Act: not null };
     // What gets shorter before something has to leave: a search field, and the heading of a bar.
-    double Least(Item item) => FieldOf(item) != null || item.Role == ChromeRole.Heading && !Plan.Upright ? Math.Min(150, item.Length) : item.Length;
+    bool Narrows(Item item) => FieldOf(item) != null || item.Role == ChromeRole.Heading && !Plan.Upright;
+    double Least(Item item) => Narrows(item) ? Math.Min(150, item.Length) : item.Length;
     static ChromeKey? FieldOf(Item item) => item is { Slot.Form: KeyForm.Field, Element: CommandField field } ? field : null;
 
     double GapBefore(Item item, Item? last)
@@ -218,7 +220,7 @@ internal sealed partial class ChromeStrip : Panel
             if (item.Element == null) { item.Length = item.Role == ChromeRole.Split ? upright ? 13 : 9 : 0; return; }
             if (item.Hidden) return;
             item.Box.Measure(upright ? new(free, double.PositiveInfinity) : new(double.IsInfinity(room) || !Even(item) ? double.PositiveInfinity : Math.Max(0, room - Plan.Before - Plan.After), double.IsInfinity(across) ? double.PositiveInfinity : free));
-            item.Length = Chrome.Shows(item.Element) ? Along(item.Box.DesiredSize) : 0;
+            item.Whole = item.Length = Chrome.Shows(item.Element) ? Along(item.Box.DesiredSize) : 0;
         }
         foreach (var item in _items) { if (FieldOf(item) is { } field) field.Width = _skin.Look.FieldWide; Size_(item); }
         _ground.Measure(new(0, 0));
@@ -263,6 +265,7 @@ internal sealed partial class ChromeStrip : Panel
 
         var length = double.IsInfinity(room) ? Long([], least: false) : room;
         if (double.IsInfinity(across) || double.IsNaN(across)) across = 2 * Plan.Across + over + under + _items.Where(i => !i.Hidden).Select(i => i.Element == null ? i.Role is ChromeRole.Status or ChromeRole.Sidebar ? upright ? Hole.Width : Hole.Height : 0 : upright ? i.Box.DesiredSize.Width : i.Box.DesiredSize.Height).DefaultIfEmpty(0).Max();
+        if (double.IsInfinity(room)) _spread = -1; else Spread(room, across);
         return upright ? new(across, length) : new(length, across);
     }
     bool _tightened;
@@ -272,34 +275,48 @@ internal sealed partial class ChromeStrip : Panel
     static bool Even(Item item) => item.Slot.Form is KeyForm.Wide or KeyForm.Under or KeyForm.Word || item.Role == ChromeRole.Files;
     bool Covers => Plan.Spot is Spot.Tabs || Plan.Spot == Spot.Side && _skin.Look == ChromeLook.Rack;
 
-    /// <inheritdoc/>
-    protected override Size ArrangeOverride(Size finalSize)
+    // What stands in the row now.
+    (HashSet<Item> Hidden, List<Item> Shown) Now()
     {
-        var upright = Plan.Upright;
-        var (whole, across) = upright ? (finalSize.Height, finalSize.Width) : (finalSize.Width, finalSize.Height);
-        _ground.Arrange(new(0, 0, finalSize.Width, finalSize.Height));
-        var none = new HashSet<Item>(_items.Where(i => i.Hidden));
-        var shown = _items.Where(i => !i.Hidden && Counts(i, none)).ToList();
+        var hidden = _items.Where(i => i.Hidden).ToHashSet();
+        return (hidden, _items.Where(i => !i.Hidden && Counts(i, hidden)).ToList());
+    }
 
-        // The room that is left goes to the heading and the field first, and then to what grows.
+    // The room that is left goes to the heading and the field first, and then to what grows. This is done while the row is
+    // measured: a part that is measured again while it gets its place asks for the whole layout again, without an end.
+    void Spread(double whole, double across)
+    {
+        _spread = whole;
+        var (none, shown) = Now();
+        foreach (var item in shown.Where(Narrows)) item.Length = item.Whole;
         var spare = whole - Long(none);
-        foreach (var item in shown)
+        foreach (var item in shown.Where(Narrows))
+        {
+            var least = Least(item);
+            var wide = Math.Min(item.Whole, least + Math.Max(0, spare));
+            spare -= wide - least;
             if (FieldOf(item) is { } field)
             {
-                var wide = Math.Min(field.Width, Math.Min(150, item.Length) + Math.Max(0, spare));
-                spare -= wide - Math.Min(150, item.Length);
-                if (Math.Abs(wide - item.Length) > 0.5) { field.Width = Math.Floor(wide); item.Box.Measure(new(double.PositiveInfinity, across)); }
-                item.Length = Math.Floor(wide);
+                var width = wide < item.Whole - 0.5 ? Math.Floor(wide) : _skin.Look.FieldWide;
+                if (field.Width != width) { field.Width = width; item.Box.Measure(new(double.PositiveInfinity, across)); }
+                wide = Math.Floor(wide);
             }
-            else if (Least(item) is var least && least < item.Length)
-            {
-                var wide = Math.Min(item.Length, least + Math.Max(0, spare));
-                spare -= wide - least;
-                if (wide < item.Length - 0.5) item.Box.Measure(new(wide, across));
-                item.Length = wide;
-            }
+            else if (wide < item.Whole - 0.5 || item.Box.DesiredSize.Width < item.Whole - 0.5) item.Box.Measure(new(wide, across));
+            item.Length = wide;
+        }
+    }
+    double _spread;
+
+    /// <summary>Works out where each part stands in a row of this size, and so where the row keeps room for the app.</summary>
+    public void Stand(Size size)
+    {
+        var upright = Plan.Upright;
+        var (whole, across) = upright ? (size.Height, size.Width) : (size.Width, size.Height);
+        if (Math.Abs(whole - _spread) > 0.5) Spread(whole, across);
+        var (none, shown) = Now();
+
         var rooms = shown.Count(IsRoom);
-        var each = rooms > 0 ? Math.Max(0, spare) / rooms : 0;
+        var each = rooms > 0 ? Math.Max(0, whole - Long(none, least: false)) / rooms : 0;
 
         // Something in the middle of the whole row takes its room from the space before and after it.
         double first = each;
@@ -330,18 +347,29 @@ internal sealed partial class ChromeStrip : Panel
             var cell = upright ? new Rect(low + Plan.Across, at, Math.Max(0, high - low - 2 * Plan.Across), length) : new Rect(at, low, length, Math.Max(0, high - low));
             item.At = cell;
             if (item.Role is ChromeRole.Status or ChromeRole.Sidebar) HoleAt = item.Slot.Pane ? new(cell.X + 9, cell.Y + 13, Math.Max(0, cell.Width - 18), Math.Max(0, cell.Height - 22)) : cell;
-            item.Box.Arrange(item.Role == ChromeRole.Split ? Line(cell) : item.Slot.Pane || item.Element != null ? cell : default);
-            item.Name?.Arrange(new(cell.X + 10, cell.Y - 8, item.Name.DesiredSize.Width, 16));
             at += length;
             prior = item;
+        }
+    }
+
+    /// <inheritdoc/>
+    protected override Size ArrangeOverride(Size finalSize)
+    {
+        var upright = Plan.Upright;
+        Stand(finalSize);
+        _ground.Arrange(new(0, 0, finalSize.Width, finalSize.Height));
+        var shown = Now().Shown;
+        foreach (var item in shown)
+        {
+            item.Box.Arrange(item.Role == ChromeRole.Split ? Line(item.Box, item.At) : item.Slot.Pane || item.Element != null ? item.At : default);
+            item.Name?.Arrange(new(item.At.X + 10, item.At.Y - 8, item.Name.DesiredSize.Width, 16));
         }
         foreach (var item in _items.Except(shown)) { item.Box.Arrange(default); item.Name?.Arrange(default); }
         Placed?.Invoke();
         return finalSize;
 
-        Rect Line(Rect cell)
+        Rect Line(Border mark, Rect cell)
         {
-            var mark = _items.First(i => i.At == cell).Box;
             mark.Background = _skin[upright ? Hue.Line : Hue.Hair];
             var wide = cell.Width > 100 ? cell.Width - 32 : Math.Min(24, cell.Width);
             return upright ? new(cell.X + (cell.Width - wide) / 2, cell.Y + 6, wide, 1) : new(cell.X + 4, cell.Y + Math.Round((cell.Height - 24) / 2), 1, 24);
