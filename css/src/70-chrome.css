@@ -38,6 +38,8 @@
 .vw-side .sb{flex:none}
 .vw-side button.sb-i{width:100%;border:0;background:none;font-family:inherit;text-align:left}
 .vw-side button.sb-i:hover{background:color-mix(in srgb,var(--panel) 60%,transparent)}
+/* the rows reach the edge of the panel, so the ring stands inside them */
+.vw-side :is(a,button):focus-visible{outline-offset:-2px}
 .vw-grow{flex:1 1 0;min-height:0}
 .vw-row,.vw-tabs{display:flex;align-items:center;flex:none;min-width:0}
 .vw.no-side>[data-vw-side]{display:none}
@@ -245,9 +247,9 @@
 .vw-work .pbar+.vw-who{margin-top:8px}
 .vw-side .vw-who .sb-i{flex:1;min-width:0;height:36px;padding:0 4px;gap:10px}
 .vc--chamber:not(.vc-lead){height:52px;padding:0 8px 0 12px;gap:12px;border:0;background:none}
-.vc-mid{display:grid;gap:4px;flex:none}
+.vc-mid{display:grid;gap:2px;flex:none}
 .vc-mid>.vc-t{font:500 15px/1 var(--font-heading);letter-spacing:0}
-.vc-mid>.vc-s{font:400 12px/1 var(--font-body)}
+.vc-mid>.vc-s{font:400 12px/16px var(--font-body)}
 .vc--chamber .srch{flex-basis:180px;width:180px}
 .vw--chamber .vw-page>.vw-body{padding:12px}
 .vw--chamber .gal-t{border-radius:var(--radius-lg)}
@@ -435,6 +437,9 @@
 @media (max-width:1100px){.wc-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){
   .wc-tiles{grid-template-columns:minmax(0,1fr)}
+  .wc-tiles .vw--tray:not(.no-side){grid-template-columns:48px minmax(0,1fr)}
+  .wc-tiles .vw-side{padding:4px}
+  .wc-tiles .vw-side .sb-i>:is(span,.mu){display:none}
   .wc-parts{grid-template-columns:minmax(0,1fr);gap:2px}
   .wc-parts dd{margin-bottom:8px}
   .wc-th{padding:12px 12px 20px}
