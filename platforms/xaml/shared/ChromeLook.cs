@@ -180,10 +180,10 @@ internal sealed record ChromeLook(WindowLook Window)
     /// <summary>A side panel that floats inside the window and holds its keys.</summary>
     public static readonly ChromeLook Chamber = new(WindowLook.Chamber)
     {
-        Caption = 20, Extra = 28, SmallCaption = 20, Shape = CaptionShape.Dot, FieldWide = 180, Side = 232,
+        Caption = 26, Extra = 24, SmallCaption = 26, Shape = CaptionShape.Dot, FieldWide = 180, Side = 232,
         Strips = small =>
         [
-            new(Spot.Lead, [Close, Minimise, Maximise, Space, .. small ? Array.Empty<Slot>() : [Extras, Panel]]) { Size = small ? 52 : 44, Before = 10, After = 6 },
+            new(Spot.Lead, [Close, Minimise, Maximise, Space, .. small ? Array.Empty<Slot>() : [Extras, Panel]]) { Size = small ? 52 : 50, Before = small ? 9 : 13, After = 6 },
             new(Spot.Side, S(ChromeRole.Pages, KeyForm.Line), new(ChromeRole.Sidebar, Grow: true), new(ChromeRole.Label, Text: "Open"), S(ChromeRole.Files, KeyForm.Line), Space) { Upright = true, Before = 4, After = 4, Across = 8, Gap = 1 },
             new(Spot.Work, S(ChromeRole.Loom, KeyForm.Bar)) { Upright = true },
             new(Spot.Row, new(ChromeRole.Account, KeyForm.Line, Grow: true), Alerts) { Size = 36 },

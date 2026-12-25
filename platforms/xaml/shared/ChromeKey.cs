@@ -59,7 +59,6 @@ public partial class ChromeKey : IChromePart
     readonly List<Element> _inked = [], _marks = []; // what takes the colour of the state: its words, and its icon
     ChromeSkin _skin = Chrome.Plain;
     Border? _hover, _press, _square;
-    Element? _sign;
     ChromeKey? _cross;
     bool _worn, _over, _down, _tight;
     string? _named; // the name it gave itself, when the app gave none
@@ -67,10 +66,6 @@ public partial class ChromeKey : IChromePart
     // A key of the window (minimise, close and the like), and its glyph.
     internal VsWindowAction? Act { get; init; }
     internal string? Glyph { get; set { if (field == value) return; field = value; Redraw(); } }
-    /// <summary>One of the three small squares shows its sign: the pointer is on one of them.</summary>
-    internal bool Signs { get; set { if (field == value) return; field = value; Shade(); } }
-    /// <summary>The pointer came or went.</summary>
-    internal Action? Pointed { get; set; }
 
     /// <summary>How it shows. The row that it stands in says so.</summary>
     internal KeyForm Form { get; set { if (field == value) return; field = value; Redraw(); } } = KeyForm.Plain;
@@ -148,7 +143,6 @@ public partial class ChromeKey : IChromePart
         _inked.Clear();
         _marks.Clear();
         _hover = _press = _square = null;
-        _sign = null;
         var words = Words;
         if (Act != null) DrawWindowKey(look);
         else words = DrawKey(look);
@@ -361,22 +355,22 @@ public partial class ChromeKey : IChromePart
         var (close, shape) = (Act == VsWindowAction.Close, own ? look.Shape : CaptionShape.Flat);
         HorizontalAlignment = HorizontalAlignment.Left;
         Width = own ? _tight ? look.SmallCaption : look.Caption : look.Extra;
-        Height = shape == CaptionShape.Dot ? 24 : look == ChromeLook.Bench ? 28 : double.NaN;
+        Height = shape == CaptionShape.Dot ? 28 : look == ChromeLook.Bench ? 28 : double.NaN;
         VerticalAlignment = double.IsNaN(Height) ? VerticalAlignment.Stretch : VerticalAlignment.Center;
-        var glyph = Lines(Glyph ?? "", shape == CaptionShape.Dot ? 10 : 12, shape == CaptionShape.Dot ? 1.4 : 1);
+        // In Chamber the other keys stand beside icons, so they are as big as those.
+        var glyph = Lines(Glyph ?? "", !own && look == ChromeLook.Chamber ? 16 : 12, shape == CaptionShape.Dot ? 1.25 : 1);
+        _inked.Add(glyph);
         if (shape == CaptionShape.Dot)
         {
             _face.Children.Add(new Border { Background = _skin[Hue.None] });
-            _face.Children.Add(_square = new Border { Width = 12, Height = 12, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(2) });
-            Chrome.Ink(glyph, close ? _skin[Hue.OnAccent] : _skin[Hue.Strong]);
-            _face.Children.Add(_sign = glyph);
+            _face.Children.Add(_square = new Border { Width = 20, Height = 20, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, CornerRadius = new CornerRadius(2) });
+            _face.Children.Add(glyph);
             return;
         }
         _face.Children.Add(new Border { Background = _skin[shape == CaptionShape.Box ? Hue.Sheet : Hue.None], BorderBrush = _skin[Hue.Line], BorderThickness = new Thickness(shape == CaptionShape.Box ? 1 : 0) });
         _face.Children.Add(_hover = new Border { Background = close ? Chrome.Fill : _skin[Hue.Hover], Opacity = 0 });
         _face.Children.Add(_press = new Border { Background = close ? Chrome.Pressed : _skin[Hue.Press], Opacity = 0 });
         _face.Children.Add(glyph);
-        _inked.Add(glyph);
     }
 
     // Hover, press, on and off: the layers over the ground and the colour of the ink.
@@ -386,14 +380,12 @@ public partial class ChromeKey : IChromePart
         if (_hover != null) _hover.Opacity = over && !down ? 1 : 0;
         if (_press != null) _press.Opacity = down ? 1 : 0;
         var close = Act == VsWindowAction.Close;
-        if (_square != null)
-        {
-            _square.Background = close ? down || over ? Chrome.Pressed : _skin[Hue.Accent] : _skin[down ? Hue.Line : Hue.Sheet];
-            _square.BorderBrush = close ? _square.Background : _skin[over ? Hue.Strong : Hue.Mute];
-            _sign!.Opacity = Signs || over || down ? 1 : 0;
-        }
-        var ink = !IsEnabled ? _skin[Hue.Line]
-            : close && (over || down) ? Chrome.White
+        // One of three filled squares: carmine for close, and all grey in a window that is not in use.
+        var red = close && IsEnabled && _skin.Active;
+        if (_square != null) _square.Background = close && (over || down) ? Chrome.Pressed : _skin[!IsEnabled ? Hue.Hair : down ? Hue.Strong : over ? Hue.Mute : red ? Hue.Accent : Hue.Line];
+        var ink = close && (over || down) ? Chrome.White
+            : _square != null ? _skin[!IsEnabled ? Hue.Mute : over || down ? Hue.Page : red ? Hue.OnAccent : Hue.Strong]
+            : !IsEnabled ? _skin[Hue.Line]
             : OnInk ? _skin[Hue.OnPlate]
             : Turned ? _skin[Hue.On]
             : over || down || Selected || IsCurrent ? _skin[Hue.Strong]
@@ -401,7 +393,6 @@ public partial class ChromeKey : IChromePart
         foreach (var element in _inked) Chrome.Ink(element, ink);
         var mark = Selected && IsEnabled && Form is KeyForm.Line or KeyForm.Edge && !OnInk ? _skin[Hue.On] : ink;
         foreach (var element in _marks) Chrome.Ink(element, mark);
-        Pointed?.Invoke();
     }
 
     // ---------- pieces ----------

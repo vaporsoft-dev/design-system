@@ -15,7 +15,7 @@ Use it for desktop-style windows inside a page, for the real window of an Electr
 | Lines | `vw--lines` | Linux, tiling and light desktops | Boxes drawn with one line, each with its name on the line; mono type and a status line with the name of the app | `vw--tiled`: no window keys |
 | Bench | `vw--bench` | Linux, GNOME | One 48 px bar, the pages in its middle, one boxed close key; the status floats in the corner | the keys to minimise and maximise |
 | Tray | `vw--tray` | Windows 11 | A 48 px bar with a search field; the page is a sheet, its pages stand down the left | |
-| Chamber | `vw--chamber` | macOS | A side panel floats inside the window and holds three square window keys; tools in one group | |
+| Chamber | `vw--chamber` | macOS | A side panel floats inside the window and holds three filled window keys; tools in one group | |
 | Rack | `vw--rack` | Unity | A 52 px launcher flush with the left edge, under a 36 px panel; a mark on the edge for each open window of a place | `vw--wide`: names in the launcher |
 | Section | `vw--section` | our own | Kanji, a big title and one ink line, as a section of vaporsoft.dev opens; the pages are a numbered pager at the right | `is-scrolled`: the heading is folded into the bar |
 | Slide | `vw--slide` | our own | The page between four crop marks, and one floating instrument with every control | `is-idle`: the instrument is a line |
@@ -35,7 +35,7 @@ Copy a window from the explorer or from `snippet.html`: the order of the element
 | Title bar | `<header class="vc vc--tray">` | With the class of its window. |
 | Drag region | `<span class="vc-drag"></span>` | Fills the free space in the bar. Put one wherever the bar needs a grab area; two round something in the middle. |
 | Name | `<span class="vc-nm">nft<b>y</b></span>` | The name as the product marks write it. An app menu takes its place. |
-| Window keys | `<div class="vc-ctl">` holding `<button class="vc-b" data-act="…" aria-label="…">` | One set in three shapes: flat, `.sv-box` (Bench) and `.sv-dot` (Chamber), square in each. |
+| Window keys | `<div class="vc-ctl">` holding `<button class="vc-b" data-act="…" aria-label="…">` | One set in three shapes: flat, `.sv-box` (Bench) and `.sv-dot` (Chamber), square in each. With `sv-dot` they are three filled squares of 20 px, each with its sign: carmine for close, grey for the others, and all grey in a window that is not in use. |
 | Side panel | `<aside class="vw-side" data-vw-side>` | `.no-side` on the frame folds it away. In Chamber it holds a second bar, `.vc-lead`, with the window keys. |
 | Page | `<main class="vw-page">` with rows (`.vw-tabs`, `.vw-row`) and `<div class="vw-body">` | `.vw-body` is your page, and scrolls. |
 | Heading (Section) | `<div class="vw-head">` with a `sh` | It folds into the bar while the page is scrolled. |

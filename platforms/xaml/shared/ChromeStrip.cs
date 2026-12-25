@@ -115,7 +115,7 @@ internal sealed partial class ChromeStrip : Panel
         for (var i = 0; i < _items.Count; i++)
         {
             var item = _items[i];
-            if (item.Element is ChromeKey { Act: not null } window) { ((IChromePart)window).Wear(_skin, KeyForm.Key, tight); if (_skin.Look.Shape == CaptionShape.Dot) window.Pointed = Sign; continue; }
+            if (item.Element is ChromeKey { Act: not null } window) { ((IChromePart)window).Wear(_skin, KeyForm.Key, tight); continue; }
             (item.Element as IChromePart)?.Wear(_skin, item.Slot.Form, tight && !Shrinks(item));
         }
     }
@@ -126,14 +126,6 @@ internal sealed partial class ChromeStrip : Panel
         for (var i = 0; i < _items.Count; i++)
             if (_items[i] is { Element: ChromeKey key, Slot.Form: KeyForm.Joined }) key.Place = (Joined(i - 1) ? 0 : KeyPlace.First) | (Joined(i + 1) ? 0 : KeyPlace.Last);
         bool Joined(int by) => by >= 0 && by < _items.Count && _items[by] is { Element: ChromeKey next, Slot.Form: KeyForm.Joined, Hidden: false } && Chrome.Shows(next);
-    }
-
-    // The three small squares show their signs together.
-    void Sign()
-    {
-        var keys = _items.Select(i => i.Element).OfType<ChromeKey>().Where(k => k.Act is VsWindowAction.Close or VsWindowAction.Minimise or VsWindowAction.Maximise).ToList();
-        var on = keys.Any(k => k.IsPointedAt);
-        foreach (var key in keys) key.Signs = on;
     }
 
     /// <summary>The number and the name of a pane, on the line round it.</summary>
@@ -355,7 +347,8 @@ internal sealed partial class ChromeStrip : Panel
             at += GapBefore(item, prior);
             var cell = upright ? new Rect(low + Plan.Across, at, Math.Max(0, high - low - 2 * Plan.Across), length) : new Rect(at, low, length, Math.Max(0, high - low));
             item.At = cell;
-            if (item.Role is ChromeRole.Status or ChromeRole.Sidebar) HoleAt = item.Slot.Pane ? new(cell.X + 9, cell.Y + 13, Math.Max(0, cell.Width - 18), Math.Max(0, cell.Height - 22)) : cell;
+            if (item.Role is ChromeRole.Status or ChromeRole.Sidebar) HoleAt = item.Slot.Pane ? new(cell.X + 9, cell.Y + 13, Math.Max(0, cell.Width - 18), Math.Max(0, cell.Height - 22))
+                : item.Role == ChromeRole.Sidebar && upright ? new(cell.X - Plan.Across, cell.Y, cell.Width + 2 * Plan.Across, cell.Height) : cell; // a Sidebar has its own room at its sides
             at += length;
             prior = item;
         }
