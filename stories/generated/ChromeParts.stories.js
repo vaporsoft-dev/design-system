@@ -13,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Chrome Parts",
-  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Chrome Parts","subtitle":"21 parts to add to a title bar: app menu, path, tabs, views, read-only switch, pin and more, each in every chrome","id":"VS-WS-03"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Chrome Parts","subtitle":"21 parts of a window: app menu, pages, open files, path, search, read-only, pin and more, each made of components of the system, in the forms that the windows use","id":"VS-WS-03"} }, context),
 };

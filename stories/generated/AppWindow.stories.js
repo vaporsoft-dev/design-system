@@ -13,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "App Window",
-  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"App Window","subtitle":"Nine window designs, each shown as a working app: Plate, Shoji, Perch, Selvedge, Studio, Tool, Dialog, Terminal and Browser","id":"VS-WS-01"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"App Window","subtitle":"Seven windows around the same app: Lines, Bench, Tray, Chamber, Rack, Section and Slide, with their small forms, a dialog, a terminal and a browser","id":"VS-WS-01"} }, context),
 };

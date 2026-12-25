@@ -594,23 +594,39 @@
   "AppWindow": {
    "file": "app-window.min.css",
    "needs": [
+    "Motifs",
+    "KanjiSet",
+    "Pager",
     "WindowChrome",
     "ChromeParts",
-    "Notice"
+    "Notice",
+    "SectionHead"
    ]
   },
   "WindowChrome": {
    "file": "window-chrome.min.css",
    "needs": [
     "AppWindow",
-    "ChromeParts"
+    "ChromeParts",
+    "Sidebar",
+    "StatusBar",
+    "Notice"
    ]
   },
   "ChromeParts": {
    "file": "chrome-parts.min.css",
    "needs": [
+    "Button",
+    "Kbd",
+    "TextField",
+    "SearchField",
+    "Breadcrumb",
+    "AppWindow",
     "WindowChrome",
-    "Menu"
+    "Sidebar",
+    "StatusBar",
+    "Menu",
+    "Notice"
    ]
   },
   "Panel": {
@@ -691,7 +707,8 @@
   "Menu": {
    "file": "menu.min.css",
    "needs": [
-    "Kbd"
+    "Kbd",
+    "ChromeParts"
    ]
   },
   "CommandPalette": {
@@ -704,8 +721,7 @@
   "ShortcutSheet": {
    "file": "shortcut-sheet.min.css",
    "needs": [
-    "Kbd",
-    "Menu"
+    "Kbd"
    ]
   },
   "Banner": {
@@ -726,7 +742,8 @@
    "file": "notification-centre.min.css",
    "needs": [
     "Header",
-    "FeatureCard"
+    "FeatureCard",
+    "Panel"
    ]
   },
   "UpdatePrompt": {

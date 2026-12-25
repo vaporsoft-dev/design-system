@@ -1,2 +1,6 @@
 <p>240 px on the band colour. Mono capital section headings; 32 px items with a glyph, a label and an optional count. The current item lifts onto the panel with a carmine edge. Folded, the sidebar becomes a 52 px rail of glyphs with tooltips.</p>
 <ul><li><strong>Use it for</strong> the main navigation of an app or of docs.</li><li><strong>Not for</strong> two to six views of one thing; use Tabs.</li></ul>
+<h3>Styles</h3>
+<p>Add one class to <code>.sb</code>.</p>
+<table><thead><tr><th>Class</th><th>Look</th><th>Use</th></tr></thead><tbody><tr><td><code>.sb</code></td><td>240 px on the band colour</td><td>The default</td></tr><tr><td><code>.rail</code></td><td>52 px of glyphs, a line under the current one</td><td>A folded sidebar</td></tr><tr><td><code>.sv-edge</code></td><td>A rail flush with its side: the place you are in opens into the page, and the edge of an item shows its open windows</td><td>The launcher of an app with several windows</td></tr></tbody></table>
+<p><code>data-open</code> on an item of <code>.sv-edge</code> is the number of its open windows, 1 to 3: the mark on its edge splits in that many. <code>.wide</code> shows the names. Give each item a <code>title</code>, and its name in a <code>&lt;span&gt;</code>.</p>

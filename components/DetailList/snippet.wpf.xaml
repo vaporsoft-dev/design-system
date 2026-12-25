@@ -12,7 +12,7 @@
         </Grid.ColumnDefinitions>
         <TextBlock Text="LABEL" LineHeight="16" VerticalAlignment="Center" Grid.Column="0" Margin="0,0,12,0" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
         <vs:Layer MinWidth="16" VerticalAlignment="Center" Grid.Column="1">
-          <Border Background="{DynamicResource Vs.Brush.dt.after.Edge}" vs:Layer.Left="0" vs:Layer.Right="0" Height="1" vs:Layer.Bottom="0"/>
+          <Border Background="{DynamicResource Vs.Brush.leader.after.Edge}" vs:Layer.Left="0" vs:Layer.Right="0" Height="1" vs:Layer.Bottom="0"/>
           <Border BorderThickness="0,0,0,1"/>
         </vs:Layer>
       </Grid>
@@ -32,7 +32,7 @@
         </Grid.ColumnDefinitions>
         <TextBlock Text="LABEL" LineHeight="16" VerticalAlignment="Center" Grid.Column="0" Margin="0,0,12,0" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
         <vs:Layer MinWidth="16" VerticalAlignment="Center" Grid.Column="1">
-          <Border Background="{DynamicResource Vs.Brush.dt.after.Edge}" vs:Layer.Left="0" vs:Layer.Right="0" Height="1" vs:Layer.Bottom="0"/>
+          <Border Background="{DynamicResource Vs.Brush.leader.after.Edge}" vs:Layer.Left="0" vs:Layer.Right="0" Height="1" vs:Layer.Bottom="0"/>
           <Border BorderThickness="0,0,0,1"/>
         </vs:Layer>
       </Grid>
@@ -52,7 +52,7 @@
         </Grid.ColumnDefinitions>
         <TextBlock Text="LABEL" LineHeight="16" VerticalAlignment="Center" Grid.Column="0" Margin="0,0,12,0" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
         <vs:Layer MinWidth="16" VerticalAlignment="Center" Grid.Column="1">
-          <Border Background="{DynamicResource Vs.Brush.dt.after.Edge}" vs:Layer.Left="0" vs:Layer.Right="0" Height="1" vs:Layer.Bottom="0"/>
+          <Border Background="{DynamicResource Vs.Brush.leader.after.Edge}" vs:Layer.Left="0" vs:Layer.Right="0" Height="1" vs:Layer.Bottom="0"/>
           <Border BorderThickness="0,0,0,1"/>
         </vs:Layer>
       </Grid>
