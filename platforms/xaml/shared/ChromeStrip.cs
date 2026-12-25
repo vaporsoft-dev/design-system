@@ -222,7 +222,7 @@ internal sealed partial class ChromeStrip : Panel
             item.Box.Measure(upright ? new(free, double.PositiveInfinity) : new(double.IsInfinity(room) || !Even(item) ? double.PositiveInfinity : Math.Max(0, room - Plan.Before - Plan.After), double.IsInfinity(across) ? double.PositiveInfinity : free));
             item.Whole = item.Length = Chrome.Shows(item.Element) ? Along(item.Box.DesiredSize) : 0;
         }
-        foreach (var item in _items) { if (FieldOf(item) is { } field) field.Width = _skin.Look.FieldWide; Size_(item); }
+        foreach (var item in _items) { Widen(item, _skin.Look.FieldWide); Size_(item); }
         _ground.Measure(new(0, 0));
 
         // First everything that is hidden comes back, by what it was long. Then the pages lose their names, and then the
@@ -295,10 +295,9 @@ internal sealed partial class ChromeStrip : Panel
             var least = Least(item);
             var wide = Math.Min(item.Whole, least + Math.Max(0, spare));
             spare -= wide - least;
-            if (FieldOf(item) is { } field)
+            if (FieldOf(item) != null)
             {
-                var width = wide < item.Whole - 0.5 ? Math.Floor(wide) : _skin.Look.FieldWide;
-                if (field.Width != width) { field.Width = width; item.Box.Measure(new(double.PositiveInfinity, across)); }
+                if (Widen(item, wide < item.Whole - 0.5 ? Math.Floor(wide) : _skin.Look.FieldWide)) item.Box.Measure(new(double.PositiveInfinity, across));
                 wide = Math.Floor(wide);
             }
             else if (wide < item.Whole - 0.5 || item.Box.DesiredSize.Width < item.Whole - 0.5) item.Box.Measure(new(wide, across));
@@ -306,6 +305,15 @@ internal sealed partial class ChromeStrip : Panel
         }
     }
     double _spread;
+
+    // The box is told too. Otherwise WPF measures the field after the row, and then the row again, without an end.
+    static bool Widen(Item item, double width)
+    {
+        if (FieldOf(item) is not { } field || field.Width == width) return false;
+        field.Width = width;
+        item.Box.InvalidateMeasure();
+        return true;
+    }
 
     /// <summary>Works out where each part stands in a row of this size, and so where the row keeps room for the app.</summary>
     public void Stand(Size size)
