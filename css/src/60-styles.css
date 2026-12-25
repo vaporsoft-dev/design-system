@@ -105,6 +105,46 @@
   .tabs.v.sv-mo-grow button[aria-selected=true]::after,.tabs.v.sv-mo-wipe button[aria-selected=true]::after{opacity:1}
 }
 
+/* full width: the tabs share the room there is */
+.tabs.sv-fill{gap:4px;box-shadow:inset 0 -1px var(--line-strong)}
+.tabs.sv-fill button{flex:1 1 0;min-width:0;height:36px;justify-content:center}
+.tabs.sv-fill button>span:not(.cnt){overflow:hidden;text-overflow:ellipsis}
+.tabs.sv-fill button[aria-selected=true]{background:var(--bg);box-shadow:inset 0 0 0 1px var(--line-strong),inset 0 -2px var(--bg)}
+.tabs button>.x{width:12px;height:12px;flex:none;margin-left:4px;color:var(--mute)}
+.tabs button>.x:hover{color:var(--carmine)}
+.tabs.sv-fill button{position:relative}
+.tabs.sv-fill button>.x{position:absolute;right:16px;top:50%;margin-top:-6px}
+
+/* ================= Panel ================= */
+/* line: a box drawn with one line, and its name stands on that line, a note (.pa-n) on the line below. --pa-bg is the ground behind it. */
+.pa.sv-line{position:relative;border-color:var(--line-strong);border-radius:0;background:none;overflow:visible}
+.pa.sv-line>.pa-h{position:absolute;left:11px;top:0;z-index:1;max-width:calc(100% - 22px);height:16px;margin-top:-9px;padding:0 8px;border:0;background:var(--pa-bg,var(--bg));font:500 12px/16px var(--font-mono);letter-spacing:0;text-transform:lowercase;color:var(--soft);white-space:nowrap}
+.pa.sv-line>.pa-n{position:absolute;right:11px;bottom:-8px;z-index:1;padding:0 8px;background:var(--pa-bg,var(--bg));font:400 12px/16px var(--font-mono);color:var(--mute)}
+.pa.sv-line>.pa-h b{font-weight:500;color:var(--mute)}
+.pa.sv-line>.pa-b{padding-top:20px}
+.pa.sv-line.on{border-color:var(--ink)}
+.pa.sv-line.on>.pa-h{color:var(--ink)}
+.pa.sv-line.on>.pa-h b{color:var(--carmine)}
+
+/* ================= Sidebar ================= */
+/* edge: a rail flush with its side. The place you are in opens into the page, and data-open on an item marks its open windows on the edge. */
+.sb.sv-edge{width:52px;padding:0;border:0;border-right:1px solid var(--line-strong);gap:0}
+.sb.sv-edge .sb-i{position:relative;gap:14px;width:auto;height:48px;padding:0 16px;box-shadow:none}
+.sb.sv-edge .sb-i .i{width:20px;height:20px;flex:none}
+.sb.sv-edge:not(.wide) .sb-i>span,.sb.sv-edge:not(.wide) .sb-i>.mu{display:none}
+.sb.sv-edge .sb-i.on{margin-right:-1px;background:var(--bg);color:var(--ink)}
+.sb.sv-edge .sb-i[data-open]::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;--c:var(--line-strong);background:var(--c)}
+.sb.sv-edge .sb-i.on[data-open]::before{--c:var(--carmine-fill)}
+.sb.sv-edge .sb-i[data-open="2"]::before{background:linear-gradient(var(--c) 0 14px,transparent 14px 18px,var(--c) 18px)}
+.sb.sv-edge .sb-i[data-open="3"]::before{background:linear-gradient(var(--c) 0 8px,transparent 8px 12px,var(--c) 12px 20px,transparent 20px 24px,var(--c) 24px)}
+.sb.sv-edge.wide{width:200px}
+
+/* ================= StatusBar and Toolbar ================= */
+/* floating: a small one that lies on the page. The place is yours to give. */
+.sbar.sv-float{width:auto;height:40px;padding:0 14px;border-color:var(--line-strong);background:var(--panel)}
+.tbar.sv-float,.tbar.sv-float:has(>.tg){width:max-content;max-width:100%;flex-wrap:nowrap;border-color:var(--ink);background:var(--panel)}
+.tbar.sv-float>.tg:first-child::before{display:none}
+
 /* ================= Accordion ================= */
 .acc.sv-boxed{border-top:0;display:grid;gap:8px}
 .acc.sv-boxed .acc-i{border:1px solid var(--line-strong);background:var(--panel);padding:0 16px}

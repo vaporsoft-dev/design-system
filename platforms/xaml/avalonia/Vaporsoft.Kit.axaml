@@ -15,16 +15,11 @@
         <ControlTemplate>
           <VisualLayerManager Name="PART_VisualLayerManager">
             <vs:VsWindowFrame Name="PART_Frame" DrivesWindow="True" Background="{TemplateBinding Background}" Title="{TemplateBinding Title}" Subtitle="{TemplateBinding Subtitle}"
-                              Mark="{TemplateBinding Mark}" Look="{TemplateBinding Look}" Menu="{TemplateBinding Menu}" Footer="{TemplateBinding StatusBar}" ShowPin="{TemplateBinding ShowPin}"
+                              Note="{TemplateBinding Note}" Mark="{TemplateBinding Mark}" Keys="{TemplateBinding Keys}" IsLauncherWide="{TemplateBinding IsLauncherWide}" Sidebar="{TemplateBinding Sidebar}" SidebarWidth="{TemplateBinding SidebarWidth}" Look="{TemplateBinding Look}" Menu="{TemplateBinding Menu}" Footer="{TemplateBinding StatusBar}" ShowPin="{TemplateBinding ShowPin}"
                               ShowFullScreen="{TemplateBinding ShowFullScreen}" ShowCollapse="{TemplateBinding ShowCollapse}" ShowSnap="{TemplateBinding ShowSnap}" ShowPanelKey="{TemplateBinding ShowPanelKey}"
                               IsSidebarOpen="{TemplateBinding IsSidebarOpen, Mode=TwoWay}">
-              <Grid ColumnDefinitions="Auto,*">
-                <Border Name="PART_Sidebar" Width="{TemplateBinding SidebarWidth}" Background="{DynamicResource Vs.Brush.Alt}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,1,0">
-                  <ContentPresenter Content="{TemplateBinding Sidebar}"/>
-                </Border>
-                <ContentPresenter Name="PART_ContentPresenter" Grid.Column="1" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" Padding="{TemplateBinding Padding}"
-                                  HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
-              </Grid>
+              <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" Padding="{TemplateBinding Padding}"
+                                HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
             </vs:VsWindowFrame>
           </VisualLayerManager>
         </ControlTemplate>
@@ -522,6 +517,41 @@
           </Border>
         </ControlTemplate>
       </Setter>
+      <!-- A small one that lies on the page, a list of facts, and only the words. -->
+      <Style Selector="^[Look=Float]">
+        <Setter Property="Height" Value="40"/>
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="Background" Value="{DynamicResource Vs.Brush.Panel}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+      </Style>
+      <Style Selector="^[Look=Plain]">
+        <Setter Property="Height" Value="NaN"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Template">
+          <ControlTemplate>
+            <DockPanel HorizontalSpacing="16" Background="Transparent">
+              <ContentPresenter DockPanel.Dock="Right" Content="{TemplateBinding End}" VerticalAlignment="Center"/>
+              <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" VerticalAlignment="Center"/>
+            </DockPanel>
+          </ControlTemplate>
+        </Setter>
+      </Style>
+      <Style Selector="^[Look=List]">
+        <Setter Property="Height" Value="NaN"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="ItemsPanel"><ItemsPanelTemplate><StackPanel Spacing="8"/></ItemsPanelTemplate></Setter>
+        <Setter Property="Template">
+          <ControlTemplate>
+            <StackPanel Spacing="8" Background="Transparent">
+              <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}"/>
+              <ContentPresenter Content="{TemplateBinding End}" IsVisible="{TemplateBinding End, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+            </StackPanel>
+          </ControlTemplate>
+        </Setter>
+      </Style>
     </ControlTheme>
 
     <ControlTheme x:Key="{x:Type vs:PlatformBadge}" TargetType="vs:PlatformBadge">

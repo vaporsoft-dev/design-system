@@ -13,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Window Chrome",
-  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Window Chrome","subtitle":"Six title bars and frames for a window of your own: Plate, Shoji, Perch, Selvedge, Studio and Tool, with every window state","id":"VS-WS-02"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Window Chrome","subtitle":"Seven windows for an app of your own: Lines, Bench, Tray, Chamber, Rack, Section and Slide, with every window state","id":"VS-WS-02"} }, context),
 };

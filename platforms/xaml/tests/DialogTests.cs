@@ -162,7 +162,7 @@ public class DialogTests
         var clicked = 0;
         var tool = new Button { Content = "Tool" };
         tool.Click += (_, _) => clicked++;
-        var window = new AppWindow { Title = "App", Width = 700, Height = 400, Content = new Border(), Tools = { tool }, Look = WindowLook.Plate };
+        var window = new AppWindow { Title = "App", Width = 700, Height = 400, Content = new Border(), Tools = { tool }, Look = WindowLook.Tray };
         window.Show();
         Stage.Run();
         var (first, second) = (Named("First"), Named("Second"));
@@ -170,7 +170,7 @@ public class DialogTests
         _ = Dialog.ShowAsync<object>(window, second);
         Stage.Run();
         var layers = window.GetVisualDescendants().OfType<DialogLayer>().ToList();
-        Assert.All(layers, l => Assert.Equal(36, new Rect(l.Bounds.Size).TransformToAABB(l.TransformToVisual(window)!.Value).Top, 2.0));
+        Assert.All(layers, l => Assert.Equal(48, new Rect(l.Bounds.Size).TransformToAABB(l.TransformToVisual(window)!.Value).Top, 2.0));
         Assert.Equal([Colors.Transparent, Stage.Token("Vs.Brush.Scrim")], layers.Select(l => ((ISolidColorBrush)l.Background!).Color));
         Assert.True(tool.Bounds.Width > 0);
         Assert.False(tool.IsEffectivelyEnabled);

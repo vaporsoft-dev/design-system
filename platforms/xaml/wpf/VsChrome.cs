@@ -13,8 +13,8 @@ namespace Vaporsoft
     /// <summary>
     /// Custom window chrome for WPF, used through the window styles in Vaporsoft.Chrome.xaml:
     ///   &lt;Window Style="{StaticResource Vs.Window}" Title="Kata" vs:VsChrome.Subtitle="sensors"&gt;
-    /// Six chromes, as on the web and in Avalonia: Vs.Window (Plate), Vs.Window.Shoji, Vs.Window.Perch,
-    /// Vs.Window.Selvedge, Vs.Window.Studio and Vs.Window.Tool, which only set <see cref="LookProperty"/>.
+    /// The seven windows of the web and Avalonia: Vs.Window (Tray), Vs.Window.Lines, Vs.Window.Bench, Vs.Window.Chamber,
+    /// Vs.Window.Rack, Vs.Window.Section and Vs.Window.Slide, which only set <see cref="LookProperty"/>.
     /// The bar is a <see cref="VsTitleBar"/>. A System.Windows.Shell.WindowChrome keeps moving, double-click maximise,
     /// snapping and edge resizing the system's own. The keys run the commands below; <see cref="EnableProperty"/>,
     /// which the styles set, binds them on the window. The attached properties fill the bar:
@@ -49,25 +49,46 @@ namespace Vaporsoft
         public static void SetEnable(DependencyObject o, bool value) => o.SetValue(EnableProperty, value);
 
         /// <summary>Defines the Look property.</summary>
-        public static readonly DependencyProperty LookProperty = Of<WindowLook>("Look", WindowLook.System, OnLook);
-        /// <summary>The chrome. System is the one of the computer, which is Plate here.</summary>
+        public static readonly DependencyProperty LookProperty = Of<WindowLook>("Look", WindowLook.System);
+        /// <summary>Which of the seven windows it is. System is the one of the computer, which is Tray here.</summary>
         public static WindowLook GetLook(DependencyObject o) => (WindowLook)o.GetValue(LookProperty);
-        /// <summary>The chrome. System is the one of the computer, which is Plate here.</summary>
+        /// <summary>Which of the seven windows it is. System is the one of the computer, which is Tray here.</summary>
         public static void SetLook(DependencyObject o, WindowLook value) => o.SetValue(LookProperty, value);
 
         /// <summary>Defines the Mark property.</summary>
         public static readonly DependencyProperty MarkProperty = Of<string>("Mark", "仮");
-        /// <summary>The kanji on the seal. Empty hides the seal.</summary>
+        /// <summary>The kanji of the app, for the heading of Section. Empty shows none.</summary>
         public static string? GetMark(DependencyObject o) => (string?)o.GetValue(MarkProperty);
-        /// <summary>The kanji on the seal. Empty hides the seal.</summary>
+        /// <summary>The kanji of the app, for the heading of Section. Empty shows none.</summary>
         public static void SetMark(DependencyObject o, string? value) => o.SetValue(MarkProperty, value);
 
         /// <summary>Defines the Subtitle property.</summary>
         public static readonly DependencyProperty SubtitleProperty = Of<string>("Subtitle", null);
-        /// <summary>Small text after the title.</summary>
+        /// <summary>The document or the page. A PathBar takes its place.</summary>
         public static string? GetSubtitle(DependencyObject o) => (string?)o.GetValue(SubtitleProperty);
-        /// <summary>Small text after the title.</summary>
+        /// <summary>The document or the page. A PathBar takes its place.</summary>
         public static void SetSubtitle(DependencyObject o, string? value) => o.SetValue(SubtitleProperty, value);
+
+        /// <summary>Defines the Note property.</summary>
+        public static readonly DependencyProperty NoteProperty = Of<string>("Note", null);
+        /// <summary>A sentence under the subtitle, for the heading of Chamber and Section.</summary>
+        public static string? GetNote(DependencyObject o) => (string?)o.GetValue(NoteProperty);
+        /// <summary>A sentence under the subtitle, for the heading of Chamber and Section.</summary>
+        public static void SetNote(DependencyObject o, string? value) => o.SetValue(NoteProperty, value);
+
+        /// <summary>Defines the Keys property.</summary>
+        public static readonly DependencyProperty KeysProperty = Of<WindowKeys>("Keys", WindowKeys.Auto);
+        /// <summary>Which window keys it has: Auto is close alone in Bench, and all three in the others.</summary>
+        public static WindowKeys GetKeys(DependencyObject o) => (WindowKeys)o.GetValue(KeysProperty);
+        /// <summary>Which window keys it has: Auto is close alone in Bench, and all three in the others.</summary>
+        public static void SetKeys(DependencyObject o, WindowKeys value) => o.SetValue(KeysProperty, value);
+
+        /// <summary>Defines the IsLauncherWide property.</summary>
+        public static readonly DependencyProperty IsLauncherWideProperty = Of<bool>("IsLauncherWide", false);
+        /// <summary>Whether the launcher of Rack shows names beside its icons.</summary>
+        public static bool GetIsLauncherWide(DependencyObject o) => (bool)o.GetValue(IsLauncherWideProperty);
+        /// <summary>Whether the launcher of Rack shows names beside its icons.</summary>
+        public static void SetIsLauncherWide(DependencyObject o, bool value) => o.SetValue(IsLauncherWideProperty, value);
 
         /// <summary>Defines the Menu property.</summary>
         public static readonly DependencyProperty MenuProperty = Of<object>("Menu", null);
@@ -85,23 +106,23 @@ namespace Vaporsoft
 
         /// <summary>Defines the Sidebar property.</summary>
         public static readonly DependencyProperty SidebarProperty = Of<object>("Sidebar", null);
-        /// <summary>What stands left of the content of the window, in a column of its own.</summary>
+        /// <summary>What stands in the side panel, usually a Sidebar. For two to six pages a ViewSwitcher in Tools does the same.</summary>
         public static object? GetSidebar(DependencyObject o) => (object?)o.GetValue(SidebarProperty);
-        /// <summary>What stands left of the content of the window, in a column of its own.</summary>
+        /// <summary>What stands in the side panel, usually a Sidebar. For two to six pages a ViewSwitcher in Tools does the same.</summary>
         public static void SetSidebar(DependencyObject o, object? value) => o.SetValue(SidebarProperty, value);
 
         /// <summary>Defines the SidebarWidth property.</summary>
         public static readonly DependencyProperty SidebarWidthProperty = Of<double>("SidebarWidth", 240.0);
-        /// <summary>The width of the sidebar.</summary>
+        /// <summary>The width of the side panel with that Sidebar.</summary>
         public static double GetSidebarWidth(DependencyObject o) => (double)o.GetValue(SidebarWidthProperty);
-        /// <summary>The width of the sidebar.</summary>
+        /// <summary>The width of the side panel with that Sidebar.</summary>
         public static void SetSidebarWidth(DependencyObject o, double value) => o.SetValue(SidebarWidthProperty, value);
 
         /// <summary>Defines the IsSidebarOpen property.</summary>
         public static readonly DependencyProperty IsSidebarOpenProperty = Of<bool>("IsSidebarOpen", true, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault);
-        /// <summary>Whether the sidebar shows.</summary>
+        /// <summary>Whether the side panel shows.</summary>
         public static bool GetIsSidebarOpen(DependencyObject o) => (bool)o.GetValue(IsSidebarOpenProperty);
-        /// <summary>Whether the sidebar shows.</summary>
+        /// <summary>Whether the side panel shows.</summary>
         public static void SetIsSidebarOpen(DependencyObject o, bool value) => o.SetValue(IsSidebarOpenProperty, value);
 
         /// <summary>Defines the Footer property.</summary>
@@ -127,9 +148,9 @@ namespace Vaporsoft
 
         /// <summary>Defines the ShowCollapse property.</summary>
         public static readonly DependencyProperty ShowCollapseProperty = Of<bool>("ShowCollapse", false);
-        /// <summary>Shows the key that rolls the window up. The Tool chrome always has it.</summary>
+        /// <summary>Shows the key that rolls the window up.</summary>
         public static bool GetShowCollapse(DependencyObject o) => (bool)o.GetValue(ShowCollapseProperty);
-        /// <summary>Shows the key that rolls the window up. The Tool chrome always has it.</summary>
+        /// <summary>Shows the key that rolls the window up.</summary>
         public static void SetShowCollapse(DependencyObject o, bool value) => o.SetValue(ShowCollapseProperty, value);
 
         /// <summary>Defines the ShowSnap property.</summary>
@@ -209,12 +230,10 @@ namespace Vaporsoft
             Caption(w);
         }
 
-        private static void OnLook(DependencyObject d, DependencyPropertyChangedEventArgs e) { if (d is Window w && GetEnable(w)) Caption(w); }
-
-        // Moving, double-click, snapping and resizing stay the system's own: it only has to know how high the bar is.
-        private static void Caption(Window w) => w.SetCurrentValue(WindowChrome.WindowChromeProperty, new WindowChrome
+        // Moving, double-click, snapping and resizing stay the system's own: it only has to know where the bar ends.
+        internal static void Caption(Window w, double bottom = 48) => w.SetCurrentValue(WindowChrome.WindowChromeProperty, new WindowChrome
         {
-            CaptionHeight = ChromeLook.For(GetLook(w)).Height, ResizeBorderThickness = new Thickness(6), GlassFrameThickness = new Thickness(0), CornerRadius = new CornerRadius(0), UseAeroCaptionButtons = false,
+            CaptionHeight = bottom, ResizeBorderThickness = new Thickness(6), GlassFrameThickness = new Thickness(0), CornerRadius = new CornerRadius(0), UseAeroCaptionButtons = false,
         });
 
         /// <summary>Puts the window in a place on the screen that it is on, in shares of that screen without the taskbar.</summary>
@@ -303,7 +322,7 @@ namespace Vaporsoft
         public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) => throw new NotSupportedException();
     }
 
-    // The bar in the template of a window: it takes the spine and the tools of the window, and asks it by its commands.
+    // The bar in the template of a window: it takes the tools of the window, and asks it by its commands.
     public partial class VsTitleBar
     {
         Window? _window;
@@ -316,14 +335,9 @@ namespace Vaporsoft
             void Share() { Tools.Clear(); foreach (var tool in tools) Tools.Add(tool); }
             tools.CollectionChanged += (_, _) => Share();
             Share();
-            if (window.Template.FindName("PART_Frame", window) is Border frame) frame.BorderBrush = Skin[Hue.Frame];
-            if (window.Template.FindName("PART_Spine", window) is not VsSpine spine) return;
-            Spine = spine;
-            spine.MouseLeftButtonDown += (_, e) =>
-            {
-                if (e.ClickCount == 2) VsChrome.MaximiseCommand.Execute(null, this);
-                else if (window.WindowState == WindowState.Normal) window.DragMove();
-            };
+            if (window.Template.FindName("PART_Frame", window) is Border frame) frame.BorderBrush = Skin[Hue.Edge];
+            // Down to the end of the bar the window is moved. What can be pressed there says so itself.
+            if (window.Template.FindName("PART_Stage", window) is VsWindowStage stage) stage.Placed += () => VsChrome.Caption(window, stage.BarBottom);
         }
 
         partial void Run(VsWindowAction action, Rect? zone) => (action switch

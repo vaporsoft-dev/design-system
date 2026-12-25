@@ -216,3 +216,13 @@ public sealed partial class KitConverter : IValueConverter
     public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) => throw new NotSupportedException();
 #endif
 }
+
+#if WINUI
+public partial class StatusBar
+{
+    partial void Changed(DependencyPropertyChangedEventArgs e)
+    {
+        if (e.Property == LookProperty) Style = Application.Current.Resources[Look == StatusBarLook.Bar ? "Vs.StatusBar" : $"Vs.StatusBar.{Look}"] as Style;
+    }
+}
+#endif

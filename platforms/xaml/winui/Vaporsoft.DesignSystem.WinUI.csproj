@@ -12,7 +12,7 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <PackageId>Vaporsoft.DesignSystem.WinUI</PackageId>
-    <Description>Vaporsoft design system for WinUI 3: one line in App.xaml gives an app the colours, type, fonts, icons and styles of the plain controls, generated from the web tokens, plus controls for whole pages (window, page, sidebar, settings rows, table, charts), a file picker, a drop area for files and a window title bar in six looks with parts to add to it.</Description>
+    <Description>Vaporsoft design system for WinUI 3: one line in App.xaml gives an app the colours, type, fonts, icons and styles of the plain controls, generated from the web tokens, plus controls for whole pages (window, page, sidebar, settings rows, table, charts), a file picker, a drop area for files and a window in seven looks with parts to add to it.</Description>
     <PackageTags>vaporsoft;design-system;winui;winui3;theme;icons</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <TargetsForTfmSpecificBuildOutput>$(TargetsForTfmSpecificBuildOutput);PackResources</TargetsForTfmSpecificBuildOutput>

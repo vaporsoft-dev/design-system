@@ -1,2 +1,6 @@
 <p>The basic surface inside apps: panel fill, strong hairline, 4 px corners. The header is a 40 px mono capital row with up to three icon actions; the footer holds buttons, right-aligned. A collapsed panel shows its header only, with a chevron.</p>
 <ul><li><strong>Use it for</strong> a group of content with a title in an app.</li><li><strong>Not for</strong> a card that is a link; use FeatureCard or ProductCard.</li></ul>
+<h3>Styles</h3>
+<p>Add one class to <code>.pa</code>.</p>
+<table><thead><tr><th>Class</th><th>Look</th><th>Use</th></tr></thead><tbody><tr><td><code>.pa</code></td><td>A filled surface with a header row</td><td>The default</td></tr><tr><td><code>.sv-line</code></td><td>A box drawn with one line. Its name (<code>.pa-h</code>) stands on that line, and a note (<code>.pa-n</code>) on the line below</td><td>Terminal-like apps, dense tools</td></tr></tbody></table>
+<p><code>.on</code> on a line panel is the one you are in: its line turns to ink. The ground behind the name is the page; set <code>--pa-bg</code> when the panel stands on another.</p>

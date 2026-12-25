@@ -4,3 +4,10 @@
 
 - **Use it for** state that is always true, at the bottom of an app.
 - **Not for** a message that passes; use Toast.
+
+## Styles
+
+| Class | Look | Use |
+| --- | --- | --- |
+| `.sbar` | Across the foot of a window | The default |
+| `.sv-float` | A small one, 40 px, that lies on the page | A window without a foot; place it in a corner |

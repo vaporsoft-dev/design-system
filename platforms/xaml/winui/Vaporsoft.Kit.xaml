@@ -20,20 +20,12 @@
       <Setter.Value>
         <ControlTemplate TargetType="vs:WindowFrame">
           <Border x:Name="PART_Frame" Background="{TemplateBinding Background}">
-            <Grid>
-              <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
-              <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-              <vs:VsSpine x:Name="PART_Spine" Grid.RowSpan="3"/>
-              <!-- A presenter without content shows that of the control, the page, a second time. So an empty one is not there. -->
-              <ContentPresenter Grid.Column="1" Content="{TemplateBinding Bar}" Visibility="{Binding Bar, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"/>
-              <vs:DockPanel Grid.Row="1" Grid.Column="1">
-                <Border x:Name="PART_Side" Width="{TemplateBinding SidebarWidth}" BorderBrush="{ThemeResource Vs.Brush.Line}" BorderThickness="0,0,1,0" Background="{ThemeResource Vs.Brush.Alt}">
-                  <ContentPresenter Content="{TemplateBinding Sidebar}"/>
-                </Border>
-                <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
-              </vs:DockPanel>
-              <ContentPresenter Grid.Row="2" Grid.Column="1" Content="{TemplateBinding StatusBar}" Visibility="{Binding StatusBar, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"/>
-            </Grid>
+            <!-- In this order: the sidebar, the page and the foot. The bar is added in front of them. -->
+            <vs:VsWindowStage x:Name="PART_Stage">
+              <ContentPresenter x:Name="PART_Sidebar" Content="{TemplateBinding Sidebar}"/>
+              <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+              <ContentPresenter x:Name="PART_Foot" Content="{TemplateBinding StatusBar}"/>
+            </vs:VsWindowStage>
           </Border>
         </ControlTemplate>
       </Setter.Value>
@@ -65,7 +57,7 @@
   <!-- These draw themselves. They are named here because XAML that is read while an app runs only knows what the XAML of the package names. -->
   <Style TargetType="vs:VsTitleBar"/>
   <Style TargetType="vs:LoomProgress"/>
-  <Style TargetType="vs:PlateId"/>
+  <Style TargetType="vs:DocumentId"/>
   <Style TargetType="vs:HistoryKeys"/>
   <Style TargetType="vs:ChromeGroup"/>
   <Style TargetType="vs:PathBar"/>
@@ -653,29 +645,7 @@
     </Setter>
   </Style>
 
-  <Style TargetType="vs:StatusBar">
-    <Setter Property="IsTabStop" Value="False"/>
-    <Setter Property="Background" Value="{ThemeResource Vs.Brush.Alt}"/>
-    <Setter Property="Foreground" Value="{ThemeResource Vs.Brush.Soft}"/>
-    <Setter Property="BorderBrush" Value="{ThemeResource Vs.Brush.Line}"/>
-    <Setter Property="BorderThickness" Value="0,1,0,0"/>
-    <Setter Property="FontFamily" Value="{ThemeResource Vs.Font.Mono}"/>
-    <Setter Property="FontSize" Value="11"/>
-    <Setter Property="Height" Value="28"/>
-    <Setter Property="ItemsPanel"><Setter.Value><ItemsPanelTemplate><vs:Beside Spacing="16"/></ItemsPanelTemplate></Setter.Value></Setter>
-    <Setter Property="Template">
-      <Setter.Value>
-        <ControlTemplate TargetType="vs:StatusBar">
-          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="12,0">
-            <vs:DockPanel>
-              <ContentPresenter vs:DockPanel.Dock="Right" Content="{TemplateBinding End}" Margin="16,0,0,0" VerticalAlignment="Center"/>
-              <ItemsPresenter VerticalAlignment="Center"/>
-            </vs:DockPanel>
-          </Border>
-        </ControlTemplate>
-      </Setter.Value>
-    </Setter>
-  </Style>
+  <Style TargetType="vs:StatusBar" BasedOn="{StaticResource Vs.StatusBar}"/>
 
   <Style TargetType="vs:PlatformBadge">
     <Setter Property="IsTabStop" Value="False"/>

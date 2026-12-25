@@ -1,1 +1,1 @@
-.srch input::-webkit-search-cancel-button{display:none}
+.vc .srch{flex:0 1 320px;min-width:150px;width:320px;min-height:32px}.vc .srch input{min-width:0}.vc--lines>.srch{flex:0 1 220px;height:24px;min-height:24px;padding:0 4px;border-width:0 0 1px;border-color:var(--line-strong)}.vc--tray .srch{background:var(--panel)}.vc--chamber .srch{flex-basis:180px;width:180px}.srch input::-webkit-search-cancel-button{display:none}

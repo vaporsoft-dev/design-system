@@ -35,7 +35,7 @@ static class Chrome
 {
     /// <summary>The colours of the close key, in every chrome.</summary>
     public static readonly SolidColorBrush White = new(), Fill = new(), Pressed = new();
-    /// <summary>The looks of a part that stands in no bar: Plate, in the theme of the app.</summary>
+    /// <summary>The looks of a part that stands in no window: Tray, in the theme of the app.</summary>
     public static ChromeSkin Plain { get; } = Make();
 
     static ChromeSkin Make()
@@ -43,7 +43,7 @@ static class Chrome
         var skin = new ChromeSkin { Still = true };
         void Dress()
         {
-            skin.Dress(ChromeLook.Plate, true, OfApp);
+            skin.Dress(ChromeLook.Tray, true, OfApp);
             (White.Color, Fill.Color, Pressed.Color) = (OfApp("OnCarmine"), OfApp("CarmineFill"), OfApp("Carmine500"));
         }
         VaporsoftTheme.Recoloured += Dress;
@@ -60,7 +60,15 @@ static class Chrome
 #endif
     static Color ColorOf(object? brush) => (brush as SolidColorBrush)?.Color ?? default;
 
-    public static ChromeSkin? SkinAbove(FrameworkElement part) => Kit.Above<VsTitleBar>(part)?.Skin ?? Kit.Above<VsSpine>(part)?.Skin;
+    public static ChromeSkin? SkinAbove(FrameworkElement part) => Kit.Above<VsTitleBar>(part)?.Skin ?? Kit.Above<VsWindowStage>(part)?.Bar?.Skin;
+
+    /// <summary>The first of a kind in what an element shows, not far below it.</summary>
+    public static T? Below<T>(DependencyObject from, int deep = 8) where T : class
+    {
+        for (var i = 0; i < VisualTreeHelper.GetChildrenCount(from); i++)
+            if (VisualTreeHelper.GetChild(from, i) is var child && (child as T ?? (deep > 0 ? Below<T>(child, deep - 1) : null)) is { } found) return found;
+        return null;
+    }
 
     // ---------- pieces ----------
 
@@ -68,12 +76,9 @@ static class Chrome
     {
         var block = new TextBlock { Text = text, FontSize = size, FontWeight = weight, VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.NoWrap };
 #if WINUI
-        block.CharacterSpacing = (int)(track * 1000);
-        if (Application.Current.Resources.TryGetValue($"Vs.Font.{font}", out var family)) block.FontFamily = (FontFamily)family;
-#else
-        // WPF can't space letters.
-        block.SetResourceReference(TextBlock.FontFamilyProperty, $"Vs.Font.{font}");
+        block.CharacterSpacing = (int)(track * 1000); // WPF can't space letters
 #endif
+        Font(block, font);
         return block;
     }
 
@@ -95,13 +100,26 @@ static class Chrome
         Data = Parse(data), StrokeThickness = thick, StrokeStartLineCap = PenLineCap.Square, StrokeEndLineCap = PenLineCap.Square, StrokeLineJoin = PenLineJoin.Miter,
     };
 
-    public static Path Dots(Brush brush) => new()
+    /// <summary>It lies over what stands beside it.</summary>
+#if WINUI
+    public static void Above(FrameworkElement element) => Canvas.SetZIndex(element, 1);
+#else
+    public static void Above(FrameworkElement element) => Panel.SetZIndex(element, 1);
+#endif
+    /// <summary>Text that is too long ends in dots, and its tooltip has all of it.</summary>
+    public static void Trim(TextBlock text) { text.TextTrimming = TextTrimming.CharacterEllipsis; Vaporsoft.Trim.SetTip(text, true); }
+    public static void LineHeight(TextBlock text, double height) { text.LineHeight = height; text.LineStackingStrategy = LineStackingStrategy.BlockLineHeight; }
+    public static void Heading(TextBlock text) => AutomationProperties.SetHeadingLevel(text, AutomationHeadingLevel.Level1);
+    public static void Font(TextBlock block, string font)
     {
-        Data = Parse("M0,0 H1 V1 H0 Z M4,0 H5 V1 H4 Z M0,4 H1 V5 H0 Z M4,4 H5 V5 H4 Z M0,8 H1 V9 H0 Z M4,8 H5 V9 H4 Z"), Fill = brush, Width = 5, Height = 9, VerticalAlignment = VerticalAlignment.Center,
-    };
+#if WINUI
+        if (Application.Current.Resources.TryGetValue($"Vs.Font.{font}", out var family)) block.FontFamily = (FontFamily)family;
+#else
+        block.SetResourceReference(TextBlock.FontFamilyProperty, $"Vs.Font.{font}");
+#endif
+    }
 
     public static void TurnRoundMiddle(FrameworkElement element) => element.RenderTransformOrigin = new(0.5, 0.5);
-    public static void TurnRoundCorner(FrameworkElement element) => element.RenderTransformOrigin = new(0, 0);
 
     public static void Ink(FrameworkElement element, Brush brush)
     {
@@ -142,8 +160,6 @@ static class Chrome
     public static Border Box() => new();
     /// <summary>Whether it takes the pointer: VsChrome asks the bar itself.</summary>
     public static void Take(FrameworkElement element, bool on) { }
-    /// <summary>Gives an app's own control the dark colours, on a bar that is ink in both themes.</summary>
-    public static void Shade(FrameworkElement held, bool dark) => held.RequestedTheme = dark ? ElementTheme.Dark : ElementTheme.Default;
 #else
     public static Border Box() => new ChromeBox();
     /// <summary>Whether it takes the pointer. The rest of the caption moves the window.</summary>
@@ -154,16 +170,20 @@ static class Chrome
         if (element is ChromeBox { Child: { } child }) WindowChrome.SetIsHitTestVisibleInChrome(child, on);
     }
 
-    static readonly ResourceDictionary Dark = VaporsoftTheme.ColorsOf("Dark");
-    /// <summary>Gives an app's own control the dark colours, on a bar that is ink in both themes.</summary>
-    public static void Shade(FrameworkElement held, bool dark)
-    {
-        var has = held.Resources.MergedDictionaries.Contains(Dark);
-        if (dark && !has) held.Resources.MergedDictionaries.Insert(0, Dark);
-        else if (!dark && has) held.Resources.MergedDictionaries.Remove(Dark);
-    }
 #endif
     public static void Empty(FrameworkElement box) { if (box is Border border) { if (border.Child is Grid both) both.Children.Clear(); border.Child = null; } }
+
+    /// <summary>The keyboard is in it, or a menu is open.</summary>
+#if WINUI
+    public static bool HasKeys(FrameworkElement element)
+    {
+        if (element.XamlRoot is not { } root) return false;
+        for (var at = FocusManager.GetFocusedElement(root) as DependencyObject; at != null; at = VisualTreeHelper.GetParent(at)) if (at == element) return true;
+        return VisualTreeHelper.GetOpenPopupsForXamlRoot(root).Count > 0;
+    }
+#else
+    public static bool HasKeys(FrameworkElement element) => element.IsKeyboardFocusWithin || Keyboard.FocusedElement is MenuItem or System.Windows.Controls.ContextMenu;
+#endif
 
     /// <summary>A menu bar has no keys to list: it leaves the bar last.</summary>
     public static ChromeEntry[] EntriesOf(FrameworkElement held) =>
@@ -180,6 +200,13 @@ static class Chrome
 #endif
 
     // ---------- menus and windows ----------
+
+    /// <summary>A menu that opens by the other mouse button, or by the menu key.</summary>
+#if WINUI
+    public static void Attach(ChromeKey key, FlyoutBase? menu) => key.ContextFlyout = menu;
+#else
+    public static void Attach(ChromeKey key, ContextMenu? menu) => key.ContextMenu = menu;
+#endif
 
     public static Menu Make(ChromeEntry[] entries)
     {
@@ -302,7 +329,6 @@ public partial class ChromeKey
 
 // A key with a job of its own draws itself again when one of its own properties changes.
 public partial class LockSwitch { partial void Changed(DependencyPropertyChangedEventArgs e) => Redraw(); }
-public partial class AppMenu { partial void Changed(DependencyPropertyChangedEventArgs e) => Redraw(); }
 public partial class AccountKey { partial void Changed(DependencyPropertyChangedEventArgs e) => Redraw(); }
 
 public partial class LoomProgress
@@ -311,7 +337,7 @@ public partial class LoomProgress
     partial void Changed(DependencyPropertyChangedEventArgs e) => Redraw();
 }
 
-public partial class PlateId
+public partial class DocumentId
 {
     partial void Made() => Init();
     partial void Changed(DependencyPropertyChangedEventArgs e) => Redraw();
@@ -362,16 +388,55 @@ public partial class VsTitleBar
     static Dictionary<DependencyProperty, string> Names => field ??= new()
     {
         [LookProperty] = nameof(Look), [TitleProperty] = nameof(Title), [SubtitleProperty] = nameof(Subtitle), [MarkProperty] = nameof(Mark), [MenuProperty] = nameof(Menu), [CenterProperty] = nameof(Center),
+        [NoteProperty] = nameof(Note), [KeysProperty] = nameof(Keys), [IsLauncherWideProperty] = nameof(IsLauncherWide),
         [ShowMinimiseProperty] = nameof(ShowMinimise), [ShowMaximiseProperty] = nameof(ShowMaximise), [ShowCloseProperty] = nameof(ShowClose), [ShowPinProperty] = nameof(ShowPin), [ShowFullScreenProperty] = nameof(ShowFullScreen),
         [ShowCollapseProperty] = nameof(ShowCollapse), [ShowSnapProperty] = nameof(ShowSnap), [ShowPanelKeyProperty] = nameof(ShowPanelKey), [SidebarWidthProperty] = nameof(SidebarWidth), [IsSidebarOpenProperty] = nameof(IsSidebarOpen),
         [IsActiveProperty] = nameof(IsActive), [IsMaximisedProperty] = nameof(IsMaximised), [IsFullScreenProperty] = nameof(IsFullScreen), [IsPinnedProperty] = nameof(IsPinned), [IsCollapsedProperty] = nameof(IsCollapsed),
     };
 }
 
-#if !WINUI
-public partial class VsSpine
+// What stands in a row can belong to its window, for names and the data context.
+sealed partial class ChromeStrip
 {
+#if !WINUI
     /// <inheritdoc/>
     protected override UIElementCollection CreateUIElementCollection(FrameworkElement logicalParent) => new(this, null);
-}
 #endif
+}
+
+public sealed partial class VsWindowStage
+{
+#if WINUI
+    ScrollViewer? _scrolls;
+
+    partial void Watch()
+    {
+        AddHandler(PointerMovedEvent, new PointerEventHandler((_, e) => Wake(e.GetCurrentPoint(this).Position)), true);
+        AddHandler(PointerPressedEvent, new PointerEventHandler((_, e) => Wake(e.GetCurrentPoint(this).Position)), true);
+        AddHandler(KeyDownEvent, new KeyEventHandler((_, _) => { Wake(null); Follow(); }), true);
+        // A page tells nobody above it that it scrolls, so it is found when somebody starts to.
+        AddHandler(PointerWheelChangedEvent, new PointerEventHandler((_, _) => Follow()), true);
+        PointerEntered += (_, _) => Follow();
+        PointerExited += (_, _) => Leave();
+    }
+
+    void Follow()
+    {
+        if (Look != ChromeLook.Section || _page == null || Chrome.Below<ScrollViewer>(_page, 12) is not { } page || page == _scrolls) return;
+        if (_scrolls != null) _scrolls.ViewChanged -= OnScroll;
+        _scrolls = page;
+        page.ViewChanged += OnScroll;
+    }
+
+    void OnScroll(object? sender, ScrollViewerViewChangedEventArgs e) { if (sender is ScrollViewer page) Scrolled(page.VerticalOffset, page.ScrollableHeight, page.ActualWidth); }
+#else
+    partial void Watch()
+    {
+        PreviewMouseMove += (_, e) => Wake(e.GetPosition(this));
+        PreviewMouseDown += (_, e) => Wake(e.GetPosition(this));
+        PreviewKeyDown += (_, _) => Wake(null);
+        MouseLeave += (_, _) => Leave();
+        AddHandler(ScrollViewer.ScrollChangedEvent, new ScrollChangedEventHandler((_, e) => { if (e.OriginalSource is ScrollViewer page) Scrolled(page.VerticalOffset, page.ScrollableHeight, page.ActualWidth); }));
+    }
+#endif
+}

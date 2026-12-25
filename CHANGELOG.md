@@ -2,6 +2,40 @@
 
 Every package (npm `@vaporsoft-dev/design-system`, NuGet `Vaporsoft.DesignSystem.Wpf`, `Vaporsoft.DesignSystem.WinUI` and `Vaporsoft.DesignSystem.Avalonia`) shares one version, the one in `package.json`, tagged `v<version>` when released. Each change that raises the version adds its lines under that version's heading (see README, Versions).
 
+## 0.7.0-alpha
+
+Seven new windows take the place of the six chromes, on the web, in Avalonia, WPF and WinUI 3. Each is a whole window and not only a title bar, and all of them are made of the components of the system.
+
+- **Lines** (Linux, tiling and light desktops): boxes drawn with one line, their names on the line, and a status line like that of a terminal.
+- **Bench** (Linux, GNOME): one calm bar with the pages in its middle and one close key.
+- **Tray** (Windows 11): a bar with a search field, and the page as a sheet beside its pages.
+- **Chamber** (macOS): a side panel that floats inside the window and holds the window keys.
+- **Rack** (Unity): a launcher flush with the left edge under a thin panel, with a mark for each open window of a place. It can show names.
+- **Section** (our own): kanji, a big title and a numbered pager, as a section of vaporsoft.dev opens. The heading folds into the bar when the page scrolls.
+- **Slide** (our own): the page between four crop marks, and one floating instrument with every control. It steps back to a line when nothing moves.
+- **A small form for each**, below 560 px, which is also the one for a tool window.
+- **The 21 parts are components now.** The pages, for example, are a Sidebar, a segmented control, Tabs or a Pager, whichever the window has for them. The windows keep no drawing of their own.
+- **New styles** of components, for any page: Panel `sv-line`, Sidebar `sv-edge`, Tabs `sv-fill`, and `sv-float` for StatusBar and Toolbar. `StatusBar.Look` in the apps.
+- **One set of window keys** in three shapes, square in each: flat, boxed (`sv-box`) and small (`sv-dot`).
+- **New in the apps:** `Note`, `Keys` and `IsLauncherWide` of `AppWindow`, `ShowClose` and `Closed` of `ChromeTabs`, `Open` of `ChromeKey`, `Title` of `LoomProgress`. Pages and files can have a menu for the other mouse button.
+- **The Window explorer** shows all windows around the same app, with the settings of each beside it, and its samples no longer overlap at 360 px. Kata has its own kanji again, and CRISPR has one.
+
+What you have to change:
+
+| Before | Now |
+| --- | --- |
+| `Look="Plate"`, `vc--plate`, `Vs.Window` | `Tray`, `vw--tray` with `vc--tray`, `Vs.Window` |
+| `Look="Shoji"`, `vc--shoji`, `Vs.Window.Shoji` | `Chamber`, `vw--chamber`, `Vs.Window.Chamber` |
+| `Look="Perch"`, `vc--perch`, `Vs.Window.Perch` | `Bench` or `Lines`, `vw--bench` or `vw--lines`, `Vs.Window.Bench` or `.Lines` |
+| `Look="Selvedge"`, `vc--selvedge`, `Vs.Window.Selvedge` | `Rack`, `vw--rack`, `Vs.Window.Rack` |
+| `Look="Studio"`, `vc--studio`, `Vs.Window.Studio` | `Section`, `vw--section`, `Vs.Window.Section` |
+| `Look="Tool"`, `vc--tool`, `Vs.Window.Tool` | any window below 560 px, or `data-vw-small` on the web |
+| `vs:PlateId` | `vs:DocumentId` |
+| `vs:VsSpine` | gone: `VsWindowStage` lays out the whole window |
+
+- **Web:** the frame has the class of its window as well as the bar, and the parts have the markup of their components (see ChromeParts). Copy a window from the explorer. The classes `vc-k`, `vc-tk`, `vc-find`, `vc-path`, `vc-view`, `vc-loom`, `vc-id`, `vc-brand` and `vw-foot` are gone.
+- **Apps:** `System`, the default, is Tray on Windows, Chamber on macOS and Bench on Linux. Put the main pages in a `vs:ViewSwitcher`; a `Sidebar` still works in every window. `Mark` shows in Section only, and `Subtitle` is the heading in Chamber and Section.
+
 ## 0.6.0-alpha
 
 New window chromes, and everything a title bar can hold as parts that fit all of them, on the web, in Avalonia, WPF and WinUI 3.

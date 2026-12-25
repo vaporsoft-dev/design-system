@@ -20,7 +20,7 @@ static class Chrome
 {
     /// <summary>The colours of the close key, in every chrome.</summary>
     public static readonly SolidColorBrush White = new(Colors.White), Fill = new(), Pressed = new();
-    /// <summary>The looks of a part that stands in no bar: Plate, in the theme of the app.</summary>
+    /// <summary>The looks of a part that stands in no window: Tray, in the theme of the app.</summary>
     public static ChromeSkin Plain { get; } = Make();
 
     static ChromeSkin Make()
@@ -30,7 +30,7 @@ static class Chrome
         void Dress()
         {
             Color Of(string token) => app.TryGetResource($"Vs.Brush.{token}", app.ActualThemeVariant, out var found) && found is ISolidColorBrush brush ? brush.Color : default;
-            skin.Dress(ChromeLook.Plate, true, Of);
+            skin.Dress(ChromeLook.Tray, true, Of);
             (White.Color, Fill.Color, Pressed.Color) = (Of("OnCarmine"), Of("CarmineFill"), Of("Carmine500"));
         }
         app.ActualThemeVariantChanged += (_, _) => Dress();
@@ -41,7 +41,14 @@ static class Chrome
     public static Color Token(Control at, string token) =>
         at.TryFindResource($"Vs.Brush.{token}", at.ActualThemeVariant, out var found) && found is ISolidColorBrush brush ? brush.Color : default;
 
-    public static ChromeSkin? SkinAbove(Control part) => part.FindAncestorOfType<VsTitleBar>()?.Skin ?? part.FindAncestorOfType<VsSpine>()?.Skin;
+    public static ChromeSkin? SkinAbove(Control part) => part.FindAncestorOfType<VsTitleBar>()?.Skin ?? part.FindAncestorOfType<VsWindowStage>()?.Bar?.Skin;
+
+    /// <summary>The first of a kind in what an element shows, not far below it.</summary>
+    public static T? Below<T>(Visual from, int deep = 8) where T : class
+    {
+        foreach (var child in from.GetVisualChildren()) if ((child as T ?? (deep > 0 ? Below<T>(child, deep - 1) : null)) is { } found) return found;
+        return null;
+    }
 
     // ---------- pieces ----------
 
@@ -53,13 +60,15 @@ static class Chrome
 
     public static Path Lines(string data, double thick) => new() { Data = Geometry.Parse(data), StrokeThickness = thick, StrokeLineCap = PenLineCap.Square, StrokeJoin = PenLineJoin.Miter };
 
-    public static Path Dots(IBrush brush) => new()
-    {
-        Data = Geometry.Parse("M0,0 H1 V1 H0 Z M4,0 H5 V1 H4 Z M0,4 H1 V5 H0 Z M4,4 H5 V5 H4 Z M0,8 H1 V9 H0 Z M4,8 H5 V9 H4 Z"), Fill = brush, Width = 5, Height = 9, VerticalAlignment = VerticalAlignment.Center,
-    };
-
+    /// <summary>It lies over what stands beside it.</summary>
+    public static void Above(Control element) => element.ZIndex = 1;
     public static void TurnRoundMiddle(Control element) => element.RenderTransformOrigin = RelativePoint.Center;
-    public static void TurnRoundCorner(Control element) => element.RenderTransformOrigin = RelativePoint.TopLeft;
+
+    /// <summary>Text that is too long ends in dots, and its tooltip has all of it.</summary>
+    public static void Trim(TextBlock text) { text.TextTrimming = TextTrimming.CharacterEllipsis; Vaporsoft.Trim.SetTip(text, true); }
+    public static void Font(TextBlock text, string font) => text[!TextBlock.FontFamilyProperty] = new DynamicResourceExtension($"Vs.Font.{font}");
+    public static void LineHeight(TextBlock text, double height) => text.LineHeight = height;
+    public static void Heading(TextBlock text) => AutomationProperties.SetHeadingLevel(text, 1);
 
     public static void Ink(Control element, IBrush brush)
     {
@@ -93,11 +102,8 @@ static class Chrome
     public static void Empty(Control box) { if (box is Border border) { if (border.Child is Grid both) both.Children.Clear(); border.Child = null; } }
     /// <summary>Whether it takes the pointer; the frame finds that out itself.</summary>
     public static void Take(Control element, bool on) { }
-    /// <summary>Gives an app's own control the dark colours, on a bar that is ink in both themes.</summary>
-    public static void Shade(Control held, bool dark)
-    {
-        if (dark) held.SetValue(ThemeVariantScope.RequestedThemeVariantProperty, ThemeVariant.Dark); else held.ClearValue(ThemeVariantScope.RequestedThemeVariantProperty);
-    }
+    /// <summary>The keyboard is in it, or in a menu that it opened.</summary>
+    public static bool HasKeys(Control element) => element.IsKeyboardFocusWithin;
     /// <summary>A menu bar has no keys to list: it leaves the bar last.</summary>
     public static ChromeEntry[] EntriesOf(Control held) =>
         held is Button { IsEnabled: true } button ? [new(Icon.GetLead(button), NameOf(button) ?? button.Content?.ToString() ?? "", () => { button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); if (button.Command?.CanExecute(button.CommandParameter) == true) button.Command.Execute(button.CommandParameter); })] : [];
@@ -129,6 +135,9 @@ static class Chrome
     }
 
     public static void Open(FlyoutBase menu, Control at) => menu.ShowAt(at);
+
+    /// <summary>A menu that opens by the other mouse button, or by the menu key.</summary>
+    public static void Attach(Control key, FlyoutBase? menu) => key.ContextFlyout = menu;
 
     /// <summary>The other windows of the app.</summary>
     public static (string Title, Action Show)[] Others(Control at)
@@ -171,12 +180,12 @@ public partial class LoomProgress
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change) { base.OnPropertyChanged(change); if (change.Property.OwnerType == typeof(LoomProgress)) Redraw(); }
 }
 
-public partial class PlateId
+public partial class DocumentId
 {
     /// <summary>Makes one without a number.</summary>
-    public PlateId() => Init();
+    public DocumentId() => Init();
     /// <inheritdoc/>
-    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change) { base.OnPropertyChanged(change); if (change.Property.OwnerType == typeof(PlateId)) Redraw(); }
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change) { base.OnPropertyChanged(change); if (change.Property.OwnerType == typeof(DocumentId)) Redraw(); }
 }
 
 public partial class HistoryKeys
@@ -203,7 +212,7 @@ public partial class ChromeGroup
 public partial class ChromeTabs
 {
     /// <inheritdoc/>
-    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change) { base.OnPropertyChanged(change); if (change.Property == ShowAddProperty) Redraw(); }
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change) { base.OnPropertyChanged(change); if (change.Property == ShowAddProperty || change.Property == ShowCloseProperty) Redraw(); }
 }
 
 public partial class VsTitleBar
@@ -216,4 +225,16 @@ public partial class VsTitleBar
     }
     /// <inheritdoc/>
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change) { base.OnPropertyChanged(change); if (change.Property.OwnerType == typeof(VsTitleBar)) Refresh(change.Property.Name); }
+}
+
+public sealed partial class VsWindowStage
+{
+    partial void Watch()
+    {
+        PointerMoved += (_, e) => Wake(e.GetPosition(this));
+        AddHandler(PointerPressedEvent, (_, e) => Wake(e.GetPosition(this)), RoutingStrategies.Tunnel);
+        AddHandler(KeyDownEvent, (_, _) => Wake(null), RoutingStrategies.Tunnel);
+        PointerExited += (_, _) => Leave();
+        AddHandler(ScrollViewer.ScrollChangedEvent, (_, e) => { if (e.Source is ScrollViewer page) Scrolled(page.Offset.Y, page.Extent.Height - page.Viewport.Height, page.Bounds.Width); });
+    }
 }

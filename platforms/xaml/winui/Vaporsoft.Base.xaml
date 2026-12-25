@@ -462,4 +462,65 @@
       </Setter.Value>
     </Setter>
   </Style>
+
+  <!-- ===================== the status bar of a window ===================== -->
+  <!-- Here and not in Kit, since StatusBar.Look asks the app for them by name. -->
+  <Style x:Key="Vs.StatusBar" TargetType="vs:StatusBar">
+    <Setter Property="IsTabStop" Value="False"/>
+    <Setter Property="Background" Value="{ThemeResource Vs.Brush.Alt}"/>
+    <Setter Property="Foreground" Value="{ThemeResource Vs.Brush.Soft}"/>
+    <Setter Property="BorderBrush" Value="{ThemeResource Vs.Brush.Line}"/>
+    <Setter Property="BorderThickness" Value="0,1,0,0"/>
+    <Setter Property="FontFamily" Value="{ThemeResource Vs.Font.Mono}"/>
+    <Setter Property="FontSize" Value="11"/>
+    <Setter Property="Height" Value="28"/>
+    <Setter Property="ItemsPanel"><Setter.Value><ItemsPanelTemplate><vs:Beside Spacing="16"/></ItemsPanelTemplate></Setter.Value></Setter>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="vs:StatusBar">
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="12,0">
+            <vs:DockPanel>
+              <ContentPresenter vs:DockPanel.Dock="Right" Content="{TemplateBinding End}" Margin="16,0,0,0" VerticalAlignment="Center"/>
+              <ItemsPresenter VerticalAlignment="Center"/>
+            </vs:DockPanel>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <!-- A small one that lies on the page, only the words, and a list of facts. Look picks one. -->
+  <Style x:Key="Vs.StatusBar.Float" TargetType="vs:StatusBar" BasedOn="{StaticResource Vs.StatusBar}">
+    <Setter Property="Height" Value="40"/>
+    <Setter Property="HorizontalAlignment" Value="Left"/>
+    <Setter Property="Background" Value="{ThemeResource Vs.Brush.Panel}"/>
+    <Setter Property="BorderBrush" Value="{ThemeResource Vs.Brush.LineStrong}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+  </Style>
+  <Style x:Key="Vs.StatusBar.Plain" TargetType="vs:StatusBar" BasedOn="{StaticResource Vs.StatusBar}">
+    <Setter Property="Height" Value="Auto"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="vs:StatusBar">
+          <vs:DockPanel Background="Transparent">
+            <ContentPresenter vs:DockPanel.Dock="Right" Content="{TemplateBinding End}" Margin="16,0,0,0" VerticalAlignment="Center"/>
+            <ItemsPresenter VerticalAlignment="Center"/>
+          </vs:DockPanel>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="Vs.StatusBar.List" TargetType="vs:StatusBar" BasedOn="{StaticResource Vs.StatusBar}">
+    <Setter Property="Height" Value="Auto"/>
+    <Setter Property="ItemsPanel"><Setter.Value><ItemsPanelTemplate><vs:PageStack Spacing="8"/></ItemsPanelTemplate></Setter.Value></Setter>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="vs:StatusBar">
+          <vs:PageStack Spacing="8" Background="Transparent">
+            <ItemsPresenter/>
+            <ContentPresenter Content="{TemplateBinding End}"/>
+          </vs:PageStack>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
 </ResourceDictionary>

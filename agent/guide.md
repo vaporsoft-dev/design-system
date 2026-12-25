@@ -83,7 +83,7 @@ public partial class MainWindow : AppWindow
 - Set `x:DataType` on the window or page for compiled bindings.
 - A web component without a control here is in `agent/snippets/<Name>.axaml`, ready to paste.
 - `Toast.Show(this, "Saved")` shows a message from any control.
-- The title bar: `Look` picks the chrome (`Plate`, `Shoji`, `Perch`, `Selvedge`, `Studio`, `Tool`; leave it out to follow the computer). Its parts go in `<vs:AppWindow.Tools>` in any order: `vs:AppMenu`, `vs:HistoryKeys`, `vs:PathBar`, `vs:ChromeTabs`, `vs:ViewSwitcher`, `vs:CommandField`, `vs:LockSwitch`, `vs:WindowList`, `vs:LoomProgress`, `vs:AlertKey`, `vs:AccountKey`, `vs:PlateId`, or a `vs:ChromeKey` of your own. `ShowPin`, `ShowSnap`, `ShowFullScreen`, `ShowCollapse` and `ShowPanelKey` add keys. What does not fit moves under a More key by itself.
+- The title bar: `Look` picks one of the seven windows (`Lines`, `Bench`, `Tray`, `Chamber`, `Rack`, `Section`, `Slide`; leave it out to follow the computer). Give it a `Subtitle` (the page or document), a `Note` (a sentence about it) and a `Mark` (the kanji of the app). Its parts go in `<vs:AppWindow.Tools>` in any order, and each window has its own place and form for them. The two to six main pages are a `vs:ViewSwitcher`, not a Sidebar. The others: `vs:AppMenu`, `vs:HistoryKeys`, `vs:PathBar`, `vs:ChromeTabs`, `vs:CommandField`, `vs:LockSwitch`, `vs:WindowList`, `vs:LoomProgress`, `vs:AlertKey`, `vs:AccountKey`, `vs:DocumentId`, or a `vs:ChromeKey` of your own. `ShowPin`, `ShowSnap`, `ShowFullScreen`, `ShowCollapse` and `ShowPanelKey` add keys. Below 560 px it takes its small form, and what does not fit moves under a More key by itself.
 - Tools for the content below: `<vs:Toolbar>` with a `<vs:ToolGroup>` for each kind of tool. Groups wrap whole; `Stretch` fills the line, `AtEnd` goes to its far end.
 - A small picture to draw on or look at closely: `<vs:PixelCanvas Source="{Binding Picture}" StrokeStarted="…" StrokeMoved="…"/>`. Draw into your bitmap and call `Refresh()`. See the recipe `EditorPage`.
 - Many pictures: `<vs:Gallery ItemsSource="…" TileWidth="120" TileHeight="144">` with an `ItemTemplate`, never a WrapPanel in a ScrollViewer.
@@ -121,7 +121,7 @@ dotnet add package Vaporsoft.DesignSystem.Wpf --version {{version}}
 ```
 
 - The main window is a `vs:AppWindow` and every screen a `vs:AppPage`, as in Avalonia. In the XAML, `xmlns` is WPF's own and `xmlns:vs="urn:vaporsoft"`; the classes derive from `AppWindow` and `AppPage`. `agent/recipes/wpf/MainWindow.xaml` is one to copy.
-- A window that is no `AppWindow` gets its frame, colours and font from `Style="{DynamicResource Vs.Window}"` (or `Vs.Window.Shoji`, `.Perch`, `.Selvedge`, `.Studio`, `.Tool`).
+- A window that is no `AppWindow` gets its frame, colours and font from `Style="{DynamicResource Vs.Window}"` (or `Vs.Window.Lines`, `.Bench`, `.Chamber`, `.Rack`, `.Section`, `.Slide`).
 - Change the theme with `((VaporsoftTheme)Application.Current.Resources).Choice = ThemeChoice.Dark;`.
 - Plain controls have the look. Variants are styles: {{wpf}}.
 - Text: `Style="{StaticResource Vs.Text.H2}"`, also `H1`, `H3`, `Lead`, `Body`, `Small`, `Row`, `Note`, `Key`, `Value`, `Mono`.

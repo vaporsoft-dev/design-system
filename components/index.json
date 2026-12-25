@@ -2246,7 +2246,7 @@
   {
    "name": "AppWindow",
    "title": "10 Windows and surfaces/Windows and panes/App Window",
-   "subtitle": "Nine window designs, each shown as a working app: Plate, Shoji, Perch, Selvedge, Studio, Tool, Dialog, Terminal and Browser",
+   "subtitle": "Seven windows around the same app: Lines, Bench, Tray, Chamber, Rack, Section and Slide, with their small forms, a dialog, a terminal and a browser",
    "section": "WS",
    "kanji": "窓",
    "id": "VS-WS-01",
@@ -2263,7 +2263,7 @@
   {
    "name": "WindowChrome",
    "title": "10 Windows and surfaces/Windows and panes/Window Chrome",
-   "subtitle": "Six title bars and frames for a window of your own: Plate, Shoji, Perch, Selvedge, Studio and Tool, with every window state",
+   "subtitle": "Seven windows for an app of your own: Lines, Bench, Tray, Chamber, Rack, Section and Slide, with every window state",
    "section": "WS",
    "kanji": "窓",
    "id": "VS-WS-02",
@@ -2280,7 +2280,7 @@
   {
    "name": "ChromeParts",
    "title": "10 Windows and surfaces/Windows and panes/Chrome Parts",
-   "subtitle": "21 parts to add to a title bar: app menu, path, tabs, views, read-only switch, pin and more, each in every chrome",
+   "subtitle": "21 parts of a window: app menu, pages, open files, path, search, read-only, pin and more, each made of components of the system, in the forms that the windows use",
    "section": "WS",
    "kanji": "窓",
    "id": "VS-WS-03",

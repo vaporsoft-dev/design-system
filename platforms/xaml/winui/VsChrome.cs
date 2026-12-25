@@ -96,7 +96,7 @@ namespace Vaporsoft
                 _window.Closed += OnClosed;
                 _app.Changed += OnAppWindowChanged;
                 _bar.ActionRequested += OnAction;
-                _bar.Placed += UpdateRegions;
+                _bar.Row.Placed += UpdateRegions;
                 _bar.LayoutUpdated += OnLayout;
                 _bar.Loaded += OnBarLoaded;
                 if (_bar.XamlRoot != null) _bar.XamlRoot.Changed += OnXamlRootChanged;
@@ -125,7 +125,7 @@ namespace Vaporsoft
                 _window.Closed -= OnClosed;
                 _app.Changed -= OnAppWindowChanged;
                 _bar.ActionRequested -= OnAction;
-                _bar.Placed -= UpdateRegions;
+                _bar.Row.Placed -= UpdateRegions;
                 _bar.LayoutUpdated -= OnLayout;
                 _bar.Loaded -= OnBarLoaded;
                 if (_bar.XamlRoot != null) _bar.XamlRoot.Changed -= OnXamlRootChanged;
@@ -228,7 +228,7 @@ namespace Vaporsoft
                 {
                     _expandedHeight = _app.Size.Height;
                     var frame = _app.Size.Height - _app.ClientSize.Height;
-                    var barHeight = (int)Math.Ceiling(_bar.ActualHeight * _bar.XamlRoot.RasterizationScale);
+                    var barHeight = (int)Math.Ceiling((_bar.Stage?.RolledHeight ?? _bar.ActualHeight) * _bar.XamlRoot.RasterizationScale);
                     _overlapped?.Restore();
                     _app.Resize(new SizeInt32(_app.Size.Width, frame + barHeight));
                     _bar.IsCollapsed = true;
@@ -298,8 +298,9 @@ namespace Vaporsoft
                 var scale = _bar.XamlRoot.RasterizationScale;
                 var full = IsFullScreen;
 
-                // The whole bar moves the window (not in full screen); everything that takes clicks is cut out of it.
-                var caption = full ? Array.Empty<RectInt32>() : _bar.Spine is { } spine ? Rects(scale, _bar, spine) : Rects(scale, _bar);
+                // The whole bar moves the window (not in full screen), and so does the top of a side panel with the window keys.
+                // Everything that takes clicks is cut out of them.
+                var caption = full ? Array.Empty<RectInt32>() : Rects(scale, _bar.Handles.ToArray());
                 var native = new Dictionary<NonClientRegionKind, RectInt32[]>
                 {
                     [NonClientRegionKind.Minimize] = Array.Empty<RectInt32>(),
@@ -319,7 +320,6 @@ namespace Vaporsoft
                     if (kind != NonClientRegionKind.Passthrough && _mode == VsCaptionKeys.Native) native[kind] = Rects(scale, part);
                     else passthrough.Add(part);
                 }
-                if (_bar.Spine is { } column) passthrough.AddRange(column.Pressable);
 
                 Apply(NonClientRegionKind.Caption, caption);
                 Apply(NonClientRegionKind.Passthrough, Rects(scale, passthrough.ToArray()));

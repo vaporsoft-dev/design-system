@@ -1,19 +1,20 @@
 # AppWindow
 
-A picture of a whole app window: frame, title bar, something in it, status line. Every design shares the kanji mark, the type and the square corners.
+A picture of a whole app window: frame, title bar, side panel, page and status line. All seven windows are around the same app, so what differs is the window.
 
 - **Use it for** showing an app on a web page, in the window of its system.
 - **Not for** the frame of a real app; use WindowChrome.
 
-| Design | Class | Content shown |
+| Window | Class of the frame | Feels like |
 | --- | --- | --- |
-| Plate, for Windows | `vc--plate` | NFTY: nav with counts, library grid |
-| Shoji, for macOS | `vc--shoji` | Kata: sidebar groups up through the bar, live sensor readouts |
-| Perch, for Linux | `vc--perch` | CRISPR: pages in the bar, a boxed file list with type badges |
-| Selvedge, our own | `vc--selvedge` with `vc--spine` | Akira: pages on the spine, a device list and a dense detail list |
-| Studio, our own | `vc--studio` | Akira with tabs, plate id and crop marks |
-| Tool palette | `vc--tool` | an inspector; dashed when it floats (`.float`) |
-| Dialog | `vc--dlg` | a question with its answers |
+| Lines | `vw--lines` | Linux, a tiling desktop or a terminal: boxes drawn with one line, their names on the line |
+| Bench | `vw--bench` | Linux, GNOME: one calm bar, the pages in its middle, one close key |
+| Tray | `vw--tray` | Windows 11: a bar with a search field, and the page as a sheet beside its pages |
+| Chamber | `vw--chamber` | macOS: a side panel that floats inside the window and holds the window keys |
+| Rack | `vw--rack` | Unity: a launcher flush with the left edge, under a thin panel |
+| Section | `vw--section` | our own: opens like a section of vaporsoft.dev, with a big title and a numbered pager |
+| Slide | `vw--slide` | our own: the page between four crop marks, and one instrument bar over it |
+| Dialog | `vw--dlg` with `vc--dlg` | a question with its answers |
 | Terminal, Browser | `vc--term`, `vc--web` | a shell session, a page with its address bar |
 
-`.un` on the frame shows a window that is not in use: the bar drops to the page ground, the glyphs go mute and the carmine goes grey. The chromes and their sizes are in WindowChrome, the parts of their bars in ChromeParts. Never mix chromes in one picture of one app.
+Each of the seven has a small form (`.is-small`, below 560 px), which is also the one for a tool window. `.un` on the frame shows a window that is not in use: its marks go grey and its page stays as it is. The windows and their settings are in WindowChrome, their parts in ChromeParts. Never mix windows in one picture of one app.

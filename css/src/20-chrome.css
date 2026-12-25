@@ -1,11 +1,10 @@
 /* ================================================================
    v11 · Window chrome
-   One family, eight situations. Every frame is closed on all sides,
-   every control is square, every window carries a kanji seal, and the
+   Every frame is closed on all sides, every control is square, and the
    carmine marks the window you are working in.
    .vw          the window frame        .vc        the title bar
-   .vc--plate, .vc--shoji, .vc--perch, .vc--selvedge   70-chrome.css
-   .vc--studio  Vaporsoft Studio        .vc--tool  tool palette
+   .vw--lines, --bench, --tray, --chamber, --rack, --section, --slide
+                the seven windows of 70-chrome.css
    .vc--term    terminal                .vc--dlg   dialog
    .vc--web     browser
    ================================================================ */
@@ -16,14 +15,11 @@
 .vw.un{box-shadow:none}
 .vw.un::before{background:var(--line-strong)}
 .vw-body{min-height:0;display:flex;min-width:0;flex:1}
-.vw.is-min .vw-body,.vw.is-min .vw-foot{display:none}
+.vw.is-min .vw-body{display:none}
 .vw.is-max{box-shadow:0 0 0 6px color-mix(in srgb,var(--ink) 6%,transparent)}
 .vw.is-closed{opacity:.35;box-shadow:none;cursor:pointer}
-.vw.is-closed .vw-body,.vw.is-closed .vw-foot{display:none}
+.vw.is-closed .vw-body{display:none}
 .vw.is-closed::after{content:"Closed · click to reopen";position:absolute;right:12px;top:50%;transform:translateY(-50%);font:500 10px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
-.vw-foot{display:flex;align-items:center;gap:12px;height:26px;padding:0 12px;border-top:1px solid var(--line);background:var(--alt);font:500 10px var(--font-mono);letter-spacing:.06em;color:var(--mute);text-transform:uppercase}
-.vw-foot .r{margin-left:auto}
-.vw-foot .ok::before{content:"";display:inline-block;width:6px;height:6px;background:var(--ok);margin-right:8px;vertical-align:1px}
 
 /* ---------- title bar: shared parts ---------- */
 .vc{display:flex;align-items:center;gap:12px;min-width:0;height:40px;padding:0 0 0 12px;border-bottom:1px solid var(--line);
@@ -42,38 +38,12 @@
 .vc-b[data-act=close]:active,.vc-b[data-act=close].is-press{background:var(--carmine-500);color:var(--on-carmine)}
 .vc-b:focus-visible{outline:2px solid var(--focus,var(--carmine));outline-offset:-3px}
 .vc-b.on,.vc-b[aria-pressed=true]{color:var(--carmine)}
-.vw.un .vc{background:var(--bg);color:var(--mute)}
+.vw.un .vc{color:var(--mute)}
+.vw.un .vc:is(.vc--dlg,.vc--term,.vc--web){background:var(--bg)}
 .vw.un .vc-seal{background:var(--line-strong);color:var(--panel)}
 .vw.un .vc-seal::after{background:var(--mute)}
 .vw.un .vc-t{color:var(--soft)}
 .vw.un .vc-b{color:var(--mute)}
-
-/* ---------- Vaporsoft Studio: the signature ----------
-   Ink bar in both themes, display type and a carmine hairline under it. */
-.vw--studio{border-color:var(--line-strong)}
-.vw--studio::before{display:none}
-.vc--studio{height:42px;padding:0 0 0 14px;background:var(--brand-ink);color:var(--brand-paper);border-bottom:1px solid var(--carmine-fill);gap:14px}
-.vc--studio .vc-seal{background:var(--carmine-fill);color:var(--brand-paper)}
-.vc--studio .vc-seal::after{background:var(--brand-paper)}
-.vc--studio .vc-t{font:400 12px/1 var(--font-display);letter-spacing:.24em;text-transform:uppercase}
-.vc--studio .vc-ctl{gap:1px;padding:7px 8px 7px 0;background:none}
-.vc--studio .vc-b{width:28px;background:#16171c;color:#b9b6b0}
-.vc--studio .vc-b:hover,.vc--studio .vc-b.is-hover{background:#24252c;color:var(--brand-paper)}
-.vc--studio .vc-b[data-act=close]:hover,.vc--studio .vc-b[data-act=close].is-hover{background:var(--carmine-fill);color:var(--brand-paper)}
-.vc--studio :is(.vc-b.on,.vc-b[aria-pressed=true]){color:var(--carmine-200)}
-.vw--studio.un .vc--studio{background:#1b1c21;color:#8b8a86;border-bottom-color:#2c2d35}
-.vw--studio.un .vc--studio .vc-t{color:#8b8a86}
-.vw--studio.un .vc-seal{background:#2c2d35}
-
-/* ---------- Tool palette ---------- */
-.vw--tool{box-shadow:var(--shadow-lift);width:auto}
-.vw--tool::before{height:1px;background:var(--line-strong)}
-.vc--tool{height:26px;padding:0 0 0 8px;gap:8px;background:var(--well)}
-.vc--tool .vc-grip{width:8px;height:12px;flex:none;background:radial-gradient(var(--mute) 0 1px,transparent 1.2px) 0 0/4px 4px;opacity:.9}
-.vc--tool .vc-t{font:500 10px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
-.vc--tool .vc-b{width:26px}
-.vc--tool .vc-b svg{width:10px;height:10px}
-.vw--tool.float{border-style:dashed}
 
 /* ---------- Terminal: tab strip is the title bar ---------- */
 .vw--term{background:var(--code-bg)}
@@ -127,24 +97,19 @@
 .vwg-k .vwg-nm{font:500 10px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
 .vwg-k .vwg-nt{flex:1;min-width:0;font:400 12px/1.4 var(--font-body);color:var(--mute)}
 /* bodies used in the gallery */
-.vb-side{width:168px;flex:none;border-right:1px solid var(--line);background:var(--well);padding:10px 8px;display:grid;align-content:start;gap:2px}
-.vb-side a{display:flex;align-items:center;gap:10px;height:30px;padding:0 10px;font-size:13px;color:var(--soft);text-decoration:none;cursor:pointer}
-.vb-side a:hover{background:var(--alt);color:var(--ink)}
-.vb-side a.on{background:var(--panel);color:var(--ink);box-shadow:inset 2px 0 var(--carmine-fill),0 0 0 1px var(--line)}
-.vb-side a small{margin-left:auto;font:500 10px var(--font-mono);color:var(--mute)}
-.vb-side svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square;stroke-linejoin:miter}
-.vb-h{font:500 10px var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding:10px 10px 6px}
-.vb-main{flex:1;min-width:0;padding:16px;display:grid;gap:14px;align-content:start}
-.vb-ttl{display:flex;align-items:baseline;gap:12px}
-.vb-ttl b{font:600 18px var(--font-heading)}
-.vb-ttl small{font:400 11px var(--font-mono);color:var(--mute)}
-.vb-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.vb-tile{aspect-ratio:4/3;border:1px solid var(--line);background:var(--well);display:grid;place-items:center;cursor:pointer;transition:border-color .12s}
-.vb-tile:hover{border-color:var(--ink)}
-.vb-tile.on{border-color:var(--carmine-fill);box-shadow:inset 0 0 0 1px var(--carmine-fill)}
-.vb-tile i{display:grid;grid-template-columns:repeat(3,9px);gap:2px}
-.vb-tile i b{width:9px;height:9px;background:var(--ink)}
-.vb-tile i b.c{background:var(--carmine-fill)}.vb-tile i b.o{background:var(--line-strong)}
+.vb-main{flex:1;min-width:0;display:grid;align-content:start;padding:20px 24px}
+.vb-hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:16px}
+.vb-hd h3{margin:0;font:500 22px/1.2 var(--font-heading);color:var(--ink)}
+.vb-hd span{color:var(--mute);white-space:nowrap}
+.vw--lines .vb-hd h3{font:600 15px/1.2 var(--font-mono);text-transform:lowercase}
+.vw--lines .vb-hd span{font-size:12px}
+.vw-body>.gal{--gap:12px;flex:1 1 0;min-height:236px;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}
+.vw-body>.gal>.gal-t{height:auto;min-height:0}
+.vw-body>.gal>.gal-t>svg{min-height:0;width:calc(100% - 24px);height:calc(100% - 24px);margin:12px}
+.vw--lines .gal-t{border-radius:0}
+.vw--lines .gal-t>span{text-transform:lowercase}
+.vw.is-small .vw-body>.gal{min-height:484px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.vw.is-small .vb-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 .vb-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .vb-stat{border:1px solid var(--line);padding:10px 12px;display:grid;gap:6px}
 .vb-stat small{font:500 10px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
@@ -163,9 +128,6 @@
 .vb-kv{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:13px;padding:12px 14px}
 .vb-kv dt{font:500 10px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);align-self:center}
 .vb-kv dd{margin:0;font:500 12px var(--font-mono)}
-.vb-tool{display:grid;gap:10px;padding:12px;font-size:13px;min-width:220px}
-.vb-tool label{display:grid;grid-template-columns:70px 1fr;align-items:center;gap:10px;color:var(--soft)}
-.vb-tool .iw{height:30px}
 /* control-state table */
 .vst{width:100%;border:1px solid var(--line-strong);display:grid;grid-template-columns:110px repeat(5,minmax(0,1fr))}
 .vst>*{display:flex;align-items:center;min-height:44px;padding:0 12px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
@@ -174,7 +136,4 @@
 .vst .lbl{font:500 10px var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .vst .vc{height:32px;border:0;background:none;padding:0;width:auto}
 .vst .vc .vc-ctl{margin:0;height:32px}
-.vst .vc--studio{background:var(--brand-ink);padding:0 4px;height:32px}.vst .vc--studio .vc-ctl{padding:4px 0}
-.vst .vc--tool .vc-b{width:24px}.vst .vc--tool{background:none}
 .vst .un .vc-b{color:var(--mute)}
-.vst .un.vc--studio .vc-b{background:#1b1c21;color:#5b5a57}

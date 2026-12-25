@@ -535,6 +535,43 @@
         </ControlTemplate>
       </Setter.Value>
     </Setter>
+    <Style.Triggers>
+      <!-- A small one that lies on the page, only the words, and a list of facts. -->
+      <Trigger Property="Look" Value="Float">
+        <Setter Property="Height" Value="40"/>
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="Background" Value="{DynamicResource Vs.Brush.Panel}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Vs.Brush.LineStrong}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+      </Trigger>
+      <Trigger Property="Look" Value="Plain">
+        <Setter Property="Height" Value="Auto"/>
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type vs:StatusBar}">
+              <DockPanel Background="Transparent">
+                <ContentPresenter DockPanel.Dock="Right" Content="{TemplateBinding End}" Margin="16,0,0,0" VerticalAlignment="Center"/>
+                <ItemsPresenter VerticalAlignment="Center"/>
+              </DockPanel>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Trigger>
+      <Trigger Property="Look" Value="List">
+        <Setter Property="Height" Value="Auto"/>
+        <Setter Property="ItemsPanel"><Setter.Value><ItemsPanelTemplate><vs:PageStack Spacing="8"/></ItemsPanelTemplate></Setter.Value></Setter>
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type vs:StatusBar}">
+              <vs:PageStack Spacing="8" Background="Transparent">
+                <ItemsPresenter/>
+                <ContentPresenter Content="{TemplateBinding End}"/>
+              </vs:PageStack>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Trigger>
+    </Style.Triggers>
   </Style>
 
   <Style TargetType="{x:Type vs:PlatformBadge}">

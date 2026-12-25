@@ -20,6 +20,7 @@ public partial class App : Application
 
     readonly List<string> _faults = [];
     Window? _last;
+    string _doing = "the start";
 
     static string? Option(string name) => Array.IndexOf(Args, name) is >= 0 and var i && i + 1 < Args.Length ? Path.GetFullPath(Args[i + 1]) is var full && name == "--shots" ? full : Args[i + 1] : null;
 
@@ -31,7 +32,7 @@ public partial class App : Application
         DebugSettings.BindingFailed += (_, e) => Fault(e.Message);
         DebugSettings.IsXamlResourceReferenceTracingEnabled = true;
         DebugSettings.XamlResourceReferenceFailed += (_, e) => Fault(e.Message.Split('\n')[0].Replace("Beginning search for resource with key", "no resource named"));
-        UnhandledException += (_, e) => { e.Handled = true; Fault(e.Exception.ToString()); Finish(); };
+        UnhandledException += (_, e) => { e.Handled = true; Fault($"after {_doing}: {e.Exception}"); Finish(); };
     }
 
     void Fault(string what) { if (!_faults.Contains(what)) { _faults.Add(what); Console.WriteLine($"  FAIL {what}"); } }
@@ -69,6 +70,7 @@ public partial class App : Application
 
     async Task Show(Window window, double width, double height)
     {
+        _doing = window is Vaporsoft.AppWindow own ? $"the {own.Look} window" : $"a window with {((window.Content as Border)?.Child ?? window.Content)?.GetType().Name}";
         window.AppWindow.IsShownInSwitchers = false;
         window.AppWindow.Move(new(-20000, -20000));
         window.Activate();
