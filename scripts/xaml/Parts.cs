@@ -206,12 +206,12 @@ sealed class Parts(Stage stage)
         Expect(await Until(() => sure.IsCompleted) && sure.Result, "a question is not answered with yes");
     }
 
-    // The six chromes, each with every part: all of it fits, and what does not moves under the More key.
+    // The bars of the seven windows, each by itself and with every part: all of it fits, and what does not moves under the More key.
     async Task Bars()
     {
         static FrameworkElement[] Every() =>
         [
-            new AppMenu(), new HistoryKeys { CanGoBack = true }, new PathBar { ItemsSource = new[] { "Studio", "Exports" } }, new PlateId { Text = "VS-AK-01" }, new ViewSwitcher { ItemsSource = new[] { "Sensors", "Fans" } },
+            new AppMenu(), new HistoryKeys { CanGoBack = true }, new PathBar { ItemsSource = new[] { "Studio", "Exports" } }, new DocumentId { Text = "VS-AK-01" }, new ViewSwitcher { ItemsSource = new[] { "Sensors", "Fans" } },
             new CommandField { Hint = "Ctrl K" }, new LoomProgress { Value = 62 }, new LockSwitch(), new AlertKey { Count = 3 }, new AccountKey { Initials = "CA" }, new Button { Content = "Help" },
         ];
         static VsTitleBar Bar(WindowLook look, double width, FrameworkElement[] parts, bool active = true)
@@ -264,7 +264,7 @@ sealed class Parts(Stage stage)
             await stage.Settle();
             Expect(!Names(narrow).Contains("More") && Names(narrow).Contains("Account"), $"the {look} bar does not take its parts back: {string.Join(", ", Names(narrow))}");
             // And the chrome can change while it shows.
-            narrow.Look = look == WindowLook.Plate ? WindowLook.Perch : WindowLook.Plate;
+            narrow.Look = look == WindowLook.Tray ? WindowLook.Bench : WindowLook.Tray;
             await stage.Settle();
             Expect(Names(narrow).Contains("Account"), $"the {look} bar loses its parts in another chrome");
             Fits(narrow, $"the {look} bar in another chrome");

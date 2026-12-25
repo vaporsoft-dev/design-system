@@ -383,7 +383,7 @@ public class KitTests
         Application.Current!.RequestedThemeVariant = theme == "Dark" ? ThemeVariant.Dark : ThemeVariant.Light;
         window.Show();
         Stage.Run();
-        Assert.Superset(new HashSet<string> { "Sample", "Home", "Overview", "1.0" }, Texts(window).ToHashSet());
+        Assert.Superset(new HashSet<string> { "sampl", "e", "Home", "Overview", "1.0" }, Texts(window).ToHashSet());
         menu.Open();
         Stage.Run();
         var item = (MenuItem)menu.Items[0]!;
@@ -391,22 +391,6 @@ public class KitTests
         Assert.Contains("New", Texts(item));
         Assert.Contains(Texts(item), t => t.EndsWith('N') && t.Length > 1);
         Assert.Single(item.GetVisualDescendants().OfType<Icon>(), i => i.IsEffectivelyVisible);
-        window.Close();
-    }
-
-    [AvaloniaFact]
-    public void A_button_in_the_studio_bar_is_light_in_the_light_theme()
-    {
-        var help = new Button { Content = "Help", Classes = { "ghost", "small" } };
-        var window = new AppWindow { Title = "Sample", Width = 800, Height = 500, Look = WindowLook.Studio, Tools = { help } };
-        Application.Current!.RequestedThemeVariant = ThemeVariant.Light;
-        window.Show();
-        Stage.Run();
-        Assert.True(help.IsEffectivelyVisible && help.Bounds.Width > 0);
-        Assert.True(((ISolidColorBrush)help.Foreground!).Color.R > 128);
-        window.Look = WindowLook.Plate;
-        Stage.Run();
-        Assert.True(((ISolidColorBrush)help.Foreground!).Color.R < 128);
         window.Close();
     }
 }

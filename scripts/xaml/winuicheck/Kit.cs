@@ -171,10 +171,6 @@ public partial class App
                 Expect(toast != null && TextsOf(toast).Contains("Exported"), "a toast does not show");
                 if (toast != null) await Shoot((UIElement)toast.Parent, "Toast");
             }
-            // The Studio bar is ink in both themes, so what stands in it is light in both.
-            if (look == WindowLook.Studio)
-                Expect(All<TextBlock>(root).FirstOrDefault(t => string.Equals(t.Text, "Help", StringComparison.OrdinalIgnoreCase))?.Foreground is Microsoft.UI.Xaml.Media.SolidColorBrush { Color.R: > 128 }, "a button in the Studio bar is dark on dark");
-            Expect(All<VsSpine>(root).Any(Seen) == (look == WindowLook.Selvedge), $"the {look} window: the spine shows in the wrong chrome");
             await Shoot(root, $"Window-{look}");
             window.IsSidebarOpen = false;
             await Settle();

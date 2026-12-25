@@ -78,7 +78,7 @@ static class P
                 Control root;
                 try { root = (Control)AvaloniaRuntimeXamlLoader.Load(sample); }
                 catch (Exception e) { found.Add($"WindowChrome: does not load: {e.Message.Split('\n')[0]}"); break; }
-                win = new Window { Width = 1560, Height = 5200, Padding = new Thickness(24), Content = root };
+                win = new Window { Width = 1560, Height = 17600, Padding = new Thickness(24), Content = root };
                 if (app.TryGetResource("Vs.Brush.Bg", theme, out var bg)) win.Background = bg as IBrush;
                 win.Show();
                 Dispatcher.UIThread.RunJobs();
