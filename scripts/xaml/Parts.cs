@@ -291,7 +291,8 @@ sealed class Parts(Stage stage)
                 }
                 await stage.Shoot($"Window-{look}-parts{(sided ? "-sidebar" : "")}");
                 if (look != WindowLook.Slide || sided) continue;
-                // Its instrument steps back to a line after four seconds.
+                // Its instrument steps back to a line, four seconds after the last move or key.
+                typeof(VsWindowStage).GetMethod("Wake", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.Invoke(frame, [null]);
                 for (var end = DateTime.Now.AddSeconds(6); Names(frame).Contains("Account") && DateTime.Now < end;) await stage.Pause();
                 Expect(!Names(frame).Contains("Account"), "the instrument of Slide does not step back");
                 frame.Width = 900;

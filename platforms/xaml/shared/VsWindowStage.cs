@@ -50,7 +50,7 @@ public sealed partial class VsWindowStage : Panel
         foreach (var piece in new[] { _paper, _panel }) Children.Add(piece);
         for (var i = 0; i < 8; i++) Children.Add(_crop[i] = new());
         foreach (var spot in Enum.GetValues<Spot>().Where(s => s != Spot.Bar)) _strips[spot] = new();
-        _rest.Tick += (_, _) => { _rest.Stop(); if (!_onFloat && Look == ChromeLook.Slide) { _idle = true; InvalidateMeasure(); } };
+        _rest.Tick += (_, _) => { _rest.Stop(); if (!_onFloat && Look == ChromeLook.Slide && !Chrome.HasKeys(_strips[Spot.Float])) { _idle = true; InvalidateMeasure(); } };
         Watch();
     }
 

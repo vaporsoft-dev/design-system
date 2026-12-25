@@ -293,7 +293,8 @@ internal sealed partial class ChromeStrip : Panel
         foreach (var item in shown.Where(Narrows))
         {
             var least = Least(item);
-            var wide = Math.Min(item.Whole, least + Math.Max(0, spare));
+            // With only the window keys and More left, the heading gets as short as it has to.
+            var wide = Math.Min(item.Whole, Math.Max(FieldOf(item) == null ? Math.Min(40, least) : least, least + spare));
             spare -= wide - least;
             if (FieldOf(item) != null)
             {

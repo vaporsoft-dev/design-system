@@ -163,6 +163,13 @@ public class ChromeTests
             Stage.Run();
             Assert.DoesNotContain(Keys(stage.Window), k => AutomationProperties.GetName(k) == "Sensors");
             Assert.Contains(Keys(stage.Window), k => AutomationProperties.GetName(k) == "Close");
+            // It stays while the keyboard is in it.
+            inside.Wake(null);
+            Stage.Run();
+            Assert.True(Key(stage.Window, "Sensors").Focus());
+            await System.Threading.Tasks.Task.Delay(150);
+            Stage.Run();
+            Assert.NotNull(Key(stage.Window, "Sensors"));
             VsWindowStage.StepsBack = usual;
             inside.Wake(new(5, 5));
             Stage.Run();

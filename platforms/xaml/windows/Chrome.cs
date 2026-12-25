@@ -173,6 +173,18 @@ static class Chrome
 #endif
     public static void Empty(FrameworkElement box) { if (box is Border border) { if (border.Child is Grid both) both.Children.Clear(); border.Child = null; } }
 
+    /// <summary>The keyboard is in it, or a menu is open.</summary>
+#if WINUI
+    public static bool HasKeys(FrameworkElement element)
+    {
+        if (element.XamlRoot is not { } root) return false;
+        for (var at = FocusManager.GetFocusedElement(root) as DependencyObject; at != null; at = VisualTreeHelper.GetParent(at)) if (at == element) return true;
+        return VisualTreeHelper.GetOpenPopupsForXamlRoot(root).Count > 0;
+    }
+#else
+    public static bool HasKeys(FrameworkElement element) => element.IsKeyboardFocusWithin || Keyboard.FocusedElement is MenuItem or System.Windows.Controls.ContextMenu;
+#endif
+
     /// <summary>A menu bar has no keys to list: it leaves the bar last.</summary>
     public static ChromeEntry[] EntriesOf(FrameworkElement held) =>
         held is Button { IsEnabled: true } button ? [new(Icon.GetLead(button), NameOf(button) ?? button.Content?.ToString() ?? "", () => Press(button))] : [];

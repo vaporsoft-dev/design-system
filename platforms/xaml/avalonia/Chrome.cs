@@ -102,6 +102,8 @@ static class Chrome
     public static void Empty(Control box) { if (box is Border border) { if (border.Child is Grid both) both.Children.Clear(); border.Child = null; } }
     /// <summary>Whether it takes the pointer; the frame finds that out itself.</summary>
     public static void Take(Control element, bool on) { }
+    /// <summary>The keyboard is in it, or in a menu that it opened.</summary>
+    public static bool HasKeys(Control element) => element.IsKeyboardFocusWithin;
     /// <summary>A menu bar has no keys to list: it leaves the bar last.</summary>
     public static ChromeEntry[] EntriesOf(Control held) =>
         held is Button { IsEnabled: true } button ? [new(Icon.GetLead(button), NameOf(button) ?? button.Content?.ToString() ?? "", () => { button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); if (button.Command?.CanExecute(button.CommandParameter) == true) button.Command.Execute(button.CommandParameter); })] : [];
