@@ -18,6 +18,13 @@ With `js/vaporsoft.js`, Left, Right, Home and End go from button to button.
 
 A bar of one line can also do without groups: put a `.sep` between tools and a `.grow` before the end.
 
+## Styles
+
+| Class | Look | Use |
+| --- | --- | --- |
+| `.tbar` | Across the top of what it works on | The default |
+| `.sv-float` | As wide as its tools, with an ink border, on one line | A picture or an editor with nothing round it; place it at the foot |
+
 ## In apps
 
 ```xml

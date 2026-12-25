@@ -16,6 +16,9 @@ Add one class to `.tabs`. `.v` (vertical) and `.of` (overflow) combine with any 
 | `.sv-plate` | Open strip on a hairline; the current tab is an ink plate | Toolbars and dark headers where a line is too quiet |
 | `.sv-mark` | Mono capitals with a square marker that fills carmine | Settings and dense panels |
 | `.sv-crop` | The current tab sits in carmine crop marks on the tint | Specimen pages and brand surfaces |
+| `.sv-fill` | The tabs share the full width, and the current one opens into the page | Open files under the title bar of a window |
+
+A tab that can be closed ends in a small close glyph with the class `x`.
 
 ## Motion
 
