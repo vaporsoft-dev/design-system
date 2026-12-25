@@ -1,8 +1,8 @@
 <!-- Vaporsoft design system: window chrome for Avalonia. Hand-written, not generated: npm run xaml leaves this file alone.
-     The title bar (VsTitleBar, VsSpine) and its parts draw themselves from the table of chromes in shared/ChromeSkin.cs,
-     so there is nothing here for a single chrome. This file has the frame around the bar and the bare template of a key.
+     The seven windows are laid out by VsWindowStage from the plans in shared/ChromeLook.cs, and their parts draw themselves,
+     so there is nothing here for a single window. This file has the frame around the stage and the bare template of a key.
 
-     <vs:VsWindowFrame Title="Kata" Subtitle="sensors" Look="Studio" DrivesWindow="True">…</vs:VsWindowFrame>
+     <vs:VsWindowFrame Title="Kata" Subtitle="Sensors" Look="Section" DrivesWindow="True">…</vs:VsWindowFrame>
      States of the frame (pseudo-classes): :max, :full, :collapsed. -->
 <Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:vs="using:Vaporsoft">
   <Styles.Resources>
@@ -25,7 +25,7 @@
 
   <!-- ===================== the frame ===================== -->
   <Style Selector="vs|VsWindowFrame">
-    <Setter Property="Background" Value="{DynamicResource Vs.Brush.Panel}"/>
+    <Setter Property="Background" Value="{DynamicResource Vs.Brush.Bg}"/>
     <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Ink}"/>
     <Setter Property="BorderThickness" Value="1"/>
     <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Body}"/>
@@ -36,19 +36,19 @@
       <ControlTemplate TargetType="vs:VsWindowFrame">
         <Panel>
           <Border Name="PART_Border" Background="{TemplateBinding Background}" BorderThickness="{TemplateBinding BorderThickness}">
-            <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,*,Auto">
-              <vs:VsSpine Name="PART_Spine" Grid.RowSpan="3"/>
-              <vs:VsTitleBar Name="PART_TitleBar" Grid.Column="1" Look="{TemplateBinding Look}" Title="{TemplateBinding Title}" Subtitle="{TemplateBinding Subtitle}" Mark="{TemplateBinding Mark}"
-                             Menu="{TemplateBinding Menu}" Center="{TemplateBinding Center}" ShowMinimise="{TemplateBinding ShowMinimise}" ShowMaximise="{TemplateBinding ShowMaximise}" ShowClose="{TemplateBinding ShowClose}"
+            <!-- In this order: the bar, the sidebar, the page and the foot. -->
+            <vs:VsWindowStage Name="PART_Stage">
+              <vs:VsTitleBar Name="PART_TitleBar" Look="{TemplateBinding Look}" Title="{TemplateBinding Title}" Subtitle="{TemplateBinding Subtitle}" Note="{TemplateBinding Note}" Mark="{TemplateBinding Mark}"
+                             Menu="{TemplateBinding Menu}" Center="{TemplateBinding Center}" Keys="{TemplateBinding Keys}" ShowMinimise="{TemplateBinding ShowMinimise}" ShowMaximise="{TemplateBinding ShowMaximise}" ShowClose="{TemplateBinding ShowClose}"
                              ShowPin="{TemplateBinding ShowPin}" ShowFullScreen="{TemplateBinding ShowFullScreen}" ShowCollapse="{TemplateBinding ShowCollapse}" ShowSnap="{TemplateBinding ShowSnap}" ShowPanelKey="{TemplateBinding ShowPanelKey}"
                              IsActive="{TemplateBinding IsActive}" IsMaximised="{TemplateBinding IsMaximised}" IsFullScreen="{TemplateBinding IsFullScreen}" IsPinned="{TemplateBinding IsPinned}" IsCollapsed="{TemplateBinding IsCollapsed}"
-                             SidebarWidth="{TemplateBinding SidebarWidth}" IsSidebarOpen="{TemplateBinding IsSidebarOpen, Mode=TwoWay}"/>
-              <ContentPresenter Name="PART_ContentPresenter" Grid.Row="1" Grid.Column="1" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                             SidebarWidth="{TemplateBinding SidebarWidth}" IsSidebarOpen="{TemplateBinding IsSidebarOpen, Mode=TwoWay}" IsLauncherWide="{TemplateBinding IsLauncherWide}"/>
+              <ContentPresenter Name="PART_Sidebar" Content="{TemplateBinding Sidebar}"/>
+              <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
                                 HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
                                 Padding="{TemplateBinding Padding}"/>
-              <ContentPresenter Name="PART_Footer" Grid.Row="2" Grid.Column="1" Content="{TemplateBinding Footer}"
-                                IsVisible="{TemplateBinding Footer, Converter={x:Static ObjectConverters.IsNotNull}}"/>
-            </Grid>
+              <ContentPresenter Name="PART_Footer" Content="{TemplateBinding Footer}"/>
+            </vs:VsWindowStage>
           </Border>
           <!-- Corner grip and the eight resize edges: transparent hit areas inside the window's edge. -->
           <Border Name="PART_Grip" Width="16" Height="16" HorizontalAlignment="Right" VerticalAlignment="Bottom" Background="Transparent" Cursor="BottomRightCorner"
@@ -79,9 +79,6 @@
     <Setter Property="IsVisible" Value="False"/>
   </Style>
   <Style Selector="vs|VsWindowFrame:max /template/ Border#PART_Grip, vs|VsWindowFrame:full /template/ Border#PART_Grip, vs|VsWindowFrame:collapsed /template/ Border#PART_Grip">
-    <Setter Property="IsVisible" Value="False"/>
-  </Style>
-  <Style Selector="vs|VsWindowFrame:collapsed /template/ ContentPresenter#PART_ContentPresenter, vs|VsWindowFrame:collapsed /template/ ContentPresenter#PART_Footer">
     <Setter Property="IsVisible" Value="False"/>
   </Style>
 </Styles>

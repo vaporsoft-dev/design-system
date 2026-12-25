@@ -37,19 +37,28 @@ public partial class AppWindow : Window
     /// <summary>The title, in the bar and in the taskbar.</summary>
     public new string Title { get => base.Title; set { base.Title = value; _bar.Title = value; } }
 
-    /// <summary>The kanji on the seal in the title bar.</summary>
+    /// <summary>The kanji of the app, for the heading of Section.</summary>
     public string? Mark { get => _bar.Mark; set => _bar.Mark = value ?? ""; }
 
     /// <summary>Small text after the title, such as the document or the version.</summary>
     public string? Subtitle { get => _bar.Subtitle; set => _bar.Subtitle = value ?? ""; }
 
-    /// <summary>The chrome: how the title bar looks and where its parts stand. System is Plate here.</summary>
+    /// <summary>A sentence under the subtitle, in the windows that show the heading of the page: Chamber and Section.</summary>
+    public string? Note { get => _bar.Note; set => _bar.Note = value ?? ""; }
+
+    /// <summary>The window keys. Auto is what the window has by itself: close alone in Bench, and all three in the others.</summary>
+    public WindowKeys Keys { get => _bar.Keys; set => _bar.Keys = value; }
+
+    /// <summary>Shows the names beside the icons in the launcher of Rack.</summary>
+    public bool IsLauncherWide { get => _bar.IsLauncherWide; set => _bar.IsLauncherWide = value; }
+
+    /// <summary>Which of the seven windows it is. System is Tray here.</summary>
     public WindowLook Look { get => _bar.Look; set => _bar.Look = value; }
 
     /// <summary>A MenuBar after the title.</summary>
     public object? Menu { get => _bar.Menu; set => _bar.Menu = value; }
 
-    /// <summary>The parts of the title bar, such as an <see cref="AppMenu"/> or a <see cref="LockSwitch"/>, and controls of your own before the window keys.</summary>
+    /// <summary>The parts of the window, such as an <see cref="AppMenu"/> or a <see cref="LockSwitch"/>, and controls of your own before the window keys.</summary>
     public ControlList Tools { get; } = [];
 
     /// <summary>Shows the key that keeps the window on top.</summary>
@@ -58,7 +67,7 @@ public partial class AppWindow : Window
     /// <summary>Shows the key for full screen.</summary>
     public bool ShowFullScreen { get => _bar.ShowFullScreen; set => _bar.ShowFullScreen = value; }
 
-    /// <summary>Shows the key that rolls the window up. The Tool chrome always has it.</summary>
+    /// <summary>Shows the key that rolls the window up.</summary>
     public bool ShowCollapse { get => _bar.ShowCollapse; set => _bar.ShowCollapse = value; }
 
     /// <summary>Shows the key with places on the screen for the window.</summary>
@@ -67,13 +76,13 @@ public partial class AppWindow : Window
     /// <summary>Shows the key that folds the sidebar away.</summary>
     public bool ShowPanelKey { get => _bar.ShowPanelKey; set => _bar.ShowPanelKey = value; }
 
-    /// <summary>Whether the sidebar shows.</summary>
+    /// <summary>Whether the side panel shows.</summary>
     public bool IsSidebarOpen { get => _bar.IsSidebarOpen; set => _bar.IsSidebarOpen = value; }
 
-    /// <summary>What stands left of the page, usually a <see cref="Vaporsoft.Sidebar"/>.</summary>
+    /// <summary>What stands in the side panel, usually a <see cref="Vaporsoft.Sidebar"/>. For two to six pages a <see cref="ViewSwitcher"/> in Tools does the same.</summary>
     public object? Sidebar { get => _frame.Sidebar; set => _frame.Sidebar = value; }
 
-    /// <summary>The width of the sidebar.</summary>
+    /// <summary>The width of the side panel with that Sidebar.</summary>
     public double SidebarWidth { get => _frame.SidebarWidth; set => _frame.SidebarWidth = value; }
 
     /// <summary>What stands below the page, usually a <see cref="Vaporsoft.StatusBar"/>.</summary>
@@ -104,28 +113,16 @@ public sealed partial class WindowFrame : ContentControl
     /// <summary>The title bar, a <see cref="VsTitleBar"/>.</summary>
     public object? Bar { get => GetValue(BarProperty); set => SetValue(BarProperty, value); }
 
-    Border? _side, _around;
-
     /// <inheritdoc/>
     protected override void OnApplyTemplate()
     {
         base.OnApplyTemplate();
-        (_side, _around) = (GetTemplateChild("PART_Side") as Border, GetTemplateChild("PART_Frame") as Border);
-        if (Bar is not VsTitleBar bar) return;
-        bar.Spine = GetTemplateChild("PART_Spine") as VsSpine;
-        // Only in Plate the frame differs from the one that Windows draws.
-        if (_around != null) _around.BorderBrush = bar.Skin[Hue.Frame];
-        foreach (var property in new[] { VsTitleBar.IsSidebarOpenProperty, VsTitleBar.LookProperty, VsTitleBar.IsMaximisedProperty, VsTitleBar.IsFullScreenProperty }) bar.RegisterPropertyChangedCallback(property, (_, _) => Fold());
+        if (Bar is VsTitleBar bar && GetTemplateChild("PART_Stage") is VsWindowStage stage && GetTemplateChild("PART_Sidebar") is UIElement side) stage.Children.Insert(stage.Children.IndexOf(side), bar);
         Fold();
     }
 
-    void Fold()
-    {
-        if (Bar is not VsTitleBar bar) return;
-        bar.SidebarWidth = Sidebar == null ? 0 : SidebarWidth;
-        if (_side != null) _side.Visibility = Sidebar != null && bar.IsSidebarOpen ? Visibility.Visible : Visibility.Collapsed;
-        if (_around != null) _around.BorderThickness = new(bar is { Shown: WindowLook.Plate, IsMaximised: false, IsFullScreen: false } ? 1 : 0);
-    }
+    // The stage goes by the width that the bar knows.
+    void Fold() { if (Bar is VsTitleBar bar) bar.SidebarWidth = Sidebar == null ? 0 : SidebarWidth; }
 
     /// <summary>Defines the <see cref="Sidebar"/> property.</summary>
     public static readonly DependencyProperty SidebarProperty = DependencyProperty.Register(nameof(Sidebar), typeof(object), typeof(WindowFrame), new PropertyMetadata(null, (d, _) => ((WindowFrame)d).Fold()));

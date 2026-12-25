@@ -20,7 +20,7 @@ public partial class AppWindow
             (LookProperty, VsChrome.LookProperty), (MarkProperty, VsChrome.MarkProperty), (SubtitleProperty, VsChrome.SubtitleProperty), (MenuProperty, VsChrome.MenuProperty),
             (SidebarProperty, VsChrome.SidebarProperty), (SidebarWidthProperty, VsChrome.SidebarWidthProperty), (IsSidebarOpenProperty, VsChrome.IsSidebarOpenProperty), (StatusBarProperty, VsChrome.FooterProperty),
             (ShowPinProperty, VsChrome.ShowPinProperty), (ShowFullScreenProperty, VsChrome.ShowFullScreenProperty), (ShowCollapseProperty, VsChrome.ShowCollapseProperty), (ShowSnapProperty, VsChrome.ShowSnapProperty),
-            (ShowPanelKeyProperty, VsChrome.ShowPanelKeyProperty),
+            (ShowPanelKeyProperty, VsChrome.ShowPanelKeyProperty), (NoteProperty, VsChrome.NoteProperty), (KeysProperty, VsChrome.KeysProperty), (IsLauncherWideProperty, VsChrome.IsLauncherWideProperty),
         })
             SetBinding(chrome, new Binding { Source = this, Path = new PropertyPath(own) });
     }

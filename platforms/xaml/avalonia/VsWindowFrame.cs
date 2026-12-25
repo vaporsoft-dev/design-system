@@ -10,8 +10,8 @@ using Avalonia.VisualTree;
 namespace Vaporsoft
 {
     /// <summary>
-    /// The Vaporsoft window frame, closed on all sides: a title bar (<see cref="VsTitleBar"/>) in one of six
-    /// chromes, the body, an optional footer, resize edges and a corner grip. The Avalonia side of the web's
+    /// The Vaporsoft window frame, closed on all sides: one of the seven windows, with its title bar
+    /// (<see cref="VsTitleBar"/>), side panel, page and foot, resize edges and a corner grip. The Avalonia side of the web's
     /// components/WindowChrome.
     /// <para>The frame draws and reports; it never touches a Window itself. It raises
     /// <see cref="DragRequested"/>, <see cref="ResizeRequested"/> and <see cref="ActionRequested"/> (and runs
@@ -22,7 +22,7 @@ namespace Vaporsoft
     /// <para>Its template is in Vaporsoft.Chrome.axaml.</para>
     /// </summary>
     [TemplatePart("PART_TitleBar", typeof(VsTitleBar))]
-    [TemplatePart("PART_Spine", typeof(VsSpine))]
+    [TemplatePart("PART_Stage", typeof(VsWindowStage))]
     [TemplatePart("PART_Edges", typeof(Panel))]
     [TemplatePart("PART_Grip", typeof(Control))]
     [TemplatePart("PART_Border", typeof(Border))]
@@ -33,9 +33,11 @@ namespace Vaporsoft
         public static readonly StyledProperty<string?> TitleProperty = AvaloniaProperty.Register<VsWindowFrame, string?>(nameof(Title));
         /// <summary>Defines the Subtitle property.</summary>
         public static readonly StyledProperty<string?> SubtitleProperty = AvaloniaProperty.Register<VsWindowFrame, string?>(nameof(Subtitle));
-        /// <summary>The kanji in the app seal. Empty hides the seal.</summary>
+        /// <summary>A sentence under the subtitle, for the heading of Chamber and Section.</summary>
+        public static readonly StyledProperty<string?> NoteProperty = AvaloniaProperty.Register<VsWindowFrame, string?>(nameof(Note));
+        /// <summary>The kanji of the app, for the heading of Section. Empty shows none.</summary>
         public static readonly StyledProperty<string?> MarkProperty = AvaloniaProperty.Register<VsWindowFrame, string?>(nameof(Mark), "仮");
-        /// <summary>The chrome. System is the one of the computer.</summary>
+        /// <summary>Which of the seven windows it is. System is the one of the computer.</summary>
         public static readonly StyledProperty<WindowLook> LookProperty = AvaloniaProperty.Register<VsWindowFrame, WindowLook>(nameof(Look));
         /// <summary>A menu bar after the brand.</summary>
         public static readonly StyledProperty<object?> MenuProperty = AvaloniaProperty.Register<VsWindowFrame, object?>(nameof(Menu));
@@ -43,6 +45,13 @@ namespace Vaporsoft
         public static readonly StyledProperty<object?> CenterProperty = AvaloniaProperty.Register<VsWindowFrame, object?>(nameof(Center));
         /// <summary>A bar under the body (a status line).</summary>
         public static readonly StyledProperty<object?> FooterProperty = AvaloniaProperty.Register<VsWindowFrame, object?>(nameof(Footer));
+
+        /// <summary>The app's own side panel, usually a Sidebar.</summary>
+        public static readonly StyledProperty<object?> SidebarProperty = AvaloniaProperty.Register<VsWindowFrame, object?>(nameof(Sidebar));
+        /// <summary>Which window keys it has.</summary>
+        public static readonly StyledProperty<WindowKeys> KeysProperty = AvaloniaProperty.Register<VsWindowFrame, WindowKeys>(nameof(Keys));
+        /// <summary>Whether the launcher of Rack shows names.</summary>
+        public static readonly StyledProperty<bool> IsLauncherWideProperty = AvaloniaProperty.Register<VsWindowFrame, bool>(nameof(IsLauncherWide));
 
         /// <summary>Defines the ShowMinimise property.</summary>
         public static readonly StyledProperty<bool> ShowMinimiseProperty = AvaloniaProperty.Register<VsWindowFrame, bool>(nameof(ShowMinimise), true);
@@ -60,9 +69,9 @@ namespace Vaporsoft
         public static readonly StyledProperty<bool> ShowSnapProperty = AvaloniaProperty.Register<VsWindowFrame, bool>(nameof(ShowSnap));
         /// <summary>Defines the ShowPanelKey property.</summary>
         public static readonly StyledProperty<bool> ShowPanelKeyProperty = AvaloniaProperty.Register<VsWindowFrame, bool>(nameof(ShowPanelKey));
-        /// <summary>The width of the sidebar in the body, or 0 for none.</summary>
+        /// <summary>The width of the side panel with that Sidebar, or 0 for the one that the window has.</summary>
         public static readonly StyledProperty<double> SidebarWidthProperty = AvaloniaProperty.Register<VsWindowFrame, double>(nameof(SidebarWidth));
-        /// <summary>Whether the sidebar shows.</summary>
+        /// <summary>Whether the side panel shows.</summary>
         public static readonly StyledProperty<bool> IsSidebarOpenProperty = AvaloniaProperty.Register<VsWindowFrame, bool>(nameof(IsSidebarOpen), true, defaultBindingMode: Avalonia.Data.BindingMode.TwoWay);
         /// <summary>Whether the eight edges and corners resize the window.</summary>
         public static readonly StyledProperty<bool> EdgeResizeProperty = AvaloniaProperty.Register<VsWindowFrame, bool>(nameof(EdgeResize), true);
@@ -89,9 +98,11 @@ namespace Vaporsoft
         public string? Title { get => GetValue(TitleProperty); set => SetValue(TitleProperty, value); }
         /// <summary>A second, quieter text after the title.</summary>
         public string? Subtitle { get => GetValue(SubtitleProperty); set => SetValue(SubtitleProperty, value); }
-        /// <summary>The kanji in the app seal. Empty hides the seal.</summary>
+        /// <summary>A sentence under the subtitle, for the heading of Chamber and Section.</summary>
+        public string? Note { get => GetValue(NoteProperty); set => SetValue(NoteProperty, value); }
+        /// <summary>The kanji of the app, for the heading of Section. Empty shows none.</summary>
         public string? Mark { get => GetValue(MarkProperty); set => SetValue(MarkProperty, value); }
-        /// <summary>The chrome. System is the one of the computer.</summary>
+        /// <summary>Which of the seven windows it is. System is the one of the computer.</summary>
         public WindowLook Look { get => GetValue(LookProperty); set => SetValue(LookProperty, value); }
         /// <summary>A menu bar after the brand.</summary>
         public object? Menu { get => GetValue(MenuProperty); set => SetValue(MenuProperty, value); }
@@ -101,6 +112,12 @@ namespace Vaporsoft
         public Controls Tools { get; } = [];
         /// <summary>A bar under the body.</summary>
         public object? Footer { get => GetValue(FooterProperty); set => SetValue(FooterProperty, value); }
+        /// <summary>The app's own side panel, usually a Sidebar. For two to six pages a ViewSwitcher in Tools does the same.</summary>
+        public object? Sidebar { get => GetValue(SidebarProperty); set => SetValue(SidebarProperty, value); }
+        /// <summary>Which window keys it has: Auto is close alone in Bench, and all three in the others.</summary>
+        public WindowKeys Keys { get => GetValue(KeysProperty); set => SetValue(KeysProperty, value); }
+        /// <summary>Whether the launcher of Rack shows names beside its icons.</summary>
+        public bool IsLauncherWide { get => GetValue(IsLauncherWideProperty); set => SetValue(IsLauncherWideProperty, value); }
         /// <summary>Whether there is a key that minimises.</summary>
         public bool ShowMinimise { get => GetValue(ShowMinimiseProperty); set => SetValue(ShowMinimiseProperty, value); }
         /// <summary>Whether there is a key that maximises and restores.</summary>
@@ -117,9 +134,9 @@ namespace Vaporsoft
         public bool ShowSnap { get => GetValue(ShowSnapProperty); set => SetValue(ShowSnapProperty, value); }
         /// <summary>Whether there is a key that folds the sidebar away.</summary>
         public bool ShowPanelKey { get => GetValue(ShowPanelKeyProperty); set => SetValue(ShowPanelKeyProperty, value); }
-        /// <summary>The width of the sidebar in the body, or 0 for none. The Shoji chrome runs it up through the bar.</summary>
+        /// <summary>The width of the side panel with that Sidebar, or 0 for the one that the window has.</summary>
         public double SidebarWidth { get => GetValue(SidebarWidthProperty); set => SetValue(SidebarWidthProperty, value); }
-        /// <summary>Whether the sidebar shows.</summary>
+        /// <summary>Whether the side panel shows.</summary>
         public bool IsSidebarOpen { get => GetValue(IsSidebarOpenProperty); set => SetValue(IsSidebarOpenProperty, value); }
         /// <summary>Whether the eight edges and corners resize the window.</summary>
         public bool EdgeResize { get => GetValue(EdgeResizeProperty); set => SetValue(EdgeResizeProperty, value); }
@@ -148,6 +165,7 @@ namespace Vaporsoft
         public event Action<VsWindowRequest>? ActionRequested;
 
         private VsTitleBar? _bar;
+        private VsWindowStage? _stage;
         private Border? _border;
         private IDisposable? _wired;
 
@@ -178,7 +196,9 @@ namespace Vaporsoft
                 Tools.CollectionChanged += (_, _) => Share();
                 Share();
                 _bar.Dressed += DressBorder;
-                if (e.NameScope.Find<VsSpine>("PART_Spine") is { } spine) { _bar.Spine = spine; spine.PointerPressed += OnBarPressed; }
+                // The top of a side panel that holds the window keys moves the window too.
+                _stage = e.NameScope.Find<VsWindowStage>("PART_Stage");
+                _stage?.At(Spot.Lead).PointerPressed += OnBarPressed;
                 DressBorder();
             }
 
@@ -188,8 +208,7 @@ namespace Vaporsoft
             if (e.NameScope.Find<Control>("PART_Grip") is { } grip) grip.PointerPressed += (_, p) => OnEdgePressed(WindowEdge.SouthEast, p);
         }
 
-        // In Plate the frame of the window in use is carmine.
-        private void DressBorder() { if (_border != null && _bar != null) _border.BorderBrush = _bar.Skin[Hue.Frame]; }
+        private void DressBorder() { if (_border != null && _bar != null) _border.BorderBrush = _bar.Skin[Hue.Edge]; }
 
         private void OnEdgePressed(WindowEdge edge, PointerPressedEventArgs e)
         {
@@ -203,7 +222,7 @@ namespace Vaporsoft
             if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed) return;
             // Keys, fields, menus and tabs in the bar handle their own presses.
             for (var v = e.Source as Visual; v != null && v != sender; v = v.GetVisualParent())
-                if (v is Button or TextBox or MenuItem or TabItem or ComboBox or ToggleButton or ListBoxItem) return;
+                if (v is Button or TextBox or MenuItem or TabItem or ComboBox or ToggleButton or ListBoxItem or ChromeKey) return;
             if (e.ClickCount == 2)
             {
                 if (ShowMaximise && !IsFullScreen) Request(IsMaximised ? VsWindowAction.Restore : VsWindowAction.Maximise);
@@ -237,7 +256,9 @@ namespace Vaporsoft
         }
 
         // Where the page starts, and whether a dialog keeps the slots of the bar from being used.
-        internal double BarHeight => _bar?.Bounds.Bottom ?? 0;
+        internal double BarHeight => _stage?.BarBottom ?? 0;
+        /// <summary>How high the window is when it is rolled up.</summary>
+        internal double RolledHeight => (_stage?.RolledHeight ?? 0) + 2;
         internal void Hold(bool on) => _bar?.Hold(on);
 
         private void Wire()

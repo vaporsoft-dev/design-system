@@ -5,7 +5,7 @@
     <UseWPF>true</UseWPF>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <PackageId>Vaporsoft.DesignSystem.Wpf</PackageId>
-    <Description>Vaporsoft design system for WPF: colours, type, spacing, radius, glyphs, icons and control styles generated from the web tokens, plus controls for whole pages (window, page, sidebar, settings rows, table, charts), a file picker, a drop area for files, custom window chrome in six looks with parts to add to its title bar (Vs.Window, Vs.Window.Shoji, .Perch, .Selvedge, .Studio, .Tool), the Layer panel the component snippets place parts with, and copy and code-input behaviours.</Description>
+    <Description>Vaporsoft design system for WPF: colours, type, spacing, radius, glyphs, icons and control styles generated from the web tokens, plus controls for whole pages (window, page, sidebar, settings rows, table, charts), a file picker, a drop area for files, a window in seven looks with parts to add to it (Vs.Window, Vs.Window.Lines, .Bench, .Chamber, .Rack, .Section, .Slide), the Layer panel the component snippets place parts with, and copy and code-input behaviours.</Description>
     <PackageTags>vaporsoft;design-system;wpf;theme;icons</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <Nullable>enable</Nullable>

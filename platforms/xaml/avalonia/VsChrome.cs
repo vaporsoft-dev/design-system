@@ -47,7 +47,7 @@ namespace Vaporsoft
                 if (window.WindowState != WindowState.Normal) return;
                 frame.IsCollapsed = !frame.IsCollapsed;
                 if (window.SizeToContent is SizeToContent.Height or SizeToContent.WidthAndHeight) return;
-                if (frame.IsCollapsed) { (height, least) = (window.Height, window.MinHeight); window.MinHeight = 0; window.Height = frame.BarHeight + 1; }
+                if (frame.IsCollapsed) { (height, least) = (window.Height, window.MinHeight); window.MinHeight = 0; window.Height = frame.RolledHeight; }
                 else { window.Height = height; window.MinHeight = least; }
             }
             // A place on the screen that the window is on, without the taskbar.

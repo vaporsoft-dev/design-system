@@ -13,80 +13,85 @@
 //   content  what goes between the tags
 //   events   name: what happened
 
-const LOOKS = ['System', 'Plate', 'Shoji', 'Perch', 'Selvedge', 'Studio', 'Tool'];
+const LOOKS = ['System', 'Lines', 'Bench', 'Tray', 'Chamber', 'Rack', 'Section', 'Slide'];
+const KEYS = ['Auto', 'All', 'Close', 'None'];
 
 export const CONTROLS = {
   // ---------- whole screens ----------
   AppWindow: {
     base: 'Window', web: 'AppWindow',
-    summary: 'The window of an app: title bar, sidebar, page and status bar.',
-    use: 'As the main window of every app. It draws the title bar and shows toasts.',
+    summary: 'The window of an app: title bar, side panel, page and status bar, in one of seven looks.',
+    use: 'As the main window of every app. It gives each part in Tools its place, and shows toasts.',
     not: 'For a dialog; use Dialog.',
     content: 'The page: an AppPage, or a ContentControl bound to the current one.',
     props: {
-      Mark: ['string', null, 'The kanji on the seal in the title bar.'],
+      Mark: ['string', null, 'The kanji of the app, for the heading of Section.'],
       Subtitle: ['string', null, 'Small text after the title, such as the document or the version.'],
-      Look: [LOOKS, 'System', 'The chrome of the window. System follows the computer: Plate on Windows, Shoji on macOS and Perch on Linux.'],
+      Look: [LOOKS, 'System', 'Which of the seven windows it is. System follows the computer: Tray on Windows, Chamber on macOS and Bench on Linux.'],
+      Note: ['string', null, 'A sentence under the subtitle, in the windows that show the heading of the page: Chamber and Section.'],
+      Keys: [KEYS, 'Auto', 'The window keys. Auto is what the window has by itself: close alone in Bench, and all three in the others. None is for a tiling desktop.'],
+      IsLauncherWide: ['bool', false, 'Shows the names beside the icons in the launcher of Rack.'],
       Menu: ['slot', null, 'A menu bar in the title bar.'],
-      Tools: ['controls', null, 'What stands in the title bar. A part, such as AppMenu, PathBar or AlertKey, goes to its own place in every chrome. Other controls stand before the window keys.'],
+      Tools: ['controls', null, 'The parts of the window. Each, such as AppMenu, ViewSwitcher or AlertKey, goes to the place that the window has for it. Other controls stand before the window keys.'],
       ShowPin: ['bool', false, 'Shows the key that keeps the window on top.'],
       ShowFullScreen: ['bool', false, 'Shows the key for full screen. F11 does the same.'],
       ShowCollapse: ['bool', false, 'Shows the key that rolls the window up to its title bar.'],
       ShowSnap: ['bool', false, 'Shows the key with places on the screen for the window.'],
-      ShowPanelKey: ['bool', false, 'Shows the key that folds the sidebar away.'],
+      ShowPanelKey: ['bool', false, 'Shows the key that folds the side panel away.'],
       IsSidebarOpen: ['bool', true, 'Whether the sidebar shows.', 'TwoWay'],
-      Sidebar: ['slot', null, 'What stands left of the page, usually a Sidebar.'],
-      SidebarWidth: ['double', 240, 'The width of the sidebar.'],
+      Sidebar: ['slot', null, 'What stands in the side panel, usually a Sidebar. For two to six pages a ViewSwitcher in Tools does the same.'],
+      SidebarWidth: ['double', 240, 'The width of the side panel with that Sidebar.'],
       StatusBar: ['slot', null, 'What stands below the page, usually a StatusBar.'],
     },
     example: `<vs:AppWindow xmlns="https://github.com/avaloniaui" xmlns:vs="urn:vaporsoft"
-              Title="Sample" Mark="彰" ShowPanelKey="True" Width="1200" Height="800">
+              Title="Sample" Mark="彰" Subtitle="Overview" Width="1200" Height="800">
   <vs:AppWindow.Tools>
+    <vs:ViewSwitcher>
+      <vs:ChromeKey Icon="home" Text="Overview"/>
+      <vs:ChromeKey Icon="settings" Text="Settings"/>
+    </vs:ViewSwitcher>
     <vs:HistoryKeys CanGoBack="True"/>
-    <vs:CommandField Text="Search or run a command"/>
+    <vs:CommandField Text="Find anything"/>
     <vs:AlertKey Count="3"/>
   </vs:AppWindow.Tools>
-  <vs:AppWindow.Sidebar>
-    <vs:Sidebar SelectedIndex="0">
-      <vs:SidebarItem Icon="home" Title="Overview"/>
-      <vs:SidebarItem Icon="settings" Title="Settings"/>
-    </vs:Sidebar>
-  </vs:AppWindow.Sidebar>
   <vs:AppPage Title="Overview"/>
 </vs:AppWindow>`,
   },
   // ---------- the title bar and what you add to it (behaviour in shared/VsTitleBar.cs and shared/ChromeParts.cs) ----------
   VsTitleBar: {
     base: 'Panel', web: 'WindowChrome',
-    summary: 'The title bar of a window, in one of six chromes.',
+    summary: 'The title bar of a window, in one of seven looks.',
     use: 'In a window that is not an AppWindow.',
     not: 'In an AppWindow, which has one and the same properties.',
     props: {
-      Look: [LOOKS, 'System', 'The chrome.'],
+      Look: [LOOKS, 'System', 'Which of the seven windows it belongs to.'],
       Title: ['string', null, 'The name of the app or of the document.'],
-      Subtitle: ['string', null, 'Small text after the title. A PathBar takes its place.'],
-      Mark: ['string', '仮', 'The kanji on the seal. Empty hides the seal.'],
+      Subtitle: ['string', null, 'The document or the page. A PathBar takes its place.'],
+      Note: ['string', null, 'A sentence under the subtitle, for the heading of Chamber and Section.'],
+      Mark: ['string', '仮', 'The kanji of the app, for the heading of Section. Empty shows none.'],
       Menu: ['slot', null, 'A menu bar.'],
       Center: ['slot', null, 'A field of your own in the middle of the free space.'],
       Tools: ['controls', null, 'The parts of the bar, and controls of your own before the window keys.'],
       ShowMinimise: ['bool', true, 'Shows the minimise key.'],
       ShowMaximise: ['bool', true, 'Shows the maximise key.'],
       ShowClose: ['bool', true, 'Shows the close key.'],
+      Keys: [KEYS, 'Auto', 'Which of these three the window has. Auto is its own choice: close alone in Bench, and all three in the others.'],
       ShowPin: ['bool', false, 'Shows the key that keeps the window on top.'],
       ShowFullScreen: ['bool', false, 'Shows the key for full screen.'],
-      ShowCollapse: ['bool', false, 'Shows the key that rolls the window up. The Tool chrome always has it.'],
+      ShowCollapse: ['bool', false, 'Shows the key that rolls the window up.'],
       ShowSnap: ['bool', false, 'Shows the key with places on the screen for the window.'],
-      ShowPanelKey: ['bool', false, 'Shows the key that folds the sidebar away.'],
+      ShowPanelKey: ['bool', false, 'Shows the key that folds the side panel away.'],
       IsActive: ['bool', true, 'Whether the window is in use.'],
       IsMaximised: ['bool', false, 'Whether the window is maximised.'],
       IsFullScreen: ['bool', false, 'Whether the window fills the screen.'],
       IsPinned: ['bool', false, 'Whether the window stays on top.'],
       IsCollapsed: ['bool', false, 'Whether the window is rolled up to this bar.'],
-      SidebarWidth: ['double', 0, 'The width of the sidebar below, or 0 for none. The Shoji chrome runs it up through the bar.'],
-      IsSidebarOpen: ['bool', true, 'Whether the sidebar shows.', 'TwoWay'],
+      SidebarWidth: ['double', 0, 'The width of the side panel when the app fills it itself, or 0 for the one that the window has.'],
+      IsSidebarOpen: ['bool', true, 'Whether the side panel shows.', 'TwoWay'],
+      IsLauncherWide: ['bool', false, 'Shows the names beside the icons in the launcher of Rack.'],
     },
     events: { ActionRequested: 'A window key, or a place on the screen, was chosen.' },
-    example: `<vs:VsTitleBar Look="Plate" Title="Sample" Mark="彰" ShowPin="True">
+    example: `<vs:VsTitleBar Look="Tray" Title="Sample" Mark="彰" ShowPin="True">
   <vs:VsTitleBar.Tools>
     <vs:LockSwitch/>
     <vs:AlertKey Count="3"/>
@@ -104,22 +109,23 @@ export const CONTROLS = {
       Hint: ['string', null, 'The shortcut, such as Ctrl K.'],
       Count: ['int', 0, 'A number: beside a text, in the corner of a square key. 0 shows none.'],
       IsOn: ['bool', false, 'Whether what it switches is on.'],
-      Menu: ['flyout', null, 'A menu that it opens.'],
+      Open: ['int', 0, 'How many windows of this place are open, up to 3: the marks on its edge in the launcher of Rack.'],
+      Menu: ['flyout', null, 'A menu that it opens. On a page or a document it opens by the other mouse button.'],
     },
     example: '<vs:ChromeKey Icon="settings" Text="Settings"/>',
   },
   AppMenu: {
     base: 'ChromeKey', web: 'ChromeParts',
-    summary: 'The mark and name of the app as one key, with an arrow because it opens a menu.',
-    use: 'In AppWindow.Tools, for what belongs to the whole app: settings, updates, about. It takes the place of the seal and the title.',
+    summary: 'The name of the app with an arrow, because it opens a menu.',
+    use: 'In AppWindow.Tools, for what belongs to the whole app: settings, updates, about. It takes the place of the title.',
     not: 'For a menu bar with File and Edit; use AppWindow.Menu.',
-    props: { Mark: ['string', null, 'The kanji on the seal. The mark of the window when it is not set.'] },
+    props: {},
     example: '<vs:AppMenu><vs:AppMenu.Menu><MenuFlyout><MenuItem Header="Settings"/><MenuItem Header="About Sample"/></MenuFlyout></vs:AppMenu.Menu></vs:AppMenu>',
   },
   CommandField: {
     base: 'ChromeKey', web: 'ChromeParts',
     summary: 'A field in the title bar that opens the command palette or a search.',
-    use: 'In AppWindow.Tools, when an app has many commands. Handle Click or bind Command.',
+    use: 'In AppWindow.Tools, when an app has a search or many commands. Where there is no room for a field it is a key. Handle Click or bind Command.',
     not: 'To type in; use SearchField on the page.',
     props: {},
     example: '<vs:CommandField Text="Search or run a command" Hint="Ctrl K"/>',
@@ -158,22 +164,23 @@ export const CONTROLS = {
   },
   LoomProgress: {
     base: 'Panel', web: 'ChromeParts',
-    summary: 'Work in the background as nine squares that fill one after the other.',
+    summary: 'Work in the background: nine squares that fill one after the other, or a bar with its name where there is room.',
     use: 'In AppWindow.Tools, for work that goes on while you change pages.',
     not: 'On a page; use Meter with the look Loom.',
     props: {
       Value: ['double', 0, 'How much is done, from 0 to 100.'],
-      Text: ['string', null, 'The text beside it. Without one it is the percentage.'],
+      Title: ['string', null, 'What is going on, such as Exporting.'],
+      Text: ['string', null, 'How far it is. Without one it is the percentage.'],
     },
-    example: '<vs:LoomProgress Value="62"/>',
+    example: '<vs:LoomProgress Title="Exporting" Value="62"/>',
   },
-  PlateId: {
+  DocumentId: {
     base: 'Panel', web: 'ChromeParts',
-    summary: 'A document number between two corner marks.',
+    summary: 'The number of the app or of a document, in mono.',
     use: 'In AppWindow.Tools, when documents have a number.',
     not: 'For the version of the app; use the status bar.',
     props: { Text: ['string', null, 'The number, such as VS-AK-01.'] },
-    example: '<vs:PlateId Text="VS-AK-01"/>',
+    example: '<vs:DocumentId Text="VS-AK-01"/>',
   },
   HistoryKeys: {
     base: 'Panel', web: 'ChromeParts',
@@ -207,26 +214,29 @@ export const CONTROLS = {
     not: 'For the main pages; use Sidebar or ViewSwitcher.',
     content: 'ChromeKeys with a Text, or set ItemsSource.',
     props: {},
-    example: '<vs:PathBar><vs:ChromeKey Text="Studio"/><vs:ChromeKey Text="Exports"/></vs:PathBar>',
+    example: '<vs:PathBar><vs:ChromeKey Text="Library"/><vs:ChromeKey Text="Kitchen"/></vs:PathBar>',
   },
   ViewSwitcher: {
     base: 'ChromeGroup', web: 'ChromeParts',
-    summary: 'The two to five main pages of an app, in the title bar.',
-    use: 'In AppWindow.Tools of an app without a sidebar.',
-    not: 'For more than five pages; use Sidebar.',
-    content: 'ChromeKeys with an Icon and a Text. The texts hide when the window gets narrow.',
+    summary: 'The two to six main pages of an app. Each window shows them its own way: in the bar, down the side, in a launcher or as a pager.',
+    use: 'In AppWindow.Tools, for the main navigation.',
+    not: 'For more than six pages, or pages in groups; use Sidebar.',
+    content: 'ChromeKeys with an Icon and a Text. A Count shows how much is in a page.',
     props: {},
-    example: '<vs:ViewSwitcher SelectedIndex="0"><vs:ChromeKey Icon="grid" Text="Library"/><vs:ChromeKey Icon="layers" Text="Recipes"/></vs:ViewSwitcher>',
+    example: '<vs:ViewSwitcher SelectedIndex="0"><vs:ChromeKey Icon="grid" Text="Library" Count="128"/><vs:ChromeKey Icon="layers" Text="Recipes"/></vs:ViewSwitcher>',
   },
   ChromeTabs: {
     base: 'ChromeGroup', web: 'ChromeParts',
-    summary: 'Open documents in the title bar, with a key for a new one.',
+    summary: 'The open documents, as tabs or as a list, with a key for a new one.',
     use: 'In AppWindow.Tools, when one window holds several documents.',
     not: 'For views of one thing on a page; use TabControl.',
-    content: 'ChromeKeys with a Text, or set ItemsSource.',
-    props: { ShowAdd: ['bool', false, 'Shows the key for a new document.'] },
-    events: { Added: 'The key for a new document was pressed.' },
-    example: '<vs:ChromeTabs ShowAdd="True"><vs:ChromeKey Text="Chest"/><vs:ChromeKey Text="Lantern"/></vs:ChromeTabs>',
+    content: 'ChromeKeys with a Text and an Icon, or set ItemsSource.',
+    props: {
+      ShowAdd: ['bool', false, 'Shows the key for a new document.'],
+      ShowClose: ['bool', false, 'Shows a cross in each tab. Handle Closed, and take the document away yourself.'],
+    },
+    events: { Added: 'The key for a new document was pressed.', Closed: 'The cross of a document was pressed. The number says which one, from 0.' },
+    example: '<vs:ChromeTabs ShowAdd="True" ShowClose="True"><vs:ChromeKey Icon="file/png" Text="Chest"/><vs:ChromeKey Icon="file/png" Text="Lantern"/></vs:ChromeTabs>',
   },
   AppPage: {
     base: 'ItemsControl', web: 'AppPage',
@@ -546,7 +556,10 @@ export const CONTROLS = {
     use: 'In AppWindow.StatusBar, for state that is always true: connection, counts, version.',
     not: 'For a message that passes; use a toast.',
     content: 'Status elements or text, from the left.',
-    props: { End: ['slot', null, 'What stands at the far end.'] },
+    props: {
+      End: ['slot', null, 'What stands at the far end.'],
+      Look: [['Bar', 'Float', 'List', 'Plain'], 'Bar', 'How it is drawn. A window sets it for the one in AppWindow.StatusBar.'],
+    },
     example: `<vs:StatusBar End="1.4.1"><vs:Status Kind="Ok">Connected</vs:Status><TextBlock Text="312 processes"/></vs:StatusBar>`,
   },
   PlatformBadge: {
@@ -942,7 +955,9 @@ export const CONTROLS = {
 // Allowed values used by more than one property become one enum.
 export const ENUMS = {
   'Neutral,Ok,Warn,Danger,Info': ['StatusKind', 'What a state means.', ['Nothing special.', 'Good or done.', 'Needs attention.', 'Wrong or failed.', 'Worth knowing.']],
-  'System,Plate,Shoji,Perch,Selvedge,Studio,Tool': ['WindowLook', 'The chrome of a window.', ['The one for the computer the app runs on: Plate, Shoji or Perch.', 'For Windows: cells split by hairlines, and a carmine frame.', 'For macOS: the sidebar runs up through the bar and holds three square lights.', 'For Linux: one tall bar with the pages in the middle.', 'Our own: a dark spine down the left with the name and the pages.', 'Our own: an ink bar in both themes.', 'For a small palette: a low bar that rolls up.']],
+  'System,Lines,Bench,Tray,Chamber,Rack,Section,Slide': ['WindowLook', 'The seven windows.', ['The one for the computer the app runs on: Tray, Chamber or Bench.', 'For tiling and light Linux desktops: boxes drawn with one line, their names on it.', 'For GNOME: one calm bar with the pages in the middle, and the open files under it.', 'For Windows: the page is a sheet in a tray, with the pages down the left.', 'For macOS: a side panel that floats inside the window and holds its keys.', 'After the Unity launcher: places flush with the left edge, under a thin panel.', 'Our own: it opens like a section of vaporsoft.dev, with a big title and a numbered pager.', 'Our own: the page between four crop marks, and one instrument over it.']],
+  'Auto,All,Close,None': ['WindowKeys', 'The keys of a window: minimise, maximise and close.', ['What the window has by itself.', 'All three.', 'Close alone.', 'None, for a desktop that has keys of its own for this.']],
+  'Bar,Float,List,Plain': ['StatusBarLook', 'How a status bar is drawn.', ['Across the foot of a window.', 'A small one that lies on the page.', 'One fact below the other.', 'Only its words, where something else draws the frame.']],
   'System,Light,Dark': ['ThemeChoice', 'The theme of an app.', ['The theme of the computer.', 'Always light.', 'Always dark.']],
   'Bar,Segments,Loom': ['MeterLook', 'How a meter is drawn.', ['One bar.', 'A row of segments.', 'Three by three squares.']],
   'None,Ascending,Descending': ['SortOrder', 'How a column is sorted.', ['Not.', 'From low to high.', 'From high to low.']],

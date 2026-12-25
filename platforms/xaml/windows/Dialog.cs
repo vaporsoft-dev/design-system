@@ -331,10 +331,9 @@ sealed partial class DialogLayer : Grid
     // The title bar stays free, so that the window can still be moved and closed.
     void Fill()
     {
-        var bar = Bar;
-        double left = bar?.Spine?.ActualWidth ?? 0, top = bar?.ActualHeight ?? 0;
-        (_popup.HorizontalOffset, _popup.VerticalOffset) = (left, top);
-        (Width, Height) = (Math.Max(0, _window.Size.Width - left), Math.Max(0, _window.Size.Height - top));
+        var top = Bar is { } bar ? bar.Stage?.BarBottom ?? bar.ActualHeight : 0;
+        _popup.VerticalOffset = top;
+        (Width, Height) = (_window.Size.Width, Math.Max(0, _window.Size.Height - top));
     }
 
     void Dim(bool on) => Background = on ? VaporsoftTheme.BrushOf("Scrim", ActualTheme) : new SolidColorBrush(Microsoft.UI.Colors.Transparent);
