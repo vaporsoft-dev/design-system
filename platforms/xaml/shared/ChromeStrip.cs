@@ -251,7 +251,14 @@ internal sealed partial class ChromeStrip : Panel
         Join();
         Needed = Long(gone, least: false);
         var lost = _items.Where(i => gone.Contains(i) && HasEntries(i)).Select(i => i.Element!).ToList();
-        if (!lost.SequenceEqual(Lost)) { Lost = lost; Losing?.Invoke(); }
+        if (!lost.SequenceEqual(Lost))
+        {
+            var more = HasMore;
+            Lost = lost;
+            Losing?.Invoke();
+            // The More key came or went by this, so the row is measured with it. It can't ask for that while it is measured.
+            if (HasMore != more) return MeasureOverride(availableSize);
+        }
         foreach (var item in _items) item.Name?.Measure(new(double.PositiveInfinity, double.PositiveInfinity));
 
         var length = double.IsInfinity(room) ? Long([], least: false) : room;

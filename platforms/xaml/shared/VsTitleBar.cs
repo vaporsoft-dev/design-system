@@ -87,7 +87,7 @@ public partial class VsTitleBar
     /// <summary>The window that shows: System is the one of the computer.</summary>
     internal WindowLook Shown => Look == WindowLook.System ? ChromeLook.Natural : Look;
     internal ChromeStrip Row => _strip;
-    IEnumerable<ChromeStrip> Strips => _stage == null ? [_strip] : [_strip, .. _stage.Strips];
+    ChromeStrip[] Strips => _stage == null ? [_strip] : [_strip, .. _stage.Strips];
 
     void Init()
     {
@@ -208,14 +208,14 @@ public partial class VsTitleBar
             if (string.IsNullOrEmpty(Title) || Has(ChromeRole.App) || Has(ChromeRole.Path) && look.Window is WindowLook.Bench or WindowLook.Lines) placed.Remove(ChromeRole.Name);
             if (string.IsNullOrEmpty(Subtitle) || Has(ChromeRole.Path)) placed.Remove(ChromeRole.Note);
 
-            IEnumerable<(Slot, Element?)> Of(RowPlan plan, Slot slot)
+            (Slot, Element?)[] Of(RowPlan plan, Slot slot)
             {
                 switch (slot.Role)
                 {
                     case ChromeRole.Space or ChromeRole.Split or ChromeRole.Label: return [(slot, slot.Role == ChromeRole.Label ? Label(slot.Text!) : null)];
-                    case ChromeRole.Rest: return parts.Where(p => !placed.Contains(p.Role)).Select(p => (new Slot(p.Role, p.Role == ChromeRole.Field ? KeyForm.Field : KeyForm.Plain), (Element?)p.Element));
+                    case ChromeRole.Rest: return [.. parts.Where(p => !placed.Contains(p.Role)).Select(p => (new Slot(p.Role, p.Role == ChromeRole.Field ? KeyForm.Field : KeyForm.Plain), (Element?)p.Element))];
                     case ChromeRole.More: return [(slot, _more)];
-                    case ChromeRole.Extra: return Extra.Where(IsOn).Select(r => (new Slot(r), (Element?)_keys[r]));
+                    case ChromeRole.Extra: return [.. Extra.Where(IsOn).Select(r => (new Slot(r), (Element?)_keys[r]))];
                     case ChromeRole.Minimise or ChromeRole.Maximise or ChromeRole.Close: return IsOn(slot.Role) ? [(slot, _keys[slot.Role])] : [];
                     case ChromeRole.Name: return placed.Contains(slot.Role) ? [(slot, ChromeKey.Wordmark(Title!, Skin))] : [];
                     case ChromeRole.Note: return placed.Contains(slot.Role) ? [(slot, Small(Subtitle!))] : [];
@@ -224,7 +224,7 @@ public partial class VsTitleBar
                     case ChromeRole.Panel: return ShowPanelKey && (_stage?.HasSide ?? SidebarWidth > 0) ? [(slot, PanelKey())] : [];
                     case ChromeRole.Heading: return Subtitle is { Length: > 0 } || Title is { Length: > 0 } ? [(slot, plan.Spot == Spot.Head ? Heading() : _heading = HeadingInBar(look))] : [];
                     case ChromeRole.Status or ChromeRole.Sidebar: return _stage?.Holds(slot.Role) == true ? [(slot, null)] : [];
-                    default: return parts.Where(p => p.Role == slot.Role).Select(p => (slot, (Element?)p.Element));
+                    default: return [.. parts.Where(p => p.Role == slot.Role).Select(p => (slot, (Element?)p.Element))];
                 }
             }
 

@@ -355,7 +355,7 @@ public sealed partial class VsWindowStage : Panel
         if (side && _has.Side && !shown.Contains(_side!)) { shown.Add(_side!); Quiet(); }
         if (foot && strips.Values.Any(s => shown.Contains(s) && s.Plan.Slots.Any(x => x.Role == ChromeRole.Status))) shown.Add(_foot!);
         var were = strips.Values.Where(Chrome.Shows).ToHashSet();
-        foreach (var element in strips.Values.Concat<Element>([_paper, _panel, _line, _side!, _page!, _foot!, .. _crop]))
+        foreach (var element in (Element[])[.. strips.Values, _paper, _panel, _line, _side!, _page!, _foot!, .. _crop])
             if (Chrome.Shows(element) != shown.Contains(element)) Chrome.Show(element, shown.Contains(element));
         if (!were.SetEquals(strips.Values.Where(Chrome.Shows))) bar.Refold();
         return new(wide, high);
