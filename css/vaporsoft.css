@@ -4516,6 +4516,8 @@ html[data-theme-fx=open]::view-transition-new(root){animation:vm-open .48s var(-
 /* names in the bar go before keys do */
 .is-tight .seg button>span,.is-tight .tabs.sv-plate button>span{display:none}
 .vc.is-slim>.vc-nm,.vc.is-slim .vc-s{display:none}
+.vw .vc.is-slim{gap:4px;padding-left:8px}
+.vw .vc.is-slim .vc-ctl:not(.sv-dot,.sv-box)>.vc-b[data-act]{width:28px}
 
 /* ---------- 6  small ----------
    .is-small: js/vaporsoft.js sets it below 560 px. data-vw-small on the frame keeps it, for a tool window. */
