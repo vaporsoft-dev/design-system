@@ -18,7 +18,7 @@
 .vwx-panel legend { float: left; width: 100%; padding: 0 0 6px; font: 500 11px/1.2 var(--font-mono); color: var(--mute); }
 .vwx-panel legend ~ * { clear: both; }
 .vwx-panel select { width: 100%; height: 32px; padding: 0 8px; border: 1px solid var(--line-strong); border-radius: 0; background: var(--panel); color: var(--ink); font: inherit; }
-.vwx-count { flex: 1; color: var(--mute); font: 400 11px/1 var(--font-mono); }
+.vwx-count { flex: 1; min-width: max-content; color: var(--mute); font: 400 11px/1 var(--font-mono); }
 .vwx-check { display: flex; align-items: center; gap: 8px; min-height: 28px; cursor: pointer; }
 .vwx-check:hover { color: var(--carmine); }
 .vwx-check input { flex: none; appearance: none; width: 14px; height: 14px; margin: 0; border: 1px solid var(--line-strong); border-radius: 0; background: var(--panel); cursor: pointer; }
@@ -36,6 +36,8 @@
 .vwx-pane figure { margin: 0; }
 .vwx-pane figure + figure { margin-top: 28px; }
 .vwx-pane figcaption { margin: 0 0 10px; font: 500 11px/1.2 var(--font-mono); color: var(--mute); }
+/* A window here has a height of its own, as on a screen. */
+.vwx-w > .vw:not(.is-min) { height: 600px; }
 /* Room for the crop marks and the menus of a window. */
 .vwx-w { padding: 12px; margin: -4px; box-sizing: content-box; }
 .vwx-pane figure:last-child .vwx-w { min-height: 340px; }

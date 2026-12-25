@@ -1,44 +1,49 @@
 # WindowChrome
 
-The title bar and frame of a window of your own. There are six chromes. Each is a look of its own, and none of them owns a feature: what you can add to a bar (app menu, path, tabs, views, read-only switch, pin and the rest) is in ChromeParts and fits all six.
+The window of an app of your own. There are seven. Each lays out the same components in its own way: the frame, the title bar, the side panel and what stands round the page. What you can put in one (app menu, pages, open files, path, search, read-only and the rest) is in ChromeParts, and every part fits all seven.
 
-- **Use it for** the title bar and frame of a real desktop app.
+- **Use it for** the window of a real desktop app.
 - **Not for** a picture of a window on a page; use AppWindow.
-- **Try them** in the Window explorer: every chrome with any parts, in every state, with the code to copy.
+- **Try them** in the Window explorer: every window with any parts, in every state and at any width, with the code to copy.
 
-Use it for desktop-style windows inside a page, for the real window of an Electron, Tauri or WebView2 app, and as the HTML source of the Avalonia, WPF and WinUI 3 chrome (below). Every corner is square and every window key is a square cell; never circles.
+Use it for desktop-style windows inside a page, for the real window of an Electron, Tauri or WebView2 app, and as the HTML source of the Avalonia, WPF and WinUI 3 windows (below).
 
-## Chromes
+## The windows
 
-| Chrome | Class on the `.vc` | For | Bar | What marks the window in use |
+| Window | Class of the frame | For | How it is laid out | Its own settings |
 | --- | --- | --- | --- | --- |
-| Plate | `vc--plate` | Windows | 36 px. Cells split by hairlines, the mark flush in the corner, 46 px caption keys | a carmine line round the frame |
-| Shoji | `vc--shoji` | macOS | 52 px. The side panel runs up through the bar and holds three square lights: close, minimise, zoom | a 2 px carmine line on top |
-| Perch | `vc--perch` | Linux | 48 px, no line under it. Pages in the middle, square plates, Close the one solid plate | Close in full ink |
-| Selvedge | `vc--selvedge`, after a `vc--spine` | our own | 36 px, beside a 46 px dark spine with the mark, the name and the pages | the carmine bar and a carmine corner |
-| Studio | `vc--studio` | our own | 42 px, ink in both themes, display type | the carmine hairline and seal |
-| Tool | `vc--tool` | palettes | 26 px, mono capitals, a grip, collapse and close | full ink |
+| Lines | `vw--lines` | Linux, tiling and light desktops | Boxes drawn with one line, each with its name on the line; mono type and a status line with the name of the app | `vw--tiled`: no window keys |
+| Bench | `vw--bench` | Linux, GNOME | One 48 px bar, the pages in its middle, one boxed close key; the status floats in the corner | the keys to minimise and maximise |
+| Tray | `vw--tray` | Windows 11 | A 48 px bar with a search field; the page is a sheet, its pages stand down the left | |
+| Chamber | `vw--chamber` | macOS | A side panel floats inside the window and holds three square window keys; tools in one group | |
+| Rack | `vw--rack` | Unity | A 52 px launcher flush with the left edge, under a 36 px panel; a mark on the edge for each open window of a place | `vw--wide`: names in the launcher |
+| Section | `vw--section` | our own | Kanji, a big title and one ink line, as a section of vaporsoft.dev opens; the pages are a numbered pager at the right | `is-scrolled`: the heading is folded into the bar |
+| Slide | `vw--slide` | our own | The page between four crop marks, and one floating instrument with every control | `is-idle`: the instrument is a line |
 
-Pick one for the whole app; an app that runs on all three systems can switch between Plate, Shoji and Perch. Tool goes with any of them.
+Pick one for the whole app. An app that runs on all three systems can switch between Tray, Chamber and Bench.
 
-## Parts
+**Small.** Below 560 px a window takes its small form (`.is-small`): Bench puts its pages at the foot, Tray keeps only their icons, Section turns its pager into a row. `data-vw-small` on the frame keeps the small form at any width, for a tool window; `data-vw-small="off"` keeps the full one.
+
+## Parts of the frame
+
+Copy a window from the explorer or from `snippet.html`: the order of the elements is that of the window.
 
 | Part | Markup | Notes |
 | --- | --- | --- |
-| Frame | `<div class="vw">` | Closed on all sides. |
+| Frame | `<div class="vw vw--tray">` | Closed on all sides. The class picks the window. |
 | Shell frame | `.vw.vw--shell` | The frame is the whole host window: it fills its parent, has no shadow, and its edges sit just inside. Its bar is the OS drag region. |
-| Title bar | `<header class="vc vc--plate">` | With the class of its chrome. |
-| Lead (Shoji) | `<div class="vc-lead">` first in the bar, holding the `.vc-ctl` with close, minimise and maximise, and a `.vc-drag` | As wide as the side panel: set `--vw-side` on the frame (190 px). |
-| Spine (Selvedge) | `<div class="vc vc--spine">` before the header, with the seal or app menu and `<span class="vc-nm"><span>Name</span></span>` | The name hides when the window is too low for it. |
-| Side panel | `[data-vw-side]` in the `.vw-body` | `.no-side` on the frame folds it away. |
-| Drag region | `<span class="vc-drag"></span>` | Fills the free space in the bar. Put one wherever the bar needs a grab area; two round a centred field. |
-| Seal, title, subtitle | `.vc-seal` (kanji), `.vc-t`, `.vc-s` | The subtitle shortens first. Shoji and Perch stack them in a `.vc-mid`. |
-| Caption keys | `<div class="vc-ctl">` holding `<button class="vc-b" data-act="…" aria-label="…">` | Always last in the bar (in the lead for Shoji). |
-| Body, status line | `.vw-body`, `.vw-foot` | |
+| Title bar | `<header class="vc vc--tray">` | With the class of its window. |
+| Drag region | `<span class="vc-drag"></span>` | Fills the free space in the bar. Put one wherever the bar needs a grab area; two round something in the middle. |
+| Name | `<span class="vc-nm">nft<b>y</b></span>` | The name as the product marks write it. An app menu takes its place. |
+| Window keys | `<div class="vc-ctl">` holding `<button class="vc-b" data-act="…" aria-label="…">` | One set in three shapes: flat, `.sv-box` (Bench) and `.sv-dot` (Chamber), square in each. |
+| Side panel | `<aside class="vw-side" data-vw-side>` | `.no-side` on the frame folds it away. In Chamber it holds a second bar, `.vc-lead`, with the window keys. |
+| Page | `<main class="vw-page">` with rows (`.vw-tabs`, `.vw-row`) and `<div class="vw-body">` | `.vw-body` is your page, and scrolls. |
+| Heading (Section) | `<div class="vw-head">` with a `sh` | It folds into the bar while the page is scrolled. |
+| Status | `sbar` | A StatusBar, floating in Bench (`sv-float`). |
 | Resize edges | `<div class="vw-edges" aria-hidden="true">` with eight `<i data-edge>`: `n ne e se s sw w nw` | Invisible hit areas with resize cursors; they reach 3 px outside an in-page frame. `.vw-edges.show` hatches them for docs and debugging. |
 | Corner grip, crop marks | `.vw-grip`, `.vw-crop` | See ChromeParts. |
 
-### Caption keys
+### Window keys
 
 | `data-act` | Label | Toggled label | Glyphs (12 px) |
 | --- | --- | --- | --- |
@@ -57,7 +62,8 @@ A key that toggles holds both glyphs, and the frame's state class shows the righ
 | Class | Look |
 | --- | --- |
 | (none) | In use: carmine and full ink. |
-| `.un` | Not in use: the bar drops to the page ground, glyphs and menus to mute, the carmine to grey. |
+| `.un` | Not in use: everything round the page goes grey, the page stays as it is. |
+| `.is-small` | The small form. js/vaporsoft.js sets it by the width of the window. |
 | `.no-side` | The side panel is folded away. |
 | `.is-max` | Maximised: the Restore glyph shows; edges and grip switch off. In a shell the border goes. |
 | `.is-full` | Full screen: no border or shadow, the Exit glyph shows, Maximise hides, edges and grip switch off. |
@@ -71,23 +77,26 @@ A key that toggles holds both glyphs, and the frame's state class shows the righ
 | `data-vw-drag` on `.vw` | The title bar's free space moves the window in the page. A title bar with `tabindex="0"` also moves by arrow keys, 8 px a step, 32 px with Shift. |
 | `data-vw-resize` on `.vw` | The edges and grip resize the window in the page. Give it a size. |
 | Double-click on the title bar | Maximise or Restore, when the frame has a `max` key and isn't full screen. |
-| `vs:window` (CustomEvent from `.vw`, bubbles, cancelable) | Sent by every caption key. `detail.action` is `minimise`, `maximise`, `restore`, `close`, `pin`, `fullscreen`, `collapse` or `snap` (with `detail.zone`, the place as shares of the screen: `{ x, y, w, h }`); `detail.frame` and `detail.button` are the elements. The edges and grip send `resize` with `detail.edge`. Call `preventDefault()` to act on a real window instead of the page's own response. |
+| `vs:window` (CustomEvent from `.vw`, bubbles, cancelable) | Sent by every window key. `detail.action` is `minimise`, `maximise`, `restore`, `close`, `pin`, `fullscreen`, `collapse` or `snap` (with `detail.zone`, the place as shares of the screen: `{ x, y, w, h }`); `detail.frame` and `detail.button` are the elements. The edges and grip send `resize` with `detail.edge`. Call `preventDefault()` to act on a real window instead of the page's own response. |
 | `vs:window-state` (dispatch it on the frame) | Tells the chrome the real state: `detail` is `{ maximised, fullscreen, focused, minimised }`, any of them. It sets the classes and the keys' labels (Maximise or Restore, Full screen or Exit full screen, Collapse or Expand). |
 
 The keys of the parts (menus, side panel, snap places, More) are in ChromeParts.
+
+The heading of Section folds away and comes back with the scroll of `.vw-body`, and the instrument of Slide steps back to a line when nothing moves for 4 seconds.
 
 With no host, the page answers each action itself: minimise and collapse fold the window to its bar, maximise toggles `.is-max`, close hides the body (click to reopen), pin toggles `aria-pressed`, and full screen uses the browser's Fullscreen API on the window (on the whole page for `.vw--shell`). Clicking a window brings it forward among its siblings.
 
 ## Web
 
 ```html
-<div class="vw" data-vw-drag data-vw-resize style="width:640px;height:400px">
-  <header class="vc vc--plate">
-    <span class="vc-seal" lang="ja" aria-hidden="true">仮</span><span class="vc-t">Kata</span>
+<div class="vw vw--tray" data-vw-drag data-vw-resize style="width:960px;height:600px">
+  <header class="vc vc--tray">
+    <span class="vc-nm">kat<b>a</b></span>
     <span class="vc-drag"></span>
     <div class="vc-ctl">…<button class="vc-b" type="button" data-act="close" aria-label="Close">…</button></div>
   </header>
-  <div class="vw-body">…</div>
+  <aside class="vw-side" data-vw-side><nav class="sb" aria-label="Pages">…</nav></aside>
+  <main class="vw-page"><div class="vw-body">…</div></main>
   <div class="vw-edges" aria-hidden="true"><i data-edge="n"></i>…<i data-edge="nw"></i></div>
 </div>
 ```
@@ -121,14 +130,14 @@ frame.addEventListener('vs:window', async (e) => {
 });
 ```
 
-The shell's bar (and the spine of Selvedge) has `app-region: drag`, and every button, link, field, label, tab and menu item in it has `no-drag`, so Electron and WebView2 move the window natively. Add `.vc-nodrag` to anything else in the bar that must take clicks. Tauri uses `data-tauri-drag-region` instead, which only works on the element that carries it: put it on the `.vc`, its seal and title, and each `.vc-drag`.
+The shell's bar has `app-region: drag`, and every button, link, field, label, tab and menu item in it has `no-drag`, so Electron and WebView2 move the window natively. Add `.vc-nodrag` to anything else in the bar that must take clicks. Tauri uses `data-tauri-drag-region` instead, which only works on the element that carries it: put it on the `.vc`, its name, and each `.vc-drag`.
 
 ## Avalonia, WPF and WinUI 3
 
 `vs:AppWindow` is a window with all of this. Its properties have the same names on the three platforms:
 
 ```xml
-<vs:AppWindow Title="Akira" Subtitle="cpu.package" Mark="彰" Look="Plate" ShowPin="True" ShowSnap="True" ShowPanelKey="True">
+<vs:AppWindow Title="Akira" Subtitle="CPU package" Note="Once a second" Mark="彰" Look="Tray" ShowPin="True" ShowSnap="True" ShowPanelKey="True">
   <vs:AppWindow.Tools>
     <vs:AppMenu Menu="…"/>
     <vs:HistoryKeys CanGoBack="True"/>
@@ -141,28 +150,30 @@ The shell's bar (and the spine of Selvedge) has `app-region: drag`, and every bu
 
 | Property | What it does |
 | --- | --- |
-| `Look` | `Plate`, `Shoji`, `Perch`, `Selvedge`, `Studio` or `Tool`. `System`, the default, is Plate on Windows, Shoji on macOS and Perch on Linux. It can change while the window shows. |
-| `Title`, `Subtitle`, `Mark` | The name, a second text and the kanji on the seal. |
+| `Look` | `Lines`, `Bench`, `Tray`, `Chamber`, `Rack`, `Section` or `Slide`. `System`, the default, is Tray on Windows, Chamber on macOS and Bench on Linux. It can change while the window shows. |
+| `Title`, `Subtitle`, `Note`, `Mark` | The name of the app, the page or document, a sentence about it (Chamber and Section show it), and the kanji of the app (Section). |
+| `Keys` | The window keys: `Auto` (close alone in Bench, all three elsewhere), `All`, `Close`, or `None` for a tiling desktop. |
+| `IsLauncherWide` | Names in the launcher of Rack. |
 | `Menu` | A menu bar. |
-| `Tools` | The parts of ChromeParts and controls of your own. Write them in any order: the chrome knows where each part goes. |
+| `Tools` | The parts of ChromeParts and controls of your own. Write them in any order: the window knows where each part goes, in its bar, its side panel or beside the page. |
 | `ShowPin`, `ShowFullScreen`, `ShowCollapse`, `ShowSnap`, `ShowPanelKey` | The keys that are not there by themselves. |
-| `Sidebar`, `SidebarWidth`, `IsSidebarOpen` | The side panel. In Shoji it runs up through the bar. |
-| `StatusBar` | The status line. |
+| `Sidebar`, `SidebarWidth`, `IsSidebarOpen` | A Sidebar of your own in the side panel, for an app with more places than pages. For two to six pages use a `ViewSwitcher` in `Tools`: every window has its own way to show it. |
+| `StatusBar` | The status line. The window gives it its form (`StatusBar.Look`). |
 
-The bar is a control of its own, `vs:VsTitleBar`, drawn by the same code on all three (`platforms/xaml/shared`). It reports with `ActionRequested` what a key asks for (`Minimise`, `Maximise`, `Restore`, `Close`, `Pin`, `FullScreen`, `Collapse`, or `Snap` with its `Zone`) and shows the state it is given in `IsActive`, `IsMaximised`, `IsFullScreen`, `IsPinned` and `IsCollapsed`. When it gets narrow, its parts move under a More key.
+The windows are drawn by the same code on all three (`platforms/xaml/shared`): `VsWindowStage` lays out the window from the plans in `ChromeLook.cs`, and `vs:VsTitleBar` gives each part to its row. The bar reports with `ActionRequested` what a key asks for (`Minimise`, `Maximise`, `Restore`, `Close`, `Pin`, `FullScreen`, `Collapse`, or `Snap` with its `Zone`) and shows the state it is given in `IsActive`, `IsMaximised`, `IsFullScreen`, `IsPinned` and `IsCollapsed`. Below 560 px a window takes its small form, and what has no room moves under a More key.
 
 For a window that is no `AppWindow`:
 
 - **Avalonia:** put a `vs:VsWindowFrame` in it, with the properties above and `Center` and `Footer`, and set `DrivesWindow="True"`, or call `VsChrome.Attach(window, frame)`. It turns the system decorations off, moves the window by the bar, resizes it from the edges and `ShowGrip`, and runs the keys. A view model takes the keys with `ActionCommand`; pass `captionKeys: false` then.
-- **WPF:** give it the style `Vs.Window` (Plate), `Vs.Window.Shoji`, `.Perch`, `.Selvedge`, `.Studio` or `.Tool`, and set the properties above on `vs:VsChrome`: `vs:VsChrome.Subtitle="sensors"`, `<vs:VsChrome.Tools>`. Moving, double-click, snapping and edge resizing stay the system's own (`System.Windows.Shell.WindowChrome`). The keys run commands of `VsChrome`, such as `VsChrome.PinCommand`, so a menu can run them too.
-- **WinUI 3:** put a `vs:VsTitleBar` in the first row and call `VsChrome.Attach(window, bar)` after `InitializeComponent()`. The bar becomes the drag region, and the minimise, maximise and close keys become Windows' own, so Windows 11 shows its snap layouts on Maximise. For Selvedge use `AppWindow`: only there the spine has a place.
+- **WPF:** give it the style `Vs.Window` (Tray), `Vs.Window.Lines`, `.Bench`, `.Chamber`, `.Rack`, `.Section` or `.Slide`, and set the properties above on `vs:VsChrome`: `vs:VsChrome.Subtitle="sensors"`, `<vs:VsChrome.Tools>`. Moving, double-click, snapping and edge resizing stay the system's own (`System.Windows.Shell.WindowChrome`). The keys run commands of `VsChrome`, such as `VsChrome.PinCommand`, so a menu can run them too.
+- **WinUI 3:** put a `vs:VsTitleBar` in the first row and call `VsChrome.Attach(window, bar)` after `InitializeComponent()`. The bar becomes the drag region, and the minimise, maximise and close keys become Windows' own, so Windows 11 shows its snap layouts on Maximise. A bar alone holds every part in one row; use `AppWindow` for the whole layout.
 
-Crop marks are for a picture of a window, so a real window has none. WPF can't space letters, so names stand closer there.
+WPF can't space letters, so names stand closer there.
 
 ## Rules
 
-- Caption keys come last in the bar (first in Shoji), in this order: snap, pin, full screen, collapse, minimise, maximise, close.
+- Window keys stand last in the bar (first in Chamber and Rack), in this order: snap, pin, full screen, collapse, minimise, maximise, close.
 - Leave a drag region in every bar. Never fill a bar with controls edge to edge.
-- One chrome for all windows of an app, plus Tool for its palettes.
+- One look for all windows of an app. A palette is the same window in its small form.
 - A bar with parts has a More key (ChromeParts), so nothing is cut when the window is narrow.
-- Loading only the CSS parts: `window-chrome` holds the frame, the chromes and the caption keys, `chrome-parts` the parts.
+- Loading only the CSS parts: `window-chrome` holds the frame, the windows and the window keys, `chrome-parts` the parts; they need the components that the parts are made of.

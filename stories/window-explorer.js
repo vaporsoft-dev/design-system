@@ -1,14 +1,14 @@
 // Window explorer: every chrome with any of the parts, in every state and at any width, and the code for it.
-// It knows no chrome, part, option or state by name: it draws its controls from the lists in scripts/windows, which
+// All windows are around the same app. It knows no chrome, part, option, setting or state by name: it draws its controls from the lists in scripts/windows, which
 // also draw the pages of WindowChrome and ChromeParts. So what is added or changed there is here as well.
 import { CHROMES, STATES, win, xaml } from '../scripts/windows/chromes.js';
 import { GROUPS, PARTS, useGlyphs, withDefaults } from '../scripts/windows/parts.js';
 import { APPS } from '../scripts/windows/samples.js';
 import { formatHtml } from '../scripts/format-html.mjs';
 
-const ALL = 'all', WIDTHS = [360, 640, 960, 1400];
-const start = (chrome) => ({ chrome, theme: 'light', app: '', parts: [...CHROMES[chrome].shows], set: {}, states: [], width: 960, code: 'html' });
-let state; // it stays when Storybook draws the page again
+const ALL = 'all', WIDTHS = [360, 640, 960, 1160, 1400];
+const start = (chrome) => ({ chrome, theme: 'light', app: Object.keys(APPS)[0], parts: null, set: {}, settings: {}, states: [], width: 1160, code: 'html' });
+let state; // it stays when Storybook draws the page again. parts is null while each window has its own.
 
 const el = (tag, props = {}, ...children) => {
   const node = document.createElement(tag);
@@ -59,25 +59,33 @@ export function mountExplorer(host, glyphs, { theme } = {}) {
     const now = (o) => withDefaults(name, state.set[name])[o], put = (o, value) => { state.set = { ...state.set, [name]: { ...state.set[name], [o]: value } }; };
     const box = el('div', { className: 'vwx-options' }, ...Object.entries(part.options).map(([o, def]) => (typeof def.at === 'number'
       ? range(def.label, def, () => now(o), (v) => put(o, v)) : check(def.label, '', () => now(o), (v) => put(o, v)))));
-    marks.push(() => { box.hidden = !state.parts.includes(name); });
+    marks.push(() => { box.hidden = !parts().includes(name); });
     return [box];
+  };
+  /** What can be set on the window itself: shown while that window is. */
+  const own = (chrome, { name, settings }) => {
+    const chosen = () => state.settings[chrome] || [], box = field(name, ...Object.entries(settings).map(([key, { label, note }]) => check(label, note, () => chosen().includes(key), (on) => { state.settings = { ...state.settings, [chrome]: turn(chosen(), key, on) }; })));
+    marks.push(() => { box.hidden = !Object.keys(settings).length || (state.chrome !== chrome && state.chrome !== ALL); });
+    return box;
   };
   const field = (title, ...inner) => el('fieldset', {}, el('legend', {}, title), ...inner);
   const act = (label, run) => el('button', { type: 'button', className: 'vwx-btn', onclick: () => { run(); update(); } }, label);
 
-  const app = el('select', { ariaLabel: 'App', onchange: () => { state.app = app.value; update(); } }, el('option', { value: '' }, 'Its usual app'), ...Object.entries(APPS).map(([key, a]) => el('option', { value: key }, a.name)));
+  const app = el('select', { ariaLabel: 'App', onchange: () => { state.app = app.value; update(); } }, ...Object.entries(APPS).map(([key, a]) => el('option', { value: key }, a.name)));
   marks.push(() => { app.value = state.app; });
   const count = el('span', { className: 'vwx-count' });
+  const partsOf = (chrome) => state.parts || CHROMES[chrome].shows, parts = () => partsOf(first());
   const first = () => (state.chrome === ALL ? Object.keys(CHROMES)[0] : state.chrome);
   const panel = el('form', { className: 'vwx-panel', onsubmit: (e) => e.preventDefault() },
-    el('div', { className: 'vwx-row' }, el('b', {}, 'Parts'), count, act('All', () => { state.parts = Object.keys(PARTS); }), act('None', () => { state.parts = []; }), act('Usual', () => { state.parts = [...CHROMES[first()].shows]; })),
+    el('div', { className: 'vwx-row' }, el('b', {}, 'Parts'), count, act('All', () => { state.parts = Object.keys(PARTS); }), act('None', () => { state.parts = []; }), act('Its own', () => { state.parts = null; })),
+    ...Object.entries(CHROMES).map(([key, c]) => own(key, c)),
     ...Object.entries(GROUPS).map(([key, [, title]]) => field(title, ...Object.entries(PARTS).filter(([, p]) => p.group === key).flatMap(([name, p]) =>
-      [check(p.name, p.note, () => state.parts.includes(name), (on) => { state.parts = turn(state.parts, name, on); }), ...options(name, p)]))),
+      [check(p.name, p.note, () => parts().includes(name), (on) => { state.parts = turn(parts(), name, on); }), ...options(name, p)]))),
     field('State', ...Object.entries(STATES).map(([name, [title, note]]) => check(title, note, () => state.states.includes(name), (on) => { state.states = turn(state.states, name, on); }))),
     field('App', app));
 
   const bar = el('div', { className: 'vwx-bar' },
-    choice('Chrome', [...Object.entries(CHROMES).map(([key, c]) => [key, c.name]), [ALL, 'Compare']], () => state.chrome, (v) => { state.chrome = v; }),
+    choice('Window', [...Object.entries(CHROMES).map(([key, c]) => [key, c.name]), [ALL, 'Compare']], () => state.chrome, (v) => { state.chrome = v; }),
     choice('Theme', [['light', 'Light'], ['dark', 'Dark'], ['both', 'Both']], () => state.theme, (v) => { state.theme = v; }),
     range('Width', { min: 260, max: WIDTHS.at(-1), step: 10 }, () => state.width, (v) => { state.width = v; }, ' px'),
     choice('Widths', WIDTHS.map((w) => [w, String(w)]), () => state.width, (v) => { state.width = v; }),
@@ -94,17 +102,17 @@ export function mountExplorer(host, glyphs, { theme } = {}) {
     choice('Code', [['html', 'HTML'], ['xaml', 'Avalonia, WPF, WinUI 3']], () => state.code, (v) => { state.code = v; }), copy), pre);
 
   const draw = (chrome) => {
-    const own = CHROMES[chrome], a = APPS[state.app || own.app], cls = state.states.filter((s) => s !== 'no-side' || a.side).join(' '), side = a.side ? a.side() : '';
+    const c = CHROMES[chrome], a = APPS[state.app], small = state.states.includes('is-small') ? ' data-vw-small' : '';
     return {
-      title: `${own.name} · ${own.system}`,
-      html: win(chrome, state.parts, a, { set: state.set, body: a.body(), side, cls, edges: 'on', attrs: ' data-vw-resize' }),
-      xaml: xaml(chrome, state.parts, a, { set: state.set, side: !!side, states: state.states }),
+      title: `${c.name} · ${c.system}`,
+      html: win(chrome, partsOf(chrome), a, { set: state.set, settings: state.settings[chrome], cls: state.states.join(' '), edges: 'on', attrs: ` data-vw-resize${small}` }),
+      xaml: xaml(chrome, partsOf(chrome), a, { set: state.set, states: state.states, settings: state.settings[chrome] }),
     };
   };
 
   function update() {
     for (const mark of marks) mark();
-    count.textContent = `${state.parts.length}/${Object.keys(PARTS).length}`;
+    count.textContent = `${parts().length}/${Object.keys(PARTS).length}`;
     const shown = (state.chrome === ALL ? Object.keys(CHROMES) : [state.chrome]).map(draw), themes = state.theme === 'both' ? ['light', 'dark'] : [state.theme];
     pre.textContent = shown.map((s) => (shown.length > 1 ? `<!-- ${s.title} -->\n` : '') + (state.code === 'html' ? formatHtml(s.html) : s.xaml)).join('\n\n');
     // The windows are drawn again only when they change, so a menu that is open stays open while the width moves.

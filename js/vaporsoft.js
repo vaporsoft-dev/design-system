@@ -142,7 +142,7 @@
     // Plain tags toggle when they are links.
     if ((el = closest(t, 'a.tag'))) { el.classList.toggle('on'); return; }
     // The side panel key of a window. The key itself is a toggle button, below.
-    if ((el = closest(t, '.vc-k[data-vw-panel]')) && closest(el, '.vw')) closest(el, '.vw').classList.toggle('no-side', el.getAttribute('aria-pressed') === 'true');
+    if ((el = closest(t, '[data-vw-panel]')) && closest(el, '.vw')) closest(el, '.vw').classList.toggle('no-side', el.getAttribute('aria-pressed') === 'true');
     // Stand-alone toggle buttons.
     if ((el = closest(t, '.btn[aria-pressed],button[aria-pressed]'))) {
       if (!disabled(el)) { var on = el.getAttribute('aria-pressed') !== 'true'; el.setAttribute('aria-pressed', on); el.classList.toggle('on', on); }
@@ -1606,39 +1606,49 @@
   each('lckd', function (el) { lockSet(el, el.classList.contains('is-locked')); });
   window.vsLock = { set: lockSet };
 
-  // ---- Chrome parts that don't fit (components/ChromeParts) ---------------------
-  // A bar with a More key (.vc-more) keeps what fits in its own width. First the views lose their names,
-  // then the parts below go, in this order, and what they do moves into the menu of the More key. At last the name goes.
-  var VW_GIVE = ['.vc-s', '.vc-acct', '.vc-id', '.vc-loom', '.vc-menu', '.vc-k:has(>.vc-n)', '.vc-mw:has(>[data-act=snap])', '[data-act=full]', '[data-act=fold]', '.vc-mw:has(>.vc-tk)', '[data-vw-panel]', '.vc-tabs', '.vc-find', '.vc-path', '.vc-tk', '.vc-views', '.vc-g', '[data-act=pin]',
-    '.vc>:not(.vc-drag,.vc-ctl,.vc-lead,.vc-more,.vc-seal,.vc-t,.vc-mid,.vc-grip,:has(.vc-brand))']; // and last, what is no part of the kit
+  // ---- Windows by their size (components/WindowChrome, components/ChromeParts) ----
+  // Below 560 px a window takes its small form, .is-small; data-vw-small on it keeps that at any width, and data-vw-small="off" keeps the full one.
+  // A bar with a More key (.vc-more) keeps what fits in its own width. First its pages lose their names, then the
+  // parts below go, in this order, and what they do moves into the menu of the More key. At last the name goes.
+  var VW_GIVE = ['.vc-mid .vc-s', '.idx', '.ib2[aria-label=Account]', '.lmeter', '.vc-menu', '.vc-mw:has(>[data-act=snap])', '[data-act=full]', '[data-act=fold]', '.vc-mw:has(>[aria-label$="other windows"])', '[data-vw-panel]', '[aria-label="Open files"]',
+    '.srch', '.bc', '.vc-lock', '.ib2[aria-label^=Alerts]', '.vc-mw:has(>.ib2[aria-label="App menu"])', '.ib2[aria-label=Search]', '[data-act=pin]', '[aria-label=History]', '[aria-label=Pages]',
+    ':is(.vc,.vc-start,.vc-end)>:not(.vc-drag,.vc-ctl,.vc-start,.vc-end,.vc-more,.vc-nm,.vc-t,.vc-mid,.vc-on,.bgroup,:has(.vc-app))']; // and last, what is no part of the kit
   function vwFit(bar) {
     var more = bar.querySelector('.vc-more');
-    if (!bar.clientWidth || bar.querySelector(VW_OPEN) || (doc.activeElement && doc.activeElement.matches('.vc-find input') && bar.contains(doc.activeElement))) return;
+    if (!bar.clientWidth || bar.querySelector(VW_OPEN) || (doc.activeElement && doc.activeElement.matches('.srch input') && bar.contains(doc.activeElement))) return;
     (bar.__gone || []).forEach(function (el) { el.hidden = false; });
-    bar.__gone = []; more.hidden = true; bar.classList.remove('is-tight', 'is-slim');
+    bar.__gone = []; more.hidden = !vwAway(bar).length; bar.classList.remove('is-tight', 'is-slim');
     function over() { return bar.scrollWidth > bar.clientWidth + 1; }
     if (over()) bar.classList.add('is-tight');
     for (var i = 0; i < VW_GIVE.length && over(); i++) bar.querySelectorAll(VW_GIVE[i]).forEach(function (el) {
-      if (el.hidden || closest(el, '.vc-more') || closest(el.parentElement, '[hidden]')) return;
-      if (el.matches('.vc-tabs') && el.nextElementSibling && el.nextElementSibling.matches('.vc-add')) { el.nextElementSibling.hidden = true; bar.__gone.push(el.nextElementSibling); }
+      // A part that stands elsewhere in the small form, such as the pages of Bench at the foot, takes no room here.
+      if (el.hidden || closest(el, '.vc-more') || closest(el.parentElement, '[hidden]') || getComputedStyle(el).position === 'absolute') return;
       el.hidden = true; bar.__gone.push(el);
-      if (el.matches('button,label,.vc-mw') || el.querySelector('button')) more.hidden = false;
+      if (el.matches('button,.vc-mw,.srch') || el.querySelector('button')) more.hidden = false;
     });
-    if (over()) bar.classList.add('is-slim'); // the smallest windows keep the mark and lose the name
+    if (over()) bar.classList.add('is-slim'); // the smallest windows keep their keys and lose the name
   }
   // One line for each thing the hidden parts can do. It presses the hidden key.
+  // The pages and files of a side panel that a small window has no room for.
+  function vwAway(bar) {
+    var win = closest(bar, '.vw');
+    if (!win || win.classList.contains('is-min') || win.classList.contains('no-side') && !win.classList.contains('is-small')) return [];
+    return Array.prototype.filter.call(win.querySelectorAll('.vw-side :is(button,a)'), function (b) {
+      return !closest(b, '.vc') && !b.getClientRects().length && !/^Close /.test(b.getAttribute('aria-label') || '');
+    });
+  }
   function vwMore(more) {
-    var menu = more.querySelector('.mnu'), bar = closest(more, '.vc'); menu.textContent = '';
-    (bar.__gone || []).forEach(function (el) {
-      var own = el.matches('.vc-mw') ? el.querySelectorAll('.mnu [role=menuitem]') : el.matches('button,label') ? [el] : el.querySelectorAll('button');
+    var menu = more.querySelector('.mnu'), bar = closest(more, '.vc,.tbar'); menu.textContent = '';
+    vwAway(bar).concat(bar.__gone || []).forEach(function (el) {
+      var own = el.matches('.vc-mw') ? el.querySelectorAll('.mnu [role=menuitem]') : el.matches('button,a,.srch') ? [el] : el.querySelectorAll('button');
       Array.prototype.forEach.call(own, function (b, i) {
         if (disabled(b) || closest(b, '.vc-snap') && i > 1) return;
-        var line = make('div', 'mi'), icon = b.querySelector('svg'), name = b.getAttribute('aria-label') || (b.querySelector(b.getAttribute('aria-pressed') === 'true' ? '.vc-g-alt+span' : '.vc-g-rest+span') || b).textContent.trim();
+        var line = make('div', 'mi'), icon = b.querySelector('svg'), name = b.matches('.srch') ? b.querySelector('input').getAttribute('aria-label') : b.getAttribute('aria-label') || b.matches('a') && b.title || (b.querySelector(b.getAttribute('aria-pressed') === 'true' ? '.vc-g-alt+span' : '.vc-g-rest+span') || b).textContent.trim();
         if (icon) { icon = icon.cloneNode(true); icon.setAttribute('class', 'i'); if (icon.getAttribute('viewBox') === '0 0 12 12') icon.setAttribute('stroke-width', '1'); line.append(icon); }
         line.append(name); line.setAttribute('role', 'menuitem'); line.tabIndex = -1;
         line.addEventListener('click', function (e) {
           e.stopPropagation(); vwOpen(more.firstElementChild, false);
-          if (b.matches('label')) { el.hidden = false; b.querySelector('input').focus(); } else b.click();
+          if (b.matches('.srch')) { el.hidden = false; b.querySelector('input').focus(); } else b.click();
           vwFit(bar);
         });
         menu.append(line);
@@ -1646,10 +1656,36 @@
     });
   }
   each('vc-more', function (more) {
-    var bar = closest(more, '.vc'); if (!bar) return;
-    vwFit(bar);
+    var bar = closest(more, '.vc,.tbar'); if (!bar) return;
+    vwSize(closest(bar, '.vw')); vwFit(bar);
     if (window.ResizeObserver) new ResizeObserver(function () { vwFit(bar); }).observe(bar);
     if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () { vwFit(bar); });
-    bar.addEventListener('focusout', function (e) { if (e.target.matches('.vc-find input')) setTimeout(function () { vwFit(bar); }); });
+    bar.addEventListener('focusout', function (e) { if (e.target.matches('.srch input')) setTimeout(function () { vwFit(bar); }); });
+  });
+  function vwSize(win) {
+    if (!win || !win.clientWidth || !/ vw--(lines|bench|tray|chamber|rack|section|slide)\b/.test(' ' + win.className)) return;
+    var keep = win.getAttribute('data-vw-small'), small = keep === null ? win.clientWidth < 560 : keep !== 'off';
+    if (win.classList.contains('is-small') === small) return;
+    win.classList.toggle('is-small', small);
+    win.querySelectorAll('.vc-more').forEach(function (more) { vwFit(closest(more, '.vc,.tbar')); });
+  }
+  each('vw', function (win) {
+    vwSize(win);
+    if (window.ResizeObserver) new ResizeObserver(function () { vwSize(win); }).observe(win);
+    // The heading of Section folds into the top line when its page scrolls.
+    if (win.classList.contains('vw--section')) win.addEventListener('scroll', function (e) {
+      var body = e.target, down = win.classList.contains('is-scrolled');
+      if (!body.matches('.vw-body')) return;
+      // Folded it gives the page its own height, so there has to be more than that to scroll.
+      var head = win.querySelector('.vw-head'), room = body.scrollHeight - body.clientHeight;
+      if (!down && body.scrollTop > 8 && room > head.offsetHeight + 16) win.classList.add('is-scrolled');
+      else if (down && body.scrollTop <= 0) win.classList.remove('is-scrolled');
+    }, true);
+    // The bar of Slide steps back to a line when nothing moves for a while.
+    if (win.classList.contains('vw--slide')) {
+      var rest, wake = function () { win.classList.remove('is-idle'); clearTimeout(rest); rest = setTimeout(function () { if (!win.querySelector('.tbar:is(:hover,:focus-within),' + VW_OPEN)) win.classList.add('is-idle'); }, 4000); };
+      ['pointermove', 'pointerdown', 'keydown'].forEach(function (k) { win.addEventListener(k, wake); });
+      win.addEventListener('pointerleave', function () { clearTimeout(rest); win.classList.remove('is-idle'); });
+    }
   });
 })();
