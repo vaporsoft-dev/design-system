@@ -14,6 +14,7 @@ The web parts that were only drawn now work, by mouse, by touch and by keyboard,
 - **Table** sorts, chooses rows, and has columns people can drag wider.
 - **Tabs** show their pages, and **TableOfContents** follows the page.
 - **DiffView** folds what did not change and goes from change to change. **DataInspector** shows any value, folds it and copies a path. **CompareSlider** has keys. **TextArea** grows with its text and counts.
+- **Fixed:** the pictures in full width Tabs were as big as the tab.
 - **One rule for touch** in the notes: a control keeps its size, and on a page made for fingers the target around it is 44 px tall.
 
 What you have to change:

@@ -2767,7 +2767,7 @@
   {
    "name": "DiffView",
    "title": "11 Code/Code blocks/Diff View",
-   "subtitle": "Unified and side-by-side, added and removed lines",
+   "subtitle": "Added and removed lines, with folds for the rest",
    "section": "CO",
    "kanji": "符",
    "id": "VS-CO-03",

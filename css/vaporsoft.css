@@ -3714,6 +3714,7 @@ html[data-theme-fx=open]::view-transition-new(root){animation:vm-open .48s var(-
 .tabs button>.x:hover{color:var(--carmine)}
 .tabs.sv-fill button{position:relative}
 .tabs.sv-fill button>.x{position:absolute;right:16px;top:50%;margin-top:-6px}
+:where(.tabs.sv-fill) .vb-px{width:16px;height:16px;flex:none}
 
 /* ================= Panel ================= */
 /* line: a box drawn with one line, and its name stands on that line, a note (.pa-n) on the line below. --pa-bg is the ground behind it. */
