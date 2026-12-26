@@ -9,7 +9,7 @@ For one or more out of a list too long to read. The field keeps the focus while 
 
 `js/vaporsoft.js` runs a `.cb7` with a text field and a `role="listbox"` after it.
 
-- Typing narrows the list to the options with every word, in any order. The arrows move, Enter picks, Esc closes, then empties.
+- Typing narrows the list to the options with every word, in any order. The arrows move, Enter picks, Esc closes.
 - Text that is no option goes back to the picked one when the focus leaves. An empty field is no value.
 - **Several:** put `aria-multiselectable="true"` on the list and the class `tags` on the `.iw`. Each pick is a chip, and Backspace in the empty field takes the last one away.
 - `data-value` on an option is its value, else its first line. `vsValue.get(el)` and `vsValue.set(el, value)` read and set it, `change` says that a person did, and in a form it goes out under the `data-name` of the `.cb7`.

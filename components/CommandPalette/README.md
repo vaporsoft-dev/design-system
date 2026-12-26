@@ -18,11 +18,11 @@ Its commands are the rows you write in it, each pressed like a button, or a list
 
 ```js
 vsPalette.set(palette, [
-  { group: 'Pages', title: 'Releases', hint: '/releases', icon: glyph, run: () => go('/releases') },
+  { group: 'Pages', title: 'Releases', hint: '/releases', icon: 'glyphs.svg#file-16', run: () => go('/releases') },
   { group: 'Actions', title: 'Export', keys: 'Ctrl E', words: 'save png', scope: 'NFTY', run: exportAll },
 ]);
 ```
 
 - It finds every word in any order, in the title, the hint and `words`.
-- The arrows, Home and End move, Enter runs, Esc empties the field and then closes. The palette is closed before the command runs.
+- The arrows, Home and End move, Enter runs, Esc closes. The palette is closed before the command runs.
 - A `.cp7-scope` button with `data-scope="NFTY"` keeps to those commands. Tab turns it on and off.

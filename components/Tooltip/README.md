@@ -15,7 +15,7 @@ With `js/vaporsoft.js`, `data-tip` on a control is enough, and `data-tip-keys` a
 
 For a tip with a style, write a `.tip` with an `id` and `hidden`, and name it in the `aria-describedby` of the control.
 
-- It shows after 500 ms of the pointer and at once for the keyboard. Next to one that shows, the next comes at once.
+- It shows after 500 ms of the pointer and at once for the keyboard.
 - It goes with the pointer, with Esc and with a press. Touch shows none.
 - It is above the control, or below where there is no room.
 

@@ -4,7 +4,7 @@
 <p>With <code>js/vaporsoft.js</code> it is a <code>&lt;dialog class="cp7"&gt;</code> that is not open. <code>data-keys="Ctrl K"</code> opens it from anywhere, with ⌘ K on a Mac. So do a button with <code>aria-controls</code> and a SearchField with <code>data-opens="id"</code>.</p>
 <p>Its commands are the rows you write in it, each pressed like a button, or a list:</p>
 <pre><code>vsPalette.set(palette, [
-  { group: 'Pages', title: 'Releases', hint: '/releases', icon: glyph, run: () =&gt; go('/releases') },
+  { group: 'Pages', title: 'Releases', hint: '/releases', icon: 'glyphs.svg#file-16', run: () =&gt; go('/releases') },
   { group: 'Actions', title: 'Export', keys: 'Ctrl E', words: 'save png', scope: 'NFTY', run: exportAll },
 ]);</code></pre>
-<ul><li>It finds every word in any order, in the title, the hint and <code>words</code>.</li><li>The arrows, Home and End move, Enter runs, Esc empties the field and then closes. The palette is closed before the command runs.</li><li>A <code>.cp7-scope</code> button with <code>data-scope="NFTY"</code> keeps to those commands. Tab turns it on and off.</li></ul>
+<ul><li>It finds every word in any order, in the title, the hint and <code>words</code>.</li><li>The arrows, Home and End move, Enter runs, Esc closes. The palette is closed before the command runs.</li><li>A <code>.cp7-scope</code> button with <code>data-scope="NFTY"</code> keeps to those commands. Tab turns it on and off.</li></ul>
