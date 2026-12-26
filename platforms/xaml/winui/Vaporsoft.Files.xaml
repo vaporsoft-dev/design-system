@@ -188,52 +188,6 @@
     </Setter>
   </Style>
 
-  <Style x:Key="Vs.FilePicker.List" TargetType="ListView">
-    <Setter Property="IsTabStop" Value="False"/>
-    <Setter Property="TabNavigation" Value="Once"/>
-    <Setter Property="ItemContainerTransitions"><Setter.Value><TransitionCollection/></Setter.Value></Setter>
-    <Setter Property="ItemsPanel"><Setter.Value><ItemsPanelTemplate><ItemsStackPanel/></ItemsPanelTemplate></Setter.Value></Setter>
-    <Setter Property="Template">
-      <Setter.Value>
-        <ControlTemplate TargetType="ListView">
-          <ScrollViewer x:Name="ScrollViewer" IsTabStop="False" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto"><ItemsPresenter Padding="{TemplateBinding Padding}"/></ScrollViewer>
-        </ControlTemplate>
-      </Setter.Value>
-    </Setter>
-  </Style>
-  <Style x:Key="Vs.FilePicker.Row" TargetType="ListViewItem">
-    <Setter Property="Foreground" Value="{ThemeResource Vs.Brush.Ink}"/>
-    <Setter Property="FontFamily" Value="{ThemeResource Vs.Font.Body}"/>
-    <Setter Property="FontSize" Value="13"/>
-    <Setter Property="MinHeight" Value="0"/>
-    <Setter Property="MinWidth" Value="0"/>
-    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
-    <Setter Property="UseSystemFocusVisuals" Value="True"/>
-    <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource Vs.Brush.Focus}"/>
-    <Setter Property="FocusVisualPrimaryThickness" Value="2"/>
-    <Setter Property="FocusVisualSecondaryThickness" Value="0"/>
-    <Setter Property="FocusVisualMargin" Value="0"/>
-    <Setter Property="Template">
-      <Setter.Value>
-        <ControlTemplate TargetType="ListViewItem">
-          <Grid x:Name="Row" Background="Transparent">
-            <VisualStateManager.VisualStateGroups>
-              <VisualStateGroup x:Name="CommonStates">
-                <VisualState x:Name="Normal"/>
-                <VisualState x:Name="PointerOver"><VisualState.Setters><Setter Target="Row.Background" Value="{ThemeResource Vs.Brush.sb-i.Background}"/></VisualState.Setters></VisualState>
-                <VisualState x:Name="Pressed"><VisualState.Setters><Setter Target="Row.Background" Value="{ThemeResource Vs.Brush.sb-i.Background}"/></VisualState.Setters></VisualState>
-                <VisualState x:Name="Selected"><VisualState.Setters><Setter Target="Row.Background" Value="{ThemeResource Vs.Brush.sb-i.Background}"/><Setter Target="Edge.Visibility" Value="Visible"/></VisualState.Setters></VisualState>
-                <VisualState x:Name="PointerOverSelected"><VisualState.Setters><Setter Target="Row.Background" Value="{ThemeResource Vs.Brush.sb-i.Background}"/><Setter Target="Edge.Visibility" Value="Visible"/></VisualState.Setters></VisualState>
-                <VisualState x:Name="PressedSelected"><VisualState.Setters><Setter Target="Row.Background" Value="{ThemeResource Vs.Brush.sb-i.Background}"/><Setter Target="Edge.Visibility" Value="Visible"/></VisualState.Setters></VisualState>
-              </VisualStateGroup>
-            </VisualStateManager.VisualStateGroups>
-            <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"/>
-            <Border x:Name="Edge" Width="2" HorizontalAlignment="Left" Background="{ThemeResource Vs.Brush.Carmine}" Visibility="Collapsed"/>
-          </Grid>
-        </ControlTemplate>
-      </Setter.Value>
-    </Setter>
-  </Style>
   <DataTemplate x:Key="Vs.FilePicker.Place">
     <vs:DockPanel Height="32" Margin="10,0,8,0">
       <vs:Icon Kind="{Binding Icon}" Foreground="{ThemeResource Vs.Brush.Soft}"/>
@@ -300,7 +254,7 @@
               </Border>
 
               <Border Width="176" Background="{ThemeResource Vs.Brush.Alt}" BorderBrush="{ThemeResource Vs.Brush.Line}" BorderThickness="0,0,1,0">
-                <ListView Style="{StaticResource Vs.FilePicker.List}" Padding="8" ItemContainerStyle="{StaticResource Vs.FilePicker.Row}" ItemTemplate="{StaticResource Vs.FilePicker.Place}"
+                <ListView Style="{ThemeResource Vs.List}" Padding="8" ItemContainerStyle="{ThemeResource Vs.List.Row}" ItemTemplate="{StaticResource Vs.FilePicker.Place}"
                           ItemsSource="{Binding Places}" SelectedItem="{Binding Place, Mode=TwoWay}" AutomationProperties.Name="Places"/>
               </Border>
 
@@ -314,7 +268,7 @@
                     <vs:FileButton x:Name="BySize" Grid.Column="2" Style="{StaticResource Vs.FilePicker.Head}" HorizontalAlignment="Right" Content="Size" Tag="{Binding IsBySize}"/>
                   </Grid>
                 </Border>
-                <ListView x:Name="PART_List" Grid.Row="1" Style="{StaticResource Vs.FilePicker.List}" ItemContainerStyle="{StaticResource Vs.FilePicker.Row}" ItemTemplate="{StaticResource Vs.FilePicker.File}"
+                <ListView x:Name="PART_List" Grid.Row="1" Style="{ThemeResource Vs.List}" ItemContainerStyle="{ThemeResource Vs.List.Row}" ItemTemplate="{StaticResource Vs.FilePicker.File}"
                           ItemsSource="{Binding Entries}" AutomationProperties.Name="Files"/>
                 <StackPanel Grid.Row="1" Margin="16" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="{Binding Title, Converter={StaticResource Vs.Shown}}">
                   <TextBlock Text="{Binding Title}" FontFamily="{ThemeResource Vs.Font.Heading}" FontSize="14" FontWeight="Medium" TextAlignment="Center" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>

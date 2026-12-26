@@ -68,6 +68,9 @@ static class Chrome
     public static void Trim(TextBlock text) { text.TextTrimming = TextTrimming.CharacterEllipsis; Vaporsoft.Trim.SetTip(text, true); }
     public static void Font(TextBlock text, string font) => text[!TextBlock.FontFamilyProperty] = new DynamicResourceExtension($"Vs.Font.{font}");
     public static void LineHeight(TextBlock text, double height) => text.LineHeight = height;
+    /// <summary>The icon before the text of a field or a button.</summary>
+    public static void Lead(Control control, string icon) => Icon.SetLead(control, icon);
+    public static void Mono(Control field, double size) { field[!TextBlock.FontFamilyProperty] = new DynamicResourceExtension("Vs.Font.Mono"); field.SetValue(TextBlock.FontSizeProperty, size); }
     public static void Heading(TextBlock text) => AutomationProperties.SetHeadingLevel(text, 1);
 
     public static void Ink(Control element, IBrush brush)

@@ -802,6 +802,7 @@
             <Border Background="{ThemeResource Vs.Brush.Ink}" CornerRadius="2" Padding="16,12" Translation="0,0,32">
               <Border.Shadow><ThemeShadow/></Border.Shadow>
               <vs:DockPanel>
+                <ContentPresenter vs:DockPanel.Dock="Right" Content="{TemplateBinding Action}" VerticalAlignment="Center" Margin="12,-4,0,-4" Visibility="{Binding Action, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"/>
                 <vs:Icon Kind="{Binding Kind, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.KindIcon}}" VerticalAlignment="Top" Margin="0,1,12,0" Foreground="{ThemeResource Vs.Brush.Bg}"/>
                 <StackPanel>
                   <TextBlock Style="{ThemeResource Vs.Text.Value}" Foreground="{ThemeResource Vs.Brush.Bg}" Text="{TemplateBinding Title}" TextWrapping="Wrap"/>
@@ -841,7 +842,7 @@
                 <VisualState x:Name="Danger"><VisualState.StateTriggers><vs:When Value="{Binding IsDanger, RelativeSource={RelativeSource TemplatedParent}}" Is="True"/></VisualState.StateTriggers><VisualState.Setters><Setter Target="Glyph.Foreground" Value="{ThemeResource Vs.Brush.Danger}"/></VisualState.Setters></VisualState>
               </VisualStateGroup>
             </VisualStateManager.VisualStateGroups>
-            <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4" Translation="0,0,32">
+            <Border x:Name="Face" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4" Translation="0,0,32">
               <Border.Shadow><ThemeShadow/></Border.Shadow>
               <vs:DockPanel>
                 <vs:DockPanel vs:DockPanel.Dock="Top" Margin="24,16,16,4">
@@ -849,7 +850,7 @@
                   <Button x:Name="PART_Close" vs:DockPanel.Dock="Right" Style="{ThemeResource Vs.Button.Ghost.Small.Icon}" Margin="12,0,0,0" VerticalAlignment="Top" ToolTipService.ToolTip="Close" AutomationProperties.Name="Close" Visibility="{Binding ShowClose, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"><vs:Icon Kind="close"/></Button>
                   <TextBlock Text="{TemplateBinding Title}" FontFamily="{ThemeResource Vs.Font.Heading}" FontSize="20" FontWeight="SemiBold" LineHeight="28" LineStackingStrategy="BlockLineHeight" TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level1"/>
                 </vs:DockPanel>
-                <Border vs:DockPanel.Dock="Bottom" Background="{ThemeResource Vs.Brush.Well}" BorderBrush="{ThemeResource Vs.Brush.Line}" BorderThickness="0,1,0,0" Padding="16,12" CornerRadius="0,0,3,3" Visibility="{Binding HasFoot, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}">
+                <Border x:Name="Foot" vs:DockPanel.Dock="Bottom" Background="{ThemeResource Vs.Brush.Well}" BorderBrush="{ThemeResource Vs.Brush.Line}" BorderThickness="0,1,0,0" Padding="16,12" CornerRadius="0,0,3,3" Visibility="{Binding HasFoot, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}">
                   <vs:DockPanel>
                     <ItemsControl vs:DockPanel.Dock="Right" ItemsSource="{Binding Actions, RelativeSource={RelativeSource TemplatedParent}}" IsTabStop="False" Margin="12,0,0,0"><ItemsControl.ItemsPanel><ItemsPanelTemplate><vs:Beside Spacing="12"/></ItemsPanelTemplate></ItemsControl.ItemsPanel></ItemsControl>
                     <ContentPresenter Content="{TemplateBinding Note}" VerticalAlignment="Center" HorizontalAlignment="Left" FontSize="12" Foreground="{ThemeResource Vs.Brush.Soft}" Visibility="{Binding Note, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Vs.Shown}}"/>

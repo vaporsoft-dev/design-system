@@ -3,6 +3,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Windows.Input;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -156,6 +157,206 @@ public enum Platform
     Mac,
     /// <summary>Linux.</summary>
     Linux,
+}
+
+/// <summary>What a badge means.</summary>
+public enum BadgeKind
+{
+    /// <summary>A draft, or a plain fact. 稿</summary>
+    Neutral,
+    /// <summary>Stable. 安</summary>
+    Ok,
+    /// <summary>Beta, or on its way out. 試</summary>
+    Warn,
+    /// <summary>Failing or removed. 誤</summary>
+    Danger,
+    /// <summary>A preview. 予</summary>
+    Info,
+    /// <summary>A release, and the brand. 版</summary>
+    Brand,
+}
+
+/// <summary>How a badge is drawn.</summary>
+public enum BadgeLook
+{
+    /// <summary>On a tint, for lists and tables.</summary>
+    Soft,
+    /// <summary>Filled, for the one that must be seen.</summary>
+    Solid,
+    /// <summary>In a frame, beside a title.</summary>
+    Outline,
+    /// <summary>With the sign of its meaning, for a header.</summary>
+    Kanji,
+    /// <summary>With a bar in its color, for tables with many rows.</summary>
+    Edge,
+}
+
+/// <summary>How a tag is drawn.</summary>
+public enum TagLook
+{
+    /// <summary>On a gray ground.</summary>
+    Filled,
+    /// <summary>In a frame.</summary>
+    Outline,
+    /// <summary>As text alone.</summary>
+    Bare,
+    /// <summary>With a bar at its start.</summary>
+    Edge,
+}
+
+/// <summary>What an avatar shows without a picture.</summary>
+public enum AvatarLook
+{
+    /// <summary>Letters.</summary>
+    Initials,
+    /// <summary>Three by three squares, woven from the name.</summary>
+    Loom,
+}
+
+/// <summary>The color of an avatar.</summary>
+public enum AvatarTint
+{
+    /// <summary>One that comes from the name.</summary>
+    Auto,
+    /// <summary>Ink.</summary>
+    Ink,
+    /// <summary>Carmine.</summary>
+    Carmine,
+    /// <summary>Blue.</summary>
+    Cobalt,
+    /// <summary>Green.</summary>
+    Jade,
+    /// <summary>Violet.</summary>
+    Violet,
+    /// <summary>Gray.</summary>
+    Slate,
+}
+
+/// <summary>Whether a person is there.</summary>
+public enum Presence
+{
+    /// <summary>Not shown.</summary>
+    None,
+    /// <summary>There.</summary>
+    Online,
+    /// <summary>Away for a while.</summary>
+    Away,
+    /// <summary>Not to be disturbed.</summary>
+    Busy,
+    /// <summary>Not there.</summary>
+    Offline,
+}
+
+/// <summary>How a callout is drawn.</summary>
+public enum CalloutLook
+{
+    /// <summary>On a tint.</summary>
+    Tinted,
+    /// <summary>In a closed frame.</summary>
+    Outline,
+    /// <summary>With the icon on a plate, for the one that must be read.</summary>
+    Plate,
+    /// <summary>With its edge alone.</summary>
+    Quiet,
+    /// <summary>On ink, over pictures.</summary>
+    Ink,
+}
+
+/// <summary>How a banner is drawn.</summary>
+public enum BannerLook
+{
+    /// <summary>On a tint.</summary>
+    Tinted,
+    /// <summary>Filled, for what stops the work.</summary>
+    Solid,
+    /// <summary>On ink.</summary>
+    Ink,
+    /// <summary>With a line below it.</summary>
+    Quiet,
+}
+
+/// <summary>How steps are drawn.</summary>
+public enum StepsLook
+{
+    /// <summary>Numbered squares on a line.</summary>
+    Squares,
+    /// <summary>A bar over each name.</summary>
+    Bar,
+    /// <summary>Squares without a fill.</summary>
+    Outline,
+    /// <summary>The name beside its square.</summary>
+    Inline,
+}
+
+/// <summary>How a timeline is drawn.</summary>
+public enum TimelineLook
+{
+    /// <summary>The time below the title.</summary>
+    Plain,
+    /// <summary>The times in a column of their own.</summary>
+    Dates,
+    /// <summary>Each event in a box.</summary>
+    Boxed,
+    /// <summary>Close together, with the time beside the title.</summary>
+    Dense,
+}
+
+/// <summary>How a skeleton moves.</summary>
+public enum SkeletonLook
+{
+    /// <summary>A light goes across.</summary>
+    Sweep,
+    /// <summary>It grows fainter and stronger.</summary>
+    Pulse,
+    /// <summary>A darker layer comes in from the left.</summary>
+    Wipe,
+    /// <summary>Its hatching goes past.</summary>
+    Hatch,
+}
+
+/// <summary>What a line in a terminal is.</summary>
+public enum TerminalLevel
+{
+    /// <summary>Text.</summary>
+    Plain,
+    /// <summary>Something to know.</summary>
+    Info,
+    /// <summary>Something to look at.</summary>
+    Warn,
+    /// <summary>Something went wrong.</summary>
+    Error,
+    /// <summary>Something is done.</summary>
+    Ok,
+    /// <summary>A command that was given.</summary>
+    Command,
+}
+
+/// <summary>What a date field asks for.</summary>
+public enum DateParts
+{
+    /// <summary>A day.</summary>
+    Date,
+    /// <summary>A day and a time.</summary>
+    DateAndTime,
+    /// <summary>A time.</summary>
+    Time,
+}
+
+/// <summary>How a loader is drawn.</summary>
+public enum LoaderLook
+{
+    /// <summary>Nine squares that fill one after the other.</summary>
+    Loom,
+    /// <summary>Nine squares that fill in the order of a weave.</summary>
+    Weave,
+    /// <summary>A row that goes down through nine squares.</summary>
+    Rows,
+    /// <summary>A line with a carmine piece that goes across.</summary>
+    Line,
+    /// <summary>A small square with one side lit.</summary>
+    Spinner,
+    /// <summary>A block that blinks, for a terminal.</summary>
+    Caret,
 }
 
 /// <summary>The window of an app: title bar, side panel, page and status bar, in one of seven looks.</summary>
@@ -549,7 +750,7 @@ public partial class AppMenu : ChromeKey
 }
 
 /// <summary>A field in the title bar that opens the command palette or a search.</summary>
-/// <remarks><para>Use: In AppWindow.Tools, when an app has a search or many commands. Where there is no room for a field it is a key. Handle Click or bind Command.</para><para>Not: To type in; use SearchField on the page.</para></remarks>
+/// <remarks><para>Use: In AppWindow.Tools, when an app has a search or many commands. Where there is no room for a field it is a key. Give it a Palette, or handle Click for a search of your own.</para><para>Not: To type in; use SearchField on the page.</para></remarks>
 /// <example><code>
 /// &lt;vs:CommandField Text="Search or run a command" Hint="Ctrl K"/&gt;
 /// </code></example>
@@ -564,6 +765,11 @@ public partial class CommandField : ChromeKey
     partial void Changed(DependencyPropertyChangedEventArgs e);
     static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((CommandField)o).Changed(e);
 
+    /// <summary>Defines the <see cref="Palette"/> property.</summary>
+    public static readonly DependencyProperty PaletteProperty = DependencyProperty.Register(
+        nameof(Palette), typeof(CommandPalette), typeof(CommandField), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>The commands that it opens. The shortcut in Hint opens them too, from anywhere in the window.</summary>
+    public CommandPalette? Palette { get => (CommandPalette?)GetValue(PaletteProperty); set => SetValue(PaletteProperty, value); }
 }
 
 /// <summary>Shows whether the document can be edited, and is the switch for it.</summary>
@@ -1202,7 +1408,7 @@ public partial class SidebarItem : ListBoxItem
     public string? Group { get => (string?)GetValue(GroupProperty); set => SetValue(GroupProperty, value); }
 }
 
-/// <summary>Rows and columns from a list: sorting by header, selection, keyboard, a header that stays, and only the visible rows drawn.</summary>
+/// <summary>Rows and columns from a list: sorting by header, one or several rows selected, column widths that people can drag, keyboard, a header that stays, and only the visible rows drawn.</summary>
 /// <remarks><para>Use: For lists with two or more values per row, up to many thousands of rows.</para><para>Not: For names and values; use DetailList.</para><para>Content: The columns.</para></remarks>
 /// <example><code>
 /// &lt;vs:Table ItemsSource="{Binding Processes}" SelectedItem="{Binding Selected}"&gt;
@@ -1230,8 +1436,14 @@ public partial class Table : Control
     /// <summary>Defines the <see cref="SelectedItem"/> property.</summary>
     public static readonly DependencyProperty SelectedItemProperty = DependencyProperty.Register(
         nameof(SelectedItem), typeof(object), typeof(Table), new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnChanged));
-    /// <summary>The selected row.</summary>
+    /// <summary>The selected row, or the first of several.</summary>
     public object? SelectedItem { get => (object?)GetValue(SelectedItemProperty); set => SetValue(SelectedItemProperty, value); }
+
+    /// <summary>Defines the <see cref="Multiple"/> property.</summary>
+    public static readonly DependencyProperty MultipleProperty = DependencyProperty.Register(
+        nameof(Multiple), typeof(bool), typeof(Table), new FrameworkPropertyMetadata(false, OnChanged));
+    /// <summary>Whether several rows can be selected, with Shift, Ctrl and Ctrl A. They are in SelectedItems.</summary>
+    public bool Multiple { get => (bool)GetValue(MultipleProperty); set => SetValue(MultipleProperty, value); }
 
     /// <summary>Defines the <see cref="SortColumn"/> property.</summary>
     public static readonly DependencyProperty SortColumnProperty = DependencyProperty.Register(
@@ -1340,6 +1552,12 @@ public partial class Column : FrameworkContentElement
         nameof(FirstSort), typeof(SortOrder), typeof(Column), new FrameworkPropertyMetadata(SortOrder.None, OnChanged));
     /// <summary>How the first click on the header sorts. None sorts numbers from high to low, and all else from low to high.</summary>
     public SortOrder FirstSort { get => (SortOrder)GetValue(FirstSortProperty); set => SetValue(FirstSortProperty, value); }
+
+    /// <summary>Defines the <see cref="CanResize"/> property.</summary>
+    public static readonly DependencyProperty CanResizeProperty = DependencyProperty.Register(
+        nameof(CanResize), typeof(bool), typeof(Column), new FrameworkPropertyMetadata(true, OnChanged));
+    /// <summary>Whether people can drag the edge of its header to give it another width. A double click there fits it to its texts.</summary>
+    public bool CanResize { get => (bool)GetValue(CanResizeProperty); set => SetValue(CanResizeProperty, value); }
 
     /// <summary>Defines the <see cref="IsVisible"/> property.</summary>
     public static readonly DependencyProperty IsVisibleProperty = DependencyProperty.Register(
@@ -1923,7 +2141,7 @@ public partial class Notification : Control
 }
 
 /// <summary>A short message that passes.</summary>
-/// <remarks><para>Use: After something the user did. In an AppWindow call Toast.Show(this, "Saved").</para><para>Not: For anything that needs an answer.</para></remarks>
+/// <remarks><para>Use: After something the user did. In an AppWindow call Toast.Show(this, "Saved"). To take it back: Toast.Show(this, "3 files deleted", action: "Undo", act: Restore).</para><para>Not: For anything that needs an answer; use Dialog.</para></remarks>
 /// <example><code>
 /// &lt;vs:Toast Title="Saved" Kind="Ok"/&gt;
 /// </code></example>
@@ -1955,6 +2173,12 @@ public partial class Toast : Control
         nameof(Kind), typeof(StatusKind), typeof(Toast), new FrameworkPropertyMetadata(StatusKind.Neutral, OnChanged));
     /// <summary>The colour of its icon.</summary>
     public StatusKind Kind { get => (StatusKind)GetValue(KindProperty); set => SetValue(KindProperty, value); }
+
+    /// <summary>Defines the <see cref="Action"/> property.</summary>
+    public static readonly DependencyProperty ActionProperty = DependencyProperty.Register(
+        nameof(Action), typeof(object), typeof(Toast), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>What stands at its end, such as a way to undo.</summary>
+    public object? Action { get => (object?)GetValue(ActionProperty); set => SetValue(ActionProperty, value); }
 }
 
 /// <summary>A question or a form over the dimmed page of the window. Dialogs can stack.</summary>
@@ -2791,4 +3015,1275 @@ public partial class SearchField : TextBox
         nameof(Shortcut), typeof(string), typeof(SearchField), new FrameworkPropertyMetadata(null, OnChanged));
     /// <summary>The keys that go to the field from anywhere in the window, such as Mod K or /. Shown in the field while it is empty.</summary>
     public string? Shortcut { get => (string?)GetValue(ShortcutProperty); set => SetValue(ShortcutProperty, value); }
+}
+
+/// <summary>A short label with a fixed meaning, such as beta. Six meanings, each with its own color and kanji.</summary>
+/// <remarks><para>Use: For what something is: new, beta, stable, a draft.</para><para>Not: For a live state; use Status. For a topic; use TagChip.</para></remarks>
+/// <example><code>
+/// &lt;vs:Badge Text="Beta" Kind="Warn" Look="Kanji"/&gt;
+/// </code></example>
+public partial class Badge : Drawn
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public Badge() => Made();
+
+    partial void Made();
+    partial void Set(DependencyProperty property);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) { var owner = (Badge)o; owner.Set(e.Property); owner.Refresh(); }
+
+    /// <summary>Defines the <see cref="Text"/> property.</summary>
+    public static readonly DependencyProperty TextProperty = DependencyProperty.Register(
+        nameof(Text), typeof(string), typeof(Badge), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>The word. It is shown in capitals.</summary>
+    public string? Text { get => (string?)GetValue(TextProperty); set => SetValue(TextProperty, value); }
+
+    /// <summary>Defines the <see cref="Kind"/> property.</summary>
+    public static readonly DependencyProperty KindProperty = DependencyProperty.Register(
+        nameof(Kind), typeof(BadgeKind), typeof(Badge), new FrameworkPropertyMetadata(BadgeKind.Neutral, OnChanged));
+    /// <summary>What it means.</summary>
+    public BadgeKind Kind { get => (BadgeKind)GetValue(KindProperty); set => SetValue(KindProperty, value); }
+
+    /// <summary>Defines the <see cref="Look"/> property.</summary>
+    public static readonly DependencyProperty LookProperty = DependencyProperty.Register(
+        nameof(Look), typeof(BadgeLook), typeof(Badge), new FrameworkPropertyMetadata(BadgeLook.Soft, OnChanged));
+    /// <summary>How it is drawn.</summary>
+    public BadgeLook Look { get => (BadgeLook)GetValue(LookProperty); set => SetValue(LookProperty, value); }
+
+    /// <summary>Defines the <see cref="Icon"/> property.</summary>
+    public static readonly DependencyProperty IconProperty = DependencyProperty.Register(
+        nameof(Icon), typeof(string), typeof(Badge), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>The name of an icon before the word.</summary>
+    public string? Icon { get => (string?)GetValue(IconProperty); set => SetValue(IconProperty, value); }
+
+    /// <summary>Defines the <see cref="Kanji"/> property.</summary>
+    public static readonly DependencyProperty KanjiProperty = DependencyProperty.Register(
+        nameof(Kanji), typeof(string), typeof(Badge), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>The sign of the look Kanji. By itself it is the one of the meaning.</summary>
+    public string? Kanji { get => (string?)GetValue(KanjiProperty); set => SetValue(KanjiProperty, value); }
+
+    /// <summary>Defines the <see cref="CanRemove"/> property.</summary>
+    public static readonly DependencyProperty CanRemoveProperty = DependencyProperty.Register(
+        nameof(CanRemove), typeof(bool), typeof(Badge), new FrameworkPropertyMetadata(false, OnChanged));
+    /// <summary>Shows a cross that takes it away.</summary>
+    public bool CanRemove { get => (bool)GetValue(CanRemoveProperty); set => SetValue(CanRemoveProperty, value); }
+}
+
+/// <summary>A topic, with a # before it.</summary>
+/// <remarks><para>Use: For topics that a person can search, filter or remove.</para><para>Not: For a fixed meaning; use Badge. For one choice out of a few; use Segments.</para></remarks>
+/// <example><code>
+/// &lt;vs:TagChip Text="wallpaper" CanSwitch="True" IsOn="True"/&gt;
+/// </code></example>
+public partial class TagChip : Drawn
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public TagChip() => Made();
+
+    partial void Made();
+    partial void Set(DependencyProperty property);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) { var owner = (TagChip)o; owner.Set(e.Property); owner.Refresh(); }
+
+    /// <summary>Defines the <see cref="Text"/> property.</summary>
+    public static readonly DependencyProperty TextProperty = DependencyProperty.Register(
+        nameof(Text), typeof(string), typeof(TagChip), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>The topic, without the #.</summary>
+    public string? Text { get => (string?)GetValue(TextProperty); set => SetValue(TextProperty, value); }
+
+    /// <summary>Defines the <see cref="Look"/> property.</summary>
+    public static readonly DependencyProperty LookProperty = DependencyProperty.Register(
+        nameof(Look), typeof(TagLook), typeof(TagChip), new FrameworkPropertyMetadata(TagLook.Filled, OnChanged));
+    /// <summary>How it is drawn.</summary>
+    public TagLook Look { get => (TagLook)GetValue(LookProperty); set => SetValue(LookProperty, value); }
+
+    /// <summary>Defines the <see cref="ShowHash"/> property.</summary>
+    public static readonly DependencyProperty ShowHashProperty = DependencyProperty.Register(
+        nameof(ShowHash), typeof(bool), typeof(TagChip), new FrameworkPropertyMetadata(true, OnChanged));
+    /// <summary>Shows the # before it.</summary>
+    public bool ShowHash { get => (bool)GetValue(ShowHashProperty); set => SetValue(ShowHashProperty, value); }
+
+    /// <summary>Defines the <see cref="CanSwitch"/> property.</summary>
+    public static readonly DependencyProperty CanSwitchProperty = DependencyProperty.Register(
+        nameof(CanSwitch), typeof(bool), typeof(TagChip), new FrameworkPropertyMetadata(false, OnChanged));
+    /// <summary>Whether a click switches it on and off, as a filter.</summary>
+    public bool CanSwitch { get => (bool)GetValue(CanSwitchProperty); set => SetValue(CanSwitchProperty, value); }
+
+    /// <summary>Defines the <see cref="IsOn"/> property.</summary>
+    public static readonly DependencyProperty IsOnProperty = DependencyProperty.Register(
+        nameof(IsOn), typeof(bool), typeof(TagChip), new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnChanged));
+    /// <summary>Whether it is on.</summary>
+    public bool IsOn { get => (bool)GetValue(IsOnProperty); set => SetValue(IsOnProperty, value); }
+
+    /// <summary>Defines the <see cref="CanRemove"/> property.</summary>
+    public static readonly DependencyProperty CanRemoveProperty = DependencyProperty.Register(
+        nameof(CanRemove), typeof(bool), typeof(TagChip), new FrameworkPropertyMetadata(false, OnChanged));
+    /// <summary>Shows a cross that takes it away.</summary>
+    public bool CanRemove { get => (bool)GetValue(CanRemoveProperty); set => SetValue(CanRemoveProperty, value); }
+}
+
+/// <summary>A person or an organisation as a square: a picture, letters, or a mark woven from the name.</summary>
+/// <remarks><para>Use: Beside a name, in a list of people and in the title bar.</para><para>Not: For the menu of the account in the title bar; use AccountKey.</para></remarks>
+/// <example><code>
+/// &lt;vs:Avatar Person="Naomi Vale" Size="40" Presence="Online"/&gt;
+/// </code></example>
+public partial class Avatar : Drawn
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public Avatar() => Made();
+
+    partial void Made();
+    partial void Set(DependencyProperty property);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) { var owner = (Avatar)o; owner.Set(e.Property); owner.Refresh(); }
+
+    /// <summary>Defines the <see cref="Person"/> property.</summary>
+    public static readonly DependencyProperty PersonProperty = DependencyProperty.Register(
+        nameof(Person), typeof(string), typeof(Avatar), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>The name. The letters, the color and the woven mark come from it, and a screen reader says it.</summary>
+    public string? Person { get => (string?)GetValue(PersonProperty); set => SetValue(PersonProperty, value); }
+
+    /// <summary>Defines the <see cref="Initials"/> property.</summary>
+    public static readonly DependencyProperty InitialsProperty = DependencyProperty.Register(
+        nameof(Initials), typeof(string), typeof(Avatar), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>Letters of your own, or one kanji for an organisation.</summary>
+    public string? Initials { get => (string?)GetValue(InitialsProperty); set => SetValue(InitialsProperty, value); }
+
+    /// <summary>Defines the <see cref="Picture"/> property.</summary>
+    public static readonly DependencyProperty PictureProperty = DependencyProperty.Register(
+        nameof(Picture), typeof(ImageSource), typeof(Avatar), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>The picture.</summary>
+    public ImageSource? Picture { get => (ImageSource?)GetValue(PictureProperty); set => SetValue(PictureProperty, value); }
+
+    /// <summary>Defines the <see cref="Size"/> property.</summary>
+    public static readonly DependencyProperty SizeProperty = DependencyProperty.Register(
+        nameof(Size), typeof(double), typeof(Avatar), new FrameworkPropertyMetadata(32.0, OnChanged));
+    /// <summary>Its width and height: 20, 24, 32, 40, 56 or 72.</summary>
+    public double Size { get => (double)GetValue(SizeProperty); set => SetValue(SizeProperty, value); }
+
+    /// <summary>Defines the <see cref="Look"/> property.</summary>
+    public static readonly DependencyProperty LookProperty = DependencyProperty.Register(
+        nameof(Look), typeof(AvatarLook), typeof(Avatar), new FrameworkPropertyMetadata(AvatarLook.Initials, OnChanged));
+    /// <summary>What it shows without a picture.</summary>
+    public AvatarLook Look { get => (AvatarLook)GetValue(LookProperty); set => SetValue(LookProperty, value); }
+
+    /// <summary>Defines the <see cref="Tint"/> property.</summary>
+    public static readonly DependencyProperty TintProperty = DependencyProperty.Register(
+        nameof(Tint), typeof(AvatarTint), typeof(Avatar), new FrameworkPropertyMetadata(AvatarTint.Auto, OnChanged));
+    /// <summary>Its color. Auto takes one by the name, always the same.</summary>
+    public AvatarTint Tint { get => (AvatarTint)GetValue(TintProperty); set => SetValue(TintProperty, value); }
+
+    /// <summary>Defines the <see cref="Presence"/> property.</summary>
+    public static readonly DependencyProperty PresenceProperty = DependencyProperty.Register(
+        nameof(Presence), typeof(Presence), typeof(Avatar), new FrameworkPropertyMetadata(Presence.None, OnChanged));
+    /// <summary>The small square in its corner.</summary>
+    public Presence Presence { get => (Presence)GetValue(PresenceProperty); set => SetValue(PresenceProperty, value); }
+
+    /// <summary>Defines the <see cref="IsLive"/> property.</summary>
+    public static readonly DependencyProperty IsLiveProperty = DependencyProperty.Register(
+        nameof(IsLive), typeof(bool), typeof(Avatar), new FrameworkPropertyMetadata(false, OnChanged));
+    /// <summary>Draws a carmine ring around it, for who is speaking.</summary>
+    public bool IsLive { get => (bool)GetValue(IsLiveProperty); set => SetValue(IsLiveProperty, value); }
+}
+
+/// <summary>A note, tip or warning inside a text.</summary>
+/// <remarks><para>Use: In help, documents and settings, for what must not be missed. Two in a row at most.</para><para>Not: For something that just happened; use Toast.Show. For news about the whole app; use Banner.</para><para>Content: One or two sentences.</para></remarks>
+/// <example><code>
+/// &lt;vs:Callout Kind="Warn" Title="Before you start"&gt;Close the other app first.&lt;/vs:Callout&gt;
+/// </code></example>
+[System.Windows.Markup.ContentProperty(nameof(Content))]
+public partial class Callout : Drawn
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public Callout() => Made();
+
+    partial void Made();
+    partial void Set(DependencyProperty property);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) { var owner = (Callout)o; owner.Set(e.Property); owner.Refresh(); }
+    static void OnSlotChanged(DependencyObject o, DependencyPropertyChangedEventArgs e)
+    {
+        var owner = (Callout)o;
+        if (e.OldValue is DependencyObject old && LogicalTreeHelper.GetParent(old) == owner) owner.RemoveLogicalChild(old);
+        if (e.NewValue is DependencyObject now && LogicalTreeHelper.GetParent(now) == null) owner.AddLogicalChild(now);
+        OnChanged(o, e);
+    }
+    /// <inheritdoc/>
+    protected override IEnumerator LogicalChildren => Kit.Children(this, base.LogicalChildren, [Content]);
+
+
+    /// <summary>Defines the <see cref="Title"/> property.</summary>
+    public static readonly DependencyProperty TitleProperty = DependencyProperty.Register(
+        nameof(Title), typeof(string), typeof(Callout), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>Two or three words. They are shown in capitals.</summary>
+    public string? Title { get => (string?)GetValue(TitleProperty); set => SetValue(TitleProperty, value); }
+
+    /// <summary>Defines the <see cref="Kind"/> property.</summary>
+    public static readonly DependencyProperty KindProperty = DependencyProperty.Register(
+        nameof(Kind), typeof(StatusKind), typeof(Callout), new FrameworkPropertyMetadata(StatusKind.Info, OnChanged));
+    /// <summary>What it means. Ok is a tip.</summary>
+    public StatusKind Kind { get => (StatusKind)GetValue(KindProperty); set => SetValue(KindProperty, value); }
+
+    /// <summary>Defines the <see cref="Look"/> property.</summary>
+    public static readonly DependencyProperty LookProperty = DependencyProperty.Register(
+        nameof(Look), typeof(CalloutLook), typeof(Callout), new FrameworkPropertyMetadata(CalloutLook.Tinted, OnChanged));
+    /// <summary>How it is drawn.</summary>
+    public CalloutLook Look { get => (CalloutLook)GetValue(LookProperty); set => SetValue(LookProperty, value); }
+
+    /// <summary>Defines the <see cref="Icon"/> property.</summary>
+    public static readonly DependencyProperty IconProperty = DependencyProperty.Register(
+        nameof(Icon), typeof(string), typeof(Callout), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>The name of an icon. By itself it is the one of the meaning.</summary>
+    public string? Icon { get => (string?)GetValue(IconProperty); set => SetValue(IconProperty, value); }
+
+    /// <summary>Defines the <see cref="Content"/> property.</summary>
+    public static readonly DependencyProperty ContentProperty = DependencyProperty.Register(
+        nameof(Content), typeof(object), typeof(Callout), new FrameworkPropertyMetadata(null, OnSlotChanged));
+    /// <summary>The text, or controls.</summary>
+    public object? Content { get => (object?)GetValue(ContentProperty); set => SetValue(ContentProperty, value); }
+}
+
+/// <summary>One sentence across the whole width, with a way to act on it and a cross.</summary>
+/// <remarks><para>Use: At the top of the window or of a page, for something that is true for all of it: no connection, an update that waits.</para><para>Not: For something that just happened; use Toast.Show. Never two at a time.</para></remarks>
+/// <example><code>
+/// &lt;vs:Banner Kind="Warn" Text="You are offline. Changes are kept on this computer." Action="Try again"/&gt;
+/// </code></example>
+public partial class Banner : Drawn
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public Banner() => Made();
+
+    partial void Made();
+    partial void Set(DependencyProperty property);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) { var owner = (Banner)o; owner.Set(e.Property); owner.Refresh(); }
+
+    /// <summary>Defines the <see cref="Text"/> property.</summary>
+    public static readonly DependencyProperty TextProperty = DependencyProperty.Register(
+        nameof(Text), typeof(string), typeof(Banner), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>The sentence.</summary>
+    public string? Text { get => (string?)GetValue(TextProperty); set => SetValue(TextProperty, value); }
+
+    /// <summary>Defines the <see cref="Kind"/> property.</summary>
+    public static readonly DependencyProperty KindProperty = DependencyProperty.Register(
+        nameof(Kind), typeof(StatusKind), typeof(Banner), new FrameworkPropertyMetadata(StatusKind.Info, OnChanged));
+    /// <summary>What it means.</summary>
+    public StatusKind Kind { get => (StatusKind)GetValue(KindProperty); set => SetValue(KindProperty, value); }
+
+    /// <summary>Defines the <see cref="Look"/> property.</summary>
+    public static readonly DependencyProperty LookProperty = DependencyProperty.Register(
+        nameof(Look), typeof(BannerLook), typeof(Banner), new FrameworkPropertyMetadata(BannerLook.Tinted, OnChanged));
+    /// <summary>How it is drawn.</summary>
+    public BannerLook Look { get => (BannerLook)GetValue(LookProperty); set => SetValue(LookProperty, value); }
+
+    /// <summary>Defines the <see cref="Action"/> property.</summary>
+    public static readonly DependencyProperty ActionProperty = DependencyProperty.Register(
+        nameof(Action), typeof(string), typeof(Banner), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>The word that does something about it, such as Restart. null shows none.</summary>
+    public string? Action { get => (string?)GetValue(ActionProperty); set => SetValue(ActionProperty, value); }
+
+    /// <summary>Defines the <see cref="CanClose"/> property.</summary>
+    public static readonly DependencyProperty CanCloseProperty = DependencyProperty.Register(
+        nameof(CanClose), typeof(bool), typeof(Banner), new FrameworkPropertyMetadata(true, OnChanged));
+    /// <summary>Shows the cross.</summary>
+    public bool CanClose { get => (bool)GetValue(CanCloseProperty); set => SetValue(CanCloseProperty, value); }
+
+    /// <summary>Defines the <see cref="IsOpen"/> property.</summary>
+    public static readonly DependencyProperty IsOpenProperty = DependencyProperty.Register(
+        nameof(IsOpen), typeof(bool), typeof(Banner), new FrameworkPropertyMetadata(true, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnChanged));
+    /// <summary>Whether it shows. The cross sets it to false.</summary>
+    public bool IsOpen { get => (bool)GetValue(IsOpenProperty); set => SetValue(IsOpenProperty, value); }
+}
+
+/// <summary>A short line with an icon, right where it belongs.</summary>
+/// <remarks><para>Use: Below a field, a row or a form, for what is wrong or what went well there.</para><para>Not: For a note inside a text; use Callout.</para></remarks>
+/// <example><code>
+/// &lt;vs:InlineMessage Text="Choose a folder that exists."/&gt;
+/// </code></example>
+public partial class InlineMessage : Drawn
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public InlineMessage() => Made();
+
+    partial void Made();
+    partial void Set(DependencyProperty property);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) { var owner = (InlineMessage)o; owner.Set(e.Property); owner.Refresh(); }
+
+    /// <summary>Defines the <see cref="Text"/> property.</summary>
+    public static readonly DependencyProperty TextProperty = DependencyProperty.Register(
+        nameof(Text), typeof(string), typeof(InlineMessage), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>What is the matter, and what helps. Without a text it takes no room.</summary>
+    public string? Text { get => (string?)GetValue(TextProperty); set => SetValue(TextProperty, value); }
+
+    /// <summary>Defines the <see cref="Kind"/> property.</summary>
+    public static readonly DependencyProperty KindProperty = DependencyProperty.Register(
+        nameof(Kind), typeof(StatusKind), typeof(InlineMessage), new FrameworkPropertyMetadata(StatusKind.Danger, OnChanged));
+    /// <summary>What it means.</summary>
+    public StatusKind Kind { get => (StatusKind)GetValue(KindProperty); set => SetValue(KindProperty, value); }
+}
+
+/// <summary>The steps of a job in a row: done, now and later.</summary>
+/// <remarks><para>Use: Above a form or an import in 3 to 5 steps.</para><para>Not: For how far a running job is; use ProgressBar. For the pages of an app; use Sidebar.</para><para>Content: Step controls, one for each step.</para></remarks>
+/// <example><code>
+/// &lt;vs:Steps Current="1"&gt;&lt;vs:Step Title="Folder"/&gt;&lt;vs:Step Title="Options"/&gt;&lt;vs:Step Title="Import"/&gt;&lt;/vs:Steps&gt;
+/// </code></example>
+public partial class Steps : Panel
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public Steps() => Made();
+
+    partial void Made();
+    partial void Set(DependencyProperty property);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((Steps)o).Set(e.Property);
+
+    /// <summary>Defines the <see cref="Current"/> property.</summary>
+    public static readonly DependencyProperty CurrentProperty = DependencyProperty.Register(
+        nameof(Current), typeof(int), typeof(Steps), new FrameworkPropertyMetadata(0, OnChanged));
+    /// <summary>The number of the step the person is at, from 0. The steps before it are done.</summary>
+    public int Current { get => (int)GetValue(CurrentProperty); set => SetValue(CurrentProperty, value); }
+
+    /// <summary>Defines the <see cref="Look"/> property.</summary>
+    public static readonly DependencyProperty LookProperty = DependencyProperty.Register(
+        nameof(Look), typeof(StepsLook), typeof(Steps), new FrameworkPropertyMetadata(StepsLook.Squares, OnChanged));
+    /// <summary>How it is drawn.</summary>
+    public StepsLook Look { get => (StepsLook)GetValue(LookProperty); set => SetValue(LookProperty, value); }
+
+    /// <summary>Defines the <see cref="ItemsSource"/> property.</summary>
+    public static readonly DependencyProperty ItemsSourceProperty = DependencyProperty.Register(
+        nameof(ItemsSource), typeof(IEnumerable), typeof(Steps), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>The names of the steps, in place of Step controls.</summary>
+    public IEnumerable? ItemsSource { get => (IEnumerable?)GetValue(ItemsSourceProperty); set => SetValue(ItemsSourceProperty, value); }
+}
+
+/// <summary>One step in Steps.</summary>
+/// <remarks><para>Use: Only inside Steps.</para><para>Not: Anywhere else.</para></remarks>
+/// <example><code>
+/// &lt;vs:Step Title="Options"/&gt;
+/// </code></example>
+public partial class Step : Drawn
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public Step() => Made();
+
+    partial void Made();
+    partial void Set(DependencyProperty property);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) { var owner = (Step)o; owner.Set(e.Property); owner.Refresh(); }
+
+    /// <summary>Defines the <see cref="Title"/> property.</summary>
+    public static readonly DependencyProperty TitleProperty = DependencyProperty.Register(
+        nameof(Title), typeof(string), typeof(Step), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>What happens in it, in one or two words.</summary>
+    public string? Title { get => (string?)GetValue(TitleProperty); set => SetValue(TitleProperty, value); }
+}
+
+/// <summary>What happened, one below the other on a line.</summary>
+/// <remarks><para>Use: For the history of a file, a release or a job.</para><para>Not: For messages to the person; use NotificationList.</para><para>Content: TimelineItem controls, the newest first.</para></remarks>
+/// <example><code>
+/// &lt;vs:Timeline&gt;
+///   &lt;vs:TimelineItem Time="Today, 14:20" Title="Exported" IsCurrent="True"&gt;Three pictures, 8.4 MB.&lt;/vs:TimelineItem&gt;
+///   &lt;vs:TimelineItem Time="Yesterday" Title="Created"/&gt;
+/// &lt;/vs:Timeline&gt;
+/// </code></example>
+public partial class Timeline : Panel
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public Timeline() => Made();
+
+    partial void Made();
+    partial void Set(DependencyProperty property);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((Timeline)o).Set(e.Property);
+
+    /// <summary>Defines the <see cref="Look"/> property.</summary>
+    public static readonly DependencyProperty LookProperty = DependencyProperty.Register(
+        nameof(Look), typeof(TimelineLook), typeof(Timeline), new FrameworkPropertyMetadata(TimelineLook.Plain, OnChanged));
+    /// <summary>How it is drawn. Dates puts the times in a column of their own.</summary>
+    public TimelineLook Look { get => (TimelineLook)GetValue(LookProperty); set => SetValue(LookProperty, value); }
+
+    /// <summary>Defines the <see cref="ItemsSource"/> property.</summary>
+    public static readonly DependencyProperty ItemsSourceProperty = DependencyProperty.Register(
+        nameof(ItemsSource), typeof(IEnumerable), typeof(Timeline), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>TimelineItem controls from code, or plain texts, in place of the content.</summary>
+    public IEnumerable? ItemsSource { get => (IEnumerable?)GetValue(ItemsSourceProperty); set => SetValue(ItemsSourceProperty, value); }
+}
+
+/// <summary>One event in a Timeline.</summary>
+/// <remarks><para>Use: Only inside Timeline.</para><para>Not: Anywhere else.</para><para>Content: A sentence about it, or controls.</para></remarks>
+/// <example><code>
+/// &lt;vs:TimelineItem Time="Yesterday" Title="Created"/&gt;
+/// </code></example>
+[System.Windows.Markup.ContentProperty(nameof(Content))]
+public partial class TimelineItem : Drawn
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public TimelineItem() => Made();
+
+    partial void Made();
+    partial void Set(DependencyProperty property);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) { var owner = (TimelineItem)o; owner.Set(e.Property); owner.Refresh(); }
+    static void OnSlotChanged(DependencyObject o, DependencyPropertyChangedEventArgs e)
+    {
+        var owner = (TimelineItem)o;
+        if (e.OldValue is DependencyObject old && LogicalTreeHelper.GetParent(old) == owner) owner.RemoveLogicalChild(old);
+        if (e.NewValue is DependencyObject now && LogicalTreeHelper.GetParent(now) == null) owner.AddLogicalChild(now);
+        OnChanged(o, e);
+    }
+    /// <inheritdoc/>
+    protected override IEnumerator LogicalChildren => Kit.Children(this, base.LogicalChildren, [Content]);
+
+
+    /// <summary>Defines the <see cref="Title"/> property.</summary>
+    public static readonly DependencyProperty TitleProperty = DependencyProperty.Register(
+        nameof(Title), typeof(string), typeof(TimelineItem), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>What happened.</summary>
+    public string? Title { get => (string?)GetValue(TitleProperty); set => SetValue(TitleProperty, value); }
+
+    /// <summary>Defines the <see cref="Time"/> property.</summary>
+    public static readonly DependencyProperty TimeProperty = DependencyProperty.Register(
+        nameof(Time), typeof(string), typeof(TimelineItem), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>When, as text.</summary>
+    public string? Time { get => (string?)GetValue(TimeProperty); set => SetValue(TimeProperty, value); }
+
+    /// <summary>Defines the <see cref="IsCurrent"/> property.</summary>
+    public static readonly DependencyProperty IsCurrentProperty = DependencyProperty.Register(
+        nameof(IsCurrent), typeof(bool), typeof(TimelineItem), new FrameworkPropertyMetadata(false, OnChanged));
+    /// <summary>Fills its square with carmine: the newest, or the one that holds now.</summary>
+    public bool IsCurrent { get => (bool)GetValue(IsCurrentProperty); set => SetValue(IsCurrentProperty, value); }
+
+    /// <summary>Defines the <see cref="Content"/> property.</summary>
+    public static readonly DependencyProperty ContentProperty = DependencyProperty.Register(
+        nameof(Content), typeof(object), typeof(TimelineItem), new FrameworkPropertyMetadata(null, OnSlotChanged));
+    /// <summary>More about it: a text, or controls.</summary>
+    public object? Content { get => (object?)GetValue(ContentProperty); set => SetValue(ContentProperty, value); }
+}
+
+/// <summary>A gray shape in place of something that is still coming.</summary>
+/// <remarks><para>Use: In the size of what will be there, for content that takes longer than 0.3 seconds. Set Width and Height, or Lines for a text.</para><para>Not: For a job that the person started; use ProgressBar or Loader.</para></remarks>
+/// <example><code>
+/// &lt;vs:Skeleton Lines="3" Width="280"/&gt;
+/// </code></example>
+public partial class Skeleton : Drawn
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public Skeleton() => Made();
+
+    partial void Made();
+    partial void Set(DependencyProperty property);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) { var owner = (Skeleton)o; owner.Set(e.Property); owner.Refresh(); }
+
+    /// <summary>Defines the <see cref="Look"/> property.</summary>
+    public static readonly DependencyProperty LookProperty = DependencyProperty.Register(
+        nameof(Look), typeof(SkeletonLook), typeof(Skeleton), new FrameworkPropertyMetadata(SkeletonLook.Sweep, OnChanged));
+    /// <summary>How it moves.</summary>
+    public SkeletonLook Look { get => (SkeletonLook)GetValue(LookProperty); set => SetValue(LookProperty, value); }
+
+    /// <summary>Defines the <see cref="Lines"/> property.</summary>
+    public static readonly DependencyProperty LinesProperty = DependencyProperty.Register(
+        nameof(Lines), typeof(int), typeof(Skeleton), new FrameworkPropertyMetadata(0, OnChanged));
+    /// <summary>Draws that many lines of text, the last one shorter. 0 is one block.</summary>
+    public int Lines { get => (int)GetValue(LinesProperty); set => SetValue(LinesProperty, value); }
+}
+
+/// <summary>Something is going on, and nobody knows for how long.</summary>
+/// <remarks><para>Use: For a wait of more than a second without a measure, with a word on what is happening.</para><para>Not: When it is known how far it is; use ProgressBar. For content that is coming; use Skeleton.</para></remarks>
+/// <example><code>
+/// &lt;vs:Loader Text="Reading the library"/&gt;
+/// </code></example>
+public partial class Loader : Drawn
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public Loader() => Made();
+
+    partial void Made();
+    partial void Set(DependencyProperty property);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) { var owner = (Loader)o; owner.Set(e.Property); owner.Refresh(); }
+
+    /// <summary>Defines the <see cref="Look"/> property.</summary>
+    public static readonly DependencyProperty LookProperty = DependencyProperty.Register(
+        nameof(Look), typeof(LoaderLook), typeof(Loader), new FrameworkPropertyMetadata(LoaderLook.Loom, OnChanged));
+    /// <summary>Loom, Weave and Rows are nine squares. Line stands under a title, Spinner in a button and Caret where text comes in.</summary>
+    public LoaderLook Look { get => (LoaderLook)GetValue(LookProperty); set => SetValue(LookProperty, value); }
+
+    /// <summary>Defines the <see cref="Text"/> property.</summary>
+    public static readonly DependencyProperty TextProperty = DependencyProperty.Register(
+        nameof(Text), typeof(string), typeof(Loader), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>What is happening, beside it.</summary>
+    public string? Text { get => (string?)GetValue(TextProperty); set => SetValue(TextProperty, value); }
+
+    /// <summary>Defines the <see cref="IsRunning"/> property.</summary>
+    public static readonly DependencyProperty IsRunningProperty = DependencyProperty.Register(
+        nameof(IsRunning), typeof(bool), typeof(Loader), new FrameworkPropertyMetadata(true, OnChanged));
+    /// <summary>Whether it moves.</summary>
+    public bool IsRunning { get => (bool)GetValue(IsRunningProperty); set => SetValue(IsRunningProperty, value); }
+}
+
+/// <summary>Records a shortcut: press the keys and it writes them down.</summary>
+/// <remarks><para>Use: In the settings of an app whose shortcuts people can change. Backspace clears it, Esc keeps the old one.</para><para>Not: To show a shortcut; use KeyCaps.</para></remarks>
+/// <example><code>
+/// &lt;vs:ShortcutField Shortcut="{Binding Shortcut}" AutomationProperties.Name="Quick search"/&gt;
+/// </code></example>
+public partial class ShortcutField : Drawn
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public ShortcutField() => Made();
+
+    partial void Made();
+    partial void Set(DependencyProperty property);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) { var owner = (ShortcutField)o; owner.Set(e.Property); owner.Refresh(); }
+
+    /// <summary>Defines the <see cref="Shortcut"/> property.</summary>
+    public static readonly DependencyProperty ShortcutProperty = DependencyProperty.Register(
+        nameof(Shortcut), typeof(string), typeof(ShortcutField), new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnChanged));
+    /// <summary>The shortcut as text, such as Ctrl Shift K.</summary>
+    public string? Shortcut { get => (string?)GetValue(ShortcutProperty); set => SetValue(ShortcutProperty, value); }
+
+    /// <summary>Defines the <see cref="Hint"/> property.</summary>
+    public static readonly DependencyProperty HintProperty = DependencyProperty.Register(
+        nameof(Hint), typeof(string), typeof(ShortcutField), new FrameworkPropertyMetadata("Press keys", OnChanged));
+    /// <summary>What it says without a shortcut.</summary>
+    public string? Hint { get => (string?)GetValue(HintProperty); set => SetValue(HintProperty, value); }
+}
+
+/// <summary>The path of a file or folder: type it, or look for it with Browse.</summary>
+/// <remarks><para>Use: For one place on the disk in settings and forms.</para><para>Not: For files to work on now; use FileDrop.</para></remarks>
+/// <example><code>
+/// &lt;vs:PathField Path="{Binding Exports}" AutomationProperties.Name="Export folder"/&gt;
+/// </code></example>
+public partial class PathField : Drawn
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public PathField() => Made();
+
+    partial void Made();
+    partial void Set(DependencyProperty property);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) { var owner = (PathField)o; owner.Set(e.Property); owner.Refresh(); }
+
+    /// <summary>Defines the <see cref="Path"/> property.</summary>
+    public static readonly DependencyProperty PathProperty = DependencyProperty.Register(
+        nameof(Path), typeof(string), typeof(PathField), new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnChanged));
+    /// <summary>The path.</summary>
+    public string? Path { get => (string?)GetValue(PathProperty); set => SetValue(PathProperty, value); }
+
+    /// <summary>Defines the <see cref="Mode"/> property.</summary>
+    public static readonly DependencyProperty ModeProperty = DependencyProperty.Register(
+        nameof(Mode), typeof(FilePickerMode), typeof(PathField), new FrameworkPropertyMetadata(FilePickerMode.Folder, OnChanged));
+    /// <summary>What Browse looks for.</summary>
+    public FilePickerMode Mode { get => (FilePickerMode)GetValue(ModeProperty); set => SetValue(ModeProperty, value); }
+
+    /// <summary>Defines the <see cref="Accept"/> property.</summary>
+    public static readonly DependencyProperty AcceptProperty = DependencyProperty.Register(
+        nameof(Accept), typeof(string), typeof(PathField), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>The files Browse shows, such as Images: .png .jpg.</summary>
+    public string? Accept { get => (string?)GetValue(AcceptProperty); set => SetValue(AcceptProperty, value); }
+
+    /// <summary>Defines the <see cref="Hint"/> property.</summary>
+    public static readonly DependencyProperty HintProperty = DependencyProperty.Register(
+        nameof(Hint), typeof(string), typeof(PathField), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>Gray text while it is empty.</summary>
+    public string? Hint { get => (string?)GetValue(HintProperty); set => SetValue(HintProperty, value); }
+}
+
+/// <summary>A number with its unit, and two small keys for more and less.</summary>
+/// <remarks><para>Use: For an exact number with a unit: 1920 px, 60 fps, 45 °C. The arrow keys change it too, with Page Up and Page Down by ten steps.</para><para>Not: For a rough amount; use Slider. For width and height together; use SizeField.</para></remarks>
+/// <example><code>
+/// &lt;vs:UnitField Value="{Binding PixelWidth}" Unit="px" Minimum="1" AutomationProperties.Name="Width"/&gt;
+/// </code></example>
+public partial class UnitField : Drawn
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public UnitField() => Made();
+
+    partial void Made();
+    partial void Set(DependencyProperty property);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) { var owner = (UnitField)o; owner.Set(e.Property); owner.Refresh(); }
+
+    /// <summary>Defines the <see cref="Value"/> property.</summary>
+    public static readonly DependencyProperty ValueProperty = DependencyProperty.Register(
+        nameof(Value), typeof(double), typeof(UnitField), new FrameworkPropertyMetadata(0.0, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnChanged));
+    /// <summary>The number.</summary>
+    public double Value { get => (double)GetValue(ValueProperty); set => SetValue(ValueProperty, value); }
+
+    /// <summary>Defines the <see cref="Unit"/> property.</summary>
+    public static readonly DependencyProperty UnitProperty = DependencyProperty.Register(
+        nameof(Unit), typeof(string), typeof(UnitField), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>The unit, such as px.</summary>
+    public string? Unit { get => (string?)GetValue(UnitProperty); set => SetValue(UnitProperty, value); }
+
+    /// <summary>Defines the <see cref="Minimum"/> property.</summary>
+    public static readonly DependencyProperty MinimumProperty = DependencyProperty.Register(
+        nameof(Minimum), typeof(double), typeof(UnitField), new FrameworkPropertyMetadata(double.NaN, OnChanged));
+    /// <summary>The smallest number. NaN is no limit.</summary>
+    public double Minimum { get => (double)GetValue(MinimumProperty); set => SetValue(MinimumProperty, value); }
+
+    /// <summary>Defines the <see cref="Maximum"/> property.</summary>
+    public static readonly DependencyProperty MaximumProperty = DependencyProperty.Register(
+        nameof(Maximum), typeof(double), typeof(UnitField), new FrameworkPropertyMetadata(double.NaN, OnChanged));
+    /// <summary>The largest number. NaN is no limit.</summary>
+    public double Maximum { get => (double)GetValue(MaximumProperty); set => SetValue(MaximumProperty, value); }
+
+    /// <summary>Defines the <see cref="Step"/> property.</summary>
+    public static readonly DependencyProperty StepProperty = DependencyProperty.Register(
+        nameof(Step), typeof(double), typeof(UnitField), new FrameworkPropertyMetadata(1.0, OnChanged));
+    /// <summary>How much one press of a key changes it.</summary>
+    public double Step { get => (double)GetValue(StepProperty); set => SetValue(StepProperty, value); }
+
+    /// <summary>Defines the <see cref="Format"/> property.</summary>
+    public static readonly DependencyProperty FormatProperty = DependencyProperty.Register(
+        nameof(Format), typeof(string), typeof(UnitField), new FrameworkPropertyMetadata("0.##", OnChanged));
+    /// <summary>How it is written, such as 0.0.</summary>
+    public string? Format { get => (string?)GetValue(FormatProperty); set => SetValue(FormatProperty, value); }
+}
+
+/// <summary>A button that acts only when it is held down until it is full.</summary>
+/// <remarks><para>Use: For what can not be undone and is done often enough that a dialog would be in the way. With a screen reader or Enter it asks for a second press.</para><para>Not: For what happens rarely; use Dialog.ConfirmAsync.</para></remarks>
+/// <example><code>
+/// &lt;vs:HoldButton Text="Hold to delete" Icon="trash" Command="{Binding Delete}"/&gt;
+/// </code></example>
+public partial class HoldButton : Drawn
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public HoldButton() => Made();
+
+    partial void Made();
+    partial void Set(DependencyProperty property);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) { var owner = (HoldButton)o; owner.Set(e.Property); owner.Refresh(); }
+
+    /// <summary>Defines the <see cref="Text"/> property.</summary>
+    public static readonly DependencyProperty TextProperty = DependencyProperty.Register(
+        nameof(Text), typeof(string), typeof(HoldButton), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>What it does, such as Hold to delete.</summary>
+    public string? Text { get => (string?)GetValue(TextProperty); set => SetValue(TextProperty, value); }
+
+    /// <summary>Defines the <see cref="Icon"/> property.</summary>
+    public static readonly DependencyProperty IconProperty = DependencyProperty.Register(
+        nameof(Icon), typeof(string), typeof(HoldButton), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>The name of an icon before the text.</summary>
+    public string? Icon { get => (string?)GetValue(IconProperty); set => SetValue(IconProperty, value); }
+
+    /// <summary>Defines the <see cref="Time"/> property.</summary>
+    public static readonly DependencyProperty TimeProperty = DependencyProperty.Register(
+        nameof(Time), typeof(double), typeof(HoldButton), new FrameworkPropertyMetadata(1200.0, OnChanged));
+    /// <summary>How long to hold it, in milliseconds.</summary>
+    public double Time { get => (double)GetValue(TimeProperty); set => SetValue(TimeProperty, value); }
+
+    /// <summary>Defines the <see cref="Command"/> property.</summary>
+    public static readonly DependencyProperty CommandProperty = DependencyProperty.Register(
+        nameof(Command), typeof(ICommand), typeof(HoldButton), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>What it does when it is full.</summary>
+    public ICommand? Command { get => (ICommand?)GetValue(CommandProperty); set => SetValue(CommandProperty, value); }
+}
+
+/// <summary>A button that asks for a yes in its own place.</summary>
+/// <remarks><para>Use: In a row or a toolbar, for a step that is hard to undo.</para><para>Not: For a decision with a consequence to explain; use Dialog.ConfirmAsync.</para></remarks>
+/// <example><code>
+/// &lt;vs:ConfirmButton Text="Delete" Icon="trash" Question="Delete 3 files?" Command="{Binding Delete}"/&gt;
+/// </code></example>
+public partial class ConfirmButton : Drawn
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public ConfirmButton() => Made();
+
+    partial void Made();
+    partial void Set(DependencyProperty property);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) { var owner = (ConfirmButton)o; owner.Set(e.Property); owner.Refresh(); }
+
+    /// <summary>Defines the <see cref="Text"/> property.</summary>
+    public static readonly DependencyProperty TextProperty = DependencyProperty.Register(
+        nameof(Text), typeof(string), typeof(ConfirmButton), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>What it does, such as Delete.</summary>
+    public string? Text { get => (string?)GetValue(TextProperty); set => SetValue(TextProperty, value); }
+
+    /// <summary>Defines the <see cref="Icon"/> property.</summary>
+    public static readonly DependencyProperty IconProperty = DependencyProperty.Register(
+        nameof(Icon), typeof(string), typeof(ConfirmButton), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>The name of an icon before the text.</summary>
+    public string? Icon { get => (string?)GetValue(IconProperty); set => SetValue(IconProperty, value); }
+
+    /// <summary>Defines the <see cref="Question"/> property.</summary>
+    public static readonly DependencyProperty QuestionProperty = DependencyProperty.Register(
+        nameof(Question), typeof(string), typeof(ConfirmButton), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>What it asks, such as Delete 3 files?</summary>
+    public string? Question { get => (string?)GetValue(QuestionProperty); set => SetValue(QuestionProperty, value); }
+
+    /// <summary>Defines the <see cref="Confirm"/> property.</summary>
+    public static readonly DependencyProperty ConfirmProperty = DependencyProperty.Register(
+        nameof(Confirm), typeof(string), typeof(ConfirmButton), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>The button that does it. By itself it has the text of the button.</summary>
+    public string? Confirm { get => (string?)GetValue(ConfirmProperty); set => SetValue(ConfirmProperty, value); }
+
+    /// <summary>Defines the <see cref="Cancel"/> property.</summary>
+    public static readonly DependencyProperty CancelProperty = DependencyProperty.Register(
+        nameof(Cancel), typeof(string), typeof(ConfirmButton), new FrameworkPropertyMetadata("Cancel", OnChanged));
+    /// <summary>The button that does not.</summary>
+    public string? Cancel { get => (string?)GetValue(CancelProperty); set => SetValue(CancelProperty, value); }
+
+    /// <summary>Defines the <see cref="Command"/> property.</summary>
+    public static readonly DependencyProperty CommandProperty = DependencyProperty.Register(
+        nameof(Command), typeof(ICommand), typeof(ConfirmButton), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>What it does after the yes.</summary>
+    public ICommand? Command { get => (ICommand?)GetValue(CommandProperty); set => SetValue(CommandProperty, value); }
+}
+
+/// <summary>A month to pick a day in, or the first and the last day of a range.</summary>
+/// <remarks><para>Use: Where the month should stay in view. The arrow keys go from day to day, Page Up and Page Down from month to month.</para><para>Not: In a form; use DateField.</para></remarks>
+/// <example><code>
+/// &lt;vs:MonthCalendar Date="{Binding Day}"/&gt;
+/// </code></example>
+public partial class MonthCalendar : Drawn
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public MonthCalendar() => Made();
+
+    partial void Made();
+    partial void Set(DependencyProperty property);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) { var owner = (MonthCalendar)o; owner.Set(e.Property); owner.Refresh(); }
+
+    /// <summary>Defines the <see cref="Date"/> property.</summary>
+    public static readonly DependencyProperty DateProperty = DependencyProperty.Register(
+        nameof(Date), typeof(DateTime?), typeof(MonthCalendar), new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnChanged));
+    /// <summary>The day, or the first day of the range.</summary>
+    public DateTime? Date { get => (DateTime?)GetValue(DateProperty); set => SetValue(DateProperty, value); }
+
+    /// <summary>Defines the <see cref="End"/> property.</summary>
+    public static readonly DependencyProperty EndProperty = DependencyProperty.Register(
+        nameof(End), typeof(DateTime?), typeof(MonthCalendar), new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnChanged));
+    /// <summary>The last day of the range.</summary>
+    public DateTime? End { get => (DateTime?)GetValue(EndProperty); set => SetValue(EndProperty, value); }
+
+    /// <summary>Defines the <see cref="IsRange"/> property.</summary>
+    public static readonly DependencyProperty IsRangeProperty = DependencyProperty.Register(
+        nameof(IsRange), typeof(bool), typeof(MonthCalendar), new FrameworkPropertyMetadata(false, OnChanged));
+    /// <summary>Whether two days are picked, the first and the last.</summary>
+    public bool IsRange { get => (bool)GetValue(IsRangeProperty); set => SetValue(IsRangeProperty, value); }
+
+    /// <summary>Defines the <see cref="Minimum"/> property.</summary>
+    public static readonly DependencyProperty MinimumProperty = DependencyProperty.Register(
+        nameof(Minimum), typeof(DateTime?), typeof(MonthCalendar), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>The first day that can be picked.</summary>
+    public DateTime? Minimum { get => (DateTime?)GetValue(MinimumProperty); set => SetValue(MinimumProperty, value); }
+
+    /// <summary>Defines the <see cref="Maximum"/> property.</summary>
+    public static readonly DependencyProperty MaximumProperty = DependencyProperty.Register(
+        nameof(Maximum), typeof(DateTime?), typeof(MonthCalendar), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>The last day that can be picked.</summary>
+    public DateTime? Maximum { get => (DateTime?)GetValue(MaximumProperty); set => SetValue(MaximumProperty, value); }
+}
+
+/// <summary>A field for a day, a time, both, or a range of days. Type it, or pick it in the calendar and the list of times.</summary>
+/// <remarks><para>Use: In every form that asks for a date or a time.</para><para>Not: For a month that stays in view; use MonthCalendar.</para></remarks>
+/// <example><code>
+/// &lt;vs:DateField Date="{Binding Due}" Shows="DateAndTime" AutomationProperties.Name="Due"/&gt;
+/// </code></example>
+public partial class DateField : Drawn
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public DateField() => Made();
+
+    partial void Made();
+    partial void Set(DependencyProperty property);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) { var owner = (DateField)o; owner.Set(e.Property); owner.Refresh(); }
+
+    /// <summary>Defines the <see cref="Date"/> property.</summary>
+    public static readonly DependencyProperty DateProperty = DependencyProperty.Register(
+        nameof(Date), typeof(DateTime?), typeof(DateField), new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnChanged));
+    /// <summary>The day and the time.</summary>
+    public DateTime? Date { get => (DateTime?)GetValue(DateProperty); set => SetValue(DateProperty, value); }
+
+    /// <summary>Defines the <see cref="End"/> property.</summary>
+    public static readonly DependencyProperty EndProperty = DependencyProperty.Register(
+        nameof(End), typeof(DateTime?), typeof(DateField), new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnChanged));
+    /// <summary>The last day of the range.</summary>
+    public DateTime? End { get => (DateTime?)GetValue(EndProperty); set => SetValue(EndProperty, value); }
+
+    /// <summary>Defines the <see cref="IsRange"/> property.</summary>
+    public static readonly DependencyProperty IsRangeProperty = DependencyProperty.Register(
+        nameof(IsRange), typeof(bool), typeof(DateField), new FrameworkPropertyMetadata(false, OnChanged));
+    /// <summary>Whether it asks for a first and a last day.</summary>
+    public bool IsRange { get => (bool)GetValue(IsRangeProperty); set => SetValue(IsRangeProperty, value); }
+
+    /// <summary>Defines the <see cref="Shows"/> property.</summary>
+    public static readonly DependencyProperty ShowsProperty = DependencyProperty.Register(
+        nameof(Shows), typeof(DateParts), typeof(DateField), new FrameworkPropertyMetadata(DateParts.Date, OnChanged));
+    /// <summary>What it asks for.</summary>
+    public DateParts Shows { get => (DateParts)GetValue(ShowsProperty); set => SetValue(ShowsProperty, value); }
+
+    /// <summary>Defines the <see cref="Minimum"/> property.</summary>
+    public static readonly DependencyProperty MinimumProperty = DependencyProperty.Register(
+        nameof(Minimum), typeof(DateTime?), typeof(DateField), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>The first day that can be picked.</summary>
+    public DateTime? Minimum { get => (DateTime?)GetValue(MinimumProperty); set => SetValue(MinimumProperty, value); }
+
+    /// <summary>Defines the <see cref="Maximum"/> property.</summary>
+    public static readonly DependencyProperty MaximumProperty = DependencyProperty.Register(
+        nameof(Maximum), typeof(DateTime?), typeof(DateField), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>The last day that can be picked.</summary>
+    public DateTime? Maximum { get => (DateTime?)GetValue(MaximumProperty); set => SetValue(MaximumProperty, value); }
+
+    /// <summary>Defines the <see cref="MinuteStep"/> property.</summary>
+    public static readonly DependencyProperty MinuteStepProperty = DependencyProperty.Register(
+        nameof(MinuteStep), typeof(int), typeof(DateField), new FrameworkPropertyMetadata(15, OnChanged));
+    /// <summary>The minutes between two times in the list. Any time can be typed.</summary>
+    public int MinuteStep { get => (int)GetValue(MinuteStepProperty); set => SetValue(MinuteStepProperty, value); }
+
+    /// <summary>Defines the <see cref="Hint"/> property.</summary>
+    public static readonly DependencyProperty HintProperty = DependencyProperty.Register(
+        nameof(Hint), typeof(string), typeof(DateField), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>Gray text while it is empty. By itself it shows how a date is written on this computer.</summary>
+    public string? Hint { get => (string?)GetValue(HintProperty); set => SetValue(HintProperty, value); }
+
+    /// <summary>Defines the <see cref="IsOpen"/> property.</summary>
+    public static readonly DependencyProperty IsOpenProperty = DependencyProperty.Register(
+        nameof(IsOpen), typeof(bool), typeof(DateField), new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnChanged));
+    /// <summary>Whether the calendar or the list is open.</summary>
+    public bool IsOpen { get => (bool)GetValue(IsOpenProperty); set => SetValue(IsOpenProperty, value); }
+}
+
+/// <summary>Every command of an app in one list that is searched by typing.</summary>
+/// <remarks><para>Use: For an app with more than a dozen commands. Put it in CommandField.Palette: a click on the field and its shortcut open it. Or call palette.Open(this).</para><para>Not: To search in content on a page; use SearchField.</para><para>Content: CommandItem, one for each command.</para></remarks>
+/// <example><code>
+/// &lt;vs:CommandPalette&gt;
+///   &lt;vs:CommandItem Group="Actions" Title="Export selection" Detail="PNG, SVG" Icon="download" Shortcut="Ctrl E" Command="{Binding Export}"/&gt;
+///   &lt;vs:CommandItem Group="Settings" Title="Export folder" Icon="settings" Command="{Binding OpenSettings}"/&gt;
+/// &lt;/vs:CommandPalette&gt;
+/// </code></example>
+[System.Windows.Markup.ContentProperty(nameof(Items))]
+public partial class CommandPalette : Drawn
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public CommandPalette() => Made();
+
+    partial void Made();
+    partial void Set(DependencyProperty property);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) { var owner = (CommandPalette)o; owner.Set(e.Property); owner.Refresh(); }
+    /// <inheritdoc/>
+    protected override IEnumerator LogicalChildren => Kit.Children(this, base.LogicalChildren, [.. Items]);
+
+
+    /// <summary>The commands.</summary>
+    public ControlList Items => field ??= new(o => { if (Kit.IsFree(o)) AddLogicalChild(o); }, o => { if (Kit.IsOf(o, this)) RemoveLogicalChild(o); });
+
+    /// <summary>Defines the <see cref="ItemsSource"/> property.</summary>
+    public static readonly DependencyProperty ItemsSourceProperty = DependencyProperty.Register(
+        nameof(ItemsSource), typeof(IEnumerable), typeof(CommandPalette), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>More CommandItem from code, such as files or pages.</summary>
+    public IEnumerable? ItemsSource { get => (IEnumerable?)GetValue(ItemsSourceProperty); set => SetValue(ItemsSourceProperty, value); }
+
+    /// <summary>Defines the <see cref="Query"/> property.</summary>
+    public static readonly DependencyProperty QueryProperty = DependencyProperty.Register(
+        nameof(Query), typeof(string), typeof(CommandPalette), new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnChanged));
+    /// <summary>What is typed. An app can fill ItemsSource by it.</summary>
+    public string? Query { get => (string?)GetValue(QueryProperty); set => SetValue(QueryProperty, value); }
+
+    /// <summary>Defines the <see cref="Hint"/> property.</summary>
+    public static readonly DependencyProperty HintProperty = DependencyProperty.Register(
+        nameof(Hint), typeof(string), typeof(CommandPalette), new FrameworkPropertyMetadata("Search or run a command", OnChanged));
+    /// <summary>Gray text while nothing is typed.</summary>
+    public string? Hint { get => (string?)GetValue(HintProperty); set => SetValue(HintProperty, value); }
+
+    /// <summary>Defines the <see cref="EmptyText"/> property.</summary>
+    public static readonly DependencyProperty EmptyTextProperty = DependencyProperty.Register(
+        nameof(EmptyText), typeof(string), typeof(CommandPalette), new FrameworkPropertyMetadata("Nothing found", OnChanged));
+    /// <summary>What it says when nothing fits.</summary>
+    public string? EmptyText { get => (string?)GetValue(EmptyTextProperty); set => SetValue(EmptyTextProperty, value); }
+}
+
+/// <summary>One command in a CommandPalette.</summary>
+/// <remarks><para>Use: Only in a CommandPalette. Handle Run or bind Command.</para><para>Not: In a menu; use MenuItem.</para></remarks>
+/// <example><code>
+/// &lt;vs:CommandItem Title="Export selection" Icon="download" Command="{Binding Export}"/&gt;
+/// </code></example>
+public partial class CommandItem : FrameworkElement
+{
+    static CommandItem() => DefaultStyleKeyProperty.OverrideMetadata(typeof(CommandItem), new FrameworkPropertyMetadata(typeof(CommandItem)));
+
+    /// <summary>Makes one with every property at its default.</summary>
+    public CommandItem() => Made();
+
+    partial void Made();
+    partial void Set(DependencyProperty property);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((CommandItem)o).Set(e.Property);
+
+    /// <summary>Defines the <see cref="Title"/> property.</summary>
+    public static readonly DependencyProperty TitleProperty = DependencyProperty.Register(
+        nameof(Title), typeof(string), typeof(CommandItem), new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender, OnChanged));
+    /// <summary>What it does, such as Export selection.</summary>
+    public string? Title { get => (string?)GetValue(TitleProperty); set => SetValue(TitleProperty, value); }
+
+    /// <summary>Defines the <see cref="Detail"/> property.</summary>
+    public static readonly DependencyProperty DetailProperty = DependencyProperty.Register(
+        nameof(Detail), typeof(string), typeof(CommandItem), new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender, OnChanged));
+    /// <summary>A little more, in small type.</summary>
+    public string? Detail { get => (string?)GetValue(DetailProperty); set => SetValue(DetailProperty, value); }
+
+    /// <summary>Defines the <see cref="Icon"/> property.</summary>
+    public static readonly DependencyProperty IconProperty = DependencyProperty.Register(
+        nameof(Icon), typeof(string), typeof(CommandItem), new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender, OnChanged));
+    /// <summary>The name of an icon.</summary>
+    public string? Icon { get => (string?)GetValue(IconProperty); set => SetValue(IconProperty, value); }
+
+    /// <summary>Defines the <see cref="Group"/> property.</summary>
+    public static readonly DependencyProperty GroupProperty = DependencyProperty.Register(
+        nameof(Group), typeof(string), typeof(CommandItem), new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender, OnChanged));
+    /// <summary>The heading it stands under.</summary>
+    public string? Group { get => (string?)GetValue(GroupProperty); set => SetValue(GroupProperty, value); }
+
+    /// <summary>Defines the <see cref="Shortcut"/> property.</summary>
+    public static readonly DependencyProperty ShortcutProperty = DependencyProperty.Register(
+        nameof(Shortcut), typeof(string), typeof(CommandItem), new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender, OnChanged));
+    /// <summary>The shortcut that does the same. It is shown; the app has to handle it.</summary>
+    public string? Shortcut { get => (string?)GetValue(ShortcutProperty); set => SetValue(ShortcutProperty, value); }
+
+    /// <summary>Defines the <see cref="Words"/> property.</summary>
+    public static readonly DependencyProperty WordsProperty = DependencyProperty.Register(
+        nameof(Words), typeof(string), typeof(CommandItem), new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender, OnChanged));
+    /// <summary>More words that find it, such as save picture.</summary>
+    public string? Words { get => (string?)GetValue(WordsProperty); set => SetValue(WordsProperty, value); }
+
+    /// <summary>Defines the <see cref="Command"/> property.</summary>
+    public static readonly DependencyProperty CommandProperty = DependencyProperty.Register(
+        nameof(Command), typeof(ICommand), typeof(CommandItem), new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender, OnChanged));
+    /// <summary>What it does.</summary>
+    public ICommand? Command { get => (ICommand?)GetValue(CommandProperty); set => SetValue(CommandProperty, value); }
+
+    /// <summary>Defines the <see cref="CommandParameter"/> property.</summary>
+    public static readonly DependencyProperty CommandParameterProperty = DependencyProperty.Register(
+        nameof(CommandParameter), typeof(object), typeof(CommandItem), new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender, OnChanged));
+    /// <summary>What the command is given.</summary>
+    public object? CommandParameter { get => (object?)GetValue(CommandParameterProperty); set => SetValue(CommandParameterProperty, value); }
+}
+
+/// <summary>Code to read, with its colours, line numbers and a key that copies it.</summary>
+/// <remarks><para>Use: For an example, a file or a config. Only the lines in view are drawn, so a long file is no trouble.</para><para>Not: To edit; use an editor. For what a program writes; use Terminal.</para></remarks>
+/// <example><code>
+/// &lt;vs:CodeWindow Title="theme.json" Syntax="json" Text="{Binding Theme}" Highlight="2"/&gt;
+/// </code></example>
+public partial class CodeWindow : Drawn
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public CodeWindow() => Made();
+
+    partial void Made();
+    partial void Set(DependencyProperty property);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) { var owner = (CodeWindow)o; owner.Set(e.Property); owner.Refresh(); }
+
+    /// <summary>Defines the <see cref="Text"/> property.</summary>
+    public static readonly DependencyProperty TextProperty = DependencyProperty.Register(
+        nameof(Text), typeof(string), typeof(CodeWindow), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>The code.</summary>
+    public string? Text { get => (string?)GetValue(TextProperty); set => SetValue(TextProperty, value); }
+
+    /// <summary>Defines the <see cref="Syntax"/> property.</summary>
+    public static readonly DependencyProperty SyntaxProperty = DependencyProperty.Register(
+        nameof(Syntax), typeof(string), typeof(CodeWindow), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>Its language: csharp, typescript, python, json, xaml, html, css, sql, shell, rust or go. Any other is drawn plain.</summary>
+    public string? Syntax { get => (string?)GetValue(SyntaxProperty); set => SetValue(SyntaxProperty, value); }
+
+    /// <summary>Defines the <see cref="Title"/> property.</summary>
+    public static readonly DependencyProperty TitleProperty = DependencyProperty.Register(
+        nameof(Title), typeof(string), typeof(CodeWindow), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>The name in the bar, such as the file.</summary>
+    public string? Title { get => (string?)GetValue(TitleProperty); set => SetValue(TitleProperty, value); }
+
+    /// <summary>Defines the <see cref="ShowNumbers"/> property.</summary>
+    public static readonly DependencyProperty ShowNumbersProperty = DependencyProperty.Register(
+        nameof(ShowNumbers), typeof(bool), typeof(CodeWindow), new FrameworkPropertyMetadata(true, OnChanged));
+    /// <summary>Whether the lines have numbers.</summary>
+    public bool ShowNumbers { get => (bool)GetValue(ShowNumbersProperty); set => SetValue(ShowNumbersProperty, value); }
+
+    /// <summary>Defines the <see cref="FirstLine"/> property.</summary>
+    public static readonly DependencyProperty FirstLineProperty = DependencyProperty.Register(
+        nameof(FirstLine), typeof(int), typeof(CodeWindow), new FrameworkPropertyMetadata(1, OnChanged));
+    /// <summary>The number of the first line.</summary>
+    public int FirstLine { get => (int)GetValue(FirstLineProperty); set => SetValue(FirstLineProperty, value); }
+
+    /// <summary>Defines the <see cref="Highlight"/> property.</summary>
+    public static readonly DependencyProperty HighlightProperty = DependencyProperty.Register(
+        nameof(Highlight), typeof(string), typeof(CodeWindow), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>Lines to point at, such as 3-5,8.</summary>
+    public string? Highlight { get => (string?)GetValue(HighlightProperty); set => SetValue(HighlightProperty, value); }
+
+    /// <summary>Defines the <see cref="ShowCopy"/> property.</summary>
+    public static readonly DependencyProperty ShowCopyProperty = DependencyProperty.Register(
+        nameof(ShowCopy), typeof(bool), typeof(CodeWindow), new FrameworkPropertyMetadata(true, OnChanged));
+    /// <summary>Whether there is a key to copy it.</summary>
+    public bool ShowCopy { get => (bool)GetValue(ShowCopyProperty); set => SetValue(ShowCopyProperty, value); }
+}
+
+/// <summary>What a program writes, line by line, with its time and level. It stays at the end until the person scrolls up.</summary>
+/// <remarks><para>Use: For a log or the output of a job: terminal.Write("Saved", TerminalLevel.Ok). Any thread can write.</para><para>Not: For code; use CodeWindow. For a list of events that people sort; use Table.</para></remarks>
+/// <example><code>
+/// &lt;vs:Terminal x:Name="Output" Title="Export"/&gt;
+/// </code></example>
+public partial class Terminal : Drawn
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public Terminal() => Made();
+
+    partial void Made();
+    partial void Set(DependencyProperty property);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) { var owner = (Terminal)o; owner.Set(e.Property); owner.Refresh(); }
+
+    /// <summary>Defines the <see cref="Title"/> property.</summary>
+    public static readonly DependencyProperty TitleProperty = DependencyProperty.Register(
+        nameof(Title), typeof(string), typeof(Terminal), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>The name in the bar.</summary>
+    public string? Title { get => (string?)GetValue(TitleProperty); set => SetValue(TitleProperty, value); }
+
+    /// <summary>Defines the <see cref="IsPaused"/> property.</summary>
+    public static readonly DependencyProperty IsPausedProperty = DependencyProperty.Register(
+        nameof(IsPaused), typeof(bool), typeof(Terminal), new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnChanged));
+    /// <summary>Whether new lines wait.</summary>
+    public bool IsPaused { get => (bool)GetValue(IsPausedProperty); set => SetValue(IsPausedProperty, value); }
+
+    /// <summary>Defines the <see cref="ShowTime"/> property.</summary>
+    public static readonly DependencyProperty ShowTimeProperty = DependencyProperty.Register(
+        nameof(ShowTime), typeof(bool), typeof(Terminal), new FrameworkPropertyMetadata(true, OnChanged));
+    /// <summary>Whether each line shows when it came.</summary>
+    public bool ShowTime { get => (bool)GetValue(ShowTimeProperty); set => SetValue(ShowTimeProperty, value); }
+
+    /// <summary>Defines the <see cref="MaximumLines"/> property.</summary>
+    public static readonly DependencyProperty MaximumLinesProperty = DependencyProperty.Register(
+        nameof(MaximumLines), typeof(int), typeof(Terminal), new FrameworkPropertyMetadata(1000, OnChanged));
+    /// <summary>How many lines it keeps. The oldest go first.</summary>
+    public int MaximumLines { get => (int)GetValue(MaximumLinesProperty); set => SetValue(MaximumLinesProperty, value); }
+}
+
+/// <summary>What has changed between two versions of a text, in one column or side by side. Long parts without a change are folded.</summary>
+/// <remarks><para>Use: To look over a change before it is taken. F7 goes to the next change, and Shift F7 to the one before.</para><para>Not: For pictures; use CompareView.</para></remarks>
+/// <example><code>
+/// &lt;vs:DiffView Title="theme.json" Before="{Binding Saved}" After="{Binding Current}"/&gt;
+/// </code></example>
+public partial class DiffView : Drawn
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public DiffView() => Made();
+
+    partial void Made();
+    partial void Set(DependencyProperty property);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) { var owner = (DiffView)o; owner.Set(e.Property); owner.Refresh(); }
+
+    /// <summary>Defines the <see cref="Before"/> property.</summary>
+    public static readonly DependencyProperty BeforeProperty = DependencyProperty.Register(
+        nameof(Before), typeof(string), typeof(DiffView), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>The text as it was.</summary>
+    public string? Before { get => (string?)GetValue(BeforeProperty); set => SetValue(BeforeProperty, value); }
+
+    /// <summary>Defines the <see cref="After"/> property.</summary>
+    public static readonly DependencyProperty AfterProperty = DependencyProperty.Register(
+        nameof(After), typeof(string), typeof(DiffView), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>The text as it is now.</summary>
+    public string? After { get => (string?)GetValue(AfterProperty); set => SetValue(AfterProperty, value); }
+
+    /// <summary>Defines the <see cref="Title"/> property.</summary>
+    public static readonly DependencyProperty TitleProperty = DependencyProperty.Register(
+        nameof(Title), typeof(string), typeof(DiffView), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>The name in the bar, such as the file.</summary>
+    public string? Title { get => (string?)GetValue(TitleProperty); set => SetValue(TitleProperty, value); }
+
+    /// <summary>Defines the <see cref="IsSplit"/> property.</summary>
+    public static readonly DependencyProperty IsSplitProperty = DependencyProperty.Register(
+        nameof(IsSplit), typeof(bool), typeof(DiffView), new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnChanged));
+    /// <summary>Whether the two stand side by side.</summary>
+    public bool IsSplit { get => (bool)GetValue(IsSplitProperty); set => SetValue(IsSplitProperty, value); }
+
+    /// <summary>Defines the <see cref="Folds"/> property.</summary>
+    public static readonly DependencyProperty FoldsProperty = DependencyProperty.Register(
+        nameof(Folds), typeof(bool), typeof(DiffView), new FrameworkPropertyMetadata(true, OnChanged));
+    /// <summary>Whether lines far from a change are folded.</summary>
+    public bool Folds { get => (bool)GetValue(FoldsProperty); set => SetValue(FoldsProperty, value); }
+
+    /// <summary>Defines the <see cref="Context"/> property.</summary>
+    public static readonly DependencyProperty ContextProperty = DependencyProperty.Register(
+        nameof(Context), typeof(int), typeof(DiffView), new FrameworkPropertyMetadata(3, OnChanged));
+    /// <summary>The lines that stay before and after a change.</summary>
+    public int Context { get => (int)GetValue(ContextProperty); set => SetValue(ContextProperty, value); }
+}
+
+/// <summary>JSON as a tree that folds, with the path of each value to copy.</summary>
+/// <remarks><para>Use: To look into an answer, a file or the state of an app. The arrow keys go through it, and Ctrl C copies the path.</para><para>Not: For a few names and values; use DetailList.</para></remarks>
+/// <example><code>
+/// &lt;vs:DataInspector Title="Answer" Json="{Binding Answer}"/&gt;
+/// </code></example>
+public partial class DataInspector : Drawn
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public DataInspector() => Made();
+
+    partial void Made();
+    partial void Set(DependencyProperty property);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) { var owner = (DataInspector)o; owner.Set(e.Property); owner.Refresh(); }
+
+    /// <summary>Defines the <see cref="Json"/> property.</summary>
+    public static readonly DependencyProperty JsonProperty = DependencyProperty.Register(
+        nameof(Json), typeof(string), typeof(DataInspector), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>The data.</summary>
+    public string? Json { get => (string?)GetValue(JsonProperty); set => SetValue(JsonProperty, value); }
+
+    /// <summary>Defines the <see cref="Title"/> property.</summary>
+    public static readonly DependencyProperty TitleProperty = DependencyProperty.Register(
+        nameof(Title), typeof(string), typeof(DataInspector), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>The name in the bar.</summary>
+    public string? Title { get => (string?)GetValue(TitleProperty); set => SetValue(TitleProperty, value); }
+
+    /// <summary>Defines the <see cref="Depth"/> property.</summary>
+    public static readonly DependencyProperty DepthProperty = DependencyProperty.Register(
+        nameof(Depth), typeof(int), typeof(DataInspector), new FrameworkPropertyMetadata(2, OnChanged));
+    /// <summary>How many levels are open at first.</summary>
+    public int Depth { get => (int)GetValue(DepthProperty); set => SetValue(DepthProperty, value); }
+}
+
+/// <summary>A panel that comes in from the right, over the dimmed page.</summary>
+/// <remarks><para>Use: For the details or the settings of something, while the page stays in view. Show it as a Dialog: await Dialog.ShowAsync&lt;bool&gt;(this, drawer). Set Width for another width; up to 420 pixels fit by itself, and Size makes room for more.</para><para>Not: For a question; use Dialog. For a panel that stays; use AppPage.Aside.</para><para>Content: What a Dialog can have. It scrolls below its title.</para></remarks>
+/// <example><code>
+/// &lt;vs:Drawer Title="Layer" ShowClose="True"&gt;&lt;TextBlock Text="Neon alley, 4 colours"/&gt;&lt;/vs:Drawer&gt;
+/// </code></example>
+public partial class Drawer : Dialog
+{
+    static Drawer() => DefaultStyleKeyProperty.OverrideMetadata(typeof(Drawer), new FrameworkPropertyMetadata(typeof(Dialog)));
+
+    /// <summary>Makes one with every property at its default.</summary>
+    public Drawer() => Made();
+
+    partial void Made();
+    partial void Set(DependencyProperty property);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((Drawer)o).Set(e.Property);
+
+}
+
+/// <summary>More about something, in a card that opens while the pointer rests on it or the keys are on it.</summary>
+/// <remarks><para>Use: Around a name, a link or a picture. The card stays while the pointer is in it, so it can have buttons.</para><para>Not: For a hint of a few words; use a ToolTip. For what everyone has to see; put it on the page.</para><para>Content: What the pointer rests on.</para></remarks>
+/// <example><code>
+/// &lt;vs:HoverCard&gt;
+///   &lt;TextBlock Text="Mika Sato"/&gt;
+///   &lt;vs:HoverCard.Card&gt;&lt;TextBlock Text="Draws the city at night." TextWrapping="Wrap"/&gt;&lt;/vs:HoverCard.Card&gt;
+/// &lt;/vs:HoverCard&gt;
+/// </code></example>
+[System.Windows.Markup.ContentProperty(nameof(Content))]
+public partial class HoverCard : Drawn
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public HoverCard() => Made();
+
+    partial void Made();
+    partial void Set(DependencyProperty property);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) { var owner = (HoverCard)o; owner.Set(e.Property); owner.Refresh(); }
+    static void OnSlotChanged(DependencyObject o, DependencyPropertyChangedEventArgs e)
+    {
+        var owner = (HoverCard)o;
+        if (e.OldValue is DependencyObject old && LogicalTreeHelper.GetParent(old) == owner) owner.RemoveLogicalChild(old);
+        if (e.NewValue is DependencyObject now && LogicalTreeHelper.GetParent(now) == null) owner.AddLogicalChild(now);
+        OnChanged(o, e);
+    }
+    /// <inheritdoc/>
+    protected override IEnumerator LogicalChildren => Kit.Children(this, base.LogicalChildren, [Content, Card]);
+
+
+    /// <summary>Defines the <see cref="Content"/> property.</summary>
+    public static readonly DependencyProperty ContentProperty = DependencyProperty.Register(
+        nameof(Content), typeof(object), typeof(HoverCard), new FrameworkPropertyMetadata(null, OnSlotChanged));
+    /// <summary>What the pointer rests on.</summary>
+    public object? Content { get => (object?)GetValue(ContentProperty); set => SetValue(ContentProperty, value); }
+
+    /// <summary>Defines the <see cref="Card"/> property.</summary>
+    public static readonly DependencyProperty CardProperty = DependencyProperty.Register(
+        nameof(Card), typeof(object), typeof(HoverCard), new FrameworkPropertyMetadata(null, OnSlotChanged));
+    /// <summary>What the card shows: a text, or controls.</summary>
+    public object? Card { get => (object?)GetValue(CardProperty); set => SetValue(CardProperty, value); }
+
+    /// <summary>Defines the <see cref="CardWidth"/> property.</summary>
+    public static readonly DependencyProperty CardWidthProperty = DependencyProperty.Register(
+        nameof(CardWidth), typeof(double), typeof(HoverCard), new FrameworkPropertyMetadata(280.0, OnChanged));
+    /// <summary>How wide the card is.</summary>
+    public double CardWidth { get => (double)GetValue(CardWidthProperty); set => SetValue(CardWidthProperty, value); }
+
+    /// <summary>Defines the <see cref="Delay"/> property.</summary>
+    public static readonly DependencyProperty DelayProperty = DependencyProperty.Register(
+        nameof(Delay), typeof(int), typeof(HoverCard), new FrameworkPropertyMetadata(500, OnChanged));
+    /// <summary>The milliseconds until it opens.</summary>
+    public int Delay { get => (int)GetValue(DelayProperty); set => SetValue(DelayProperty, value); }
+}
+
+/// <summary>Shows one page of an app, and moves from one to the next.</summary>
+/// <remarks><para>Use: Where an app changes its page: set Content. With less motion the next page is there at once.</para><para>Not: For steps of a form; use Stepper and show the fields.</para><para>Content: The page, or a view model with a DataTemplate.</para></remarks>
+/// <example><code>
+/// &lt;vs:PageHost Content="{Binding Page}"/&gt;
+/// </code></example>
+[System.Windows.Markup.ContentProperty(nameof(Content))]
+public partial class PageHost : Drawn
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public PageHost() => Made();
+
+    partial void Made();
+    partial void Set(DependencyProperty property);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) { var owner = (PageHost)o; owner.Set(e.Property); owner.Refresh(); }
+    static void OnSlotChanged(DependencyObject o, DependencyPropertyChangedEventArgs e)
+    {
+        var owner = (PageHost)o;
+        if (e.OldValue is DependencyObject old && LogicalTreeHelper.GetParent(old) == owner) owner.RemoveLogicalChild(old);
+        if (e.NewValue is DependencyObject now && LogicalTreeHelper.GetParent(now) == null) owner.AddLogicalChild(now);
+        OnChanged(o, e);
+    }
+    /// <inheritdoc/>
+    protected override IEnumerator LogicalChildren => Kit.Children(this, base.LogicalChildren, [Content]);
+
+
+    /// <summary>Defines the <see cref="Content"/> property.</summary>
+    public static readonly DependencyProperty ContentProperty = DependencyProperty.Register(
+        nameof(Content), typeof(object), typeof(PageHost), new FrameworkPropertyMetadata(null, OnSlotChanged));
+    /// <summary>The page.</summary>
+    public object? Content { get => (object?)GetValue(ContentProperty); set => SetValue(ContentProperty, value); }
+}
+
+/// <summary>A choice out of many, narrowed down by typing. It can take several.</summary>
+/// <remarks><para>Use: For ten choices or more, and for several out of a list.</para><para>Not: For a few choices; use Segments or ComboBox. For words that are free; use TextBox.</para></remarks>
+/// <example><code>
+/// &lt;vs:SearchSelect ItemsSource="{Binding Projects}" SelectedItem="{Binding Project}" TitleBinding="{Binding Name}" DetailBinding="{Binding Kind}" AutomationProperties.Name="Project"/&gt;
+/// </code></example>
+public partial class SearchSelect : Drawn
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public SearchSelect() => Made();
+
+    partial void Made();
+    partial void Set(DependencyProperty property);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) { var owner = (SearchSelect)o; owner.Set(e.Property); owner.Refresh(); }
+
+    /// <summary>Defines the <see cref="ItemsSource"/> property.</summary>
+    public static readonly DependencyProperty ItemsSourceProperty = DependencyProperty.Register(
+        nameof(ItemsSource), typeof(IEnumerable), typeof(SearchSelect), new FrameworkPropertyMetadata(null, OnChanged));
+    /// <summary>The choices.</summary>
+    public IEnumerable? ItemsSource { get => (IEnumerable?)GetValue(ItemsSourceProperty); set => SetValue(ItemsSourceProperty, value); }
+
+    /// <summary>Defines the <see cref="SelectedItem"/> property.</summary>
+    public static readonly DependencyProperty SelectedItemProperty = DependencyProperty.Register(
+        nameof(SelectedItem), typeof(object), typeof(SearchSelect), new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnChanged));
+    /// <summary>The choice.</summary>
+    public object? SelectedItem { get => (object?)GetValue(SelectedItemProperty); set => SetValue(SelectedItemProperty, value); }
+
+    /// <summary>Defines the <see cref="Multiple"/> property.</summary>
+    public static readonly DependencyProperty MultipleProperty = DependencyProperty.Register(
+        nameof(Multiple), typeof(bool), typeof(SearchSelect), new FrameworkPropertyMetadata(false, OnChanged));
+    /// <summary>Whether several can be chosen. They are in SelectedItems.</summary>
+    public bool Multiple { get => (bool)GetValue(MultipleProperty); set => SetValue(MultipleProperty, value); }
+
+    /// <summary>The text of a choice. By itself it is the choice as text.</summary>
+    public BindingBase? TitleBinding { get; set; }
+
+    /// <summary>Small text at the end of its row.</summary>
+    public BindingBase? DetailBinding { get; set; }
+
+    /// <summary>The heading it stands under.</summary>
+    public BindingBase? GroupBinding { get; set; }
+
+    /// <summary>Defines the <see cref="Hint"/> property.</summary>
+    public static readonly DependencyProperty HintProperty = DependencyProperty.Register(
+        nameof(Hint), typeof(string), typeof(SearchSelect), new FrameworkPropertyMetadata("Choose", OnChanged));
+    /// <summary>Gray text while nothing is chosen.</summary>
+    public string? Hint { get => (string?)GetValue(HintProperty); set => SetValue(HintProperty, value); }
+
+    /// <summary>Defines the <see cref="EmptyText"/> property.</summary>
+    public static readonly DependencyProperty EmptyTextProperty = DependencyProperty.Register(
+        nameof(EmptyText), typeof(string), typeof(SearchSelect), new FrameworkPropertyMetadata("Nothing found", OnChanged));
+    /// <summary>What it says when nothing fits.</summary>
+    public string? EmptyText { get => (string?)GetValue(EmptyTextProperty); set => SetValue(EmptyTextProperty, value); }
+
+    /// <summary>Defines the <see cref="IsOpen"/> property.</summary>
+    public static readonly DependencyProperty IsOpenProperty = DependencyProperty.Register(
+        nameof(IsOpen), typeof(bool), typeof(SearchSelect), new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnChanged));
+    /// <summary>Whether the list is open.</summary>
+    public bool IsOpen { get => (bool)GetValue(IsOpenProperty); set => SetValue(IsOpenProperty, value); }
 }

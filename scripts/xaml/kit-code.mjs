@@ -5,7 +5,7 @@ import { CONTROLS, ENUMS } from './kit.mjs';
 
 const TYPES = {
   string: 'string?', object: 'object?', bool: 'bool', double: 'double', int: 'int', brush: 'IBrush?', list: 'IEnumerable?',
-  slot: 'object?', numbers: 'IEnumerable<double>?', Column: 'Column?', GridLength: 'GridLength', template: 'IDataTemplate?', bitmap: 'Bitmap?', vector: 'Vector', color: 'Color', flyout: 'FlyoutBase?', decimal: 'decimal',
+  slot: 'object?', numbers: 'IEnumerable<double>?', Column: 'Column?', GridLength: 'GridLength', template: 'IDataTemplate?', bitmap: 'Bitmap?', vector: 'Vector', color: 'Color', flyout: 'FlyoutBase?', decimal: 'decimal', picture: 'IImage?', command: 'ICommand?', date: 'DateTime?', CommandPalette: 'CommandPalette?',
 };
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -27,7 +27,7 @@ function literal(type, value) {
   return value === 0 ? '' : String(value);
 }
 
-function property(owner, name, [type, value, text, mode, coerce]) {
+function property(owner, name, [type, value, text, mode, coerce], holds) {
   if (type === 'binding' || type === 'template') {
     // A path into an item: kept as a binding, and compiled against the type of ItemsSource.
     const items = owner === 'Column' ? 'nameof(Table.ItemsSource), AncestorType = typeof(Table)' : 'nameof(ItemsSource)';
@@ -47,9 +47,26 @@ function property(owner, name, [type, value, text, mode, coerce]) {
   if (coerce) args.push(`coerce: ${coerce}`);
   return `    /// <summary>Defines the <see cref="${name}"/> property.</summary>\n` +
     `    public static readonly StyledProperty<${cs}> ${name}Property = AvaloniaProperty.Register<${owner}, ${cs}>(${args.join(', ')});\n` +
-    `    /// <summary>${esc(text)}</summary>\n` +
+    `    /// <summary>${esc(text)}</summary>\n${holds === name ? '    [Content]\n' : ''}` +
     `    public ${cs} ${name} { get => GetValue(${name}Property); set => SetValue(${name}Property, value); }\n`;
 }
+
+// The behaviour of these is written once for all platforms, in shared/. Each platform calls the same two methods there:
+// Made for a new one, and Set when one of its own properties has changed. One that derives from Drawn also draws again.
+const isDrawn = (c) => c.drawn || c.base === 'Drawn';
+const drawn = (name, c) => `    /// <summary>Makes one with every property at its default.</summary>
+    public ${name}() => Made();
+    partial void Made();
+    partial void Set(AvaloniaProperty property);
+    /// <inheritdoc/>
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    {
+        base.OnPropertyChanged(change);
+        if (change.Property.OwnerType != typeof(${name})) return;
+        Set(change.Property);${c.base === 'Drawn' ? '\n        Refresh();' : ''}
+    }
+
+`;
 
 const docs = (platform, c) => [
   `/// <summary>${esc(c.summary)}</summary>`,
@@ -59,8 +76,10 @@ const docs = (platform, c) => [
 
 function control(name, c) {
   const doc = docs('avalonia', c);
-  const props = Object.entries(c.props || {}).map(([p, def]) => property(name, p, def));
-  return `${doc.join('\n')}\npublic partial class ${name} : ${c.base}\n{\n    /// <summary>A class of your own that derives from this one keeps its look.</summary>\n    protected override Type StyleKeyOverride => typeof(${name});\n\n${props.join('\n')}}\n`;
+  const props = Object.entries(c.props || {}).map(([p, def]) => property(name, p, def, c.holds));
+  // A drawn control has its look from Drawn, a panel has none.
+  const key = c.base === 'Drawn' || (c.drawn && isPanel(c.base)) ? '' : `    /// <summary>A class of your own that derives from this one keeps its look.</summary>\n    protected override Type StyleKeyOverride => typeof(${c.as || name});\n\n`;
+  return `${doc.join('\n')}\npublic partial class ${name} : ${c.base}\n{\n${key}${isDrawn(c) ? drawn(name, c) : ''}${props.join('\n')}}\n`;
 }
 
 // ---------- WPF and WinUI 3: dependency properties ----------
@@ -70,7 +89,7 @@ const BY_HAND = { wpf: ['Icon', 'FileDrop', 'FilePicker'], winui: ['Icon', 'File
 const isPanel = (base) => base === 'Panel' || CONTROLS[base]?.base === 'Panel';
 const PLATFORMS = {
   wpf: {
-    using: ['System', 'System.Collections', 'System.Collections.Generic', 'System.Windows', 'System.Windows.Controls', 'System.Windows.Data', 'System.Windows.Media', 'System.Windows.Media.Imaging'],
+    using: ['System', 'System.Collections', 'System.Collections.Generic', 'System.Windows.Input', 'System.Windows', 'System.Windows.Controls', 'System.Windows.Data', 'System.Windows.Media', 'System.Windows.Media.Imaging'],
     types: { bitmap: 'BitmapSource?', flyout: 'ContextMenu?' },
     // ThemeChoice stands beside the theme.
     enums: (name) => name !== 'ThemeChoice',
@@ -80,11 +99,11 @@ const PLATFORMS = {
     // What the bar of a window holds can be a child of the window already.
     controls: 'new(o => { if (Kit.IsFree(o)) AddLogicalChild(o); }, o => { if (Kit.IsOf(o, this)) RemoveLogicalChild(o); })',
     flags: (base, mode) => [mode === 'TwoWay' && 'FrameworkPropertyMetadataOptions.BindsTwoWayByDefault', base === 'Control' && 'FrameworkPropertyMetadataOptions.AffectsRender'].filter(Boolean).join(' | '),
-    made: (name, base) => (['StyledElement', 'Window'].includes(base) || isPanel(base) ? '' : `    static ${name}() => DefaultStyleKeyProperty.OverrideMetadata(typeof(${name}), new FrameworkPropertyMetadata(typeof(${name})));\n\n`) +
+    made: (name, base, as = name) => (['StyledElement', 'Window', 'Drawn'].includes(base) || isPanel(base) ? '' : `    static ${name}() => DefaultStyleKeyProperty.OverrideMetadata(typeof(${name}), new FrameworkPropertyMetadata(typeof(${as})));\n\n`) +
       `    /// <summary>Makes one with every property at its default.</summary>\n    public ${name}() => Made();\n\n`,
   },
   winui: {
-    using: ['System', 'System.Collections', 'System.Collections.Generic', 'Microsoft.UI.Xaml', 'Microsoft.UI.Xaml.Controls', 'Microsoft.UI.Xaml.Controls.Primitives', 'Microsoft.UI.Xaml.Data', 'Microsoft.UI.Xaml.Media', 'Microsoft.UI.Xaml.Media.Imaging', 'Windows.Foundation', 'Windows.UI'],
+    using: ['System', 'System.Collections', 'System.Collections.Generic', 'System.Windows.Input', 'Microsoft.UI.Xaml', 'Microsoft.UI.Xaml.Controls', 'Microsoft.UI.Xaml.Controls.Primitives', 'Microsoft.UI.Xaml.Data', 'Microsoft.UI.Xaml.Media', 'Microsoft.UI.Xaml.Media.Imaging', 'Windows.Foundation', 'Windows.UI'],
     // Its XAML can't write a decimal, and it has no Vector.
     types: { bitmap: 'WriteableBitmap?', vector: 'Point', decimal: 'double' },
     enums: () => true,
@@ -93,11 +112,11 @@ const PLATFORMS = {
     meta: (value, flags, changed) => `new PropertyMetadata(${value}, ${changed})`,
     controls: '[]',
     flags: () => '',
-    made: (name, base) => `    /// <summary>Makes one with every property at its default.</summary>\n    public ${name}()\n    {\n` +
-      (base === 'StyledElement' || isPanel(base) ? '' : `        DefaultStyleKey = typeof(${name});\n`) + '        Made();\n    }\n\n',
+    made: (name, base, as = name) => `    /// <summary>Makes one with every property at its default.</summary>\n    public ${name}()\n    {\n` +
+      (['StyledElement', 'Drawn'].includes(base) || isPanel(base) ? '' : `        DefaultStyleKey = typeof(${as});\n`) + '        Made();\n    }\n\n',
   },
 };
-const WINDOWS_TYPES = { ...TYPES, brush: 'Brush?', template: 'DataTemplate?', slot: 'object?' };
+const WINDOWS_TYPES = { ...TYPES, brush: 'Brush?', template: 'DataTemplate?', slot: 'object?', picture: 'ImageSource?' };
 
 function windowsDefault(type, value, cs) {
   if (type === 'decimal') return cs === 'double' ? `${value}.0` : `${value}m`;
@@ -121,7 +140,7 @@ function windowsProperty(platform, owner, base, name, [type, value, text, mode])
   if (!cs) throw new Error(`kit.mjs: ${owner}.${name} has the unknown type ${type}`);
   return `    /// <summary>Defines the <see cref="${name}"/> property.</summary>\n` +
     `    public static readonly DependencyProperty ${name}Property = DependencyProperty.Register(\n` +
-    `        nameof(${name}), typeof(${cs.replace('?', '')}), typeof(${owner}), ${p.meta(windowsDefault(type, value, cs), p.flags(base, mode), platform === 'wpf' && type === 'slot' ? 'OnSlotChanged' : 'OnChanged')});\n` +
+    `        nameof(${name}), typeof(${type !== 'date' ? cs.replace('?', '') : platform === 'wpf' ? cs : 'object'}), typeof(${owner}), ${p.meta(windowsDefault(type, value, cs), p.flags(base, mode), platform === 'wpf' && type === 'slot' ? 'OnSlotChanged' : 'OnChanged')});\n` +
     `${doc}    public ${cs} ${name} { get => (${cs})GetValue(${name}Property); set => SetValue(${name}Property, value); }\n`;
 }
 
@@ -133,16 +152,17 @@ function logical(name, c) {
     `        var owner = (${name})o;\n` +
     '        if (e.OldValue is DependencyObject old && LogicalTreeHelper.GetParent(old) == owner) owner.RemoveLogicalChild(old);\n' +
     '        if (e.NewValue is DependencyObject now && LogicalTreeHelper.GetParent(now) == null) owner.AddLogicalChild(now);\n' +
-    '        owner.Changed(e);\n    }\n' : '') +
+    `        ${isDrawn(c) ? 'OnChanged(o, e)' : 'owner.Changed(e)'};\n    }\n` : '') +
     `    /// <inheritdoc/>\n    protected override IEnumerator LogicalChildren => Kit.Children(this, base.LogicalChildren, [${[...of('slot'), ...of('controls').map((k) => `.. ${k}`)].join(', ')}]);\n\n`;
 }
 
 function windowsControl(platform, name, c) {
   const p = PLATFORMS[platform];
   const props = Object.entries(c.props || {}).map(([k, def]) => windowsProperty(platform, name, c.base, k, def));
-  return `${docs(platform, c).join('\n')}\npublic partial class ${name} : ${p.bases[name] || p.bases[c.base] || c.base}\n{\n${p.made(name, c.base)}` +
-    `    partial void Made();\n    partial void Changed(DependencyPropertyChangedEventArgs e);\n` +
-    `    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((${name})o).Changed(e);\n${platform === 'wpf' ? logical(name, c) : ''}\n${props.join('\n')}}\n`;
+  const holds = !c.holds ? '' : platform === 'wpf' ? `[System.Windows.Markup.ContentProperty(nameof(${c.holds}))]\n` : `[Microsoft.UI.Xaml.Markup.ContentProperty(Name = nameof(${c.holds}))]\n`;
+  return `${docs(platform, c).join('\n')}\n${holds}public partial class ${name} : ${p.bases[name] || p.bases[c.base] || c.base}\n{\n${p.made(name, c.base, c.as)}` +
+    `    partial void Made();\n    partial void ${isDrawn(c) ? 'Set(DependencyProperty property)' : 'Changed(DependencyPropertyChangedEventArgs e)'};\n` +
+    `    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) ${!isDrawn(c) ? `=> ((${name})o).Changed(e);` : c.base === 'Drawn' ? `{ var owner = (${name})o; owner.Set(e.Property); owner.Refresh(); }` : `=> ((${name})o).Set(e.Property);`}\n${platform === 'wpf' ? logical(name, c) : ''}\n${props.join('\n')}}\n`;
 }
 
 function windowsCode(platform) {
@@ -169,6 +189,7 @@ export function kitCode() {
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Windows.Input;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;

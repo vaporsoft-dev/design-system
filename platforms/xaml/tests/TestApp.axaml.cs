@@ -31,6 +31,8 @@ public sealed class Stage : IDisposable
 
     public Stage(Control content, string theme = "Light", double width = 400, double height = 300)
     {
+        // Nothing moves in a test that does not ask for it.
+        Motion.IsReduced = true;
         Application.Current!.RequestedThemeVariant = theme == "Dark" ? ThemeVariant.Dark : ThemeVariant.Light;
         Window = new Window { Width = width, Height = height, Content = content, Padding = new Thickness(20), Background = Brushes.Magenta };
         Window.Show();

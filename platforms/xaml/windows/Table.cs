@@ -18,8 +18,8 @@ using Microsoft.UI.Xaml.Media;
 using Windows.Foundation;
 using DispatcherQueuePriority = Microsoft.UI.Dispatching.DispatcherQueuePriority;
 using VirtualKey = Windows.System.VirtualKey;
-using BindingBase = Microsoft.UI.Xaml.Data.Binding;
 using ListBase = Microsoft.UI.Xaml.Controls.ListView;
+using Many = Microsoft.UI.Xaml.Controls.ListViewSelectionMode;
 using RowBase = Microsoft.UI.Xaml.Controls.ListViewItem;
 #else
 using System.Windows;
@@ -32,6 +32,7 @@ using System.Windows.Markup;
 using System.Windows.Media;
 using System.Windows.Threading;
 using ListBase = System.Windows.Controls.ListBox;
+using Many = System.Windows.Controls.SelectionMode;
 using RowBase = System.Windows.Controls.ListBoxItem;
 #endif
 
@@ -122,6 +123,7 @@ public partial class Table
 
     partial void Made()
     {
+        Follow();
         Columns.CollectionChanged += (_, e) =>
         {
 #if !WINUI
@@ -150,6 +152,7 @@ public partial class Table
         else if (e.Property == SortColumnProperty || e.Property == SortDescendingProperty) Sorted();
         else if (e.Property == SelectedItemProperty) Select(scroll: true);
         else if (e.Property == RowHeightProperty) InvalidateMeasure();
+        else if (e.Property == MultipleProperty) Mode();
     }
 
     // ---------- rows ----------
@@ -203,7 +206,8 @@ public partial class Table
         // The order can change with a value, but only in a sorted table.
         Watch(_live && SortColumn != null ? items : []);
         _updating = false;
-        if (SelectedItem != null && Array.IndexOf(items, SelectedItem) < 0) Kit.Write(this, SelectedItemProperty, null);
+        if (Multiple) { Keep(items); ShowPicks(); }
+        else if (SelectedItem != null && Array.IndexOf(items, SelectedItem) < 0) Kit.Write(this, SelectedItemProperty, null);
         else Select(scroll: false);
         InvalidateMeasure();
     }
@@ -221,7 +225,7 @@ public partial class Table
         SortColumn is { } column && (column.SortBinding ?? column.Binding) is { } binding ? Numbers.Sort(items, _probe.Read(binding, items), SortDescending) : items;
 
     // Reads a binding for one item after the other.
-    sealed partial class Probe : FrameworkElement
+    internal sealed partial class Probe : FrameworkElement
     {
         static readonly DependencyProperty ValueProperty = DependencyProperty.Register("Value", typeof(object), typeof(Probe), new PropertyMetadata(null));
 
@@ -261,23 +265,44 @@ public partial class Table
 
     // ---------- selection and keys ----------
 
+    void Mode()
+    {
+        if (_rows != null) _rows.SelectionMode = Multiple ? Many.Extended : Many.Single;
+        if (!Multiple) Select(scroll: false);
+    }
+
+    // The app has selected one row, or the rows stand in another order.
     void Select(bool scroll)
     {
-        if (_rows == null || _updating) return;
+        if (_updating) return;
         var index = -1;
         for (var i = 0; SelectedItem != null && index < 0 && i < _slots.Count; i++) if (Equals(_slots[i].Item, SelectedItem)) index = i;
         _updating = true;
-        _rows.SelectedIndex = index;
-        if (scroll && index >= 0) _rows.ScrollIntoView(_slots[index]);
+        _picks.Take(index < 0 ? [] : [_slots[index].Item!]);
+        if (_rows != null)
+        {
+            if (Multiple) _rows.Pick(_slots, index < 0 ? [] : [(index, 1)]);
+            else _rows.SelectedIndex = index;
+            if (scroll && index >= 0) _rows.ScrollIntoView(_slots[index]);
+        }
+        _updating = false;
+    }
+
+    void ShowPicks()
+    {
+        if (_rows == null) return;
+        _updating = true;
+        if (Multiple) _rows.Pick(_slots, Runs());
+        else _rows.SelectedIndex = Runs() is [var first, ..] ? first.First : -1;
         _updating = false;
     }
 
     void RowSelected(object sender, SelectionChangedEventArgs e)
     {
         if (_updating) return;
-        var index = _rows!.SelectedIndex;
         _updating = true;
-        Kit.Write(this, SelectedItemProperty, index >= 0 && index < _slots.Count ? _slots[index].Item : null);
+        TakePicks(Multiple ? [.. _rows!.SelectedItems.OfType<Slot>()] : _rows!.SelectedItem is Slot one ? [one] : []);
+        if (SelectedItem is not { } now || !_picks.Contains(now)) Kit.Write(this, SelectedItemProperty, _picks.FirstOrDefault());
         _updating = false;
     }
 
@@ -300,7 +325,7 @@ public partial class Table
     void Menu(UIElement sender, ContextRequestedEventArgs e)
     {
         if (RowMenu is not { } menu || (Tree.Above<TableRow>(e.OriginalSource) ?? _rows!.ContainerFromIndex(_rows.SelectedIndex) as TableRow) is not { } row) return;
-        Kit.Write(this, SelectedItemProperty, row.Item);
+        if (!_picks.Contains(row.Item!)) Kit.Write(this, SelectedItemProperty, row.Item);
         // The cells hold the item, so the menu can bind to it.
         if (e.TryGetPosition(row.Cells, out var at)) menu.ShowAt(row.Cells, new() { Position = at });
         else menu.ShowAt(row.Cells);
@@ -334,7 +359,8 @@ public partial class Table
         _rows.ContextRequested += Menu;
 #endif
         ColumnsChanged();
-        Select(scroll: true);
+        Mode();
+        if (Multiple) ShowPicks(); else Select(scroll: true);
     }
 
     /// <inheritdoc/>
@@ -368,6 +394,7 @@ public partial class Table
             h.ShowSort(SortColumn == c, SortDescending);
             _header.Children.Add(h);
         }
+        AddGrips();
         foreach (var slot in _slots) slot.Row?.Rebuild();
         InvalidateMeasure();
     }
@@ -444,6 +471,7 @@ public sealed partial class TableCells : Panel
         double height = 0;
         for (var i = 0; i < Children.Count; i++)
         {
+            if (Children[i] is TableGrip grip) { grip.Measure(new Size(TableGrip.Across, availableSize.Height)); continue; }
             Children[i].Measure(new Size(edges[i + 1] - edges[i], availableSize.Height));
             height = Math.Max(height, Children[i].DesiredSize.Height);
         }
@@ -455,7 +483,9 @@ public sealed partial class TableCells : Panel
     {
         if (Table == null) return finalSize;
         var edges = Table.Edges(finalSize.Width, IsHeader);
-        for (var i = 0; i < Children.Count; i++) Children[i].Arrange(new Rect(edges[i], 0, edges[i + 1] - edges[i], finalSize.Height));
+        for (var i = 0; i < Children.Count; i++)
+            if (Children[i] is TableGrip grip) grip.Arrange(new Rect(Math.Min(edges[Array.IndexOf(Table.Shown, grip.Column) + 1] - TableGrip.Across / 2, Math.Max(0, finalSize.Width - TableGrip.Across)), 0, TableGrip.Across, finalSize.Height));
+            else Children[i].Arrange(new Rect(edges[i], 0, edges[i + 1] - edges[i], finalSize.Height));
         return finalSize;
     }
 }
@@ -537,6 +567,17 @@ public sealed partial class TableRows : ListBase
     /// <summary>Makes the list.</summary>
     public TableRows() => DefaultStyleKey = typeof(TableRows);
 
+    // Many rows at once cost one message.
+#if WINUI
+    internal void Pick(IList<Table.Slot> all, List<(int First, int Count)> runs)
+    {
+        if (all.Count > 0) DeselectRange(new(0, (uint)all.Count));
+        foreach (var (first, count) in runs) SelectRange(new(first, (uint)count));
+    }
+#else
+    internal void Pick(IList<Table.Slot> all, List<(int First, int Count)> runs) => SetSelectedItems(runs.SelectMany(r => all.Skip(r.First).Take(r.Count)).ToList());
+#endif
+
     /// <inheritdoc/>
     protected override bool IsItemItsOwnContainerOverride(object item) => false;
 
@@ -579,7 +620,7 @@ public sealed partial class TableRow : RowBase
         ContextMenuOpening += (_, _) =>
         {
             if (ContextMenu == null) return;
-            Kit.Write(_table, Table.SelectedItemProperty, Item);
+            if (!_table.SelectedItems.Contains(Item!)) Kit.Write(_table, Table.SelectedItemProperty, Item);
             ContextMenu.DataContext = Item;
         };
 #endif

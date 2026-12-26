@@ -6,7 +6,6 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
-using Element = Avalonia.Controls.Control;
 using FontWeights = Avalonia.Media.FontWeight;
 #elif WINUI
 using Microsoft.UI.Text;
@@ -15,12 +14,10 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Windows.Foundation;
 using FontWeight = Windows.UI.Text.FontWeight;
-using Element = Microsoft.UI.Xaml.FrameworkElement;
 #else
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using Element = System.Windows.FrameworkElement;
 #endif
 
 namespace Vaporsoft;
