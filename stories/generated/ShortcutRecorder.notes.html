@@ -1,0 +1,5 @@
+<p>A button in the shape of a field. A press on it listens, and the next keys are the shortcut.</p>
+<ul><li><strong>Use it for</strong> the shortcuts people can change in the settings of an app.</li><li><strong>Not for</strong> showing a shortcut; use Kbd.</li></ul>
+<h3>Behaviour</h3>
+<ul><li>It takes a key with Ctrl, Alt or ⌘, or a function key. A letter alone would stop people from typing it.</li><li>While it listens nothing else on the page hears the keys. Esc keeps the old shortcut, Backspace or Delete takes it away, Tab leaves.</li><li><code>data-value</code> holds the shortcut as <code>Ctrl+Shift+K</code>, empty for none. <code>change</code> says that there is a new one.</li><li><code>aria-label</code> names what the shortcut does; the script adds the keys to it.</li><li>The browser keeps a few for itself, such as Ctrl W and Ctrl T. They never arrive.</li></ul>
+<p>Check in <code>change</code> whether another command has the shortcut, and say which one beside the field.</p>

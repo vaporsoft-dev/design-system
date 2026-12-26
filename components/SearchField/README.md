@@ -13,6 +13,8 @@ With `js/vaporsoft.js`, a field with the class `.srch`:
 - clears on Esc or on the button, and sends `input`, so a list that filters follows
 - takes the focus when the keys in its hint are pressed anywhere on the page. A hint without Ctrl, Alt or ⌘ does nothing while someone types in another field
 
+To make it the door to a CommandPalette, put `data-opens` with the id of the palette on the `.srch`.
+
 For a hint of two keys, write `<span class="kc"><kbd class="kbd">Ctrl</kbd><kbd class="kbd">K</kbd></span>`.
 
 ## In apps

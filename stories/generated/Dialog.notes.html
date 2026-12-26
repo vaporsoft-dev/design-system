@@ -4,7 +4,7 @@
 <table><thead><tr><th>Class</th><th>Width</th><th>For</th></tr></thead><tbody><tr><td>none</td><td>420</td><td>a question</td></tr><tr><td><code>md</code></td><td>520</td><td>a few fields</td></tr><tr><td><code>lg</code></td><td>640</td><td>a form</td></tr><tr><td><code>wide</code></td><td>800</td><td>a form in two columns, or a table</td></tr></tbody></table>
 <p>A dialog never gets larger than the page: the body scrolls, and the title and the buttons stay. Add <code>dz</code> and a <code>warning</code> glyph before the title for something that can’t be undone. A <code>.dlg-n</code> at the start of the foot holds a hint, such as the keys.</p>
 <h3>Behaviour</h3>
-<p>Leave <code>open</code> off the element and open it with <code>js/vaporsoft.js</code>:</p>
+<p>Leave <code>open</code> off the element. With <code>js/vaporsoft.js</code> a button with <code>aria-haspopup="dialog"</code> opens the one its <code>aria-controls</code> names, or the one right after it. From code:</p>
 <pre><code>vsDialog.open(document.getElementById('rename')).then(function (answer) {
   if (answer === 'save') { … }        // '' when the person leaves
 });</code></pre>

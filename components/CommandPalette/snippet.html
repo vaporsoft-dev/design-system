@@ -1,7 +1,8 @@
-<div class="cp7" role="dialog" aria-label="Command palette">
+<button class="btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="palette">Commands</button>
+<dialog class="cp7" id="palette" aria-label="Command palette" data-keys="Ctrl K">
   <div class="cp7-in">
     <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 10.5a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M15.5 15.5L20 20"/></svg>
-    <span class="cp7-q"><i class="caret"></i></span>
+    <input class="cp7-q" type="text" placeholder="Type a command" aria-label="Command">
     <kbd class="kbd">Esc</kbd>
   </div>
   <div class="cp7-l" role="listbox" aria-label="Results">
@@ -13,12 +14,13 @@
     </div>
     <div class="cp7-i" role="option" aria-selected="false">
       <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M5 3.5H14L19 8.5V20.5H5ZM14 3.5V8.5H19"/></svg>
-      <span class="cp7-t"><b>Command</b><small>Description</small></span>
+      <span class="cp7-t"><b>Another command</b><small>Description</small></span>
       <span class="cp7-k"><kbd class="kbd">Ctrl</kbd><kbd class="kbd">E</kbd></span>
     </div>
   </div>
   <div class="cp7-ft">
     <span><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd>move</span>
     <span><kbd class="kbd">↵</kbd>run</span>
+    <span class="n" role="status">2 results</span>
   </div>
-</div>
+</dialog>

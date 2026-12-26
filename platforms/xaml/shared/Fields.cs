@@ -5,7 +5,7 @@ namespace Vaporsoft;
 
 // The fields for a shortcut, a path and a number with its unit.
 
-public partial class ShortcutField
+public partial class ShortcutRecorder
 {
     readonly Border _box = new() { Height = 32 }, _dot = Pieces.Box(6, 6, "Carmine");
     readonly KeyCaps _keys = new() { VerticalAlignment = VerticalAlignment.Center };
@@ -170,7 +170,20 @@ public partial class UnitField
 
     Tap Turn(string icon, string name, int way)
     {
-        var key = new Tap(() => { Take(); Change(way); }) { Content = new Icon { Kind = icon, Size = 10 }.Ink("Soft"), Shade = tap => tap.Fill(tap.Over ? "Alt" : "Panel") };
+        Action? stop = null;
+        // It ran while it was held, so the click at the end is no step more.
+        var ran = false;
+        void Shade(Tap tap)
+        {
+            tap.Fill(tap.Over ? "Alt" : "Panel");
+            if (tap.Down == (stop != null)) return;
+            stop?.Invoke();
+            stop = null;
+            if (!tap.Down) return;
+            ran = false;
+            stop = Ui.After(400, () => { stop = Ui.After(60, () => { ran = true; Take(); Change(way); return tap.Down; }); return false; });
+        }
+        var key = new Tap(() => { if (ran) ran = false; else { Take(); Change(way); } }) { Content = new Icon { Kind = icon, Size = 10 }.Ink("Soft"), Shade = Shade };
         Chrome.Name(key, name);
         Ui.TabStop(key, false);
         return key;

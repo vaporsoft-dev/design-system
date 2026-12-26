@@ -1549,7 +1549,7 @@
   <Style TargetType="vs:TimelineItem"/>
   <Style TargetType="vs:Skeleton"/>
   <Style TargetType="vs:Loader"/>
-  <Style TargetType="vs:ShortcutField"/>
+  <Style TargetType="vs:ShortcutRecorder"/>
   <Style TargetType="vs:PathField"/>
   <Style TargetType="vs:UnitField"/>
   <Style TargetType="vs:HoldButton"/>

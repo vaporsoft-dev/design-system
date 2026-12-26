@@ -116,7 +116,7 @@ public class FieldPartTests
     [AvaloniaFact]
     public void A_shortcut_is_recorded_from_the_keys()
     {
-        var field = new ShortcutField { Shortcut = "Ctrl S" };
+        var field = new ShortcutRecorder { Shortcut = "Ctrl S" };
         using var stage = new Stage(field);
         stage.Click(field);
         stage.Press(Key.LeftCtrl, RawInputModifiers.Control);
@@ -157,6 +157,26 @@ public class FieldPartTests
         second.Focus(fine.All<TextBox>().Single());
         second.Press(Key.Up); second.Press(Key.Up);
         Assert.Equal(0.3, fine.Value);
+    }
+
+    [AvaloniaFact]
+    public void A_small_key_that_is_held_goes_on_until_it_is_let_go()
+    {
+        var field = new UnitField { Value = 1 };
+        using var stage = new Stage(field);
+        var more = field.Called<Button>("More");
+        stage.Click(more);
+        Assert.Equal(2, field.Value);
+        var at = stage.Point(more);
+        stage.Window.MouseDown(at, MouseButton.Left);
+        Parts.Wait(700);
+        stage.Window.MouseUp(at, MouseButton.Left);
+        var reached = field.Value;
+        Assert.InRange(reached, 4, 9);
+        Parts.Wait(200);
+        Assert.Equal(reached, field.Value);
+        stage.Click(more);
+        Assert.Equal(reached + 1, field.Value);
     }
 
     [AvaloniaFact]

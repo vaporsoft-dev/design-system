@@ -5,6 +5,20 @@ Ink on paper (paper on ink in dark), 12.5 px, 4 px corners, a small pointer. Sho
 - **Use it for** naming an icon button, or the full text of a cut one.
 - **Not for** anything people must read; use Callout.
 
+## Behaviour
+
+With `js/vaporsoft.js`, `data-tip` on a control is enough, and `data-tip-keys` adds its shortcut:
+
+```html
+<button class="btn ic" type="button" aria-label="Copy" data-tip="Copy" data-tip-keys="Ctrl C">…</button>
+```
+
+For a tip with a style, write a `.tip` with an `id` and `hidden`, and name it in the `aria-describedby` of the control.
+
+- It shows after 500 ms of the pointer and at once for the keyboard.
+- It goes with the pointer, with Esc and with a press. Touch shows none.
+- It is above the control, or below where there is no room.
+
 ## Styles
 
 Add one class to `.tip`.

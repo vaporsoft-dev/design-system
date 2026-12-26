@@ -113,6 +113,11 @@
    "Link",
    "Kbd",
    "Theme Toggle"
+  ],
+  "Buttons that ask first",
+  [
+   "Hold Button",
+   "Confirm Button"
   ]
  ],
  "04 Controls",
@@ -154,6 +159,13 @@
   [
    "Range Slider",
    "Size Field"
+  ],
+  "Search, keys and paths",
+  [
+   "Combobox",
+   "Shortcut Recorder",
+   "Path Field",
+   "Unit Field"
   ]
  ],
  "06 Navigation",

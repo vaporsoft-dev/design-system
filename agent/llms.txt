@@ -89,7 +89,7 @@ public partial class MainWindow : AppWindow
 - Several rows of a table: `Multiple="True"`, then read `SelectedItems`. People drag the edge of a header to change its width; `CanResize="False"` on a `vs:Column` keeps it.
 - States and topics: `<vs:Badge Text="Live" Kind="Ok"/>`, `<vs:TagChip Text="rain"/>`, `<vs:Avatar Person="Mika Sato"/>`. A note in a text: `<vs:Callout Title="Note">`, across the page: `<vs:Banner/>`, below a field: `<vs:InlineMessage/>`.
 - How far a job is: `<vs:Steps Current="1">` with a `<vs:Step Title="…"/>` for each. What happened: `<vs:Timeline>`. While something loads: `<vs:Skeleton Lines="3"/>` in the place of a text, `<vs:Loader Text="Reading"/>` for the rest.
-- Fields of a kind: `<vs:UnitField Value="…" Unit="px"/>` for a number, `<vs:PathField Path="…"/>` for a file or folder, `<vs:ShortcutField Shortcut="…"/>` to record keys.
+- Fields of a kind: `<vs:UnitField Value="…" Unit="px"/>` for a number, `<vs:PathField Path="…"/>` for a file or folder, `<vs:ShortcutRecorder Shortcut="…"/>` to record keys.
 - Something hard to undo, without a dialog: `<vs:ConfirmButton Text="Delete" Question="Delete 3 files?"/>` asks in its place, `<vs:HoldButton Text="Delete"/>` wants to be held.
 - Code: `<vs:CodeWindow Syntax="csharp" Text="…"/>`. A log: `<vs:Terminal/>` and `terminal.Write("Saved", TerminalLevel.Ok)` from any thread. Two versions of a text: `<vs:DiffView Before="…" After="…"/>`. JSON: `<vs:DataInspector Json="…"/>`.
 - A panel from the right: a `<vs:Drawer>`, shown like a Dialog. More about a name or a picture: `<vs:HoverCard>` around it, with the card in `HoverCard.Card`. One page in the place of another: `<vs:PageHost Content="{Binding Page}"/>`.
@@ -188,9 +188,9 @@ Which control:
 - `vs:TimelineItem`: one event in a Timeline. Only inside Timeline.
 - `vs:Skeleton`: a gray shape in place of something that is still coming. In the size of what will be there, for content that takes longer than 0.3 seconds. Set Width and Height, or Lines for a text.
 - `vs:Loader`: something is going on, and nobody knows for how long. For a wait of more than a second without a measure, with a word on what is happening.
-- `vs:ShortcutField`: records a shortcut: press the keys and it writes them down. In the settings of an app whose shortcuts people can change. Backspace clears it, Esc keeps the old one.
+- `vs:ShortcutRecorder`: records a shortcut: press the keys and it writes them down. In the settings of an app whose shortcuts people can change. Backspace clears it, Esc keeps the old one.
 - `vs:PathField`: the path of a file or folder: type it, or look for it with Browse. For one place on the disk in settings and forms.
-- `vs:UnitField`: a number with its unit, and two small keys for more and less. For an exact number with a unit: 1920 px, 60 fps, 45 °C. The arrow keys change it too, with Page Up and Page Down by ten steps.
+- `vs:UnitField`: a number with its unit, and two small keys for more and less. For an exact number with a unit: 1920 px, 60 fps, 45 °C. The arrow keys change it too, with Page Up and Page Down by ten steps, and a small key that is held goes on.
 - `vs:HoldButton`: a button that acts only when it is held down until it is full. For what can not be undone and is done often enough that a dialog would be in the way. With a screen reader or Enter it asks for a second press.
 - `vs:ConfirmButton`: a button that asks for a yes in its own place. In a row or a toolbar, for a step that is hard to undo.
 - `vs:MonthCalendar`: a month to pick a day in, or the first and the last day of a range. Where the month should stay in view. The arrow keys go from day to day, Page Up and Page Down from month to month.
@@ -311,10 +311,12 @@ npm install @vaporsoft-dev/design-system
 
 - A page of an app is `app-page`; `app` puts a sidebar and a status bar around it. See AppPage and SettingsRow in the index, and `agent/recipes/web`.
 - Copy the `html` of a component from the index and change the text. Do not invent classes: the ones that exist are in `classes`, and `variants` shows how they combine.
-- Each component lists its stylesheets in `css`: load `core.min.css` first, then those. Or write the page and let the check print the lines: `npx vaporsoft-check page.html --css`. `css/vaporsoft.min.css` holds everything (380 KB, 69 KB compressed) if you do not want to choose.
+- Each component lists its stylesheets in `css`: load `core.min.css` first, then those. Or write the page and let the check print the lines: `npx vaporsoft-check page.html --css`. `css/vaporsoft.min.css` holds everything (389 KB, 70 KB compressed) if you do not want to choose.
 - `data-theme` is `light` or `dark`, on `<html>` or on any wrapper.
 - Colours, when you draw something yourself: `var(--ink)`. The names are the same as for XAML, in lower case with dashes: `--line-strong`.
 - The script makes controls respond. It needs no setup, also for content added later. A `drop` gives its files with the event `vs:files`, and `vsFiles.open` asks for files your app lists; see the README of FileDrop and FilePicker. `vsDialog.open(dialog)` shows a `dlg` over the page and gives the `value` of the button that was pressed.
+- A menu, popover, calendar, drawer or palette opens from a button with `aria-haspopup="menu"` or `"dialog"`: write the part `hidden` right after it, or name it in `aria-controls`. `data-menu="id"` opens a menu by the other mouse button. `data-tip="Copy"` is a tooltip, `data-card="id"` a HoverCard, and `vsToast.show('Saved', { action: 'Undo', run })` a toast.
+- Controls send `change`. `vsValue.get(el)` and `vsValue.set(el, value)` read and set the ones that are not an `<input>`, and `data-name` sends them with a form.
 - An icon by name: `<svg class="i" aria-hidden="true"><use href="node_modules/@vaporsoft-dev/design-system/icons/glyphs.svg#search-16"/></svg>`. Leave out `-16` above 20 px. The file must come from the same site as the page.
 
 Which component:
@@ -342,6 +344,8 @@ Which component:
 - Link: going to another page or place.
 - Kbd: a key or a shortcut in text, in a tooltip or in a menu.
 - ThemeToggle: choosing light, dark or the theme of the system.
+- HoldButton: something that can't be undone and is done now and then, such as deleting a file for good.
+- ConfirmButton: deletes inside lists and tables, where a dialog would be too much.
 
 **Forms**
 - TextField: one line of text, with its label and hint.
@@ -359,6 +363,10 @@ Which component:
 - FileDrop: uploading files.
 - RangeSlider: a range where the feel matters more than the numbers, such as from dark to light.
 - SizeField: the size of a picture or a canvas.
+- Combobox: a project, a person, a country: a long list where people know the name.
+- ShortcutRecorder: the shortcuts people can change in the settings of an app.
+- PathField: the folder or file a setting points at.
+- UnitField: an exact number people type: a width, a delay, a rate.
 
 **Navigation**
 - Header: the top of every page of a site.

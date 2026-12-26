@@ -1,2 +1,5 @@
 <p>Slides in from the right edge, 300 to 420 px, over a light scrim. For details and settings that keep the page in view. Close with the X, Esc or a click on the scrim.</p>
 <ul><li><strong>Use it for</strong> details or a form beside the page it belongs to.</li><li><strong>Not for</strong> a yes or no; use Dialog.</li></ul>
+<h3>Behaviour</h3>
+<p>A drawer is a <code>&lt;dialog class="drw"&gt;</code> with the scrim (<code>.bk</code>) and the panel (<code>.pn</code>) in it. With <code>js/vaporsoft.js</code>, a button with <code>aria-haspopup="dialog"</code> opens the one that its <code>aria-controls</code> names, or the one right after it.</p>
+<ul><li>Esc, a click on the scrim and anything with <code>data-close</code> close it. A button with a <code>value</code> closes it with that answer.</li><li>From code it is a Dialog: <code>vsDialog.open(drawer).then((answer) =&gt; …)</code>.</li><li>The focus stays inside and goes back to where it was. A form starts in its first field.</li><li>On a phone it takes the width of the page, but for an edge of the scrim.</li></ul>

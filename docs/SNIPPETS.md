@@ -10,6 +10,7 @@ Storybook shows the snippet as the default code for each component. The full sho
 - Only the classes and attributes the component needs to look and work, including the ARIA it needs to be accessible.
 - The right element for the job: `<button type="button">` for an action, `<a href>` for navigation, `<label>` and `<input>` for a field.
 - Short, neutral text such as Save, Title, Name or Label.
+- A part that opens, such as a menu or a drawer, comes with the button that opens it, and is `hidden` until then.
 - An icon only where the component needs one, drawn as the house inline SVG.
 
 ## What a snippet never holds

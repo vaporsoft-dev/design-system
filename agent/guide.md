@@ -89,7 +89,7 @@ public partial class MainWindow : AppWindow
 - Several rows of a table: `Multiple="True"`, then read `SelectedItems`. People drag the edge of a header to change its width; `CanResize="False"` on a `vs:Column` keeps it.
 - States and topics: `<vs:Badge Text="Live" Kind="Ok"/>`, `<vs:TagChip Text="rain"/>`, `<vs:Avatar Person="Mika Sato"/>`. A note in a text: `<vs:Callout Title="Note">`, across the page: `<vs:Banner/>`, below a field: `<vs:InlineMessage/>`.
 - How far a job is: `<vs:Steps Current="1">` with a `<vs:Step Title="…"/>` for each. What happened: `<vs:Timeline>`. While something loads: `<vs:Skeleton Lines="3"/>` in the place of a text, `<vs:Loader Text="Reading"/>` for the rest.
-- Fields of a kind: `<vs:UnitField Value="…" Unit="px"/>` for a number, `<vs:PathField Path="…"/>` for a file or folder, `<vs:ShortcutField Shortcut="…"/>` to record keys.
+- Fields of a kind: `<vs:UnitField Value="…" Unit="px"/>` for a number, `<vs:PathField Path="…"/>` for a file or folder, `<vs:ShortcutRecorder Shortcut="…"/>` to record keys.
 - Something hard to undo, without a dialog: `<vs:ConfirmButton Text="Delete" Question="Delete 3 files?"/>` asks in its place, `<vs:HoldButton Text="Delete"/>` wants to be held.
 - Code: `<vs:CodeWindow Syntax="csharp" Text="…"/>`. A log: `<vs:Terminal/>` and `terminal.Write("Saved", TerminalLevel.Ok)` from any thread. Two versions of a text: `<vs:DiffView Before="…" After="…"/>`. JSON: `<vs:DataInspector Json="…"/>`.
 - A panel from the right: a `<vs:Drawer>`, shown like a Dialog. More about a name or a picture: `<vs:HoverCard>` around it, with the card in `HoverCard.Card`. One page in the place of another: `<vs:PageHost Content="{Binding Page}"/>`.
@@ -200,6 +200,8 @@ npm install @vaporsoft-dev/design-system
 - `data-theme` is `light` or `dark`, on `<html>` or on any wrapper.
 - Colours, when you draw something yourself: `var(--ink)`. The names are the same as for XAML, in lower case with dashes: `--line-strong`.
 - The script makes controls respond. It needs no setup, also for content added later. A `drop` gives its files with the event `vs:files`, and `vsFiles.open` asks for files your app lists; see the README of FileDrop and FilePicker. `vsDialog.open(dialog)` shows a `dlg` over the page and gives the `value` of the button that was pressed.
+- A menu, popover, calendar, drawer or palette opens from a button with `aria-haspopup="menu"` or `"dialog"`: write the part `hidden` right after it, or name it in `aria-controls`. `data-menu="id"` opens a menu by the other mouse button. `data-tip="Copy"` is a tooltip, `data-card="id"` a HoverCard, and `vsToast.show('Saved', { action: 'Undo', run })` a toast.
+- Controls send `change`. `vsValue.get(el)` and `vsValue.set(el, value)` read and set the ones that are not an `<input>`, and `data-name` sends them with a form.
 - An icon by name: `<svg class="i" aria-hidden="true"><use href="node_modules/@vaporsoft-dev/design-system/icons/glyphs.svg#search-16"/></svg>`. Leave out `-16` above 20 px. The file must come from the same site as the page.
 
 Which component:

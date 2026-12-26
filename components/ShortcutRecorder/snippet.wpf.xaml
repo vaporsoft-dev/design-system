@@ -1,0 +1,18 @@
+<Button Style="{StaticResource Vs.iw-rc7}" AutomationProperties.Name="Shortcut" HorizontalContentAlignment="Stretch" HorizontalAlignment="Stretch">
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="Auto"/>
+      <ColumnDefinition Width="*"/>
+      <ColumnDefinition Width="Auto"/>
+    </Grid.ColumnDefinitions>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="13" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Mute}" MinHeight="20" VerticalAlignment="Center" Grid.Column="0">
+      <Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1,1,1,2" CornerRadius="2" Padding="4,0" Height="20" MinWidth="20" Margin="0,0,12,0" HorizontalAlignment="Left" VerticalAlignment="Center">
+        <TextBlock Text="Ctrl" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Soft}" VerticalAlignment="Center" TextAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1,1,1,2" CornerRadius="2" Padding="4,0" Height="20" MinWidth="20" Margin="0,0,8,0" HorizontalAlignment="Left" VerticalAlignment="Center">
+        <TextBlock Text="K" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Soft}" VerticalAlignment="Center" TextAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+    </StackPanel>
+    <TextBlock Text="CHANGE" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource Vs.Brush.Mute}" LineHeight="16" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Column="2" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
+  </Grid>
+</Button>

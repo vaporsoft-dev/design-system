@@ -3030,30 +3030,30 @@ public partial class Loader : Drawn
 /// <summary>Records a shortcut: press the keys and it writes them down.</summary>
 /// <remarks><para>Use: In the settings of an app whose shortcuts people can change. Backspace clears it, Esc keeps the old one.</para><para>Not: To show a shortcut; use KeyCaps.</para></remarks>
 /// <example><code>
-/// &lt;vs:ShortcutField Shortcut="{Binding Shortcut}" AutomationProperties.Name="Quick search"/&gt;
+/// &lt;vs:ShortcutRecorder Shortcut="{Binding Shortcut}" AutomationProperties.Name="Quick search"/&gt;
 /// </code></example>
-public partial class ShortcutField : Drawn
+public partial class ShortcutRecorder : Drawn
 {
     /// <summary>Makes one with every property at its default.</summary>
-    public ShortcutField() => Made();
+    public ShortcutRecorder() => Made();
     partial void Made();
     partial void Set(AvaloniaProperty property);
     /// <inheritdoc/>
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
-        if (change.Property.OwnerType != typeof(ShortcutField)) return;
+        if (change.Property.OwnerType != typeof(ShortcutRecorder)) return;
         Set(change.Property);
         Refresh();
     }
 
     /// <summary>Defines the <see cref="Shortcut"/> property.</summary>
-    public static readonly StyledProperty<string?> ShortcutProperty = AvaloniaProperty.Register<ShortcutField, string?>(nameof(Shortcut), defaultBindingMode: BindingMode.TwoWay);
+    public static readonly StyledProperty<string?> ShortcutProperty = AvaloniaProperty.Register<ShortcutRecorder, string?>(nameof(Shortcut), defaultBindingMode: BindingMode.TwoWay);
     /// <summary>The shortcut as text, such as Ctrl Shift K.</summary>
     public string? Shortcut { get => GetValue(ShortcutProperty); set => SetValue(ShortcutProperty, value); }
 
     /// <summary>Defines the <see cref="Hint"/> property.</summary>
-    public static readonly StyledProperty<string?> HintProperty = AvaloniaProperty.Register<ShortcutField, string?>(nameof(Hint), "Press keys");
+    public static readonly StyledProperty<string?> HintProperty = AvaloniaProperty.Register<ShortcutRecorder, string?>(nameof(Hint), "Press keys");
     /// <summary>What it says without a shortcut.</summary>
     public string? Hint { get => GetValue(HintProperty); set => SetValue(HintProperty, value); }
 }
@@ -3100,7 +3100,7 @@ public partial class PathField : Drawn
 }
 
 /// <summary>A number with its unit, and two small keys for more and less.</summary>
-/// <remarks><para>Use: For an exact number with a unit: 1920 px, 60 fps, 45 °C. The arrow keys change it too, with Page Up and Page Down by ten steps.</para><para>Not: For a rough amount; use Slider. For width and height together; use SizeField.</para></remarks>
+/// <remarks><para>Use: For an exact number with a unit: 1920 px, 60 fps, 45 °C. The arrow keys change it too, with Page Up and Page Down by ten steps, and a small key that is held goes on.</para><para>Not: For a rough amount; use Slider. For width and height together; use SizeField.</para></remarks>
 /// <example><code>
 /// &lt;vs:UnitField Value="{Binding PixelWidth}" Unit="px" Minimum="1" AutomationProperties.Name="Width"/&gt;
 /// </code></example>

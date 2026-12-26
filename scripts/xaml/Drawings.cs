@@ -101,7 +101,7 @@ sealed partial class Parts
 
     async Task FieldParts()
     {
-        var (unit, keys, path) = (new UnitField { Value = 59, Maximum = 60, Unit = "fps" }, new ShortcutField { Shortcut = "Ctrl Shift K", Width = 280 }, new PathField { Path = "C:\\Exports", Width = 340 });
+        var (unit, keys, path) = (new UnitField { Value = 59, Maximum = 60, Unit = "fps" }, new ShortcutRecorder { Shortcut = "Ctrl Shift K", Width = 280 }, new PathField { Path = "C:\\Exports", Width = 340 });
         await stage.Open(Stack(unit, keys, path), 420, 220);
         await Press(Named(unit, "More"));
         await Press(Named(unit, "More"));

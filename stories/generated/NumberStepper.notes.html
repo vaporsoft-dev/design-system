@@ -1,2 +1,6 @@
 <p>For small whole numbers: seats, copies, retries. The value is mono and centred, with the unit in mute. Hold a button to repeat. Disable the minus at the minimum rather than hiding it.</p>
 <ul><li><strong>Use it for</strong> a small number that is changed by one or two.</li><li><strong>Not for</strong> a value in a wide range; use Slider or TextField.</li></ul>
+<h3>Behaviour</h3>
+<p>With <code>js/vaporsoft.js</code>, on the <code>.num</code>:</p>
+<table><thead><tr><th>Attribute</th><th>What it does</th></tr></thead><tbody><tr><td><code>data-min</code></td><td>The smallest number, 0 when it isn't there.</td></tr><tr><td><code>data-max</code></td><td>The largest number.</td></tr><tr><td><code>data-step</code></td><td>How much one press changes, 1 when it isn't there.</td></tr><tr><td><code>data-name</code></td><td>The name it is sent under in a form.</td></tr></tbody></table>
+<p>At a limit the button that would pass it is disabled. The up and down arrows step it too. <code>change</code> says that a person did it, and <code>vsValue.get(el)</code> and <code>vsValue.set(el, 4)</code> read and set it.</p>

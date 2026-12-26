@@ -13,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Diff View",
-  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Diff View","subtitle":"Unified and side-by-side, added and removed lines","id":"VS-CO-03"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Diff View","subtitle":"Added and removed lines, with folds for the rest","id":"VS-CO-03"} }, context),
 };

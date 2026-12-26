@@ -8,15 +8,39 @@ The parts that the app packages lacked, in Avalonia, WPF and WinUI 3 alike. Each
 
 - **Dates and times:** `DateField` takes a day, a time, both or a range, typed or picked. `MonthCalendar` is the month by itself. The week starts and dates are written as on the person's computer.
 - **`CommandPalette`:** every command in one list, searched by typing. Put it into `Palette` of `CommandField`: a click and the shortcut of the field open it.
-- **`SearchSelect`:** a choice out of many, narrowed down by typing, also for several choices.
+- **`SearchSelect`:** a choice out of many, narrowed down by typing, also for several choices. It is the Combobox of the web.
 - **`Table` selects several rows** (`Multiple`, `SelectedItems`), and people drag the edge of a header to change the width of its column, or double-click it to fit the texts.
 - **Code and data:** `CodeWindow` with colours and line numbers, `Terminal` that any thread can write to, `DiffView` in one column or side by side with folding and the next change on F7, `DataInspector` for JSON with the path of each value. Only the lines in view are drawn.
 - **Controls in place of snippets to paste:** `Badge`, `TagChip`, `Avatar`, `Callout`, `Banner`, `InlineMessage`, `Steps`, `Timeline`, `Skeleton` and `Loader`.
-- **New fields and buttons:** `ShortcutField` records keys, `PathField` has a Browse button, `UnitField` is a number with its unit, `HoldButton` wants to be held, and `ConfirmButton` asks in its own place.
+- **New fields and buttons:** `ShortcutRecorder` records keys, `PathField` has a Browse button, `UnitField` is a number with its unit, `HoldButton` wants to be held, and `ConfirmButton` asks in its own place.
 - **`Drawer`** comes in from the right, **`HoverCard`** shows more about what the pointer or the keys are on, and `Toast.Show` can offer an action such as Undo.
 - **Motion:** dialogs, drawers, messages and pages (`PageHost`) arrive and leave, and menus, lists and tips arrive with a short move. `Motion.IsReduced` stops all of it.
 
 What you have to change: nothing. A `Table` lets people change the width of its columns now; `CanResize="False"` on a `Column` keeps one as it is.
+
+## 0.8.0-alpha
+
+The web parts that were only drawn now work, by mouse, by touch and by keyboard, and tell a screen reader what they are. The apps follow in 0.9.0-alpha.
+
+- **They open:** Menu (with menus in it, checks and the other mouse button), Popover, Drawer, Tooltip, HoverCard, Toast and Notice, CommandPalette, and the menu of the Header on a phone. A button and the part after it are enough.
+- **DatePicker** knows the calendar: the right days in every month, a range, limits, a list of times, and a text field that opens it and reads what is typed.
+- **Forms send every control:** checkbox, radio, switch, select, slider, range, stepper, date, tags. Give it a `data-name`. All of them send `change`, and `vsValue` reads and sets them.
+- **Sliders and steppers** have limits and steps. A stepper repeats while it is held.
+- **Six drawings are components now:** Combobox (one or several out of a long list, also from a server), ShortcutRecorder, PathField, UnitField, HoldButton and ConfirmButton.
+- **Table** sorts, chooses rows, and has columns people can drag wider.
+- **Tabs** show their pages, and **TableOfContents** follows the page.
+- **DiffView** folds what did not change and goes from change to change. **DataInspector** shows any value, folds it and copies a path. **CompareSlider** has keys. **TextArea** grows with its text and counts.
+- **Fixed:** the pictures in full width Tabs were as big as the tab.
+- **One rule for touch** in the notes: a control keeps its size, and on a page made for fingers the target around it is 44 px tall.
+
+What you have to change:
+
+| Before | Now |
+| --- | --- |
+| A `<div class="drw">` that you showed yourself | `<dialog class="drw">`. The `div` is still drawn, for pictures of it |
+| A `<div class="cp7">` with a drawn cursor | `<dialog class="cp7">` with an `<input class="cp7-q">` |
+| A NumberStepper above 100 went in steps of 50 | It goes in steps of 1; `data-step="50"` brings the old way back |
+| The label of a `th[aria-sort]` was its text | The script puts it into a button |
 
 ## 0.7.1-alpha
 

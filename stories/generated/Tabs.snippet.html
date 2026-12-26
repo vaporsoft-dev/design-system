@@ -1,5 +1,8 @@
-<div class="tabs" role="tablist">
-  <button type="button" role="tab" aria-selected="true">Overview</button>
-  <button type="button" role="tab" aria-selected="false">Details</button>
-  <button type="button" role="tab" aria-selected="false">Settings</button>
+<div class="tabs" role="tablist" aria-label="Sections">
+  <button type="button" role="tab" aria-selected="true" aria-controls="overview">Overview</button>
+  <button type="button" role="tab" aria-selected="false" aria-controls="details">Details</button>
+  <button type="button" role="tab" aria-selected="false" aria-controls="settings">Settings</button>
 </div>
+<div class="tabp" role="tabpanel" id="overview">Overview text.</div>
+<div class="tabp" role="tabpanel" id="details" hidden>Details text.</div>
+<div class="tabp" role="tabpanel" id="settings" hidden>Settings text.</div>

@@ -174,8 +174,8 @@ export const DRAWN = {
     example: '<vs:Loader Text="Reading the library"/>',
   },
   // ---------- fields and buttons (shared/Fields.cs, shared/Confirm.cs) ----------
-  ShortcutField: {
-    base: 'Drawn', web: 'ControlKit',
+  ShortcutRecorder: {
+    base: 'Drawn', web: 'ShortcutRecorder',
     summary: 'Records a shortcut: press the keys and it writes them down.',
     use: 'In the settings of an app whose shortcuts people can change. Backspace clears it, Esc keeps the old one.',
     not: 'To show a shortcut; use KeyCaps.',
@@ -183,10 +183,10 @@ export const DRAWN = {
       Shortcut: ['string', null, 'The shortcut as text, such as Ctrl Shift K.', 'TwoWay'],
       Hint: ['string', 'Press keys', 'What it says without a shortcut.'],
     },
-    example: '<vs:ShortcutField Shortcut="{Binding Shortcut}" AutomationProperties.Name="Quick search"/>',
+    example: '<vs:ShortcutRecorder Shortcut="{Binding Shortcut}" AutomationProperties.Name="Quick search"/>',
   },
   PathField: {
-    base: 'Drawn', web: 'ControlKit',
+    base: 'Drawn', web: 'PathField',
     summary: 'The path of a file or folder: type it, or look for it with Browse.',
     use: 'For one place on the disk in settings and forms.',
     not: 'For files to work on now; use FileDrop.',
@@ -199,9 +199,9 @@ export const DRAWN = {
     example: '<vs:PathField Path="{Binding Exports}" AutomationProperties.Name="Export folder"/>',
   },
   UnitField: {
-    base: 'Drawn', web: 'ControlKit',
+    base: 'Drawn', web: 'UnitField',
     summary: 'A number with its unit, and two small keys for more and less.',
-    use: 'For an exact number with a unit: 1920 px, 60 fps, 45 °C. The arrow keys change it too, with Page Up and Page Down by ten steps.',
+    use: 'For an exact number with a unit: 1920 px, 60 fps, 45 °C. The arrow keys change it too, with Page Up and Page Down by ten steps, and a small key that is held goes on.',
     not: 'For a rough amount; use Slider. For width and height together; use SizeField.',
     props: {
       Value: ['double', 0, 'The number.', 'TwoWay'],
@@ -214,7 +214,7 @@ export const DRAWN = {
     example: '<vs:UnitField Value="{Binding PixelWidth}" Unit="px" Minimum="1" AutomationProperties.Name="Width"/>',
   },
   HoldButton: {
-    base: 'Drawn', web: 'ButtonKit',
+    base: 'Drawn', web: 'HoldButton',
     summary: 'A button that acts only when it is held down until it is full.',
     use: 'For what can not be undone and is done often enough that a dialog would be in the way. With a screen reader or Enter it asks for a second press.',
     not: 'For what happens rarely; use Dialog.ConfirmAsync.',
@@ -228,7 +228,7 @@ export const DRAWN = {
     example: '<vs:HoldButton Text="Hold to delete" Icon="trash" Command="{Binding Delete}"/>',
   },
   ConfirmButton: {
-    base: 'Drawn', web: 'ButtonKit',
+    base: 'Drawn', web: 'ConfirmButton',
     summary: 'A button that asks for a yes in its own place.',
     use: 'In a row or a toolbar, for a step that is hard to undo.',
     not: 'For a decision with a consequence to explain; use Dialog.ConfirmAsync.',
@@ -409,7 +409,7 @@ export const DRAWN = {
     example: '<vs:PageHost Content="{Binding Page}"/>',
   },
   SearchSelect: {
-    base: 'Drawn', web: 'Select',
+    base: 'Drawn', web: 'Combobox',
     summary: 'A choice out of many, narrowed down by typing. It can take several.',
     use: 'For ten choices or more, and for several out of a list.',
     not: 'For a few choices; use Segments or ComboBox. For words that are free; use TextBox.',
