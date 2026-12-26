@@ -10,7 +10,7 @@ The colours, type, icons and components of the web system, in XAML.
 | Colours, type, icons | yes | yes | yes |
 | Plain controls with the look | all of them | the common ones | the common ones |
 | Window frame | `vs:AppWindow` | `vs:AppWindow`, or `Vs.Window` styles | `vs:AppWindow`, or `VsTitleBar` |
-| Controls for whole apps | yes: page, sidebar, settings rows, table, charts, dialog, toolbar, pixel canvas, gallery, … | the same | the same |
+| Controls for whole apps | yes: page, sidebar, settings rows, table, charts, dialog, command palette, dates, searchable select, code, toolbar, pixel canvas, gallery, … | the same | the same |
 | File picker, drop area for files | `vs:FilePicker`, `vs:FileDrop` | the same | the same |
 | Trimming and native AOT | yes | no, WPF cannot | not tested |
 

@@ -2791,7 +2791,7 @@ public partial class LockedContent : ContentControl
 }
 
 /// <summary>Two values on one track: from and to.</summary>
-/// <remarks><para>Use: For a range where the feel matters more than the numbers, such as the brightness that a mark may have.</para><para>Not: For one value; use Slider. For two dates; use DatePicker twice.</para></remarks>
+/// <remarks><para>Use: For a range where the feel matters more than the numbers, such as the brightness that a mark may have.</para><para>Not: For one value; use Slider. For two dates; use DateField with IsRange.</para></remarks>
 /// <example><code>
 /// &lt;vs:RangeSlider Minimum="0" Maximum="100" Start="{Binding Darkest, Mode=TwoWay}" End="{Binding Lightest, Mode=TwoWay}"/&gt;
 /// </code></example>
@@ -3505,7 +3505,7 @@ public partial class Loader : Drawn
 /// <summary>Records a shortcut: press the keys and it writes them down.</summary>
 /// <remarks><para>Use: In the settings of an app whose shortcuts people can change. Backspace clears it, Esc keeps the old one.</para><para>Not: To show a shortcut; use KeyCaps.</para></remarks>
 /// <example><code>
-/// &lt;vs:ShortcutField Shortcut="{Binding Shortcut}" AutomationProperties.Name="Quick search"/&gt;
+/// &lt;vs:ShortcutField Shortcut="{Binding Shortcut, Mode=TwoWay}" AutomationProperties.Name="Quick search"/&gt;
 /// </code></example>
 public partial class ShortcutField : Drawn
 {
@@ -3535,7 +3535,7 @@ public partial class ShortcutField : Drawn
 /// <summary>The path of a file or folder: type it, or look for it with Browse.</summary>
 /// <remarks><para>Use: For one place on the disk in settings and forms.</para><para>Not: For files to work on now; use FileDrop.</para></remarks>
 /// <example><code>
-/// &lt;vs:PathField Path="{Binding Exports}" AutomationProperties.Name="Export folder"/&gt;
+/// &lt;vs:PathField Path="{Binding Exports, Mode=TwoWay}" AutomationProperties.Name="Export folder"/&gt;
 /// </code></example>
 public partial class PathField : Drawn
 {
@@ -3577,7 +3577,7 @@ public partial class PathField : Drawn
 /// <summary>A number with its unit, and two small keys for more and less.</summary>
 /// <remarks><para>Use: For an exact number with a unit: 1920 px, 60 fps, 45 °C. The arrow keys change it too, with Page Up and Page Down by ten steps.</para><para>Not: For a rough amount; use Slider. For width and height together; use SizeField.</para></remarks>
 /// <example><code>
-/// &lt;vs:UnitField Value="{Binding PixelWidth}" Unit="px" Minimum="1" AutomationProperties.Name="Width"/&gt;
+/// &lt;vs:UnitField Value="{Binding PixelWidth, Mode=TwoWay}" Unit="px" Minimum="1" AutomationProperties.Name="Width"/&gt;
 /// </code></example>
 public partial class UnitField : Drawn
 {
@@ -3727,7 +3727,7 @@ public partial class ConfirmButton : Drawn
 /// <summary>A month to pick a day in, or the first and the last day of a range.</summary>
 /// <remarks><para>Use: Where the month should stay in view. The arrow keys go from day to day, Page Up and Page Down from month to month.</para><para>Not: In a form; use DateField.</para></remarks>
 /// <example><code>
-/// &lt;vs:MonthCalendar Date="{Binding Day}"/&gt;
+/// &lt;vs:MonthCalendar Date="{Binding Day, Mode=TwoWay}"/&gt;
 /// </code></example>
 public partial class MonthCalendar : Drawn
 {
@@ -3775,7 +3775,7 @@ public partial class MonthCalendar : Drawn
 /// <summary>A field for a day, a time, both, or a range of days. Type it, or pick it in the calendar and the list of times.</summary>
 /// <remarks><para>Use: In every form that asks for a date or a time.</para><para>Not: For a month that stays in view; use MonthCalendar.</para></remarks>
 /// <example><code>
-/// &lt;vs:DateField Date="{Binding Due}" Shows="DateAndTime" AutomationProperties.Name="Due"/&gt;
+/// &lt;vs:DateField Date="{Binding Due, Mode=TwoWay}" Shows="DateAndTime" AutomationProperties.Name="Due"/&gt;
 /// </code></example>
 public partial class DateField : Drawn
 {

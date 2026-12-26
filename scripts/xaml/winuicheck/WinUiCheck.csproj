@@ -27,6 +27,6 @@
     <Page Include="../../../agent/recipes/winui/*.xaml" Exclude="../../../agent/recipes/winui/App.xaml" Link="Recipe/%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="../Level.cs;../Parts.cs" />
+    <Compile Include="../Level.cs;../Parts.cs;../Drawings.cs" />
   </ItemGroup>
 </Project>

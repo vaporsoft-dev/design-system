@@ -49,7 +49,6 @@ public partial class HoverCard
     readonly Border _place = new();
     readonly Border _inside = new();
     Drop? _drop;
-    Element? _card;
     Action? _wait;
     // The pointer, or the keys, are on the content or in the card.
     bool _over, _keys, _in;
@@ -59,10 +58,9 @@ public partial class HoverCard
 
     private protected override Element Build()
     {
-        _card = Ui.Card(_inside);
         // Also where the content has no ground of its own.
         _place.Clear();
-        _drop = new(this, _card);
+        _drop = new(this, Ui.Card(_inside));
         _drop.Closed += () => _in = false;
         Ui.OnHover(this, on => { _over = on; Soon(); });
         Ui.OnFocus(this, on => { _keys = on; Soon(); });
@@ -86,7 +84,6 @@ public partial class HoverCard
     {
         if (IsOpen || !IsBuilt) return;
         _drop!.Open();
-        if (IsOpen) Moves.Enter(_card!, y: -8, time: Moves.Quick);
     }
 
     void Hide() => _drop!.Close();

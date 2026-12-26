@@ -871,7 +871,7 @@ export const CONTROLS = {
     base: 'TemplatedControl', web: 'RangeSlider',
     summary: 'Two values on one track: from and to.',
     use: 'For a range where the feel matters more than the numbers, such as the brightness that a mark may have.',
-    not: 'For one value; use Slider. For two dates; use DatePicker twice.',
+    not: 'For one value; use Slider. For two dates; use DateField with IsRange.',
     props: {
       Minimum: ['double', 0, 'The lowest value.'],
       Maximum: ['double', 100, 'The highest value.'],

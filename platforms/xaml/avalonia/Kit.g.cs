@@ -2326,7 +2326,7 @@ public partial class LockedContent : ContentControl
 }
 
 /// <summary>Two values on one track: from and to.</summary>
-/// <remarks><para>Use: For a range where the feel matters more than the numbers, such as the brightness that a mark may have.</para><para>Not: For one value; use Slider. For two dates; use DatePicker twice.</para></remarks>
+/// <remarks><para>Use: For a range where the feel matters more than the numbers, such as the brightness that a mark may have.</para><para>Not: For one value; use Slider. For two dates; use DateField with IsRange.</para></remarks>
 /// <example><code>
 /// &lt;vs:RangeSlider Minimum="0" Maximum="100" Start="{Binding Darkest}" End="{Binding Lightest}"/&gt;
 /// </code></example>

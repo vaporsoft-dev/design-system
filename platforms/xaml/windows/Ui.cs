@@ -609,6 +609,7 @@ sealed partial class Drop
         (_popup.XamlRoot, ((FrameworkElement)_popup.Child).RequestedTheme) = (root, _at.ActualTheme);
         Watch(root.Content);
         _popup.IsOpen = true;
+        Moves.Enter((FrameworkElement)_popup.Child, y: -4, time: Moves.Quick);
     }
 
     void Watch(UIElement? root)
@@ -645,6 +646,7 @@ sealed partial class Drop
         if (IsOpen || Window.GetWindow(_at) is not { } window) return;
         Watch(window);
         _popup.IsOpen = true;
+        Moves.Enter((FrameworkElement)_popup.Child, y: -4, time: Moves.Quick);
     }
 
     void Watch(Window? window)

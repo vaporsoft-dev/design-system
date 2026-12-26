@@ -2,6 +2,22 @@
 
 Every package (npm `@vaporsoft-dev/design-system`, NuGet `Vaporsoft.DesignSystem.Wpf`, `Vaporsoft.DesignSystem.WinUI` and `Vaporsoft.DesignSystem.Avalonia`) shares one version, the one in `package.json`, tagged `v<version>` when released. Each change that raises the version adds its lines under that version's heading (see README, Versions).
 
+## 0.9.0-alpha
+
+The parts that the app packages lacked, in Avalonia, WPF and WinUI 3 alike. Each works with the keys and says to a screen reader what it shows.
+
+- **Dates and times:** `DateField` takes a day, a time, both or a range, typed or picked. `MonthCalendar` is the month by itself. The week starts and dates are written as on the person's computer.
+- **`CommandPalette`:** every command in one list, searched by typing. Put it into `Palette` of `CommandField`: a click and the shortcut of the field open it.
+- **`SearchSelect`:** a choice out of many, narrowed down by typing, also for several choices.
+- **`Table` selects several rows** (`Multiple`, `SelectedItems`), and people drag the edge of a header to change the width of its column, or double-click it to fit the texts.
+- **Code and data:** `CodeWindow` with colours and line numbers, `Terminal` that any thread can write to, `DiffView` in one column or side by side with folding and the next change on F7, `DataInspector` for JSON with the path of each value. Only the lines in view are drawn.
+- **Controls in place of snippets to paste:** `Badge`, `TagChip`, `Avatar`, `Callout`, `Banner`, `InlineMessage`, `Steps`, `Timeline`, `Skeleton` and `Loader`.
+- **New fields and buttons:** `ShortcutField` records keys, `PathField` has a Browse button, `UnitField` is a number with its unit, `HoldButton` wants to be held, and `ConfirmButton` asks in its own place.
+- **`Drawer`** comes in from the right, **`HoverCard`** shows more about what the pointer or the keys are on, and `Toast.Show` can offer an action such as Undo.
+- **Motion:** dialogs, drawers, messages and pages (`PageHost`) arrive and leave, and menus, lists and tips arrive with a short move. `Motion.IsReduced` stops all of it.
+
+What you have to change: nothing. A `Table` lets people change the width of its columns now; `CanResize="False"` on a `Column` keeps one as it is.
+
 ## 0.7.1-alpha
 
 - **New window keys in Chamber**, on the web, in Avalonia, WPF and WinUI 3. They were one solid and two empty boxes of 12 px that showed their signs only under the pointer. Now they are three filled squares of 20 px, each with its sign: carmine for close, grey for the others. They show hover, press, focus and a window that is not in use.

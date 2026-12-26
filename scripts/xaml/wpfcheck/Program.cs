@@ -31,6 +31,8 @@ static partial class Program
         var pages = Option("--file") is { } file
             ? [file]
             : Directory.GetFiles(Path.Combine(repo, "components"), "snippet.wpf.xaml", SearchOption.AllDirectories).Order().ToArray();
+        // Nothing is on its way when a check looks. Drawings.cs turns motion on for its own part.
+        Vaporsoft.Motion.IsReduced = true;
         var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
         var errors = new List<string>();
         var count = 0;

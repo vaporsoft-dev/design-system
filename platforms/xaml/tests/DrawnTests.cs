@@ -18,6 +18,14 @@ static class Parts
     public static T Called<T>(this Visual inside, string name) where T : Control => inside.All<T>().First(c => c.Name() == name && c.IsEffectivelyVisible);
     public static string[] Texts(this Visual inside) => [.. inside.All<TextBlock>().Where(t => t.IsEffectivelyVisible && t.Opacity > 0).Select(t => t.Inlines is { Count: > 0 } ? t.Inlines.Text ?? "" : t.Text ?? "").Where(t => t.Length > 0)];
     public static object? Focused(this Stage stage) => stage.Window.FocusManager!.GetFocusedElement();
+    /// <summary>All that is on the screen.</summary>
+    public static byte[] Pixels(this Stage stage)
+    {
+        using var frame = stage.Window.CaptureRenderedFrame()!;
+        using var file = new MemoryStream();
+        frame.Save(file);
+        return file.ToArray();
+    }
     public static void Type(this Stage stage, string text) { stage.Window.KeyTextInput(text); Stage.Run(); }
 
     /// <summary>Lets time pass until something is so.</summary>
@@ -864,5 +872,38 @@ public class MotionTests
         var toast = stage.Window.All<Toast>().Single();
         Assert.True(toast.Opacity < 1);
         Parts.Until(() => toast.Opacity == 1);
+    }
+
+    [AvaloniaFact]
+    public void A_menu_and_a_list_come_in_with_a_move()
+    {
+        var list = new ComboBox { ItemsSource = new[] { "One", "Two" } };
+        using var stage = Moving(list);
+        list.IsDropDownOpen = true;
+        var inside = list.All<Avalonia.Controls.Primitives.Popup>().Single().Child!;
+        Assert.True(inside.Opacity < 1);
+        Parts.Until(() => inside.Opacity == 1);
+        list.IsDropDownOpen = false;
+        Motion.IsReduced = true;
+        list.IsDropDownOpen = true;
+        Assert.Equal(1.0, inside.Opacity);
+    }
+
+    [AvaloniaFact]
+    public void Nothing_moves_by_itself_with_less_motion()
+    {
+        var (bone, loader) = (new Skeleton { Lines = 3, Width = 200 }, new Loader { Text = "Reading" });
+        using var stage = new Stage(new StackPanel { Children = { bone, loader } });
+        Parts.Wait(50);
+        var before = stage.Pixels();
+        Parts.Wait(200);
+        Assert.Equal(before, stage.Pixels());
+        Motion.IsReduced = false;
+        loader.Look = LoaderLook.Rows;
+        bone.Look = SkeletonLook.Pulse;
+        Parts.Wait(200);
+        before = stage.Pixels();
+        Parts.Wait(300);
+        Assert.NotEqual(before, stage.Pixels());
     }
 }

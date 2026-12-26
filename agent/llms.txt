@@ -1,4 +1,4 @@
-# Vaporsoft design system 0.7.1-alpha
+# Vaporsoft design system 0.9.0-alpha
 
 > Clean-room look for apps and sites: white or ink grounds, 1 px lines, square corners, mono labels and one carmine accent. Light and dark. Packages for Avalonia, WPF, WinUI 3 and the web.
 
@@ -7,7 +7,7 @@ This file is enough to choose a component. For its properties, allowed values an
 Where the files are:
 
 - npm: `node_modules/@vaporsoft-dev/design-system/agent/`
-- NuGet: `~/.nuget/packages/vaporsoft.designsystem.avalonia/0.7.1-alpha/agent/` (or `vaporsoft.designsystem.wpf`)
+- NuGet: `~/.nuget/packages/vaporsoft.designsystem.avalonia/0.9.0-alpha/agent/` (or `vaporsoft.designsystem.wpf`)
 - Web: https://vaporsoft-dev.github.io/design-system/agent/index.json
 
 ## Rules
@@ -27,7 +27,7 @@ Where the files are:
 Avalonia 12.2 or later in 12, .NET 10. Works with trimming and native AOT.
 
 ```sh
-dotnet add package Vaporsoft.DesignSystem.Avalonia --version 0.7.1-alpha
+dotnet add package Vaporsoft.DesignSystem.Avalonia --version 0.9.0-alpha
 ```
 
 `App.axaml` needs one line and nothing else, no FluentTheme:
@@ -82,7 +82,18 @@ public partial class MainWindow : AppWindow
 - Lists take `ItemsSource` and name the parts of an item with `…Binding` properties. No templates needed.
 - Set `x:DataType` on the window or page for compiled bindings.
 - A web component without a control here is in `agent/snippets/<Name>.axaml`, ready to paste.
-- `Toast.Show(this, "Saved")` shows a message from any control.
+- `Toast.Show(this, "Saved")` shows a message from any control. With a way back: `Toast.Show(this, "3 files deleted", action: "Undo", act: Restore)`.
+- Every command of the app, searched by typing: put a `<vs:CommandPalette>` with a `<vs:CommandItem Group="Actions" Title="Export" Command="…"/>` for each into the `Palette` of the `vs:CommandField`. The field and its shortcut open it. `ItemsSource` adds commands from code.
+- A day, a time or both: `<vs:DateField Date="…" Shows="DateAndTime"/>`, never DatePicker or CalendarDatePicker. Two days: `IsRange="True"` with `Date` and `End`. A month that stays in view: `<vs:MonthCalendar/>`.
+- One of ten choices or more, or several: `<vs:SearchSelect ItemsSource="…" TitleBinding="{Binding Name}" SelectedItem="…"/>`, with `Multiple="True"` and `SelectedItems` for several. A few choices stay `vs:Segments` or a ComboBox.
+- Several rows of a table: `Multiple="True"`, then read `SelectedItems`. People drag the edge of a header to change its width; `CanResize="False"` on a `vs:Column` keeps it.
+- States and topics: `<vs:Badge Text="Live" Kind="Ok"/>`, `<vs:TagChip Text="rain"/>`, `<vs:Avatar Person="Mika Sato"/>`. A note in a text: `<vs:Callout Title="Note">`, across the page: `<vs:Banner/>`, below a field: `<vs:InlineMessage/>`.
+- How far a job is: `<vs:Steps Current="1">` with a `<vs:Step Title="…"/>` for each. What happened: `<vs:Timeline>`. While something loads: `<vs:Skeleton Lines="3"/>` in the place of a text, `<vs:Loader Text="Reading"/>` for the rest.
+- Fields of a kind: `<vs:UnitField Value="…" Unit="px"/>` for a number, `<vs:PathField Path="…"/>` for a file or folder, `<vs:ShortcutField Shortcut="…"/>` to record keys.
+- Something hard to undo, without a dialog: `<vs:ConfirmButton Text="Delete" Question="Delete 3 files?"/>` asks in its place, `<vs:HoldButton Text="Delete"/>` wants to be held.
+- Code: `<vs:CodeWindow Syntax="csharp" Text="…"/>`. A log: `<vs:Terminal/>` and `terminal.Write("Saved", TerminalLevel.Ok)` from any thread. Two versions of a text: `<vs:DiffView Before="…" After="…"/>`. JSON: `<vs:DataInspector Json="…"/>`.
+- A panel from the right: a `<vs:Drawer>`, shown like a Dialog. More about a name or a picture: `<vs:HoverCard>` around it, with the card in `HoverCard.Card`. One page in the place of another: `<vs:PageHost Content="{Binding Page}"/>`.
+- Dialogs, messages, menus, lists and pages move in by themselves. `Motion.IsReduced = true` stops all of it; on Windows it starts as the setting of the computer.
 - The title bar: `Look` picks one of the seven windows (`Lines`, `Bench`, `Tray`, `Chamber`, `Rack`, `Section`, `Slide`; leave it out to follow the computer). Give it a `Subtitle` (the page or document), a `Note` (a sentence about it) and a `Mark` (the kanji of the app). Its parts go in `<vs:AppWindow.Tools>` in any order, and each window has its own place and form for them. The two to six main pages are a `vs:ViewSwitcher`, not a Sidebar. The others: `vs:AppMenu`, `vs:HistoryKeys`, `vs:PathBar`, `vs:ChromeTabs`, `vs:CommandField`, `vs:LockSwitch`, `vs:WindowList`, `vs:LoomProgress`, `vs:AlertKey`, `vs:AccountKey`, `vs:DocumentId`, or a `vs:ChromeKey` of your own. `ShowPin`, `ShowSnap`, `ShowFullScreen`, `ShowCollapse` and `ShowPanelKey` add keys. Below 560 px it takes its small form, and what does not fit moves under a More key by itself.
 - Tools for the content below: `<vs:Toolbar>` with a `<vs:ToolGroup>` for each kind of tool. Groups wrap whole; `Stretch` fills the line, `AtEnd` goes to its far end.
 - A small picture to draw on or look at closely: `<vs:PixelCanvas Source="{Binding Picture}" StrokeStarted="…" StrokeMoved="…"/>`. Draw into your bitmap and call `Refresh()`. See the recipe `EditorPage`.
@@ -105,7 +116,7 @@ Which control:
 - `vs:VsTitleBar`: the title bar of a window, in one of seven looks. In a window that is not an AppWindow.
 - `vs:ChromeKey`: a key in the title bar, with an icon, a text or both. In AppWindow.Tools, for an action that every page has.
 - `vs:AppMenu`: the name of the app with an arrow, because it opens a menu. In AppWindow.Tools, for what belongs to the whole app: settings, updates, about. It takes the place of the title.
-- `vs:CommandField`: a field in the title bar that opens the command palette or a search. In AppWindow.Tools, when an app has a search or many commands. Where there is no room for a field it is a key. Handle Click or bind Command.
+- `vs:CommandField`: a field in the title bar that opens the command palette or a search. In AppWindow.Tools, when an app has a search or many commands. Where there is no room for a field it is a key. Give it a Palette, or handle Click for a search of your own.
 - `vs:LockSwitch`: shows whether the document can be edited, and is the switch for it. In AppWindow.Tools, for a document that opens read-only.
 - `vs:WindowList`: counts the other windows of the app and brings one forward. It fills itself, and hides while there are none. In AppWindow.Tools, when an app can have more windows.
 - `vs:AlertKey`: a bell with the number of new messages in Count. In AppWindow.Tools, to open the notifications.
@@ -126,7 +137,7 @@ Which control:
 - `vs:DetailList`: names and values from a list, with group headings. When the rows come from data. Bind ItemsSource and name the parts of an item.
 - `vs:Sidebar`: the pages of an app: icon, name, a count or summary, and group headings. One is selected. For the main navigation, in AppWindow.Sidebar.
 - `vs:SidebarItem`: one page in a Sidebar. Inside a Sidebar with fixed pages.
-- `vs:Table`: rows and columns from a list: sorting by header, selection, keyboard, a header that stays, and only the visible rows drawn. For lists with two or more values per row, up to many thousands of rows.
+- `vs:Table`: rows and columns from a list: sorting by header, one or several rows selected, column widths that people can drag, keyboard, a header that stays, and only the visible rows drawn. For lists with two or more values per row, up to many thousands of rows.
 - `vs:Column`: one column of a Table. Inside a Table.
 - `vs:Segments`: one choice out of two to five, all in view. For a mode or a filter, or as the control of a SettingsRow.
 - `vs:Segment`: one choice in Segments. Inside Segments.
@@ -143,7 +154,7 @@ Which control:
 - `vs:EmptyState`: says why there is nothing to show, and what to do. In place of an empty list, page or search result, and for an error that stops a page.
 - `vs:NotificationList`: messages from a list, with an unread mark, a button that marks all as read, and an empty state. For messages that stay until they are read.
 - `vs:Notification`: one message in a NotificationList. Inside a NotificationList with fixed messages.
-- `vs:Toast`: a short message that passes. After something the user did. In an AppWindow call Toast.Show(this, "Saved").
+- `vs:Toast`: a short message that passes. After something the user did. In an AppWindow call Toast.Show(this, "Saved"). To take it back: Toast.Show(this, "3 files deleted", action: "Undo", act: Restore).
 - `vs:FileDrop`: a well that takes files by drop or by click, and lists them with their progress. For adding files to something: an upload, an import. Handle Added, then set Progress and call Done or Fail on each file.
 - `vs:Dialog`: a question or a form over the dimmed page of the window. Dialogs can stack. For a decision that stops everything else. From code: if (await Dialog.ConfirmAsync(this, "Delete 3 exports?", "You can’t undo this.", "Delete 3 files", danger: true)). For a form: var name = await Dialog.ShowAsync<string>(this, dialog), which waits until dialog.Close(name).
 - `vs:Toolbar`: a bar of tools in groups. When it gets narrow, whole groups move to the next line. For the tools for the content below it. Give it a name with AutomationProperties.Name.
@@ -165,6 +176,35 @@ Which control:
 - `vs:KeyCaps`: a shortcut drawn as keys, with icons for the mouse, the arrows and the special keys. Beside an action, in a hint and in a list of shortcuts.
 - `vs:SearchField`: a field to search with: an icon, its shortcut, a button that clears it, and Esc to clear. Above a list, a tree or a page. Bind Text and filter as it changes.
 - `vs:Icon`: an icon by name, in the colour of the text around it. For every icon. Names are in the icon list; file types, folders, places and apps have a prefix: file/pdf, folder/music, place/trash, app/akira-win.
+- `vs:Badge`: a short label with a fixed meaning, such as beta. Six meanings, each with its own color and kanji. For what something is: new, beta, stable, a draft.
+- `vs:TagChip`: a topic, with a # before it. For topics that a person can search, filter or remove.
+- `vs:Avatar`: a person or an organisation as a square: a picture, letters, or a mark woven from the name. Beside a name, in a list of people and in the title bar.
+- `vs:Callout`: a note, tip or warning inside a text. In help, documents and settings, for what must not be missed. Two in a row at most.
+- `vs:Banner`: one sentence across the whole width, with a way to act on it and a cross. At the top of the window or of a page, for something that is true for all of it: no connection, an update that waits.
+- `vs:InlineMessage`: a short line with an icon, right where it belongs. Below a field, a row or a form, for what is wrong or what went well there.
+- `vs:Steps`: the steps of a job in a row: done, now and later. Above a form or an import in 3 to 5 steps.
+- `vs:Step`: one step in Steps. Only inside Steps.
+- `vs:Timeline`: what happened, one below the other on a line. For the history of a file, a release or a job.
+- `vs:TimelineItem`: one event in a Timeline. Only inside Timeline.
+- `vs:Skeleton`: a gray shape in place of something that is still coming. In the size of what will be there, for content that takes longer than 0.3 seconds. Set Width and Height, or Lines for a text.
+- `vs:Loader`: something is going on, and nobody knows for how long. For a wait of more than a second without a measure, with a word on what is happening.
+- `vs:ShortcutField`: records a shortcut: press the keys and it writes them down. In the settings of an app whose shortcuts people can change. Backspace clears it, Esc keeps the old one.
+- `vs:PathField`: the path of a file or folder: type it, or look for it with Browse. For one place on the disk in settings and forms.
+- `vs:UnitField`: a number with its unit, and two small keys for more and less. For an exact number with a unit: 1920 px, 60 fps, 45 °C. The arrow keys change it too, with Page Up and Page Down by ten steps.
+- `vs:HoldButton`: a button that acts only when it is held down until it is full. For what can not be undone and is done often enough that a dialog would be in the way. With a screen reader or Enter it asks for a second press.
+- `vs:ConfirmButton`: a button that asks for a yes in its own place. In a row or a toolbar, for a step that is hard to undo.
+- `vs:MonthCalendar`: a month to pick a day in, or the first and the last day of a range. Where the month should stay in view. The arrow keys go from day to day, Page Up and Page Down from month to month.
+- `vs:DateField`: a field for a day, a time, both, or a range of days. Type it, or pick it in the calendar and the list of times. In every form that asks for a date or a time.
+- `vs:CommandPalette`: every command of an app in one list that is searched by typing. For an app with more than a dozen commands. Put it in CommandField.Palette: a click on the field and its shortcut open it. Or call palette.Open(this).
+- `vs:CommandItem`: one command in a CommandPalette. Only in a CommandPalette. Handle Run or bind Command.
+- `vs:CodeWindow`: code to read, with its colours, line numbers and a key that copies it. For an example, a file or a config. Only the lines in view are drawn, so a long file is no trouble.
+- `vs:Terminal`: what a program writes, line by line, with its time and level. It stays at the end until the person scrolls up. For a log or the output of a job: terminal.Write("Saved", TerminalLevel.Ok). Any thread can write.
+- `vs:DiffView`: what has changed between two versions of a text, in one column or side by side. Long parts without a change are folded. To look over a change before it is taken. F7 goes to the next change, and Shift F7 to the one before.
+- `vs:DataInspector`: jSON as a tree that folds, with the path of each value to copy. To look into an answer, a file or the state of an app. The arrow keys go through it, and Ctrl C copies the path.
+- `vs:Drawer`: a panel that comes in from the right, over the dimmed page. For the details or the settings of something, while the page stays in view. Show it as a Dialog: await Dialog.ShowAsync<bool>(this, drawer). Set Width for another width; up to 420 pixels fit by itself, and Size makes room for more.
+- `vs:HoverCard`: more about something, in a card that opens while the pointer rests on it or the keys are on it. Around a name, a link or a picture. The card stays while the pointer is in it, so it can have buttons.
+- `vs:PageHost`: shows one page of an app, and moves from one to the next. Where an app changes its page: set Content. With less motion the next page is there at once.
+- `vs:SearchSelect`: a choice out of many, narrowed down by typing. It can take several. For ten choices or more, and for several out of a list.
 - `Button`: a button. Its text is shown in capitals. For an action. One primary button per view.
 - `DropDownButton`: a button that opens a menu. For three or more actions that belong together.
 - `ToggleButton`: a button that stays down. In toolbars, for a mode such as bold.
@@ -194,7 +234,7 @@ Which control:
 .NET 10 on Windows. The controls are those of the Avalonia list above, with the same names and properties.
 
 ```sh
-dotnet add package Vaporsoft.DesignSystem.Wpf --version 0.7.1-alpha
+dotnet add package Vaporsoft.DesignSystem.Wpf --version 0.9.0-alpha
 ```
 
 ```xml

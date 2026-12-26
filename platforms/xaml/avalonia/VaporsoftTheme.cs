@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Markup.Xaml;
 using Avalonia.Media;
 using Avalonia.Platform;
@@ -14,6 +15,14 @@ namespace Vaporsoft;
 public partial class VaporsoftTheme : Styles
 {
     ResourceDictionary? _contrast;
+
+    // Menus, lists, tips and cards come in with a short move, from the side of what they belong to.
+    static VaporsoftTheme() => Popup.IsOpenProperty.Changed.AddClassHandler<Popup>((popup, e) =>
+    {
+        if (e.NewValue is not true || popup.Child is not { Opacity: 1, RenderTransform: null } child) return;
+        var tip = child is ToolTip;
+        Moves.Enter(child, y: tip ? 0 : popup.Placement is PlacementMode.Top or PlacementMode.TopEdgeAlignedLeft or PlacementMode.TopEdgeAlignedRight ? 4 : -4, time: Moves.Quick);
+    });
 
     /// <summary>Loads the theme.</summary>
     public VaporsoftTheme()

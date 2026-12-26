@@ -15,6 +15,13 @@ public partial class App
         public override async Task Pause() { await Task.Delay(20); await App.Settle(); }
         public override Task<(byte[] Pixels, int Width, int Height)> Draw(FrameworkElement element) => Drawn(element);
         public override Task Shoot(string name) => app.Shoot(app._last!.Content, "Parts-" + name);
+        public override async Task Key(FrameworkElement on, string key)
+        {
+            ((Control)on).Focus(FocusState.Keyboard);
+            await App.Settle();
+            Input.Key((int)Enum.Parse<Windows.System.VirtualKey>(key));
+            await App.Settle();
+        }
         public override bool Seen(FrameworkElement element) => App.Seen(element);
         public override object? Focused(FrameworkElement near) => FocusManager.GetFocusedElement(near.XamlRoot);
         public override DependencyObject Top(FrameworkElement near) => VisualTreeHelper.GetOpenPopupsForXamlRoot(near.XamlRoot)[0].Child;

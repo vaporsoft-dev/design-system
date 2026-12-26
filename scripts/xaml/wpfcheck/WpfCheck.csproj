@@ -17,6 +17,6 @@
     <Page Include="../../../agent/recipes/wpf/*.xaml" LinkBase="Recipes" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="../Level.cs;../Parts.cs" />
+    <Compile Include="../Level.cs;../Parts.cs;../Drawings.cs" />
   </ItemGroup>
 </Project>
