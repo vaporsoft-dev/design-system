@@ -1,0 +1,10 @@
+<Grid xmlns:vs="urn:vaporsoft" RowSpacing="8" RowDefinitions="Auto,Auto" TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="14" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}" MaxWidth="340" Width="340" HorizontalAlignment="Left">
+  <TextBlock Text="LABEL" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="10" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" LetterSpacing="1.2" LineHeight="12" TextWrapping="Wrap" Grid.Row="0"/>
+  <Grid MaxWidth="300" Width="300" HorizontalAlignment="Left" Grid.Row="1">
+    <TextBox PlaceholderText="Search">
+      <TextBox.InnerLeftContent>
+        <vs:Icon Kind="search" Foreground="{DynamicResource Vs.Brush.Mute}" Margin="12,0,0,0"/>
+      </TextBox.InnerLeftContent>
+    </TextBox>
+  </Grid>
+</Grid>

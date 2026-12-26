@@ -5,6 +5,20 @@ A one-line confirmation in ink with paper text, centred near the bottom, for 2 s
 - **Use it for** confirming in one line that something worked.
 - **Not for** an error people must act on; use Notice.
 
+## Behaviour
+
+With `js/vaporsoft.js`:
+
+```js
+vsToast.show('Copied');
+const t = vsToast.show('Uploading', { ms: 0 });      // stays until t.close()
+vsToast.show('Saved', { kind: 'ok', look: 'sv-edge' }); // a glyph and a style
+```
+
+- It shows for 2 s. Up to four stand on each other, the newest at the bottom, and all wait while the pointer or the focus is on them.
+- Screen readers read it out. An error is read out at once.
+- For one with a button see Notice.
+
 ## Styles
 
 Add one class to `.toast`.

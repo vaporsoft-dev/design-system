@@ -1,2 +1,5 @@
 <p>A 2 px track with a carmine fill and a 16 px ring thumb. Show the value in mono beside or above. Range sliders have two thumbs and fill between them. Stepped sliders show ticks and snap. Arrow keys move one step; Page Up and Down move ten.</p>
 <ul><li><strong>Use it for</strong> a value where the feel matters more than the number, such as volume.</li><li><strong>Not for</strong> an exact number; use NumberStepper.</li></ul>
+<h3>Behaviour</h3>
+<p>With <code>js/vaporsoft.js</code> the whole <code>.sld</code> can be dragged and pressed. Its limits and value are on the thumb: <code>aria-valuemin</code>, <code>aria-valuemax</code> and <code>aria-valuenow</code>.</p>
+<ul><li><code>data-step</code> on the <code>.sld</code> is its step. With ticks (<code>.tc</code>), each tick is a step.</li><li>The arrows go one step, Page Up and Page Down ten, Home and End to the ends.</li><li><code>input</code> comes on the way, <code>change</code> at the end. <code>vsValue.get(el)</code> and <code>vsValue.set(el, 40)</code> read and set it, and in a form it is sent under its <code>data-name</code>.</li><li>For two thumbs see RangeSlider.</li></ul>

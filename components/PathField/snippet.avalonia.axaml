@@ -1,0 +1,8 @@
+<Grid xmlns:vs="urn:vaporsoft" ColumnDefinitions="*,Auto" MaxWidth="340" HorizontalAlignment="Left">
+  <TextBox Text="/Pictures" AutomationProperties.Name="Folder" FontSize="12" Grid.Column="0">
+    <TextBox.InnerLeftContent>
+      <vs:Icon Kind="folder" Foreground="{DynamicResource Vs.Brush.Mute}" Margin="12,0,0,0"/>
+    </TextBox.InnerLeftContent>
+  </TextBox>
+  <Button VerticalAlignment="Stretch" Grid.Column="1" Content="BROWSE"/>
+</Grid>

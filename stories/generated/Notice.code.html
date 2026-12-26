@@ -12,6 +12,13 @@
       Moved to trash
       <button class="ta">Undo</button>
     </div>
+    <div class="cl full">
+      <span class="cap">Try it</span>
+      <div class="rw">
+        <button class="btn" type="button" onclick="vsToast.show('3 files deleted',{action:'Undo',run:function(){vsToast.show('3 files are back')}})">Delete</button>
+        <button class="btn" type="button" onclick="vsToast.show('Export failed',{kind:'error',action:'Retry',run:function(){vsToast.show('Exported',{kind:'ok'})}})">Export</button>
+      </div>
+    </div>
     <!--svx-->
     <section class="svx" aria-label="Styles">
       <div class="svx-h">

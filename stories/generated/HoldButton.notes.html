@@ -1,0 +1,4 @@
+<p>A carmine fill crosses the button while it is held. Full, the action runs; let go before that and nothing happens.</p>
+<ul><li><strong>Use it for</strong> something that can't be undone and is done now and then, such as deleting a file for good.</li><li><strong>Not for</strong> things people do in a row; use ConfirmButton. A decision that needs an explanation; use Dialog.</li></ul>
+<h3>Behaviour</h3>
+<ul><li><code>data-hold</code> is the time in milliseconds. 1200 is right for most, 800 for small things.</li><li>The pointer, Space and Enter hold it. Letting go, leaving it or losing the focus stops it.</li><li>When it was held long enough it sends <code>vs:hold</code>. <code>click</code> means nothing here.</li><li>Who can't hold a button, such as someone with a screen reader, presses it: it then says <strong>Press again to confirm</strong> for 5 seconds.</li><li>The fill moves with reduced motion too, because it says how long to hold.</li></ul>

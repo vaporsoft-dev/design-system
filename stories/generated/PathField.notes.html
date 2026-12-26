@@ -1,0 +1,9 @@
+<p>A path in mono with the button that finds it. The field takes typing and pasting too.</p>
+<ul><li><strong>Use it for</strong> the folder or file a setting points at.</li><li><strong>Not for</strong> uploading; use FileDrop.</li></ul>
+<h3>Behaviour</h3>
+<p>A page can't open folders by itself, so Browse sends <code>vs:browse</code> with the path and a <code>set</code> for the new one. Open the FilePicker with the folders your app knows, or the dialog of the computer in a desktop shell:</p>
+<pre><code>field.addEventListener('vs:browse', async (e) =&gt; {
+  const path = await chooseFolder(e.detail.path);   // your dialog
+  if (path) e.detail.set(path);                     // fills the field and sends change
+});</code></pre>
+<p>A path longer than the field shows in full under the pointer.</p>

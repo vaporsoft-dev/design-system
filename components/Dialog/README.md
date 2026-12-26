@@ -18,7 +18,7 @@ A dialog never gets larger than the page: the body scrolls, and the title and th
 
 ## Behaviour
 
-Leave `open` off the element and open it with `js/vaporsoft.js`:
+Leave `open` off the element. With `js/vaporsoft.js` a button with `aria-haspopup="dialog"` opens the one its `aria-controls` names, or the one right after it. From code:
 
 ```js
 vsDialog.open(document.getElementById('rename')).then(function (answer) {

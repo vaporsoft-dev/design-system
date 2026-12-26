@@ -1,0 +1,4 @@
+<p>The button makes room for the question and both answers, in the same row.</p>
+<ul><li><strong>Use it for</strong> deletes inside lists and tables, where a dialog would be too much.</li><li><strong>Not for</strong> a decision that stops everything else; use Dialog. Something that can be undone; just do it and offer Undo in a Notice.</li></ul>
+<h3>Behaviour</h3>
+<ul><li>Put <code>data-confirm</code> on the button and the <code>.b7-cf</code>, <code>hidden</code>, right after it.</li><li>The focus goes to the first answer, Cancel, and back to the button when the question is answered.</li><li>Cancel, Esc and leaving it by Tab or by a press elsewhere bring the button back.</li><li>Listen to <code>click</code> on the second answer. Name in the question what goes and how many: <strong>Delete 3 files?</strong></li></ul>

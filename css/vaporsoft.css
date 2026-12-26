@@ -3714,6 +3714,7 @@ html[data-theme-fx=open]::view-transition-new(root){animation:vm-open .48s var(-
 .tabs button>.x:hover{color:var(--carmine)}
 .tabs.sv-fill button{position:relative}
 .tabs.sv-fill button>.x{position:absolute;right:16px;top:50%;margin-top:-6px}
+:where(.tabs.sv-fill) .vb-px{width:16px;height:16px;flex:none}
 
 /* ================= Panel ================= */
 /* line: a box drawn with one line, and its name stands on that line, a note (.pa-n) on the line below. --pa-bg is the ground behind it. */
@@ -4971,3 +4972,171 @@ dialog.dlg:modal{position:fixed;inset:0;margin:auto;width:calc(100% - 32px)}
 .lckd-m>.i{width:24px;height:24px;color:var(--carmine)}
 .lckd-m b{font:600 18px/1.3 var(--font-heading)}
 .lckd-m p{margin:0 0 8px;font-size:14px;color:var(--soft)}
+
+/* ===== 97-open.css ===== */
+/* Parts that open over the page. js/vaporsoft.js places them: left and top are inline, --room is the height
+ * there is for them, --at is where their pointer goes and .is-up says that they stand above their button. */
+.is-float{position:fixed;inset:auto;margin:0;z-index:60}
+:where(.is-float){color:inherit}
+.is-float:focus{outline:0}
+
+.mnu.is-float{max-height:var(--room);overflow:auto;box-sizing:border-box}
+.mnu .mi{text-decoration:none}
+.mnu.is-float .mi{outline:0}
+.mnu.is-float .mi:hover:not(:focus){background:none}
+.mnu.is-float .mi:focus,.mnu.is-float .mi[aria-expanded=true]{background:var(--alt)}
+.mi[aria-disabled=true]{color:var(--mute);opacity:.6;cursor:default}
+.mnu.is-float .mi[aria-disabled=true]:hover{background:none}
+
+.pop.is-float{max-width:calc(100vw - 16px);overflow:visible}
+.pop.is-float::before{left:calc(var(--at) - 5px)}
+.pop.is-float.is-up::before{top:auto;bottom:-6px;transform:rotate(225deg)}
+.pop.sv-band.is-up::before{background:var(--panel)}
+
+.tip.is-float{max-width:min(320px,calc(100vw - 16px));overflow:visible}
+.tip.is-float::after{left:var(--at)}
+.tip.is-float:not(.is-up)::after{bottom:auto;top:-4px;transform:rotate(225deg)}
+.hcard.is-float{max-width:calc(100vw - 16px);box-sizing:border-box}
+
+/* The drawer over the page. Its first child is the scrim. */
+dialog.drw:not([open]){display:none}
+dialog.drw:modal{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:var(--ink);grid-template-columns:1fr min(420px,85%)}
+dialog.drw::backdrop{background:none}
+dialog.drw:modal .bk,[data-theme=dark] dialog.drw:modal .bk{background:color-mix(in srgb,var(--overlay) 48%,transparent)}
+[data-theme=dark] dialog.drw:modal .bk{background:color-mix(in srgb,var(--overlay) 64%,transparent)}
+dialog.drw:modal .pn{min-height:0}
+dialog.drw:modal .pa-b{overflow-y:auto}
+dialog.drw{transition:display var(--dur-base) allow-discrete,overlay var(--dur-base) allow-discrete}
+dialog.drw .bk{opacity:0;transition:opacity var(--dur-base) var(--ease-out)}
+dialog.drw .pn{transform:translateX(100%);transition:transform var(--dur-base) var(--ease-out)}
+dialog.drw[open] .bk{opacity:1}
+dialog.drw[open] .pn{transform:none}
+dialog.drw:modal .bk{animation:drw-bk var(--dur-base) var(--ease-out)}
+dialog.drw:modal .pn{animation:drw-pn var(--dur-slow) var(--ease-out)}
+@keyframes drw-bk{from{opacity:0}}
+@keyframes drw-pn{from{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){dialog.drw:modal .pn{animation:drw-bk var(--dur-base) var(--ease-out)}dialog.drw .pn{transition:none}}
+
+/* Toasts on each other, the newest at the foot. */
+.toasts{position:fixed;inset:auto 0 clamp(16px,6vh,64px);z-index:70;display:flex;flex-direction:column;align-items:center;gap:8px;width:auto;height:auto;margin:0;padding:0 16px;border:0;background:none;overflow:visible;pointer-events:none}
+.toasts>.toast{position:relative;inset:auto;display:inline-flex;align-items:center;gap:12px;box-sizing:border-box;max-width:min(100%,460px);white-space:normal;transform:translateY(8px)}
+.toasts>.toast.on{transform:none;pointer-events:auto}
+.toasts>.toast.is-gone{pointer-events:none}
+.toasts>.toast.sv-band{width:100%;max-width:none}
+.toast .tx{display:grid;place-items:center;width:20px;height:20px;padding:0}
+.toast .tx .i,.toast.ok .tx .i,.toast.er .tx .i{width:14px;height:14px;color:inherit}
+
+/* The links of the header on a phone: a row each below the bar. */
+@media(max-width:900px){
+  .hdr.is-open{height:auto;max-height:100dvh;overflow-y:auto;background:var(--bg)}
+  .hdr.is-open .in{height:auto;display:grid;grid-template-columns:1fr auto auto;gap:0 8px;padding-bottom:16px}
+  .hdr.is-open .logo{margin:15px auto 15px 0}
+  .hdr.is-open .nav{display:contents}
+  .hdr.is-open .nav a{order:1;grid-column:1/-1;box-sizing:border-box}
+  .hdr.is-open .nav a.l{display:flex;align-items:center;min-height:48px;padding:0;border-bottom:1px solid var(--line)}
+  .hdr.is-open .nav a.l[aria-current=true]{box-shadow:inset 0 -2px var(--carmine)}
+  .hdr.is-open .nav .btn{display:flex;justify-content:center;height:44px;margin:16px 0 0!important}
+}
+
+/* Calendar and times. The rows are only there for the keyboard and for screen readers. */
+.cal-g>div{display:contents}
+.cal-g span:focus{outline:0}
+.cal-g span:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.cal-g .sl:focus-visible{outline-color:var(--on-carmine);outline-offset:-4px}
+.cal-g [aria-disabled=true]{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.cal-g .o.sl,.cal-g .o.rg{opacity:1}
+.cal.is-float{box-sizing:border-box}
+.tlist[role=listbox]{overflow-y:auto}
+.tlist[role=listbox]>span{cursor:pointer}
+.tlist>span:focus{outline:0}
+.tlist>span:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.iw:has([aria-invalid=true]){border-color:var(--danger)}
+.num button[aria-disabled=true]{opacity:.35;cursor:not-allowed}
+
+/* The list of a searchable field, and what is picked in it. */
+.cb7>.iw{cursor:text}
+.cb7>.iw.tags{min-height:32px;padding:3px 8px 3px 0}
+.cb7-l.is-float{box-sizing:border-box;max-height:min(var(--room),304px);overflow-y:auto;border-top:1px solid var(--line-strong)}
+.cb7-i{gap:12px;cursor:pointer;white-space:nowrap}
+.cb7-i>b{overflow:hidden;text-overflow:ellipsis}
+.cb7-i>small{margin-left:auto}
+.cb7-i .ck{display:inline-flex;flex:none;width:auto;color:var(--carmine)}
+.cb7-i .ck .i{width:14px;height:14px}
+.cb7-l.is-float .cb7-i:hover:not(.on){background:none}
+.cb7-i[aria-disabled=true],.cp7-i[aria-disabled=true]{opacity:.45;cursor:default}
+.cb7-n,.cp7-n{padding:12px 16px;font:13px var(--font-body);color:var(--mute)}
+.cb7-n{padding:8px 12px}
+
+/* The command palette over the page, in its top third. */
+dialog.cp7{box-sizing:border-box;padding:0;color:var(--ink)}
+dialog.cp7:modal{position:fixed;inset:0 0 auto;margin:min(16vh,140px) auto 0;width:min(560px,calc(100vw - 32px));max-width:none;max-height:min(560px,72dvh);overflow:hidden}
+dialog.cp7[open]{display:flex;flex-direction:column}
+dialog.cp7>:not(.cp7-l){flex:none}
+dialog.cp7>.cp7-l{overflow-y:auto;min-height:0}
+dialog.cp7::backdrop{background:color-mix(in srgb,var(--overlay) 48%,transparent)}
+[data-theme=dark] dialog.cp7::backdrop{background:color-mix(in srgb,var(--overlay) 64%,transparent)}
+input.cp7-q{height:46px;min-height:0;min-width:0;padding:0;border:0;background:none}
+input.cp7-q:focus{outline:0}
+.cp7-i{cursor:pointer}
+dialog.cp7 .cp7-i:hover:not(.on){background:none}
+.cp7-i:not(.on) .cp7-run,.cp7-i.on .cp7-k:has(.cp7-run)>.kbd{display:none}
+button.cp7-scope{border:0;background:none;cursor:pointer}
+button.cp7-scope[aria-pressed=false]{text-decoration:line-through;color:var(--mute)}
+.cp7-ft .n{margin-left:auto}
+@media(max-width:560px){.cp7-ft>span:not(.n){display:none}}
+
+/* Number with unit: the browser's own arrows give way to ours. */
+.nm7 input[type=number]{width:64px;appearance:textfield}
+.nm7 input[type=number]::-webkit-inner-spin-button,.nm7 input[type=number]::-webkit-outer-spin-button{appearance:none;margin:0}
+.nm7:focus-within{border-color:var(--carmine);box-shadow:0 0 0 1px var(--carmine)}
+.nm7 input:focus{outline:0}
+
+/* Shortcut recorder: the ring and the light only while it listens. */
+button.rc7{cursor:pointer;font:13px var(--font-body);color:var(--mute);text-align:left}
+button.rc7:not(.is-rec){border-color:var(--line-strong);box-shadow:none}
+button.rc7:not(.is-rec):hover{border-color:var(--ink)}
+button.rc7:not(.is-rec) .rc7-r{color:var(--mute)}
+button.rc7:not(.is-rec):hover .rc7-r{color:var(--ink)}
+.rc7-k{align-items:center;min-height:20px;font:13px var(--font-body)}
+button.rc7:disabled,.nm7:has(input:disabled){opacity:.45;cursor:default}
+
+/* Hold to confirm: the fill follows the hold. */
+.bk-hold[data-hold]{touch-action:none;user-select:none;-webkit-touch-callout:none}
+.bk-hold[data-hold] .f{animation:none;clip-path:inset(0 100% 0 0);transition:clip-path var(--dur-base) var(--ease-out)}
+.bk-hold[data-hold].is-held .f{clip-path:inset(0);transition:clip-path var(--hold,1200ms) linear!important}
+
+/* Text area and its count. */
+.cnt-r.over{color:var(--danger);font-weight:600}
+
+/* Table: the header is the button that sorts, its edge the grip of the column. */
+.dtb th>button{display:inline-flex;align-items:center;margin:-8px -12px;padding:8px 12px;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}
+.dtb th>button:hover{color:var(--ink)}
+.dtb th>button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.dtb th.r>button{flex-direction:row-reverse}.dtb th.r>button .i{margin:0 4px 0 0}
+.dtb th[aria-sort=ascending] .i{transform:rotate(180deg)}
+.dtb th[aria-sort=none]>button .i{opacity:0;margin-right:-15px}
+.dtb th.r[aria-sort=none]>button .i{margin:0 4px 0 -15px}
+.dtb th[aria-sort=none]>button:is(:hover,:focus-visible) .i{opacity:1;color:var(--mute)}
+.dtb[data-resize] th{position:relative}
+.dtb-w{position:absolute;top:0;bottom:0;right:-5px;z-index:1;width:9px;cursor:col-resize;touch-action:none;background:linear-gradient(var(--line-strong),var(--line-strong)) center/1px 12px no-repeat}
+.dtb-w:is(:hover,:focus-visible,.on){outline:0;background:linear-gradient(var(--carmine),var(--carmine)) center/2px 100% no-repeat}
+
+/* Tabs: the page of a tab. */
+.tabp{padding:16px 0;font-size:14px;color:var(--soft)}
+.tabp:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+/* Diff: folds that open, and the change it stands at. */
+.cw .l.fold[role=button]{cursor:pointer}
+.cw .l.fold[role=button]:hover{color:var(--ink)}
+.cw .l.fold[role=button]:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.cw.diff .l.at{outline:1px solid var(--carmine);outline-offset:-1px}
+.cw-bar [data-diff=at]{font:500 11px var(--font-mono);color:var(--mute)}
+
+/* Data: the triangle and the copy key answer the keyboard. */
+.ji .tg[role=button],.ji .cp2[role=button]{cursor:pointer}
+.ji .tg[role=button]:hover,.ji .cp2[role=button]:hover{color:var(--ink)}
+.ji :is(.tg,.cp2)[role=button]:focus-visible{opacity:1;outline:2px solid var(--focus);outline-offset:0}
+.ji .cp2.done{opacity:1;color:var(--ok)}
+.ji-n{color:var(--mute)}
+.cmpr .h:focus{outline:0}
+.cmpr .h:focus-visible::after{outline:2px solid var(--focus);outline-offset:2px}

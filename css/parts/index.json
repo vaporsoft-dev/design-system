@@ -200,6 +200,18 @@
    "file": "theme-toggle.min.css",
    "needs": []
   },
+  "HoldButton": {
+   "file": "hold-button.min.css",
+   "needs": [
+    "Button"
+   ]
+  },
+  "ConfirmButton": {
+   "file": "confirm-button.min.css",
+   "needs": [
+    "Button"
+   ]
+  },
   "TextField": {
    "file": "text-field.min.css",
    "needs": []
@@ -285,6 +297,30 @@
     "TextField",
     "Notice"
    ]
+  },
+  "Combobox": {
+   "file": "combobox.min.css",
+   "needs": [
+    "TextField"
+   ]
+  },
+  "ShortcutRecorder": {
+   "file": "shortcut-recorder.min.css",
+   "needs": [
+    "Kbd",
+    "TextField"
+   ]
+  },
+  "PathField": {
+   "file": "path-field.min.css",
+   "needs": [
+    "Button",
+    "TextField"
+   ]
+  },
+  "UnitField": {
+   "file": "unit-field.min.css",
+   "needs": []
   },
   "Header": {
    "file": "header.min.css",
@@ -522,6 +558,7 @@
   "HoverCard": {
    "file": "hover-card.min.css",
    "needs": [
+    "Link",
     "FeatureCard",
     "ProfileCard"
    ]
@@ -702,11 +739,14 @@
   },
   "Popover": {
    "file": "popover.min.css",
-   "needs": []
+   "needs": [
+    "Button"
+   ]
   },
   "Menu": {
    "file": "menu.min.css",
    "needs": [
+    "Button",
     "Kbd",
     "ChromeParts"
    ]
@@ -714,7 +754,9 @@
   "CommandPalette": {
    "file": "command-palette.min.css",
    "needs": [
+    "Button",
     "Kbd",
+    "ChromeParts",
     "Notice"
    ]
   },

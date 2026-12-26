@@ -5,6 +5,14 @@ Attached to the control that opened it, with a 10 px pointer. Holds a short expl
 - **Use it for** a few controls that belong to one button.
 - **Not for** a list of actions; use Menu.
 
+## Behaviour
+
+With `js/vaporsoft.js`, a button with `aria-haspopup="dialog"` opens the `.pop` that its `aria-controls` names, or the one right after it. Write it `hidden`. It stands where there is room, and its pointer stays on the button.
+
+- The focus goes to the first field, and back to the button when it closes.
+- Esc, a press elsewhere, the button itself and anything with `data-close` close it.
+- From code: `vsPop.open(popover, button)` and `vsPop.close(popover)`.
+
 ## Styles
 
 Add one class to `.pop`.
