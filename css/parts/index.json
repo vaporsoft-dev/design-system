@@ -728,7 +728,9 @@
   "CommandPalette": {
    "file": "command-palette.min.css",
    "needs": [
+    "Button",
     "Kbd",
+    "ChromeParts",
     "Notice"
    ]
   },

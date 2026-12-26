@@ -131,6 +131,32 @@
     document.querySelector('.toasts').remove();
   };
 
+  parts.CommandPalette = async (page, is) => {
+    const el = page.querySelector('dialog.cp7'), opener = page.querySelector('[aria-haspopup]'), inp = el.querySelector('.cp7-q'), ran = [], on = () => el.querySelector('.cp7-i.on b')?.textContent;
+    is('it starts closed', seen(el), false);
+    opener.focus(); key(document.body, 'k', { ctrlKey: true }); is('its keys open it', [el.matches(':modal'), at() === inp, on()], [true, true, 'Command']);
+    key(document.body, 'k', { ctrlKey: true }); await wait(20); is('and close it', [el.open, at() === opener], [false, true]);
+    vsPalette.set(el, [
+      { group: 'Actions', title: 'Export selection', hint: 'PNG, SVG', keys: 'Ctrl E', run: () => ran.push('export ' + (at() === opener)) }, { group: 'Actions', title: 'Export as package', scope: 'nfty', run: () => ran.push('package') },
+      { group: 'Settings', title: 'Folder', words: 'path directory', run: () => ran.push('folder') }, { group: 'Settings', title: 'Theme', disabled: true }]);
+    const type = (t) => { inp.value = t; inp.dispatchEvent(new Event('input', { bubbles: true })); return [...el.querySelectorAll('.cp7-i')].filter(seen).map((r) => r.querySelector('b').textContent); }, groups = () => [...el.querySelectorAll('.cp7-g')].filter(seen).map((g) => g.textContent);
+    click(opener); is('it shows them all', [type('').length, groups(), el.querySelector('[role=status]').textContent], [4, ['Actions2', 'Settings2'], '4 results']);
+    is('it filters', [type('exp'), groups(), [...el.querySelectorAll('mark')].map((m) => m.textContent)], [['Export selection', 'Export as package'], ['Actions2'], ['Exp', 'Exp']]);
+    is('by words that do not show, too', type('direct'), ['Folder']); is('and by its hint', type('svg'), ['Export selection']);
+    is('nothing found', [type('zzz'), el.querySelector('.cp7-n').textContent, el.querySelector('[role=status]').textContent], [[], 'Nothing found', 'No results']);
+    type(''); key(inp, 'ArrowDown'); is('Down', on(), 'Export as package'); key(inp, 'End'); is('End passes what is not in use', on(), 'Folder'); key(inp, 'ArrowDown'); is('and round', on(), 'Export selection');
+    is('it is told', el.querySelector('.cp7-i.on').id === inp.getAttribute('aria-activedescendant'), true);
+    is('Run stands where the keys are', [seen(el.querySelector('.cp7-i.on .cp7-run')), seen(el.querySelector('.cp7-i.on .cp7-k>.kbd'))], [true, false]);
+    key(inp, 'Enter'); await wait(20); is('Enter closes it and runs it', [ran, el.open], [['export true'], false]);
+    click(opener); is('it opens empty again', [inp.value, on()], ['', 'Export selection']); click([...el.querySelectorAll('.cp7-i')][2]); await wait(20); is('a click runs', [ran.pop(), el.open], ['folder', false]);
+    inp.insertAdjacentHTML('afterend', '<button class="cp7-scope" type="button" data-scope="nfty" aria-pressed="true">in NFTY</button>'); const chip = el.querySelector('.cp7-scope');
+    click(opener); is('a scope', type(''), ['Export as package']); is('Tab turns it off', [key(inp, 'Tab').defaultPrevented, chip.getAttribute('aria-pressed'), [...el.querySelectorAll('.cp7-i')].filter(seen).length], [true, 'false', 4]);
+    press(el); await wait(20); is('a press beside it closes it', el.open, false);
+    page.insertAdjacentHTML('beforeend', '<span class="iw srch" data-opens="palette"><input aria-label="Find"><kbd class="kbd">/</kbd></span>'); const find = page.querySelector('.srch input');
+    key(document.body, '/'); is('a search field opens it by its key', [el.open, at() === inp], [true, true]); vsDialog.close(el); await wait(20);
+    find.value = 'fol'; find.dispatchEvent(new Event('input', { bubbles: true })); is('and takes what was typed', [el.open, inp.value, on(), find.value], [true, 'fol', 'Folder', '']); vsDialog.close(el); await wait(20);
+  };
+
   parts.Header = async (page, is) => {
     const html = page.innerHTML, frame = document.createElement('iframe'); page.textContent = ''; page.append(frame);
     frame.style.cssText = 'width:390px;height:700px'; frame.src = '/scripts/filescheck.html';

@@ -61,3 +61,49 @@ dialog.drw:modal .pn{animation:drw-pn var(--dur-slow) var(--ease-out)}
   .hdr.is-open .nav a.l[aria-current=true]{box-shadow:inset 0 -2px var(--carmine)}
   .hdr.is-open .nav .btn{display:flex;justify-content:center;height:44px;margin-top:16px}
 }
+
+/* Calendar and times. The rows are only there for the keyboard and for screen readers. */
+.cal-g>div{display:contents}
+.cal-g span:focus{outline:0}
+.cal-g span:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.cal-g .sl:focus-visible{outline-color:var(--on-carmine);outline-offset:-4px}
+.cal-g [aria-disabled=true]{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.cal-g .o.sl,.cal-g .o.rg{opacity:1}
+.cal.is-float{box-sizing:border-box}
+.tlist[role=listbox]{overflow-y:auto}
+.tlist[role=listbox]>span{cursor:pointer}
+.tlist>span:focus{outline:0}
+.tlist>span:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.iw:has([aria-invalid=true]){border-color:var(--danger)}
+.num button[aria-disabled=true]{opacity:.35;cursor:not-allowed}
+
+/* The list of a searchable field, and what is picked in it. */
+.cb7>.iw{cursor:text}
+.cb7-l.is-float{box-sizing:border-box;max-height:min(var(--room),304px);overflow-y:auto;border-top:1px solid var(--line-strong)}
+.cb7-i{gap:12px;cursor:pointer;white-space:nowrap}
+.cb7-i>b{overflow:hidden;text-overflow:ellipsis}
+.cb7-i>small{margin-left:auto}
+.cb7-i .ck{display:inline-flex;color:var(--carmine)}
+.cb7-i .ck .i{width:14px;height:14px}
+.cb7-l.is-float .cb7-i:hover:not(.on){background:none}
+.cb7-i[aria-disabled=true],.cp7-i[aria-disabled=true]{opacity:.45;cursor:default}
+.cb7-n,.cp7-n{padding:12px 16px;font:13px var(--font-body);color:var(--mute)}
+.cb7-n{padding:8px 12px}
+
+/* The command palette over the page, in its top third. */
+dialog.cp7{box-sizing:border-box;padding:0;color:var(--ink)}
+dialog.cp7:modal{position:fixed;inset:0 0 auto;margin:min(16vh,140px) auto 0;width:min(560px,calc(100vw - 32px));max-width:none;max-height:min(560px,72dvh);overflow:hidden}
+dialog.cp7[open]{display:flex;flex-direction:column}
+dialog.cp7>:not(.cp7-l){flex:none}
+dialog.cp7>.cp7-l{overflow-y:auto;min-height:0}
+dialog.cp7::backdrop{background:color-mix(in srgb,var(--overlay) 48%,transparent)}
+[data-theme=dark] dialog.cp7::backdrop{background:color-mix(in srgb,var(--overlay) 64%,transparent)}
+input.cp7-q{height:46px;min-height:0;min-width:0;padding:0;border:0;background:none}
+input.cp7-q:focus{outline:0}
+.cp7-i{cursor:pointer}
+dialog.cp7 .cp7-i:hover:not(.on){background:none}
+.cp7-i:not(.on) .cp7-run,.cp7-i.on .cp7-k:has(.cp7-run)>.kbd{display:none}
+button.cp7-scope{border:0;background:none;cursor:pointer}
+button.cp7-scope[aria-pressed=false]{text-decoration:line-through;color:var(--mute)}
+.cp7-ft .n{margin-left:auto}
+@media(max-width:560px){.cp7-ft>span:not(.n){display:none}}
