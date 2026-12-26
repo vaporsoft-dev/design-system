@@ -18,6 +18,12 @@
 //                                       version is lower than one on npm or
 //                                       NuGet, or equal to one there without
 //                                       its tag on this commit (a re-run).
+//   node scripts/version.mjs --missed <commit>
+//                                       the same for a version that main has
+//                                       passed without a release, in a checkout
+//                                       of its commit. It may be lower than one
+//                                       that is published. The commit has to be
+//                                       one that main itself stood at.
 import { readFileSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
@@ -25,7 +31,8 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (path) => readFileSync(join(root, path), 'utf8');
-const release = process.argv.includes('--release');
+const missed = process.argv.includes('--missed');
+const release = missed || process.argv.includes('--release');
 const problems = [];
 
 const pkg = JSON.parse(read('package.json'));
@@ -78,7 +85,14 @@ async function published(url, pick) {
 
 if (release && !problems.length) {
   const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
-  const head = process.env.GITHUB_SHA || git('rev-parse', 'HEAD');
+  const head = git('rev-parse', 'HEAD');
+  if (missed) {
+    const commit = process.argv[process.argv.indexOf('--missed') + 1];
+    if (commit !== head) problems.push(`"${commit}" is not the full SHA of the commit that is checked out, ${head}`);
+    if (!git('rev-list', '--first-parent', 'origin/main').split('\n').includes(head)) problems.push(`main never stood at ${head.slice(0, 7)}, so its version can't be released`);
+    const now = JSON.parse(git('show', 'origin/main:package.json')).version;
+    if (compare(version, now) >= 0) problems.push(`main is at ${now}; release ${version} without naming a commit`);
+  }
   const tagged = git('ls-remote', '--tags', 'origin', `refs/tags/v${version}`).split(/\s+/)[0] || null;
   if (tagged && tagged !== head) problems.push(`tag v${version} already points at ${tagged.slice(0, 7)}; tags never move, so raise the version`);
   const rerun = tagged === head;
@@ -94,7 +108,7 @@ if (release && !problems.length) {
   for (const [name, url, pick] of sources) {
     const versions = (await published(url, pick)).filter((v) => RULE.test(v));
     const newest = versions.sort(compare).at(-1);
-    if (newest && compare(version, newest) < 0) problems.push(`${name} ${newest} is already published; ${version} would go backwards`);
+    if (!missed && newest && compare(version, newest) < 0) problems.push(`${name} ${newest} is already published; ${version} would go backwards`);
     // The same version again only finishes a release that stopped halfway, from the commit it tagged.
     else if (!rerun && versions.includes(version)) problems.push(`${name} ${version} is already published; raise the version`);
   }

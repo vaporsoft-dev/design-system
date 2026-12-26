@@ -84,6 +84,8 @@ Raise the version in the same commit or pull request as the change, and add its 
 
 If a release stops halfway, running it again from the same commit finishes it.
 
+A version that `main` has passed without a release can follow later: give the run the full SHA of its commit on `main` under **commit**, and tick **release** as well. Without **release** it only builds and checks that commit. The run follows the same rules, except that the version may be lower than a published one. On npm it gets the tag `previous`, so `latest` stays with the newest release, and it has no provenance statement, because that would name the commit of the run. Storybook stays as it is. Release missed versions oldest first.
+
 ### Repository rules
 
 Set in Settings > Rules > Rulesets. Bypass lists are empty unless noted.

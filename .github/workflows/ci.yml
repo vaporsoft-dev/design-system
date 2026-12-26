@@ -7,6 +7,7 @@ name: CI
 # also tags the commit v<version> and makes its GitHub release.
 # The version is the one set by hand in package.json; scripts/version.mjs
 # checks it against the versioning rules (see README, Releases).
+# A version that was merged but never released can follow later: name its commit.
 on:
   push:
     branches: [main]
@@ -17,6 +18,10 @@ on:
         description: Pack this commit and publish it to npm and NuGet where they are set up
         type: boolean
         default: false
+      commit:
+        description: "Only for a version that was missed: the full SHA of its commit on main"
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -32,8 +37,13 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.version.outputs.version }}
+      before: ${{ steps.version.outputs.before }}
     steps:
+      # A missed version is checked against the history of main and its tags.
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.commit }}
+          fetch-depth: ${{ inputs.commit && '0' || '1' }}
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -41,9 +51,21 @@ jobs:
       - run: npm ci
       # Checks the version against the rules. A release run also needs its
       # CHANGELOG section and refuses a version lower than one on npm or NuGet.
+      # A missed version is held to the rules of this workflow's commit, not to
+      # those of its own time, and its notes start at the version before it.
       - id: version
+        env:
+          COMMIT: ${{ inputs.commit }}
         run: |
-          version=$(node scripts/version.mjs ${{ inputs.release && '--release' || '' }})
+          if [ -n "$COMMIT" ]; then
+            git show "$GITHUB_SHA:scripts/version.mjs" > scripts/version.mjs
+            version=$(node scripts/version.mjs --missed "$COMMIT")
+            git checkout --quiet HEAD -- scripts/version.mjs
+            before=$(git describe --tags --abbrev=0 --match 'v*' HEAD^)
+            echo "before=$before" >> "$GITHUB_OUTPUT"
+          else
+            version=$(node scripts/version.mjs ${{ inputs.release && '--release' || '' }})
+          fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
       # Regenerates the stories, CSS and XAML, then builds the site.
       - run: npm run build-storybook
@@ -110,7 +132,7 @@ jobs:
           cp -r agent/recipes/avalonia "$RUNNER_TEMP/recipe"
           dotnet build "$RUNNER_TEMP/recipe" -c Release -nologo -warnaserror "-p:RestoreAdditionalProjectSources=$OUT"
       - uses: actions/upload-pages-artifact@v5
-        if: ${{ github.event_name != 'pull_request' }}
+        if: ${{ github.event_name != 'pull_request' && !inputs.commit }}
         with:
           path: storybook-static
       # Every package but WinUI, which the wpf job makes.
@@ -128,6 +150,8 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.commit }}
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 10.0.x
@@ -176,9 +200,10 @@ jobs:
           path: dist/*.nupkg
           if-no-files-found: error
 
+  # Never from a missed version: the site shows the newest one.
   pages:
     needs: [build, wpf]
-    if: ${{ github.event_name != 'pull_request' }}
+    if: ${{ github.event_name != 'pull_request' && !inputs.commit }}
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -191,8 +216,8 @@ jobs:
         uses: actions/deploy-pages@v5
 
   # Release runs only. One tag per version, v plus the version in package.json
-  # (v0.0.1-alpha), made on main at this commit before anything publishes. A
-  # tag is never moved or deleted: if v<version> already points elsewhere, the
+  # (v0.0.1-alpha), made on main at this commit, or at that of a missed version,
+  # before anything publishes. A tag is never moved or deleted: if v<version> already points elsewhere, the
   # version check in build has stopped the run. On a re-run it already points here.
   tag:
     needs: [build, wpf]
@@ -202,17 +227,18 @@ jobs:
       contents: write
     env:
       TAG: v${{ needs.build.outputs.version }}
+      COMMIT: ${{ inputs.commit || github.sha }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - name: Tag v${{ needs.build.outputs.version }}
         run: |
           if sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --jq .object.sha 2>/dev/null); then
-            [ "$sha" = "$GITHUB_SHA" ] || { echo "::error::$TAG already points at $sha, not $GITHUB_SHA. Raise the version."; exit 1; }
+            [ "$sha" = "$COMMIT" ] || { echo "::error::$TAG already points at $sha, not $COMMIT. Raise the version."; exit 1; }
             echo "$TAG already points at this commit."
             exit 0
           fi
-          gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$TAG" -f sha="$GITHUB_SHA" --silent
-          echo "Tagged $GITHUB_SHA as $TAG."
+          gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$TAG" -f sha="$COMMIT" --silent
+          echo "Tagged $COMMIT as $TAG."
 
   # Release runs only. Publishes with npm trusted publishing, so no token is
   # stored: npm checks this workflow's identity against the trusted publisher
@@ -226,6 +252,7 @@ jobs:
       id-token: write # trusted publishing and provenance
     env:
       VERSION: ${{ needs.build.outputs.version }}
+      COMMIT: ${{ inputs.commit }}
     steps:
       - uses: actions/setup-node@v7
         with:
@@ -255,7 +282,13 @@ jobs:
           fi
           # Before 1.0 every version is a prerelease, so name the tag: latest
           # follows the newest release instead of staying on the placeholder.
-          npm publish "$tarball" --access public --provenance --tag latest
+          # A missed version never becomes latest, and it goes without provenance,
+          # which would name this run's commit in place of the one it was built from.
+          if [ -n "$COMMIT" ]; then
+            npm publish "$tarball" --access public --provenance=false --tag previous
+          else
+            npm publish "$tarball" --access public --provenance --tag latest
+          fi
 
   # Release runs only. Publishes with nuget.org trusted publishing, so no API
   # key is stored: set the NUGET_USER variable to the nuget.org account (Vaporsoft)
@@ -298,6 +331,7 @@ jobs:
       contents: write
     env:
       VERSION: ${{ needs.build.outputs.version }}
+      BEFORE: ${{ needs.build.outputs.before }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/download-artifact@v7
@@ -311,5 +345,6 @@ jobs:
             echo "v$VERSION is already released."
             exit 0
           fi
-          pre=""; case "$VERSION" in *-*) pre="--prerelease";; esac
-          gh release create "v$VERSION" dist/* --repo "$GITHUB_REPOSITORY" --verify-tag --title "v$VERSION" --generate-notes $pre
+          kind=(); case "$VERSION" in *-*) kind=(--prerelease);; esac
+          if [ -n "$BEFORE" ]; then kind+=(--latest=false --notes-start-tag "$BEFORE"); fi
+          gh release create "v$VERSION" dist/* --repo "$GITHUB_REPOSITORY" --verify-tag --title "v$VERSION" --generate-notes "${kind[@]}"
