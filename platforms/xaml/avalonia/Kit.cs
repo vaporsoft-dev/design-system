@@ -513,7 +513,9 @@ public partial class Toast
     /// <param name="title">What happened.</param>
     /// <param name="message">More, in one sentence.</param>
     /// <param name="kind">The colour of the icon.</param>
-    public static void Show(Visual near, string title, string? message = null, StatusKind kind = StatusKind.Neutral)
+    /// <param name="action">What it offers, such as Undo.</param>
+    /// <param name="act">What the action does.</param>
+    public static void Show(Visual near, string title, string? message = null, StatusKind kind = StatusKind.Neutral, string? action = null, Action? act = null)
     {
         if (TopLevel.GetTopLevel(near) is not { } window || OverlayLayer.GetOverlayLayer(window) is not { } layer) return;
         if (!Hosts.TryGetValue(window, out var host))
@@ -525,14 +527,6 @@ public partial class Toast
         }
         var toast = new Toast { Title = title, Message = message, Kind = kind };
         host.Children.Add(toast);
-        // Long enough to read: four seconds, and more for more words.
-        var timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(4 + (title.Length + (message?.Length ?? 0)) / 20.0) };
-        timer.Tick += (_, _) =>
-        {
-            if (toast.IsPointerOver) return;
-            timer.Stop();
-            host.Children.Remove(toast);
-        };
-        timer.Start();
+        toast.Stay(() => host.Children.Remove(toast), action, act);
     }
 }

@@ -13,7 +13,6 @@ using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Data;
 using Windows.Foundation;
-using BindingBase = Microsoft.UI.Xaml.Data.Binding;
 using Key = Windows.System.VirtualKey;
 using KeyEventArgs = Microsoft.UI.Xaml.Input.KeyRoutedEventArgs;
 using Vector = Windows.Foundation.Point;

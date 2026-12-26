@@ -9,18 +9,15 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
-using Element = Avalonia.Controls.Control;
 using FontWeights = Avalonia.Media.FontWeight;
 #elif WINUI
 using Microsoft.UI.Text;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Windows.Foundation;
-using Element = Microsoft.UI.Xaml.FrameworkElement;
 #else
 using System.Windows;
 using System.Windows.Controls;
-using Element = System.Windows.FrameworkElement;
 #endif
 
 namespace Vaporsoft;
@@ -41,6 +38,15 @@ public partial class CommandField
 {
     private protected override string? Lead => Icon ?? "search";
     private protected override string? Words => Text ?? "Search";
+    private protected override void Pressed() => Palette?.Open(this);
+
+    // The shortcut works from anywhere in the window, but not from below a dialog.
+    private protected override void Listen() => Ui.OnWindowKey(this, key =>
+    {
+        if (Palette == null || !key.Is(Hint) || Dialog.Covers(this)) return false;
+        Press();
+        return true;
+    });
 }
 
 public partial class LockSwitch

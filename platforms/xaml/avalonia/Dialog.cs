@@ -26,7 +26,8 @@ namespace Vaporsoft;
 public partial class Dialog
 {
     static readonly ConditionalWeakTable<TopLevel, List<DialogLayer>> Shown = [];
-    DialogLayer? _layer;
+    // The layer it is on, and the last one, which may still be leaving.
+    DialogLayer? _layer, _left;
 
     static Dialog()
     {
@@ -53,11 +54,23 @@ public partial class Dialog
         if (change.Property == NoteProperty) Foot();
     }
 
+    /// <inheritdoc/>
+    protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
+    {
+        base.OnApplyTemplate(e);
+        if (Place != DialogPlace.Side) return;
+        SetCurrentValue(CornerRadiusProperty, default);
+        if (e.NameScope.Find<Border>("Foot") is { } foot) foot.CornerRadius = default;
+    }
+
     // Without buttons and a note there is no foot.
     void Foot() => PseudoClasses.Set(":bare", Actions.Count == 0 && Note == null);
 
     /// <summary>The person closes the dialog: with Esc, the close button, a Cancel button or a click outside. Set Cancel to keep it open, such as while it saves.</summary>
     public event EventHandler<CancelEventArgs>? Dismissing;
+
+    /// <summary>Where it stands in the window.</summary>
+    internal DialogPlace Place { get; set { field = value; DialogMoves.Put(this, value); } }
 
     /// <summary>Whether the dialog is on the screen.</summary>
     public bool IsOpen => _layer != null;
@@ -72,9 +85,11 @@ public partial class Dialog
         ArgumentNullException.ThrowIfNull(dialog);
         if (dialog.IsOpen) throw new InvalidOperationException("This dialog is already open.");
         if (TopLevel.GetTopLevel(near) is not { } window || OverlayLayer.GetOverlayLayer(window) is not { } over) throw new InvalidOperationException("A Dialog needs a window that is open.");
+        dialog._left?.Finish();
         var stack = Shown.GetValue(window, _ => []);
         var layer = dialog._layer = new DialogLayer(window, dialog, stack);
         over.Children.Add(layer);
+        layer.Enter();
         return await layer.Answer is T answer ? answer : default;
     }
 
@@ -99,7 +114,7 @@ public partial class Dialog
     public void Close(object? result = null)
     {
         if (_layer is not { } layer) return;
-        _layer = null;
+        (_layer, _left) = (null, layer);
         layer.Leave(result);
     }
 
@@ -156,6 +171,7 @@ sealed class DialogLayer : Panel
         stack.Add(this);
         Order();
         AddHandler(KeyDownEvent, Pressed);
+        AddHandler(KeyDownEvent, (_, e) => { if (_gone) e.Handled = true; }, RoutingStrategies.Tunnel);
     }
 
     public Task<object?> Answer => _answer.Task;
@@ -179,15 +195,22 @@ sealed class DialogLayer : Panel
         _window.RemoveHandler(GotFocusEvent, Kept);
         _window.RemoveHandler(LostFocusEvent, Kept);
         // The window closed with the dialog still open.
-        _dialog.Close();
+        if (!_gone) _dialog.Close();
     }
 
+    bool _gone;
+
+    public void Enter() => DialogMoves.Enter(this, _dialog, alone: _stack.Count == 1);
+
+    /// <summary>The page has the focus and the answer at once. What is left on the screen can't be used any more.</summary>
     public void Leave(object? result)
     {
+        if (_gone) return;
+        _gone = true;
         var top = IsTop;
         _stack.Remove(this);
-        Children.Clear();
-        (Parent as Panel)?.Children.Remove(this);
+        IsHitTestVisible = false;
+        if (_stack.Count > 0) Background = null;
         Order();
         if (top)
         {
@@ -195,6 +218,16 @@ sealed class DialogLayer : Panel
             else if (_stack.Count > 0) Take(_stack[^1]._dialog.First());
         }
         _answer.TrySetResult(result);
+        DialogMoves.Leave(this, _dialog, Remove);
+    }
+
+    /// <summary>Ends the way out, so that the dialog can be shown again.</summary>
+    public void Finish() => Moves.Finish(_dialog);
+
+    void Remove()
+    {
+        Children.Clear();
+        (Parent as Panel)?.Children.Remove(this);
     }
 
     // One layer dims, below the top dialog. The others only keep the pointer off what they cover.
@@ -215,16 +248,18 @@ sealed class DialogLayer : Panel
         (Width, Height) = (_window.ClientSize.Width, Math.Max(0, _window.ClientSize.Height - top));
     }
 
-    // Room around the dialog, for its shadow and a click beside it.
+    // Room around the dialog, for its shadow and a click beside it. One at the edge has its place in the window.
+    Thickness Room => _dialog.Place == DialogPlace.Side ? new(48, 0, 0, 0) : _dialog.Place == DialogPlace.Top ? new(24, 64, 24, 24) : new(24);
+
     protected override Size MeasureOverride(Size availableSize)
     {
-        foreach (var child in Children) child.Measure(availableSize.Deflate(new(24)));
+        foreach (var child in Children) child.Measure(availableSize.Deflate(Room));
         return availableSize;
     }
 
     protected override Size ArrangeOverride(Size finalSize)
     {
-        foreach (var child in Children) child.Arrange(new Rect(finalSize).Deflate(24));
+        foreach (var child in Children) child.Arrange(new Rect(finalSize).Deflate(Room));
         return finalSize;
     }
 

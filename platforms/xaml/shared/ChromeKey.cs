@@ -7,7 +7,6 @@ using Avalonia.Controls;
 using Avalonia.Controls.Shapes;
 using Avalonia.Layout;
 using Avalonia.Media;
-using Element = Avalonia.Controls.Control;
 using Path = Avalonia.Controls.Shapes.Path;
 using FontWeights = Avalonia.Media.FontWeight;
 #elif WINUI
@@ -18,13 +17,11 @@ using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Shapes;
 using Windows.Foundation;
 using Windows.UI.Text;
-using Element = Microsoft.UI.Xaml.FrameworkElement;
 #else
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Shapes;
-using Element = System.Windows.FrameworkElement;
 #endif
 
 namespace Vaporsoft;
@@ -99,8 +96,12 @@ public partial class ChromeKey : IChromePart
         // A page or a place in a list is chosen by a click, and its menu opens by the other button.
         Click += (_, _) => { Pressed(); if (Menu is { } menu && Number == 0) Chrome.Open(menu, this); };
         Loaded += (_, _) => { if (!_worn) ((IChromePart)this).Wear(Chrome.SkinAbove(this), Form); };
+        Listen();
         Redraw();
     }
+
+    /// <summary>What it waits for, beside a click.</summary>
+    private protected virtual void Listen() { }
 
     /// <summary>What the key itself does when it is pressed.</summary>
     private protected virtual void Pressed() { }

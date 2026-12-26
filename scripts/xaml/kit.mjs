@@ -13,6 +13,8 @@
 //   content  what goes between the tags
 //   events   name: what happened
 
+import { DRAWN, DRAWN_ENUMS } from './kit-drawn.mjs';
+
 const LOOKS = ['System', 'Lines', 'Bench', 'Tray', 'Chamber', 'Rack', 'Section', 'Slide'];
 const KEYS = ['Auto', 'All', 'Close', 'None'];
 
@@ -125,9 +127,9 @@ export const CONTROLS = {
   CommandField: {
     base: 'ChromeKey', web: 'ChromeParts',
     summary: 'A field in the title bar that opens the command palette or a search.',
-    use: 'In AppWindow.Tools, when an app has a search or many commands. Where there is no room for a field it is a key. Handle Click or bind Command.',
+    use: 'In AppWindow.Tools, when an app has a search or many commands. Where there is no room for a field it is a key. Give it a Palette, or handle Click for a search of your own.',
     not: 'To type in; use SearchField on the page.',
-    props: {},
+    props: { Palette: ['CommandPalette', null, 'The commands that it opens. The shortcut in Hint opens them too, from anywhere in the window.'] },
     example: '<vs:CommandField Text="Search or run a command" Hint="Ctrl K"/>',
   },
   LockSwitch: {
@@ -386,13 +388,14 @@ export const CONTROLS = {
   },
   Table: {
     base: 'TemplatedControl', web: 'Table',
-    summary: 'Rows and columns from a list: sorting by header, selection, keyboard, a header that stays, and only the visible rows drawn.',
+    summary: 'Rows and columns from a list: sorting by header, one or several rows selected, column widths that people can drag, keyboard, a header that stays, and only the visible rows drawn.',
     use: 'For lists with two or more values per row, up to many thousands of rows.',
     not: 'For names and values; use DetailList.',
     content: 'The columns.',
     props: {
       ItemsSource: ['list', null, 'The rows. An observable list is followed as it changes.'],
-      SelectedItem: ['object', null, 'The selected row.', 'TwoWay'],
+      SelectedItem: ['object', null, 'The selected row, or the first of several.', 'TwoWay'],
+      Multiple: ['bool', false, 'Whether several rows can be selected, with Shift, Ctrl and Ctrl A. They are in SelectedItems.'],
       SortColumn: ['Column', null, 'The column the rows are sorted by.', 'TwoWay'],
       SortDescending: ['bool', false, 'Sorts from high to low.', 'TwoWay'],
       RowHeight: ['double', 36, 'The height of a row.'],
@@ -401,7 +404,7 @@ export const CONTROLS = {
       EmptyTitle: ['string', 'Nothing here', 'What an empty table says.'],
       EmptyMessage: ['string', null, 'Why it is empty.'],
     },
-    events: { Activated: 'A row was double-clicked, or Enter was pressed on it.' },
+    events: { Activated: 'A row was double-clicked, or Enter was pressed on it.', SelectionChanged: 'Other rows were selected.' },
     example: `<vs:Table ItemsSource="{Binding Processes}" SelectedItem="{Binding Selected}">
   <vs:Column Title="Name" Binding="{Binding Name}" Width="2*"/>
   <vs:Column Title="Memory" Binding="{Binding Memory}" Format="{}{0:N0} KB" IsNumber="True" Width="120"/>
@@ -423,6 +426,7 @@ export const CONTROLS = {
       Sort: [['None', 'Ascending', 'Descending'], 'None', 'Sorts the table by this column at first.'],
       CanSort: ['bool', true, 'Whether a click on the header sorts.'],
       FirstSort: [['None', 'Ascending', 'Descending'], 'None', 'How the first click on the header sorts. None sorts numbers from high to low, and all else from low to high.'],
+      CanResize: ['bool', true, 'Whether people can drag the edge of its header to give it another width. A double click there fits it to its texts.'],
       IsVisible: ['bool', true, 'Shows the column.'],
       CellTemplate: ['template', null, 'Something else than text in the cells.'],
     },
@@ -628,12 +632,13 @@ export const CONTROLS = {
   Toast: {
     base: 'TemplatedControl', web: 'Toast',
     summary: 'A short message that passes.',
-    use: 'After something the user did. In an AppWindow call Toast.Show(this, "Saved").',
-    not: 'For anything that needs an answer.',
+    use: 'After something the user did. In an AppWindow call Toast.Show(this, "Saved"). To take it back: Toast.Show(this, "3 files deleted", action: "Undo", act: Restore).',
+    not: 'For anything that needs an answer; use Dialog.',
     props: {
       Title: ['string', null, 'What happened.'],
       Message: ['string', null, 'More, in one sentence.'],
       Kind: [['Neutral', 'Ok', 'Warn', 'Danger', 'Info'], 'Neutral', 'The colour of its icon.'],
+      Action: ['object', null, 'What stands at its end, such as a way to undo.'],
     },
     example: `<vs:Toast Title="Saved" Kind="Ok"/>`,
   },
@@ -866,7 +871,7 @@ export const CONTROLS = {
     base: 'TemplatedControl', web: 'RangeSlider',
     summary: 'Two values on one track: from and to.',
     use: 'For a range where the feel matters more than the numbers, such as the brightness that a mark may have.',
-    not: 'For one value; use Slider. For two dates; use DatePicker twice.',
+    not: 'For one value; use Slider. For two dates; use DateField with IsRange.',
     props: {
       Minimum: ['double', 0, 'The lowest value.'],
       Maximum: ['double', 100, 'The highest value.'],
@@ -950,6 +955,8 @@ export const CONTROLS = {
     },
     example: `<vs:Icon Kind="search"/>`,
   },
+  // ---------- the controls that draw themselves, in kit-drawn.mjs ----------
+  ...DRAWN,
 };
 
 // Allowed values used by more than one property become one enum.
@@ -967,6 +974,7 @@ export const ENUMS = {
   'Checker,Light,Dark,None': ['CanvasBackdrop', 'What shows through a transparent picture.', ['A checkerboard.', 'White.', 'Near black.', 'The background of the canvas.']],
   'Key,Flat,Ink,Cap,Text': ['KeyLook', 'How the keys of a shortcut are drawn.', ['On a frame with a thicker lower edge.', 'With an even frame, for menus and tables.', 'On an ink plate, for a first start and an empty state.', 'As a large key with its name in the corner, for a list of shortcuts.', 'As text with a line below, for running text.']],
   'Windows,Mac,Linux': ['Platform', 'An operating system.', ['Windows.', 'macOS.', 'Linux.']],
+  ...DRAWN_ENUMS,
 };
 
 // Avalonia's own controls that the theme styles. Only what is special here is

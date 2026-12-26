@@ -5,18 +5,15 @@ using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
-using Element = Avalonia.Controls.Control;
 using FontWeights = Avalonia.Media.FontWeight;
 #elif WINUI
 using Microsoft.UI.Text;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Windows.Foundation;
-using Element = Microsoft.UI.Xaml.FrameworkElement;
 #else
 using System.Windows;
 using System.Windows.Controls;
-using Element = System.Windows.FrameworkElement;
 #endif
 
 namespace Vaporsoft;

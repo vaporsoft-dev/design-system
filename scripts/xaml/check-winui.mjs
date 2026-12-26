@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DRAWN } from './kit-drawn.mjs';
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const dir = path.join(repo, 'platforms/xaml/winui');
@@ -48,6 +49,10 @@ for (const [file, text] of parts) {
   for (const m of text.matchAll(/\{(?:StaticResource|ThemeResource)\s+(Vs\.[^}\s]+)\s*\}/g))
     if (!every.has(m[1])) fail(`${file}:${text.slice(0, m.index).split('\n').length}: ${m[1]} is not defined in the winui dictionaries`);
 }
+
+// ---------- the controls that are drawn in code ----------
+const named = parts.map(([, text]) => text).join('');
+for (const name of Object.keys(DRAWN)) if (!named.includes('TargetType="vs:' + name + '"')) fail('Vaporsoft.Kit.xaml: no <Style TargetType="vs:' + name + '"/>, so WinUI does not know the type');
 
 if (errors.length) {
   console.error(errors.join('\n'));

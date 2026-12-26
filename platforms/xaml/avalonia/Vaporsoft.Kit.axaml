@@ -687,7 +687,8 @@
       <Setter Property="Template">
         <ControlTemplate>
           <Border Background="{DynamicResource Vs.Brush.Ink}" CornerRadius="2" BoxShadow="{DynamicResource Vs.Shadow.Lift}" Padding="16,12" MinWidth="200" MaxWidth="460">
-            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+              <ContentPresenter Grid.Column="2" Content="{TemplateBinding Action}" VerticalAlignment="Center" Margin="0,-4" IsVisible="{TemplateBinding Action, Converter={x:Static ObjectConverters.IsNotNull}}"/>
               <vs:Icon Kind="{TemplateBinding Kind, Converter={x:Static vs:Kit.KindIcon}}" VerticalAlignment="Top" Margin="0,1,0,0" Foreground="{DynamicResource Vs.Brush.Bg}"/>
               <StackPanel Grid.Column="1" Spacing="2">
                 <TextBlock Classes="value invert" Text="{TemplateBinding Title}" TextWrapping="Wrap"/>

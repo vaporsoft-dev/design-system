@@ -45,6 +45,8 @@ abstract class Stage
     /// <summary>The pixels of an element, as blue, green, red and alpha.</summary>
     public abstract Task<(byte[] Pixels, int Width, int Height)> Draw(FrameworkElement element);
     public abstract Task Shoot(string name);
+    /// <summary>Presses a key on a control, by the name that WPF has for it.</summary>
+    public abstract Task Key(FrameworkElement on, string key);
     public abstract bool Seen(FrameworkElement element);
     /// <summary>The element with the keys, or null when the window does not have them.</summary>
     public abstract object? Focused(FrameworkElement near);
@@ -55,7 +57,7 @@ abstract class Stage
     public abstract void Fault(string what);
 }
 
-sealed class Parts(Stage stage)
+sealed partial class Parts(Stage stage)
 {
     void Expect(bool good, string otherwise) { if (!good) stage.Fault(otherwise); }
 
@@ -63,7 +65,7 @@ sealed class Parts(Stage stage)
 
     public async Task Run()
     {
-        foreach (var (name, check) in new (string, Func<Task>)[] { ("Dialog", Dialogs), ("Toolbar", Tools), ("PixelCanvas", Canvas), ("RangeSlider", Range), ("SizeField", Sizes), ("ColorPicker", Colours), ("Gallery", Pictures), ("ViewFrame", Views), ("ChoiceCards", Choices), ("PackageCard", Packages), ("CompareView", Compare), ("TipPanel", Tips), ("LockedContent", Locked), ("KeyCaps and SearchField", Keys), ("TreeView and GridSplitter", Trees), ("Table", Tables), ("Icons", OwnIcons), ("VsTitleBar", Bars) })
+        foreach (var (name, check) in new (string, Func<Task>)[] { ("Dialog", Dialogs), ("Toolbar", Tools), ("PixelCanvas", Canvas), ("RangeSlider", Range), ("SizeField", Sizes), ("ColorPicker", Colours), ("Gallery", Pictures), ("ViewFrame", Views), ("ChoiceCards", Choices), ("PackageCard", Packages), ("CompareView", Compare), ("TipPanel", Tips), ("LockedContent", Locked), ("KeyCaps and SearchField", Keys), ("TreeView and GridSplitter", Trees), ("Table", Tables), ("Icons", OwnIcons), ("VsTitleBar", Bars) }.Concat(Drawings))
             try { await check(); }
             catch (Exception e) { stage.Fault($"{name}: {e}"); }
     }

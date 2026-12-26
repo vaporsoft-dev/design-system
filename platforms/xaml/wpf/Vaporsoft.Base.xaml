@@ -63,7 +63,11 @@
     <Setter Property="SnapsToDevicePixels" Value="True"/>
   </Style>
 
+  <!-- The theme moves them itself, so that Motion.IsReduced counts for them too. -->
+  <PopupAnimation x:Key="{x:Static SystemParameters.MenuPopupAnimationKey}">None</PopupAnimation>
+  <PopupAnimation x:Key="{x:Static SystemParameters.ToolTipPopupAnimationKey}">None</PopupAnimation>
   <Style TargetType="ContextMenu">
+    <Setter Property="vs:Vs.Enters" Value="True"/>
     <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Body}"/>
     <Setter Property="FontSize" Value="13"/>
     <Setter Property="FontWeight" Value="Normal"/>
@@ -98,7 +102,7 @@
         <TextBlock Grid.Column="2" Margin="24,0,0,0" Text="{TemplateBinding InputGestureText}" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" Foreground="{DynamicResource Vs.Brush.Mute}"
                    VerticalAlignment="Center" HorizontalAlignment="Right"/>
         <vs:Icon x:Name="Deeper" Grid.Column="3" Kind="chevron-right" Size="14" Margin="12,0,-4,0" Foreground="{DynamicResource Vs.Brush.Mute}" Visibility="Collapsed"/>
-        <Popup x:Name="PART_Popup" Placement="Right" HorizontalOffset="-8" VerticalOffset="-9" AllowsTransparency="True" Focusable="False" IsOpen="{Binding IsSubmenuOpen, RelativeSource={RelativeSource TemplatedParent}}">
+        <Popup x:Name="PART_Popup" vs:Vs.Enters="True" Placement="Right" HorizontalOffset="-8" VerticalOffset="-9" AllowsTransparency="True" Focusable="False" IsOpen="{Binding IsSubmenuOpen, RelativeSource={RelativeSource TemplatedParent}}">
           <Grid Margin="12,4,12,20" MinWidth="200" MaxWidth="456">
             <Border Style="{StaticResource Vs.Menu.Shadow}"/>
             <Border Style="{StaticResource Vs.Menu.Box}">
@@ -121,7 +125,7 @@
     <Border Background="{TemplateBinding Background}" Padding="8,0" MinHeight="24">
       <Grid>
         <ContentPresenter ContentSource="Header" VerticalAlignment="Center" RecognizesAccessKey="True"/>
-        <Popup x:Name="PART_Popup" Placement="Bottom" HorizontalOffset="-20" AllowsTransparency="True" Focusable="False" IsOpen="{Binding IsSubmenuOpen, RelativeSource={RelativeSource TemplatedParent}}">
+        <Popup x:Name="PART_Popup" vs:Vs.Enters="True" Placement="Bottom" HorizontalOffset="-20" AllowsTransparency="True" Focusable="False" IsOpen="{Binding IsSubmenuOpen, RelativeSource={RelativeSource TemplatedParent}}">
           <Grid Margin="12,4,12,20" MinWidth="200" MaxWidth="456">
             <Border Style="{StaticResource Vs.Menu.Shadow}"/>
             <Border Style="{StaticResource Vs.Menu.Box}">
@@ -182,6 +186,7 @@
   </Style>
 
   <Style TargetType="ToolTip">
+    <Setter Property="vs:Vs.Enters" Value="True"/>
     <Setter Property="Background" Value="{DynamicResource Vs.Brush.Ink}"/>
     <Setter Property="Foreground" Value="{DynamicResource Vs.Brush.Bg}"/>
     <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Body}"/>

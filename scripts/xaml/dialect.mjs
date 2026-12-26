@@ -43,6 +43,7 @@ const DIALECTS = {
     .replace(/ ToolTip\.Tip=/g, ' ToolTipService.ToolTip=')
     // A binding goes one way unless it says otherwise.
     .replace(/ (Text|IsOn|SelectedItem|Choice|Zoom|Start|End|PixelWidth|PixelHeight|Color)="\{Binding (\w+)\}"/g, ' $1="{Binding $2, Mode=TwoWay}"')
+    .replace(/(<vs:(?:UnitField|ShortcutRecorder|PathField|DateField|MonthCalendar|CommandPalette|TagChip|Banner|Terminal|DiffView)\b[^>]*? (?:Value|Shortcut|Path|Date|End|IsOn|IsOpen|Query|IsPaused|IsSplit)="\{Binding \w+)\}"/g, '$1, Mode=TwoWay}"')
     .replace(SEARCH, '$1, UpdateSourceTrigger=PropertyChanged}')
     // A window has no size of its own; it is set in code.
     .replace(/(<vs:AppWindow[^>]*?) Width="\d+" Height="\d+"/, '$1'),

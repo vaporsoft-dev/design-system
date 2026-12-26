@@ -38,7 +38,8 @@ namespace Vaporsoft;
 public partial class Dialog
 {
     static readonly ConditionalWeakTable<Root, List<DialogLayer>> Shown = [];
-    DialogLayer? _layer;
+    // The layer it is on, and the last one, which may still be leaving.
+    DialogLayer? _layer, _left;
     ButtonBase? _close;
 
     /// <summary>Defines the <see cref="HasFoot"/> property.</summary>
@@ -52,6 +53,9 @@ public partial class Dialog
 
     /// <summary>The person closes the dialog: with Esc, the close button, a Cancel button or a click outside. Set Cancel to keep it open, such as while it saves.</summary>
     public event EventHandler<CancelEventArgs>? Dismissing;
+
+    /// <summary>Where it stands in the window.</summary>
+    internal DialogPlace Place { get; set { field = value; DialogMoves.Put(this, value); } }
 
     /// <summary>Whether the dialog is on the screen.</summary>
     public bool IsOpen => _layer != null;
@@ -124,6 +128,7 @@ public partial class Dialog
     {
         base.OnApplyTemplate();
         _close = GetTemplateChild("PART_Close") as ButtonBase;
+        if (Place == DialogPlace.Side) foreach (var part in new[] { "Shade", "Face", "Foot" }) if (GetTemplateChild(part) is Border box) box.CornerRadius = new(0);
 #if WINUI
         if (_close != null) _close.Click += Clicked;
 #endif
@@ -140,6 +145,7 @@ public partial class Dialog
         ArgumentNullException.ThrowIfNull(dialog);
         if (dialog.IsOpen) throw new InvalidOperationException("This dialog is already open.");
         if (RootOf(near) is not { } window) throw new InvalidOperationException("A Dialog needs a window that is open.");
+        dialog._left?.Finish();
         var layer = dialog._layer = new DialogLayer(window, near, dialog, Shown.GetValue(window, _ => []));
         return await layer.Answer is T answer ? answer : default;
     }
@@ -171,7 +177,7 @@ public partial class Dialog
     public void Close(object? result = null)
     {
         if (_layer is not { } layer) return;
-        _layer = null;
+        (_layer, _left) = (null, layer);
         layer.Leave(result);
     }
 
@@ -243,9 +249,8 @@ sealed partial class DialogLayer : Grid
     {
         (_window, _dialog, _stack) = (window, dialog, stack);
         // Room around the dialog, for its shadow and a click beside it.
-        dialog.Margin = new(24);
-        dialog.HorizontalAlignment = HorizontalAlignment.Center;
-        dialog.VerticalAlignment = VerticalAlignment.Center;
+        dialog.Margin = dialog.Place switch { DialogPlace.Side => new(48, 0, 0, 0), DialogPlace.Top => new(24, 64, 24, 24), _ => new(24) };
+        if (dialog.Place == DialogPlace.Middle) (dialog.HorizontalAlignment, dialog.VerticalAlignment) = (HorizontalAlignment.Center, VerticalAlignment.Center);
         Children.Add(dialog);
         _before = Focused;
         stack.Add(this);
@@ -253,22 +258,26 @@ sealed partial class DialogLayer : Grid
         // The window closed with the dialog still open. This also comes, a little later, for a layer that is done, when the dialog may be open again.
         Unloaded += (_, _) => { if (!_left) _dialog.Close(); };
         KeyDown += Pressed;
+        PreviewKeyDown += (_, e) => { if (_left) e.Handled = true; };
         Open(near);
         Order();
+        DialogMoves.Enter(this, dialog, alone: stack.Count == 1);
     }
 
     public Task<object?> Answer => _answer.Task;
 
     bool IsTop => _stack.Count > 0 && _stack[^1] == this;
 
+    /// <summary>The page has the focus and the answer at once. What is left on the screen can't be used any more.</summary>
     public void Leave(object? result)
     {
         if (_left) return;
         _left = true;
         var top = IsTop;
         _stack.Remove(this);
-        Shut();
-        Children.Clear();
+        Free();
+        IsHitTestVisible = false;
+        if (_stack.Count > 0) Dim(false);
         Order();
         if (top)
         {
@@ -276,7 +285,11 @@ sealed partial class DialogLayer : Grid
             else if (_stack.Count > 0) Take(_stack[^1]._dialog.First());
         }
         _answer.TrySetResult(result);
+        DialogMoves.Leave(this, _dialog, () => { Shut(); Children.Clear(); });
     }
+
+    /// <summary>Ends the way out, so that the dialog can be shown again.</summary>
+    public void Finish() => Moves.Finish(_dialog);
 
     void Order()
     {
@@ -318,10 +331,11 @@ sealed partial class DialogLayer : Grid
         _popup.IsOpen = true;
     }
 
+    void Free() => FocusManager.GettingFocus -= Keep;
+
     void Shut()
     {
         _window.Changed -= Resized;
-        FocusManager.GettingFocus -= Keep;
         _popup.IsOpen = false;
         _popup.Child = null;
     }
@@ -362,9 +376,10 @@ sealed partial class DialogLayer : Grid
         over.Add(_over = new(page, this));
     }
 
+    void Free() => _window.PreviewGotKeyboardFocus -= Keep;
+
     void Shut()
     {
-        _window.PreviewGotKeyboardFocus -= Keep;
         if (_over == null) return;
         (VisualTreeHelper.GetParent(_over) as AdornerLayer)?.Remove(_over);
         _over.Free();

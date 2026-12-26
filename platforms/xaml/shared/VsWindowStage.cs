@@ -7,17 +7,14 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
 using Avalonia.Threading;
-using Element = Avalonia.Controls.Control;
 #elif WINUI
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Windows.Foundation;
-using Element = Microsoft.UI.Xaml.FrameworkElement;
 #else
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
-using Element = System.Windows.FrameworkElement;
 #endif
 
 namespace Vaporsoft;

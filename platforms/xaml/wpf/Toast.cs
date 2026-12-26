@@ -5,7 +5,6 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
 using System.Windows.Media;
-using System.Windows.Threading;
 
 namespace Vaporsoft;
 
@@ -18,7 +17,9 @@ public partial class Toast
     /// <param name="title">What happened.</param>
     /// <param name="message">More, in one sentence.</param>
     /// <param name="kind">The colour of the icon.</param>
-    public static void Show(DependencyObject near, string title, string? message = null, StatusKind kind = StatusKind.Neutral)
+    /// <param name="action">What it offers, such as Undo.</param>
+    /// <param name="act">What the action does.</param>
+    public static void Show(DependencyObject near, string title, string? message = null, StatusKind kind = StatusKind.Neutral, string? action = null, Action? act = null)
     {
         if (Window.GetWindow(near) is not { } window) return;
         if (!Hosts.TryGetValue(window, out var host))
@@ -29,15 +30,7 @@ public partial class Toast
         }
         var toast = new Toast { Title = title, Message = message, Kind = kind, Margin = new Thickness(0, 8, 0, 0) };
         host.Messages.Children.Add(toast);
-        // Long enough to read: four seconds, and more for more words.
-        var timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(4 + (title.Length + (message?.Length ?? 0)) / 20.0) };
-        timer.Tick += (_, _) =>
-        {
-            if (toast.IsMouseOver) return;
-            timer.Stop();
-            host.Messages.Children.Remove(toast);
-        };
-        timer.Start();
+        toast.Stay(() => host.Messages.Children.Remove(toast), action, act);
     }
 
     static T? Below<T>(DependencyObject o) where T : class =>

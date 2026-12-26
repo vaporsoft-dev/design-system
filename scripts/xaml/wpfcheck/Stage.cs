@@ -48,6 +48,17 @@ static partial class Program
         }
 
         public override Task Shoot(string name) { Program.Shoot(_window!, shots, $"parts-{name}-{theme}"); return Task.CompletedTask; }
+        public override Task Key(FrameworkElement on, string key)
+        {
+            on.Focus();
+            foreach (var kind in new[] { Keyboard.PreviewKeyDownEvent, Keyboard.KeyDownEvent })
+            {
+                var pressed = new KeyEventArgs(Keyboard.PrimaryDevice, PresentationSource.FromVisual(on)!, 0, Enum.Parse<Key>(key)) { RoutedEvent = kind };
+                on.RaiseEvent(pressed);
+                if (pressed.Handled) break;
+            }
+            return Settle();
+        }
         public override bool Seen(FrameworkElement element) => element.IsVisible && element.ActualWidth > 0;
         public override object? Focused(FrameworkElement near) => Keyboard.FocusedElement;
         public override DependencyObject Top(FrameworkElement near) => _window!;

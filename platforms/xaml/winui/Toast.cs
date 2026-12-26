@@ -15,11 +15,13 @@ public partial class Toast
     /// <param name="title">What happened.</param>
     /// <param name="message">More, in one sentence.</param>
     /// <param name="kind">The colour of the icon.</param>
-    public static void Show(FrameworkElement near, string title, string? message = null, StatusKind kind = StatusKind.Neutral)
+    /// <param name="action">What it offers, such as Undo.</param>
+    /// <param name="act">What the action does.</param>
+    public static void Show(FrameworkElement near, string title, string? message = null, StatusKind kind = StatusKind.Neutral, string? action = null, Action? act = null)
     {
         ArgumentNullException.ThrowIfNull(near);
         ArgumentNullException.ThrowIfNull(title);
-        if (near.XamlRoot is { } root) Hosts.GetValue(root, r => new Host(r)).Add(new Toast { Title = title, Message = message, Kind = kind, RequestedTheme = near.ActualTheme });
+        if (near.XamlRoot is { } root) Hosts.GetValue(root, r => new Host(r)).Add(new Toast { Title = title, Message = message, Kind = kind, RequestedTheme = near.ActualTheme }, action, act);
     }
 
     // The messages of a window, above everything else in it.
@@ -45,23 +47,15 @@ public partial class Toast
             _popup.VerticalOffset = Math.Round(_root.Size.Height - _messages.ActualHeight - Below);
         }
 
-        public void Add(Toast toast)
+        public void Add(Toast toast, string? action, Action? act)
         {
             _messages.Children.Add(toast);
             _popup.IsOpen = true;
-            var over = false;
-            toast.PointerEntered += (_, _) => over = true;
-            toast.PointerExited += (_, _) => over = false;
-            // Long enough to read: four seconds, and more for more words.
-            var timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(4 + ((toast.Title?.Length ?? 0) + (toast.Message?.Length ?? 0)) / 20.0) };
-            timer.Tick += (_, _) =>
+            toast.Stay(() =>
             {
-                if (over) return;
-                timer.Stop();
                 _messages.Children.Remove(toast);
                 _popup.IsOpen = _messages.Children.Count > 0;
-            };
-            timer.Start();
+            }, action, act);
         }
     }
 }

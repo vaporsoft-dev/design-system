@@ -79,12 +79,14 @@ public partial class Table
         SortColumnProperty.Changed.AddClassHandler<Table>((t, _) => t.Sorted());
         SortDescendingProperty.Changed.AddClassHandler<Table>((t, _) => t.Sorted());
         SelectedItemProperty.Changed.AddClassHandler<Table>((t, _) => t.Select(scroll: true));
+        MultipleProperty.Changed.AddClassHandler<Table>((t, _) => t.Mode());
         RowHeightProperty.Changed.AddClassHandler<Table>((t, _) => t.InvalidateMeasure());
     }
 
     /// <summary>Makes a table.</summary>
     public Table()
     {
+        Follow();
         Columns.CollectionChanged += (_, _) => ColumnsChanged();
         PseudoClasses.Set(":empty", true);
     }
@@ -127,7 +129,8 @@ public partial class Table
         PseudoClasses.Set(":empty", items.Length == 0);
         Watch(items);
         _updating = false;
-        if (SelectedItem != null && Array.IndexOf(items, SelectedItem) < 0) SetCurrentValue(SelectedItemProperty, null);
+        if (Multiple) { Keep(items); ShowPicks(); }
+        else if (SelectedItem != null && Array.IndexOf(items, SelectedItem) < 0) SetCurrentValue(SelectedItemProperty, null);
         else Select(scroll: false);
         InvalidateMeasure();
     }
@@ -181,7 +184,7 @@ public partial class Table
     }
 
     // Reads a binding for one item after the other.
-    sealed class Probe : StyledElement
+    internal sealed class Probe : StyledElement
     {
         static readonly StyledProperty<object?> ValueProperty = AvaloniaProperty.Register<Probe, object?>("Value");
 
@@ -219,32 +222,61 @@ public partial class Table
 
     // ---------- selection and keys ----------
 
+    // Where a range of rows starts, and where the keys are.
+    int _anchor, _at = -1;
+
+    void Mode()
+    {
+        if (_rows != null) _rows.SelectionMode = Multiple ? SelectionMode.Multiple : SelectionMode.Single;
+        if (!Multiple) Select(scroll: false);
+    }
+
+    // The app has selected one row, or the rows stand in another order.
     void Select(bool scroll)
     {
-        if (_rows == null || _updating) return;
+        if (_updating) return;
         var index = SelectedItem == null ? -1 : _slots.FindIndexOf(SelectedItem);
         _updating = true;
-        var focused = _rows.IsKeyboardFocusWithin;
-        _rows.SelectedIndex = index;
-        if (scroll && index >= 0) _rows.ScrollIntoView(index);
-        if (focused && index >= 0 && _rows.ContainerFromIndex(index) is { IsKeyboardFocusWithin: false } row) row.Focus();
+        _picks.Take(index < 0 ? [] : [_slots[index].Item!]);
+        _anchor = _at = index;
+        if (_rows != null)
+        {
+            var focused = _rows.IsKeyboardFocusWithin;
+            _rows.SelectedIndex = index;
+            if (scroll && index >= 0) _rows.ScrollIntoView(index);
+            if (focused && index >= 0 && _rows.ContainerFromIndex(index) is { IsKeyboardFocusWithin: false } row) row.Focus();
+        }
         _updating = false;
+    }
+
+    void ShowPicks() { if (_rows == null) return; _updating = true; Pick(Runs()); _updating = false; }
+
+    void Pick(IReadOnlyList<(int First, int Count)> runs)
+    {
+        _rows!.Selection.BeginBatchUpdate();
+        _rows.Selection.Clear();
+        foreach (var (first, count) in runs) _rows.Selection.SelectRange(first, first + count - 1);
+        _rows.Selection.EndBatchUpdate();
     }
 
     void RowSelected(object? sender, SelectionChangedEventArgs e)
     {
         if (_updating) return;
-        var index = _rows!.SelectedIndex;
         _updating = true;
-        SetCurrentValue(SelectedItemProperty, index >= 0 && index < _slots.Count ? _slots[index].Item : null);
+        TakePicks([.. _rows!.SelectedItems!.OfType<Slot>()]);
+        if (SelectedItem is not { } now || !_picks.Contains(now)) SetCurrentValue(SelectedItemProperty, _picks.FirstOrDefault());
         _updating = false;
     }
 
     void KeyPressed(object? sender, KeyEventArgs e)
     {
-        if (_slots.Count == 0 || e.KeyModifiers != KeyModifiers.None) return;
-        var at = _rows!.SelectedIndex;
-        var page = Math.Max(1, (int)(_rows.Bounds.Height / RowHeight) - 1);
+        var (shift, ctrl) = (Multiple && e.KeyModifiers.HasFlag(KeyModifiers.Shift), Multiple && (e.KeyModifiers & (KeyModifiers.Control | KeyModifiers.Meta)) != 0);
+        if (_slots.Count == 0 || !Multiple && e.KeyModifiers != KeyModifiers.None || e.KeyModifiers.HasFlag(KeyModifiers.Alt)) return;
+        // A click has moved the keys to another row.
+        if (_slots.FindIndex(s => s.Row is { IsFocused: true }) is var focused and >= 0 && focused != _at) { _at = focused; if (!shift) _anchor = focused; }
+        if (_at < 0) _at = _anchor = _rows!.SelectedIndex;
+        var at = _at;
+        var page = Math.Max(1, (int)(_rows!.Bounds.Height / RowHeight) - 1);
         var to = e.Key switch
         {
             Key.Up => at - 1, Key.Down => at + 1,
@@ -253,11 +285,19 @@ public partial class Table
             _ => -2,
         };
         if (e.Key == Key.Enter && at >= 0) Activate(_slots[at].Item);
+        else if (e.Key == Key.A && ctrl) Pick([(0, _slots.Count)]);
+        else if (e.Key == Key.Space && ctrl && at >= 0)
+        {
+            if (_rows.Selection.IsSelected(at)) _rows.Selection.Deselect(at); else _rows.Selection.Select(at);
+            _anchor = at;
+        }
         else if (to == -2) return;
         else
         {
-            to = Math.Clamp(to, 0, _slots.Count - 1);
-            _rows.SelectedIndex = to;
+            _at = to = Math.Clamp(to, 0, _slots.Count - 1);
+            // Shift takes every row up to here, Ctrl only moves the keys.
+            if (shift) Pick([(Math.Min(_anchor, to), Math.Abs(to - _anchor) + 1)]);
+            else if (!ctrl) { _anchor = to; if (Multiple) Pick([(to, 1)]); else _rows.SelectedIndex = to; }
             _rows.ScrollIntoView(to);
             _rows.ContainerFromIndex(to)?.Focus(NavigationMethod.Directional);
         }
@@ -268,7 +308,7 @@ public partial class Table
     void Menu(object? sender, ContextRequestedEventArgs e)
     {
         if (RowMenu is not { } menu || ((e.Source as ILogical)?.FindLogicalAncestorOfType<TableRow>(true) ?? _rows!.ContainerFromIndex(_rows.SelectedIndex)) is not TableRow { Slot: { } slot } row) return;
-        SetCurrentValue(SelectedItemProperty, slot.Item);
+        if (!_picks.Contains(slot.Item!)) SetCurrentValue(SelectedItemProperty, slot.Item);
         if (menu is PopupFlyoutBase popup) popup.ShowAt(row, e.TryGetPosition(row, out _)); else menu.ShowAt(row);
         e.Handled = true;
     }
@@ -294,7 +334,8 @@ public partial class Table
         _rows.ContextRequested += Menu;
         _rows.DoubleTapped += (_, a) => { if ((a.Source as ILogical)?.FindLogicalAncestorOfType<TableRow>(true) is { Slot: { } slot }) Activate(slot.Item); };
         ColumnsChanged();
-        Select(scroll: true);
+        Mode();
+        if (Multiple) ShowPicks(); else Select(scroll: true);
     }
 
     /// <inheritdoc/>
@@ -328,6 +369,7 @@ public partial class Table
             h.ShowSort(SortColumn == c, SortDescending);
             _header.Children.Add(h);
         }
+        AddGrips();
         foreach (var slot in _slots) slot.Row?.Rebuild();
         InvalidateMeasure();
     }
@@ -335,6 +377,7 @@ public partial class Table
     internal void WidthsChanged()
     {
         _laidOut = double.NaN;
+        InvalidateMeasure();
         _header?.InvalidateMeasure();
         foreach (var slot in _slots) slot.Row?.Cells.InvalidateMeasure();
     }
@@ -371,6 +414,12 @@ internal static class SlotSearch
     public static int FindIndexOf(this AvaloniaList<Table.Slot> slots, object item)
     {
         for (var i = 0; i < slots.Count; i++) if (Equals(slots[i].Item, item)) return i;
+        return -1;
+    }
+
+    public static int FindIndex(this AvaloniaList<Table.Slot> slots, Func<Table.Slot, bool> fits)
+    {
+        for (var i = 0; i < slots.Count; i++) if (fits(slots[i])) return i;
         return -1;
     }
 }
@@ -411,6 +460,7 @@ public sealed class TableCells : Panel
         double height = 0;
         for (var i = 0; i < Children.Count; i++)
         {
+            if (Children[i] is TableGrip grip) { grip.Measure(new(TableGrip.Across, availableSize.Height)); continue; }
             Children[i].Measure(new(edges[i + 1] - edges[i], availableSize.Height));
             height = Math.Max(height, Children[i].DesiredSize.Height);
         }
@@ -422,7 +472,9 @@ public sealed class TableCells : Panel
     {
         if (Table == null) return finalSize;
         var edges = Table.Edges(finalSize.Width, IsHeader);
-        for (var i = 0; i < Children.Count; i++) Children[i].Arrange(new(edges[i], 0, edges[i + 1] - edges[i], finalSize.Height));
+        for (var i = 0; i < Children.Count; i++)
+            if (Children[i] is TableGrip grip) grip.Arrange(new(Math.Min(edges[Array.IndexOf(Table.Shown, grip.Column) + 1] - TableGrip.Across / 2, Math.Max(0, finalSize.Width - TableGrip.Across)), 0, TableGrip.Across, finalSize.Height));
+            else Children[i].Arrange(new(edges[i], 0, edges[i + 1] - edges[i], finalSize.Height));
         return finalSize;
     }
 }

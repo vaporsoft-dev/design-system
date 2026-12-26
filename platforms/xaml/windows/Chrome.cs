@@ -119,6 +119,18 @@ static class Chrome
 #endif
     }
 
+    /// <summary>The icon before the text of a field or a button.</summary>
+    public static void Lead(Control control, string icon) => Icon.SetLead(control, icon);
+    public static void Mono(Control field, double size)
+    {
+        field.FontSize = size;
+#if WINUI
+        if (Application.Current.Resources.TryGetValue("Vs.Font.Mono", out var family)) field.FontFamily = (FontFamily)family;
+#else
+        field.SetResourceReference(Control.FontFamilyProperty, "Vs.Font.Mono");
+#endif
+    }
+
     public static void TurnRoundMiddle(FrameworkElement element) => element.RenderTransformOrigin = new(0.5, 0.5);
 
     public static void Ink(FrameworkElement element, Brush brush)

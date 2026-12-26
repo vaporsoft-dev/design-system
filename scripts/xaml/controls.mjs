@@ -811,7 +811,7 @@ function selectStyles() {
     '            <ToggleButton Focusable="False" ClickMode="Press" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">',
     '              <ToggleButton.Template><ControlTemplate TargetType="ToggleButton"><Border Background="Transparent"/></ControlTemplate></ToggleButton.Template>',
     '            </ToggleButton>',
-    '            <Popup x:Name="PART_Popup" IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" VerticalOffset="4" AllowsTransparency="True" Focusable="False" PopupAnimation="None">',
+    '            <Popup x:Name="PART_Popup" vs:Vs.Enters="True" IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" VerticalOffset="4" AllowsTransparency="True" Focusable="False" PopupAnimation="None">',
     `              <Border Background="${listBg}" BorderBrush="${listBd}" BorderThickness="${listBw}" CornerRadius="${lr}" Padding="${listPad}" MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}">`,
     '                <ScrollViewer MaxHeight="{TemplateBinding MaxDropDownHeight}"><ItemsPresenter/></ScrollViewer>',
     '              </Border>', '            </Popup>', '          </Grid>',
