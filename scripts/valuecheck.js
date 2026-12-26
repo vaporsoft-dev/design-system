@@ -113,7 +113,7 @@
     key(inp, 'ArrowDown'); is('open again it shows all, on the picked one', [shown(), active(), !!list.querySelector('mark')], ['one two three', 2, false]);
     key(inp, 'Escape'); is('Escape closes it', [seen(list), inp.value], [false, 'Option three']);
     type(inp, 'on'); inp.blur(); document.body.dispatchEvent(new FocusEvent('focusin', { bubbles: true })); await wait(20); is('text that is no option goes back', [inp.value, seen(list)], ['Option three', false]);
-    type(inp, ''); inp.blur(); await wait(20); is('no text is no value', [vsValue.get(el), log.length], ['', 2]);
+    inp.focus(); type(inp, ''); inp.blur(); await wait(20); is('no text is no value', [vsValue.get(el), log.length], ['', 2]);
     inp.focus(); point(inp, 'down'); inp.click(); is('a click opens it', seen(list), true); opts[0].dataset.value = '1'; point(opts[0], 'down'); opts[0].click(); is('a click picks', [vsValue.get(el), inp.value, at() === inp], ['1', 'Option one', true]);
     // Several.
     list.setAttribute('aria-multiselectable', 'true'); inp.closest('.iw').classList.add('tags'); vsValue.set(el, []); log.length = 0;
@@ -125,6 +125,137 @@
     vsValue.set(el, ['Option two', 'Option three']); key(inp, 'Backspace'); is('Backspace takes the last', vsValue.get(el), ['Option two']);
     // A list that the page makes.
     let asked; el.addEventListener('vs:query', (e) => { asked = e.detail.text; e.preventDefault(); list.innerHTML = '<div class="cb7-i" role="option"><b>Far</b></div>'; }); type(inp, 'q'); await wait(20); is('a page can answer', [asked, seen(list.firstElementChild)], ['q', true]);
+  };
+
+  parts.UnitField = async (page, is) => {
+    const el = page.querySelector('.nm7'), inp = el.querySelector('input'), [more, less] = el.querySelectorAll('.st button'), log = []; ['input', 'change'].forEach((n) => el.addEventListener(n, () => log.push(n[0] + inp.value)));
+    inp.min = '0'; inp.max = '100'; inp.step = '10'; inp.value = '90';
+    more.click(); more.click(); is('it goes up to its highest', [inp.value, log], ['100', ['i100', 'c100']]); less.click(); is('and down', inp.value, '90');
+    is('the keys stay in the field', [more.tabIndex, less.tabIndex], [-1, -1]);
+    point(less, 'down'); await wait(700); point(less, 'up'); is('it repeats while held', +inp.value < 70, true);
+    inp.value = '250'; inp.dispatchEvent(new Event('change', { bubbles: true })); is('what is typed keeps the limits', inp.value, '100');
+    more.closest('.nm7').outerHTML = '<span class="nm7"><input value="1920"><em>px</em><span class="st"><button aria-label="More"></button><button aria-label="Less"></button></span></span>'; await wait(); page.querySelector('.st button').click(); is('a plain text field works too', page.querySelector('input').value, '1921');
+  };
+
+  parts.ShortcutRecorder = async (page, is) => {
+    const el = page.querySelector('.rc7'), log = heard(el), caps = () => [...el.querySelectorAll('.kbd')].map((k) => k.textContent).join(' ');
+    is('it starts as it is written', [caps(), vsValue.get(el), el.classList.contains('is-rec')], ['Ctrl K', 'Ctrl+K', false]);
+    el.focus(); el.click(); is('a press listens', [el.classList.contains('is-rec'), el.querySelector('.rc7-r').textContent.trim()], [true, 'Rec']);
+    is('a key alone is none', [key(el, 'j').defaultPrevented, el.classList.contains('is-rec')], [true, true]);
+    key(el, 'Shift', { shiftKey: true }); key(el, 'P', { ctrlKey: true, shiftKey: true }); is('keys', [caps(), vsValue.get(el), log, el.classList.contains('is-rec')], ['Ctrl Shift P', 'Ctrl+Shift+P', ['Ctrl+Shift+P'], false]);
+    el.click(); key(el, 'Escape'); is('Escape keeps the old one', [vsValue.get(el), el.classList.contains('is-rec')], ['Ctrl+Shift+P', false]);
+    el.click(); key(el, 'F5'); is('a function key can stand alone', vsValue.get(el), 'F5');
+    el.click(); key(el, 'ArrowUp', { altKey: true }); is('arrows have their sign', [caps(), vsValue.get(el)], ['Alt \u2191', 'Alt+ArrowUp']);
+    el.click(); is('Tab goes on', [key(el, 'Tab').defaultPrevented, el.classList.contains('is-rec')], [false, false]);
+    el.click(); key(el, 'Backspace'); is('Backspace takes it away', [vsValue.get(el), caps(), el.querySelector('.rc7-k').textContent], ['', '', 'None']);
+    is('it has a name', /None/.test(el.getAttribute('aria-label')), true);
+  };
+
+  parts.PathField = async (page, is) => {
+    const el = page.querySelector('.pt7'), inp = el.querySelector('input'); let asked, told = 0; el.addEventListener('vs:browse', (e) => { asked = e.detail.path; e.detail.set('/Pictures/Exports'); }); inp.addEventListener('change', () => { told++; });
+    const was = inp.value; el.querySelector('.btn').click(); is('Browse asks the page', [asked, inp.value, told, inp.title], [was, '/Pictures/Exports', 1, '/Pictures/Exports']);
+  };
+
+  parts.HoldButton = async (page, is) => {
+    const b = page.querySelector('.bk-hold'), log = []; b.dataset.hold = '300'; b.addEventListener('vs:hold', () => log.push('done'));
+    const press = (ms) => { point(b, 'down'); return wait(ms).then(() => { point(b, 'up'); b.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 })); }); };
+    await press(120); is('let go too soon', [log.length, b.classList.contains('is-held')], [0, false]);
+    const going = press(500); await wait(100); is('it fills while held', [b.classList.contains('is-held'), !!b.querySelector('.f[aria-hidden]')], [true, true]); await going; is('held to the end', log, ['done']);
+    key(b, ' '); await wait(100); is('Space holds as well', b.classList.contains('is-held'), true); key(b, ' ', { repeat: true }); await wait(400); b.dispatchEvent(new KeyboardEvent('keyup', { key: ' ', bubbles: true })); is('once', log.length, 2);
+    key(b, 'Enter'); await wait(50); b.dispatchEvent(new FocusEvent('blur')); b.dispatchEvent(new FocusEvent('focusout', { bubbles: true })); await wait(400); is('leaving it stops it', log.length, 2);
+    b.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 0 })); is('a screen reader is asked again', [log.length, b.textContent.includes('Press again to confirm')], [2, true]);
+    b.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 0 })); is('and then it is done', [log.length, b.textContent.includes('Press again')], [3, false]);
+    b.disabled = true; await press(400); is('not in use', log.length, 3);
+  };
+
+  parts.ConfirmButton = async (page, is) => {
+    const b = page.querySelector('[data-confirm]'), ask = page.querySelector('.b7-cf'), [no, yes] = ask.querySelectorAll('button'), log = []; yes.addEventListener('click', () => log.push('yes'));
+    is('it starts as a button', [seen(b), seen(ask)], [true, false]);
+    b.focus(); b.click(); is('it asks in its place, on the safe answer', [seen(b), seen(ask), at() === no], [false, true, true]);
+    no.click(); is('Cancel', [seen(b), seen(ask), at() === b, log.length], [true, false, true, 0]);
+    b.click(); is('Escape too', [key(no, 'Escape').defaultPrevented, seen(ask), at() === b], [true, false, true]);
+    b.click(); yes.click(); is('and yes', [log, seen(ask), at() === b], [['yes'], false, true]);
+    b.click(); const other = document.createElement('input'); page.append(other); other.focus(); await wait(); is('it steps back when the focus leaves', [seen(ask), at() === other], [false, true]);
+  };
+
+  parts.TextArea = async (page, is) => {
+    const t = page.querySelector('textarea'), fld = page.querySelector('.fld'), low = t.offsetHeight;
+    type(t, Array(9).fill('line').join('\n')); const mid = t.offsetHeight; is('it grows with its text', [mid > low, t.scrollHeight <= t.clientHeight + 1], [true, true]);
+    type(t, Array(60).fill('line').join('\n')); is('up to 320', [t.offsetHeight, getComputedStyle(t).overflowY], [320, 'auto']);
+    type(t, ''); is('and back', t.offsetHeight, low);
+    fld.insertAdjacentHTML('beforeend', '<span class="cnt-r" data-limit="10"></span>'); await wait(); const n = fld.querySelector('.cnt-r');
+    type(t, 'four'); is('the count', [n.textContent, n.classList.contains('over')], ['4 / 10', false]);
+    type(t, 'more than ten'); is('past the limit', [n.textContent, n.classList.contains('over'), t.getAttribute('aria-invalid')], ['13 / 10', true, 'true']);
+    type(t, 'ok'); is('and in it again', [n.classList.contains('over'), t.hasAttribute('aria-invalid')], [false, false]);
+  };
+
+  parts.Table = async (page, is) => {
+    page.innerHTML = '<table class="dtb"><thead><tr><th style="width:28px"><span class="cbx" role="checkbox" aria-checked="false" aria-label="All" tabindex="0"></span></th><th aria-sort="none">Name</th><th class="r" aria-sort="none">Size</th><th>Note</th></tr></thead><tbody>' + [['v2.10', '1,200', 1200], ['v2.9', '90', 90], ['Alpha', '', '']].map((r) => `<tr><td><span class="cbx" role="checkbox" aria-checked="false" aria-label="Choose" tabindex="0"></span></td><td>${r[0]}</td><td class="r">${r[1]}</td><td>x</td></tr>`).join('') + '</tbody></table>'; await wait();
+    const t = page.firstChild, [, name, size] = t.querySelectorAll('th'), order = () => [...t.querySelectorAll('tbody tr')].map((r) => r.children[1].textContent).join(' '), log = []; t.addEventListener('vs:sort', (e) => log.push(e.detail.name + ' ' + e.detail.direction));
+    is('the headers are buttons', [!!name.querySelector('button'), !!t.querySelectorAll('th')[3].querySelector('button')], [true, false]);
+    name.querySelector('button').click(); is('by name, numbers in it by their size', [order(), name.getAttribute('aria-sort')], ['Alpha v2.9 v2.10', 'ascending']);
+    name.querySelector('button').click(); is('the other way', [order(), name.getAttribute('aria-sort')], ['v2.10 v2.9 Alpha', 'descending']);
+    size.querySelector('button').click(); is('numbers start with the largest, and empty stays last', [order(), name.getAttribute('aria-sort'), size.getAttribute('aria-sort'), size.classList.contains('srt'), name.classList.contains('srt')], ['v2.10 v2.9 Alpha', 'none', 'descending', true, false]);
+    size.querySelector('button').click(); is('then the smallest', order(), 'v2.9 v2.10 Alpha');
+    is('it says so', log, ['Name ascending', 'Name descending', 'Size descending', 'Size ascending']);
+    t.addEventListener('vs:sort', (e) => e.preventDefault(), { once: true }); name.querySelector('button').click(); is('a page can sort by itself', [order(), name.getAttribute('aria-sort')], ['v2.9 v2.10 Alpha', 'ascending']);
+    // Choosing rows.
+    const [all, one, two, three] = t.querySelectorAll('.cbx'), sel = () => t.querySelectorAll('tbody tr.is-sel').length;
+    one.click(); is('a row', [sel(), all.getAttribute('aria-checked'), all.classList.contains('mid')], [1, 'mixed', true]); two.click(); three.click(); is('each one is all', all.getAttribute('aria-checked'), 'true');
+    all.click(); is('none', sel(), 0); all.click(); is('all', [sel(), one.getAttribute('aria-checked')], [3, 'true']);
+    // Widths.
+    t.dataset.resize = ''; await wait(20); const grip = name.querySelector('[role=separator]'), w = () => Math.round(name.getBoundingClientRect().width), was = w(), next = () => Math.round(size.getBoundingClientRect().width), n0 = next();
+    point(grip, 'down', { clientX: 100 }); point(document, 'move', { clientX: 160 }); point(document, 'up', { clientX: 160 }); is('a drag makes a column wider', [w() - was, next()], [60, n0]);
+    key(grip, 'ArrowLeft'); is('and the keys', w() - was, 52); for (let i = 0; i < 200; i++) key(grip, 'ArrowLeft'); is('not to nothing', w(), 48); is('it did not sort', name.getAttribute('aria-sort'), 'ascending');
+  };
+
+  parts.Tabs = async (page, is) => {
+    const tabs = [...page.querySelectorAll('[role=tab]')], panels = [...page.querySelectorAll('[role=tabpanel]')], shown = () => panels.findIndex(seen);
+    is('one panel shows', [shown(), panels.filter(seen).length, tabs.map((t) => t.tabIndex)], [0, 1, [0, -1, -1]]);
+    tabs[1].click(); is('a click shows its panel', [shown(), tabs[1].getAttribute('aria-selected'), tabs.map((t) => t.tabIndex)], [1, 'true', [-1, 0, -1]]);
+    tabs[1].focus(); key(tabs[1], 'ArrowRight'); is('the arrows', [shown(), at() === tabs[2]], [2, true]); key(tabs[2], 'Home'); is('Home', shown(), 0); key(tabs[0], 'End'); is('End', shown(), 2);
+    is('a panel has the name of its tab', panels.map((p) => document.getElementById(p.getAttribute('aria-labelledby')) === tabs[panels.indexOf(p)]), [true, true, true]);
+    key(tabs[2], 'ArrowUp'); is('up and down are for the page', shown(), 2);
+    page.firstElementChild.classList.add('v'); key(tabs[2], 'ArrowUp'); is('but for tabs that stand', shown(), 1);
+  };
+
+  parts.TableOfContents = async (page, is) => {
+    page.innerHTML = '<nav class="toc" style="position:fixed;top:0"><a href="#a">A</a><a href="#b">B</a><a class="l2" href="#c">C</a><a href="/other">D</a></nav>' + ['a', 'b', 'c'].map((i) => `<h2 id="${i}" style="margin:0">${i}</h2><div style="height:1500px"></div>`).join('') ; await wait(60);
+    const now = () => [...page.querySelectorAll('.toc [aria-current]')].map((a) => a.textContent).join(' '), go = async (y) => { scrollTo({ top: y, behavior: 'instant' }); await wait(80); return now(); };
+    is('it follows the page', [now(), await go(1600), await go(3100), await go(200)], ['A', 'B', 'C', 'A']); is('at the foot the last one', await go(99999), 'C'); scrollTo(0, 0);
+  };
+
+  parts.DiffView = async (page, is) => {
+    const line = (k, i) => `<span class="l ${k}"><span class="g"><i>${i}</i><i>${i}</i><b></b></span>text ${i}</span>`, kinds = Array(30).fill(''); kinds[10] = 'del'; kinds[11] = 'add'; kinds[25] = 'add';
+    page.innerHTML = `<figure class="cw diff" data-fold="2"><div class="cw-bar"><button class="cw-btn" type="button" data-diff="prev">P</button><button class="cw-btn" type="button" data-diff="next">N</button><span data-diff="at"></span></div><pre style="height:200px;overflow:auto"><code>${kinds.map(line).join('')}</code></pre></figure>`; await wait();
+    const el = page.firstChild, folds = [...el.querySelectorAll('.fold')], shown = () => [...el.querySelectorAll('.l:not(.fold)')].filter(seen).length, [prev, next] = el.querySelectorAll('button'), now = () => el.querySelector('.l.at')?.textContent.trim().slice(-7).trim();
+    is('long runs fold', folds.map((f) => f.textContent.replace(/[^\d]*(\d+).*/, '$1')), ['8', '9', '2']); is('lines that show', shown(), 30 - 19);
+    is('a fold is a button', [folds[0].getAttribute('role'), folds[0].getAttribute('aria-expanded'), folds[0].tabIndex], ['button', 'false', 0]);
+    folds[0].click(); is('it opens', [shown(), folds[0].getAttribute('aria-expanded')], [19, 'true']); key(folds[0], 'Enter'); is('and shuts', shown(), 11);
+    next.click(); is('the next change', [now(), el.querySelector('[data-diff=at]').textContent], ['text 10', '1 of 2']); next.click(); is('and the next', now(), 'text 25'); next.click(); is('and round', now(), 'text 10'); prev.click(); is('and back', now(), 'text 25');
+    const r = el.querySelector('.at').getBoundingClientRect(), p = el.querySelector('pre').getBoundingClientRect(); is('it can be seen', r.top >= p.top && r.bottom <= p.bottom, true);
+  };
+
+  parts.DataInspector = async (page, is) => {
+    const el = page.querySelector('.ji'), rows = () => [...el.children].filter(seen), text = () => rows().map((r) => r.textContent.replace(/[\u25be\u25b8]/g, '').trim());
+    let copied = []; Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: (t) => { copied.push(t); return Promise.resolve(); } } });
+    const top = el.querySelector('.tg'); is('the first row opens and shuts', [top.getAttribute('role'), top.getAttribute('aria-expanded')], ['button', 'true']);
+    top.click(); is('shut', [rows().length, top.getAttribute('aria-expanded')], [1, 'false']); top.click(); is('open', rows().length, el.children.length);
+    el.querySelector('.cp2').click(); is('a path', copied.pop(), 'name');
+    vsData.show(el, { name: 'akira', on: true, none: null, 'a key': 1, sensors: [{ id: 7 }, 41.5], empty: {}, deep: { x: { y: 1 } } }, { open: 1 });
+    is('any data', text(), ['{', '"name": "akira",', '"on": true,', '"none": null,', '"a key": 1,', '"sensors": [ 2 items ],', '"empty": {},', '"deep": { 1 key }', '}']);
+    is('markup in it is text', (vsData.show(el, { a: '<b>x' }), el.querySelector('.s2').textContent), '"<b>x"');
+    vsData.show(el, { sensors: [{ id: 7 }, 41.5], 'a key': { b: 1 } }); const copy = (t) => { [...el.children].find((r) => r.textContent.includes(t)).querySelector('.cp2').click(); return copied.pop(); };
+    is('paths', [copy('"id"'), copy('41.5'), copy('"a key"'), copy('"b"')], ['sensors[0].id', 'sensors[1]', '["a key"]', '["a key"].b']);
+    const b = el.querySelector('.cp2'); is('the keyboard reaches it', [b.getAttribute('role'), b.tabIndex, b.getAttribute('aria-label')], ['button', 0, 'Copy the path sensors']);
+  };
+
+  parts.CompareSlider = async (page, is) => {
+    const el = page.querySelector('.cmpr'), h = el.querySelector('.h'), x = () => el.style.getPropertyValue('--x'), log = []; el.addEventListener('change', () => log.push(h.getAttribute('aria-valuenow')));
+    is('its handle is a slider', [h.getAttribute('role'), h.tabIndex, h.getAttribute('aria-label')], ['slider', 0, 'Before and After']);
+    const go = (k, m) => { key(h, k, m); return x(); }; is('the keys', [go('Home'), go('ArrowRight'), go('ArrowRight', { shiftKey: true }), go('End'), go('ArrowLeft'), go('PageDown')], ['0%', '2%', '12%', '100%', '98%', '88%']);
+    is('it tells', [h.getAttribute('aria-valuenow'), log.length], ['88', 6]);
+    const r = el.getBoundingClientRect(); point(el, 'down', { clientX: r.left + r.width / 4, clientY: r.top + 9 }); point(document, 'up'); is('a drag', [x(), h.getAttribute('aria-valuenow')], ['25%', '25']);
   };
 
   // Everything in one form.

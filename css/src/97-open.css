@@ -107,3 +107,56 @@ button.cp7-scope{border:0;background:none;cursor:pointer}
 button.cp7-scope[aria-pressed=false]{text-decoration:line-through;color:var(--mute)}
 .cp7-ft .n{margin-left:auto}
 @media(max-width:560px){.cp7-ft>span:not(.n){display:none}}
+
+/* Number with unit: the browser's own arrows give way to ours. */
+.nm7 input[type=number]{width:64px;appearance:textfield}
+.nm7 input[type=number]::-webkit-inner-spin-button,.nm7 input[type=number]::-webkit-outer-spin-button{appearance:none;margin:0}
+.nm7:focus-within{border-color:var(--carmine);box-shadow:0 0 0 1px var(--carmine)}
+.nm7 input:focus{outline:0}
+
+/* Shortcut recorder: the ring and the light only while it listens. */
+button.rc7{cursor:pointer;font:13px var(--font-body);color:var(--mute);text-align:left}
+button.rc7:not(.is-rec){border-color:var(--line-strong);box-shadow:none}
+button.rc7:not(.is-rec):hover{border-color:var(--ink)}
+button.rc7:not(.is-rec) .rc7-r{color:var(--mute)}
+button.rc7:not(.is-rec):hover .rc7-r{color:var(--ink)}
+.rc7-k{align-items:center;min-height:20px}
+
+/* Hold to confirm: the fill follows the hold. */
+.bk-hold[data-hold]{touch-action:none;user-select:none;-webkit-touch-callout:none}
+.bk-hold[data-hold] .f{animation:none;clip-path:inset(0 100% 0 0);transition:clip-path var(--dur-base) var(--ease-out)}
+.bk-hold[data-hold].is-held .f{clip-path:inset(0);transition:clip-path var(--hold,1200ms) linear!important}
+
+/* Text area and its count. */
+.cnt-r.over{color:var(--danger);font-weight:600}
+
+/* Table: the header is the button that sorts, its edge the grip of the column. */
+.dtb th>button{display:inline-flex;align-items:center;margin:-8px -12px;padding:8px 12px;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}
+.dtb th>button:hover{color:var(--ink)}
+.dtb th>button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.dtb th[aria-sort=ascending] .i{transform:rotate(180deg)}
+.dtb th[aria-sort=none]>button .i{opacity:0}
+.dtb th[aria-sort=none]>button:is(:hover,:focus-visible) .i{opacity:1;color:var(--mute)}
+.dtb[data-resize] th{position:relative}
+.dtb-w{position:absolute;top:0;bottom:0;right:-5px;z-index:1;width:9px;cursor:col-resize;touch-action:none;background:linear-gradient(var(--line-strong),var(--line-strong)) center/1px 12px no-repeat}
+.dtb-w:is(:hover,:focus-visible,.on){outline:0;background:linear-gradient(var(--carmine),var(--carmine)) center/2px 100% no-repeat}
+
+/* Tabs: the page of a tab. */
+.tabp{padding:16px 0;font-size:14px;color:var(--soft)}
+.tabp:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+/* Diff: folds that open, and the change it stands at. */
+.cw .l.fold[role=button]{cursor:pointer}
+.cw .l.fold[role=button]:hover{color:var(--ink)}
+.cw .l.fold[role=button]:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.cw.diff .l.at{outline:1px solid var(--carmine);outline-offset:-1px}
+.cw-bar [data-diff=at]{font:500 11px var(--font-mono);color:var(--mute)}
+
+/* Data: the triangle and the copy key answer the keyboard. */
+.ji .tg[role=button],.ji .cp2[role=button]{cursor:pointer}
+.ji .tg[role=button]:hover,.ji .cp2[role=button]:hover{color:var(--ink)}
+.ji :is(.tg,.cp2)[role=button]:focus-visible{opacity:1;outline:2px solid var(--focus);outline-offset:0}
+.ji .cp2.done{opacity:1;color:var(--ok)}
+.ji-n{color:var(--mute)}
+.cmpr .h:focus{outline:0}
+.cmpr .h:focus-visible::after{outline:2px solid var(--focus);outline-offset:2px}
