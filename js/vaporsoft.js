@@ -981,21 +981,21 @@
     dlg.removeAttribute('open'); dlg.returnValue = ''; dlg.__outside = !!(o && o.outside);
     dlg.showModal(); dialogs.push(dlg); dialogTop();
     // A form starts in its first field, a question on its safest button.
-    var first = ['[autofocus]', '.dlg-b :is(input,textarea,select):not(:disabled,[type=hidden])', '.dlg-f [data-close]', '.dlg-f button'].reduce(function (found, s) { return found || dlg.querySelector(s); }, null);
+    var first = ['[autofocus]', ':is(.dlg-b,.pa-b) :is(input,textarea,select):not(:disabled,[type=hidden])', '.dlg-f [data-close]', '.dlg-f button'].reduce(function (found, s) { return found || dlg.querySelector(s); }, null);
     if (first) first.focus();
     return new Promise(function (resolve) {
-      dlg.addEventListener('close', function () { dialogs.splice(dialogs.indexOf(dlg), 1); dialogTop(); resolve(dlg.returnValue); }, { once: true });
+      dlg.addEventListener('close', function () { dialogs.splice(dialogs.indexOf(dlg), 1); dialogTop(); if (toasts && dlg.contains(toasts)) toastHost(); resolve(dlg.returnValue); }, { once: true });
     });
   }
   // As Esc does: the page can call preventDefault on the cancel event to keep it open.
   function dialogLeave(dlg) { if (dlg.dispatchEvent(new Event('cancel', { cancelable: true }))) dlg.close(''); }
   doc.addEventListener('click', function (e) {
-    var b = closest(e.target, '.dlg button'), dlg = b && closest(b, 'dialog.dlg'); if (!dlg || dialogs.indexOf(dlg) < 0) return;
-    if (b.hasAttribute('data-close')) dialogLeave(dlg);
-    else if (b.value && closest(b, '.dlg-f')) dlg.close(b.value);
+    var b = closest(e.target, 'dialog button'), dlg = b && closest(b, 'dialog'); if (!dlg || dialogs.indexOf(dlg) < 0 || closest(b, '.is-float,.toasts')) return;
+    if (b.hasAttribute('data-close') || b.matches('.drw .pa-h [aria-label=Close]')) dialogLeave(dlg);
+    else if (b.value && closest(b, '.dlg-f,.pa-f')) dlg.close(b.value);
   });
   // The press, not the click, which also lands here when a selection in the dialog ends outside.
-  doc.addEventListener('pointerdown', function (e) { if (e.target.__outside && dialogs.indexOf(e.target) >= 0) dialogLeave(e.target); });
+  doc.addEventListener('pointerdown', function (e) { var dlg = e.target.matches && e.target.matches('dialog.drw>.bk') ? e.target.parentElement : e.target; if (dlg.__outside && dialogs.indexOf(dlg) >= 0) dialogLeave(dlg); });
   window.vsDialog = { open: dialogOpen, close: function (dlg, answer) { dlg.close(answer == null ? '' : String(answer)); } };
 
   // ---- Toolbar ------------------------------------------------------------------
@@ -1016,7 +1016,274 @@
     starts[starts.length - 1]();
   }
   new MutationObserver(function () { starts.forEach(function (s) { s(); }); }).observe(doc.documentElement, { childList: true, subtree: true });
+  function changed(el) { el.dispatchEvent(new Event('change', { bubbles: true })); }
   function tell(el, name, detail) { el.dispatchEvent(new CustomEvent(name, { bubbles: true, detail: detail })); }
+
+  // ---- Parts that open ------------------------------------------------------------
+  // A button with aria-haspopup="menu" or "dialog" opens the part that its aria-controls names, or the one right
+  // after it: a menu (.mnu), a popover (.pop), a calendar (.cal), or a <dialog>. Esc, a press elsewhere and the button
+  // itself close it, and the focus goes back. vsPop.open(el, button) and vsPop.close(el) do it from code.
+  var floats = []; // what floats over the page, the last one on top
+  function floatOf(el) { return floats.filter(function (f) { return f.el === el; })[0]; }
+  // Above everything, also where a parent clips it or has a blur. Without popovers it is only fixed.
+  function lift(el, on) {
+    if (!el.showPopover) return;
+    if (on) { el.setAttribute('popover', 'manual'); if (!el.matches(':popover-open')) el.showPopover(); }
+    else { if (el.matches(':popover-open')) el.hidePopover(); el.removeAttribute('popover'); }
+  }
+  // Beside its button, on the side with room, and inside the window.
+  function place(f) {
+    var el = f.el, st = el.style, z = el.currentCSSZoom || 1, a = f.at.getBoundingClientRect ? f.at.getBoundingClientRect() : f.at;
+    var W = doc.documentElement.clientWidth, H = window.innerHeight, below = H - a.bottom - f.gap - 8, above = a.top - f.gap - 8;
+    if (f.wide) st.width = a.width / z + 'px';
+    st.setProperty('--room', (f.side === 'right' ? H - 16 : Math.max(below, above)) / z + 'px');
+    var w = el.offsetWidth * z, h = el.offsetHeight * z, up = false, x = f.mid ? a.left + (a.width - w) / 2 : a.left, y;
+    if (f.side === 'right') { x = a.right + w + 8 > W && a.left - w >= 8 ? a.left - w : a.right; y = a.top - 5; }
+    else { up = f.side === 'above' ? above >= h || above > below : below < h && above > below; y = up ? a.top - f.gap - h : a.bottom + f.gap; }
+    x = Math.max(8, Math.min(W - w - 8, x)); if (!f.wide) y = Math.max(8, Math.min(H - h - 8, y));
+    if (f.wide) x = a.left;
+    st.left = (x - f.x) / z + 'px'; st.top = (y - f.y) / z + 'px';
+    // Where its pointer goes: the middle of the button, or near the start of a wide one.
+    st.setProperty('--at', Math.max(12, Math.min(w - 12, a.left + (f.mid ? a.width / 2 : Math.min(a.width / 2, 29)) - x)) / z + 'px');
+    el.classList.toggle('is-up', up);
+  }
+  // o: at (what it stands beside), key (the button), side, gap, mid, wide (as wide as at), soft (a tip), sub (a menu in a menu), done.
+  function floatOpen(el, o) {
+    floatClose(el);
+    var f = Object.assign({ el: el, gap: 4, back: o.key }, o), st = el.style;
+    el.hidden = false; el.classList.add('is-float'); lift(el, true);
+    st.animation = 'none'; st.left = st.top = '0';
+    var r = el.getBoundingClientRect(); f.x = r.left; f.y = r.top; // not 0 where a parent holds what is fixed
+    st.animation = '';
+    floats.push(f); place(f);
+    if (f.key && !f.soft) f.key.setAttribute('aria-expanded', 'true');
+    return f;
+  }
+  function floatClose(el) {
+    var f = floatOf(el); if (!f) return;
+    floats.slice().forEach(function (g) { if (g !== f && el.contains(g.el)) floatClose(g.el); });
+    floats.splice(floats.indexOf(f), 1);
+    if (el.contains(doc.activeElement) && f.back && f.back.isConnected) f.back.focus({ preventScroll: true });
+    lift(el, false); el.hidden = true; el.classList.remove('is-float', 'is-up');
+    ['left', 'top', 'width', '--room', '--at'].forEach(function (p) { el.style.removeProperty(p); });
+    if (f.key && !f.soft) f.key.setAttribute('aria-expanded', 'false');
+    if (f.done) f.done();
+  }
+  // Closes what the element is not a part of.
+  function floatLeave(t) {
+    floats.slice().reverse().forEach(function (f) { if (!f.soft && !f.sub && !f.el.contains(t) && !(f.key && f.key.contains(t))) floatClose(f.el); });
+  }
+  doc.addEventListener('pointerdown', function (e) { floatLeave(e.target); });
+  doc.addEventListener('focusin', function (e) { floatLeave(e.target); });
+  var floatTick = 0;
+  function floatMove(e) {
+    if (!floats.length || floatTick) return;
+    var from = e.target;
+    floatTick = requestAnimationFrame(function () {
+      floatTick = 0;
+      floats.slice().forEach(function (f) {
+        if (from !== doc && f.el.contains(from)) return;
+        var a = f.at.getBoundingClientRect && f.at.getBoundingClientRect();
+        if (!f.el.isConnected || a && (!f.at.isConnected || a.bottom < 0 || a.top > window.innerHeight)) floatClose(f.el); else if (floatOf(f.el)) place(f);
+      });
+    });
+  }
+  doc.addEventListener('scroll', floatMove, true); window.addEventListener('resize', floatMove);
+  doc.addEventListener('keydown', function (e) {
+    var f = e.key === 'Escape' && floats.filter(function (g) { return !g.soft; }).pop(); if (!f) return;
+    e.preventDefault(); e.stopPropagation(); floatClose(f.el);
+  }, true);
+
+  function opened(key) {
+    var id = key.getAttribute('aria-controls'), el = id ? doc.getElementById(id) : key.nextElementSibling;
+    return el && el.matches('.mnu,.pop,.cal,dialog,[role=menu],[role=dialog]') ? el : null;
+  }
+  function popOpen(el, key) {
+    var f = floatOpen(el, { at: key, key: key, gap: el.matches('.pop') ? 10 : 4 });
+    var first = el.querySelector('[autofocus],.cal-g [tabindex="0"]') || el.querySelector('a[href],button:not(:disabled),input:not(:disabled),select,textarea,[tabindex="0"]');
+    if (!first) { if (!el.hasAttribute('tabindex')) el.tabIndex = -1; first = el; }
+    first.focus({ preventScroll: true }); return f;
+  }
+  doc.addEventListener('click', function (e) {
+    var shut = closest(e.target, '.is-float [data-close]'); if (shut) { floatClose(closest(shut, '.is-float')); return; }
+    var key = closest(e.target, '[aria-haspopup=menu],[aria-haspopup=dialog],[aria-haspopup=true]'), el = key && !closest(key, '.vc-mw') && opened(key);
+    if (!el || disabled(key)) return;
+    if (floatOf(el)) floatClose(el);
+    else if (el.matches('.mnu,[role=menu]')) menuOpen(el, key, e.detail ? null : 0);
+    else if (!el.matches('dialog')) popOpen(el, key);
+    else if (dialogs.indexOf(el) < 0) { key.setAttribute('aria-expanded', 'true'); dialogOpen(el, { outside: !el.matches('.dlg') }).then(function () { key.setAttribute('aria-expanded', 'false'); }); }
+  });
+  window.vsPop = { open: function (el, key) { if (el.matches('.mnu')) menuOpen(el, key); else popOpen(el, key); }, close: floatClose };
+
+  // ---- Menu -----------------------------------------------------------------------
+  // The arrows, Home, End and a letter move, Enter and Space press the line, Right and Left go into a menu in the menu.
+  // A line is pressed after the menu has closed, so what it opens gives the focus back to the button. Lines with the
+  // role menuitemcheckbox or menuitemradio turn their check and send change.
+  // data-menu="id" on an area opens that menu by the other mouse button or the menu key. vs:menu comes first, with the target.
+  function menuLines(m) { return Array.prototype.filter.call(m.querySelectorAll('.mi'), function (l) { return closest(l, '.mnu') === m && !disabled(l) && !l.hidden; }); }
+  // to: the line to start on, or null for the menu itself.
+  function menuOpen(m, key, to, o) {
+    var f = floatOpen(m, Object.assign({ at: key, key: key }, o)), lines = menuLines(m);
+    if (!m.hasAttribute('tabindex')) m.tabIndex = -1;
+    m.querySelectorAll('.mi').forEach(function (l) { if (!l.hasAttribute('tabindex')) l.tabIndex = -1; if (disabled(l)) l.setAttribute('aria-disabled', 'true'); });
+    if (to !== false) (to == null ? m : lines[to < 0 ? lines.length - 1 : to] || m).focus({ preventScroll: true });
+    return f;
+  }
+  function menuInner(line) { return line.matches('[aria-haspopup]') ? opened(line) : null; }
+  function menuInto(line, to) { return menuOpen(menuInner(line), line, to, { side: 'right', gap: 0, sub: true }); }
+  function menuCheck(line) {
+    var one = line.getAttribute('role') === 'menuitemradio';
+    (one ? siblings(line, '[role=menuitemradio]') : [line]).forEach(function (l) {
+      var on = one ? l === line : l.getAttribute('aria-checked') !== 'true', box = l.querySelector('.ckx');
+      l.setAttribute('aria-checked', on); if (box) box.innerHTML = on ? CHECK : '';
+    });
+  }
+  doc.addEventListener('click', function (e) {
+    var line = closest(e.target, '.mnu.is-float .mi'), root = line; if (!line) return;
+    if (disabled(line)) { e.preventDefault(); e.stopPropagation(); return; }
+    if (menuInner(line)) return;
+    var turns = /^menuitem(checkbox|radio)$/.test(line.getAttribute('role'));
+    if (turns) menuCheck(line);
+    while ((root = closest(root.parentElement, '.mnu.is-float'))) line.__root = root;
+    floatClose(line.__root);
+    if (turns) changed(line);
+  }, true);
+  doc.addEventListener('keydown', function (e) {
+    var t = e.target, key = closest(t, '[aria-haspopup=menu]'), m = closest(t, '.mnu.is-float'), lines, i, to, f;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+    if (!m) {
+      if (key && !closest(key, '.vc-mw') && !disabled(key) && (e.key === 'ArrowDown' || e.key === 'ArrowUp') && (m = opened(key))) { e.preventDefault(); menuOpen(m, key, e.key === 'ArrowUp' ? -1 : 0); }
+      return;
+    }
+    lines = menuLines(m); i = lines.indexOf(t); f = floatOf(m);
+    if (e.key === 'ArrowDown') to = lines[(i + 1) % lines.length];
+    else if (e.key === 'ArrowUp') to = lines[(i < 1 ? lines.length : i) - 1];
+    else if (e.key === 'Home') to = lines[0]; else if (e.key === 'End') to = lines[lines.length - 1];
+    else if (e.key === 'Tab') { while (f && f.sub) f = floatOf(closest(f.key, '.mnu')); if (f) floatClose(f.el); return; }
+    else if (e.key === 'ArrowLeft') { if (f.sub) floatClose(m); }
+    else if (e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' ') { if (i < 0) { e.preventDefault(); return; } if (menuInner(t)) menuInto(t, 0); else if (e.key !== 'ArrowRight') t.click(); }
+    else if (e.key.length === 1) to = lines.slice(i + 1).concat(lines.slice(0, i + 1)).filter(function (l) { return l.textContent.trim().toLowerCase().indexOf(e.key.toLowerCase()) === 0; })[0];
+    else return;
+    e.preventDefault(); if (to) to.focus();
+  });
+  // The pointer moves the one highlight there is, and rests on a line to open the menu in it.
+  var menuRest;
+  doc.addEventListener('pointerover', function (e) {
+    var line = e.pointerType !== 'touch' && closest(e.target, '.mnu.is-float .mi'), m; if (!line || disabled(line)) return;
+    m = closest(line, '.mnu'); if (doc.activeElement !== line) line.focus({ preventScroll: true });
+    clearTimeout(menuRest);
+    menuRest = setTimeout(function () {
+      floats.slice().forEach(function (f) { if (f.sub && f.key !== line && closest(f.key, '.mnu') === m) floatClose(f.el); });
+      if (floatOf(m) && menuInner(line) && !floatOf(menuInner(line))) menuInto(line, false);
+    }, 160);
+  });
+  doc.addEventListener('contextmenu', function (e) {
+    var area = closest(e.target, '[data-menu]'), m = area && doc.getElementById(area.getAttribute('data-menu')); if (!m || disabled(area) || m.contains(e.target)) return;
+    if (!area.dispatchEvent(new CustomEvent('vs:menu', { bubbles: true, cancelable: true, detail: { target: e.target, menu: m } }))) return;
+    e.preventDefault();
+    var x = e.clientX, y = e.clientY; if (!x && !y) { var r = e.target.getBoundingClientRect(); x = r.left; y = r.bottom; }
+    var back = area.contains(doc.activeElement) ? doc.activeElement : null; // the element that had the keys gets them back
+    menuOpen(m, null, null, { at: { left: x, right: x, top: y, bottom: y, width: 0, height: 0 }, gap: 0, back: back });
+  });
+
+  // ---- Tooltip and HoverCard ------------------------------------------------------
+  // data-tip="Copy" on a control shows a tip, with data-tip-keys="Ctrl C" its shortcut. A .tip of your own is named by
+  // aria-describedby, a .hcard by data-card. After 500 ms of the pointer, at once by the keyboard; Esc and a press hide it.
+  var tipBox, tipNow = null, tipNext = null, tipIn, tipOut;
+  function tipHost(el) { var h = closest(el, 'dialog[open],[data-theme]'); return h && h !== doc.documentElement ? h : doc.body; }
+  function tipOwn(key) {
+    var id = key.getAttribute('data-card') || (key.getAttribute('aria-describedby') || '').split(' ')[0], el = id && doc.getElementById(id);
+    return el && el.matches('.tip,.hcard') ? el : null;
+  }
+  function tipKey(t) { var k = closest(t, '[data-tip],[data-card],[aria-describedby]'); return k && (k.getAttribute('data-tip') || tipOwn(k)) ? k : null; }
+  function hintShow(key) {
+    tipHide(); tipNext = null; if (!key.isConnected || key.getAttribute('aria-expanded') === 'true') return;
+    var el = tipOwn(key), text = key.getAttribute('data-tip'), keys = key.getAttribute('data-tip-keys'), card = el && el.matches('.hcard');
+    if (!el) {
+      el = tipBox = tipBox || make('span', 'tip'); el.id = 'vs-tip'; el.setAttribute('role', 'tooltip'); el.textContent = text;
+      (keys || '').split(' ').filter(Boolean).forEach(function (k) { el.append(make('kbd', 'kbd', k)); });
+      tipHost(key).append(el);
+      if (text !== key.getAttribute('aria-label') || keys) { var was = key.getAttribute('aria-describedby'); key.setAttribute('aria-describedby', was ? was + ' vs-tip' : 'vs-tip'); }
+    }
+    tipNow = { el: el, key: key };
+    floatOpen(el, { at: key, key: key, back: null, soft: true, side: card ? 'below' : 'above', mid: !card, gap: 8 });
+  }
+  function tipHide() {
+    clearTimeout(tipIn); clearTimeout(tipOut); tipOut = 0; if (!tipNow) return;
+    var n = tipNow, ids; tipNow = null; floatClose(n.el);
+    if (n.el !== tipBox) return;
+    ids = (n.key.getAttribute('aria-describedby') || '').split(' ').filter(function (i) { return i && i !== 'vs-tip'; }).join(' ');
+    if (ids) n.key.setAttribute('aria-describedby', ids); else n.key.removeAttribute('aria-describedby');
+    n.el.remove();
+  }
+  doc.addEventListener('pointerover', function (e) {
+    if (e.pointerType === 'touch') return;
+    var t = e.target, k = tipKey(t);
+    if (tipNow && (tipNow.el.contains(t) || k === tipNow.key)) { clearTimeout(tipOut); tipOut = 0; k = null; }
+    else if (tipNow && !tipOut) tipOut = setTimeout(tipHide, 200); // time to reach the card
+    if (k === tipNext) return;
+    clearTimeout(tipIn); tipNext = k; if (k) tipIn = setTimeout(function () { hintShow(k); }, 500);
+  });
+  doc.addEventListener('focusin', function (e) { var k = tipKey(e.target); if (k === e.target && k.matches(':focus-visible')) hintShow(k); });
+  doc.addEventListener('focusout', function (e) { if (tipNow && tipNow.key === e.target) tipHide(); });
+  doc.addEventListener('pointerdown', function (e) { if (!tipNow || !tipNow.el.contains(e.target)) { tipHide(); tipNext = null; } });
+  doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') { tipHide(); tipNext = null; } });
+
+  // ---- Toast ----------------------------------------------------------------------
+  // vsToast.show('Copied') shows a line for 2 s, 4 s with an action. Options: kind 'ok' or 'error' (stays until it is
+  // closed), action and run (a button and what it does), ms (0 stays), look (a style class). It gives back { close }.
+  // At most four stand on each other, and all wait while the pointer or the focus is on them.
+  var toasts, toastAll = [], ALERT = 'M12 2.5L22.5 20.5H1.5ZM12 9V14M12 17V18';
+  function toastHost() {
+    if (!toasts || !toasts.isConnected && !toastAll.length) {
+      toasts = make('div', 'toasts'); toasts.setAttribute('role', 'region'); toasts.setAttribute('aria-label', 'Messages');
+      ['pointerenter', 'focusin'].forEach(function (n) { toasts.addEventListener(n, function () { toastAll.forEach(function (t) { clearTimeout(t.timer); }); }); });
+      ['pointerleave', 'focusout'].forEach(function (n) { toasts.addEventListener(n, function () { toastAll.forEach(toastWait); }); });
+    }
+    // In the dialog on top, because the page below it can't be pressed.
+    var host = dialogs[dialogs.length - 1] || tipHost(doc.activeElement);
+    if (toasts.parentNode !== host) host.append(toasts);
+    lift(toasts, false); lift(toasts, true);
+  }
+  function toastWait(t) { clearTimeout(t.timer); if (t.ms) t.timer = setTimeout(t.close, t.ms); }
+  function toastShow(text, o) {
+    o = o || {};
+    var bad = o.kind === 'error', el = make('div', 'toast' + (o.kind ? bad ? ' er' : ' ok' : '') + (o.look ? ' ' + o.look : '')), t = { el: el, close: close, ms: o.ms != null ? o.ms : bad ? 0 : o.action ? 4000 : 2000 };
+    function close() {
+      var i = toastAll.indexOf(t); if (i < 0) return;
+      toastAll.splice(i, 1); clearTimeout(t.timer); el.classList.remove('on'); el.classList.add('is-gone');
+      setTimeout(function () { el.remove(); if (!toastAll.length && toasts && !toasts.children.length) lift(toasts, false); }, 200);
+    }
+    function button(cls, label, run) { var b = make('button', cls, label); b.type = 'button'; b.addEventListener('click', function () { close(); if (run) run(); }); el.append(b); return b; }
+    toastHost();
+    el.setAttribute('role', bad ? 'alert' : 'status');
+    if (o.kind) el.innerHTML = bad ? icon(ALERT) : CHECK;
+    el.append(make('span', '', text));
+    if (o.action) button('ta', o.action, o.run);
+    if (bad || t.ms === 0 && !o.quiet) { var x = button('ta tx', ''); x.setAttribute('aria-label', 'Close'); x.innerHTML = X; }
+    toastAll.push(t); toasts.append(el); while (toastAll.length > 4) toastAll[0].close();
+    void el.offsetWidth; el.classList.add('on'); toastWait(t);
+    return { close: close };
+  }
+  window.vsToast = { show: toastShow };
+
+  // ---- Header ---------------------------------------------------------------------
+  // On a phone the links are behind the menu button.
+  function navSet(hdr, open, back) {
+    var b = hdr.querySelector('.menu'); if (!b) return;
+    hdr.classList.toggle('is-open', open); b.setAttribute('aria-expanded', open); b.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+    if (back) b.focus();
+  }
+  function navOpen() { return doc.querySelector('.hdr.is-open'); }
+  each('hdr', function (hdr) { navSet(hdr, hdr.classList.contains('is-open')); });
+  doc.addEventListener('click', function (e) {
+    var b = closest(e.target, '.hdr .menu'), hdr = closest(e.target, '.hdr'); if (!hdr) return;
+    if (b) { var open = !hdr.classList.contains('is-open'); navSet(hdr, open); if (open && !e.detail) { var a = hdr.querySelector('.nav a'); if (a) a.focus(); } }
+    else if (closest(e.target, '.hdr.is-open a')) navSet(hdr, false);
+  });
+  doc.addEventListener('keydown', function (e) { var hdr = e.key === 'Escape' && !e.defaultPrevented && navOpen(); if (hdr) navSet(hdr, false, true); });
+  doc.addEventListener('pointerdown', function (e) { var hdr = navOpen(); if (hdr && !hdr.contains(e.target)) navSet(hdr, false); });
+  window.addEventListener('resize', function () { var hdr = navOpen(); if (hdr && !hdr.querySelector('.menu').getClientRects().length) navSet(hdr, false); });
 
   // ---- PixelCanvas --------------------------------------------------------------
   // .pxc: a picture that fits at zoom 1. The wheel zooms at the pointer, some buttons pan and the others draw.

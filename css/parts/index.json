@@ -249,6 +249,7 @@
    "file": "color-picker.min.css",
    "needs": [
     "TextField",
+    "Tooltip",
     "Notice"
    ]
   },
@@ -283,6 +284,7 @@
    "file": "size-field.min.css",
    "needs": [
     "TextField",
+    "Tooltip",
     "Notice"
    ]
   },
@@ -455,7 +457,8 @@
   "ViewFrame": {
    "file": "view-frame.min.css",
    "needs": [
-    "Button"
+    "Button",
+    "Tooltip"
    ]
   },
   "Reorder": {
@@ -496,6 +499,7 @@
    "file": "media-card.min.css",
    "needs": [
     "FileDrop",
+    "Tooltip",
     "FeatureCard"
    ]
   },
@@ -522,6 +526,7 @@
   "HoverCard": {
    "file": "hover-card.min.css",
    "needs": [
+    "Link",
     "FeatureCard",
     "ProfileCard"
    ]
@@ -621,6 +626,7 @@
     "TextField",
     "SearchField",
     "Breadcrumb",
+    "Tooltip",
     "AppWindow",
     "WindowChrome",
     "Sidebar",
@@ -633,7 +639,8 @@
    "file": "panel.min.css",
    "needs": [
     "MotionSets",
-    "Button"
+    "Button",
+    "Tooltip"
    ]
   },
   "SplitPane": {
@@ -663,6 +670,7 @@
    "needs": [
     "MotionSets",
     "Button",
+    "Tooltip",
     "Notice"
    ]
   },
@@ -676,7 +684,8 @@
    "file": "dialog.min.css",
    "needs": [
     "MotionSets",
-    "Button"
+    "Button",
+    "Tooltip"
    ]
   },
   "FilePicker": {
@@ -688,6 +697,7 @@
     "TextField",
     "Select",
     "Breadcrumb",
+    "Tooltip",
     "Sidebar",
     "Notice"
    ]
@@ -697,16 +707,20 @@
    "needs": [
     "MotionSets",
     "Button",
+    "Tooltip",
     "Panel"
    ]
   },
   "Popover": {
    "file": "popover.min.css",
-   "needs": []
+   "needs": [
+    "Button"
+   ]
   },
   "Menu": {
    "file": "menu.min.css",
    "needs": [
+    "Button",
     "Kbd",
     "ChromeParts"
    ]
@@ -742,6 +756,7 @@
    "file": "notification-centre.min.css",
    "needs": [
     "Header",
+    "Tooltip",
     "FeatureCard",
     "Panel"
    ]

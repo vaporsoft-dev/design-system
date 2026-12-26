@@ -4971,3 +4971,68 @@ dialog.dlg:modal{position:fixed;inset:0;margin:auto;width:calc(100% - 32px)}
 .lckd-m>.i{width:24px;height:24px;color:var(--carmine)}
 .lckd-m b{font:600 18px/1.3 var(--font-heading)}
 .lckd-m p{margin:0 0 8px;font-size:14px;color:var(--soft)}
+
+/* ===== 97-open.css ===== */
+/* Parts that open over the page. js/vaporsoft.js places them: left and top are inline, --room is the height
+ * there is for them, --at is where their pointer goes and .is-up says that they stand above their button. */
+.is-float{position:fixed;inset:auto;margin:0;z-index:60}
+:where(.is-float){color:inherit}
+.is-float:focus{outline:0}
+
+.mnu.is-float{max-height:var(--room);overflow:auto;box-sizing:border-box}
+.mnu .mi{text-decoration:none}
+.mnu.is-float .mi{outline:0}
+.mnu.is-float .mi:hover:not(:focus){background:none}
+.mnu.is-float .mi:focus,.mnu.is-float .mi[aria-expanded=true]{background:var(--alt)}
+.mi[aria-disabled=true]{color:var(--mute);opacity:.6;cursor:default}
+.mnu.is-float .mi[aria-disabled=true]:hover{background:none}
+
+.pop.is-float{max-width:calc(100vw - 16px);overflow:visible}
+.pop.is-float::before{left:calc(var(--at) - 5px)}
+.pop.is-float.is-up::before{top:auto;bottom:-6px;transform:rotate(225deg)}
+.pop.sv-band.is-up::before{background:var(--panel)}
+
+.tip.is-float{max-width:min(320px,calc(100vw - 16px));overflow:visible}
+.tip.is-float::after{left:var(--at)}
+.tip.is-float:not(.is-up)::after{bottom:auto;top:-4px;transform:rotate(225deg)}
+.hcard.is-float{max-width:calc(100vw - 16px);box-sizing:border-box}
+
+/* The drawer over the page. Its first child is the scrim. */
+dialog.drw:not([open]){display:none}
+dialog.drw:modal{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:var(--ink);grid-template-columns:1fr min(420px,85%)}
+dialog.drw::backdrop{background:none}
+dialog.drw:modal .bk,[data-theme=dark] dialog.drw:modal .bk{background:color-mix(in srgb,var(--overlay) 48%,transparent)}
+[data-theme=dark] dialog.drw:modal .bk{background:color-mix(in srgb,var(--overlay) 64%,transparent)}
+dialog.drw:modal .pn{min-height:0}
+dialog.drw:modal .pa-b{overflow-y:auto}
+dialog.drw{transition:display var(--dur-base) allow-discrete,overlay var(--dur-base) allow-discrete}
+dialog.drw .bk{opacity:0;transition:opacity var(--dur-base) var(--ease-out)}
+dialog.drw .pn{transform:translateX(100%);transition:transform var(--dur-base) var(--ease-out)}
+dialog.drw[open] .bk{opacity:1}
+dialog.drw[open] .pn{transform:none}
+dialog.drw:modal .bk{animation:drw-bk var(--dur-base) var(--ease-out)}
+dialog.drw:modal .pn{animation:drw-pn var(--dur-slow) var(--ease-out)}
+@keyframes drw-bk{from{opacity:0}}
+@keyframes drw-pn{from{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){dialog.drw:modal .pn{animation:drw-bk var(--dur-base) var(--ease-out)}dialog.drw .pn{transition:none}}
+
+/* Toasts on each other, the newest at the foot. */
+.toasts{position:fixed;inset:auto 0 clamp(16px,6vh,64px);z-index:70;display:flex;flex-direction:column;align-items:center;gap:8px;width:auto;height:auto;margin:0;padding:0 16px;border:0;background:none;overflow:visible;pointer-events:none}
+.toasts>.toast{position:relative;inset:auto;display:inline-flex;align-items:center;gap:12px;box-sizing:border-box;max-width:min(100%,460px);white-space:normal;transform:translateY(8px)}
+.toasts>.toast.on{transform:none;pointer-events:auto}
+.toasts>.toast.is-gone{pointer-events:none}
+.toasts>.toast.sv-band{width:100%;max-width:none}
+.toast .tx{display:grid;place-items:center;width:20px;height:20px;padding:0}
+.toast .tx .i,.toast.ok .tx .i,.toast.er .tx .i{width:14px;height:14px;color:inherit}
+
+/* The links of the header on a phone: a row each below the bar. */
+@media(max-width:900px){
+  .hdr.is-open{height:auto;max-height:100dvh;overflow-y:auto;background:var(--bg)}
+  .hdr.is-open .in{height:auto;flex-wrap:wrap;row-gap:0;padding-bottom:16px}
+  .hdr.is-open .logo{margin:15px auto 15px 0}
+  .hdr.is-open .nav{display:contents}
+  .hdr.is-open .nav a{order:1;flex:0 0 100%;box-sizing:border-box}
+  .hdr.is-open .nav a.l{display:flex;align-items:center;min-height:48px;padding:0;border-bottom:1px solid var(--line)}
+  .hdr.is-open .nav a.l[aria-current=true]{box-shadow:inset 0 -2px var(--carmine)}
+  .hdr.is-open .nav .btn{display:flex;justify-content:center;height:44px;margin-top:16px}
+}
