@@ -1533,4 +1533,37 @@
       </Setter.Value>
     </Setter>
   </Style>
+
+  <!-- ===================== drawn in code (../shared) =====================
+       WinUI only knows a type that a dictionary of its library names: without that, XAML that is read while the app
+       runs does not find it, and a Drawer is no Dialog to it. -->
+  <Style TargetType="vs:Badge"/>
+  <Style TargetType="vs:TagChip"/>
+  <Style TargetType="vs:Avatar"/>
+  <Style TargetType="vs:Callout"/>
+  <Style TargetType="vs:Banner"/>
+  <Style TargetType="vs:InlineMessage"/>
+  <Style TargetType="vs:Steps"/>
+  <Style TargetType="vs:Step"/>
+  <Style TargetType="vs:Timeline"/>
+  <Style TargetType="vs:TimelineItem"/>
+  <Style TargetType="vs:Skeleton"/>
+  <Style TargetType="vs:Loader"/>
+  <Style TargetType="vs:ShortcutField"/>
+  <Style TargetType="vs:PathField"/>
+  <Style TargetType="vs:UnitField"/>
+  <Style TargetType="vs:HoldButton"/>
+  <Style TargetType="vs:ConfirmButton"/>
+  <Style TargetType="vs:MonthCalendar"/>
+  <Style TargetType="vs:DateField"/>
+  <Style TargetType="vs:CommandPalette"/>
+  <Style TargetType="vs:CommandItem"/>
+  <Style TargetType="vs:CodeWindow"/>
+  <Style TargetType="vs:Terminal"/>
+  <Style TargetType="vs:DiffView"/>
+  <Style TargetType="vs:DataInspector"/>
+  <Style TargetType="vs:Drawer"/>
+  <Style TargetType="vs:HoverCard"/>
+  <Style TargetType="vs:PageHost"/>
+  <Style TargetType="vs:SearchSelect"/>
 </ResourceDictionary>

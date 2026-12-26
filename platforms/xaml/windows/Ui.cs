@@ -566,14 +566,19 @@ public abstract partial class Drawn : Control
     }
 }
 
-// What stands in it can belong to another element already, for names and the data context.
+#if !WINUI
+// What stands in them can belong to another element already, for names and the data context.
 sealed partial class Flex
 {
-#if !WINUI
     /// <inheritdoc/>
     protected override UIElementCollection CreateUIElementCollection(FrameworkElement logicalParent) => new(this, null);
-#endif
 }
+sealed partial class Pile
+{
+    /// <inheritdoc/>
+    protected override UIElementCollection CreateUIElementCollection(FrameworkElement logicalParent) => new(this, null);
+}
+#endif
 
 /// <summary>A box that opens below a control and closes when the person goes elsewhere. The focus stays where it is.</summary>
 sealed partial class Drop

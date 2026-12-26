@@ -49,6 +49,10 @@ for (const [file, text] of parts) {
     if (!every.has(m[1])) fail(`${file}:${text.slice(0, m.index).split('\n').length}: ${m[1]} is not defined in the winui dictionaries`);
 }
 
+// ---------- the controls that are drawn in code ----------
+const named = parts.map(([, text]) => text).join('');
+for (const name of Object.keys(DRAWN)) if (!named.includes('TargetType="vs:' + name + '"')) fail('Vaporsoft.Kit.xaml: no <Style TargetType="vs:' + name + '"/>, so WinUI does not know the type');
+
 if (errors.length) {
   console.error(errors.join('\n'));
   console.error(`check-winui: ${errors.length} problem(s)`);

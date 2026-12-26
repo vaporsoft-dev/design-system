@@ -46,8 +46,8 @@ public partial class Drawer
 
 public partial class HoverCard
 {
-    readonly Border _place = new();
-    readonly Border _inside = new();
+    readonly Border _place = Chrome.Box();
+    readonly Border _inside = Chrome.Box();
     Drop? _drop;
     Action? _wait;
     // The pointer, or the keys, are on the content or in the card.
@@ -101,7 +101,7 @@ public partial class HoverCard
 
 public partial class PageHost
 {
-    readonly Grid _pages = new();
+    readonly Pile _pages = new();
     object? _shown;
     Element? _page;
 

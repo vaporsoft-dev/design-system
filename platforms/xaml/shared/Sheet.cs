@@ -44,7 +44,7 @@ sealed partial class Lines : Panel
         (_height, _make) = (height, make);
         Scroll = Ui.Scroll(this, sideways: true);
         View = new Room(Scroll, most * height);
-        Ui.OnScroll(Scroll, Show);
+        Ui.OnScroll(Scroll, () => { _ending &= !AtEnd; Show(); });
     }
 
     public ScrollViewer Scroll { get; }
@@ -80,9 +80,22 @@ sealed partial class Lines : Panel
         Children.Add(_rows[index] = _make(index));
     }
 
-    /// <summary>Whether the last row is in view.</summary>
-    public bool IsAtEnd => Ui.View(Scroll) is var view && view.Y + view.Height >= _count * _height - _height;
-    public void ToEnd() => Ui.Later(this, () => Ui.ScrollTo(Scroll, null, _count * _height));
+    // On the way to the last row, which takes a moment.
+    bool _ending;
+    bool AtEnd => Ui.View(Scroll) is var view && view.Y + view.Height >= _count * _height - _height;
+    /// <summary>Whether the last row is in view, or will be.</summary>
+    public bool IsAtEnd => _ending || AtEnd;
+    public void ToEnd()
+    {
+        _ending = true;
+        Ui.Later(this, () =>
+        {
+            // The new rows count once they have their place.
+            Scroll.UpdateLayout();
+            Ui.ScrollTo(Scroll, null, _count * _height);
+            _ending = !AtEnd;
+        });
+    }
 
     /// <summary>Scrolls until a row is in view, with some rows around it.</summary>
     public void Reveal(int index, int around = 1)

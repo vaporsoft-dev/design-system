@@ -127,6 +127,9 @@ sealed partial class Flex : Panel
     }
 }
 
+/// <summary>Children on top of each other.</summary>
+sealed partial class Pile : Grid;
+
 /// <summary>Pieces that several drawn controls use.</summary>
 static class Pieces
 {
