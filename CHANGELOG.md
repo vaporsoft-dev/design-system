@@ -2,6 +2,12 @@
 
 Every package (npm `@vaporsoft-dev/design-system`, NuGet `Vaporsoft.DesignSystem.Wpf`, `Vaporsoft.DesignSystem.WinUI` and `Vaporsoft.DesignSystem.Avalonia`) shares one version, the one in `package.json`, tagged `v<version>` when released. Each change that raises the version adds its lines under that version's heading (see README, Versions).
 
+## 0.7.1-alpha
+
+- **New window keys in Chamber**, on the web, in Avalonia, WPF and WinUI 3. They were one solid and two empty boxes of 12 px that showed their signs only under the pointer. Now they are three filled squares of 20 px, each with its sign: carmine for close, grey for the others. They show hover, press, focus and a window that is not in use.
+- **Chamber lines up:** the keys stand level with the bar beside them and over the icons of the pages, and pin, full screen and the like are as big as the icons beside them.
+- **In the apps,** a `Sidebar` in Chamber stands on the same line as the open files below it.
+
 ## 0.7.0-alpha
 
 Seven new windows take the place of the six chromes, on the web, in Avalonia, WPF and WinUI 3. Each is a whole window and not only a title bar, and all of them are made of the components of the system.

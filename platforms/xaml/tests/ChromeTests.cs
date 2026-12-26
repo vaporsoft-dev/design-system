@@ -178,6 +178,24 @@ public class ChromeTests
         finally { VsWindowStage.StepsBack = usual; }
     }
 
+    [AvaloniaTheory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void The_window_keys_of_Chamber_are_alike_and_each_shows_its_sign(bool inUse)
+    {
+        var frame = Frame(WindowLook.Chamber, Everything());
+        using var stage = new Stage(frame, width: 1100, height: 680);
+        stage.Window.GetVisualDescendants().OfType<VsTitleBar>().Single().IsActive = inUse;
+        Stage.Run();
+        var keys = new[] { "Close", "Minimise", "Maximise" }.Select(n => Key(stage.Window, n)).ToArray();
+        var squares = keys.Select(k => k.GetVisualDescendants().OfType<Border>().Single(b => b.Width == 20)).ToArray();
+        Assert.All(squares, s => Assert.Equal(new Size(20, 20), s.Bounds.Size));
+        Assert.All(keys, k => Assert.True(k.GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Path>().Single() is { IsEffectivelyVisible: true, Opacity: 1 }));
+        var colours = squares.Select(s => ((ISolidColorBrush)s.Background!).Color).ToArray();
+        Assert.Equal(colours[1], colours[2]);
+        Assert.Equal(inUse, colours[0] != colours[1]); // only a window in use has a carmine one
+    }
+
     [AvaloniaFact]
     public void The_launcher_of_Rack_shows_names_when_it_is_wide()
     {

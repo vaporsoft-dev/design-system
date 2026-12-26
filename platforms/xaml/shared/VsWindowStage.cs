@@ -269,7 +269,7 @@ public sealed partial class VsWindowStage : Panel
                     var bottom = high - 9;
                     (_panel.BorderThickness, _panel.CornerRadius) = (new Thickness(1), new CornerRadius(6));
                     Put(_panel, 8, 8, sideWide, high - 16);
-                    Put(lead, 9, 9, sideWide - 2, 44);
+                    Put(lead, 9, 9, sideWide - 2, 50);
                     if (Is(Spot.Row) || Is(Spot.Work))
                     {
                         bottom -= 12;
@@ -277,7 +277,7 @@ public sealed partial class VsWindowStage : Panel
                         if (Is(Spot.Work)) { var tall = Tall(strips[Spot.Work], sideWide - 26); bottom -= tall + (Is(Spot.Row) ? 8 : 0); Put(strips[Spot.Work], 21, bottom, sideWide - 26, tall); }
                         Rule(9, bottom -= 13, sideWide - 2, Hue.Hair);
                     }
-                    Put(strips[Spot.Side], 9, 53, sideWide - 2, bottom - 53);
+                    Put(strips[Spot.Side], 9, 59, sideWide - 2, bottom - 59);
                 }
             }
         }

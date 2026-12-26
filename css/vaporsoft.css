@@ -4301,7 +4301,7 @@ html[data-theme-fx=open]::view-transition-new(root){animation:vm-open .48s var(-
 /* ---------- 4  keys ----------
    data-act: snap, pin, full, fold, min, max, close. A key that toggles holds two glyphs, .vc-g-rest and .vc-g-alt
    (toggled): Maximise/Restore, Full screen/Exit, Collapse/Expand. .vc-ctl is flat; .sv-box boxes each key, and .sv-dot
-   makes them small squares that show their sign under the pointer. */
+   makes them three filled squares of one size, each with its sign, and carmine for close. */
 .vw .vc-ctl{margin:0}
 .vc-b .vc-g-alt{display:none}
 .vw.is-max .vc-b[data-act=max] .vc-g-rest,.vw.is-full .vc-b[data-act=full] .vc-g-rest,.vw.is-min .vc-b[data-act=fold] .vc-g-rest{display:none}
@@ -4315,15 +4315,21 @@ html[data-theme-fx=open]::view-transition-new(root){animation:vm-open .48s var(-
 .vc-ctl.sv-box .vc-b:hover,.vc-ctl.sv-box .vc-b.is-hover{border-color:var(--ink)}
 .vc-ctl.sv-box .vc-b[data-act=close]:is(:hover,.is-hover,.is-press){border-color:var(--carmine-fill);background:var(--carmine-fill)}
 .vc-ctl.sv-dot{align-self:center}
-.vc-ctl.sv-dot .vc-b{width:20px;height:24px;background:none}
-.vc-ctl.sv-dot .vc-b::before{content:"";grid-area:1/1;width:12px;height:12px;border:1px solid var(--mute);border-radius:2px;background:var(--panel)}
-.vc-ctl.sv-dot .vc-b svg{grid-area:1/1;position:relative;width:10px;height:10px;stroke-width:1.4;opacity:0}
-.vc-ctl.sv-dot:hover .vc-b svg,.vc-ctl.sv-dot .vc-b:is(:focus-visible,.is-hover,.is-press) svg{opacity:1}
-.vc-ctl.sv-dot .vc-b[data-act=close]::before{border-color:var(--carmine-fill);background:var(--carmine-fill)}
-.vc-ctl.sv-dot .vc-b[data-act=close]{color:var(--on-carmine)}
-.vc-ctl.sv-dot .vc-b:is(:hover,.is-hover)::before{border-color:var(--ink)}
-.vc-ctl.sv-dot .vc-b[data-act=close]:is(:hover,.is-hover,.is-press)::before{border-color:var(--carmine-500);background:var(--carmine-500)}
-.vc-ctl.sv-dot .vc-b.is-press::before,.vc-ctl.sv-dot .vc-b:active::before{background:var(--line-strong)}
+.vc-ctl.sv-dot .vc-b{width:26px;height:28px;background:none;color:var(--ink)}
+.vc-ctl.sv-dot .vc-b::before{content:"";grid-area:1/1;width:20px;height:20px;border-radius:var(--radius-sm);background:var(--line-strong)}
+.vc-ctl.sv-dot .vc-b svg{grid-area:1/1;position:relative;stroke-width:1.25}
+.vc-ctl.sv-dot .vc-b:is(:hover,.is-hover){color:var(--bg)}
+.vc-ctl.sv-dot .vc-b:is(:hover,.is-hover)::before{background:var(--mute)}
+.vc-ctl.sv-dot .vc-b:is(:active,.is-press){color:var(--bg)}
+.vc-ctl.sv-dot .vc-b:is(:active,.is-press)::before{background:var(--ink)}
+.vw:not(.un) .vc-ctl.sv-dot .vc-b[data-act=close]{color:var(--on-carmine)}
+.vw:not(.un) .vc-ctl.sv-dot .vc-b[data-act=close]::before{background:var(--carmine-fill)}
+.vw .vc-ctl.sv-dot .vc-b[data-act=close]:is(:hover,:active,.is-hover,.is-press){color:#fff}
+.vw .vc-ctl.sv-dot .vc-b[data-act=close]:is(:hover,:active,.is-hover,.is-press)::before{background:var(--carmine-500)}
+.vc-ctl.sv-dot .vc-b:is(:focus-visible,.is-focus){outline:0}
+.vc-ctl.sv-dot .vc-b:is(:focus-visible,.is-focus)::before{outline:2px solid var(--focus,var(--carmine));outline-offset:1px}
+.vc-ctl.sv-dot .vc-b:is(:disabled,[aria-disabled=true]){color:var(--mute)}
+.vc-ctl.sv-dot .vc-b:is(:disabled,[aria-disabled=true])::before{background:var(--line)}
 
 /* ---------- resize edges and grip ----------
    Eight hit areas round the frame; each sends its edge (n, ne, e, se, s, sw, w,
@@ -4423,8 +4429,10 @@ html[data-theme-fx=open]::view-transition-new(root){animation:vm-open .48s var(-
 .vw--chamber .vw-side .sb-i{border-radius:var(--radius-sm)}
 .vw--chamber .vw-side .sb-i.on{box-shadow:none;background:color-mix(in srgb,var(--ink) 8%,transparent)}
 .vw--chamber .vw-side .sb-h{padding:12px 16px 2px;font:500 12px var(--font-body);letter-spacing:0;text-transform:none}
-.vc.vc-lead{height:44px;padding:0 6px 0 10px;gap:0;border:0;background:none}
-.vc-lead .vc-ctl:not(.sv-dot) .vc-b{width:28px}
+/* as high as the bar beside it, and the first key stands over the icons of the pages */
+.vc.vc-lead{height:50px;padding:0 6px 0 13px;gap:0;border:0;background:none}
+.vc-lead .vc-ctl:not(.sv-dot) .vc-b{width:24px}
+.vw--chamber .vc-ctl:not(.sv-dot) .vc-b svg{width:16px;height:16px}
 .vw-work{padding:12px;border-top:1px solid var(--line)}
 .vw-work .pbar .lab2{font:400 12px var(--font-body);color:var(--soft)}
 .vw-who{display:flex;align-items:center;gap:8px}
@@ -4441,7 +4449,7 @@ html[data-theme-fx=open]::view-transition-new(root){animation:vm-open .48s var(-
 .vw--chamber:is(.no-side,.is-small,.is-min){grid:auto minmax(0,1fr) auto/auto minmax(0,1fr)}
 .vw--chamber:is(.no-side,.is-small,.is-min)>.vw-side{display:block;grid-area:1/1;border:0;background:none}
 .vw--chamber:is(.no-side,.is-small,.is-min)>.vw-side>:not(.vc){display:none}
-.vw--chamber:is(.no-side,.is-small,.is-min) .vc.vc-lead{height:52px;padding-right:0}
+.vw--chamber:is(.no-side,.is-small,.is-min) .vc.vc-lead{height:52px;padding:0 0 0 9px}
 .vw--chamber:is(.no-side,.is-small,.is-min)>.vw-page{display:contents}
 .vw--chamber:is(.no-side,.is-small,.is-min)>.vw-page>.vc{grid-area:1/2}
 .vw--chamber:is(.no-side,.is-small,.is-min)>.vw-page>:not(.vc){grid-column:1/-1}
