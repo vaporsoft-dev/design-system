@@ -929,6 +929,40 @@
    }
   },
   {
+   "name": "HoldButton",
+   "title": "03 Actions/Buttons that ask first/Hold Button",
+   "subtitle": "A button that acts after it was held",
+   "section": "AC",
+   "kanji": "動",
+   "id": "VS-AC-01",
+   "subsection": "03.3",
+   "snippet": "components/HoldButton/snippet.html",
+   "preview": "components/HoldButton/preview.html",
+   "readme": "components/HoldButton/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/HoldButton/snippet.wpf.xaml",
+    "avalonia": "components/HoldButton/snippet.avalonia.axaml"
+   }
+  },
+  {
+   "name": "ConfirmButton",
+   "title": "03 Actions/Buttons that ask first/Confirm Button",
+   "subtitle": "A button that asks in its own place",
+   "section": "AC",
+   "kanji": "動",
+   "id": "VS-AC-02",
+   "subsection": "03.3",
+   "snippet": "components/ConfirmButton/snippet.html",
+   "preview": "components/ConfirmButton/preview.html",
+   "readme": "components/ConfirmButton/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/ConfirmButton/snippet.wpf.xaml",
+    "avalonia": "components/ConfirmButton/snippet.avalonia.axaml"
+   }
+  },
+  {
    "name": "Controls",
    "title": "04 Controls/Overview",
    "subtitle": "Section 04: One control kit: sizes, states and every control type side by side.",
@@ -1239,6 +1273,74 @@
     "status": "converted",
     "wpf": "components/SizeField/snippet.wpf.xaml",
     "avalonia": "components/SizeField/snippet.avalonia.axaml"
+   }
+  },
+  {
+   "name": "Combobox",
+   "title": "05 Forms/Search, keys and paths/Combobox",
+   "subtitle": "A text field that finds one or more out of a long list",
+   "section": "FM",
+   "kanji": "書",
+   "id": "VS-FM-01",
+   "subsection": "05.5",
+   "snippet": "components/Combobox/snippet.html",
+   "preview": "components/Combobox/preview.html",
+   "readme": "components/Combobox/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/Combobox/snippet.wpf.xaml",
+    "avalonia": "components/Combobox/snippet.avalonia.axaml"
+   }
+  },
+  {
+   "name": "ShortcutRecorder",
+   "title": "05 Forms/Search, keys and paths/Shortcut Recorder",
+   "subtitle": "A field that takes the next keys as a shortcut",
+   "section": "FM",
+   "kanji": "書",
+   "id": "VS-FM-02",
+   "subsection": "05.5",
+   "snippet": "components/ShortcutRecorder/snippet.html",
+   "preview": "components/ShortcutRecorder/preview.html",
+   "readme": "components/ShortcutRecorder/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/ShortcutRecorder/snippet.wpf.xaml",
+    "avalonia": "components/ShortcutRecorder/snippet.avalonia.axaml"
+   }
+  },
+  {
+   "name": "PathField",
+   "title": "05 Forms/Search, keys and paths/Path Field",
+   "subtitle": "A folder or file, typed or browsed for",
+   "section": "FM",
+   "kanji": "書",
+   "id": "VS-FM-03",
+   "subsection": "05.5",
+   "snippet": "components/PathField/snippet.html",
+   "preview": "components/PathField/preview.html",
+   "readme": "components/PathField/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/PathField/snippet.wpf.xaml",
+    "avalonia": "components/PathField/snippet.avalonia.axaml"
+   }
+  },
+  {
+   "name": "UnitField",
+   "title": "05 Forms/Search, keys and paths/Unit Field",
+   "subtitle": "A number with its unit, typed or stepped",
+   "section": "FM",
+   "kanji": "書",
+   "id": "VS-FM-04",
+   "subsection": "05.5",
+   "snippet": "components/UnitField/snippet.html",
+   "preview": "components/UnitField/preview.html",
+   "readme": "components/UnitField/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/UnitField/snippet.wpf.xaml",
+    "avalonia": "components/UnitField/snippet.avalonia.axaml"
    }
   },
   {

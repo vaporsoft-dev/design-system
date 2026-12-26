@@ -5,6 +5,13 @@ Appears after 500 ms over a name or a repo link and stays while the pointer is o
 - **Use it for** a preview of a person or repository under a link.
 - **Not for** things people must click; use Popover.
 
+## Behaviour
+
+With `js/vaporsoft.js`, `data-card="id"` on a link shows that `.hcard` below it. Write the card `hidden`.
+
+- It shows after 500 ms of the pointer or the focus, and stays while the pointer is on the card.
+- Esc, a press and leaving both close it. Touch opens the link and shows no card, so the page behind the link has to say the same.
+
 ## Styles
 
 Add one class to `.hcard`.

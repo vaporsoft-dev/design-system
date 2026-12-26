@@ -10,7 +10,7 @@ Button types beyond the roles, each built on `.btn` and the size scale, so they 
 | Keycap | the shortcut inside the button | desktop toolbars |
 | Crop-mark | four crop marks at the corners, no frame | quiet calls on specimen and lab pages |
 | Arrow link | a mono link whose arrow slides 4 px on hover | "read more" and next steps |
-| Confirm in place | the question and both answers in one row | deletes inside lists, no dialog |
+| Confirm in place (ConfirmButton) | the question and both answers in one row | deletes inside lists, no dialog |
 | Launcher tile | a 96 px square with the product kanji | the app picker in Kata and the start screen |
 | Copy, then stamped | the label becomes 済 Copied for 2 s | hashes, commands, links |
 | Pager | where you go, not just Next | docs and step flows |

@@ -5,6 +5,17 @@ Toasts confirm what just happened in one line, bottom centre, for 4 s (errors st
 - **Use it for** a result that needs an action, such as undo or retry.
 - **Not for** a simple confirmation; use Toast.
 
+## Behaviour
+
+With `js/vaporsoft.js`:
+
+```js
+vsToast.show('3 files deleted', { action: 'Undo', run: restore });
+vsToast.show('Export failed', { kind: 'error', action: 'Retry', run: exportAgain });
+```
+
+`kind` is `ok` or `error`. One with an action shows for 4 s, an error until someone closes it. `ms` sets another time, `0` for none.
+
 ## Styles
 
 Notices are toasts: add one class to `.toast`. The motion styles are listed on Toast.

@@ -127,7 +127,7 @@
     document.querySelector('.toasts').dispatchEvent(new PointerEvent('pointerleave')); await wait(2600); is('and go after it', all().length, 0);
     const kept = vsToast.show('Working', { ms: 0 }); await wait(150); kept.close(); is('closed from code', all().length, 0);
     page.innerHTML = '<dialog class="dlg"><div class="dlg-f"><button data-close>x</button></div></dialog>'; vsDialog.open(page.firstChild); vsToast.show('Saved', { action: 'Undo', ms: 0 }); await wait(150);
-    is('over a dialog it can be pressed', page.firstChild.contains(all()[0]), true); vsDialog.close(page.firstChild); await wait(); is('and outlives it', [seen(all()[0]), page.firstChild.contains(all()[0])], [true, false]);
+    is('over a dialog it can be pressed', page.firstChild.contains(all()[0]), true); vsDialog.close(page.firstChild); await wait(150); is('and outlives it', [seen(all()[0]), page.firstChild.contains(all()[0])], [true, false]);
     document.querySelector('.toasts').remove();
   };
 

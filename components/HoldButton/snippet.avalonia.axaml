@@ -1,0 +1,6 @@
+<Button xmlns:vs="urn:vaporsoft" Classes="btn-dq-bk-hold">
+  <StackPanel Spacing="8" Orientation="Horizontal" HorizontalAlignment="Left" TextElement.FontFamily="{DynamicResource Vs.Font.Heading}" TextElement.FontSize="12" TextElement.FontWeight="SemiBold" TextElement.Foreground="{DynamicResource Vs.Brush.Danger}" TextElement.LetterSpacing="1.2">
+    <vs:Icon Kind="trash" Foreground="{DynamicResource Vs.Brush.Danger}" VerticalAlignment="Center"/>
+    <TextBlock Text="HOLD TO DELETE" VerticalAlignment="Center"/>
+  </StackPanel>
+</Button>

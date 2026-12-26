@@ -34,7 +34,7 @@
     point(day(25), 'over'); is('it shows where it would go', lit(), '23 24 25');
     day(20).click(); is('the second end can be before it', [lit(), vsValue.get(cal), log.length], ['20 21 22 23', ['2026-12-20', '2026-12-23'], 1]);
     // In a field.
-    page.innerHTML = `<span class="iw"><input id="when" value="3 Feb 2027"><button class="xb" type="button" aria-label="Choose a date" aria-haspopup="dialog" aria-controls="cal">x</button></span><div class="cal" id="cal" role="dialog" aria-label="Choose a date" hidden>${cal.innerHTML}</div>`; await wait();
+    page.innerHTML = `<span class="iw"><input id="when" value="3 Feb 2027"><button class="xb" type="button" aria-label="Choose a date" aria-haspopup="dialog">x</button></span><div class="cal" role="dialog" aria-label="Choose a date" hidden>${cal.innerHTML}</div>`; await wait();
     const inp = page.querySelector('#when'), b = page.querySelector('.xb'), c = page.querySelector('.cal'), told = []; inp.addEventListener('change', () => told.push(inp.value));
     b.click(); is('it opens on the day of the field', [seen(c), at().dataset.date], [true, '2027-02-03']);
     key(at(), 'ArrowRight'); key(at(), 'Enter'); is('a pick writes it and closes', [inp.value, seen(c), told], ['4 Feb 2027', false, ['4 Feb 2027']]);
@@ -140,7 +140,7 @@
   parts.ShortcutRecorder = async (page, is) => {
     const el = page.querySelector('.rc7'), log = heard(el), caps = () => [...el.querySelectorAll('.kbd')].map((k) => k.textContent).join(' ');
     is('it starts as it is written', [caps(), vsValue.get(el), el.classList.contains('is-rec')], ['Ctrl K', 'Ctrl+K', false]);
-    el.focus(); el.click(); is('a press listens', [el.classList.contains('is-rec'), el.querySelector('.rc7-r').textContent.trim()], [true, 'Rec']);
+    el.focus(); el.click(); is('a press listens', [el.classList.contains('is-rec'), el.querySelector('.rc7-r').textContent.trim()], [true, 'Rec']); is('and says so', el.querySelector('.rc7-k').textContent, 'Press the keys');
     is('a key alone is none', [key(el, 'j').defaultPrevented, el.classList.contains('is-rec')], [true, true]);
     key(el, 'Shift', { shiftKey: true }); key(el, 'P', { ctrlKey: true, shiftKey: true }); is('keys', [caps(), vsValue.get(el), log, el.classList.contains('is-rec')], ['Ctrl Shift P', 'Ctrl+Shift+P', ['Ctrl+Shift+P'], false]);
     el.click(); key(el, 'Escape'); is('Escape keeps the old one', [vsValue.get(el), el.classList.contains('is-rec')], ['Ctrl+Shift+P', false]);

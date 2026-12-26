@@ -189,6 +189,8 @@ npm install @vaporsoft-dev/design-system
 - `data-theme` is `light` or `dark`, on `<html>` or on any wrapper.
 - Colours, when you draw something yourself: `var(--ink)`. The names are the same as for XAML, in lower case with dashes: `--line-strong`.
 - The script makes controls respond. It needs no setup, also for content added later. A `drop` gives its files with the event `vs:files`, and `vsFiles.open` asks for files your app lists; see the README of FileDrop and FilePicker. `vsDialog.open(dialog)` shows a `dlg` over the page and gives the `value` of the button that was pressed.
+- A menu, popover, calendar, drawer or palette opens from a button with `aria-haspopup="menu"` or `"dialog"`: write the part `hidden` right after it, or name it in `aria-controls`. `data-menu="id"` opens a menu by the other mouse button. `data-tip="Copy"` is a tooltip, `data-card="id"` a HoverCard, and `vsToast.show('Saved', { action: 'Undo', run })` a toast.
+- Controls send `change`. `vsValue.get(el)` and `vsValue.set(el, value)` read and set the ones that are not an `<input>`, and `data-name` sends them with a form.
 - An icon by name: `<svg class="i" aria-hidden="true"><use href="node_modules/@vaporsoft-dev/design-system/icons/glyphs.svg#search-16"/></svg>`. Leave out `-16` above 20 px. The file must come from the same site as the page.
 
 Which component:

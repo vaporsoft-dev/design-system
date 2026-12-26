@@ -1,5 +1,10 @@
 <p>Toasts confirm what just happened in one line, bottom centre, for 4 s (errors stay until dismissed). They may carry one action such as Undo. For page-wide news use the Banner.</p>
 <ul><li><strong>Use it for</strong> a result that needs an action, such as undo or retry.</li><li><strong>Not for</strong> a simple confirmation; use Toast.</li></ul>
+<h3>Behaviour</h3>
+<p>With <code>js/vaporsoft.js</code>:</p>
+<pre><code>vsToast.show('3 files deleted', { action: 'Undo', run: restore });
+vsToast.show('Export failed', { kind: 'error', action: 'Retry', run: exportAgain });</code></pre>
+<p><code>kind</code> is <code>ok</code> or <code>error</code>. One with an action shows for 4 s, an error until someone closes it. <code>ms</code> sets another time, <code>0</code> for none.</p>
 <h3>Styles</h3>
 <p>Notices are toasts: add one class to <code>.toast</code>. The motion styles are listed on Toast.</p>
 <table><thead><tr><th>Class</th><th>Look</th><th>Use</th></tr></thead><tbody><tr><td><code>.toast</code></td><td>Paper text on ink</td><td>The default</td></tr><tr><td><code>.sv-paper</code></td><td>Ink text on panel in a hairline</td><td>Dark apps and over media</td></tr><tr><td><code>.sv-edge</code></td><td>A 3 px edge in the state colour</td><td>When success and failure must be told apart at a glance</td></tr><tr><td><code>.sv-band</code></td><td>Square band across the bottom of the window</td><td>Mobile and full-screen tools</td></tr></tbody></table>

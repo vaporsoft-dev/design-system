@@ -5,6 +5,14 @@ Underline tabs switch views inside a page: 40 px, a 2 px carmine line under the 
 - **Use it for** two to six views of the same thing.
 - **Not for** steps in an order; use Stepper. One choice in a form; use ButtonGroup.
 
+## Behaviour
+
+With `js/vaporsoft.js`, on a `role="tablist"`:
+
+- `aria-controls` on a tab names its page, a `<div class="tabp" role="tabpanel">`. The script shows the one of the selected tab and hides the others.
+- The tabs are one stop for Tab. Left and Right go along them, Up and Down through vertical ones, Home and End to the ends.
+- `change` on the `.tabs` says that a person went to another one.
+
 ## Styles
 
 Add one class to `.tabs`. `.v` (vertical) and `.of` (overflow) combine with any look.

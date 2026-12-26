@@ -1,5 +1,10 @@
 <p>Ink on paper (paper on ink in dark), 12.5 px, 4 px corners, a small pointer. Shows after 500 ms on hover and at once on focus; never holds anything you must read or press. Add the shortcut as a key.</p>
 <ul><li><strong>Use it for</strong> naming an icon button, or the full text of a cut one.</li><li><strong>Not for</strong> anything people must read; use Callout.</li></ul>
+<h3>Behaviour</h3>
+<p>With <code>js/vaporsoft.js</code>, <code>data-tip</code> on a control is enough, and <code>data-tip-keys</code> adds its shortcut:</p>
+<pre><code>&lt;button class="btn ic" type="button" aria-label="Copy" data-tip="Copy" data-tip-keys="Ctrl C"&gt;…&lt;/button&gt;</code></pre>
+<p>For a tip with a style, write a <code>.tip</code> with an <code>id</code> and <code>hidden</code>, and name it in the <code>aria-describedby</code> of the control.</p>
+<ul><li>It shows after 500 ms of the pointer and at once for the keyboard. Next to one that shows, the next comes at once.</li><li>It goes with the pointer, with Esc and with a press. Touch shows none.</li><li>It is above the control, or below where there is no room.</li></ul>
 <h3>Styles</h3>
 <p>Add one class to <code>.tip</code>.</p>
 <table><thead><tr><th>Class</th><th>Look</th><th>Use</th></tr></thead><tbody><tr><td><code>.tip</code></td><td>Paper text on ink with a pointer</td><td>The default</td></tr><tr><td><code>.sv-paper</code></td><td>Ink on panel inside a hairline, framed pointer</td><td>Over dark surfaces and media</td></tr><tr><td><code>.sv-carmine</code></td><td>Paper text on carmine</td><td>One hint in a first-run tour</td></tr><tr><td><code>.sv-label</code></td><td>Mono capitals, no pointer</td><td>Icon buttons on toolbars</td></tr></tbody></table>

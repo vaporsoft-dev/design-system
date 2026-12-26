@@ -4,7 +4,7 @@ The full set beyond the four roles. Every button keeps the same skeleton (square
 
 - **Emphasis ladder**: primary (carmine), ink (solid ink, for dark-on-light toolbars), secondary (hairline), outline carmine, ghost, link. Use one primary per view.
 - **Danger** has a quiet form (carmine text on hairline) for menus and a loud form (vermilion fill) for the confirm step.
-- **Hold to confirm**: for deletes; a carmine fill crosses the button while it is held (1.2 s), then the action runs.
+- **Hold to confirm**: for deletes; a carmine fill crosses the button while it is held (1.2 s), then the action runs. See HoldButton.
 - **Keyboard hint** puts the shortcut in kbd chips on the right; **count** puts a mono count in a tinted cell.
 - **Menu and split**: a chevron half joined by a 1 px seam; **more** is a square ⋯ button.
 - **Toggle** buttons fill ink when pressed (`aria-pressed`); a star toggle turns carmine.

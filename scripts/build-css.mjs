@@ -54,7 +54,7 @@ function owners(order) {
   const used = {}; // class -> components whose snippet uses it
   for (const n of comps) for (const c of new Set(classesOf(snip[n]))) (used[c] ||= []).push(n);
   // 0. Classes many components start with, named here so they are where people look for them.
-  const own = { i: 'core', dot: 'core', btn: 'Button', iw: 'TextField', xb: 'TextField' };
+  const own = { i: 'core', dot: 'core', ib2: 'core', btn: 'Button', d: 'Button', dq: 'Button', iw: 'TextField', xb: 'TextField' };
   // 1. A class on a snippet's top-level element belongs to that component.
   for (const n of comps) for (const c of rootClassesOf(snip[n])) own[c] ||= n;
   for (const [c, users] of Object.entries(used)) {

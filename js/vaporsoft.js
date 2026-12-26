@@ -1,12 +1,11 @@
-/* Vaporsoft design system · behaviour layer (v12, 22 Dec 2026)
- * One small script that makes the static component markup respond:
- * segmented groups, tabs, checkboxes, radios, switches, chips, options,
- * accordions, steppers, removable chips, dismissable messages, copy
- * buttons, sliders, the compare slider, scroll rails, the date picker,
- * the pager, window chrome, the theme switch, selects, code inputs and
- * tag inputs, file drops and the file picker. Event delegation on the document, so it
- * works for markup added later. No dependencies. Load once:
+/* Vaporsoft design system · behaviour layer
+ * One script that makes the static markup of the components respond. It finds
+ * them by their classes, also the ones added to the page later, and needs no
+ * setup and no other library. Load it once:
  *   <script src="js/vaporsoft.js" defer></script>
+ * docs/USING.md says how parts open and how values are read and sent. For code:
+ * vsPop, vsDialog, vsToast, vsPalette, vsValue, vsData, vsFiles, vsMotion and
+ * those of single components, each described above its part of this file.
  */
 (function () {
   if (window.__vaporsoftBehaviour) return;
@@ -988,9 +987,9 @@
   function tell(el, name, detail) { el.dispatchEvent(new CustomEvent(name, { bubbles: true, detail: detail })); }
 
   // ---- Parts that open ------------------------------------------------------------
-  // A button with aria-haspopup="menu" or "dialog" opens the part that its aria-controls names, or the one right
-  // after it: a menu (.mnu), a popover (.pop), a calendar (.cal), or a <dialog>. Esc, a press elsewhere and the button
-  // itself close it, and the focus goes back. vsPop.open(el, button) and vsPop.close(el) do it from code.
+  // A button with aria-haspopup="menu" or "dialog" opens the part that its aria-controls names, or the one right after it,
+  // or after the text field it stands in: a menu (.mnu), a popover (.pop), a calendar (.cal), or a <dialog>. Esc, a press
+  // elsewhere and the button itself close it, and the focus goes back. vsPop.open(el, button) and vsPop.close(el) do it from code.
   var floats = []; // what floats over the page, the last one on top
   function floatOf(el) { return floats.filter(function (f) { return f.el === el; })[0]; }
   // Above everything, also where a parent clips it or has a blur. Without popovers it is only fixed.
@@ -1063,12 +1062,12 @@
   }, true);
 
   function opened(key) {
-    var id = key.getAttribute('aria-controls'), el = id ? doc.getElementById(id) : key.nextElementSibling;
+    var id = key.getAttribute('aria-controls'), el = id ? doc.getElementById(id) : key.nextElementSibling || closest(key, '.iw') && closest(key, '.iw').nextElementSibling;
     return el && el.matches('.mnu,.pop,.cal,dialog,[role=menu],[role=dialog]') ? el : null;
   }
   function popOpen(el, key) {
     var typed = el.matches('.cal') && key && calField(key); if (typed && typed.value.trim()) calRead(el, typed);
-    var f = floatOpen(el, { at: key, key: key, gap: el.matches('.pop') ? 10 : 4 });
+    var f = floatOpen(el, { at: typed ? closest(key, '.iw') : key, key: key, gap: el.matches('.pop') ? 10 : 4 });
     var first = el.querySelector('[autofocus],.cal-g [tabindex="0"]') || el.querySelector('a[href],button:not(:disabled),input:not(:disabled),select,textarea,[tabindex="0"]');
     if (!first) { if (!el.hasAttribute('tabindex')) el.tabIndex = -1; first = el; }
     first.focus({ preventScroll: true }); return f;
@@ -1155,6 +1154,8 @@
     var back = area.contains(doc.activeElement) ? doc.activeElement : null; // the element that had the keys gets them back
     menuOpen(m, null, null, { at: { left: x, right: x, top: y, bottom: y, width: 0, height: 0 }, gap: 0, back: back });
   });
+
+  each('ckx', function (box) { if (!box.firstChild && box.parentElement.getAttribute('aria-checked') === 'true') box.innerHTML = CHECK; });
 
   // ---- Tooltip and HoverCard ------------------------------------------------------
   // data-tip="Copy" on a control shows a tip, with data-tip-keys="Ctrl C" its shortcut. A .tip of your own is named by
@@ -1696,7 +1697,7 @@
   var KEYCAPS = { ArrowUp: '\u2191', ArrowDown: '\u2193', ArrowLeft: '\u2190', ArrowRight: '\u2192', Enter: '\u21b5', Meta: /Mac|iPhone|iPad/.test(navigator.platform) ? '\u2318' : 'Win', Delete: 'Del', Escape: 'Esc', PageUp: 'PgUp', PageDown: 'PgDn' };
   function recShow(el, on) {
     var v = el.getAttribute('data-value') || '', k = el.querySelector('.rc7-k'), r = el.querySelector('.rc7-r'), caps = v.split('+').filter(Boolean).map(function (n) { return KEYCAPS[n] || n; });
-    k.textContent = ''; caps.forEach(function (n) { k.append(make('kbd', 'kbd', n)); }); if (!caps.length) k.textContent = 'None';
+    k.textContent = on ? 'Press the keys' : caps.length ? '' : 'None'; if (!on) caps.forEach(function (n) { k.append(make('kbd', 'kbd', n)); });
     r.textContent = on ? '' : 'Change'; if (on) r.append(make('i'), 'Rec');
     el.classList.toggle('is-rec', !!on); el.setAttribute('aria-label', el.__label + ': ' + (on ? 'press the keys' : caps.join(' ') || 'None'));
   }
@@ -1734,7 +1735,6 @@
     function start() { if (disabled(b) || b.classList.contains('is-held')) return; var ms = +b.getAttribute('data-hold') || 1200; b.style.setProperty('--hold', ms + 'ms'); b.classList.add('is-held'); t = setTimeout(function () { stop(); rest(); tell(b, 'vs:hold'); }, ms); }
     b.addEventListener('pointerdown', function (e) { if (!e.button) start(); });
     ['pointerup', 'pointerleave', 'pointercancel', 'blur', 'contextmenu'].forEach(function (n) { b.addEventListener(n, stop); });
-    doc.addEventListener('pointerup', stop);
     b.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) start(); } });
     b.addEventListener('keyup', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); stop(); } });
     b.addEventListener('click', function (e) {

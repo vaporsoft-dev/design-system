@@ -2,6 +2,29 @@
 
 Every package (npm `@vaporsoft-dev/design-system`, NuGet `Vaporsoft.DesignSystem.Wpf`, `Vaporsoft.DesignSystem.WinUI` and `Vaporsoft.DesignSystem.Avalonia`) shares one version, the one in `package.json`, tagged `v<version>` when released. Each change that raises the version adds its lines under that version's heading (see README, Versions).
 
+## 0.8.0-alpha
+
+The web parts that were only drawn now work, by mouse, by touch and by keyboard, and tell a screen reader what they are. The apps follow in 0.9.0-alpha.
+
+- **They open:** Menu (with menus in it, checks and the other mouse button), Popover, Drawer, Tooltip, HoverCard, Toast and Notice, CommandPalette, and the menu of the Header on a phone. A button and the part after it are enough.
+- **DatePicker** knows the calendar: the right days in every month, a range, limits, a list of times, and a text field that opens it and reads what is typed.
+- **Forms send every control:** checkbox, radio, switch, select, slider, range, stepper, date, tags. Give it a `data-name`. All of them send `change`, and `vsValue` reads and sets them.
+- **Sliders and steppers** have limits and steps. A stepper repeats while it is held.
+- **Six drawings are components now:** Combobox (one or several out of a long list, also from a server), ShortcutRecorder, PathField, UnitField, HoldButton and ConfirmButton.
+- **Table** sorts, chooses rows, and has columns people can drag wider.
+- **Tabs** show their pages, and **TableOfContents** follows the page.
+- **DiffView** folds what did not change and goes from change to change. **DataInspector** shows any value, folds it and copies a path. **CompareSlider** has keys. **TextArea** grows with its text and counts.
+- **One rule for touch** in the notes: a control keeps its size, and on a page made for fingers the target around it is 44 px tall.
+
+What you have to change:
+
+| Before | Now |
+| --- | --- |
+| A `<div class="drw">` that you showed yourself | `<dialog class="drw">`. The `div` is still drawn, for pictures of it |
+| A `<div class="cp7">` with a drawn cursor | `<dialog class="cp7">` with an `<input class="cp7-q">` |
+| A NumberStepper above 100 went in steps of 50 | It goes in steps of 1; `data-step="50"` brings the old way back |
+| The label of a `th[aria-sort]` was its text | The script puts it into a button |
+
 ## 0.7.1-alpha
 
 - **New window keys in Chamber**, on the web, in Avalonia, WPF and WinUI 3. They were one solid and two empty boxes of 12 px that showed their signs only under the pointer. Now they are three filled squares of 20 px, each with its sign: carmine for close, grey for the others. They show hover, press, focus and a window that is not in use.

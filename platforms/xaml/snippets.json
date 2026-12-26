@@ -104,6 +104,11 @@
   "wpf": "components/ColorPicker/snippet.wpf.xaml",
   "avalonia": "components/ColorPicker/snippet.avalonia.axaml"
  },
+ "Combobox": {
+  "status": "converted",
+  "wpf": "components/Combobox/snippet.wpf.xaml",
+  "avalonia": "components/Combobox/snippet.avalonia.axaml"
+ },
  "Command": {
   "status": "converted",
   "wpf": "components/Command/snippet.wpf.xaml",
@@ -123,6 +128,11 @@
   "status": "converted",
   "wpf": "components/CompareView/snippet.wpf.xaml",
   "avalonia": "components/CompareView/snippet.avalonia.axaml"
+ },
+ "ConfirmButton": {
+  "status": "converted",
+  "wpf": "components/ConfirmButton/snippet.wpf.xaml",
+  "avalonia": "components/ConfirmButton/snippet.avalonia.axaml"
  },
  "CopyButton": {
   "status": "converted",
@@ -349,6 +359,11 @@
   "wpf": "components/Header/snippet.wpf.xaml",
   "avalonia": "components/Header/snippet.avalonia.axaml"
  },
+ "HoldButton": {
+  "status": "converted",
+  "wpf": "components/HoldButton/snippet.wpf.xaml",
+  "avalonia": "components/HoldButton/snippet.avalonia.axaml"
+ },
  "HoverCard": {
   "status": "converted",
   "wpf": "components/HoverCard/snippet.wpf.xaml",
@@ -469,6 +484,11 @@
   "wpf": "components/Panel/snippet.wpf.xaml",
   "avalonia": "components/Panel/snippet.avalonia.axaml"
  },
+ "PathField": {
+  "status": "converted",
+  "wpf": "components/PathField/snippet.wpf.xaml",
+  "avalonia": "components/PathField/snippet.avalonia.axaml"
+ },
  "PixelCanvas": {
   "status": "converted",
   "wpf": "components/PixelCanvas/snippet.wpf.xaml",
@@ -568,6 +588,11 @@
   "status": "converted",
   "wpf": "components/SettingsRow/snippet.wpf.xaml",
   "avalonia": "components/SettingsRow/snippet.avalonia.axaml"
+ },
+ "ShortcutRecorder": {
+  "status": "converted",
+  "wpf": "components/ShortcutRecorder/snippet.wpf.xaml",
+  "avalonia": "components/ShortcutRecorder/snippet.avalonia.axaml"
  },
  "ShortcutSheet": {
   "status": "converted",
@@ -713,6 +738,11 @@
   "status": "converted",
   "wpf": "components/TreeView/snippet.wpf.xaml",
   "avalonia": "components/TreeView/snippet.avalonia.axaml"
+ },
+ "UnitField": {
+  "status": "converted",
+  "wpf": "components/UnitField/snippet.wpf.xaml",
+  "avalonia": "components/UnitField/snippet.avalonia.axaml"
  },
  "UpdatePrompt": {
   "status": "converted",

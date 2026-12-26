@@ -39,7 +39,7 @@ for (const name of readdirSync(join(root, 'components')).sort()) {
   }
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
   for (const id of ids) {
-    const ref = new RegExp(`(for|aria-labelledby|aria-describedby|aria-controls|list|form|href)="[^"]*\\b#?${id}\\b`);
+    const ref = new RegExp(`(for|aria-labelledby|aria-describedby|aria-controls|list|form|href|data-card|data-menu|data-opens)="[^"]*\\b#?${id}\\b`);
     if (!ref.test(html)) say(`id "${id}" that nothing points at`);
   }
   for (const [, list] of html.matchAll(/\sclass="([^"]*)"/g)) {

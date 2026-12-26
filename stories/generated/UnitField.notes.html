@@ -1,0 +1,4 @@
+<p>A number, its unit in mute and two small steps at the end. The number is an <code>&lt;input type="number"&gt;</code>, so a form sends it.</p>
+<ul><li><strong>Use it for</strong> an exact number people type: a width, a delay, a rate.</li><li><strong>Not for</strong> a small count; use NumberStepper. A value found by feel; use Slider.</li></ul>
+<h3>Behaviour</h3>
+<ul><li><code>min</code>, <code>max</code> and <code>step</code> on the input are its limits. A number past them goes to the nearest one when the focus leaves.</li><li>The arrow keys step it. The two buttons do the same for the pointer and repeat while they are held.</li><li><code>input</code> and <code>change</code> come from the input as always.</li><li>Put the unit in the name too, for people who hear it: <code>aria-label="Width in pixels"</code>.</li></ul>

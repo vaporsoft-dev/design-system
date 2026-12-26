@@ -1,2 +1,5 @@
 <p>For settings files, API responses and NFTY metadata. Mono rows with a toggle, keys in indigo, strings in green, numbers in gold, booleans in carmine. Hover a row to copy its path. Collapsed objects show their size.</p>
 <ul><li><strong>Use it for</strong> JSON that people look into.</li><li><strong>Not for</strong> settings people change; use FormSection.</li></ul>
+<h3>Behaviour</h3>
+<p>With <code>js/vaporsoft.js</code>, <code>vsData.show(el, value)</code> writes any value into a <code>.ji</code>, open two levels deep. <code>{ open: 1 }</code> opens fewer.</p>
+<ul><li>A press on the triangle, or Enter, opens and shuts what is in a row.</li><li>The copy key copies the path of the row, as <code>sensors[0].name</code>.</li><li>Markup you write yourself works too: <code>--d</code> on a row is its depth.</li></ul>

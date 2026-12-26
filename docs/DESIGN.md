@@ -87,18 +87,18 @@ Icon and mark colours: light tiles are `brand-paper` #f2ede6 with `brand-ink` #0
 
 - Text 4.5:1 or better on its ground in both themes; borders and focus rings 3:1.
 - Focus: a 2px `carmine` outline, 2px offset, on everything focusable.
-- Touch targets 44px tall (36px for `sm` buttons inside dense panels).
+- Touch: on a page made for fingers, the target is 44px tall. The control keeps its size (32px, or `lg` at 40px) and the row or the space around it makes the rest. In a desktop app the control itself is the target.
 - Snap scrolling relaxes to proximity on short or narrow screens, and every animation stops under reduced motion.
 
 ## Component map
 
-169 cards in 12 sections, in this order on the page. Each section opens with a section card (Foundations, Iconography and so on) that lists its subsections; those opening cards are headers, not components. Every card shows one theme and follows the page’s Light and Dark switch, and opens with its section, subsection, plate id and a one-line summary.
+175 cards in 12 sections, in this order on the page. Each section opens with a section card (Foundations, Iconography and so on) that lists its subsections; those opening cards are headers, not components. Every card shows one theme and follows the page’s Light and Dark switch, and opens with its section, subsection, plate id and a one-line summary.
 
 - **01 Foundations** (基, `Foundations`): Brand: Logo, ProductMark, Seal, Motifs, Swatch; Colour: Palette, Contrast; Type and kanji: TypeScale, KanjiSet; Space and form: Spacing, Grid, Divider, CornersDepth; Motion: Motion, MotionKit, MotionSets
 - **02 Icons and glyphs** (印, `Iconography`): Rules: IconRules, GlyphRules; Glyphs: GlyphsInterface, GlyphsNavigation, GlyphsEditing, GlyphsFiles, GlyphsCommunication, GlyphsMedia, GlyphsDevices, GlyphsCharts, GlyphsDevelopment, GlyphsStatus, GlyphsSecurity, GlyphsCommerce, GlyphsPeople, GlyphsTime, GlyphsLayout, GlyphsVaporsoft; File icons: FileIconsCode, FileIconsExecutables, FileIconsData, FileIconsDocuments, FileIconsImages, FileIconsMedia, FileIconsArchives, FileIconsSystem, FileIconsSecurity; Folders, places and apps: FolderIcons, PlaceIcons, AppIcons; Brand graphics: BrandBanners
-- **03 Actions** (動, `Actions`): Buttons: Button, ButtonKit, ButtonGallery, ButtonGroup, CopyButton; Links and keys: Link, Kbd, ThemeToggle
+- **03 Actions** (動, `Actions`): Buttons: Button, ButtonKit, ButtonGallery, ButtonGroup, CopyButton; Links and keys: Link, Kbd, ThemeToggle; Buttons that ask first: HoldButton, ConfirmButton
 - **04 Controls** (器, `Controls`): Control kit: ControlKit, ControlSizes, ControlStates
-- **05 Forms** (書, `Forms`): Text entry: TextField, TextArea, SearchField, CodeInput, NumberStepper; Choices: Choice, Select, Slider, DatePicker, ColorPicker, TagInput; Form layout: FormSection, FileDrop; Ranges, sizes and colours: RangeSlider, SizeField
+- **05 Forms** (書, `Forms`): Text entry: TextField, TextArea, SearchField, CodeInput, NumberStepper; Choices: Choice, Select, Slider, DatePicker, ColorPicker, TagInput; Form layout: FormSection, FileDrop; Ranges, sizes and colours: RangeSlider, SizeField; Search, keys and paths: Combobox, ShortcutRecorder, PathField, UnitField
 - **06 Navigation** (道, `Navigation`): Site: Header, Footer, TableOfContents; In page: Tabs, Accordion, Breadcrumb, Stepper; Paging and filters: Pager, Pagination, FilterBar
 - **07 Data** (数, `Data`): Tables and lists: Table, List, DetailList, TreeView, ViewTypes; Charts and figures: Chart, ChartKit, StatBlock, LanguageBar, SpecChip, FlowDiagram; Status and progress: StatusIndicator, Progress, Loader, LoaderKit, Skeleton, EmptyState; Activity and people: ActivityList, Timeline, Avatar, Tooltip, CompareSlider; Pictures and 3D: PixelCanvas, Gallery, ViewFrame; Order: Reorder
 - **08 Badges and tags** (標, `Badges`): Badges and tags: Badge, Tag, LanguageChip, PlatformBadge, RepoBadge

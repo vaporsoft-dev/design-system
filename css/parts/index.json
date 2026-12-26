@@ -200,6 +200,18 @@
    "file": "theme-toggle.min.css",
    "needs": []
   },
+  "HoldButton": {
+   "file": "hold-button.min.css",
+   "needs": [
+    "Button"
+   ]
+  },
+  "ConfirmButton": {
+   "file": "confirm-button.min.css",
+   "needs": [
+    "Button"
+   ]
+  },
   "TextField": {
    "file": "text-field.min.css",
    "needs": []
@@ -249,7 +261,6 @@
    "file": "color-picker.min.css",
    "needs": [
     "TextField",
-    "Tooltip",
     "Notice"
    ]
   },
@@ -284,9 +295,32 @@
    "file": "size-field.min.css",
    "needs": [
     "TextField",
-    "Tooltip",
     "Notice"
    ]
+  },
+  "Combobox": {
+   "file": "combobox.min.css",
+   "needs": [
+    "TextField"
+   ]
+  },
+  "ShortcutRecorder": {
+   "file": "shortcut-recorder.min.css",
+   "needs": [
+    "Kbd",
+    "TextField"
+   ]
+  },
+  "PathField": {
+   "file": "path-field.min.css",
+   "needs": [
+    "Button",
+    "TextField"
+   ]
+  },
+  "UnitField": {
+   "file": "unit-field.min.css",
+   "needs": []
   },
   "Header": {
    "file": "header.min.css",
@@ -457,8 +491,7 @@
   "ViewFrame": {
    "file": "view-frame.min.css",
    "needs": [
-    "Button",
-    "Tooltip"
+    "Button"
    ]
   },
   "Reorder": {
@@ -499,7 +532,6 @@
    "file": "media-card.min.css",
    "needs": [
     "FileDrop",
-    "Tooltip",
     "FeatureCard"
    ]
   },
@@ -626,7 +658,6 @@
     "TextField",
     "SearchField",
     "Breadcrumb",
-    "Tooltip",
     "AppWindow",
     "WindowChrome",
     "Sidebar",
@@ -639,8 +670,7 @@
    "file": "panel.min.css",
    "needs": [
     "MotionSets",
-    "Button",
-    "Tooltip"
+    "Button"
    ]
   },
   "SplitPane": {
@@ -670,7 +700,6 @@
    "needs": [
     "MotionSets",
     "Button",
-    "Tooltip",
     "Notice"
    ]
   },
@@ -684,8 +713,7 @@
    "file": "dialog.min.css",
    "needs": [
     "MotionSets",
-    "Button",
-    "Tooltip"
+    "Button"
    ]
   },
   "FilePicker": {
@@ -697,7 +725,6 @@
     "TextField",
     "Select",
     "Breadcrumb",
-    "Tooltip",
     "Sidebar",
     "Notice"
    ]
@@ -707,7 +734,6 @@
    "needs": [
     "MotionSets",
     "Button",
-    "Tooltip",
     "Panel"
    ]
   },
@@ -758,7 +784,6 @@
    "file": "notification-centre.min.css",
    "needs": [
     "Header",
-    "Tooltip",
     "FeatureCard",
     "Panel"
    ]
