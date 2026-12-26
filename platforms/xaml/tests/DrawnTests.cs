@@ -420,6 +420,21 @@ public class PaletteTests
     }
 
     [AvaloniaFact]
+    public void It_fits_in_a_small_window()
+    {
+        var palette = Make(out _);
+        using var stage = new Stage(palette);
+        palette.Query = "exp";
+        Stage.Run();
+        palette.Query = null;
+        Stage.Run();
+        Assert.Equal(3, Rows(palette).Length);
+        var last = palette.Texts()[^1];
+        Assert.EndsWith("results", last);
+        Assert.True(stage.Bounds(palette.All<TextBlock>().First(t => t.Text == last)).Bottom <= 280);
+    }
+
+    [AvaloniaFact]
     public void Bindings_of_a_command_reach_the_page()
     {
         var item = new CommandItem();

@@ -37,7 +37,7 @@ function property(owner, name, [type, value, text, mode, coerce], holds) {
   // One or more controls, written one after the other in XAML.
   if (type === 'controls') return `    /// <summary>Defines the <see cref="${name}"/> property.</summary>\n` +
     `    public static readonly DirectProperty<${owner}, Controls> ${name}Property = AvaloniaProperty.RegisterDirect<${owner}, Controls>(nameof(${name}), o => o.${name});\n` +
-    `    /// <summary>${esc(text)}</summary>\n` +
+    `    /// <summary>${esc(text)}</summary>\n${holds === name ? '    [Content]\n' : ''}` +
     `    public Controls ${name} { get; } = [];\n`;
   const cs = Array.isArray(type) ? enumOf(type) : TYPES[type];
   if (!cs) throw new Error(`kit.mjs: ${owner}.${name} has the unknown type ${type}`);

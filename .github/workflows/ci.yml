@@ -137,7 +137,7 @@ jobs:
           key: nuget-${{ runner.os }}-${{ hashFiles('platforms/xaml/**/*.csproj', 'scripts/xaml/winuicheck/*.csproj') }}
           restore-keys: nuget-${{ runner.os }}-
       - name: Run the WPF controls and snippets
-        run: dotnet run --project scripts/xaml/wpfcheck -- .
+        run: dotnet run --project scripts/xaml/wpfcheck -- . --shots "${{ runner.temp }}/pictures/wpf"
       - name: Build the WPF recipes with the packed package
         shell: bash
         run: |
@@ -155,7 +155,14 @@ jobs:
       # into an app that does not start.
       - name: Run the WinUI controls and the sample app from the package
         if: ${{ !cancelled() && steps.winui.outcome == 'success' }}
-        run: node scripts/xaml/winuicheck/run.mjs --package dist
+        run: node scripts/xaml/winuicheck/run.mjs --package dist --shots "${{ runner.temp }}/pictures/winui"
+      # What the checks saw, to look at without a Windows computer.
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: windows-pictures
+          path: ${{ runner.temp }}/pictures/
+          retention-days: 14
       - name: Build the WinUI recipes with the packed package
         shell: bash
         run: |

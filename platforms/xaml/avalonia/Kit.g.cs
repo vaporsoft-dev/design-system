@@ -3380,6 +3380,7 @@ public partial class CommandPalette : Drawn
     /// <summary>Defines the <see cref="Items"/> property.</summary>
     public static readonly DirectProperty<CommandPalette, Controls> ItemsProperty = AvaloniaProperty.RegisterDirect<CommandPalette, Controls>(nameof(Items), o => o.Items);
     /// <summary>The commands.</summary>
+    [Content]
     public Controls Items { get; } = [];
 
     /// <summary>Defines the <see cref="ItemsSource"/> property.</summary>
