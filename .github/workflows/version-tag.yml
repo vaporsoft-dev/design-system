@@ -1,0 +1,27 @@
+# The release run of ci.yml makes the tags, and checks the version before it
+# does. This checks a tag that someone pushes by hand: it has to be v and the
+# version in package.json, on a commit of main. GitHub refuses a name that
+# isn't a version, but not one that is the wrong version.
+name: Version tag
+
+on:
+  push:
+    tags: ['**']
+
+permissions:
+  contents: read
+
+jobs:
+  version-tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node scripts/version.mjs --tag "$TAG"
+        env:
+          TAG: ${{ github.ref_name }}
+      - run: git merge-base --is-ancestor HEAD origin/main

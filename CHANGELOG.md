@@ -1,6 +1,6 @@
 # Changelog
 
-Every package (npm `@vaporsoft-dev/design-system`, NuGet `Vaporsoft.DesignSystem.Wpf`, `Vaporsoft.DesignSystem.WinUI` and `Vaporsoft.DesignSystem.Avalonia`) shares one version, the one in `package.json`, tagged `v<version>` when released. Each change that raises the version adds its lines under that version's heading (see README, Versions).
+Every package (npm `@vaporsoft-dev/design-system`, NuGet `Vaporsoft.DesignSystem.Wpf`, `Vaporsoft.DesignSystem.WinUI` and `Vaporsoft.DesignSystem.Avalonia`) shares one version, the one in `package.json`, tagged `v<version>` when released. Each change that raises the version adds its lines under that version's heading (see CONTRIBUTING.md, Versions).
 
 ## 0.9.0-alpha
 

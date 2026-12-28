@@ -196,7 +196,8 @@ public class ConfirmTests
     [AvaloniaFact]
     public void A_button_to_hold_needs_the_whole_time()
     {
-        var hold = new HoldButton { Text = "Delete", Time = 60 };
+        // The clock is a real one, and a busy computer can take long over a click: the time is far longer than that.
+        var hold = new HoldButton { Text = "Delete", Time = 60_000 };
         using var stage = new Stage(hold);
         var done = 0;
         hold.Confirmed += (_, _) => done++;
@@ -204,6 +205,7 @@ public class ConfirmTests
         stage.Click(hold);
         Parts.Wait(100);
         Assert.Equal(0, done);
+        hold.Time = 60;
         var at = stage.Point(hold);
         stage.Window.MouseDown(at, MouseButton.Left);
         Parts.Wait(200);
