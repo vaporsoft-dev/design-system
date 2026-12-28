@@ -5,14 +5,17 @@
 // platforms/xaml/Directory.Build.props for the NuGet packages. It is set by
 // hand and raised with the work that needs it, and follows Semantic
 // Versioning 2.0.0 with an optional alpha, beta or rc label: 0.0.1-alpha,
-// 0.2.0-beta.3, 1.0.0-rc.1, 1.0.0. Its git tag always adds a v in front
-// (v0.0.1-alpha); the version itself never has one.
+// 0.2.0-beta.3, 1.0.0-rc.2, 1.0.0. A number repeats a label, so it starts at
+// 2. Its git tag always adds a v in front (v0.0.1-alpha); the version itself
+// never has one.
 //
 //   node scripts/version.mjs            prints the version after checking that
 //                                       it is well formed, that package.json,
 //                                       package-lock.json and the NuGet props
 //                                       agree, and that CHANGELOG.md has a
 //                                       section named after it.
+//   node scripts/version.mjs --tag <tag>
+//                                       also stops when the tag isn't v<version>.
 //   node scripts/version.mjs --release  also stops when tag v<version> already
 //                                       points at another commit, or when the
 //                                       version is lower than one on npm or
@@ -37,9 +40,14 @@ const problems = [];
 
 const pkg = JSON.parse(read('package.json'));
 const { version } = pkg;
-const RULE = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-(alpha|beta|rc)(?:\.(0|[1-9]\d*))?)?$/;
+const RULE = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-(alpha|beta|rc)(?:\.([2-9]|[1-9]\d+))?)?$/;
 if (!RULE.test(version)) {
-  problems.push(`package.json version "${version}" breaks the versioning rules: use MAJOR.MINOR.PATCH with an optional -alpha, -beta or -rc label and number, such as 0.0.1-alpha or 0.2.0-beta.3, with no v in front`);
+  problems.push(`package.json version "${version}" breaks the versioning rules: use MAJOR.MINOR.PATCH with an optional -alpha, -beta or -rc label, and .2, .3 and so on to repeat one, such as 0.0.1-alpha or 0.2.0-beta.3, with no v in front`);
+}
+
+const at = process.argv.indexOf('--tag');
+if (at > 0 && process.argv[at + 1] !== `v${version}`) {
+  problems.push(`the tag is ${process.argv[at + 1]}, but the version is v${version}`);
 }
 
 const lock = JSON.parse(read('package-lock.json'));
@@ -54,7 +62,7 @@ if (props !== version) {
 const headings = read('CHANGELOG.md').split('\n').filter((l) => l.startsWith('## ')).map((l) => l.slice(3).trim());
 if (!headings.includes(version)) problems.push(`CHANGELOG.md has no "## ${version}" section; add one with the change that raised the version`);
 
-// Semantic Versioning order: 1.0.0-alpha < 1.0.0-alpha.1 < 1.0.0-beta < 1.0.0-rc.1 < 1.0.0.
+// Semantic Versioning order: 1.0.0-alpha < 1.0.0-alpha.2 < 1.0.0-beta < 1.0.0-rc.2 < 1.0.0.
 export function compare(a, b) {
   const split = (v) => {
     const [core, pre] = v.split('-');
