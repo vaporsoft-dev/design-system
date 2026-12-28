@@ -67,33 +67,22 @@ Every push to `main` and every pull request runs `.github/workflows/ci.yml`: it 
 
 ### Versions
 
-All packages share one version, `version` in `package.json`, set by hand. `npm run xaml` copies it into the NuGet packages. It follows [Semantic Versioning 2.0.0](https://semver.org): `MAJOR.MINOR.PATCH`, optionally followed by `-alpha`, `-beta` or `-rc` and a number, such as `0.0.1-alpha`, `0.2.0-beta.3` or `1.0.0-rc.1`. Labels go alpha, beta, rc, then the plain release, and a repeated label is numbered (`1.0.0-beta`, then `1.0.0-beta.2`). The repo started at `0.0.0-alpha`.
-
-- PATCH: fixes only; nothing about how it is used changes.
-- MINOR: new features that break nothing.
-- MAJOR: breaking changes. Below 1.0, a breaking change raises MINOR instead.
-
-Raise the version in the same commit or pull request as the change, and add its lines under a `## <version>` heading in `CHANGELOG.md`. Each released version gets one git tag, `v<version>` (always with the v, such as `v0.0.1-alpha`), made on `main` by the release run. Tags are never moved or deleted.
-
-`scripts/version.mjs` runs in every build and stops it when the version breaks these rules, when `package.json`, `package-lock.json` and the NuGet props disagree, or when `CHANGELOG.md` has no section for the version. A release run also stops when tag `v<version>` already points at another commit, or when the version is lower than one on npm or NuGet, or already there without its tag on this commit.
+All packages share one version, `version` in `package.json`, set by hand and following [Semantic Versioning 2.0.0](https://semver.org). `CONTRIBUTING.md` has the rules for versions, tags and releases, and `scripts/version.mjs` holds every build to them.
 
 ### Releasing
 
 1. Make sure the version on `main` is the one to release and has its `CHANGELOG.md` section.
 2. Open Actions > CI > Run workflow on `main` and tick **release**. The run tags the commit `v<version>`, publishes the packages to every registry that is set up, and makes one GitHub release for the tag, titled exactly as the tag (`v0.0.1-alpha`), marked as a prerelease for alpha, beta and rc, with the packages attached.
 
-If a release stops halfway, running it again from the same commit finishes it.
+If a release stops halfway, running it again from the same commit finishes it. A published release can't be changed afterwards, so the run attaches the packages first and publishes last.
 
 A version that `main` has passed without a release can follow later: give the run the full SHA of its commit on `main` under **commit**, and tick **release** as well. Without **release** it only builds and checks that commit. The run follows the same rules, except that the version may be lower than a published one. On npm it gets the tag `previous`, so `latest` stays with the newest release, and it has no provenance statement, because that would name the commit of the run. Storybook stays as it is. Release missed versions oldest first.
 
 ### Repository rules
 
-Set in Settings > Rules > Rulesets. Bypass lists are empty unless noted.
+`main`, the version tags and the releases are protected on GitHub. `CONTRIBUTING.md` says how, and the rules themselves are in `.github/rulesets/`.
 
-1. **main: no force push or delete.** Default branch: restrict deletions, block force pushes.
-2. **main: pull request with CI.** Default branch: require a pull request (0 approvals) and the `build` status check. Organization admin and Repository admin may bypass, for small fixes pushed straight to `main`.
-3. **Protect version tags.** Tags `v*`: restrict updates, restrict deletions, block force pushes.
-4. **Version tags only.** All tags (`*`): restrict creations, excluding these patterns, so only valid version tags can be made: `v[0-9]*.[0-9]*.[0-9]`, `v[0-9]*.[0-9]*.[0-9][0-9]`, and `v[0-9]*.[0-9]*.[0-9]*-alpha`, `-beta` and `-rc`, each also with `.[0-9]*` after it.
+### Registries
 
 Publishing turns on per registry once it is set up:
 
