@@ -75,10 +75,15 @@ try {
   assert.equal(await evaluate('document.querySelector("#nav .item-nav-position").getAttribute("aria-live")'), 'polite');
   const width = await evaluate('document.getElementById("nav").getBoundingClientRect().width');
   assert.ok(width > 0 && width < 140, 'The two-item navigator fits a narrow detail heading.');
+  await waitForRender("const markup = await (await fetch('/components/ItemNavigator/snippet.html')).text();"
+    + "document.activeElement.blur(); surface.parentElement.style.cssText='padding:24px';"
+    + "surface.style.cssText='display:grid;grid-template-columns:repeat(2,246px);gap:12px;width:max-content';"
+    + "const title=surface.parentElement.querySelector('h2');title.style.margin='0 0 16px';title.textContent='One of several.';"
+    + "surface.innerHTML=[['Card selection','Example item B',3,1],['Detail heading','Twelve available items',12,11],['Single item','No other items',1,0],['Empty collection','Nothing to select',0,-1]].map(([title,text,count,index])=>'<dl class=\"spec\"><div><dt>'+title+'</dt><dd>'+text+'</dd><dd>'+markup.replace('data-item-count=\"3\"','data-item-count=\"'+count+'\"').replace('data-selected-index=\"0\"','data-selected-index=\"'+index+'\"')+'</dd></div></dl>').join('');");
   for (const theme of ['light','dark']) {
     await waitForRender('document.documentElement.dataset.theme = ' + JSON.stringify(theme));
     if (shots) {
-      const { result: { data } } = await call('Page.captureScreenshot', { format:'png', clip:{x:0,y:0,width:320,height:260,scale:1} });
+      const { result: { data } } = await call('Page.captureScreenshot', { format:'png', clip:{x:0,y:0,width:600,height:340,scale:1} });
       writeFileSync(join(shots, 'ItemNavigator-web-' + theme + '.png'), Buffer.from(data, 'base64'));
     }
   }

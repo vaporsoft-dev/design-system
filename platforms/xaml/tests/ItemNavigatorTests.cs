@@ -5,6 +5,8 @@ using Avalonia.Controls;
 using Avalonia.Data;
 using Avalonia.Headless.XUnit;
 using Avalonia.Input;
+using Avalonia.Layout;
+using Avalonia.Media;
 
 namespace Vaporsoft.Tests;
 
@@ -93,6 +95,56 @@ public class ItemNavigatorTests
         Assert.Equal(0, nav.SelectedIndex);
         stage.Click(next);
         Assert.Equal(1, model.Index);
+    }
+
+    [AvaloniaTheory]
+    [InlineData("Light", 660)]
+    [InlineData("Dark", 660)]
+    [InlineData("Light", 280)]
+    [InlineData("Dark", 280)]
+    public void Navigator_composes_with_cards_and_detail_headings_without_clipping(string theme, double width)
+    {
+        var selected = new ItemNavigator { ItemCount = 3, SelectedIndex = 1 };
+        var end = new ItemNavigator { ItemCount = 12, SelectedIndex = 11 };
+        var single = new ItemNavigator { ItemCount = 1 };
+        var empty = new ItemNavigator();
+        var examples = new WrapPanel { Orientation = Orientation.Horizontal };
+        var contents = new (string Title, string Text, ItemNavigator Navigator)[]
+        {
+            ("Card selection", "Example item B", selected), ("Detail heading", "Twelve available items", end),
+            ("Single item", "No other items", single), ("Empty collection", "Nothing to select", empty),
+        };
+        foreach (var (title, text, nav) in contents)
+        {
+            var name = new TextBlock { Text = text, Classes = { "value" }, TextWrapping = TextWrapping.Wrap };
+            var panel = new StackPanel { Spacing = 8, Children = { name, nav } };
+            examples.Children.Add(new SpecChip { Title = title, Width = 246, Margin = new Thickness(0, 0, 12, 12), Content = panel });
+        }
+        var surface = new StackPanel
+        {
+            Spacing = 10,
+            Children =
+            {
+                new TextBlock { Text = "ITEM NAVIGATOR", Classes = { "key" } },
+                new TextBlock { Text = "One of several.", Classes = { "h2" } },
+                examples,
+            }
+        };
+        using var stage = new Stage(surface, theme, width: width, height: width < 300 ? 580 : 340);
+        stage.Window.Padding = new Thickness(width < 300 ? 10 : 24);
+        stage.Window.Background = new SolidColorBrush(Stage.Token("Vs.Brush.Bg"));
+        Stage.Run();
+        foreach (var nav in new[] { selected, end, single, empty })
+        {
+            var p = stage.Part<TextBlock>(nav, "PART_Position");
+            var navBounds = stage.Bounds(nav);
+            Assert.InRange(navBounds.Right, 0, stage.Window.Bounds.Right);
+            Assert.InRange(navBounds.Bottom, 0, stage.Window.Bounds.Bottom);
+            Assert.True(stage.Bounds(p).Width > 0);
+            Assert.Equal(p.Text, AutomationProperties.GetName(p));
+        }
+        Assert.Equal("2 of 3", stage.Part<TextBlock>(selected, "PART_Position").Text);
+        RecipeTests.Keep(stage.Window, $"ItemNavigator-desktop-{theme.ToLowerInvariant()}-{(width < 300 ? "narrow" : "wide")}");
     }
 
     public sealed class Selection : INotifyPropertyChanged
