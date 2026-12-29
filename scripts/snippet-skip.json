@@ -25,6 +25,7 @@
   "SignInFlow": "Page example, not a template to copy",
   "Palette": "Reference chart of the colour tokens",
   "Contrast": "Reference table of text and ground pairings",
+  "ThemePalette": "Reference chart of the colours for themes of other programs",
   "TypeScale": "Reference of the type roles",
   "Spacing": "Reference of the spacing token scale",
   "Grid": "Column guides for the showcase, not a layout grid",

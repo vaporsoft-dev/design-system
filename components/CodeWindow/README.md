@@ -1,6 +1,6 @@
 # CodeWindow
 
-A window for code: title bar with three squares, file name, language tag and Copy; optional tabs; numbered lines; an optional footer. See **Code windows** for the syntax palette.
+A window for code: title bar with three squares, file name, language tag and Copy; optional tabs; numbered lines; an optional footer. See **Code windows** for the syntax palette and ThemePalette for all names of code colours.
 
 - **Use it for** a block of code with a file name.
 - **Not for** one command; use Command.

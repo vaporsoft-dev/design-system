@@ -1,5 +1,5 @@
 <Border xmlns:vs="clr-namespace:Vaporsoft;assembly=Vaporsoft.DesignSystem.Wpf" Background="{DynamicResource Vs.Brush.CodeBg}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="4" ClipToBounds="True">
-  <Grid TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.CodeInk}">
+  <Grid TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
     <Grid.RowDefinitions>
       <RowDefinition Height="Auto"/>
       <RowDefinition Height="*"/>
@@ -54,7 +54,7 @@
                 <Border Padding="0,0,15.6,0" Width="41.6" HorizontalAlignment="Left" Opacity="0.7">
                   <TextBlock Text="2" Foreground="{DynamicResource Vs.Brush.CodeComment}" LineHeight="22.1" TextAlignment="Right" HorizontalAlignment="Stretch" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"/>
                 </Border>
-                <TextBlock LineHeight="22.1" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"><Run Text="const" Foreground="{DynamicResource Vs.Brush.CodeKeyword}"/><Run Text=" name = "/><Run Text="&quot;value&quot;" Foreground="{DynamicResource Vs.Brush.CodeString}"/><Run Text=";"/></TextBlock>
+                <TextBlock LineHeight="22.1" LineStackingStrategy="BlockLineHeight" RenderTransform="1,0,0,1,0,-1"><Run Text="const" Foreground="{DynamicResource Vs.Brush.Carmine}"/><Run Text=" name = "/><Run Text="&quot;value&quot;" Foreground="{DynamicResource Vs.Brush.CodeString}"/><Run Text=";"/></TextBlock>
               </StackPanel>
             </Border>
             <Border Padding="0,0,16,0">

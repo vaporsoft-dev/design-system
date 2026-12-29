@@ -2,6 +2,18 @@
 
 Every package (npm `@vaporsoft-dev/design-system`, NuGet `Vaporsoft.DesignSystem.Wpf`, `Vaporsoft.DesignSystem.WinUI` and `Vaporsoft.DesignSystem.Avalonia`) shares one version, the one in `package.json`, tagged `v<version>` when released. Each change that raises the version adds its lines under that version's heading (see CONTRIBUTING.md, Versions).
 
+## 0.11.0-alpha
+
+A palette for themes of other programs: code editors, terminals and the like. The colours of code are part of it now, so code looks the same in an editor, on a page and in an app.
+
+- **Two ramps:** ink has one now, `ink-50` to `ink-700`, with the same step numbers as carmine. Carmine has two more steps, `carmine-250` and `carmine-350`, and `blush` is the frame of a light theme.
+- **Names by job:** eight more `code-` names, the sixteen `term-` colours of a terminal, and seven `theme-` names for the window. Each has a value for light and for dark, in CSS (`--term-red`) and in XAML (`Vs.Brush.TermRed`).
+- **New colours for code:** carmine for the language, cool ink for strings, numbers and comments. They were green, blue, orange and violet. `CodeWindow`, `DataInspector`, `InlineCode`, `Command` and `Terminal` follow on the web, in Avalonia, WPF and WinUI 3.
+- **`ref` in `tokens.json`** names the colour that another one points to. The build stops when the two differ, or when a word of code is hard to read on its ground.
+- **ThemePalette** in Storybook shows the ramps and a theme made from the names.
+
+What you have to change: nothing. The names `code-keyword`, `code-string`, `code-type`, `code-number`, `code-comment`, `code-func` and `code-ink` stay, with new values. If you want the old look, set them on your page.
+
 ## 0.10.0-alpha
 
 - Item Navigator is a compact previous/next control with a one-based count for a finite collection. Inline and Framed looks share the regular 32-pixel controls and an accessible position. Use the same control in cards, detail headings and other surfaces on the web, Avalonia, WinUI and WPF.

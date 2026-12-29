@@ -141,6 +141,18 @@
    "readme": "components/Contrast/README.md"
   },
   {
+   "name": "ThemePalette",
+   "title": "01 Foundations/Colour/Theme Palette",
+   "subtitle": "Ramps and names for editors, terminals and other themed programs",
+   "section": "FD",
+   "kanji": "基",
+   "id": "VS-FD-03",
+   "subsection": "01.2",
+   "snippet": null,
+   "preview": "components/ThemePalette/preview.html",
+   "readme": "components/ThemePalette/README.md"
+  },
+  {
    "name": "TypeScale",
    "title": "01 Foundations/Type and kanji/Type Scale",
    "subtitle": "Five families, one job each",
