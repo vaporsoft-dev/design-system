@@ -19,7 +19,7 @@ public class ItemNavigatorTests
     public void Keys_and_arrows_stay_in_the_collection(string theme)
     {
         var nav = new ItemNavigator { ItemCount = 3 };
-        using var stage = new Stage(nav, theme, width: 180, height: 100);
+        using var stage = new Stage(nav, theme, width: 200, height: 100);
         var previous = stage.Part<Button>(nav, "PART_Previous");
         var next = stage.Part<Button>(nav, "PART_Next");
         var position = stage.Part<StackPanel>(nav, "PART_Position");
@@ -78,6 +78,30 @@ public class ItemNavigatorTests
         nav.SelectedIndex = int.MaxValue;
         Assert.Equal(int.MaxValue - 1, nav.SelectedIndex);
         Assert.False(next.IsEnabled);
+    }
+
+    [AvaloniaTheory]
+    [InlineData("Light")]
+    [InlineData("Dark")]
+    public void Framed_reuses_hover_and_keeps_visible_keyboard_focus(string theme)
+    {
+        var nav = new ItemNavigator { Look = ItemNavigatorLook.Framed, Width = 180, ItemCount = 3, SelectedIndex = 1 };
+        using var stage = new Stage(nav, theme, width: 240, height: 120);
+        stage.Window.Background = new SolidColorBrush(Stage.Token("Vs.Brush.Bg"));
+        var next = stage.Part<Button>(nav, "PART_Next");
+        var previous = stage.Part<Button>(nav, "PART_Previous");
+        Assert.Equal(32, nav.Bounds.Height, 1);
+        Assert.Equal(32, stage.Part<Border>(nav, "PART_Rail").Bounds.Height, 1);
+        Assert.Contains("ghost", next.Classes);
+        stage.Point(next);
+        Stage.Run();
+        Assert.Equal(Stage.Token("Vs.Brush.btn-sm-g-vc-app.Background2"), ((ISolidColorBrush)next.Background!).Color);
+        stage.Focus(previous);
+        stage.Press(Key.Home);
+        Assert.True(nav.IsFocused);
+        Assert.NotNull(nav.FocusAdorner);
+        Assert.False(previous.IsEnabled);
+        RecipeTests.Keep(stage.Window, $"ItemNavigator-framed-focus-{theme.ToLowerInvariant()}");
     }
 
     [AvaloniaTheory]

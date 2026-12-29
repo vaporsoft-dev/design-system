@@ -1,6 +1,7 @@
 // The parts for whole apps (dialog, toolbar, title bars, pixel canvas, gallery, value fields, cards, table extras): each one opens
 // and does what it says. WPF and WinUI 3 share these checks; their rules without a window are in platforms/xaml/tests.
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 #if WINUI
 using System.Runtime.InteropServices.WindowsRuntime;
 using Microsoft.UI.Xaml;
@@ -63,11 +64,14 @@ sealed partial class Parts(Stage stage)
 
     void Same<T>(T want, T got, string what) => Expect(EqualityComparer<T>.Default.Equals(want, got), $"{what}: {got} instead of {want}");
 
-    public async Task Run()
+    public async Task Run(string? only = null)
     {
         foreach (var (name, check) in new (string, Func<Task>)[] { ("Dialog", Dialogs), ("Toolbar", Tools), ("PixelCanvas", Canvas), ("RangeSlider", Range), ("SizeField", Sizes), ("ColorPicker", Colours), ("Gallery", Pictures), ("ViewFrame", Views), ("ChoiceCards", Choices), ("PackageCard", Packages), ("ItemNavigator", NavigateItems), ("CompareView", Compare), ("TipPanel", Tips), ("LockedContent", Locked), ("KeyCaps and SearchField", Keys), ("TreeView and GridSplitter", Trees), ("Table", Tables), ("Icons", OwnIcons), ("VsTitleBar", Bars) }.Concat(Drawings))
-            try { await check(); }
-            catch (Exception e) { stage.Fault($"{name}: {e}"); }
+            if (only == null || string.Equals(only, name, StringComparison.Ordinal))
+            {
+                try { await check(); }
+                catch (Exception e) { stage.Fault($"{name}: {e}"); }
+            }
     }
 
     // ---------- helpers ----------
@@ -505,20 +509,42 @@ sealed partial class Parts(Stage stage)
         Expect(At(all[1], cards).Top >= At(all[0], cards).Bottom + 11, "choices do not stand below each other with less room");
     }
 
+    sealed class NavigatorSelection : INotifyPropertyChanged
+    {
+        int _index = 8;
+        public event PropertyChangedEventHandler? PropertyChanged;
+        public int Index
+        {
+            get => _index;
+            set { if (value == _index) return; _index = value; PropertyChanged?.Invoke(this, new(nameof(Index))); }
+        }
+    }
+
     async Task NavigateItems()
     {
         foreach (var look in new[] { ItemNavigatorLook.Inline, ItemNavigatorLook.Framed })
         {
-            var nav = new ItemNavigator { Look = look, ItemCount = 12, SelectedIndex = 8, Width = 180 };
+            var model = new NavigatorSelection();
+            var nav = new ItemNavigator { Look = look, ItemCount = 12, Width = 180, DataContext = model };
+            var selection = To(nameof(NavigatorSelection.Index));
+            selection.Mode = BindingMode.TwoWay;
+            nav.SetBinding(ItemNavigator.SelectedIndexProperty, selection);
             await stage.Open(nav, 250, 100);
             var before = Part<Button>(nav, "PART_Previous");
             var after = Part<Button>(nav, "PART_Next");
             var pos = Part<StackPanel>(nav, "PART_Position");
             Same("9 of 12", AutomationProperties.GetName(pos), "navigator position");
+            Expect(Math.Abs(nav.ActualHeight - 32) < 1, "navigator must remain 32px tall in a stretching host");
+            Expect(Math.Abs(Part<Border>(nav, "PART_Rail").ActualHeight - 32) < 1, "navigator rail must not stretch vertically");
             var left = At(before, nav);
             var right = At(after, nav);
             await Press(after);
             Same(9, nav.SelectedIndex, "next index");
+            Same(9, model.Index, "two-way navigation updates the source");
+            model.Index = 8;
+            await stage.Settle();
+            Same(8, nav.SelectedIndex, "source updates the selected position");
+            await Press(after);
             Same("10 of 12", AutomationProperties.GetName(pos), "two-digit position");
             Expect(Math.Abs(At(before, nav).Left - left.Left) < 1 && Math.Abs(At(after, nav).Right - right.Right) < 1, "navigator keys move as the count gains a digit");
             await stage.Key(nav, "End");

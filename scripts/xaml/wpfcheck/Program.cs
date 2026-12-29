@@ -40,6 +40,12 @@ static partial class Program
         foreach (var theme in new[] { "Light", "Dark" }.Where(t => (Option("--theme") ?? t) == t))
         {
             app.Resources = new Vaporsoft.VaporsoftTheme { Choice = Enum.Parse<Vaporsoft.ThemeChoice>(theme) };
+            if (Option("--parts") is { } part)
+            {
+                errors.AddRange(Shared(shots, theme, part).Select(e => $"parts ({theme.ToLower()}): {e}"));
+                count++;
+                continue;
+            }
             var all = only == null && !kit && Option("--file") == null;
             if (all) errors.AddRange(Plain(app).Select(e => $"plain controls ({theme.ToLower()}): {e}"));
             if (all) errors.AddRange(Files(shots, theme).Select(e => $"files ({theme.ToLower()}): {e}"));

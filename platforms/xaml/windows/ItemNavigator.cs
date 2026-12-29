@@ -24,6 +24,7 @@ public partial class ItemNavigator
     StackPanel? _position;
     TextBlock? _current, _total;
     bool _updating;
+    ItemNavigatorLook? _styledLook;
 
     partial void Made() { IsTabStop = true; }
     partial void Changed(DependencyPropertyChangedEventArgs e) => Update();
@@ -39,6 +40,7 @@ public partial class ItemNavigator
         if (_before != null) _before.Click -= Before;
         if (_after != null) _after.Click -= After;
         base.OnApplyTemplate();
+        _styledLook = null;
         _before = GetTemplateChild("PART_Previous") as ButtonBase;
         _after = GetTemplateChild("PART_Next") as ButtonBase;
         _rail = GetTemplateChild("PART_Rail") as Border;
@@ -102,7 +104,7 @@ public partial class ItemNavigator
             var next = ItemNavigation.CanNext(ItemCount, current);
 #if WINUI
             if ((_before is { FocusState: not FocusState.Unfocused } && !previous)
-                || (_after is { FocusState: not FocusState.Unfocused } && !next)) Focus(FocusState.Programmatic);
+                || (_after is { FocusState: not FocusState.Unfocused } && !next)) Focus(FocusState.Keyboard);
 #else
             if ((_before is { IsKeyboardFocused: true } && !previous)
                 || (_after is { IsKeyboardFocused: true } && !next)) Focus();
@@ -122,6 +124,18 @@ public partial class ItemNavigator
     void ShowLook()
     {
         var framed = Look == ItemNavigatorLook.Framed;
+        if (_styledLook != Look)
+        {
+            var style = framed ? "Vs.Button.Ghost.Icon" : "Vs.Button.Icon";
+#if WINUI
+            if (_before != null) VaporsoftTheme.Dress(_before, style);
+            if (_after != null) VaporsoftTheme.Dress(_after, style);
+#else
+            _before?.SetResourceReference(StyleProperty, style);
+            _after?.SetResourceReference(StyleProperty, style);
+#endif
+            _styledLook = Look;
+        }
         if (_rail != null) _rail.BorderThickness = framed ? new Thickness(1) : default;
         if (_before != null)
         {

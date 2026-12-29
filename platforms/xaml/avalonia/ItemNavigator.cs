@@ -15,6 +15,7 @@ public partial class ItemNavigator
     StackPanel? _position;
     TextBlock? _current, _total;
     bool _updating;
+    ItemNavigatorLook? _styledLook;
 
     static ItemNavigator()
     {
@@ -30,6 +31,7 @@ public partial class ItemNavigator
         if (_before != null) _before.Click -= Before;
         if (_after != null) _after.Click -= After;
         base.OnApplyTemplate(e);
+        _styledLook = null;
         _before = e.NameScope.Find<Button>("PART_Previous");
         _after = e.NameScope.Find<Button>("PART_Next");
         _rail = e.NameScope.Find<Border>("PART_Rail");
@@ -77,7 +79,7 @@ public partial class ItemNavigator
             var previous = ItemNavigation.CanPrevious(ItemCount, current);
             var next = ItemNavigation.CanNext(ItemCount, current);
             // When a focused arrow becomes unavailable, keep the focus within this navigator.
-            if ((_before is { IsFocused: true } && !previous) || (_after is { IsFocused: true } && !next)) Focus();
+            if ((_before is { IsFocused: true } && !previous) || (_after is { IsFocused: true } && !next)) Focus(NavigationMethod.Directional);
             if (_before != null) _before.IsEnabled = previous;
             if (_after != null) _after.IsEnabled = next;
             ShowLook();
@@ -93,6 +95,12 @@ public partial class ItemNavigator
     void ShowLook()
     {
         var framed = Look == ItemNavigatorLook.Framed;
+        if (_styledLook != Look)
+        {
+            _before?.Classes.Set("ghost", framed);
+            _after?.Classes.Set("ghost", framed);
+            _styledLook = Look;
+        }
         if (_rail != null) _rail.BorderThickness = framed ? new Thickness(1) : default;
         if (_before != null)
         {

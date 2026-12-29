@@ -7,11 +7,11 @@ using System.Windows.Media.Imaging;
 
 static partial class Program
 {
-    static IEnumerable<string> Shared(string? shots, string theme)
+    static IEnumerable<string> Shared(string? shots, string theme, string? only = null)
     {
         var stage = new WpfStage(shots, theme);
         // The stage never waits, so this is done when it returns, on this thread.
-        new Parts(stage).Run().GetAwaiter().GetResult();
+        new Parts(stage).Run(only).GetAwaiter().GetResult();
         stage.Close();
         return stage.Faults;
     }

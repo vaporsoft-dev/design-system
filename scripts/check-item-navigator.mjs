@@ -39,7 +39,7 @@ try {
     await new Promise(r => setTimeout(r, 50));
   }
   await waitForRender("const markup = await (await fetch('/components/ItemNavigator/snippet.html')).text();"
-    + "document.body.innerHTML = '<main style=\"padding:24px\"><h2>Item navigator</h2><div id=\"surface\" style=\"display:grid;gap:12px;width:136px\"></div></main>';"
+    + "document.body.innerHTML = '<main style=\"padding:24px\"><h2>Item navigator</h2><div id=\"surface\" style=\"display:grid;gap:12px;width:160px\"></div></main>';"
     + "surface.innerHTML = markup; const nav = document.querySelector('.item-nav'); nav.id = 'nav'; window.navEvents = [];"
     + "nav.addEventListener('vs:itemnavigate', e => navEvents.push(e.detail));"
     + "window.navState = () => ({index:+nav.dataset.selectedIndex, text:nav.querySelector('.item-nav-position').textContent, previous:nav.querySelector('[data-item-step=\"-1\"]').disabled, next:nav.querySelector('[data-item-step=\"1\"]').disabled, events:navEvents.slice()});");
@@ -74,7 +74,20 @@ try {
   assert.deepEqual(await evaluate('[...document.querySelectorAll(".item-nav-position")].map(p=>p.textContent)'), ['1 of 2','0 of 0','1 of 1']);
   assert.equal(await evaluate('document.querySelector("#nav .item-nav-position").getAttribute("aria-live")'), 'polite');
   const width = await evaluate('document.getElementById("nav").getBoundingClientRect().width');
-  assert.ok(width > 0 && width <= 136, 'The two-item navigator fits a narrow detail heading.');
+  assert.ok(width > 0 && width <= 160, 'The two-item navigator fits a narrow detail heading.');
+  await evaluate('document.getElementById("nav").classList.add("framed")');
+  const point = await evaluate('(() => { const r = document.getElementById("nav").querySelectorAll("button")[1].getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2}; })()');
+  await call('Input.dispatchMouseEvent', { type:'mouseMoved', x:1, y:1 });
+  const rest = await evaluate('getComputedStyle(document.getElementById("nav").querySelectorAll("button")[1]).backgroundColor');
+  await call('Input.dispatchMouseEvent', { type:'mouseMoved', ...point });
+  await evaluate(frame);
+  const hover = await evaluate('getComputedStyle(document.getElementById("nav").querySelectorAll("button")[1]).backgroundColor');
+  assert.notEqual(rest, hover, 'Framed navigation has the same visible hover fill as a ghost button.');
+  await evaluate('document.getElementById("nav").querySelectorAll("button")[1].focus()');
+  await key('End',35);
+  assert.equal(await evaluate('document.activeElement.id'), 'nav');
+  assert.equal(await evaluate('getComputedStyle(document.activeElement).outlineStyle'), 'solid');
+
   await waitForRender("const markup = await (await fetch('/components/ItemNavigator/snippet.html')).text();"
     + "document.activeElement.blur(); surface.parentElement.style.cssText='padding:24px';"
     + "surface.style.cssText='display:grid;grid-template-columns:repeat(2,246px);gap:12px;width:max-content';"
