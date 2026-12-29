@@ -49,7 +49,11 @@ public partial class App : Application
         // Nothing is on its way when a check looks. Drawings.cs turns motion on for its own part.
         Motion.IsReduced = true;
         VaporsoftTheme.OfApp!.Choice = Enum.Parse<ThemeChoice>(Theme);
-        try { await Gallery(); await Files(); await Kit(); await new Parts(new WinUiStage(this)).Run(); }
+        try
+        {
+            if (Option("--parts") is { } part) await new Parts(new WinUiStage(this)).Run(part);
+            else { await Gallery(); await Files(); await Kit(); await new Parts(new WinUiStage(this)).Run(); }
+        }
         catch (Exception e) { Fault(e.ToString()); }
         Finish();
     }

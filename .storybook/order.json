@@ -187,6 +187,7 @@
   "Paging and filters",
   [
    "Pager",
+   "Item Navigator",
    "Pagination",
    "Filter Bar"
   ]

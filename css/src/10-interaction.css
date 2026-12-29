@@ -95,6 +95,21 @@
 .pgr2-a{display:grid;place-items:center;width:36px;height:100%;border:0;background:none;color:var(--soft)}
 .pgr2-a:hover{background:var(--alt);color:var(--ink)}
 .pgr2-a svg{width:14px;height:14px}
+/* A finite item navigator uses the neutral small icon buttons and the mono reading hierarchy. */
+.item-nav{display:grid;grid-template-columns:auto minmax(32px,1fr) auto;align-items:center;gap:4px;min-width:144px;width:100%;box-sizing:border-box}
+.item-nav-position{grid-column:1;grid-row:1;display:flex;align-items:center;gap:8px;white-space:nowrap;font-family:var(--font-mono);font-variant-numeric:tabular-nums;height:var(--h-md);min-width:0;box-sizing:border-box}
+.item-nav-current{font:var(--text-body);font-family:var(--font-mono);font-weight:600;font-variant-numeric:tabular-nums;min-inline-size:calc(var(--item-nav-digits,1)*1ch);text-align:end;color:var(--carmine)}
+.item-nav-total{font:var(--text-mono-sm);color:var(--mute)}
+.item-nav [data-item-step="-1"]{grid-column:2;grid-row:1;justify-self:end}
+.item-nav [data-item-step="1"]{grid-column:3;grid-row:1}
+.item-nav.framed{position:relative;grid-template-columns:auto minmax(min-content,1fr) auto;gap:0}
+.item-nav.framed::before{content:"";position:absolute;inset:0;border:1px solid var(--line-strong);pointer-events:none}
+.item-nav.framed .btn{border-width:0;border-radius:0;background:transparent}
+.item-nav.framed .btn:hover{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--carmine)}
+.item-nav.framed .btn:active{background:color-mix(in srgb,var(--ink) 12%,transparent)}
+.item-nav.framed [data-item-step="-1"]{grid-column:1;justify-self:start}
+.item-nav.framed .item-nav-position{grid-column:2;justify-content:center;border-inline:1px solid var(--line-strong);padding-inline:8px}
+
 .pgr2-s{display:flex;align-items:center;gap:6px;padding:0 14px;height:100%;border-left:1px solid var(--line);border-right:1px solid var(--line)}
 .pgr2-s i{width:8px;height:8px;border:1px solid var(--line-strong);cursor:pointer;transition:width var(--dur-base,.2s) var(--ease-out,ease)}
 .pgr2-s i:hover{border-color:var(--ink)}

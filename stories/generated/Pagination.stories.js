@@ -8,10 +8,10 @@ import { viewer } from '../viewer.js';
 export default {
   title: "06 Navigation/Paging and filters/Pagination",
   tags: ['!autodocs'],
-  parameters: { layout: 'fullscreen', vaporsoft: {"name":"Pagination","viewer":true,"section":"NV","kanji":"道","id":"VS-NV-02","subsection":"06.3"} },
+  parameters: { layout: 'fullscreen', vaporsoft: {"name":"Pagination","viewer":true,"section":"NV","kanji":"道","id":"VS-NV-03","subsection":"06.3"} },
 };
 
 export const Preview = {
   name: "Pagination",
-  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Pagination","subtitle":"Pages, gaps, previous and next","id":"VS-NV-02"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Pagination","subtitle":"Pages, gaps, previous and next","id":"VS-NV-03"} }, context),
 };

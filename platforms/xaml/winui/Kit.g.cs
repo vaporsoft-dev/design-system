@@ -99,6 +99,15 @@ public enum MeterLook
     Loom,
 }
 
+/// <summary>How item navigation fits its surface.</summary>
+public enum ItemNavigatorLook
+{
+    /// <summary>Count flush with its leading edge, actions on the other edge.</summary>
+    Inline,
+    /// <summary>Joined instrument strip with a centred count and actions at the ends.</summary>
+    Framed,
+}
+
 /// <summary>How a column is sorted.</summary>
 public enum SortOrder
 {
@@ -1807,6 +1816,43 @@ public partial class LineSeries : FrameworkElement
         nameof(Stroke), typeof(Brush), typeof(LineSeries), new PropertyMetadata(null, OnChanged));
     /// <summary>The colour. By default the chart colours in order.</summary>
     public Brush? Stroke { get => (Brush?)GetValue(StrokeProperty); set => SetValue(StrokeProperty, value); }
+}
+
+/// <summary>Steps through a finite collection with previous and next keys and a visible one-based count.</summary>
+/// <remarks><para>Use: Beside a selected item, in a card or a detail heading.</para><para>Not: For scrolling a list or having many pages to jump to; use Pagination.</para></remarks>
+/// <example><code>
+/// &lt;vs:ItemNavigator ItemCount="3" SelectedIndex="1"/&gt;
+/// </code></example>
+public partial class ItemNavigator : Control
+{
+    /// <summary>Makes one with every property at its default.</summary>
+    public ItemNavigator()
+    {
+        DefaultStyleKey = typeof(ItemNavigator);
+        Made();
+    }
+
+    partial void Made();
+    partial void Changed(DependencyPropertyChangedEventArgs e);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((ItemNavigator)o).Changed(e);
+
+    /// <summary>Defines the <see cref="Look"/> property.</summary>
+    public static readonly DependencyProperty LookProperty = DependencyProperty.Register(
+        nameof(Look), typeof(ItemNavigatorLook), typeof(ItemNavigator), new PropertyMetadata(ItemNavigatorLook.Inline, OnChanged));
+    /// <summary>Inline follows the edges of a card or heading; Framed makes a joined navigation instrument.</summary>
+    public ItemNavigatorLook Look { get => (ItemNavigatorLook)GetValue(LookProperty); set => SetValue(LookProperty, value); }
+
+    /// <summary>Defines the <see cref="ItemCount"/> property.</summary>
+    public static readonly DependencyProperty ItemCountProperty = DependencyProperty.Register(
+        nameof(ItemCount), typeof(int), typeof(ItemNavigator), new PropertyMetadata(0, OnChanged));
+    /// <summary>The number of items. Negative counts are treated as zero.</summary>
+    public int ItemCount { get => (int)GetValue(ItemCountProperty); set => SetValue(ItemCountProperty, value); }
+
+    /// <summary>Defines the <see cref="SelectedIndex"/> property.</summary>
+    public static readonly DependencyProperty SelectedIndexProperty = DependencyProperty.Register(
+        nameof(SelectedIndex), typeof(int), typeof(ItemNavigator), new PropertyMetadata(-1, OnChanged));
+    /// <summary>The index of the item, from zero. Empty is -1. Changes stay within the count.</summary>
+    public int SelectedIndex { get => (int)GetValue(SelectedIndexProperty); set => SetValue(SelectedIndexProperty, value); }
 }
 
 /// <summary>A small name over its value, for a row of facts.</summary>

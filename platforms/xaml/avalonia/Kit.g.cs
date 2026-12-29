@@ -99,6 +99,15 @@ public enum MeterLook
     Loom,
 }
 
+/// <summary>How item navigation fits its surface.</summary>
+public enum ItemNavigatorLook
+{
+    /// <summary>Count flush with its leading edge, actions on the other edge.</summary>
+    Inline,
+    /// <summary>Joined instrument strip with a centred count and actions at the ends.</summary>
+    Framed,
+}
+
 /// <summary>How a column is sorted.</summary>
 public enum SortOrder
 {
@@ -1560,6 +1569,32 @@ public partial class LineSeries : StyledElement
     public static readonly StyledProperty<IBrush?> StrokeProperty = AvaloniaProperty.Register<LineSeries, IBrush?>(nameof(Stroke));
     /// <summary>The colour. By default the chart colours in order.</summary>
     public IBrush? Stroke { get => GetValue(StrokeProperty); set => SetValue(StrokeProperty, value); }
+}
+
+/// <summary>Steps through a finite collection with previous and next keys and a visible one-based count.</summary>
+/// <remarks><para>Use: Beside a selected item, in a card or a detail heading.</para><para>Not: For scrolling a list or having many pages to jump to; use Pagination.</para></remarks>
+/// <example><code>
+/// &lt;vs:ItemNavigator ItemCount="3" SelectedIndex="1"/&gt;
+/// </code></example>
+public partial class ItemNavigator : TemplatedControl
+{
+    /// <summary>A class of your own that derives from this one keeps its look.</summary>
+    protected override Type StyleKeyOverride => typeof(ItemNavigator);
+
+    /// <summary>Defines the <see cref="Look"/> property.</summary>
+    public static readonly StyledProperty<ItemNavigatorLook> LookProperty = AvaloniaProperty.Register<ItemNavigator, ItemNavigatorLook>(nameof(Look));
+    /// <summary>Inline follows the edges of a card or heading; Framed makes a joined navigation instrument.</summary>
+    public ItemNavigatorLook Look { get => GetValue(LookProperty); set => SetValue(LookProperty, value); }
+
+    /// <summary>Defines the <see cref="ItemCount"/> property.</summary>
+    public static readonly StyledProperty<int> ItemCountProperty = AvaloniaProperty.Register<ItemNavigator, int>(nameof(ItemCount));
+    /// <summary>The number of items. Negative counts are treated as zero.</summary>
+    public int ItemCount { get => GetValue(ItemCountProperty); set => SetValue(ItemCountProperty, value); }
+
+    /// <summary>Defines the <see cref="SelectedIndex"/> property.</summary>
+    public static readonly StyledProperty<int> SelectedIndexProperty = AvaloniaProperty.Register<ItemNavigator, int>(nameof(SelectedIndex), -1, defaultBindingMode: BindingMode.TwoWay);
+    /// <summary>The index of the item, from zero. Empty is -1. Changes stay within the count.</summary>
+    public int SelectedIndex { get => GetValue(SelectedIndexProperty); set => SetValue(SelectedIndexProperty, value); }
 }
 
 /// <summary>A small name over its value, for a row of facts.</summary>

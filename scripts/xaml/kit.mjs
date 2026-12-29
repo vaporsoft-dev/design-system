@@ -534,6 +534,18 @@ export const CONTROLS = {
     },
     example: `<vs:LineSeries Title="Memory" Values="{Binding Memory}"/>`,
   },
+  ItemNavigator: {
+    base: 'TemplatedControl', web: 'ItemNavigator',
+    summary: 'Steps through a finite collection with previous and next keys and a visible one-based count.',
+    use: 'Beside a selected item, in a card or a detail heading.',
+    not: 'For scrolling a list or having many pages to jump to; use Pagination.',
+    props: {
+      Look: [['Inline', 'Framed'], 'Inline', 'Inline follows the edges of a card or heading; Framed makes a joined navigation instrument.'],
+      ItemCount: ['int', 0, 'The number of items. Negative counts are treated as zero.'],
+      SelectedIndex: ['int', -1, 'The index of the item, from zero. Empty is -1. Changes stay within the count.', 'TwoWay'],
+    },
+    example: `<vs:ItemNavigator ItemCount="3" SelectedIndex="1"/>`,
+  },
   SpecChip: {
     base: 'ContentControl', web: 'SpecChip',
     summary: 'A small name over its value, for a row of facts.',
@@ -967,6 +979,7 @@ export const ENUMS = {
   'Bar,Float,List,Plain': ['StatusBarLook', 'How a status bar is drawn.', ['Across the foot of a window.', 'A small one that lies on the page.', 'One fact below the other.', 'Only its words, where something else draws the frame.']],
   'System,Light,Dark': ['ThemeChoice', 'The theme of an app.', ['The theme of the computer.', 'Always light.', 'Always dark.']],
   'Bar,Segments,Loom': ['MeterLook', 'How a meter is drawn.', ['One bar.', 'A row of segments.', 'Three by three squares.']],
+  'Inline,Framed': ['ItemNavigatorLook', 'How item navigation fits its surface.', ['Count flush with its leading edge, actions on the other edge.', 'Joined instrument strip with a centred count and actions at the ends.']],
   'None,Ascending,Descending': ['SortOrder', 'How a column is sorted.', ['Not.', 'From low to high.', 'From high to low.']],
   'Open,Save,Folder': ['FilePickerMode', 'What a file picker is for.', null], // in shared/Files.cs
   'Small,Medium,Large,Wide': ['DialogSize', 'How wide a dialog gets.', ['420, for a question.', '520, for a few fields.', '640, for a form.', '800, for a form in two columns or a table.']],

@@ -1491,12 +1491,29 @@
    }
   },
   {
+   "name": "ItemNavigator",
+   "title": "06 Navigation/Paging and filters/Item Navigator",
+   "subtitle": "Previous and next, with the position in a collection",
+   "section": "NV",
+   "kanji": "道",
+   "id": "VS-NV-02",
+   "subsection": "06.3",
+   "snippet": "components/ItemNavigator/snippet.html",
+   "preview": "components/ItemNavigator/preview.html",
+   "readme": "components/ItemNavigator/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/ItemNavigator/snippet.wpf.xaml",
+    "avalonia": "components/ItemNavigator/snippet.avalonia.axaml"
+   }
+  },
+  {
    "name": "Pagination",
    "title": "06 Navigation/Paging and filters/Pagination",
    "subtitle": "Pages, gaps, previous and next",
    "section": "NV",
    "kanji": "道",
-   "id": "VS-NV-02",
+   "id": "VS-NV-03",
    "subsection": "06.3",
    "snippet": "components/Pagination/snippet.html",
    "preview": "components/Pagination/preview.html",
@@ -1513,7 +1530,7 @@
    "subtitle": "Search, filters as chips, sort and clear",
    "section": "NV",
    "kanji": "道",
-   "id": "VS-NV-03",
+   "id": "VS-NV-04",
    "subsection": "06.3",
    "snippet": "components/FilterBar/snippet.html",
    "preview": "components/FilterBar/preview.html",

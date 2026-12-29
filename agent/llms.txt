@@ -1,4 +1,4 @@
-# Vaporsoft design system 0.9.0-alpha
+# Vaporsoft design system 0.10.0-alpha
 
 > Clean-room look for apps and sites: white or ink grounds, 1 px lines, square corners, mono labels and one carmine accent. Light and dark. Packages for Avalonia, WPF, WinUI 3 and the web.
 
@@ -7,7 +7,7 @@ This file is enough to choose a component. For its properties, allowed values an
 Where the files are:
 
 - npm: `node_modules/@vaporsoft-dev/design-system/agent/`
-- NuGet: `~/.nuget/packages/vaporsoft.designsystem.avalonia/0.9.0-alpha/agent/` (or `vaporsoft.designsystem.wpf`)
+- NuGet: `~/.nuget/packages/vaporsoft.designsystem.avalonia/0.10.0-alpha/agent/` (or `vaporsoft.designsystem.wpf`)
 - Web: https://vaporsoft-dev.github.io/design-system/agent/index.json
 
 ## Rules
@@ -27,7 +27,7 @@ Where the files are:
 Avalonia 12.2 or later in 12, .NET 10. Works with trimming and native AOT.
 
 ```sh
-dotnet add package Vaporsoft.DesignSystem.Avalonia --version 0.9.0-alpha
+dotnet add package Vaporsoft.DesignSystem.Avalonia --version 0.10.0-alpha
 ```
 
 `App.axaml` needs one line and nothing else, no FluentTheme:
@@ -146,6 +146,7 @@ Which control:
 - `vs:Meter`: a share as a bar, a row of segments or the three by three loom. For how full or busy something is. Turns to the warning colours by itself.
 - `vs:LineChart`: one to four lines over time, with a grid and numbers. Cheap to redraw every second. For live values. Give each LineSeries an observable list and add to it.
 - `vs:LineSeries`: one line of a LineChart. Inside a LineChart.
+- `vs:ItemNavigator`: steps through a finite collection with previous and next keys and a visible one-based count. Beside a selected item, in a card or a detail heading.
 - `vs:SpecChip`: a small name over its value, for a row of facts. Two to six beside each other in a horizontal StackPanel.
 - `vs:Status`: a coloured dot with a word. For the state of a device, a service or a row.
 - `vs:StatusBar`: the line at the bottom of a window. In AppWindow.StatusBar, for state that is always true: connection, counts, version.
@@ -234,7 +235,7 @@ Which control:
 .NET 10 on Windows. The controls are those of the Avalonia list above, with the same names and properties.
 
 ```sh
-dotnet add package Vaporsoft.DesignSystem.Wpf --version 0.9.0-alpha
+dotnet add package Vaporsoft.DesignSystem.Wpf --version 0.10.0-alpha
 ```
 
 ```xml
@@ -311,7 +312,7 @@ npm install @vaporsoft-dev/design-system
 
 - A page of an app is `app-page`; `app` puts a sidebar and a status bar around it. See AppPage and SettingsRow in the index, and `agent/recipes/web`.
 - Copy the `html` of a component from the index and change the text. Do not invent classes: the ones that exist are in `classes`, and `variants` shows how they combine.
-- Each component lists its stylesheets in `css`: load `core.min.css` first, then those. Or write the page and let the check print the lines: `npx vaporsoft-check page.html --css`. `css/vaporsoft.min.css` holds everything (389 KB, 70 KB compressed) if you do not want to choose.
+- Each component lists its stylesheets in `css`: load `core.min.css` first, then those. Or write the page and let the check print the lines: `npx vaporsoft-check page.html --css`. `css/vaporsoft.min.css` holds everything (390 KB, 71 KB compressed) if you do not want to choose.
 - `data-theme` is `light` or `dark`, on `<html>` or on any wrapper.
 - Colours, when you draw something yourself: `var(--ink)`. The names are the same as for XAML, in lower case with dashes: `--line-strong`.
 - The script makes controls respond. It needs no setup, also for content added later. A `drop` gives its files with the event `vs:files`, and `vsFiles.open` asks for files your app lists; see the README of FileDrop and FilePicker. `vsDialog.open(dialog)` shows a `dlg` over the page and gives the `value` of the button that was pressed.
@@ -377,6 +378,7 @@ Which component:
 - Breadcrumb: showing where a page sits, from the third level on.
 - Stepper: a task of three to six steps in a fixed order.
 - Pager: moving between full-screen sections.
+- ItemNavigator: choosing which one of several related items to inspect.
 - Pagination: a list too long for one page, where people come back to a page.
 - FilterBar: narrowing a list by its values, with search and sort above it.
 

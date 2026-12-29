@@ -1,0 +1,1 @@
+<StackPanel xmlns:vs="urn:vaporsoft" Width="200" Spacing="12"><vs:ItemNavigator ItemCount="3" SelectedIndex="1"/><vs:ItemNavigator Look="Framed" ItemCount="12" SelectedIndex="11"/><vs:ItemNavigator ItemCount="1"/><vs:ItemNavigator ItemCount="0"/></StackPanel>
