@@ -65,7 +65,7 @@ sealed partial class Parts(Stage stage)
 
     public async Task Run()
     {
-        foreach (var (name, check) in new (string, Func<Task>)[] { ("Dialog", Dialogs), ("Toolbar", Tools), ("PixelCanvas", Canvas), ("RangeSlider", Range), ("SizeField", Sizes), ("ColorPicker", Colours), ("Gallery", Pictures), ("ViewFrame", Views), ("ChoiceCards", Choices), ("PackageCard", Packages), ("CompareView", Compare), ("TipPanel", Tips), ("LockedContent", Locked), ("KeyCaps and SearchField", Keys), ("TreeView and GridSplitter", Trees), ("Table", Tables), ("Icons", OwnIcons), ("VsTitleBar", Bars) }.Concat(Drawings))
+        foreach (var (name, check) in new (string, Func<Task>)[] { ("Dialog", Dialogs), ("Toolbar", Tools), ("PixelCanvas", Canvas), ("RangeSlider", Range), ("SizeField", Sizes), ("ColorPicker", Colours), ("Gallery", Pictures), ("ViewFrame", Views), ("ChoiceCards", Choices), ("PackageCard", Packages), ("ItemNavigator", NavigateItems), ("CompareView", Compare), ("TipPanel", Tips), ("LockedContent", Locked), ("KeyCaps and SearchField", Keys), ("TreeView and GridSplitter", Trees), ("Table", Tables), ("Icons", OwnIcons), ("VsTitleBar", Bars) }.Concat(Drawings))
             try { await check(); }
             catch (Exception e) { stage.Fault($"{name}: {e}"); }
     }
@@ -503,6 +503,39 @@ sealed partial class Parts(Stage stage)
         cards.Width = 200;
         await stage.Settle();
         Expect(At(all[1], cards).Top >= At(all[0], cards).Bottom + 11, "choices do not stand below each other with less room");
+    }
+
+    async Task NavigateItems()
+    {
+        foreach (var look in new[] { ItemNavigatorLook.Inline, ItemNavigatorLook.Framed })
+        {
+            var nav = new ItemNavigator { Look = look, ItemCount = 12, SelectedIndex = 8, Width = 180 };
+            await stage.Open(nav, 250, 100);
+            var before = Part<Button>(nav, "PART_Previous");
+            var after = Part<Button>(nav, "PART_Next");
+            var pos = Part<StackPanel>(nav, "PART_Position");
+            Same("9 of 12", AutomationProperties.GetName(pos), "navigator position");
+            var left = At(before, nav);
+            var right = At(after, nav);
+            await Press(after);
+            Same(9, nav.SelectedIndex, "next index");
+            Same("10 of 12", AutomationProperties.GetName(pos), "two-digit position");
+            Expect(Math.Abs(At(before, nav).Left - left.Left) < 1 && Math.Abs(At(after, nav).Right - right.Right) < 1, "navigator keys move as the count gains a digit");
+            await stage.Key(nav, "End");
+            await stage.Settle();
+            Same(11, nav.SelectedIndex, "End selects the final item");
+            Expect(!after.IsEnabled && before.IsEnabled, "end must disable only the next arrow");
+            await stage.Shoot("ItemNavigator-" + look);
+            nav.ItemCount = 1;
+            await stage.Settle();
+            Same(0, nav.SelectedIndex, "shrink picks the only item");
+            Same("1 of 1", AutomationProperties.GetName(pos), "single item count");
+            Expect(!before.IsEnabled && !after.IsEnabled, "single item has no navigation");
+            nav.ItemCount = 0;
+            await stage.Settle();
+            Same(-1, nav.SelectedIndex, "empty has no selection");
+            Same("0 of 0", AutomationProperties.GetName(pos), "empty count");
+        }
     }
 
     async Task Packages()

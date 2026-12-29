@@ -17,6 +17,10 @@ const X = 'http://schemas.microsoft.com/winfx/2006/xaml';
 
 // Components that are a control, because they need code. The snippet is the control. WPF gets the one of Avalonia in its own XAML.
 const AS_CONTROL = {
+  ItemNavigator: {
+    avalonia: '<StackPanel Width="200" Spacing="12"><vs:ItemNavigator ItemCount="3" SelectedIndex="1"/><vs:ItemNavigator Look="Framed" ItemCount="12" SelectedIndex="11"/><vs:ItemNavigator ItemCount="1"/><vs:ItemNavigator ItemCount="0"/></StackPanel>',
+    wpf: '<StackPanel Width="200"><vs:ItemNavigator ItemCount="3" SelectedIndex="1" Margin="0,0,0,12"/><vs:ItemNavigator Look="Framed" ItemCount="12" SelectedIndex="11" Margin="0,0,0,12"/><vs:ItemNavigator ItemCount="1" Margin="0,0,0,12"/><vs:ItemNavigator ItemCount="0"/></StackPanel>',
+  },
   Kbd: { avalonia: '<vs:KeyCaps Text="Ctrl K"/>' },
   SearchField: { avalonia: '<vs:SearchField Shortcut="/"/>' },
   Dialog: { avalonia: `<vs:Dialog Title="Title" Content="Description text.">

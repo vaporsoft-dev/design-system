@@ -99,6 +99,15 @@ public enum MeterLook
     Loom,
 }
 
+/// <summary>How item navigation fits its surface.</summary>
+public enum ItemNavigatorLook
+{
+    /// <summary>Count flush with its leading edge, actions on the other edge.</summary>
+    Inline,
+    /// <summary>Joined instrument strip with a centred count and actions at the ends.</summary>
+    Framed,
+}
+
 /// <summary>How a column is sorted.</summary>
 public enum SortOrder
 {
@@ -1826,6 +1835,12 @@ public partial class ItemNavigator : Control
     partial void Made();
     partial void Changed(DependencyPropertyChangedEventArgs e);
     static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((ItemNavigator)o).Changed(e);
+
+    /// <summary>Defines the <see cref="Look"/> property.</summary>
+    public static readonly DependencyProperty LookProperty = DependencyProperty.Register(
+        nameof(Look), typeof(ItemNavigatorLook), typeof(ItemNavigator), new PropertyMetadata(ItemNavigatorLook.Inline, OnChanged));
+    /// <summary>Inline follows the edges of a card or heading; Framed makes a joined navigation instrument.</summary>
+    public ItemNavigatorLook Look { get => (ItemNavigatorLook)GetValue(LookProperty); set => SetValue(LookProperty, value); }
 
     /// <summary>Defines the <see cref="ItemCount"/> property.</summary>
     public static readonly DependencyProperty ItemCountProperty = DependencyProperty.Register(

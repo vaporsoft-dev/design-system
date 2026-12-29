@@ -4,18 +4,22 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Layout;
 
 namespace Vaporsoft;
 
 public partial class ItemNavigator
 {
     Button? _before, _after;
-    TextBlock? _position;
+    Border? _rail, _frame;
+    StackPanel? _position;
+    TextBlock? _current, _total;
     bool _updating;
 
     static ItemNavigator()
     {
         FocusableProperty.OverrideDefaultValue<ItemNavigator>(true);
+        LookProperty.Changed.AddClassHandler<ItemNavigator>((c, _) => c.Update());
         ItemCountProperty.Changed.AddClassHandler<ItemNavigator>((c, _) => c.Update());
         SelectedIndexProperty.Changed.AddClassHandler<ItemNavigator>((c, _) => c.Update());
     }
@@ -28,7 +32,11 @@ public partial class ItemNavigator
         base.OnApplyTemplate(e);
         _before = e.NameScope.Find<Button>("PART_Previous");
         _after = e.NameScope.Find<Button>("PART_Next");
-        _position = e.NameScope.Find<TextBlock>("PART_Position");
+        _rail = e.NameScope.Find<Border>("PART_Rail");
+        _frame = e.NameScope.Find<Border>("PART_PositionFrame");
+        _position = e.NameScope.Find<StackPanel>("PART_Position");
+        _current = e.NameScope.Find<TextBlock>("PART_Current");
+        _total = e.NameScope.Find<TextBlock>("PART_Total");
         if (_before != null) _before.Click += Before;
         if (_after != null) _after.Click += After;
         Update();
@@ -72,16 +80,39 @@ public partial class ItemNavigator
             if ((_before is { IsFocused: true } && !previous) || (_after is { IsFocused: true } && !next)) Focus();
             if (_before != null) _before.IsEnabled = previous;
             if (_after != null) _after.IsEnabled = next;
-            if (_position != null)
-            {
-                var text = ItemNavigation.Position(ItemCount, current);
-                if (_position.Text != text)
-                {
-                    _position.Text = text;
-                    AutomationProperties.SetName(_position, text);
-                }
-            }
+            ShowLook();
+            if (_current != null) _current.Text = (current + 1).ToString(System.Globalization.CultureInfo.CurrentCulture);
+            if (_total != null) _total.Text = $"of {Math.Max(0, ItemCount)}";
+            var text = ItemNavigation.Position(ItemCount, current);
+            if (AutomationProperties.GetItemStatus(this) != text) AutomationProperties.SetItemStatus(this, text);
+            if (_position != null && AutomationProperties.GetName(_position) != text) AutomationProperties.SetName(_position, text);
         }
         finally { _updating = false; }
+    }
+
+    void ShowLook()
+    {
+        var framed = Look == ItemNavigatorLook.Framed;
+        if (_rail != null) _rail.BorderThickness = framed ? new Thickness(1) : default;
+        if (_before != null)
+        {
+            Grid.SetColumn(_before, framed ? 0 : 1);
+            _before.HorizontalAlignment = framed ? HorizontalAlignment.Left : HorizontalAlignment.Right;
+            _before.BorderThickness = framed ? default : new Thickness(1);
+        }
+        if (_after != null)
+        {
+            _after.Margin = framed ? default : new Thickness(4, 0, 0, 0);
+            _after.BorderThickness = framed ? default : new Thickness(1);
+        }
+        if (_frame != null)
+        {
+            Grid.SetColumn(_frame, framed ? 1 : 0);
+            _frame.BorderThickness = framed ? new Thickness(1, 0, 1, 0) : default;
+            _frame.Padding = framed ? new Thickness(8, 0) : default;
+            // Leave a generous reading gap between the count and independent arrows.
+            _frame.Margin = framed ? default : new Thickness(0, 0, 12, 0);
+        }
+        if (_position != null) _position.HorizontalAlignment = framed ? HorizontalAlignment.Center : HorizontalAlignment.Left;
     }
 }

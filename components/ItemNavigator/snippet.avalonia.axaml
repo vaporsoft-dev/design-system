@@ -1,9 +1,1 @@
-<StackPanel xmlns:vs="urn:vaporsoft" Spacing="4" Orientation="Horizontal" HorizontalAlignment="Left" TextElement.FontFamily="{DynamicResource Vs.Font.Body}" TextElement.FontSize="16" TextElement.FontWeight="Normal" TextElement.Foreground="{DynamicResource Vs.Brush.Ink}">
-  <Button Classes="ghost small icon" IsEnabled="False" AutomationProperties.Name="Previous item" VerticalAlignment="Center">
-    <vs:Icon Kind="chevron-left" Size="14" Foreground="{DynamicResource Vs.Brush.Ink}"/>
-  </Button>
-  <TextBlock Text="1 of 3" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" Foreground="{DynamicResource Vs.Brush.Soft}" LineHeight="19.2" TextAlignment="Center" HorizontalAlignment="Left" VerticalAlignment="Center"/>
-  <Button Classes="ghost small icon" AutomationProperties.Name="Next item" VerticalAlignment="Center">
-    <vs:Icon Kind="chevron-right" Size="14" Foreground="{DynamicResource Vs.Brush.Ink}"/>
-  </Button>
-</StackPanel>
+<StackPanel xmlns:vs="urn:vaporsoft" Width="200" Spacing="12"><vs:ItemNavigator ItemCount="3" SelectedIndex="1"/><vs:ItemNavigator Look="Framed" ItemCount="12" SelectedIndex="11"/><vs:ItemNavigator ItemCount="1"/><vs:ItemNavigator ItemCount="0"/></StackPanel>

@@ -459,17 +459,24 @@
     </ControlTheme>
 
     <ControlTheme x:Key="{x:Type vs:ItemNavigator}" TargetType="vs:ItemNavigator">
-      <Setter Property="HorizontalAlignment" Value="Left"/>
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
       <Setter Property="Template">
         <ControlTemplate>
-          <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
-            <Button Name="PART_Previous" Classes="ghost small" Width="32" Padding="0" HorizontalContentAlignment="Center"
-                    AutomationProperties.Name="Previous item" ToolTip.Tip="Previous item"><vs:Icon Kind="chevron-left" Size="14"/></Button>
-            <TextBlock Name="PART_Position" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12"
-                       Foreground="{DynamicResource Vs.Brush.Soft}" TextAlignment="Center" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite"/>
-            <Button Name="PART_Next" Classes="ghost small" Width="32" Padding="0" HorizontalContentAlignment="Center"
-                    AutomationProperties.Name="Next item" ToolTip.Tip="Next item"><vs:Icon Kind="chevron-right" Size="14"/></Button>
-          </StackPanel>
+          <Grid>
+          <Grid ColumnDefinitions="Auto,*,Auto" VerticalAlignment="Center">
+            <Border Name="PART_PositionFrame" Grid.Column="0" Height="32" BorderBrush="{DynamicResource Vs.Brush.LineStrong}">
+              <StackPanel Name="PART_Position" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite">
+                <TextBlock Name="PART_Current" FontFamily="{DynamicResource Vs.Font.Mono}" FontWeight="SemiBold" FontSize="17" Foreground="{DynamicResource Vs.Brush.Carmine}" LineHeight="22" VerticalAlignment="Center"/>
+                <TextBlock Name="PART_Total" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="11" Foreground="{DynamicResource Vs.Brush.Mute}" VerticalAlignment="Center"/>
+              </StackPanel>
+            </Border>
+            <Button Name="PART_Previous" Grid.Column="1" HorizontalAlignment="Right" Classes="icon" Width="32" Height="32" Padding="0" HorizontalContentAlignment="Center"
+                    AutomationProperties.Name="Previous item" ToolTip.Tip="Previous item"><vs:Icon Kind="chevron-left" Size="20" Width="20" Height="20" Foreground="{DynamicResource Vs.Brush.Ink}"/></Button>
+            <Button Name="PART_Next" Grid.Column="2" Classes="icon" Width="32" Height="32" Padding="0" Margin="4,0,0,0" HorizontalContentAlignment="Center"
+                    AutomationProperties.Name="Next item" ToolTip.Tip="Next item"><vs:Icon Kind="chevron-right" Size="20" Width="20" Height="20" Foreground="{DynamicResource Vs.Brush.Ink}"/></Button>
+          </Grid>
+          <Border Name="PART_Rail" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" IsHitTestVisible="False"/>
+          </Grid>
         </ControlTemplate>
       </Setter>
     </ControlTheme>

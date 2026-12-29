@@ -4,7 +4,7 @@ Every package (npm `@vaporsoft-dev/design-system`, NuGet `Vaporsoft.DesignSystem
 
 ## 0.10.0-alpha
 
-- Item Navigator is a compact previous/next control with a one-based count for a finite collection. Use the same control in cards, detail headings and other surfaces on the web, Avalonia, WinUI and WPF.
+- Item Navigator is a compact previous/next control with a one-based count for a finite collection. Inline and Framed looks share the regular 32-pixel controls and an accessible position. Use the same control in cards, detail headings and other surfaces on the web, Avalonia, WinUI and WPF.
 
 ## 0.9.0-alpha
 

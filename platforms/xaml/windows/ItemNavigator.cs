@@ -20,7 +20,9 @@ namespace Vaporsoft;
 public partial class ItemNavigator
 {
     ButtonBase? _before, _after;
-    TextBlock? _position;
+    Border? _rail, _frame;
+    StackPanel? _position;
+    TextBlock? _current, _total;
     bool _updating;
 
     partial void Made() { IsTabStop = true; }
@@ -39,7 +41,11 @@ public partial class ItemNavigator
         base.OnApplyTemplate();
         _before = GetTemplateChild("PART_Previous") as ButtonBase;
         _after = GetTemplateChild("PART_Next") as ButtonBase;
-        _position = GetTemplateChild("PART_Position") as TextBlock;
+        _rail = GetTemplateChild("PART_Rail") as Border;
+        _frame = GetTemplateChild("PART_PositionFrame") as Border;
+        _position = GetTemplateChild("PART_Position") as StackPanel;
+        _current = GetTemplateChild("PART_Current") as TextBlock;
+        _total = GetTemplateChild("PART_Total") as TextBlock;
         if (_before != null) _before.Click += Before;
         if (_after != null) _after.Click += After;
         Update();
@@ -103,16 +109,39 @@ public partial class ItemNavigator
 #endif
             if (_before != null) _before.IsEnabled = previous;
             if (_after != null) _after.IsEnabled = next;
-            if (_position != null)
-            {
-                var text = ItemNavigation.Position(ItemCount, current);
-                if (_position.Text != text)
-                {
-                    _position.Text = text;
-                    AutomationProperties.SetName(_position, text);
-                }
-            }
+            ShowLook();
+            if (_current != null) _current.Text = (current + 1).ToString(System.Globalization.CultureInfo.CurrentCulture);
+            if (_total != null) _total.Text = $"of {Math.Max(0, ItemCount)}";
+            var text = ItemNavigation.Position(ItemCount, current);
+            if (AutomationProperties.GetItemStatus(this) != text) AutomationProperties.SetItemStatus(this, text);
+            if (_position != null && AutomationProperties.GetName(_position) != text) AutomationProperties.SetName(_position, text);
         }
         finally { _updating = false; }
+    }
+
+    void ShowLook()
+    {
+        var framed = Look == ItemNavigatorLook.Framed;
+        if (_rail != null) _rail.BorderThickness = framed ? new Thickness(1) : default;
+        if (_before != null)
+        {
+            Grid.SetColumn(_before, framed ? 0 : 1);
+            _before.HorizontalAlignment = framed ? HorizontalAlignment.Left : HorizontalAlignment.Right;
+            _before.BorderThickness = framed ? default : new Thickness(1);
+        }
+        if (_after != null)
+        {
+            _after.Margin = framed ? default : new Thickness(4, 0, 0, 0);
+            _after.BorderThickness = framed ? default : new Thickness(1);
+        }
+        if (_frame != null)
+        {
+            Grid.SetColumn(_frame, framed ? 1 : 0);
+            _frame.BorderThickness = framed ? new Thickness(1, 0, 1, 0) : default;
+            _frame.Padding = framed ? new Thickness(8, 0, 8, 0) : default;
+            // Leave a generous reading gap between the count and independent arrows.
+            _frame.Margin = framed ? default : new Thickness(0, 0, 12, 0);
+        }
+        if (_position != null) _position.HorizontalAlignment = framed ? HorizontalAlignment.Center : HorizontalAlignment.Left;
     }
 }

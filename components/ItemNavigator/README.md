@@ -5,6 +5,15 @@ A compact position in a finite collection. Previous and next step one item at a 
 - **Use it for** choosing which one of several related items to inspect.
 - **Not for** scrolling a list or skipping pages of results; use Pagination.
 
+## Looks
+
+| Look | Use |
+| --- | --- |
+| Inline (default) | The selected number starts at the leading content edge in carmine; the quieter total follows, and outlined keys sit on the other edge. |
+| Framed | A joined three-part strip with the current number and total centred between the keys. Use in a detail toolbar or a self-contained instrument. |
+
+On the web add .framed to .item-nav for the second look. In apps set Look="Framed"; constrain width when the navigator belongs to a compact toolbar.
+
 ## Behaviour
 
 The index is zero-based and its visible position is one-based. Previous and next stop at the ends. Empty has index -1 and reads 0 of 0; one item reads 1 of 1. Unavailable actions are disabled. Left and Right step, Home and End go to the ends when focus is within the navigator. Buttons also respond to Enter and Space. The position is available to assistive technology. Changing the inventory does not rotate or wrap the selection.

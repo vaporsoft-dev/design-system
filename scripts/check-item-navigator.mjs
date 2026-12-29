@@ -39,7 +39,7 @@ try {
     await new Promise(r => setTimeout(r, 50));
   }
   await waitForRender("const markup = await (await fetch('/components/ItemNavigator/snippet.html')).text();"
-    + "document.body.innerHTML = '<main style=\"padding:24px\"><h2>Item navigator</h2><div id=\"surface\" style=\"display:grid;gap:12px;width:max-content\"></div></main>';"
+    + "document.body.innerHTML = '<main style=\"padding:24px\"><h2>Item navigator</h2><div id=\"surface\" style=\"display:grid;gap:12px;width:136px\"></div></main>';"
     + "surface.innerHTML = markup; const nav = document.querySelector('.item-nav'); nav.id = 'nav'; window.navEvents = [];"
     + "nav.addEventListener('vs:itemnavigate', e => navEvents.push(e.detail));"
     + "window.navState = () => ({index:+nav.dataset.selectedIndex, text:nav.querySelector('.item-nav-position').textContent, previous:nav.querySelector('[data-item-step=\"-1\"]').disabled, next:nav.querySelector('[data-item-step=\"1\"]').disabled, events:navEvents.slice()});");
@@ -74,17 +74,33 @@ try {
   assert.deepEqual(await evaluate('[...document.querySelectorAll(".item-nav-position")].map(p=>p.textContent)'), ['1 of 2','0 of 0','1 of 1']);
   assert.equal(await evaluate('document.querySelector("#nav .item-nav-position").getAttribute("aria-live")'), 'polite');
   const width = await evaluate('document.getElementById("nav").getBoundingClientRect().width');
-  assert.ok(width > 0 && width < 140, 'The two-item navigator fits a narrow detail heading.');
+  assert.ok(width > 0 && width <= 136, 'The two-item navigator fits a narrow detail heading.');
   await waitForRender("const markup = await (await fetch('/components/ItemNavigator/snippet.html')).text();"
     + "document.activeElement.blur(); surface.parentElement.style.cssText='padding:24px';"
     + "surface.style.cssText='display:grid;grid-template-columns:repeat(2,246px);gap:12px;width:max-content';"
     + "const title=surface.parentElement.querySelector('h2');title.style.margin='0 0 16px';title.textContent='One of several.';"
     + "surface.innerHTML=[['Card selection','Example item B',3,1],['Detail heading','Twelve available items',12,11],['Single item','No other items',1,0],['Empty collection','Nothing to select',0,-1]].map(([title,text,count,index])=>'<dl class=\"spec\"><div><dt>'+title+'</dt><dd>'+text+'</dd><dd>'+markup.replace('data-item-count=\"3\"','data-item-count=\"'+count+'\"').replace('data-selected-index=\"0\"','data-selected-index=\"'+index+'\"')+'</dd></div></dl>').join('');");
-  for (const theme of ['light','dark']) {
-    await waitForRender('document.documentElement.dataset.theme = ' + JSON.stringify(theme));
-    if (shots) {
-      const { result: { data } } = await call('Page.captureScreenshot', { format:'png', clip:{x:0,y:0,width:600,height:340,scale:1} });
-      writeFileSync(join(shots, 'ItemNavigator-web-' + theme + '.png'), Buffer.from(data, 'base64'));
+  for (const look of ['inline','framed']) {
+    await waitForRender("surface.parentElement.querySelector('h2').textContent=" + JSON.stringify(look === 'inline' ? 'Inline navigation.' : 'Framed navigation.') + "; document.querySelectorAll('.item-nav').forEach(el => el.classList.toggle('framed'," + (look === 'framed') + "))");
+    const geometry = await evaluate("[...document.querySelectorAll('.item-nav')].map(el=>{const box=el.getBoundingClientRect(), c=el.querySelector('.item-nav-position').getBoundingClientRect(), p=el.querySelector('[data-item-step=\"-1\"]').getBoundingClientRect(), n=el.querySelector('[data-item-step=\"1\"]').getBoundingClientRect(), one=getComputedStyle(el.querySelector('.item-nav-current')), two=getComputedStyle(el.querySelector('.item-nav-total')); return {left:box.left,right:box.right,height:box.height,prevWidth:p.width,prevHeight:p.height,nextWidth:n.width,nextHeight:n.height,count:c.left,prev:p.left,prevRight:p.right,next:n.left,nextRight:n.right,hierarchy:parseFloat(one.fontSize)>parseFloat(two.fontSize)&&one.color!==two.color};})");
+    for (const g of geometry) {
+      assert.ok(g.hierarchy, 'The selected number has its own stronger typography and accent.');
+      assert.ok([g.height,g.prevWidth,g.prevHeight,g.nextWidth,g.nextHeight].every(n=>Math.abs(n-32)<1.5), 'Both looks and both buttons match the regular DS 32px control size.');
+      assert.ok(Math.abs(g.right - g.nextRight) < 1.5, 'Next aligns flush to the trailing edge.');
+      if (look === 'inline') {
+        assert.ok(Math.abs(g.left - g.count) < 1.5, 'The inline count follows the leading edge.');
+        assert.ok(g.prevRight <= g.next + 1, 'Independent arrow keys fit without overlap.');
+      } else assert.ok(Math.abs(g.left - g.prev) < 1.5 && Math.abs(g.prevRight - g.count) < 1.5, 'The three framed cells join cleanly.');
+    }
+    for (const theme of ['light','dark']) {
+      await waitForRender('document.documentElement.dataset.theme = ' + JSON.stringify(theme));
+      for (const narrow of [false,true]) {
+        await waitForRender("surface.parentElement.style.padding='" + (narrow ? '10px' : '24px') + "'; surface.style.gridTemplateColumns='" + (narrow ? '246px' : 'repeat(2,246px)') + "'");
+        if (shots) {
+          const { result: { data } } = await call('Page.captureScreenshot', { format:'png', clip:{x:0,y:0,width:narrow ? 280:600,height:narrow ? 580:340,scale:1} });
+          writeFileSync(join(shots, 'ItemNavigator-web-' + look + '-' + theme + '-' + (narrow ? 'narrow' : 'wide') + '.png'), Buffer.from(data, 'base64'));
+        }
+      }
     }
   }
   console.log('ItemNavigator: pointer, keyboard, disabled bounds, re-render, dynamic inventory, user event and accessible count passed.');

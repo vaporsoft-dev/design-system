@@ -1004,7 +1004,14 @@
     if (prev) prev.disabled = !canPrev;
     if (next) next.disabled = !canNext;
     var label = (state.index + 1) + ' of ' + state.count;
-    if (pos && pos.textContent !== label) pos.textContent = label;
+    if (pos) {
+      var current = pos.querySelector('.item-nav-current'), total = pos.querySelector('.item-nav-total');
+      var currentText = String(state.index + 1), totalText = ' of ' + state.count;
+      if (current && total) {
+        if (current.textContent !== currentText) current.textContent = currentText;
+        if (total.textContent !== totalText) total.textContent = totalText;
+      } else if (pos.textContent !== label) pos.textContent = label;
+    }
     return state;
   }
   function itemNavMove(el, index) {

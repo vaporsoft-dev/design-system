@@ -3087,12 +3087,23 @@ p.legend span{display:flex;align-items:center;gap:8px}
 .pgr2-a{display:grid;place-items:center;width:36px;height:100%;border:0;background:none;color:var(--soft)}
 .pgr2-a:hover{background:var(--alt);color:var(--ink)}
 .pgr2-a svg{width:14px;height:14px}
-/* A finite item navigator fits in any surface, independently of the content. */
-.item-nav{display:inline-flex;align-items:center;gap:4px;max-width:100%;width:max-content}
-.item-nav-position{font-family:var(--font-mono);font-size:12px;color:var(--soft);text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
-.item-nav .btn{flex:0 0 auto}
+/* A finite item navigator uses the neutral small icon buttons and the mono reading hierarchy. */
+.item-nav{display:grid;grid-template-columns:auto minmax(32px,1fr) auto;align-items:center;gap:4px;min-width:112px;width:100%;box-sizing:border-box}
+.item-nav-position{grid-column:1;grid-row:1;display:flex;align-items:center;gap:4px;white-space:nowrap;font-family:var(--font-mono);font-variant-numeric:tabular-nums;height:var(--h-md);min-width:0;box-sizing:border-box}
+.item-nav-current{font-size:16px;font-weight:600;color:var(--carmine);line-height:1.25}
+.item-nav-total{font-size:11px;color:var(--mute);font-weight:400;line-height:1.5}
+.item-nav [data-item-step="-1"]{grid-column:2;grid-row:1;justify-self:end}
+.item-nav [data-item-step="1"]{grid-column:3;grid-row:1}
+.item-nav .btn{box-sizing:border-box}
 .item-nav:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .item-nav .btn:disabled{opacity:.4;cursor:default;pointer-events:none}
+.item-nav.framed{position:relative;grid-template-columns:auto minmax(min-content,1fr) auto;gap:0}
+.item-nav.framed::before{content:"";position:absolute;inset:0;border:1px solid var(--line-strong);pointer-events:none}
+.item-nav.framed .btn{border-width:0;border-radius:0}
+.item-nav .btn .i{width:16px;height:16px}
+.item-nav.framed [data-item-step="-1"]{grid-column:1;justify-self:start}
+.item-nav.framed .item-nav-position{grid-column:2;justify-content:center;border-inline:1px solid var(--line-strong);padding-inline:8px}
+
 .pgr2-s{display:flex;align-items:center;gap:6px;padding:0 14px;height:100%;border-left:1px solid var(--line);border-right:1px solid var(--line)}
 .pgr2-s i{width:8px;height:8px;border:1px solid var(--line-strong);cursor:pointer;transition:width var(--dur-base,.2s) var(--ease-out,ease)}
 .pgr2-s i:hover{border-color:var(--ink)}

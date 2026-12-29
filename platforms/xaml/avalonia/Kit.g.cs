@@ -99,6 +99,15 @@ public enum MeterLook
     Loom,
 }
 
+/// <summary>How item navigation fits its surface.</summary>
+public enum ItemNavigatorLook
+{
+    /// <summary>Count flush with its leading edge, actions on the other edge.</summary>
+    Inline,
+    /// <summary>Joined instrument strip with a centred count and actions at the ends.</summary>
+    Framed,
+}
+
 /// <summary>How a column is sorted.</summary>
 public enum SortOrder
 {
@@ -1571,6 +1580,11 @@ public partial class ItemNavigator : TemplatedControl
 {
     /// <summary>A class of your own that derives from this one keeps its look.</summary>
     protected override Type StyleKeyOverride => typeof(ItemNavigator);
+
+    /// <summary>Defines the <see cref="Look"/> property.</summary>
+    public static readonly StyledProperty<ItemNavigatorLook> LookProperty = AvaloniaProperty.Register<ItemNavigator, ItemNavigatorLook>(nameof(Look));
+    /// <summary>Inline follows the edges of a card or heading; Framed makes a joined navigation instrument.</summary>
+    public ItemNavigatorLook Look { get => GetValue(LookProperty); set => SetValue(LookProperty, value); }
 
     /// <summary>Defines the <see cref="ItemCount"/> property.</summary>
     public static readonly StyledProperty<int> ItemCountProperty = AvaloniaProperty.Register<ItemNavigator, int>(nameof(ItemCount));

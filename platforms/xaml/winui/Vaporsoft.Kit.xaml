@@ -598,16 +598,25 @@
   </Style>
 
   <Style TargetType="vs:ItemNavigator">
-    <Setter Property="HorizontalAlignment" Value="Left"/>
+    <Setter Property="HorizontalAlignment" Value="Stretch"/>
     <Setter Property="IsTabStop" Value="True"/>
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="vs:ItemNavigator">
-          <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
-            <Button x:Name="PART_Previous" Style="{ThemeResource Vs.Button.Ghost.Small.Icon}" Width="32" AutomationProperties.Name="Previous item" ToolTipService.ToolTip="Previous item"><vs:Icon Kind="chevron-left"/></Button>
-            <TextBlock x:Name="PART_Position" FontFamily="{ThemeResource Vs.Font.Mono}" FontSize="12" Foreground="{ThemeResource Vs.Brush.Soft}" TextAlignment="Center" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite"/>
-            <Button x:Name="PART_Next" Style="{ThemeResource Vs.Button.Ghost.Small.Icon}" Width="32" AutomationProperties.Name="Next item" ToolTipService.ToolTip="Next item"><vs:Icon Kind="chevron-right"/></Button>
-          </StackPanel>
+          <Grid>
+          <Grid VerticalAlignment="Center">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <Border x:Name="PART_PositionFrame" Grid.Column="0" Height="32" BorderBrush="{ThemeResource Vs.Brush.LineStrong}">
+              <StackPanel x:Name="PART_Position" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite">
+                <TextBlock x:Name="PART_Current" FontFamily="{ThemeResource Vs.Font.Mono}" FontWeight="SemiBold" FontSize="17" Foreground="{ThemeResource Vs.Brush.Carmine}" VerticalAlignment="Center"/>
+                <TextBlock x:Name="PART_Total"  FontFamily="{ThemeResource Vs.Font.Mono}" FontSize="11" Foreground="{ThemeResource Vs.Brush.Mute}" VerticalAlignment="Center"/>
+              </StackPanel>
+            </Border>
+            <Button x:Name="PART_Previous" Grid.Column="1" HorizontalAlignment="Right" Style="{ThemeResource Vs.Button.Icon}" Width="32" Height="32" AutomationProperties.Name="Previous item" ToolTipService.ToolTip="Previous item"><vs:Icon Kind="chevron-left" Size="20" Width="20" Height="20" Foreground="{ThemeResource Vs.Brush.Ink}"/></Button>
+            <Button x:Name="PART_Next" Grid.Column="2" Style="{ThemeResource Vs.Button.Icon}" Width="32" Height="32" Margin="4,0,0,0" AutomationProperties.Name="Next item" ToolTipService.ToolTip="Next item"><vs:Icon Kind="chevron-right" Size="20" Width="20" Height="20" Foreground="{ThemeResource Vs.Brush.Ink}"/></Button>
+          </Grid>
+          <Border x:Name="PART_Rail" BorderBrush="{ThemeResource Vs.Brush.LineStrong}" IsHitTestVisible="False"/>
+          </Grid>
         </ControlTemplate>
       </Setter.Value>
     </Setter>
