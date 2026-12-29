@@ -8,10 +8,10 @@ import { viewer } from '../viewer.js';
 export default {
   title: "06 Navigation/Paging and filters/Filter Bar",
   tags: ['!autodocs'],
-  parameters: { layout: 'fullscreen', vaporsoft: {"name":"FilterBar","viewer":true,"section":"NV","kanji":"道","id":"VS-NV-03","subsection":"06.3"} },
+  parameters: { layout: 'fullscreen', vaporsoft: {"name":"FilterBar","viewer":true,"section":"NV","kanji":"道","id":"VS-NV-04","subsection":"06.3"} },
 };
 
 export const Preview = {
   name: "Filter Bar",
-  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Filter Bar","subtitle":"Search, filters as chips, sort and clear","id":"VS-NV-03"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Filter Bar","subtitle":"Search, filters as chips, sort and clear","id":"VS-NV-04"} }, context),
 };

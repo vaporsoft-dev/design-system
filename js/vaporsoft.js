@@ -986,6 +986,51 @@
   function changed(el) { el.dispatchEvent(new Event('change', { bubbles: true })); }
   function tell(el, name, detail) { el.dispatchEvent(new CustomEvent(name, { bubbles: true, detail: detail })); }
 
+  // ---- Item navigator: index and count, independent of the item content -----------
+  function itemNavNumber(value, fallback) {
+    var n = Number(value);
+    return value !== null && Number.isSafeInteger(n) ? n : fallback;
+  }
+  function itemNavRead(el) {
+    var count = Math.max(0, itemNavNumber(el.getAttribute('data-item-count'), 0));
+    var index = count ? Math.max(0, Math.min(count - 1, itemNavNumber(el.getAttribute('data-selected-index'), 0))) : -1;
+    return { count: count, index: index };
+  }
+  function itemNavRender(el) {
+    var state = itemNavRead(el), prev = el.querySelector('[data-item-step="-1"]'), next = el.querySelector('[data-item-step="1"]'), pos = el.querySelector('.item-nav-position');
+    if (el.getAttribute('data-selected-index') !== String(state.index)) el.setAttribute('data-selected-index', state.index);
+    var canPrev = state.index > 0, canNext = state.index + 1 < state.count;
+    if ((doc.activeElement === prev && !canPrev) || (doc.activeElement === next && !canNext)) el.focus();
+    if (prev) prev.disabled = !canPrev;
+    if (next) next.disabled = !canNext;
+    var label = (state.index + 1) + ' of ' + state.count;
+    if (pos && pos.textContent !== label) pos.textContent = label;
+    return state;
+  }
+  function itemNavMove(el, index) {
+    var before = itemNavRead(el), to = before.count ? Math.max(0, Math.min(before.count - 1, index)) : -1;
+    if (to === before.index) return;
+    el.setAttribute('data-selected-index', to);
+    var state = itemNavRender(el);
+    tell(el, 'vs:itemnavigate', state);
+  }
+  each('item-nav', itemNavRender);
+  new MutationObserver(function (changes) {
+    var touched = new Set();
+    changes.forEach(function (m) { if (m.target.classList.contains('item-nav')) touched.add(m.target); });
+    touched.forEach(itemNavRender);
+  }).observe(doc.documentElement, { subtree: true, attributes: true, attributeFilter: ['data-item-count','data-selected-index'] });
+  doc.addEventListener('click', function (e) {
+    var arrow = closest(e.target, 'button[data-item-step]'), el = closest(arrow, '.item-nav');
+    if (el && !arrow.disabled) itemNavMove(el, itemNavRead(el).index + Number(arrow.getAttribute('data-item-step')));
+  });
+  doc.addEventListener('keydown', function (e) {
+    var el = closest(e.target, '.item-nav');
+    if (!el || e.defaultPrevented || e.altKey || e.ctrlKey || e.shiftKey || e.metaKey || !['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
+    var state = itemNavRead(el), target = e.key === 'Home' ? 0 : e.key === 'End' ? state.count - 1 : state.index + (e.key === 'ArrowLeft' ? -1 : 1);
+    e.preventDefault(); itemNavMove(el, target);
+  });
+
   // ---- Parts that open ------------------------------------------------------------
   // A button with aria-haspopup="menu" or "dialog" opens the part that its aria-controls names, or the one right after it,
   // or after the text field it stands in: a menu (.mnu), a popover (.pop), a calendar (.cal), or a <dialog>. Esc, a press

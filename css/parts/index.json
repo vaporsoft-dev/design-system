@@ -362,6 +362,12 @@
     "Notice"
    ]
   },
+  "ItemNavigator": {
+   "file": "item-navigator.min.css",
+   "needs": [
+    "Button"
+   ]
+  },
   "Pagination": {
    "file": "pagination.min.css",
    "needs": []
@@ -584,7 +590,6 @@
     "Button",
     "Badge",
     "FeatureCard",
-    "AssetCard",
     "DownloadRow",
     "Notice"
    ]

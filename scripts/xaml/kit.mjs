@@ -534,6 +534,17 @@ export const CONTROLS = {
     },
     example: `<vs:LineSeries Title="Memory" Values="{Binding Memory}"/>`,
   },
+  ItemNavigator: {
+    base: 'TemplatedControl', web: 'ItemNavigator',
+    summary: 'Steps through a finite collection with previous and next keys and a visible one-based count.',
+    use: 'Beside a selected item, in a card or a detail heading.',
+    not: 'For scrolling a list or having many pages to jump to; use Pagination.',
+    props: {
+      ItemCount: ['int', 0, 'The number of items. Negative counts are treated as zero.'],
+      SelectedIndex: ['int', -1, 'The index of the item, from zero. Empty is -1. Changes stay within the count.', 'TwoWay'],
+    },
+    example: `<vs:ItemNavigator ItemCount="3" SelectedIndex="1"/>`,
+  },
   SpecChip: {
     base: 'ContentControl', web: 'SpecChip',
     summary: 'A small name over its value, for a row of facts.',

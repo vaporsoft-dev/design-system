@@ -468,6 +468,22 @@
     <Style.Triggers><Trigger Property="ShowAxis" Value="False"><Setter Property="Height" Value="40"/></Trigger></Style.Triggers>
   </Style>
 
+  <Style TargetType="{x:Type vs:ItemNavigator}">
+    <Setter Property="HorizontalAlignment" Value="Left"/>
+    <Setter Property="Focusable" Value="True"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type vs:ItemNavigator}">
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <Button x:Name="PART_Previous" Style="{DynamicResource Vs.Button.Ghost.Small.Icon}" Width="32" AutomationProperties.Name="Previous item" ToolTip="Previous item"><vs:Icon Kind="chevron-left"/></Button>
+            <TextBlock x:Name="PART_Position" Margin="4,0" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12" Foreground="{DynamicResource Vs.Brush.Soft}" TextAlignment="Center" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite"/>
+            <Button x:Name="PART_Next" Style="{DynamicResource Vs.Button.Ghost.Small.Icon}" Width="32" AutomationProperties.Name="Next item" ToolTip="Next item"><vs:Icon Kind="chevron-right"/></Button>
+          </StackPanel>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
   <Style TargetType="{x:Type vs:SpecChip}">
     <Setter Property="Focusable" Value="False"/>
     <Setter Property="Background" Value="{DynamicResource Vs.Brush.Panel}"/>

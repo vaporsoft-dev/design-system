@@ -458,6 +458,22 @@
       <Style Selector="^[ShowAxis=False]"><Setter Property="Height" Value="40"/></Style>
     </ControlTheme>
 
+    <ControlTheme x:Key="{x:Type vs:ItemNavigator}" TargetType="vs:ItemNavigator">
+      <Setter Property="HorizontalAlignment" Value="Left"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+            <Button Name="PART_Previous" Classes="ghost small" Width="32" Padding="0" HorizontalContentAlignment="Center"
+                    AutomationProperties.Name="Previous item" ToolTip.Tip="Previous item"><vs:Icon Kind="chevron-left" Size="14"/></Button>
+            <TextBlock Name="PART_Position" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="12"
+                       Foreground="{DynamicResource Vs.Brush.Soft}" TextAlignment="Center" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite"/>
+            <Button Name="PART_Next" Classes="ghost small" Width="32" Padding="0" HorizontalContentAlignment="Center"
+                    AutomationProperties.Name="Next item" ToolTip.Tip="Next item"><vs:Icon Kind="chevron-right" Size="14"/></Button>
+          </StackPanel>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+
     <ControlTheme x:Key="{x:Type vs:SpecChip}" TargetType="vs:SpecChip">
       <Setter Property="Focusable" Value="False"/>
       <Setter Property="Background" Value="{DynamicResource Vs.Brush.Panel}"/>

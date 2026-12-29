@@ -379,6 +379,11 @@
   "wpf": "components/Inspector/snippet.wpf.xaml",
   "avalonia": "components/Inspector/snippet.avalonia.axaml"
  },
+ "ItemNavigator": {
+  "status": "converted",
+  "wpf": "components/ItemNavigator/snippet.wpf.xaml",
+  "avalonia": "components/ItemNavigator/snippet.avalonia.axaml"
+ },
  "KanjiSet": {
   "status": "converted",
   "wpf": "components/KanjiSet/snippet.wpf.xaml",

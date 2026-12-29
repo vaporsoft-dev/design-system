@@ -597,6 +597,22 @@
     </Setter>
   </Style>
 
+  <Style TargetType="vs:ItemNavigator">
+    <Setter Property="HorizontalAlignment" Value="Left"/>
+    <Setter Property="IsTabStop" Value="True"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="vs:ItemNavigator">
+          <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+            <Button x:Name="PART_Previous" Style="{ThemeResource Vs.Button.Ghost.Small.Icon}" Width="32" AutomationProperties.Name="Previous item" ToolTipService.ToolTip="Previous item"><vs:Icon Kind="chevron-left"/></Button>
+            <TextBlock x:Name="PART_Position" FontFamily="{ThemeResource Vs.Font.Mono}" FontSize="12" Foreground="{ThemeResource Vs.Brush.Soft}" TextAlignment="Center" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite"/>
+            <Button x:Name="PART_Next" Style="{ThemeResource Vs.Button.Ghost.Small.Icon}" Width="32" AutomationProperties.Name="Next item" ToolTipService.ToolTip="Next item"><vs:Icon Kind="chevron-right"/></Button>
+          </StackPanel>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
   <Style TargetType="vs:SpecChip">
     <Setter Property="IsTabStop" Value="False"/>
     <Setter Property="Background" Value="{ThemeResource Vs.Brush.Panel}"/>

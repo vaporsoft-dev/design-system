@@ -3087,6 +3087,12 @@ p.legend span{display:flex;align-items:center;gap:8px}
 .pgr2-a{display:grid;place-items:center;width:36px;height:100%;border:0;background:none;color:var(--soft)}
 .pgr2-a:hover{background:var(--alt);color:var(--ink)}
 .pgr2-a svg{width:14px;height:14px}
+/* A finite item navigator fits in any surface, independently of the content. */
+.item-nav{display:inline-flex;align-items:center;gap:4px;max-width:100%;width:max-content}
+.item-nav-position{font-family:var(--font-mono);font-size:12px;color:var(--soft);text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+.item-nav .btn{flex:0 0 auto}
+.item-nav:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.item-nav .btn:disabled{opacity:.4;cursor:default;pointer-events:none}
 .pgr2-s{display:flex;align-items:center;gap:6px;padding:0 14px;height:100%;border-left:1px solid var(--line);border-right:1px solid var(--line)}
 .pgr2-s i{width:8px;height:8px;border:1px solid var(--line-strong);cursor:pointer;transition:width var(--dur-base,.2s) var(--ease-out,ease)}
 .pgr2-s i:hover{border-color:var(--ink)}

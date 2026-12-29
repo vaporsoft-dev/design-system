@@ -1,0 +1,18 @@
+# ItemNavigator
+
+A compact position in a finite collection. Previous and next step one item at a time. Use it beside facts in a card, in a detail heading, or in a gallery's selected-item view; it does not own the item content.
+
+- **Use it for** choosing which one of several related items to inspect.
+- **Not for** scrolling a list or skipping pages of results; use Pagination.
+
+## Behaviour
+
+The index is zero-based and its visible position is one-based. Previous and next stop at the ends. Empty has index -1 and reads 0 of 0; one item reads 1 of 1. Unavailable actions are disabled. Left and Right step, Home and End go to the ends when focus is within the navigator. Buttons also respond to Enter and Space. The position is available to assistive technology. Changing the inventory does not rotate or wrap the selection.
+
+On the web use .item-nav with data-item-count and data-selected-index. Update those attributes when the inventory changes: the index is clamped even if the collection shrinks. A user change emits vs:itemnavigate with detail { index, count }. Listen to it to show the new item. Initial state and programmatic attribute updates do not emit user navigation events.
+
+## In apps
+
+`<vs:ItemNavigator ItemCount="{Binding Count}" SelectedIndex="{Binding SelectedIndex, Mode=TwoWay}"/>`
+
+Avalonia, WPF and WinUI 3 have the same two properties. Use the explicit TwoWay binding for the selected index. Give each navigator a meaningful accessible name when several appear together. The host owns item identities and content. On a changing inventory, keep a selected item by its stable domain key and then reconcile the resulting index against the new count; do not use a list position as an identity.

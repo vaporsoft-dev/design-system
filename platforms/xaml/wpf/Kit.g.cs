@@ -1874,6 +1874,35 @@ public partial class LineSeries : FrameworkContentElement
     public Brush? Stroke { get => (Brush?)GetValue(StrokeProperty); set => SetValue(StrokeProperty, value); }
 }
 
+/// <summary>Steps through a finite collection with previous and next keys and a visible one-based count.</summary>
+/// <remarks><para>Use: Beside a selected item, in a card or a detail heading.</para><para>Not: For scrolling a list or having many pages to jump to; use Pagination.</para></remarks>
+/// <example><code>
+/// &lt;vs:ItemNavigator ItemCount="3" SelectedIndex="1"/&gt;
+/// </code></example>
+public partial class ItemNavigator : Control
+{
+    static ItemNavigator() => DefaultStyleKeyProperty.OverrideMetadata(typeof(ItemNavigator), new FrameworkPropertyMetadata(typeof(ItemNavigator)));
+
+    /// <summary>Makes one with every property at its default.</summary>
+    public ItemNavigator() => Made();
+
+    partial void Made();
+    partial void Changed(DependencyPropertyChangedEventArgs e);
+    static void OnChanged(DependencyObject o, DependencyPropertyChangedEventArgs e) => ((ItemNavigator)o).Changed(e);
+
+    /// <summary>Defines the <see cref="ItemCount"/> property.</summary>
+    public static readonly DependencyProperty ItemCountProperty = DependencyProperty.Register(
+        nameof(ItemCount), typeof(int), typeof(ItemNavigator), new FrameworkPropertyMetadata(0, OnChanged));
+    /// <summary>The number of items. Negative counts are treated as zero.</summary>
+    public int ItemCount { get => (int)GetValue(ItemCountProperty); set => SetValue(ItemCountProperty, value); }
+
+    /// <summary>Defines the <see cref="SelectedIndex"/> property.</summary>
+    public static readonly DependencyProperty SelectedIndexProperty = DependencyProperty.Register(
+        nameof(SelectedIndex), typeof(int), typeof(ItemNavigator), new FrameworkPropertyMetadata(-1, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnChanged));
+    /// <summary>The index of the item, from zero. Empty is -1. Changes stay within the count.</summary>
+    public int SelectedIndex { get => (int)GetValue(SelectedIndexProperty); set => SetValue(SelectedIndexProperty, value); }
+}
+
 /// <summary>A small name over its value, for a row of facts.</summary>
 /// <remarks><para>Use: Two to six beside each other in a horizontal StackPanel.</para><para>Not: For a list of facts; use Detail.</para><para>Content: Something else than text as the value.</para></remarks>
 /// <example><code>
