@@ -4,6 +4,7 @@
 - Source of truth for a component is `components/<Name>/preview.html` and its `README.md`. Never edit `stories/generated/`; run `npm run generate`.
 - Section and sidebar order live in `scripts/sections.json`. Every component must appear there exactly once.
 - Themes come from `data-theme` on `<html>` or a wrapper (`light`, `dark`). Every change must work in both.
+- Colours are set in `tokens/tokens.json`; `npm run generate` writes `tokens/tokens.css` from it (`scripts/build-tokens.mjs`). A colour with a job points to a ramp step or another colour with `ref`, and `value` repeats it. The names `code-`, `term-` and `theme-` are for themes of other programs: `components/ThemePalette/README.md`.
 - House rules: square corners, no pill or rounded selection, frames closed on all sides, square window controls, clean status accents, no orange, yellow, green or blue as decoration.
 - Icons follow `docs/ICONS.md`: 24 grid, 2 px padding, one stroke weight, square caps, mitred joins, separate light and dark sets.
 - Behaviour lives in `js/vaporsoft.js` (event delegation, no dependencies). CSS is built from `css/src/*.css` by `npm run generate` (or `npm run build:css`) into `css/vaporsoft.css`, `css/vaporsoft.min.css` and `css/parts/` (core plus one part per component with a snippet); edit the source files, never the built ones.

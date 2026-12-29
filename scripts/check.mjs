@@ -6,6 +6,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { tokenProblems } from './build-tokens.mjs';
 import { svgBounds } from './svg-bounds.mjs';
 import { windowProblems } from './windows/check.mjs';
 import { wpfChromeProblems } from './xaml/check-wpf-chrome.mjs';
@@ -27,6 +28,9 @@ for (const name of folders) {
   if (!existsSync(join(root, 'components', name, 'preview.html'))) problems.push(`components/${name}/ has no preview.html`);
   if (!seen.has(name) && !placedByGenerator.has(name)) problems.push(`components/${name}/ is missing from scripts/sections.json`);
 }
+
+// A colour that points to another one is that colour, and the words of a theme can be read.
+problems.push(...tokenProblems(JSON.parse(readFileSync(join(root, 'tokens/tokens.json'), 'utf8'))));
 
 // Icons ship as plain SVG: no embedded metadata blocks, such as the c2pa
 // provenance manifests that once made up most of each file's size.
@@ -65,7 +69,7 @@ problems.push(...wpfChromeProblems(root));
 problems.push(...windowProblems(root));
 
 // Generated files must match what the generator writes from the sources.
-const drift = execFileSync('git', ['status', '--porcelain', '--', 'stories/generated', 'css/vaporsoft.css', 'css/vaporsoft.min.css', 'css/parts',
+const drift = execFileSync('git', ['status', '--porcelain', '--', 'tokens/tokens.css', 'stories/generated', 'css/vaporsoft.css', 'css/vaporsoft.min.css', 'css/parts',
   'components', '.storybook/order.json', 'icons/manifest.json', 'platforms/xaml', 'scripts/windows'], { cwd: root, encoding: 'utf8' }).trim();
 if (drift) problems.push(`generated files are out of date; run npm run generate and commit:\n${drift}`);
 

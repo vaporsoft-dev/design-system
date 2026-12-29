@@ -15,12 +15,14 @@ A one-line **Command** is the compact form: a `$` prompt in carmine, the command
 
 | Token | Light | Dark | Marks |
 | --- | --- | --- | --- |
-| `code-keyword` | #a11f31 | #ef6b7d | keywords, JSON keys, commands |
-| `code-string` | #2f6b46 | #8fd4a6 | strings |
-| `code-type` | #5b3fa0 | #b9a3f0 | types, classes, tags |
-| `code-func` | #1f5c8a | #7db8e6 | functions, attributes |
-| `code-number` | #8a5a12 | #e0b062 | numbers, versions |
-| `code-comment` | #736d63 | #8a867e | comments, terminal output |
+| `code-keyword` | #a11f31 | #e5566b | keywords, commands |
+| `code-string` | #3f5674 | #9fb1c7 | strings |
+| `code-type` | #641a26 | #e2c6c3 | types, classes, JSON keys |
+| `code-func` | #801c2b | #d39ea1 | functions |
+| `code-number` | #263a55 | #c3cddc | numbers, versions |
+| `code-comment` | #5a687b | #7f8ca0 | comments, terminal output |
+
+Carmine colours the language, the cool ink ramp its values and comments. These six are part of the theme palette, which has more names for a highlighter that tells more kinds of word apart: see **ThemePalette**.
 
 Highlighting is hand-marked with spans (`.k .s .t .f .n .c`) or produced by any highlighter that maps to these six roles (Shiki and Prism themes are a direct mapping).
 

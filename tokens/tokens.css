@@ -25,13 +25,21 @@
   --overlay: #07080b; /* Scrim behind dialogs, at 48% (light) or 64% (dark). */
   --code-bg: #fbfbfa; /* Code window body. */
   --code-bar: #f3f3f1; /* Code window title bar. */
-  --code-ink: #1d1c1a; /* Plain code text. */
-  --code-keyword: #a11f31; /* Keywords and commands. */
-  --code-string: #067647; /* Strings (jade). */
-  --code-type: #175cd3; /* Types, classes, flags (cobalt). */
-  --code-number: #b54708; /* Numbers, versions (amber). */
-  --code-comment: #686b75; /* Comments and prompts. */
-  --code-func: #6941c6; /* Function and method names (violet). */
+  --code-ink: #07080b; /* ink. Plain code and variables. */
+  --code-keyword: #a11f31; /* carmine. Keywords, tags, commands and main headings. */
+  --code-string: #3f5674; /* ink-400 / ink-100. Strings. */
+  --code-type: #641a26; /* carmine-600 / carmine-50. Types, classes and the keys of data. */
+  --code-number: #263a55; /* ink-600 / ink-50. Numbers, true, false and null. */
+  --code-comment: #5a687b; /* ink-350 / ink-200. Comments and prompts. */
+  --code-func: #801c2b; /* carmine-500 / carmine-100. Calls and decorators. */
+  --code-modifier: #ac3d4b; /* carmine-350 / carmine-250. Imports, and words such as public, static and this. */
+  --code-builtin: #801c2b; /* carmine-500 / carmine-200. Built-in types and namespaces. */
+  --code-attribute: #801c2b; /* carmine-500 / carmine-100. Attributes and CSS properties. */
+  --code-operator: #ac3d4b; /* carmine-350 / carmine-200. Operators. */
+  --code-escape: #a11f31; /* carmine. Escapes and placeholders inside a string. */
+  --code-member: #1c2a3c; /* ink-700 / ink. Properties and fields. */
+  --code-param: #2f4461; /* ink-500 / ink-50. Parameters. */
+  --code-punct: #5a687b; /* ink-350 / ink-200. Brackets, commas and quotes. */
   --diff-add: #ecfaf2; /* Added line ground in diffs. */
   --diff-del: #fdf0ef; /* Removed line ground in diffs. */
   --chart-1: #a11f31; /* Chart series 1: carmine. */
@@ -40,19 +48,54 @@
   --chart-4: #dc6803; /* Chart series 4: signal amber. */
   --chart-5: #7a5af8; /* Chart series 5: violet. */
   --chart-6: #667085; /* Chart series 6: slate. */
-  --carmine-50: #e2c6c3; /* Brand ramp and core brand colours, the same in both themes. Use for marks, swatches and illustration, not text. */
-  --carmine-100: #d39ea1; /* Brand ramp and core brand colours, the same in both themes. Use for marks, swatches and illustration, not text. */
-  --carmine-200: #c3777e; /* Brand ramp and core brand colours, the same in both themes. Use for marks, swatches and illustration, not text. */
-  --carmine-300: #b44f5b; /* Brand ramp and core brand colours, the same in both themes. Use for marks, swatches and illustration, not text. */
-  --carmine-400: #a11f31; /* Brand ramp and core brand colours, the same in both themes. Use for marks, swatches and illustration, not text. */
-  --carmine-500: #801c2b; /* Brand ramp and core brand colours, the same in both themes. Use for marks, swatches and illustration, not text. */
-  --carmine-600: #641a26; /* Brand ramp and core brand colours, the same in both themes. Use for marks, swatches and illustration, not text. */
-  --carmine-700: #491822; /* Brand ramp and core brand colours, the same in both themes. Use for marks, swatches and illustration, not text. */
-  --carmine-800: #2d151d; /* Brand ramp and core brand colours, the same in both themes. Use for marks, swatches and illustration, not text. */
+  --carmine-50: #e2c6c3; /* Brand ramp, the same in both themes. For marks, swatches and illustration. Text takes a step through a name with a job, such as code-type. */
+  --carmine-100: #d39ea1; /* Brand ramp, the same in both themes. For marks, swatches and illustration. Text takes a step through a name with a job, such as code-type. */
+  --carmine-200: #c3777e; /* Brand ramp, the same in both themes. For marks, swatches and illustration. Text takes a step through a name with a job, such as code-type. */
+  --carmine-250: #bc636d; /* Theme step of the carmine ramp: code text on ink. */
+  --carmine-300: #b44f5b; /* Brand ramp, the same in both themes. For marks, swatches and illustration. Text takes a step through a name with a job, such as code-type. */
+  --carmine-350: #ac3d4b; /* Theme step of the carmine ramp: code text on paper. */
+  --carmine-400: #a11f31; /* Brand ramp, the same in both themes. For marks, swatches and illustration. Text takes a step through a name with a job, such as code-type. */
+  --carmine-500: #801c2b; /* Brand ramp, the same in both themes. For marks, swatches and illustration. Text takes a step through a name with a job, such as code-type. */
+  --carmine-600: #641a26; /* Brand ramp, the same in both themes. For marks, swatches and illustration. Text takes a step through a name with a job, such as code-type. */
+  --carmine-700: #491822; /* Brand ramp, the same in both themes. For marks, swatches and illustration. Text takes a step through a name with a job, such as code-type. */
+  --carmine-800: #2d151d; /* Brand ramp, the same in both themes. For marks, swatches and illustration. Text takes a step through a name with a job, such as code-type. */
+  --ink-50: #c3cddc; /* Ink ramp, the same in both themes: numbers and parameters on ink. */
+  --ink-100: #9fb1c7; /* Ink ramp: strings and changed files on ink. */
+  --ink-200: #7f8ca0; /* Ink ramp: comments and brackets on ink. */
+  --ink-300: #667085; /* Ink ramp: slate, for marks and charts. Not for text. */
+  --ink-350: #5a687b; /* Ink ramp: comments, brackets and dim text on paper. */
+  --ink-400: #3f5674; /* Ink ramp: strings and changed files on paper. */
+  --ink-500: #2f4461; /* Ink ramp: parameters on paper. */
+  --ink-600: #263a55; /* Ink ramp: numbers on paper. */
+  --ink-700: #1c2a3c; /* Ink ramp, the darkest step before brand-graphite: properties on paper. */
   --brand-ink: #07080b; /* Brand ramp and core brand colours, the same in both themes. Use for marks, swatches and illustration, not text. */
   --brand-ink-deep: #050608; /* Brand ramp and core brand colours, the same in both themes. Use for marks, swatches and illustration, not text. */
   --brand-paper: #f2ede6; /* Brand ramp and core brand colours, the same in both themes. Use for marks, swatches and illustration, not text. */
   --brand-graphite: #121318; /* Brand ramp and core brand colours, the same in both themes. Use for marks, swatches and illustration, not text. */
+  --blush: #ecddd8; /* Paper with a breath of carmine: the window frame of a light theme. */
+  --term-black: #07080b; /* ink / line-strong. Terminal colour 0 of 0 to 15: black. */
+  --term-red: #a11f31; /* carmine. Terminal colour 1 of 0 to 15: red. */
+  --term-green: #067647; /* ok. Terminal colour 2 of 0 to 15: green. */
+  --term-yellow: #b54708; /* warn. Terminal colour 3 of 0 to 15: yellow. */
+  --term-blue: #175cd3; /* info. Terminal colour 4 of 0 to 15: blue. */
+  --term-magenta: #6941c6; /* Terminal colour 5 of 0 to 15: magenta. */
+  --term-cyan: #0e7490; /* Terminal colour 6 of 0 to 15: cyan. */
+  --term-white: #45464b; /* soft. Terminal colour 7 of 0 to 15: white. */
+  --term-bright-black: #5a687b; /* ink-350 / ink-200. Terminal colour 8 of 0 to 15: bright black. */
+  --term-bright-red: #c4261b; /* danger. Terminal colour 9 of 0 to 15: bright red. */
+  --term-bright-green: #067647; /* ok. Terminal colour 10 of 0 to 15: bright green. */
+  --term-bright-yellow: #b54708; /* warn. Terminal colour 11 of 0 to 15: bright yellow. */
+  --term-bright-blue: #175cd3; /* info. Terminal colour 12 of 0 to 15: bright blue. */
+  --term-bright-magenta: #6941c6; /* Terminal colour 13 of 0 to 15: bright magenta. */
+  --term-bright-cyan: #0e7490; /* Terminal colour 14 of 0 to 15: bright cyan. */
+  --term-bright-white: #07080b; /* ink. Terminal colour 15 of 0 to 15: bright white. */
+  --theme-ground: #f2ede6; /* brand-paper / brand-ink. Ground of the editor or terminal. */
+  --theme-side: #f2ede6; /* brand-paper / alt. Ground of the side bar and the tabs. */
+  --theme-frame: #ecddd8; /* blush / panel. Ground of the window frame. */
+  --theme-raised: #fafaf9; /* well / brand-graphite. Ground of menus and popups. */
+  --theme-well: #fafaf9; /* well. Ground of input boxes. */
+  --theme-line: #e2c6c3; /* carmine-50 / line. Hairlines between and inside areas. */
+  --theme-mute: #5a687b; /* ink-350 / mute. Dim text and line numbers. */
   --shadow-none: none; /* No shadow. The default: borders, not shadows. */
   --shadow-focus: 0 0 0 3px rgba(161,31,49,.28); /* Keyboard focus ring. */
   --shadow-lift: 0 1px 0 rgba(7,8,11,.04), 0 12px 32px -16px rgba(7,8,11,.18); /* Only for floating menus and toasts. */
@@ -83,13 +126,21 @@
   --overlay: #000000;
   --code-bg: #08090c;
   --code-bar: #111217;
-  --code-ink: #e8e2d8;
-  --code-keyword: #ef6b7d;
-  --code-string: #5fd99b;
-  --code-type: #84c4ff;
-  --code-number: #fdb022;
-  --code-comment: #8a8d96;
-  --code-func: #b692f6;
+  --code-ink: #f2ede6;
+  --code-keyword: #e5566b;
+  --code-string: #9fb1c7;
+  --code-type: #e2c6c3;
+  --code-number: #c3cddc;
+  --code-comment: #7f8ca0;
+  --code-func: #d39ea1;
+  --code-modifier: #bc636d;
+  --code-builtin: #c3777e;
+  --code-attribute: #d39ea1;
+  --code-operator: #c3777e;
+  --code-escape: #ef6b7d;
+  --code-member: #f2ede6;
+  --code-param: #c3cddc;
+  --code-punct: #7f8ca0;
   --diff-add: #0b1f14;
   --diff-del: #2a1116;
   --chart-1: #e5566b;
@@ -101,16 +152,51 @@
   --carmine-50: #e2c6c3;
   --carmine-100: #d39ea1;
   --carmine-200: #c3777e;
+  --carmine-250: #bc636d;
   --carmine-300: #b44f5b;
+  --carmine-350: #ac3d4b;
   --carmine-400: #a11f31;
   --carmine-500: #801c2b;
   --carmine-600: #641a26;
   --carmine-700: #491822;
   --carmine-800: #2d151d;
+  --ink-50: #c3cddc;
+  --ink-100: #9fb1c7;
+  --ink-200: #7f8ca0;
+  --ink-300: #667085;
+  --ink-350: #5a687b;
+  --ink-400: #3f5674;
+  --ink-500: #2f4461;
+  --ink-600: #263a55;
+  --ink-700: #1c2a3c;
   --brand-ink: #07080b;
   --brand-ink-deep: #050608;
   --brand-paper: #f2ede6;
   --brand-graphite: #121318;
+  --blush: #ecddd8;
+  --term-black: #2c2d35;
+  --term-red: #e5566b;
+  --term-green: #47cd89;
+  --term-yellow: #fdb022;
+  --term-blue: #6cb6ff;
+  --term-magenta: #b692f6;
+  --term-cyan: #3cc8d6;
+  --term-white: #b9b3aa;
+  --term-bright-black: #7f8ca0;
+  --term-bright-red: #ef6b7d;
+  --term-bright-green: #5fd99b;
+  --term-bright-yellow: #fdb022;
+  --term-bright-blue: #84c4ff;
+  --term-bright-magenta: #b692f6;
+  --term-bright-cyan: #3cc8d6;
+  --term-bright-white: #f2ede6;
+  --theme-ground: #07080b;
+  --theme-side: #0a0b0e;
+  --theme-frame: #0f1014;
+  --theme-raised: #121318;
+  --theme-well: #08090c;
+  --theme-line: #1d1e24;
+  --theme-mute: #8f8b84;
 }
 :root {
   --space-0: 0px;

@@ -43,6 +43,8 @@ Two themes, light first. Ground colours alternate per section: `bg`, then `alt` 
 
 The dark ground is `brand-ink-deep` (#050608), a step darker than ink, and every dark icon tile uses the same colour so marks sit flush on the page. The brand colours themselves (`brand-ink` #07080b, `brand-paper` #f2ede6, `brand-graphite` #121318 and the carmine ramp `carmine-50` to `carmine-800`) stay fixed across themes. Use them for marks and swatches, not for text.
 
+A theme for another program, such as a code editor or a terminal, has a palette of its own (**ThemePalette**): a second ramp, `ink-50` to `ink-700`, and the names `code-`, `term-` and `theme-`, which point to steps of the two ramps and to the colours above.
+
 Every text pairing above passes 4.5:1 in both themes. Status is never colour alone: a dot always sits beside a word (`Active`, `Prerelease`).
 
 ## Type
@@ -92,9 +94,9 @@ Icon and mark colours: light tiles are `brand-paper` #f2ede6 with `brand-ink` #0
 
 ## Component map
 
-175 cards in 12 sections, in this order on the page. Each section opens with a section card (Foundations, Iconography and so on) that lists its subsections; those opening cards are headers, not components. Every card shows one theme and follows the page’s Light and Dark switch, and opens with its section, subsection, plate id and a one-line summary.
+182 cards in 12 sections, in this order on the page. Each section opens with a section card (Foundations, Iconography and so on) that lists its subsections; those opening cards are headers, not components. Every card shows one theme and follows the page’s Light and Dark switch, and opens with its section, subsection, plate id and a one-line summary.
 
-- **01 Foundations** (基, `Foundations`): Brand: Logo, ProductMark, Seal, Motifs, Swatch; Colour: Palette, Contrast; Type and kanji: TypeScale, KanjiSet; Space and form: Spacing, Grid, Divider, CornersDepth; Motion: Motion, MotionKit, MotionSets
+- **01 Foundations** (基, `Foundations`): Brand: Logo, ProductMark, Seal, Motifs, Swatch; Colour: Palette, Contrast, ThemePalette; Type and kanji: TypeScale, KanjiSet; Space and form: Spacing, Grid, Divider, CornersDepth; Motion: Motion, MotionKit, MotionSets
 - **02 Icons and glyphs** (印, `Iconography`): Rules: IconRules, GlyphRules; Glyphs: GlyphsInterface, GlyphsNavigation, GlyphsEditing, GlyphsFiles, GlyphsCommunication, GlyphsMedia, GlyphsDevices, GlyphsCharts, GlyphsDevelopment, GlyphsStatus, GlyphsSecurity, GlyphsCommerce, GlyphsPeople, GlyphsTime, GlyphsLayout, GlyphsVaporsoft; File icons: FileIconsCode, FileIconsExecutables, FileIconsData, FileIconsDocuments, FileIconsImages, FileIconsMedia, FileIconsArchives, FileIconsSystem, FileIconsSecurity; Folders, places and apps: FolderIcons, PlaceIcons, AppIcons; Brand graphics: BrandBanners
 - **03 Actions** (動, `Actions`): Buttons: Button, ButtonKit, ButtonGallery, ButtonGroup, CopyButton; Links and keys: Link, Kbd, ThemeToggle; Buttons that ask first: HoldButton, ConfirmButton
 - **04 Controls** (器, `Controls`): Control kit: ControlKit, ControlSizes, ControlStates
@@ -222,12 +224,14 @@ A one-line **Command** is the compact form: a `$` prompt in carmine, the command
 
 | Token | Light | Dark | Marks |
 | --- | --- | --- | --- |
-| `code-keyword` | #a11f31 | #ef6b7d | keywords, JSON keys, commands |
-| `code-string` | #2f6b46 | #8fd4a6 | strings |
-| `code-type` | #5b3fa0 | #b9a3f0 | types, classes, tags |
-| `code-func` | #1f5c8a | #7db8e6 | functions, attributes |
-| `code-number` | #8a5a12 | #e0b062 | numbers, versions |
-| `code-comment` | #736d63 | #8a867e | comments, terminal output |
+| `code-keyword` | #a11f31 | #e5566b | keywords, commands |
+| `code-string` | #3f5674 | #9fb1c7 | strings |
+| `code-type` | #641a26 | #e2c6c3 | types, classes, JSON keys |
+| `code-func` | #801c2b | #d39ea1 | functions |
+| `code-number` | #263a55 | #c3cddc | numbers, versions |
+| `code-comment` | #5a687b | #7f8ca0 | comments, terminal output |
+
+Carmine colours the language, the cool ink ramp its values and comments. These six are part of the theme palette, which has more names for a highlighter that tells more kinds of word apart: see **ThemePalette**.
 
 Highlighting is hand-marked with spans (`.k .s .t .f .n .c`) or produced by any highlighter that maps to these six roles (Shiki and Prism themes are a direct mapping).
 
