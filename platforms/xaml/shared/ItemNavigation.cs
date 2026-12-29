@@ -14,3 +14,10 @@ internal static class ItemNavigation
     internal static string Position(int count, int index) =>
         string.Create(CultureInfo.CurrentCulture, $"{Normalize(count, index) + 1} of {Math.Max(0, count)}");
 }
+
+/// <summary>A successful user request to select another item.</summary>
+public sealed class ItemNavigationEventArgs(int selectedIndex) : EventArgs
+{
+    /// <summary>The zero-based index accepted by the navigator.</summary>
+    public int SelectedIndex { get; } = selectedIndex;
+}

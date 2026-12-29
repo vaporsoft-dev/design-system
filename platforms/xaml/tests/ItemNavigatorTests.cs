@@ -205,6 +205,54 @@ public class ItemNavigatorTests
     }
 
     [AvaloniaFact]
+    public void User_intent_is_separate_from_count_index_and_data_context_updates()
+    {
+        var first = new Selection { Count = 2, Index = 1 };
+        var second = new Selection { Count = 1, Index = 0 };
+        var nav = new ItemNavigator { DataContext = first };
+        nav.Bind(ItemNavigator.ItemCountProperty, new Binding(nameof(Selection.Count)) { Mode = BindingMode.OneWay });
+        nav.Bind(ItemNavigator.SelectedIndexProperty, new Binding(nameof(Selection.Index)) { Mode = BindingMode.OneWay });
+        var invoked = new List<int>();
+        nav.SelectionInvoked += (sender, e) =>
+        {
+            Assert.Same(nav, sender);
+            Assert.Equal(nav.SelectedIndex, e.SelectedIndex);
+            invoked.Add(e.SelectedIndex);
+            ((Selection)nav.DataContext!).Index = e.SelectedIndex;
+        };
+        using var stage = new Stage(nav);
+        Assert.Equal((2, 1), (nav.ItemCount, nav.SelectedIndex));
+        nav.DataContext = second; // Same attached template, a different model and count.
+        Stage.Run();
+        Assert.Equal((1, 0), (nav.ItemCount, nav.SelectedIndex));
+        Assert.Equal(1, first.Index);
+        Assert.Empty(invoked);
+        nav.DataContext = first;
+        Stage.Run();
+        Assert.Equal((2, 1), (nav.ItemCount, nav.SelectedIndex));
+        var prior = stage.Part<Button>(nav, "PART_Previous");
+        stage.Click(prior);
+        Assert.Equal(0, first.Index);
+        Assert.Equal(new[] { 0 }, invoked);
+        stage.Focus(nav);
+        stage.Press(Key.Home); // Already at start.
+        stage.Press(Key.End);
+        Assert.Equal(1, first.Index);
+        Assert.Equal(new[] { 0, 1 }, invoked);
+        stage.Press(Key.End); // Blocked repeat.
+        first.Index = 0; // Model-driven.
+        Stage.Run();
+        first.Count = 0; // Internal normalization to -1.
+        Stage.Run();
+        Assert.Equal(-1, nav.SelectedIndex);
+        Assert.Equal(0, first.Index);
+        Assert.Equal(new[] { 0, 1 }, invoked);
+        stage.Window.Content = new Border(); // Removing a template is not user selection.
+        Stage.Run();
+        Assert.Equal(new[] { 0, 1 }, invoked);
+    }
+
+    [AvaloniaFact]
     public void User_navigation_preserves_two_way_binding()
     {
         var model = new Selection { Index = 1 };
@@ -440,6 +488,17 @@ public class ItemNavigatorTests
     public sealed class Selection : INotifyPropertyChanged
     {
         int _index;
+        int _count;
+        public int Count
+        {
+            get => _count;
+            set
+            {
+                if (_count == value) return;
+                _count = value;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Count)));
+            }
+        }
         public event PropertyChangedEventHandler? PropertyChanged;
         public int Index
         {

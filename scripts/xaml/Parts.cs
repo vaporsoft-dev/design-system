@@ -66,7 +66,7 @@ sealed partial class Parts(Stage stage)
 
     public async Task Run(string? only = null)
     {
-        foreach (var (name, check) in new (string, Func<Task>)[] { ("Dialog", Dialogs), ("Toolbar", Tools), ("PixelCanvas", Canvas), ("RangeSlider", Range), ("SizeField", Sizes), ("ColorPicker", Colours), ("Gallery", Pictures), ("ViewFrame", Views), ("ChoiceCards", Choices), ("PackageCard", Packages), ("ItemNavigator", NavigateItems), ("CompareView", Compare), ("TipPanel", Tips), ("LockedContent", Locked), ("KeyCaps and SearchField", Keys), ("TreeView and GridSplitter", Trees), ("Table", Tables), ("Icons", OwnIcons), ("VsTitleBar", Bars) }.Concat(Drawings))
+        foreach (var (name, check) in new (string, Func<Task>)[] { ("Dialog", Dialogs), ("Toolbar", Tools), ("PixelCanvas", Canvas), ("RangeSlider", Range), ("SizeField", Sizes), ("ColorPicker", Colours), ("Gallery", Pictures), ("ViewFrame", Views), ("ChoiceCards", Choices), ("CardPanelEdges", CardEdges), ("PackageCard", Packages), ("ItemNavigator", NavigateItems), ("ItemNavigationIntent", NavigationIntent), ("CompareView", Compare), ("TipPanel", Tips), ("LockedContent", Locked), ("KeyCaps and SearchField", Keys), ("TreeView and GridSplitter", Trees), ("Table", Tables), ("Icons", OwnIcons), ("VsTitleBar", Bars) }.Concat(Drawings))
             if (only == null || string.Equals(only, name, StringComparison.Ordinal))
             {
                 try { await check(); }
@@ -597,6 +597,62 @@ sealed partial class Parts(Stage stage)
             Same(-1, nav.SelectedIndex, "empty has no selection");
             Same("0 of 0", AutomationProperties.GetName(pos), "empty count");
         }
+    }
+
+    async Task NavigationIntent()
+    {
+        var nav = new ItemNavigator { ItemCount = 3, SelectedIndex = 1 };
+        var accepted = new List<int>();
+        nav.SelectionInvoked += (sender, e) =>
+        {
+            Expect(ReferenceEquals(sender, nav), "navigator event sender");
+            Same(nav.SelectedIndex, e.SelectedIndex, "accepted user index");
+            accepted.Add(e.SelectedIndex);
+        };
+        await stage.Open(nav, 300, 100);
+        var before = Part<Button>(nav, "PART_Previous");
+        var next = Part<Button>(nav, "PART_Next");
+        Same(0, accepted.Count, "initialization is not input");
+        await Press(before);
+        Same("0", string.Join(",", accepted), "pointer button requests one change");
+        await stage.Key(nav, "Home");
+        Same("0", string.Join(",", accepted), "blocked endpoint is not input");
+        await stage.Key(nav, "End");
+        Same("0,2", string.Join(",", accepted), "keyboard request is delivered once");
+        nav.SelectedIndex = 1;
+        nav.ItemCount = 1;
+        await stage.Settle();
+        Same(0, nav.SelectedIndex, "collection change clamps");
+        Same("0,2", string.Join(",", accepted), "programmatic update and clamp do not raise intent");
+        nav.ItemCount = 3;
+        await stage.Settle();
+        await Press(next);
+        Same("0,2,1", string.Join(",", accepted), "a new user move is still delivered");
+    }
+
+    async Task CardEdges()
+    {
+        var cards = new CardPanel { MinCardWidth = 144, Spacing = 12, LineSpacing = 12,
+            UseLayoutRounding = true, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top };
+        for (var i = 0; i < 8; i++)
+            cards.Children.Add(new Border { Height = 40, BorderThickness = new Thickness(1), BorderBrush = stage.Brush("LineStrong"), Background = stage.Brush("Panel") });
+        await stage.Open(cards, 1000, 400);
+        foreach (var width in new[] { 307, 387, 461, 463, 619, 777, 812 })
+        {
+            cards.Width = width;
+            await stage.Settle();
+            var rows = cards.Children.Cast<FrameworkElement>().Select(c => At(c, cards)).GroupBy(rect => rect.Top).ToArray();
+            var columns = rows[0].Count();
+            foreach (var row in rows)
+            {
+                var cells = row.OrderBy(r => r.Left).ToArray();
+                Expect(cells[^1].Right <= cards.ActualWidth + .001, $"card clips at the trailing edge: width {width}, actual {cards.ActualWidth}, card {cells[^1].Right}");
+                if (cells.Length == columns) Expect(cards.ActualWidth - cells[^1].Right < 1.01, "a full row leaves more than a rounding pixel");
+                for (var i = 1; i < cells.Length; i++)
+                    Expect(cells[i].Left > cells[i - 1].Right, "card columns overlap");
+            }
+        }
+        await stage.Shoot("CardPanelEdges");
     }
 
     async Task Packages()

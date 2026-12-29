@@ -8,6 +8,9 @@ Every package (npm `@vaporsoft-dev/design-system`, NuGet `Vaporsoft.DesignSystem
 
 - **ItemNavigator:** reaching the first or last item briefly marks that edge, rather than giving pointer users a persistent keyboard outline. Keyboard focus remains visible; reduced motion, inventory changes, and repeated attempts at an endpoint do not animate.
 
+- **CardPanel:** align both card edges at the display's physical pixel boundaries, so neither the final border nor its content is pushed past the grid. Preserve column/page placement and measure at the same widths.
+- **ItemNavigator (native):** add `SelectionInvoked` for hosts that persist user selection across a changing data context without treating programmatic count/index normalization as input.
+
 ## 0.11.0-alpha
 
 A palette for themes of other programs: code editors, terminals and the like. The colours of code are part of it now, so code looks the same in an editor, on a page and in an app.

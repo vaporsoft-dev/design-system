@@ -11,6 +11,10 @@ namespace Vaporsoft;
 public partial class ItemNavigator
 {
     readonly NavigatorBoundaryCue _cue = new();
+
+    /// <summary>Raised once when a user successfully selects another item by pointer or keyboard.
+    /// Changing the bound index or count, clamping an unavailable index, or attempting to move beyond an endpoint does not raise it.</summary>
+    public event EventHandler<ItemNavigationEventArgs>? SelectionInvoked;
     NavigationMethod? _input;
 
     /// <summary>Creates a finite item navigator.</summary>
@@ -101,9 +105,13 @@ public partial class ItemNavigator
 
     void Move(int target)
     {
-        if (!IsEffectivelyEnabled || SelectedIndex == target) return;
+        if (!IsEffectivelyEnabled || target < 0 || target >= ItemCount || SelectedIndex == target) return;
         SetCurrentValue(SelectedIndexProperty, target);
-        if (target == SelectedIndex) _cue.Arrive(ItemCount, target);
+        if (target == SelectedIndex)
+        {
+            _cue.Arrive(ItemCount, target);
+            SelectionInvoked?.Invoke(this, new ItemNavigationEventArgs(target));
+        }
     }
 
     void Update()
