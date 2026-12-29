@@ -23,14 +23,6 @@
   --info-tint: #f0f6ff; /* Ground for information notices. */
   --focus: #a11f31; /* Focus ring. */
   --overlay: #07080b; /* Scrim behind dialogs, at 48% (light) or 64% (dark). */
-  --diff-add: #ecfaf2; /* Added line ground in diffs. */
-  --diff-del: #fdf0ef; /* Removed line ground in diffs. */
-  --chart-1: #a11f31; /* Chart series 1: carmine. */
-  --chart-2: #175cd3; /* Chart series 2: cobalt. */
-  --chart-3: #079455; /* Chart series 3: jade. */
-  --chart-4: #dc6803; /* Chart series 4: signal amber. */
-  --chart-5: #7a5af8; /* Chart series 5: violet. */
-  --chart-6: #667085; /* Chart series 6: slate. */
   --code-bg: #fbfbfa; /* Code window body. */
   --code-bar: #f3f3f1; /* Code window title bar. */
   --code-ink: #1d1c1a; /* Plain code text. */
@@ -40,6 +32,14 @@
   --code-number: #b54708; /* Numbers, versions (amber). */
   --code-comment: #686b75; /* Comments and prompts. */
   --code-func: #6941c6; /* Function and method names (violet). */
+  --diff-add: #ecfaf2; /* Added line ground in diffs. */
+  --diff-del: #fdf0ef; /* Removed line ground in diffs. */
+  --chart-1: #a11f31; /* Chart series 1: carmine. */
+  --chart-2: #175cd3; /* Chart series 2: cobalt. */
+  --chart-3: #079455; /* Chart series 3: jade. */
+  --chart-4: #dc6803; /* Chart series 4: signal amber. */
+  --chart-5: #7a5af8; /* Chart series 5: violet. */
+  --chart-6: #667085; /* Chart series 6: slate. */
   --carmine-50: #e2c6c3; /* Brand ramp and core brand colours, the same in both themes. Use for marks, swatches and illustration, not text. */
   --carmine-100: #d39ea1; /* Brand ramp and core brand colours, the same in both themes. Use for marks, swatches and illustration, not text. */
   --carmine-200: #c3777e; /* Brand ramp and core brand colours, the same in both themes. Use for marks, swatches and illustration, not text. */
@@ -50,12 +50,12 @@
   --carmine-700: #491822; /* Brand ramp and core brand colours, the same in both themes. Use for marks, swatches and illustration, not text. */
   --carmine-800: #2d151d; /* Brand ramp and core brand colours, the same in both themes. Use for marks, swatches and illustration, not text. */
   --brand-ink: #07080b; /* Brand ramp and core brand colours, the same in both themes. Use for marks, swatches and illustration, not text. */
+  --brand-ink-deep: #050608; /* Brand ramp and core brand colours, the same in both themes. Use for marks, swatches and illustration, not text. */
   --brand-paper: #f2ede6; /* Brand ramp and core brand colours, the same in both themes. Use for marks, swatches and illustration, not text. */
   --brand-graphite: #121318; /* Brand ramp and core brand colours, the same in both themes. Use for marks, swatches and illustration, not text. */
   --shadow-none: none; /* No shadow. The default: borders, not shadows. */
   --shadow-focus: 0 0 0 3px rgba(161,31,49,.28); /* Keyboard focus ring. */
   --shadow-lift: 0 1px 0 rgba(7,8,11,.04), 0 12px 32px -16px rgba(7,8,11,.18); /* Only for floating menus and toasts. */
-  --brand-ink-deep: #050608; /* Brand ramp and core brand colours, the same in both themes. Use for marks, swatches and illustration, not text. */
 }
 [data-theme="dark"] {
   --bg: #050608;
@@ -81,14 +81,6 @@
   --info-tint: #0a1424;
   --focus: #e5566b;
   --overlay: #000000;
-  --diff-add: #0b1f14;
-  --diff-del: #2a1116;
-  --chart-1: #e5566b;
-  --chart-2: #6cb6ff;
-  --chart-3: #47cd89;
-  --chart-4: #fdb022;
-  --chart-5: #9b8afb;
-  --chart-6: #98a2b3;
   --code-bg: #08090c;
   --code-bar: #111217;
   --code-ink: #e8e2d8;
@@ -98,6 +90,14 @@
   --code-number: #fdb022;
   --code-comment: #8a8d96;
   --code-func: #b692f6;
+  --diff-add: #0b1f14;
+  --diff-del: #2a1116;
+  --chart-1: #e5566b;
+  --chart-2: #6cb6ff;
+  --chart-3: #47cd89;
+  --chart-4: #fdb022;
+  --chart-5: #9b8afb;
+  --chart-6: #98a2b3;
   --carmine-50: #e2c6c3;
   --carmine-100: #d39ea1;
   --carmine-200: #c3777e;
@@ -108,6 +108,7 @@
   --carmine-700: #491822;
   --carmine-800: #2d151d;
   --brand-ink: #07080b;
+  --brand-ink-deep: #050608;
   --brand-paper: #f2ede6;
   --brand-graphite: #121318;
 }
