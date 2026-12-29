@@ -546,6 +546,17 @@ sealed partial class Parts(Stage stage)
             Same(8, nav.SelectedIndex, "source updates the selected position");
             await Press(after);
             Same("10 of 12", AutomationProperties.GetName(pos), "two-digit position");
+            var current = Part<TextBlock>(nav, "PART_Current");
+            var total = Part<TextBlock>(nav, "PART_Total");
+            var gapAnchor = At(total, nav).Left;
+            var currentRight = At(current, nav).Right;
+            foreach (var number in new[] { 1, 9, 10, 12 })
+            {
+                model.Index = number - 1;
+                await stage.Settle();
+                Expect(Math.Abs(At(total, nav).Left - gapAnchor) < 1 && Math.Abs(At(current, nav).Right - currentRight) < 1, "numeral changes move the total anchor");
+                Expect(Math.Abs(At(total, nav).Left - At(current, nav).Right - 8) < 1, "numeral gap must stay 8px");
+            }
             Expect(Math.Abs(At(before, nav).Left - left.Left) < 1 && Math.Abs(At(after, nav).Right - right.Right) < 1, "navigator keys move as the count gains a digit");
             await stage.Key(nav, "End");
             await stage.Settle();

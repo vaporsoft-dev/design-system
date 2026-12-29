@@ -12,7 +12,7 @@ A compact position in a finite collection. Previous and next step one item at a 
 | Inline (default) | The selected number starts at the leading content edge in carmine; the quieter total follows, and outlined keys sit on the other edge. |
 | Framed | A joined three-part strip with the current number and total centred between the keys. Use in a detail toolbar or a self-contained instrument. |
 
-On the web add .framed to .item-nav for the second look. In apps set Look="Framed"; constrain width when the navigator belongs to a compact toolbar. Both looks use the regular 32px button height and start at a 144px minimum; give two-digit counts about 160px of room, and longer counts their intrinsic width.
+On the web add .framed to .item-nav for the second look. In apps set Look="Framed"; constrain width when the navigator belongs to a compact toolbar. Both looks reserve the current numeral width according to the total (e.g. two digits for 12 items). The constant 8px gap and anchored total keep the position stable when 9 becomes 10. Both looks use the regular 32px button height and start at a 144px minimum; give two-digit counts about 160px of room, and longer counts their intrinsic width.
 
 ## Behaviour
 

@@ -22,7 +22,7 @@ public partial class ItemNavigator
     ButtonBase? _before, _after;
     Border? _rail, _frame;
     StackPanel? _position;
-    TextBlock? _current, _total;
+    TextBlock? _current, _total, _digitSizer;
     bool _updating;
     ItemNavigatorLook? _styledLook;
 
@@ -47,6 +47,7 @@ public partial class ItemNavigator
         _frame = GetTemplateChild("PART_PositionFrame") as Border;
         _position = GetTemplateChild("PART_Position") as StackPanel;
         _current = GetTemplateChild("PART_Current") as TextBlock;
+        _digitSizer = GetTemplateChild("PART_DigitSizer") as TextBlock;
         _total = GetTemplateChild("PART_Total") as TextBlock;
         if (_before != null) _before.Click += Before;
         if (_after != null) _after.Click += After;
@@ -114,6 +115,9 @@ public partial class ItemNavigator
             ShowLook();
             if (_current != null) _current.Text = (current + 1).ToString(System.Globalization.CultureInfo.CurrentCulture);
             if (_total != null) _total.Text = $"of {Math.Max(0, ItemCount)}";
+            // Reserve the complete count in the same mono face and weight. The current numeral
+            // aligns to its trailing edge, so the separator never drifts with a digit change.
+            if (_digitSizer != null) _digitSizer.Text = Math.Max(0, ItemCount).ToString(System.Globalization.CultureInfo.CurrentCulture);
             var text = ItemNavigation.Position(ItemCount, current);
             if (AutomationProperties.GetItemStatus(this) != text) AutomationProperties.SetItemStatus(this, text);
             if (_position != null && AutomationProperties.GetName(_position) != text) AutomationProperties.SetName(_position, text);

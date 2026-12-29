@@ -229,6 +229,139 @@ public class ItemNavigatorTests
         RecipeTests.Keep(stage.Window, $"ItemNavigator-desktop-{look.ToString().ToLowerInvariant()}-{theme.ToLowerInvariant()}-{(width < 300 ? "narrow" : "wide")}");
     }
 
+    [AvaloniaTheory]
+    [InlineData("Light", ItemNavigatorLook.Inline)]
+    [InlineData("Light", ItemNavigatorLook.Framed)]
+    [InlineData("Dark", ItemNavigatorLook.Inline)]
+    [InlineData("Dark", ItemNavigatorLook.Framed)]
+    public void Digit_slots_keep_the_total_and_gap_stationary(string theme, ItemNavigatorLook look)
+    {
+        foreach (var count in new[] { 12, 50 })
+        {
+            var nav = new ItemNavigator { Look = look, ItemCount = count, Width = 160 };
+            using var stage = new Stage(nav, theme, width: 200, height: 64);
+            var current = stage.Part<TextBlock>(nav, "PART_Current");
+            var sizer = stage.Part<TextBlock>(nav, "PART_DigitSizer");
+            var total = stage.Part<TextBlock>(nav, "PART_Total");
+            var position = stage.Part<StackPanel>(nav, "PART_Position");
+            var baseline = stage.Bounds(position);
+            var anchor = stage.Bounds(total).Left;
+            var right = stage.Bounds(current).Right;
+            var reserve = stage.Bounds(sizer);
+            Assert.Equal(2, sizer.Text!.Length);
+            Assert.Equal(0, sizer.Opacity);
+            Assert.Equal(AccessibilityView.Raw, AutomationProperties.GetAccessibilityView(sizer));
+            foreach (var number in new[] { 1, 9, 10, 12, count })
+            {
+                nav.SelectedIndex = number - 1;
+                Stage.Run();
+                Assert.Equal(number.ToString(), current.Text);
+                Assert.Equal(anchor, stage.Bounds(total).Left, 1);
+                Assert.Equal(baseline.Left, stage.Bounds(position).Left, 1);
+                Assert.Equal(baseline.Width, stage.Bounds(position).Width, 1);
+                Assert.Equal(right, stage.Bounds(current).Right, 1);
+                Assert.Equal(8, stage.Bounds(total).Left - stage.Bounds(current).Right, 1);
+                Assert.Equal(reserve.Width, stage.Bounds(sizer).Width, 1);
+                Assert.True(stage.Bounds(current).Left >= reserve.Left - .2);
+                Assert.True(stage.Bounds(total).Right <= stage.Bounds(nav).Right);
+            }
+        }
+
+        var sheet = new StackPanel { Spacing = 10 };
+        sheet.Children.Add(new TextBlock { Text = "DIGIT ALIGNMENT  /  SAMPLE", Classes = { "key" } });
+        sheet.Children.Add(new TextBlock { Text = "Stable position.", Classes = { "h2" }, FontSize = 24 });
+        foreach (var count in new[] { 12, 50 })
+        {
+            var rows = new StackPanel { Spacing = 4 };
+            foreach(var number in new[] { 1, 9, 10, 12, count }.Distinct())
+                rows.Children.Add(new ItemNavigator { Look = look, ItemCount = count, SelectedIndex = number - 1 });
+            sheet.Children.Add(new SpecChip { Title = $"{count} items", Content = rows });
+        }
+        using var capture = new Stage(sheet, theme, width: 244, height: 520);
+        capture.Window.Padding = new Thickness(12);
+        capture.Window.Background = new SolidColorBrush(Stage.Token("Vs.Brush.Bg"));
+        Stage.Run();
+        RecipeTests.Keep(capture.Window, $"ItemNavigator-digits-{look.ToString().ToLowerInvariant()}-{theme.ToLowerInvariant()}");
+    }
+
+    [AvaloniaTheory]
+    [InlineData("Light", ItemNavigatorLook.Inline)]
+    [InlineData("Light", ItemNavigatorLook.Framed)]
+    [InlineData("Dark", ItemNavigatorLook.Inline)]
+    [InlineData("Dark", ItemNavigatorLook.Framed)]
+    public void Hardware_sample_looks_like_real_component_cards_and_detail(string theme, ItemNavigatorLook look)
+    {
+        var surface = new StackPanel { Spacing = 12 };
+        surface.Children.Add(new TextBlock { Text = "AKIRA  /  OVERVIEW     •     SAMPLE DATA", Classes = { "key" } });
+        surface.Children.Add(new TextBlock { Text = "Main components.", Classes = { "h2" }, FontSize = 30 });
+        var collection = new Grid { ColumnDefinitions = new ColumnDefinitions("*,*"), RowDefinitions = new RowDefinitions("Auto,Auto"), ColumnSpacing = 12, RowSpacing = 12 };
+        surface.Children.Add(collection);
+        var samples = new[]
+        {
+            ("Graphics", "gpu", "Radeon RX 7600", "8 GB GDDR6 · PCIe 4.0", "Driver 24.10.1", 2, 0),
+            ("Displays", "display", "Demo Panel B", "1920 × 1080 · 144 Hz", "Secondary · Extended", 2, 1),
+            ("Processor", "cpu", "Demo 8-Core Processor", "8 cores · 16 threads", "3.80 GHz · Socket 1", 2, 0),
+            ("Memory", "ram", "DDR5 16 GB", "5600 MT/s · DIMM B1", "32 GB installed · 2 modules", 2, 1),
+        };
+        var navs = new List<ItemNavigator>();
+        foreach (var (label, glyph, name, detail, more, count, index) in samples)
+        {
+            var icon = new Icon { Kind = glyph, Size = 16, Width = 16, Height = 16, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0,4,0,0), Foreground = new SolidColorBrush(Stage.Token("Vs.Brush.Carmine")) };
+            DockPanel.SetDock(icon, Dock.Left);
+            var text = new TextBlock { Text = name, Classes = { "h3" }, TextWrapping = TextWrapping.Wrap, MaxLines = 2, TextTrimming = TextTrimming.CharacterEllipsis };
+            var title = new DockPanel { HorizontalSpacing = 8, Children = { icon, text } };
+            var nav = new ItemNavigator { ItemCount = count, SelectedIndex = index, Look = look, Margin = new Thickness(0,8,0,0) };
+            navs.Add(nav);
+            var facts = new StackPanel
+            {
+                Spacing = 4,
+                Children = { title, new TextBlock { Text = detail, Classes = { "mono", "small", "soft" } },
+                    new TextBlock { Text = more, Classes = { "mono", "small", "soft" } } }
+            };
+            var content = new Grid { MinHeight = 145, RowDefinitions = new RowDefinitions("*,Auto"), Children = { facts, nav } };
+            Grid.SetRow(nav, 1);
+            var card = new SpecChip { Title = label, Content = content };
+            Grid.SetRow(card, (navs.Count - 1) / 2);
+            Grid.SetColumn(card, (navs.Count - 1) % 2);
+            collection.Children.Add(card);
+        }
+        using (var stage = new Stage(surface, theme, width: 640, height: 550))
+        {
+            stage.Window.Padding = new Thickness(24);
+            stage.Window.Background = new SolidColorBrush(Stage.Token("Vs.Brush.Bg"));
+            Stage.Run();
+            foreach (var nav in navs)
+            {
+                var bounds = stage.Bounds(nav);
+                Assert.Equal(32, bounds.Height, 1);
+                Assert.True(bounds.Right <= stage.Window.Bounds.Right && bounds.Bottom <= stage.Window.Bounds.Bottom, $"Card navigator {bounds} exceeds the sample window {stage.Window.Bounds}.");
+            }
+            for (var index = 0; index < navs.Count; index += 2)
+                Assert.Equal(stage.Bounds(navs[index]).Bottom, stage.Bounds(navs[index+1]).Bottom, 1);
+            foreach (var card in collection.Children) Assert.True(stage.Bounds(card).Bottom <= stage.Window.Bounds.Bottom - 12);
+            RecipeTests.Keep(stage.Window, $"ItemNavigator-Akira-overview-{look.ToString().ToLowerInvariant()}-{theme.ToLowerInvariant()}");
+        }
+
+        var heading = new StackPanel
+        {
+            Spacing = 8,
+            Children =
+            {
+                new TextBlock { Text = "AKIRA  /  HARDWARE    •    SAMPLE", Classes = { "key" } },
+                new TextBlock { Text = "Displays.", Classes = { "h2" }, FontSize = 26 },
+                new TextBlock { Text = "Demo Panel A", Classes = { "h3" }, TextWrapping = TextWrapping.Wrap },
+                new ItemNavigator { Look = look, ItemCount = 2, SelectedIndex = 0 },
+                new Section { Title = "Display information", Items = { new Detail { Title = "Resolution", Value = "3840 × 2160" }, new Detail { Title = "Refresh", Value = "60 Hz" },
+                    new Detail { Title = "Role", Value = "Primary" }, new Detail { Title = "Mode", Value = "Extended" } } }
+            }
+        };
+        using var narrow = new Stage(heading, theme, width: 320, height: 394);
+        narrow.Window.Padding = new Thickness(16);
+        narrow.Window.Background = new SolidColorBrush(Stage.Token("Vs.Brush.Bg"));
+        Stage.Run();
+        RecipeTests.Keep(narrow.Window, $"ItemNavigator-Akira-detail-{look.ToString().ToLowerInvariant()}-{theme.ToLowerInvariant()}");
+    }
+
     public sealed class Selection : INotifyPropertyChanged
     {
         int _index;

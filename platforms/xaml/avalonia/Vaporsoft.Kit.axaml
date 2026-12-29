@@ -471,9 +471,12 @@
           <Grid>
           <Grid ColumnDefinitions="Auto,*,Auto" VerticalAlignment="Center">
             <Border Name="PART_PositionFrame" Grid.Column="0" Height="32" BorderBrush="{DynamicResource Vs.Brush.LineStrong}">
-              <StackPanel Name="PART_Position" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite">
-                <TextBlock Name="PART_Current" FontFamily="{DynamicResource Vs.Font.Mono}" FontWeight="SemiBold" FontSize="{DynamicResource Vs.FontSize.Body}" Foreground="{DynamicResource Vs.Brush.Carmine}" LineHeight="{DynamicResource Vs.LineHeight.Body}" VerticalAlignment="Center"/>
-                <TextBlock Name="PART_Total" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="{DynamicResource Vs.FontSize.MonoSm}" LineHeight="{DynamicResource Vs.LineHeight.MonoSm}" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" VerticalAlignment="Center"/>
+              <StackPanel Name="PART_Position" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite">
+                <Grid>
+                  <TextBlock Name="PART_DigitSizer" FontFamily="{DynamicResource Vs.Font.Mono}" FontWeight="SemiBold" FontSize="{DynamicResource Vs.FontSize.Body}" Foreground="{DynamicResource Vs.Brush.Carmine}" LineHeight="{DynamicResource Vs.LineHeight.Body}" VerticalAlignment="Center" Opacity="0" IsHitTestVisible="False" AutomationProperties.AccessibilityView="Raw"/>
+                  <TextBlock Name="PART_Current" FontFamily="{DynamicResource Vs.Font.Mono}" FontWeight="SemiBold" FontSize="{DynamicResource Vs.FontSize.Body}" Foreground="{DynamicResource Vs.Brush.Carmine}" LineHeight="{DynamicResource Vs.LineHeight.Body}" VerticalAlignment="Center" HorizontalAlignment="Right" AutomationProperties.AccessibilityView="Raw"/>
+                </Grid>
+                <TextBlock Name="PART_Total" FontFamily="{DynamicResource Vs.Font.Mono}" FontSize="{DynamicResource Vs.FontSize.MonoSm}" LineHeight="{DynamicResource Vs.LineHeight.MonoSm}" FontWeight="Medium" Foreground="{DynamicResource Vs.Brush.Mute}" VerticalAlignment="Center" AutomationProperties.AccessibilityView="Raw"/>
               </StackPanel>
             </Border>
             <Button Name="PART_Previous" Grid.Column="1" HorizontalAlignment="Right" Classes="icon" Width="32" Height="32" Padding="0" HorizontalContentAlignment="Center"

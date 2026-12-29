@@ -116,5 +116,51 @@ try {
       }
     }
   }
-  console.log('ItemNavigator: pointer, keyboard, disabled bounds, re-render, dynamic inventory, user event and accessible count passed.');
+  // A fixed total reserves enough mono glyphs and anchors the visible right edge when 9 turns to 10.
+  for (const look of ['inline','framed']) {
+    for (const theme of ['light','dark']) {
+      await waitForRender("document.documentElement.dataset.theme = '" + theme + "'; surface.style.cssText='display:grid;gap:12px;width:160px';"
+        + "const markup=await (await fetch('/components/ItemNavigator/snippet.html')).text(); surface.innerHTML=markup; window.digitNav=surface.querySelector('.item-nav'); digitNav.classList.toggle('framed'," + (look === 'framed') + ")");
+      const bounds = () => evaluate("(() => {const current=digitNav.querySelector('.item-nav-current'), total=digitNav.querySelector('.item-nav-total'), position=digitNav.querySelector('.item-nav-position'), c=current.getBoundingClientRect(), t=total.getBoundingClientRect(), p=position.getBoundingClientRect(); const r=document.createRange();r.selectNodeContents(current);return {left:p.left,width:p.width,anchor:t.left,right:c.right,glyphRight:r.getBoundingClientRect().right,gap:t.left-c.right,numWidth:c.width,total:digitNav.dataset.itemCount};})()");
+      for (const count of [12,50]) {
+        await waitForRender("digitNav.dataset.itemCount="+count+";digitNav.dataset.selectedIndex='0'");
+        const initial = await bounds();
+        for (const n of [1,9,10,12,count]) {
+          await waitForRender("digitNav.dataset.selectedIndex="+(n-1));
+          const b = await bounds();
+          for (const k of ['left','width','anchor','right','glyphRight','numWidth']) assert.ok(Math.abs(b[k]-initial[k])<1, k+' drifts on '+n+' of '+count+' in '+theme+' '+look);
+          assert.ok(Math.abs(b.gap-8)<1, 'The numeral and of have a constant 8px gap');
+        }
+      }
+      await waitForRender("const markup=await (await fetch('/components/ItemNavigator/snippet.html')).text();"
+        + "surface.parentElement.style.cssText='padding:12px'; surface.parentElement.querySelector('h2').textContent='Stable position.';surface.style.cssText='display:grid;gap:12px;width:218px';"
+        + "surface.innerHTML=[12,50].map(count=>'<dl class=\"spec\"><div><dt>'+count+' items</dt>'+[...new Set([1,9,10,12,count])].map(n=>'<dd>'+markup.replace('data-item-count=\"3\"','data-item-count=\"'+count+'\"').replace('data-selected-index=\"0\"','data-selected-index=\"'+(n-1)+'\"')+'</dd>').join('')+'</div></dl>').join('');"
+        + "surface.querySelectorAll('.item-nav').forEach(nav=>nav.classList.toggle('framed',"+(look === 'framed')+"))");
+      if (shots) {
+        const { result: { data } }=await call('Page.captureScreenshot',{format:'png',clip:{x:0,y:0,width:244,height:520,scale:1}});
+        writeFileSync(join(shots,'ItemNavigator-web-digits-'+look+'-'+theme+'.png'),Buffer.from(data,'base64'));
+      }
+      // Real DS SpecChip visuals, with illustrative component values only.
+      await waitForRender("const markup=await (await fetch('/components/ItemNavigator/snippet.html')).text();"
+        + "const samples=[['Graphics','gpu','Radeon RX 7600','8 GB GDDR6 · PCIe 4.0','Driver 24.10.1',2,0],['Displays','display','Demo Panel B','1920 × 1080 · 144 Hz','Secondary · Extended',2,1],['Processor','cpu','Demo 8-Core Processor','8 cores · 16 threads','3.80 GHz · Socket 1',2,0],['Memory','ram','DDR5 16 GB','5600 MT/s · DIMM B1','32 GB installed · 2 modules',2,1]];"
+        + "const icons=await Promise.all(samples.map(async sample=>(await (await fetch('/icons/glyphs/current/devices-and-hardware/'+sample[1]+'.svg')).text()).replace(/^<\\?xml[^>]+>\\s*/,'')));"
+        + "surface.parentElement.style.cssText='padding:24px';surface.parentElement.querySelector('h2').innerHTML='<span style=\"display:block;font:500 10px var(--font-mono);letter-spacing:.14em;color:var(--mute);margin-bottom:10px\">AKIRA / OVERVIEW • SAMPLE DATA</span>Main components.';"
+        + "surface.style.cssText='display:grid;grid-template-columns:repeat(2,280px);gap:12px;width:max-content;margin-top:16px';"
+        + "surface.innerHTML=samples.map(([title,glyph,name,detail,more,count,index],i)=>'<dl class=\"spec\"><div><dt>'+title+'</dt><dd style=\"font:600 16px var(--font-heading);white-space:normal\">'+icons[i]+name+'</dd><dd style=\"font:var(--text-mono-sm);color:var(--soft)\">'+detail+'</dd><dd style=\"font:var(--text-mono-sm);color:var(--soft)\">'+more+'</dd><dd style=\"margin-top:8px\">'+markup.replace('data-item-count=\"3\"','data-item-count=\"'+count+'\"').replace('data-selected-index=\"0\"','data-selected-index=\"'+index+'\"')+'</dd></div></dl>').join('');"
+        + "surface.querySelectorAll('dd>svg').forEach(icon=>{icon.style.width='16px';icon.style.height='16px';icon.style.color='var(--carmine)'});surface.querySelectorAll('.item-nav').forEach(nav=>nav.classList.toggle('framed',"+(look === 'framed')+"))");
+      if (shots) {
+        const { result: { data } }=await call('Page.captureScreenshot',{format:'png',clip:{x:0,y:0,width:640,height:440,scale:1}});
+        writeFileSync(join(shots,'ItemNavigator-web-Akira-overview-'+look+'-'+theme+'.png'),Buffer.from(data,'base64'));
+      }
+      await waitForRender("const markup=await (await fetch('/components/ItemNavigator/snippet.html')).text();"
+        + "surface.parentElement.style.cssText='padding:16px';surface.parentElement.querySelector('h2').innerHTML='<span style=\"display:block;font:500 10px var(--font-mono);letter-spacing:.14em;color:var(--mute);margin-bottom:10px\">AKIRA / HARDWARE • SAMPLE</span>Displays.';"
+        + "surface.style.cssText='display:grid;gap:12px;width:288px;margin-top:16px';surface.innerHTML='<h3 style=\"font-size:17px\">Demo Panel A</h3>'+markup.replace('data-item-count=\"3\"','data-item-count=\"2\"')+'<span style=\"font:500 10px var(--font-mono);letter-spacing:.14em;color:var(--mute)\">DISPLAY INFORMATION</span><dl class=\"dl-ld\"><div><dt>Resolution</dt><dd>3840 × 2160</dd></div><div><dt>Refresh</dt><dd>60 Hz</dd></div><div><dt>Role</dt><dd>Primary</dd></div><div><dt>Mode</dt><dd>Extended</dd></div></dl>';"
+        + "surface.querySelectorAll('.item-nav').forEach(nav=>nav.classList.toggle('framed',"+(look === 'framed')+"))");
+      if (shots) {
+        const { result: { data } }=await call('Page.captureScreenshot',{format:'png',clip:{x:0,y:0,width:320,height:394,scale:1}});
+        writeFileSync(join(shots,'ItemNavigator-web-Akira-detail-'+look+'-'+theme+'.png'),Buffer.from(data,'base64'));
+      }
+    }
+  }
+  console.log('ItemNavigator: pointer, keyboard, disabled bounds, re-render, dynamic inventory, user event, accessible count and stable numeral spacing passed.');
 } finally { await close(); }

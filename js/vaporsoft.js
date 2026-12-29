@@ -1007,6 +1007,7 @@
     if (pos) {
       var current = pos.querySelector('.item-nav-current'), total = pos.querySelector('.item-nav-total');
       var currentText = String(state.index + 1), totalText = ' of ' + state.count;
+      pos.style.setProperty('--item-nav-digits', String(state.count).length);
       if (current && total) {
         if (current.textContent !== currentText) current.textContent = currentText;
         if (total.textContent !== totalText) total.textContent = totalText;
