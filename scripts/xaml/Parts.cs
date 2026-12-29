@@ -533,6 +533,9 @@ sealed partial class Parts(Stage stage)
             var before = Part<Button>(nav, "PART_Previous");
             var after = Part<Button>(nav, "PART_Next");
             var pos = Part<StackPanel>(nav, "PART_Position");
+            var cue = Part<Border>(nav, "PART_BoundaryCue");
+            Same(0.0, cue.Opacity, "no arrival on template creation");
+            Expect(!cue.IsHitTestVisible, "boundary cue must not intercept input");
             Same("9 of 12", AutomationProperties.GetName(pos), "navigator position");
             Expect(Math.Abs(nav.ActualHeight - 32) < 1, "navigator must remain 32px tall in a stretching host");
             Expect(Math.Abs(Part<Border>(nav, "PART_Rail").ActualHeight - 32) < 1, "navigator rail must not stretch vertically");
@@ -563,6 +566,27 @@ sealed partial class Parts(Stage stage)
             Same(11, nav.SelectedIndex, "End selects the final item");
             Expect(!after.IsEnabled && before.IsEnabled, "end must disable only the next arrow");
             await stage.Shoot("ItemNavigator-" + look);
+            var savedMotion = Motion.IsReduced;
+            try
+            {
+                Motion.IsReduced = false;
+                await stage.Key(nav, "Home");
+                Expect(cue.Opacity > 0 && cue.BorderThickness.Left == 2, "brief cue on entering first item");
+#if WINUI
+                await System.Threading.Tasks.Task.Delay(575);
+#else
+                // The WPF stage runs synchronously and pumps dispatched jobs on Settle().
+                System.Threading.Thread.Sleep(575);
+#endif
+                await stage.Settle();
+                Same(0.0, cue.Opacity, "arrival cue has settled");
+                await stage.Key(nav, "Home");
+                Same(0.0, cue.Opacity, "blocked repeat does not replay arrival");
+                Motion.IsReduced = true;
+                await stage.Key(nav, "End");
+                Same(0.0, cue.Opacity, "reduced motion has no cue");
+            }
+            finally { Motion.IsReduced = savedMotion; }
             nav.ItemCount = 1;
             await stage.Settle();
             Same(0, nav.SelectedIndex, "shrink picks the only item");

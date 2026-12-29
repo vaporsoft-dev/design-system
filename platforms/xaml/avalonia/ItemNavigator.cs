@@ -10,8 +10,33 @@ namespace Vaporsoft;
 
 public partial class ItemNavigator
 {
+    readonly NavigatorBoundaryCue _cue = new();
+    NavigationMethod? _input;
+
+    /// <summary>Creates a finite item navigator.</summary>
+    public ItemNavigator()
+    {
+        AddHandler(PointerPressedEvent, (_, _) => { _input = NavigationMethod.Pointer; ShowTakeoverFocus(false); }, RoutingStrategies.Tunnel, true);
+        AddHandler(LostFocusEvent, (_, _) => ShowTakeoverFocus(false), RoutingStrategies.Bubble, true);
+        AddHandler(KeyDownEvent, (_, _) => _input = NavigationMethod.Directional, RoutingStrategies.Tunnel, true);
+        AddHandler(GotFocusEvent, (_, e) => _input = e.NavigationMethod, RoutingStrategies.Bubble, true);
+    }
+
+    /// <inheritdoc/>
+    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        ShowTakeoverFocus(false);
+        _cue.Clear();
+        base.OnDetachedFromVisualTree(e);
+    }
+
     Button? _before, _after;
-    Border? _rail, _frame;
+    Border? _rail, _frame, _takeoverFocus;
+
+    void ShowTakeoverFocus(bool value)
+    {
+        if (_takeoverFocus != null) _takeoverFocus.IsVisible = value;
+    }
     StackPanel? _position;
     TextBlock? _current, _total, _digitSizer;
     bool _updating;
@@ -31,6 +56,9 @@ public partial class ItemNavigator
         if (_before != null) _before.Click -= Before;
         if (_after != null) _after.Click -= After;
         base.OnApplyTemplate(e);
+        _cue.Attach(e.NameScope.Find<Border>("PART_BoundaryCue"));
+        _takeoverFocus = e.NameScope.Find<Border>("PART_TakeoverFocus");
+        ShowTakeoverFocus(IsFocused && _input == NavigationMethod.Directional && !Classes.Contains(":focus-visible"));
         _styledLook = null;
         _before = e.NameScope.Find<Button>("PART_Previous");
         _after = e.NameScope.Find<Button>("PART_Next");
@@ -61,18 +89,28 @@ public partial class ItemNavigator
             Key.End => ItemNavigation.Normalize(ItemCount, int.MaxValue),
             _ => null,
         };
-        if (target.HasValue) { Move(target.Value); e.Handled = true; }
+        if (target.HasValue)
+        {
+            // A pointer-focused host does not regain framework focus when a navigation
+            // key is pressed. Supply its normal ring without blurring it or faking Tab.
+            ShowTakeoverFocus(IsFocused && !Classes.Contains(":focus-visible"));
+            Move(target.Value);
+            e.Handled = true;
+        }
     }
 
     void Move(int target)
     {
-        if (IsEffectivelyEnabled && SelectedIndex != target) SetCurrentValue(SelectedIndexProperty, target);
+        if (!IsEffectivelyEnabled || SelectedIndex == target) return;
+        SetCurrentValue(SelectedIndexProperty, target);
+        if (target == SelectedIndex) _cue.Arrive(ItemCount, target);
     }
 
     void Update()
     {
         if (_updating) return;
         _updating = true;
+        _cue.Clear();
         try
         {
             var current = ItemNavigation.Normalize(ItemCount, SelectedIndex);
@@ -80,7 +118,10 @@ public partial class ItemNavigator
             var previous = ItemNavigation.CanPrevious(ItemCount, current);
             var next = ItemNavigation.CanNext(ItemCount, current);
             // When a focused arrow becomes unavailable, keep the focus within this navigator.
-            if ((_before is { IsFocused: true } && !previous) || (_after is { IsFocused: true } && !next)) Focus(NavigationMethod.Directional);
+            var leaving = _before is { IsFocused: true } && !previous ? _before
+                : _after is { IsFocused: true } && !next ? _after : null;
+            if (leaving != null)
+                Focus(_input ?? (leaving.Classes.Contains(":focus-visible") ? NavigationMethod.Directional : NavigationMethod.Unspecified));
             if (_before != null) _before.IsEnabled = previous;
             if (_after != null) _after.IsEnabled = next;
             ShowLook();

@@ -2,6 +2,12 @@
 
 Every package (npm `@vaporsoft-dev/design-system`, NuGet `Vaporsoft.DesignSystem.Wpf`, `Vaporsoft.DesignSystem.WinUI` and `Vaporsoft.DesignSystem.Avalonia`) shares one version, the one in `package.json`, tagged `v<version>` when released. Each change that raises the version adds its lines under that version's heading (see CONTRIBUTING.md, Versions).
 
+## 0.12.0-alpha
+
+- **Avalonia Tray page:** `AppWindow.PageCornerRadius` and `VsWindowFrame.PageCornerRadius` can square the page join or round selected corners. Content and its background use the same contour. Other window looks and the default Tray appearance are unchanged.
+
+- **ItemNavigator:** reaching the first or last item briefly marks that edge, rather than giving pointer users a persistent keyboard outline. Keyboard focus remains visible; reduced motion, inventory changes, and repeated attempts at an endpoint do not animate.
+
 ## 0.11.0-alpha
 
 A palette for themes of other programs: code editors, terminals and the like. The colours of code are part of it now, so code looks the same in an editor, on a page and in an app.

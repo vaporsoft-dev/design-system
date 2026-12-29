@@ -190,6 +190,7 @@ A window drawn by the design system, in seven looks: `Lines`, `Bench`, `Tray`, `
 
 - **`vs:AppWindow`** has all of it on the three platforms: `Look`, `Tools`, `ShowPin`, `ShowSnap` and the rest have the same names.
 - **Avalonia:** for a window of your own, put a `VsWindowFrame` in it and set `DrivesWindow="True"` (or call `VsChrome.Attach(window, frame)`).
+- **Avalonia page corners:** `AppWindow.PageCornerRadius` and `VsWindowFrame.PageCornerRadius` override only the interior page sheet of **Tray**. Omit or clear the property to retain the current look (Tray normally rounds just its top-left corner by 8 DIPs beside an open sidebar). Use `PageCornerRadius="0"` for a square join, or e.g. `PageCornerRadius="8,0,0,8"` for left-side corners. Values are non-negative DIPs, clockwise from top left. The paint, content, tab/command rows and footer meet at that contour. This does not move the sidebar, change other looks, or round the OS window/caption. Natural selects Tray on Windows, Chamber on macOS and Bench elsewhere; Lines is an explicit terminal-style profile. WPF's attached window chrome and WinUI's composed title bar do not currently expose this override.
 - **WPF:** give a window the style `Vs.Window` (Tray), `Vs.Window.Lines`, `Vs.Window.Bench`, `Vs.Window.Chamber`, `Vs.Window.Rack`, `Vs.Window.Section` or `Vs.Window.Slide`, and fill it with the attached properties of `vs:VsChrome`.
 - **WinUI 3:** put a `VsTitleBar` in the window and call `VsChrome.Attach(window, bar)` (see WinUI 3 above).
 

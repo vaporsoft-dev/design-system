@@ -622,6 +622,7 @@
             <Button x:Name="PART_Next" Grid.Column="2" Style="{ThemeResource Vs.Button.Icon}" Width="32" Height="32" Margin="4,0,0,0" AutomationProperties.Name="Next item" ToolTipService.ToolTip="Next item"><vs:Icon Kind="chevron-right" Size="16" Width="16" Height="16" Foreground="{ThemeResource Vs.Brush.Ink}"/></Button>
           </Grid>
           <Border x:Name="PART_Rail" BorderBrush="{ThemeResource Vs.Brush.LineStrong}" IsHitTestVisible="False"/>
+          <Border x:Name="PART_BoundaryCue" Opacity="0" BorderBrush="{ThemeResource Vs.Brush.Focus}" IsHitTestVisible="False"/>
           </Grid>
         </ControlTemplate>
       </Setter.Value>

@@ -77,7 +77,8 @@ public partial class App : Application
     async Task Show(Window window, double width, double height)
     {
         _doing = window is Vaporsoft.AppWindow own ? $"the {own.Look} window" : $"a window with {((window.Content as Border)?.Child ?? window.Content)?.GetType().Name}";
-        window.AppWindow.IsShownInSwitchers = false;
+        // A private non-input QA desktop has no task switcher. Keep the standard path unchanged.
+        if (!Args.Contains("--no-switcher-api")) window.AppWindow.IsShownInSwitchers = false;
         window.AppWindow.Move(new(-20000, -20000));
         window.Activate();
         var scale = window.Content.XamlRoot?.RasterizationScale ?? 1;

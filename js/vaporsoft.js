@@ -998,6 +998,8 @@
   }
   function itemNavRender(el) {
     var state = itemNavRead(el), prev = el.querySelector('[data-item-step="-1"]'), next = el.querySelector('[data-item-step="1"]'), pos = el.querySelector('.item-nav-position');
+    var mark = el.querySelector('.item-nav-boundary');
+    if (mark && (mark.dataset.index !== String(state.index) || mark.dataset.count !== String(state.count))) mark.remove();
     if (el.getAttribute('data-selected-index') !== String(state.index)) el.setAttribute('data-selected-index', state.index);
     var canPrev = state.index > 0, canNext = state.index + 1 < state.count;
     if ((doc.activeElement === prev && !canPrev) || (doc.activeElement === next && !canNext)) el.focus();
@@ -1020,6 +1022,17 @@
     if (to === before.index) return;
     el.setAttribute('data-selected-index', to);
     var state = itemNavRender(el);
+    if (state.count > 1 && (to === 0 || to === state.count - 1) && el.animate &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var mark = doc.createElement('span');
+      mark.className = 'item-nav-boundary';
+      mark.setAttribute('aria-hidden', 'true');
+      mark.dataset.index = to;
+      mark.dataset.count = state.count;
+      el.appendChild(mark);
+      var fade = mark.animate([{opacity:0.8},{opacity:0}], {duration:420, easing:'ease-out'});
+      fade.finished.then(function () { mark.remove(); }, function () { mark.remove(); });
+    }
     tell(el, 'vs:itemnavigate', state);
   }
   each('item-nav', itemNavRender);

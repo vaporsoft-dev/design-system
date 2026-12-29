@@ -53,6 +53,81 @@ public class ItemNavigatorTests
         });
     }
 
+    [AvaloniaTheory]
+    [InlineData("Light")]
+    [InlineData("Dark")]
+    public async System.Threading.Tasks.Task Boundary_cue_settles_without_promoting_pointer_to_keyboard(string theme)
+    {
+        var nav = new ItemNavigator { ItemCount = 3 };
+        using var stage = new Stage(nav, theme, width: 240, height: 120);
+        var next = stage.Part<Button>(nav, "PART_Next");
+        var previous = stage.Part<Button>(nav, "PART_Previous");
+        stage.Window.Background = new SolidColorBrush(Stage.Token("Vs.Brush.Bg"));
+        var cue = stage.Part<Border>(nav, "PART_BoundaryCue");
+        Assert.Equal(0d, cue.Opacity);
+        Assert.False(cue.IsHitTestVisible);
+        Motion.IsReduced = false;
+        try
+        {
+            stage.Click(next);
+            Assert.Equal(0d, cue.Opacity);
+            stage.Click(next);
+            Assert.True(nav.IsFocused);
+            Assert.DoesNotContain(":focus-visible", nav.Classes);
+            Assert.True(cue.Opacity > 0d);
+            RecipeTests.Keep(stage.Window, $"ItemNavigator-boundary-entry-{theme}");
+            await System.Threading.Tasks.Task.Delay(650);
+            Stage.Run();
+            Assert.Equal(0d, cue.Opacity);
+            RecipeTests.Keep(stage.Window, $"ItemNavigator-boundary-rest-{theme}");
+            stage.Press(Key.End); // Blocked repeat is not another arrival.
+            Assert.Equal(0d, cue.Opacity);
+            stage.Focus(previous);
+            stage.Press(Key.Home);
+            Assert.True(nav.IsFocused);
+            Assert.Contains(":focus-visible", nav.Classes);
+            Assert.True(cue.Opacity > 0d);
+            nav.ItemCount = 1; // Discard the old collection's transient cue immediately.
+            Assert.Equal(0d, cue.Opacity);
+            nav.ItemCount = 0;
+            Assert.Equal(0d, cue.Opacity);
+            nav.ItemCount = 2;
+            Motion.IsReduced = true;
+            stage.Click(next);
+            Assert.Equal(0d, cue.Opacity);
+        }
+        finally { Motion.IsReduced = true; }
+    }
+
+    [AvaloniaTheory, InlineData("Light"), InlineData("Dark")]
+    public void Keyboard_can_take_over_the_pointer_focused_host_without_a_focus_hop(string theme)
+    {
+        var nav = new ItemNavigator { ItemCount = 3, SelectedIndex = 1 };
+        using var stage = new Stage(nav, theme, width: 240, height: 120);
+        var previous = stage.Part<Button>(nav, "PART_Previous");
+        var ring = stage.Part<Border>(nav, "PART_TakeoverFocus");
+        Assert.False(ring.IsHitTestVisible);
+        stage.Click(previous);
+        Assert.True(nav.IsFocused);
+        Assert.False(ring.IsVisible);
+        var hops = 0;
+        nav.LostFocus += (_, _) => hops++;
+        stage.Press(Key.End);
+        Assert.Equal(2, nav.SelectedIndex);
+        Assert.True(nav.IsFocused);
+        Assert.True(ring.IsVisible || nav.Classes.Contains(":focus-visible"));
+        Assert.Equal(0, hops);
+        RecipeTests.Keep(stage.Window, $"ItemNavigator-keyboard-takeover-{theme}");
+        stage.Press(Key.End); // Cannot advance, but the focus indication is still needed.
+        Assert.True(ring.IsVisible || nav.Classes.Contains(":focus-visible"));
+        stage.Click(previous);
+        Assert.False(ring.IsVisible);
+        Assert.False(nav.IsFocused); // The still-enabled button has ordinary pointer focus.
+        stage.Focus(nav);
+        Assert.Contains(":focus-visible", nav.Classes);
+        Assert.False(ring.IsVisible); // Don't draw a second ring over the framework adorner.
+    }
+
     [AvaloniaFact]
     public void Inventory_changes_clamp_and_keep_a_meaningful_count()
     {
