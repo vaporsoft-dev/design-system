@@ -13,12 +13,12 @@ A site loads one fixed version of the system, so a change here never reaches it 
 
 Put these three tags in the page's `<head>`.
 
-<Source code={v.head} language="html" dark />
+<Source code={v.head.replace(/^( *)(<link rel="stylesheet"|<script) (href|src)=/gm, "$1$2\n$1  $3=")} language="html" dark />
 
 ## Starter page
 
 The bare minimum: an empty page that loads this version and sets the theme. Everything in `<body>` is yours. Change `data-theme` to `dark` for the dark theme.
 
-<Source code={starter} language="html" dark />
+<Source code={starter.replace(/^( *)(<link rel="stylesheet"|<script) (href|src)=/gm, "$1$2\n$1  $3=")} language="html" dark />
 
 <Markdown>{doc}</Markdown>
