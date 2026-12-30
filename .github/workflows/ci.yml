@@ -2,7 +2,8 @@ name: CI
 
 # Every push to main and every pull request builds and checks the design
 # system and test-packs the npm and NuGet packages; pushes to main also
-# redeploy Storybook to GitHub Pages. Packages are kept and published only
+# redeploy Storybook to GitHub Pages, with the guide for AI agents of the last
+# released version beside it (scripts/site-guide.mjs). Packages are kept and published only
 # when someone runs this workflow by hand on main with "release" ticked, which
 # also tags the commit v<version> and makes its GitHub release.
 # The version is the one set by hand in package.json; scripts/version.mjs
@@ -71,6 +72,15 @@ jobs:
       - run: npm run build-storybook
       # Every component is in sections.json once, and generated files are committed.
       - run: npm run check
+      # The website never names a version that can't be installed: the rules, tried
+      # on made-up registries, then the real guide put into a copy of this site.
+      # Not for a missed version, whose commit may not have these yet.
+      - name: Check the guide on the website
+        if: ${{ !inputs.commit }}
+        run: |
+          npm run check:guide
+          cp -r storybook-static "$RUNNER_TEMP/site"
+          node scripts/site-guide.mjs "$RUNNER_TEMP/site"
       # Actually load the production lazy modules under the Pages subdirectory,
       # including a stale tab spanning a deployment.
       - name: Check Storybook deployment recovery and icon pages
@@ -133,10 +143,14 @@ jobs:
           rm -rf ~/.nuget/packages/vaporsoft.designsystem.* # a cached build of this version would win
           cp -r agent/recipes/avalonia "$RUNNER_TEMP/recipe"
           dotnet build "$RUNNER_TEMP/recipe" -c Release -nologo -warnaserror "-p:RestoreAdditionalProjectSources=$OUT"
-      - uses: actions/upload-pages-artifact@v5
+      # For the pages job, which adds the guide and deploys it.
+      - uses: actions/upload-artifact@v7
         if: ${{ github.event_name != 'pull_request' && !inputs.commit }}
         with:
-          path: storybook-static
+          name: storybook
+          path: storybook-static/
+          retention-days: 14
+          if-no-files-found: error
       # Every package but WinUI, which the wpf job makes.
       - uses: actions/upload-artifact@v7
         if: ${{ inputs.release }}
@@ -216,20 +230,56 @@ jobs:
           echo "$RESULTS"
           for result in $RESULTS; do [ "$result" = success ]; done
 
+  # Storybook as main has it, and beside it the guide for AI agents of the last
+  # released version, from its npm package (scripts/site-guide.mjs says why).
+  # A release run deploys after its release is complete and the registries list
+  # it, so the guide follows each release by itself. When a release stops halfway
+  # or a registry can't be reached, nothing is deployed: the site keeps what it
+  # has, and running the failed jobs again finishes it.
   # Never from a missed version: the site shows the newest one.
   pages:
-    needs: [build, wpf]
-    if: ${{ github.event_name != 'pull_request' && !inputs.commit }}
+    needs: [build, wpf, github-release]
+    # github-release is skipped on a push, which must not skip this job too.
+    if: >-
+      ${{ !cancelled() && github.event_name != 'pull_request' && !inputs.commit
+      && needs.build.result == 'success' && needs.wpf.result == 'success'
+      && (!inputs.release || needs.github-release.result == 'success') }}
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v7
+        with:
+          name: storybook
+          path: storybook-static
+      - name: Add the guide of the last released version
+        env:
+          VERSION: ${{ inputs.release && needs.build.outputs.version || '' }}
+        run: node scripts/site-guide.mjs storybook-static ${VERSION:+"$VERSION"}
+      # Named after the attempt, or a job that runs again finds two of them.
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          name: github-pages-${{ github.run_attempt }}
+          path: storybook-static
       - id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+      # What people get, not what was sent: the live guide against npm and NuGet.
+      - name: Check the live guide
+        env:
+          SITE: ${{ steps.deployment.outputs.page_url }}
+        run: node scripts/site-guide.mjs --live "$SITE" storybook-static
 
   # Release runs only. One tag per version, v plus the version in package.json
   # (v0.0.1-alpha), made on main at this commit, or at that of a missed version,

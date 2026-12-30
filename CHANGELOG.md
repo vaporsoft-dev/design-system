@@ -2,6 +2,11 @@
 
 Every package (npm `@vaporsoft-dev/design-system`, NuGet `Vaporsoft.DesignSystem.Wpf`, `Vaporsoft.DesignSystem.WinUI` and `Vaporsoft.DesignSystem.Avalonia`) shares one version, the one in `package.json`, tagged `v<version>` when released. Each change that raises the version adds its lines under that version's heading (see CONTRIBUTING.md, Versions).
 
+## 0.12.2-alpha
+
+- **Install commands that work:** the guide names the version of its package in every one, for WinUI 3 and npm as well. The WinUI 3 command had none, and NuGet refuses that while there are only alphas. The READMEs say `--prerelease` for the same reason.
+- **The guide on the website** (`llms.txt` and `agent/`) is always that of the last released version, on npm and NuGet alike. It followed `main` before, so it could name a version that nobody could install yet.
+
 ## 0.12.1-alpha
 
 - The packages, the guide and the index name the site's new address, `https://www.vaporsoft.dev/design-system/`. The old one at `vaporsoft-dev.github.io` forwards there, which a tool has to follow.

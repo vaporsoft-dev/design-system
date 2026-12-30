@@ -16,10 +16,12 @@ The colours, type, icons and components of the web system, in XAML.
 
 **For an AI agent:** `agent/llms.txt` in the package says how to set up and which control is for what. `agent/index.json` has every control with its properties and an example, `agent/recipes` whole screens for each platform, and `agent/snippets` the components that are not controls, ready to paste.
 
+The install commands below need `--prerelease` as long as every version is an alpha, beta or rc: NuGet refuses them without it. To pin a version, write `--version <version>` in its place.
+
 ## Avalonia
 
 ```sh
-dotnet add package Vaporsoft.DesignSystem.Avalonia
+dotnet add package Vaporsoft.DesignSystem.Avalonia --prerelease
 ```
 
 ```xml
@@ -82,7 +84,7 @@ Keep the Avalonia package family aligned, including the headless test host. The 
 ## WPF
 
 ```sh
-dotnet add package Vaporsoft.DesignSystem.Wpf
+dotnet add package Vaporsoft.DesignSystem.Wpf --prerelease
 ```
 
 ```xml
@@ -141,7 +143,7 @@ Icon labels (PDF, EPUB and the app kanji) are drawn as shapes, so icons look the
 ## WinUI 3
 
 ```sh
-dotnet add package Vaporsoft.DesignSystem.WinUI
+dotnet add package Vaporsoft.DesignSystem.WinUI --prerelease
 ```
 
 ```xml

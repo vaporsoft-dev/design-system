@@ -3,8 +3,8 @@
 //   agent/index.json  every component of every platform, one per line, and the icons with search words
 // Both are made from the sources the packages are made from, so they can't differ:
 // scripts/xaml/kit.mjs for Avalonia, components/<Name>/ for the web and icons/.
-// They ship in the npm and NuGet packages and with Storybook.
-import { readFileSync, writeFileSync, existsSync, mkdirSync, cpSync } from 'node:fs';
+// They ship in the npm and NuGet packages. The website has those of the last released version: scripts/site-guide.mjs.
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
@@ -151,9 +151,4 @@ writeFileSync(join(root, 'agent/llms.txt'), guide);
 for (const sample of ['agent/recipes/avalonia/Sample.csproj', 'agent/recipes/wpf/Sample.csproj', 'agent/recipes/winui/Sample.csproj'])
   writeFileSync(join(root, sample), read(sample).replace(/(Include="Vaporsoft\.DesignSystem\.\w+" Version=")[^"]*/, `$1${version}`));
 
-// Storybook serves them at /llms.txt and /agent/.
-const site = join(root, 'build/site');
-mkdirSync(join(site, 'agent'), { recursive: true });
-writeFileSync(join(site, 'llms.txt'), guide);
-for (const f of ['index.json', 'llms.txt', 'recipes']) if (existsSync(join(root, 'agent', f))) cpSync(join(root, 'agent', f), join(site, 'agent', f), { recursive: true });
 console.log(`agent: ${avalonia.length} Avalonia controls, ${web.length} web components, ${manifest.length} icons; guide ${(guide.length / 1024).toFixed(0)} KB, index ${(out.length / 1024).toFixed(0)} KB`);

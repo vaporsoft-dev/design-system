@@ -21,7 +21,13 @@ The clean-room design system behind [vaporsoft.dev](https://vaporsoft.dev): toke
 
 ## Use it
 
-**Avalonia:** `dotnet add package Vaporsoft.DesignSystem.Avalonia`, then `<vs:VaporsoftTheme/>` in `Application.Styles`. **WPF:** `Vaporsoft.DesignSystem.Wpf`, the same line in `Application.Resources`. **WinUI 3:** `Vaporsoft.DesignSystem.WinUI`, the same line in `Application.Resources`. All in [platforms/xaml/README.md](platforms/xaml/README.md).
+**Avalonia:** `dotnet add package Vaporsoft.DesignSystem.Avalonia --prerelease`, then `<vs:VaporsoftTheme/>` in `Application.Styles`.
+
+**WPF:** `dotnet add package Vaporsoft.DesignSystem.Wpf --prerelease`, then the same line in `Application.Resources`.
+
+**WinUI 3:** `dotnet add package Vaporsoft.DesignSystem.WinUI --prerelease`, then the same line in `Application.Resources`.
+
+NuGet refuses these commands without `--prerelease` as long as every version is an alpha, beta or rc. More in [platforms/xaml/README.md](platforms/xaml/README.md).
 
 **Web:** `npm install @vaporsoft-dev/design-system`, or pin a version on a CDN:
 
@@ -33,7 +39,7 @@ The clean-room design system behind [vaporsoft.dev](https://vaporsoft.dev): toke
 
 Then copy each component's snippet from Storybook (Code view) or from `components/<Name>/snippet.html`. More in [docs/USING.md](docs/USING.md).
 
-**With an AI agent:** point it at `agent/llms.txt`, which is in every package and at https://www.vaporsoft.dev/design-system/llms.txt.
+**With an AI agent:** point it at `agent/llms.txt`, which is in every package, or at https://www.vaporsoft.dev/design-system/llms.txt, the guide of the last released version.
 
 | Platform | Supported | Tested in CI |
 | --- | --- | --- |
@@ -51,6 +57,7 @@ npm run build-storybook  # static site in storybook-static/
 npm run check            # sections.json, generated files, snippets, recipes and icons are in order
 npm run check:clip       # nothing is cut off (needs Chrome; run after build-storybook)
 npm run check:clip:xaml  # the same for the Avalonia snippets (needs .NET 10)
+npm run check:guide      # the website only ever gets the guide of a released version
 npm run check:files      # the drop area, the file picker and other parts answer as they should (needs Chrome)
 npm run check:xaml       # how the Avalonia controls behave, and every recipe (needs .NET 10)
 npm run check:wpf        # every WPF control and snippet (needs Windows)
@@ -65,6 +72,12 @@ Edit a component in `components/<Name>/`. The stories regenerate on every run, o
 
 Every push to `main` and every pull request runs `.github/workflows/ci.yml`: it builds and checks the system and test-packs the npm and NuGet packages without keeping them, and a push to `main` also redeploys Storybook. Nothing is published on a push.
 
+### The guide on the website
+
+Storybook shows `main`, but the guide for AI agents beside it (`llms.txt` and `agent/`) is always that of the last released version, taken from its npm package. A version that is merged and not released yet never shows up there, so every install command on the site works. `scripts/site-guide.mjs` puts it there, and checks the live site against npm and NuGet after each deployment.
+
+A change to `agent/guide.md` or a recipe therefore reaches the website with the release of its version, not with the merge.
+
 ### Versions
 
 All packages share one version, `version` in `package.json`, set by hand and following [Semantic Versioning 2.0.0](https://semver.org). `CONTRIBUTING.md` has the rules for versions, tags and releases, and `scripts/version.mjs` holds every build to them.
@@ -73,10 +86,11 @@ All packages share one version, `version` in `package.json`, set by hand and fol
 
 1. Make sure the version on `main` is the one to release and has its `CHANGELOG.md` section.
 2. Open Actions > CI > Run workflow on `main` and tick **release**. The run tags the commit `v<version>`, publishes the packages to every registry that is set up, and makes one GitHub release for the tag, titled exactly as the tag (`v0.0.1-alpha`), marked as a prerelease for alpha, beta and rc, with the packages attached.
+3. The run then waits until npm and NuGet list the version, since both take some minutes to process a package, and puts its guide on the website.
 
-If a release stops halfway, running it again from the same commit finishes it. A published release can't be changed afterwards, so the run attaches the packages first and publishes last.
+If a release stops halfway, running it again from the same commit finishes it. Until then the website keeps the guide of the version before it, and so it does when a registry can't be reached. A published release can't be changed afterwards, so the run attaches the packages first and publishes last.
 
-A version that `main` has passed without a release can follow later: give the run the full SHA of its commit on `main` under **commit**, and tick **release** as well. Without **release** it only builds and checks that commit. The run follows the same rules, except that the version may be lower than a published one. On npm it gets the tag `previous`, so `latest` stays with the newest release, and it has no provenance statement, because that would name the commit of the run. Storybook stays as it is. Release missed versions oldest first.
+A version that `main` has passed without a release can follow later: give the run the full SHA of its commit on `main` under **commit**, and tick **release** as well. Without **release** it only builds and checks that commit. The run follows the same rules, except that the version may be lower than a published one. On npm it gets the tag `previous`, so `latest` stays with the newest release, and it has no provenance statement, because that would name the commit of the run. The website stays as it is, guide included. Release missed versions oldest first.
 
 ### Repository rules
 

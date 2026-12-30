@@ -116,7 +116,7 @@ It names every class and icon that does not exist, every stylesheet that is miss
 
 ## For agents and tools
 
-- `agent/llms.txt`: the guide. How to set up, the rules, and which component is for what. Also at `https://www.vaporsoft.dev/design-system/llms.txt`.
+- `agent/llms.txt`: the guide. How to set up, the rules, and which component is for what. That of the last released version is also at `https://www.vaporsoft.dev/design-system/llms.txt`.
 - `agent/index.json`: every component on one line, with its purpose, classes or properties and an example, and every icon with words to search by.
 - `agent/recipes/`: whole screens that work, for the web and for Avalonia.
 - `tokens/tokens.json`: the tokens as data.
