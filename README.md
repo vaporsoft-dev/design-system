@@ -21,7 +21,13 @@ The clean-room design system behind [vaporsoft.dev](https://vaporsoft.dev): toke
 
 ## Use it
 
-**Avalonia:** `dotnet add package Vaporsoft.DesignSystem.Avalonia`, then `<vs:VaporsoftTheme/>` in `Application.Styles`. **WPF:** `Vaporsoft.DesignSystem.Wpf`, the same line in `Application.Resources`. **WinUI 3:** `Vaporsoft.DesignSystem.WinUI`, the same line in `Application.Resources`. All in [platforms/xaml/README.md](platforms/xaml/README.md).
+**Avalonia:** `dotnet add package Vaporsoft.DesignSystem.Avalonia --prerelease`, then `<vs:VaporsoftTheme/>` in `Application.Styles`.
+
+**WPF:** `dotnet add package Vaporsoft.DesignSystem.Wpf --prerelease`, then the same line in `Application.Resources`.
+
+**WinUI 3:** `dotnet add package Vaporsoft.DesignSystem.WinUI --prerelease`, then the same line in `Application.Resources`.
+
+NuGet refuses these commands without `--prerelease` as long as every version is an alpha, beta or rc. More in [platforms/xaml/README.md](platforms/xaml/README.md).
 
 **Web:** `npm install @vaporsoft-dev/design-system`, or pin a version on a CDN:
 

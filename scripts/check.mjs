@@ -1,5 +1,5 @@
 // Checks the repo before a build ships: every component folder sits in
-// scripts/sections.json exactly once, icons carry no metadata, and everything that
+// scripts/sections.json exactly once, icons carry no metadata, every install command works as written, and everything that
 // scripts/generate-stories.mjs and scripts/xaml/generate.mjs write is committed as generated.
 // Run after `npm run generate` (CI does).
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
@@ -68,9 +68,22 @@ problems.push(...wpfChromeProblems(root));
 // Every chrome and part of a window is in the window explorer, in the CSS and in the apps, and can be drawn.
 problems.push(...windowProblems(root));
 
+// Every install command works as written. NuGet refuses one without a version or --prerelease while there are only
+// alphas, betas and rcs, and the guide names the version of the package it is in, for every platform.
+const { version } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
+for (const file of execFileSync('git', ['ls-files', '*.md', '*.mdx'], { cwd: root, encoding: 'utf8' }).trim().split('\n')) {
+  if (file === 'CHANGELOG.md') continue;
+  const text = readFileSync(join(root, file), 'utf8');
+  const guide = file === 'agent/guide.md';
+  for (const [command, rest] of text.matchAll(/dotnet add package Vaporsoft\.DesignSystem\.\w+([^`\n]*)/g)) {
+    if (guide ? rest !== ' --version {{version}}' : version.includes('-') && !/ --(prerelease|version \S)/.test(rest)) problems.push(`${file}: "${command}" needs ${guide ? '--version {{version}}' : '--prerelease'}`);
+  }
+  if (guide) for (const [command] of text.matchAll(/(?:npm install|npx -p) @vaporsoft-dev\/design-system(?!@\{\{version\}\})/g)) problems.push(`${file}: "${command}" needs @{{version}}`);
+}
+
 // Generated files must match what the generator writes from the sources.
 const drift = execFileSync('git', ['status', '--porcelain', '--', 'tokens/tokens.css', 'stories/generated', 'css/vaporsoft.css', 'css/vaporsoft.min.css', 'css/parts',
-  'components', '.storybook/order.json', 'icons/manifest.json', 'platforms/xaml', 'scripts/windows'], { cwd: root, encoding: 'utf8' }).trim();
+  'components', '.storybook/order.json', 'icons/manifest.json', 'platforms/xaml', 'scripts/windows', 'agent'], { cwd: root, encoding: 'utf8' }).trim();
 if (drift) problems.push(`generated files are out of date; run npm run generate and commit:\n${drift}`);
 
 if (problems.length) {

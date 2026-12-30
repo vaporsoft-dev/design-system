@@ -7,7 +7,7 @@ This file is enough to choose a component. For its properties, allowed values an
 Where the files are:
 
 - npm: `node_modules/@vaporsoft-dev/design-system/agent/`
-- NuGet: `~/.nuget/packages/vaporsoft.designsystem.avalonia/{{version}}/agent/` (or `vaporsoft.designsystem.wpf`)
+- NuGet: `~/.nuget/packages/vaporsoft.designsystem.avalonia/{{version}}/agent/` (or `vaporsoft.designsystem.wpf`, `vaporsoft.designsystem.winui`)
 - Web: https://www.vaporsoft.dev/design-system/agent/index.json
 
 ## Rules
@@ -146,7 +146,7 @@ dotnet add package Vaporsoft.DesignSystem.Wpf --version {{version}}
 Windows App SDK 1.4 or later, .NET 10. The controls are those of the Avalonia list above, with the same names and properties.
 
 ```sh
-dotnet add package Vaporsoft.DesignSystem.WinUI
+dotnet add package Vaporsoft.DesignSystem.WinUI --version {{version}}
 ```
 
 - `App.xaml` needs `<vs:VaporsoftTheme/>` in `Application.Resources` and nothing else, no `XamlControlsResources`. In WinUI, `xmlns:vs="using:Vaporsoft"`.
@@ -164,7 +164,7 @@ dotnet add package Vaporsoft.DesignSystem.WinUI
 Plain HTML and CSS, no framework. Chrome and Edge 111, Safari 16.2, Firefox 121, or later.
 
 ```sh
-npm install @vaporsoft-dev/design-system
+npm install @vaporsoft-dev/design-system@{{version}}
 ```
 
 ```html
@@ -218,7 +218,7 @@ File types are `file/pdf`, folders `folder/music`, places `place/trash`: {{other
 
 ## Check your work
 
-1. Run `npx vaporsoft-check <folder>` (without the npm package: `npx -p @vaporsoft-dev/design-system vaporsoft-check <folder>`). It reads `.html`, `.axaml`, `.xaml` and `.cs` files and names every unknown icon and class, missing stylesheet, and font, colour or corner that is set by hand.
+1. Run `npx vaporsoft-check <folder>` (without the npm package: `npx -p @vaporsoft-dev/design-system@{{version}} vaporsoft-check <folder>`). It reads `.html`, `.axaml`, `.xaml` and `.cs` files and names every unknown icon and class, missing stylesheet, and font, colour or corner that is set by hand.
 2. Build. The compiler checks the properties, allowed values and bindings of Avalonia and WPF.
 3. Look at the page in light and in dark, at the smallest size the window allows.
 4. An unknown icon is a crossed box. The log names it and the closest one: search for `Vaporsoft:` (on Avalonia with `LogToTrace()` in `Program.cs`).
