@@ -2,7 +2,7 @@
 
 The clean-room design system behind [vaporsoft.dev](https://vaporsoft.dev): tokens, CSS, every component, the icon set and the design docs, shown live in Storybook in light and dark.
 
-**Storybook:** https://vaporsoft-dev.github.io/design-system/
+**Storybook:** https://www.vaporsoft.dev/design-system/
 
 ## What is here
 
@@ -33,7 +33,7 @@ The clean-room design system behind [vaporsoft.dev](https://vaporsoft.dev): toke
 
 Then copy each component's snippet from Storybook (Code view) or from `components/<Name>/snippet.html`. More in [docs/USING.md](docs/USING.md).
 
-**With an AI agent:** point it at `agent/llms.txt`, which is in every package and at https://vaporsoft-dev.github.io/design-system/llms.txt.
+**With an AI agent:** point it at `agent/llms.txt`, which is in every package and at https://www.vaporsoft.dev/design-system/llms.txt.
 
 | Platform | Supported | Tested in CI |
 | --- | --- | --- |
