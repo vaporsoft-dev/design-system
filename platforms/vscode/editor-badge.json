@@ -1,0 +1,15 @@
+{
+  "inside": { "dark": 0.14, "light": 0.12 },
+  "inkInText": { "dark": 0, "light": 0.12 },
+  "space": 2,
+  "corners": { "square": 2, "soft": 4 },
+  "colors": {
+    "yellow": "warn",
+    "blue": "info",
+    "green": "ok",
+    "red": "danger",
+    "carmine": "carmine",
+    "gray": "theme-mute",
+    "ink": "code-ink"
+  }
+}
