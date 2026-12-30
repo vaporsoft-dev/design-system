@@ -27,7 +27,7 @@ How to run it, check it and make a release is in `README.md`. What a component h
 - Each tag has one GitHub release with the tag as its title. It is a prerelease if the version has a label.
 - The release run makes the tag, publishes the packages and makes the release: see Releases in `README.md`. It checks the version before anything else, and stops if it is wrong. `version-tag.yml` checks a tag that someone pushes by hand.
 - Never use `--no-verify` to get round a hook.
-- A published tag is never moved, renamed or deleted, and a release is never deleted.
+- A published tag is never moved, renamed or deleted, and a release is deleted only when the owner asks for it.
 
 ## Protecting this repository
 
@@ -40,21 +40,20 @@ GitHub enforces these rules. `.github/rulesets/` has them, one file each:
 
 `ci` passes only when every job that checks something has passed: the web and Avalonia one (`build`) and the WPF and WinUI one (`wpf`). A new job of that kind goes into its `needs` in `ci.yml`.
 
-Releases are immutable too: the files and the tag of a published release can't be changed. This counts for releases made after it was turned on. GitHub still lets an admin delete a release, so that part is a rule for people.
+Immutable releases stay off, so that a mistaken release can be fixed or removed quickly. The tag of a removed release stays.
 
-The files do nothing by themselves. After changing one, change the rule on GitHub as well. To see what is on:
+The files do nothing by themselves. After changing one, change the rule on GitHub as well. To see what is on (the last line prints `false`):
 
 ```sh
 gh api repos/vaporsoft-dev/design-system/rulesets --jq '.[] | [.id, .name, .enforcement] | @tsv'
 gh api repos/vaporsoft-dev/design-system/immutable-releases --jq .enabled
 ```
 
-To turn on a rule that is missing, to replace one that is there, and to make releases immutable:
+To turn on a rule that is missing, and to replace one that is there:
 
 ```sh
 gh api -X POST repos/vaporsoft-dev/design-system/rulesets --input .github/rulesets/<file>
 gh api -X PUT repos/vaporsoft-dev/design-system/rulesets/<id> --input .github/rulesets/<file>
-gh api -X PUT repos/vaporsoft-dev/design-system/immutable-releases
 ```
 
 Read the rules back afterwards. Never weaken or switch off one to get something merged, and never try the tag rules out by pushing a tag: one that gets through can't be deleted.
