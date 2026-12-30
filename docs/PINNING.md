@@ -13,12 +13,12 @@ https://cdn.jsdelivr.net/gh/vaporsoft-dev/design-system@<commit>/css/vaporsoft.m
 
 - **Versions:** the [releases](https://github.com/vaporsoft-dev/design-system/releases), with the changes in [CHANGELOG.md](https://github.com/vaporsoft-dev/design-system/blob/main/CHANGELOG.md). npm and NuGet have the same versions.
 - **This Storybook's commit:** the links above, and the commit chip in the bar of every component.
-- **For tools:** `https://vaporsoft-dev.github.io/design-system/version.json` holds the commit, its date and the links. `starter.html` beside it is the starter page with that commit filled in.
+- **For tools:** `https://www.vaporsoft.dev/design-system/version.json` holds the commit, its date and the links. `starter.html` beside it is the starter page with that commit filled in.
 - **An older commit:** the [commit history](https://github.com/vaporsoft-dev/design-system/commits/main).
 
 ## Don't
 
-- Don't load the files from `vaporsoft-dev.github.io/design-system/` on a real site. Those are the live files, and they change with every push.
+- Don't load the files from `www.vaporsoft.dev/design-system/` on a real site. Those are the live files, and they change with every push.
 - Don't use `@main` or `@latest` in a link. They move, so they pin nothing.
 
 ## Or install the package

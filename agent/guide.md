@@ -8,7 +8,7 @@ Where the files are:
 
 - npm: `node_modules/@vaporsoft-dev/design-system/agent/`
 - NuGet: `~/.nuget/packages/vaporsoft.designsystem.avalonia/{{version}}/agent/` (or `vaporsoft.designsystem.wpf`)
-- Web: https://vaporsoft-dev.github.io/design-system/agent/index.json
+- Web: https://www.vaporsoft.dev/design-system/agent/index.json
 
 ## Rules
 

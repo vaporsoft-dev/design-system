@@ -113,8 +113,8 @@ writeFileSync(join(root, 'components/index.json'), JSON.stringify({
   themes: ['light', 'dark'],
   themeAttribute: 'html[data-theme]',
   // The commit to pin, the pinned links and the starter page for the live build.
-  version: 'https://vaporsoft-dev.github.io/design-system/version.json',
-  starter: 'https://vaporsoft-dev.github.io/design-system/starter.html',
+  version: 'https://www.vaporsoft.dev/design-system/version.json',
+  starter: 'https://www.vaporsoft.dev/design-system/starter.html',
   components: index,
 }, null, 1) + '\n');
 

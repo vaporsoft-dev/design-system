@@ -10,8 +10,8 @@
   "dark"
  ],
  "themeAttribute": "html[data-theme]",
- "version": "https://vaporsoft-dev.github.io/design-system/version.json",
- "starter": "https://vaporsoft-dev.github.io/design-system/starter.html",
+ "version": "https://www.vaporsoft.dev/design-system/version.json",
+ "starter": "https://www.vaporsoft.dev/design-system/starter.html",
  "components": [
   {
    "name": "Cover",
