@@ -4,6 +4,8 @@ Every package (npm `@vaporsoft-dev/design-system`, NuGet `Vaporsoft.DesignSystem
 
 ## 0.12.0-alpha
 
+- **Section window (web):** leave room for the last navigation label at the right edge of the compact layout.
+
 - **Avalonia Tray page:** `AppWindow.PageCornerRadius` and `VsWindowFrame.PageCornerRadius` can square the page join or round selected corners. Content and its background use the same contour. Other window looks and the default Tray appearance are unchanged.
 
 - **ItemNavigator:** reaching the first or last item gently tints only the reached arrow, without drawing beside the count or adding a persistent keyboard outline. Keyboard focus remains visible; reduced motion, inventory changes, and repeated attempts at an endpoint do not animate.
