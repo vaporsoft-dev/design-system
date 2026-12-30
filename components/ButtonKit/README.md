@@ -12,5 +12,6 @@ The full set beyond the four roles. Every button keeps the same skeleton (square
 - **Progress** buttons show stage and percent in the button itself; **stamp** buttons leave a 済 seal when finished.
 - **Inverse** buttons sit on ink or carmine bands: panel fill with ink text, or a hairline ghost in the band's text colour.
 - **Disabled** buttons always carry the reason beside them, in mono with a glyph.
+- **Idle** (`.btn.p.idle`): the main button of a narrow panel while there is nothing to do. It says so itself, and is outlined and quiet.
 
 QA rules every specimen passes: one height per row from the control scale (24, 28, 32 or 40), side padding half the height (8, 12, 16, 20; 8 for ghosts), 8 px between glyph and label, 1 px seams in groups with no doubled borders, counts and keys inside the button frame, and fills that cover the whole button height.
