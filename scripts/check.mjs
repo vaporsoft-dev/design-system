@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { tokenProblems } from './build-tokens.mjs';
 import { svgBounds } from './svg-bounds.mjs';
+import { vscodeProblems } from './vscode/check.mjs';
 import { windowProblems } from './windows/check.mjs';
 import { wpfChromeProblems } from './xaml/check-wpf-chrome.mjs';
 
@@ -31,6 +32,9 @@ for (const name of folders) {
 
 // A colour that points to another one is that colour, and the words of a theme can be read.
 problems.push(...tokenProblems(JSON.parse(readFileSync(join(root, 'tokens/tokens.json'), 'utf8'))));
+
+// The badge for words in an editor can be read, and looks the same on the web and in VS Code.
+problems.push(...vscodeProblems(root));
 
 // Icons ship as plain SVG: no embedded metadata blocks, such as the c2pa
 // provenance manifests that once made up most of each file's size.
