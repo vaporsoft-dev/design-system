@@ -86,7 +86,7 @@ All packages share one version, `version` in `package.json`, set by hand and fol
 
 1. Make sure the version on `main` is the one to release and has its `CHANGELOG.md` section.
 2. Open Actions > CI > Run workflow on `main` and tick **release**. The run tags the commit `v<version>`, publishes the packages to every registry that is set up, and makes one GitHub release for the tag, titled exactly as the tag (`v0.0.1-alpha`), marked as a prerelease for alpha, beta and rc, with the packages attached.
-3. The run then waits until npm and NuGet list the version, which can take NuGet some minutes, and puts its guide on the website.
+3. The run then waits until npm and NuGet list the version, since both take some minutes to process a package, and puts its guide on the website.
 
 If a release stops halfway, running it again from the same commit finishes it. Until then the website keeps the guide of the version before it, and so it does when a registry can't be reached. A published release can't be changed afterwards, so the run attaches the packages first and publishes last.
 

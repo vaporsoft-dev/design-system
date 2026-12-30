@@ -11,8 +11,8 @@
 //
 //   node scripts/site-guide.mjs <built site>            puts the guide of the last released version into the site
 //   node scripts/site-guide.mjs <built site> <version>  the same for a release run: waits until every registry
-//                                                       lists that version, up to an hour, since NuGet checks a
-//                                                       package before it lists it
+//                                                       lists that version, up to an hour, since npm and NuGet
+//                                                       process a package before they list it
 //   node scripts/site-guide.mjs --live <address> <built site>
 //                                                       checks what the address serves: the guide that was put into
 //                                                       the built site, naming only versions the registries have
