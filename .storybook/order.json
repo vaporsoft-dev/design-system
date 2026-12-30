@@ -19,6 +19,7 @@
    "Logo",
    "Product Mark",
    "Seal",
+   "State Mark",
    "Motifs",
    "Swatch"
   ],
@@ -248,7 +249,8 @@
   "Tag",
   "Language Chip",
   "Platform Badge",
-  "Repo Badge"
+  "Repo Badge",
+  "Editor Badge"
  ],
  "09 Cards",
  [

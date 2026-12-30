@@ -83,12 +83,29 @@
    }
   },
   {
+   "name": "StateMark",
+   "title": "01 Foundations/Brand/State Mark",
+   "subtitle": "Marks for a state that still changes, beside the Seal",
+   "section": "FD",
+   "kanji": "基",
+   "id": "VS-FD-04",
+   "subsection": "01.1",
+   "snippet": "components/StateMark/snippet.html",
+   "preview": "components/StateMark/preview.html",
+   "readme": "components/StateMark/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/StateMark/snippet.wpf.xaml",
+    "avalonia": "components/StateMark/snippet.avalonia.axaml"
+   }
+  },
+  {
    "name": "Motifs",
    "title": "01 Foundations/Brand/Motifs",
    "subtitle": "Crop marks, rulers, leaders, indices and the dot field",
    "section": "FD",
    "kanji": "基",
-   "id": "VS-FD-04",
+   "id": "VS-FD-05",
    "subsection": "01.1",
    "snippet": "components/Motifs/snippet.html",
    "preview": "components/Motifs/preview.html",
@@ -105,7 +122,7 @@
    "subtitle": "Colour chip with name, token and value",
    "section": "FD",
    "kanji": "基",
-   "id": "VS-FD-05",
+   "id": "VS-FD-06",
    "subsection": "01.1",
    "snippet": "components/Swatch/snippet.html",
    "preview": "components/Swatch/preview.html",
@@ -167,7 +184,7 @@
   {
    "name": "KanjiSet",
    "title": "01 Foundations/Type and kanji/Kanji Set",
-   "subtitle": "The 23 kanji from vaporsoft.dev and what each one marks",
+   "subtitle": "The 23 kanji from vaporsoft.dev, 極 for Kiwame, and three for a state that changes",
    "section": "FD",
    "kanji": "基",
    "id": "VS-FD-02",
@@ -2095,6 +2112,23 @@
     "status": "converted",
     "wpf": "components/RepoBadge/snippet.wpf.xaml",
     "avalonia": "components/RepoBadge/snippet.avalonia.axaml"
+   }
+  },
+  {
+   "name": "EditorBadge",
+   "title": "08 Badges and tags/Editor Badge",
+   "subtitle": "A word in a line of code, marked without moving a letter",
+   "section": "BG",
+   "kanji": "標",
+   "id": "VS-BG-06",
+   "subsection": "08.1",
+   "snippet": "components/EditorBadge/snippet.html",
+   "preview": "components/EditorBadge/preview.html",
+   "readme": "components/EditorBadge/README.md",
+   "xaml": {
+    "status": "converted",
+    "wpf": "components/EditorBadge/snippet.wpf.xaml",
+    "avalonia": "components/EditorBadge/snippet.avalonia.axaml"
    }
   },
   {

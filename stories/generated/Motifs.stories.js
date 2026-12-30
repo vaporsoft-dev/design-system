@@ -8,10 +8,10 @@ import { viewer } from '../viewer.js';
 export default {
   title: "01 Foundations/Brand/Motifs",
   tags: ['!autodocs'],
-  parameters: { layout: 'fullscreen', vaporsoft: {"name":"Motifs","viewer":true,"section":"FD","kanji":"基","id":"VS-FD-04","subsection":"01.1"} },
+  parameters: { layout: 'fullscreen', vaporsoft: {"name":"Motifs","viewer":true,"section":"FD","kanji":"基","id":"VS-FD-05","subsection":"01.1"} },
 };
 
 export const Preview = {
   name: "Motifs",
-  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Motifs","subtitle":"Crop marks, rulers, leaders, indices and the dot field","id":"VS-FD-04"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Motifs","subtitle":"Crop marks, rulers, leaders, indices and the dot field","id":"VS-FD-05"} }, context),
 };

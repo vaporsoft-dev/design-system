@@ -13,5 +13,5 @@ export default {
 
 export const Preview = {
   name: "Kanji Set",
-  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Kanji Set","subtitle":"The 23 kanji from vaporsoft.dev and what each one marks","id":"VS-FD-02"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Kanji Set","subtitle":"The 23 kanji from vaporsoft.dev, 極 for Kiwame, and three for a state that changes","id":"VS-FD-02"} }, context),
 };

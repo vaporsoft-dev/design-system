@@ -14,6 +14,12 @@
    "file": "seal.min.css",
    "needs": []
   },
+  "StateMark": {
+   "file": null,
+   "needs": [
+    "Seal"
+   ]
+  },
   "Motifs": {
    "file": "motifs.min.css",
    "needs": []
@@ -527,6 +533,10 @@
    "needs": [
     "CodeWindow"
    ]
+  },
+  "EditorBadge": {
+   "file": "editor-badge.min.css",
+   "needs": []
   },
   "FeatureCard": {
    "file": "feature-card.min.css",
