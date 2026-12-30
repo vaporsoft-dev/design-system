@@ -10,6 +10,7 @@ using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Layout;
 using Avalonia.VisualTree;
 
 namespace Vaporsoft;
@@ -60,26 +61,37 @@ public sealed class CardPanel : Panel, INavigableContainer
         if (count > 0 && count < _fit.Columns) _fit = double.IsInfinity(availableSize.Width) ? _fit with { Columns = count } : new(count, (availableSize.Width - (count - 1) * Spacing) / count, 0);
         var pages = Lines > 0 ? Math.Max(1, (count + Lines * _fit.Columns - 1) / (Lines * _fit.Columns)) : 1;
         if (pages != Pages) { Pages = pages; PagesChanged?.Invoke(); }
+        var width = Math.Min(availableSize.Width, _fit.Columns * (_fit.Width + Spacing) - Spacing);
+        var scale = UseLayoutRounding ? LayoutHelper.GetLayoutScale(this) : 0;
         double height = 0;
         foreach (var line in Shown)
         {
-            foreach (var child in line) child.Measure(new(_fit.Width, double.PositiveInfinity));
+            for (var i = 0; i < line.Length; i++)
+                line[i].Measure(new(CardColumnLayout.At(i, _fit.Columns, Spacing, width, scale).Width, double.PositiveInfinity));
             height += line.Max(c => c.DesiredSize.Height) + LineSpacing;
         }
         // The last page keeps the height of a full one, so that nothing below it moves.
         if (pages > 1 && Shown.Count() is var lines && lines < Lines) height += (Lines - lines) * (Children[0].DesiredSize.Height + LineSpacing);
-        return new(_fit.Columns * (_fit.Width + Spacing) - Spacing, Math.Max(0, height - LineSpacing));
+        return new(width, Math.Max(0, height - LineSpacing));
     }
 
     /// <inheritdoc/>
     protected override Size ArrangeOverride(Size finalSize)
     {
         double y = 0;
+        // Arrange can receive a different width than Measure. Keep that pass's column
+        // count (and page boundaries), but lay out the edges in the actual space.
+        var scale = UseLayoutRounding ? LayoutHelper.GetLayoutScale(this) : 0;
         var seen = new HashSet<Control>(ReferenceEqualityComparer.Instance);
         foreach (var line in Shown)
         {
             var height = line.Max(c => c.DesiredSize.Height);
-            for (var i = 0; i < line.Length; i++) { line[i].Arrange(new(i * (_fit.Width + Spacing), y, _fit.Width, height)); seen.Add(line[i]); }
+            for (var i = 0; i < line.Length; i++)
+            {
+                var (left, width) = CardColumnLayout.At(i, _fit.Columns, Spacing, finalSize.Width, scale);
+                line[i].Arrange(new(left, y, width, height));
+                seen.Add(line[i]);
+            }
             y += height + LineSpacing;
         }
         foreach (var child in Children) if (!seen.Contains(child)) child.Arrange(default);

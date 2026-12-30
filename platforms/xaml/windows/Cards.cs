@@ -89,26 +89,42 @@ public sealed partial class CardPanel : Panel
         var changed = pages != Pages;
         Pages = pages;
         if (owner is PackageCard card) card.Follow(this, changed);
+        var width = Math.Max(0, Math.Min(availableSize.Width, Fit.Columns * (Fit.Width + Spacing) - Spacing));
+        var scale = LayoutScale;
         double height = 0;
         foreach (var line in Shown)
         {
-            foreach (var child in line) child.Measure(new(Fit.Width, double.PositiveInfinity));
+            for (var i = 0; i < line.Length; i++)
+                line[i].Measure(new(CardColumnLayout.At(i, Fit.Columns, Spacing, width, scale).Width, double.PositiveInfinity));
             height += line.Max(c => c.DesiredSize.Height) + LineSpacing;
         }
         // The last page keeps the height of a full one, so that nothing below it moves.
         if (pages > 1 && Shown.Count() is var lines && lines < Lines) height += (Lines - lines) * (Seen.First().DesiredSize.Height + LineSpacing);
-        return new(Math.Max(0, Fit.Columns * (Fit.Width + Spacing) - Spacing), Math.Max(0, height - LineSpacing));
+        return new(width, Math.Max(0, height - LineSpacing));
     }
+
+    double LayoutScale => UseLayoutRounding
+#if WINUI
+        ? XamlRoot?.RasterizationScale ?? 1 : 0;
+#else
+        ? VisualTreeHelper.GetDpi(this).DpiScaleX : 0;
+#endif
 
     /// <inheritdoc/>
     protected override Size ArrangeOverride(Size finalSize)
     {
         double y = 0;
+        var scale = LayoutScale;
         var seen = new HashSet<UIElement>(ReferenceEqualityComparer.Instance);
         foreach (var line in Shown)
         {
             var height = line.Max(c => c.DesiredSize.Height);
-            for (var i = 0; i < line.Length; i++) { line[i].Arrange(new(i * (Fit.Width + Spacing), y, Fit.Width, height)); seen.Add(line[i]); }
+            for (var i = 0; i < line.Length; i++)
+            {
+                var (left, width) = CardColumnLayout.At(i, Fit.Columns, Spacing, finalSize.Width, scale);
+                line[i].Arrange(new(left, y, width, height));
+                seen.Add(line[i]);
+            }
             y += height + LineSpacing;
         }
         foreach (var child in Children.OfType<UIElement>()) if (!seen.Contains(child)) child.Arrange(new(0, 0, 0, 0));

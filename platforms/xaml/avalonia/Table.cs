@@ -570,6 +570,8 @@ public sealed class TableRow : ListBoxItem
 {
     readonly Table _table;
 
+    readonly Control _rowContent;
+
     internal TableRow(Table table)
     {
         _table = table;
@@ -583,6 +585,7 @@ public sealed class TableRow : ListBoxItem
             bar.Bind(TableShare.ValueProperty, share);
             Content = new Panel { Children = { bar, Cells } };
         }
+        _rowContent = (Control)Content;
         this[!HeightProperty] = table[!Table.RowHeightProperty];
         Rebuild();
     }
@@ -597,6 +600,8 @@ public sealed class TableRow : ListBoxItem
             if (field?.Row == this) field.Row = null;
             field = value;
             if (value == null) return;
+            // ListBox may have put the slot in Content while preparing a recycled container.
+            if (!ReferenceEquals(Content, _rowContent)) Content = _rowContent;
             value.Row = this;
             Show(value.Item);
         }

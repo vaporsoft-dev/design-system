@@ -2,6 +2,18 @@
 
 Every package (npm `@vaporsoft-dev/design-system`, NuGet `Vaporsoft.DesignSystem.Wpf`, `Vaporsoft.DesignSystem.WinUI` and `Vaporsoft.DesignSystem.Avalonia`) shares one version, the one in `package.json`, tagged `v<version>` when released. Each change that raises the version adds its lines under that version's heading (see CONTRIBUTING.md, Versions).
 
+## 0.12.0-alpha
+
+- **Section window (web):** leave room for the last navigation label at the right edge of the compact layout.
+
+- **Avalonia Tray page:** `AppWindow.PageCornerRadius` and `VsWindowFrame.PageCornerRadius` can square the page join or round selected corners. Content and its background use the same contour. Other window looks and the default Tray appearance are unchanged.
+
+- **ItemNavigator:** reaching the first or last item gently tints only the reached arrow, without drawing beside the count or adding a persistent keyboard outline. Keyboard focus remains visible; reduced motion, inventory changes, and repeated attempts at an endpoint do not animate.
+
+- **CardPanel:** align both card edges at the display's physical pixel boundaries, so neither the final border nor its content is pushed past the grid. Preserve column/page placement and measure at the same widths.
+- **Table (Avalonia):** keep all bound cells visible when rows are recycled during scrolling, sorting, filtering, or refresh. Reused rows no longer expose the private backing type name.
+- **ItemNavigator (native):** add `SelectionInvoked` for hosts that persist user selection across a changing data context without treating programmatic count/index normalization as input.
+
 ## 0.11.0-alpha
 
 A palette for themes of other programs: code editors, terminals and the like. The colours of code are part of it now, so code looks the same in an editor, on a page and in an app.

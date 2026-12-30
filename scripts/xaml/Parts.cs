@@ -66,7 +66,7 @@ sealed partial class Parts(Stage stage)
 
     public async Task Run(string? only = null)
     {
-        foreach (var (name, check) in new (string, Func<Task>)[] { ("Dialog", Dialogs), ("Toolbar", Tools), ("PixelCanvas", Canvas), ("RangeSlider", Range), ("SizeField", Sizes), ("ColorPicker", Colours), ("Gallery", Pictures), ("ViewFrame", Views), ("ChoiceCards", Choices), ("PackageCard", Packages), ("ItemNavigator", NavigateItems), ("CompareView", Compare), ("TipPanel", Tips), ("LockedContent", Locked), ("KeyCaps and SearchField", Keys), ("TreeView and GridSplitter", Trees), ("Table", Tables), ("Icons", OwnIcons), ("VsTitleBar", Bars) }.Concat(Drawings))
+        foreach (var (name, check) in new (string, Func<Task>)[] { ("Dialog", Dialogs), ("Toolbar", Tools), ("PixelCanvas", Canvas), ("RangeSlider", Range), ("SizeField", Sizes), ("ColorPicker", Colours), ("Gallery", Pictures), ("ViewFrame", Views), ("ChoiceCards", Choices), ("CardPanelEdges", CardEdges), ("PackageCard", Packages), ("ItemNavigator", NavigateItems), ("ItemNavigationIntent", NavigationIntent), ("CompareView", Compare), ("TipPanel", Tips), ("LockedContent", Locked), ("KeyCaps and SearchField", Keys), ("TreeView and GridSplitter", Trees), ("Table", Tables), ("Icons", OwnIcons), ("VsTitleBar", Bars) }.Concat(Drawings))
             if (only == null || string.Equals(only, name, StringComparison.Ordinal))
             {
                 try { await check(); }
@@ -533,6 +533,10 @@ sealed partial class Parts(Stage stage)
             var before = Part<Button>(nav, "PART_Previous");
             var after = Part<Button>(nav, "PART_Next");
             var pos = Part<StackPanel>(nav, "PART_Position");
+            var cue = Part<Border>(nav, "PART_PreviousArrival");
+            var nextCue = Part<Border>(nav, "PART_NextArrival");
+            Same(0.0, cue.Opacity, "no arrival on template creation");
+            Expect(!cue.IsHitTestVisible, "boundary cue must not intercept input");
             Same("9 of 12", AutomationProperties.GetName(pos), "navigator position");
             Expect(Math.Abs(nav.ActualHeight - 32) < 1, "navigator must remain 32px tall in a stretching host");
             Expect(Math.Abs(Part<Border>(nav, "PART_Rail").ActualHeight - 32) < 1, "navigator rail must not stretch vertically");
@@ -563,6 +567,35 @@ sealed partial class Parts(Stage stage)
             Same(11, nav.SelectedIndex, "End selects the final item");
             Expect(!after.IsEnabled && before.IsEnabled, "end must disable only the next arrow");
             await stage.Shoot("ItemNavigator-" + look);
+            var savedMotion = Motion.IsReduced;
+            try
+            {
+                Motion.IsReduced = false;
+                await stage.Key(nav, "Home");
+#if WINUI
+                await System.Threading.Tasks.Task.Delay(100);
+#else
+                System.Threading.Thread.Sleep(100);
+#endif
+                await stage.Settle();
+                var patch = At(cue, nav);
+                Expect(cue.Opacity > 0 && cue.Opacity <= .36 && nextCue.Opacity == 0, "tint only the reached arrow");
+                Expect(Holds(left, patch) && Math.Abs(patch.Width - 22) < .1 && Math.Abs(patch.Height - 22) < .1 && cue.BorderThickness.Left == 0, "tint stays inside its arrow without a stroke");
+#if WINUI
+                await System.Threading.Tasks.Task.Delay(575);
+#else
+                // The WPF stage runs synchronously and pumps dispatched jobs on Settle().
+                System.Threading.Thread.Sleep(575);
+#endif
+                await stage.Settle();
+                Same(0.0, cue.Opacity, "arrival cue has settled");
+                await stage.Key(nav, "Home");
+                Same(0.0, cue.Opacity, "blocked repeat does not replay arrival");
+                Motion.IsReduced = true;
+                await stage.Key(nav, "End");
+                Same(0.0, nextCue.Opacity, "reduced motion has no cue");
+            }
+            finally { Motion.IsReduced = savedMotion; }
             nav.ItemCount = 1;
             await stage.Settle();
             Same(0, nav.SelectedIndex, "shrink picks the only item");
@@ -573,6 +606,62 @@ sealed partial class Parts(Stage stage)
             Same(-1, nav.SelectedIndex, "empty has no selection");
             Same("0 of 0", AutomationProperties.GetName(pos), "empty count");
         }
+    }
+
+    async Task NavigationIntent()
+    {
+        var nav = new ItemNavigator { ItemCount = 3, SelectedIndex = 1 };
+        var accepted = new List<int>();
+        nav.SelectionInvoked += (sender, e) =>
+        {
+            Expect(ReferenceEquals(sender, nav), "navigator event sender");
+            Same(nav.SelectedIndex, e.SelectedIndex, "accepted user index");
+            accepted.Add(e.SelectedIndex);
+        };
+        await stage.Open(nav, 300, 100);
+        var before = Part<Button>(nav, "PART_Previous");
+        var next = Part<Button>(nav, "PART_Next");
+        Same(0, accepted.Count, "initialization is not input");
+        await Press(before);
+        Same("0", string.Join(",", accepted), "pointer button requests one change");
+        await stage.Key(nav, "Home");
+        Same("0", string.Join(",", accepted), "blocked endpoint is not input");
+        await stage.Key(nav, "End");
+        Same("0,2", string.Join(",", accepted), "keyboard request is delivered once");
+        nav.SelectedIndex = 1;
+        nav.ItemCount = 1;
+        await stage.Settle();
+        Same(0, nav.SelectedIndex, "collection change clamps");
+        Same("0,2", string.Join(",", accepted), "programmatic update and clamp do not raise intent");
+        nav.ItemCount = 3;
+        await stage.Settle();
+        await Press(next);
+        Same("0,2,1", string.Join(",", accepted), "a new user move is still delivered");
+    }
+
+    async Task CardEdges()
+    {
+        var cards = new CardPanel { MinCardWidth = 144, Spacing = 12, LineSpacing = 12,
+            UseLayoutRounding = true, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top };
+        for (var i = 0; i < 8; i++)
+            cards.Children.Add(new Border { Height = 40, BorderThickness = new Thickness(1), BorderBrush = stage.Brush("LineStrong"), Background = stage.Brush("Panel") });
+        await stage.Open(cards, 1000, 400);
+        foreach (var width in new[] { 307, 387, 461, 463, 619, 777, 812 })
+        {
+            cards.Width = width;
+            await stage.Settle();
+            var rows = cards.Children.Cast<FrameworkElement>().Select(c => At(c, cards)).GroupBy(rect => rect.Top).ToArray();
+            var columns = rows[0].Count();
+            foreach (var row in rows)
+            {
+                var cells = row.OrderBy(r => r.Left).ToArray();
+                Expect(cells[^1].Right <= cards.ActualWidth + .001, $"card clips at the trailing edge: width {width}, actual {cards.ActualWidth}, card {cells[^1].Right}");
+                if (cells.Length == columns) Expect(cards.ActualWidth - cells[^1].Right < 1.01, "a full row leaves more than a rounding pixel");
+                for (var i = 1; i < cells.Length; i++)
+                    Expect(cells[i].Left > cells[i - 1].Right, "card columns overlap");
+            }
+        }
+        await stage.Shoot("CardPanelEdges");
     }
 
     async Task Packages()

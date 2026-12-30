@@ -19,14 +19,32 @@ namespace Vaporsoft;
 
 public partial class ItemNavigator
 {
+    readonly NavigatorBoundaryCue _cue = new();
+
+    /// <summary>Raised once when a user successfully selects another item by pointer or keyboard.
+    /// Changing the bound index or count, clamping an unavailable index, or attempting to move beyond an endpoint does not raise it.</summary>
+    public event EventHandler<ItemNavigationEventArgs>? SelectionInvoked;
     ButtonBase? _before, _after;
     Border? _rail, _frame;
     StackPanel? _position;
     TextBlock? _current, _total, _digitSizer;
     bool _updating;
+#if WINUI
+    FocusState? _input;
+#endif
     ItemNavigatorLook? _styledLook;
 
-    partial void Made() { IsTabStop = true; }
+    partial void Made()
+    {
+        IsTabStop = true;
+        Unloaded += (_, _) => _cue.Clear();
+#if WINUI
+        // A previously pointer-focused arrow can also be activated with Space/Enter.
+        PreviewKeyDown += (_, _) => _input = FocusState.Keyboard;
+        AddHandler(PointerPressedEvent, new PointerEventHandler((_, _) => _input = FocusState.Pointer), true);
+        GotFocus += (_, e) => { if (e.OriginalSource is Control focused) _input = focused.FocusState; };
+#endif
+    }
     partial void Changed(DependencyPropertyChangedEventArgs e) => Update();
 
     /// <inheritdoc/>
@@ -40,6 +58,7 @@ public partial class ItemNavigator
         if (_before != null) _before.Click -= Before;
         if (_after != null) _after.Click -= After;
         base.OnApplyTemplate();
+        _cue.Attach(GetTemplateChild("PART_PreviousArrival") as Border, GetTemplateChild("PART_NextArrival") as Border);
         _styledLook = null;
         _before = GetTemplateChild("PART_Previous") as ButtonBase;
         _after = GetTemplateChild("PART_Next") as ButtonBase;
@@ -76,7 +95,14 @@ public partial class ItemNavigator
             Key.End => ItemNavigation.Normalize(ItemCount, int.MaxValue),
             _ => null,
         };
-        if (target.HasValue) { Move(target.Value); e.Handled = true; }
+        if (target.HasValue)
+        {
+#if WINUI
+            _input = FocusState.Keyboard;
+#endif
+            Move(target.Value);
+            e.Handled = true;
+        }
     }
 
     void Put(int index)
@@ -90,13 +116,20 @@ public partial class ItemNavigator
 
     void Move(int target)
     {
-        if (IsEnabled && SelectedIndex != target) Put(target);
+        if (!IsEnabled || target < 0 || target >= ItemCount || SelectedIndex == target) return;
+        Put(target);
+        if (target == SelectedIndex)
+        {
+            _cue.Arrive(ItemCount, target);
+            SelectionInvoked?.Invoke(this, new ItemNavigationEventArgs(target));
+        }
     }
 
     void Update()
     {
         if (_updating) return;
         _updating = true;
+        _cue.Clear();
         try
         {
             var current = ItemNavigation.Normalize(ItemCount, SelectedIndex);
@@ -104,8 +137,9 @@ public partial class ItemNavigator
             var previous = ItemNavigation.CanPrevious(ItemCount, current);
             var next = ItemNavigation.CanNext(ItemCount, current);
 #if WINUI
-            if ((_before is { FocusState: not FocusState.Unfocused } && !previous)
-                || (_after is { FocusState: not FocusState.Unfocused } && !next)) Focus(FocusState.Keyboard);
+            var leaving = _before is { FocusState: not FocusState.Unfocused } && !previous ? _before
+                : _after is { FocusState: not FocusState.Unfocused } && !next ? _after : null;
+            if (leaving != null) Focus(_input ?? leaving.FocusState);
 #else
             if ((_before is { IsKeyboardFocused: true } && !previous)
                 || (_after is { IsKeyboardFocused: true } && !next)) Focus();

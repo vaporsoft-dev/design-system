@@ -29,6 +29,14 @@ namespace Vaporsoft
     [PseudoClasses(":max", ":full", ":collapsed")]
     public class VsWindowFrame : ContentControl
     {
+        /// <summary>Defines <see cref="PageCornerRadius"/>.</summary>
+        public static readonly StyledProperty<CornerRadius?> PageCornerRadiusProperty = AvaloniaProperty.Register<VsWindowFrame, CornerRadius?>(
+            nameof(PageCornerRadius), validate: r => r is not { } c || Valid(c.TopLeft) && Valid(c.TopRight) && Valid(c.BottomRight) && Valid(c.BottomLeft));
+        static bool Valid(double value) => double.IsFinite(value) && value >= 0;
+        /// <summary>Tray page corners in DIPs (top-left, top-right, bottom-right, bottom-left).
+        /// Null retains the active look's own appearance. Does not change the title bar or OS window.</summary>
+        public CornerRadius? PageCornerRadius { get => GetValue(PageCornerRadiusProperty); set => SetValue(PageCornerRadiusProperty, value); }
+
         /// <summary>Defines the Title property.</summary>
         public static readonly StyledProperty<string?> TitleProperty = AvaloniaProperty.Register<VsWindowFrame, string?>(nameof(Title));
         /// <summary>Defines the Subtitle property.</summary>
@@ -198,6 +206,7 @@ namespace Vaporsoft
                 _bar.Dressed += DressBorder;
                 // The top of a side panel that holds the window keys moves the window too.
                 _stage = e.NameScope.Find<VsWindowStage>("PART_Stage");
+                _stage?.SetPageCorners(PageCornerRadius);
                 _stage?.At(Spot.Lead).PointerPressed += OnBarPressed;
                 DressBorder();
             }
@@ -238,6 +247,7 @@ namespace Vaporsoft
             var p = change.Property;
             if (p == IsMaximisedProperty || p == IsFullScreenProperty || p == IsCollapsedProperty) UpdateStates();
             else if (p == DrivesWindowProperty) Wire();
+            else if (p == PageCornerRadiusProperty) _stage?.SetPageCorners(PageCornerRadius);
         }
 
         /// <inheritdoc/>

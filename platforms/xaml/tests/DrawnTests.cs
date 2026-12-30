@@ -252,7 +252,11 @@ public class ConfirmTests
 
 public class DateTests
 {
-    static Button Day(Visual inside, int day, string month = "December") => inside.All<Button>().First(b => b.Name().Contains($"{day:00} {month} 2026", StringComparison.Ordinal));
+    static Button Day(Visual inside, int day)
+    {
+        var label = new DateTime(2026, 12, day).ToLongDateString();
+        return inside.All<Button>().First(b => b.Name().StartsWith(label, StringComparison.Ordinal));
+    }
 
     [AvaloniaFact]
     public void The_arrow_keys_go_from_day_to_day_and_over_the_end_of_a_month()
@@ -262,9 +266,9 @@ public class DateTests
         Assert.Equal(42, month.All<Button>().Count(b => b.Name().Contains(" 20", StringComparison.Ordinal) && b.Content is TextBlock && b.IsEffectivelyVisible && b.Name().Any(char.IsDigit) && !b.Name().Contains("pick a month", StringComparison.Ordinal)));
         stage.Focus(Day(month, 30));
         stage.Press(Key.Left); stage.Press(Key.Up);
-        Assert.Contains("22 December 2026", ((Control)stage.Focused()!).Name());
+        Assert.Contains(new DateTime(2026, 12, 22).ToLongDateString(), ((Control)stage.Focused()!).Name());
         stage.Press(Key.PageDown);
-        Assert.Contains("22 January 2027", ((Control)stage.Focused()!).Name());
+        Assert.Contains(new DateTime(2027, 1, 22).ToLongDateString(), ((Control)stage.Focused()!).Name());
         stage.Press(Key.PageUp);
         stage.Press(Key.Enter);
         // The time of the day stays.
@@ -296,8 +300,8 @@ public class DateTests
         stage.Click(month.All<Button>().Single(b => b.Name().EndsWith("pick a month", StringComparison.Ordinal)));
         stage.Press(Key.Up);
         stage.Press(Key.Enter);
-        Assert.Contains("September", month.All<TextBlock>().First().Text);
-        Assert.Contains("09 September 2026", ((Control)stage.Focused()!).Name());
+        Assert.Contains(new DateTime(2026, 9, 1).ToString("Y", CultureInfo.CurrentCulture), month.All<TextBlock>().First().Text);
+        Assert.Contains(new DateTime(2026, 9, 9).ToLongDateString(), ((Control)stage.Focused()!).Name());
     }
 
     [AvaloniaFact]
@@ -306,7 +310,7 @@ public class DateTests
         var field = new DateField { Date = new DateTime(2026, 12, 9, 14, 30, 0), Shows = DateParts.DateAndTime };
         using var stage = new Stage(field);
         var box = field.All<TextBox>().Single();
-        Assert.Equal("12/09/2026 14:30", box.Text);
+        Assert.Equal(new DateTime(2026, 12, 9, 14, 30, 0).ToString("g", CultureInfo.CurrentCulture), box.Text);
         stage.Focus(box);
         box.Text = "2026-12-24";
         stage.Press(Key.Enter);
@@ -340,7 +344,7 @@ public class DateTests
         stage.Press(Key.Down);
         Assert.True(field.IsOpen);
         var day = (Control)stage.Focused()!;
-        Assert.Contains("09 December 2026", day.Name());
+        Assert.Contains(new DateTime(2026, 12, 9).ToLongDateString(), day.Name());
         stage.Press(Key.Right);
         stage.Press(Key.Enter);
         Assert.False(field.IsOpen);
@@ -360,7 +364,7 @@ public class DateTests
         stage.Focus(field.All<TextBox>().Single());
         stage.Press(Key.Down);
         var row = Assert.IsType<ListBoxItem>(stage.Focused());
-        Assert.Equal("14:30", row.Name());
+        Assert.Equal(new DateTime(2026, 12, 9, 14, 30, 0).ToShortTimeString(), row.Name());
         stage.Press(Key.Down);
         stage.Press(Key.Enter);
         Assert.Equal(new DateTime(2026, 12, 9, 15, 0, 0), field.Date);

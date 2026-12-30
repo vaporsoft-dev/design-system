@@ -56,6 +56,8 @@ public sealed partial class VsWindowStage : Panel
 
     // Listens to the pointer and to the page that scrolls.
     partial void Watch();
+    partial void OverrideTrayCorners(ref CornerRadius radius);
+    partial void UpdateTrayClips();
 
     internal VsTitleBar? Bar => _bar;
     ChromeLook Look => _bar?.Skin.Look ?? ChromeLook.Tray;
@@ -150,6 +152,7 @@ public sealed partial class VsWindowStage : Panel
         if (_bar == null) return finalSize;
         if (Math.Abs(finalSize.Width - _laid.Width) > 0.5 || Math.Abs(finalSize.Height - _laid.Height) > 0.5) _laid = Lay(finalSize.Width, finalSize.Height);
         foreach (var (element, at) in _places) element.Arrange(at);
+        UpdateTrayClips();
         return finalSize;
     }
 
@@ -241,7 +244,9 @@ public sealed partial class VsWindowStage : Panel
             if (Is(Spot.Row)) { Put(strips[Spot.Row], left, top, body, 48); top += 48; }
             end = Status(body);
             Page();
-            (_paper.BorderBrush, _paper.BorderThickness, _paper.CornerRadius) = (bar.Skin[Hue.Line], new Thickness(side ? 1 : 0, 1, 0, 0), new CornerRadius(side ? 8 : 0, 0, 0, 0));
+            var corners = new CornerRadius(side ? 8 : 0, 0, 0, 0);
+            OverrideTrayCorners(ref corners);
+            (_paper.BorderBrush, _paper.BorderThickness, _paper.CornerRadius) = (bar.Skin[Hue.Line], new Thickness(side ? 1 : 0, 1, 0, 0), corners);
             Put(_paper, sideWide, from, wide - sideWide, high - from);
             if (side) Put(strips[Spot.Side], 0, from, sideWide, high - from);
             if (foot) Put(_foot!, left, high - end, body, end);
