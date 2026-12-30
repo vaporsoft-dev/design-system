@@ -63,7 +63,12 @@ public class ItemNavigatorTests
         var next = stage.Part<Button>(nav, "PART_Next");
         var previous = stage.Part<Button>(nav, "PART_Previous");
         stage.Window.Background = new SolidColorBrush(Stage.Token("Vs.Brush.Bg"));
-        var cue = stage.Part<Border>(nav, "PART_BoundaryCue");
+        var cue = stage.Part<Border>(nav, "PART_NextArrival");
+        var first = stage.Part<Border>(nav, "PART_PreviousArrival");
+        Assert.Equal(0d, first.Opacity);
+        Assert.Equal(default, cue.BorderThickness);
+        Assert.True(stage.Bounds(next).Contains(stage.Bounds(cue)));
+        Assert.True(stage.Bounds(previous).Contains(stage.Bounds(first)));
         Assert.Equal(0d, cue.Opacity);
         Assert.False(cue.IsHitTestVisible);
         Motion.IsReduced = false;
@@ -74,7 +79,10 @@ public class ItemNavigatorTests
             stage.Click(next);
             Assert.True(nav.IsFocused);
             Assert.DoesNotContain(":focus-visible", nav.Classes);
-            Assert.True(cue.Opacity > 0d);
+            await System.Threading.Tasks.Task.Delay(100);
+            Stage.Run();
+            Assert.InRange(cue.Opacity, 0.01, 0.36);
+            Assert.Equal(0d, first.Opacity);
             RecipeTests.Keep(stage.Window, $"ItemNavigator-boundary-entry-{theme}");
             await System.Threading.Tasks.Task.Delay(650);
             Stage.Run();
@@ -86,9 +94,12 @@ public class ItemNavigatorTests
             stage.Press(Key.Home);
             Assert.True(nav.IsFocused);
             Assert.Contains(":focus-visible", nav.Classes);
-            Assert.True(cue.Opacity > 0d);
-            nav.ItemCount = 1; // Discard the old collection's transient cue immediately.
+            await System.Threading.Tasks.Task.Delay(100);
+            Stage.Run();
+            Assert.InRange(first.Opacity, 0.01, 0.36);
             Assert.Equal(0d, cue.Opacity);
+            nav.ItemCount = 1; // Discard the old collection's transient cue immediately.
+            Assert.Equal(0d, first.Opacity);
             nav.ItemCount = 0;
             Assert.Equal(0d, cue.Opacity);
             nav.ItemCount = 2;

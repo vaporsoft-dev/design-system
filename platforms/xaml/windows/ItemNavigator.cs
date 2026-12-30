@@ -58,7 +58,7 @@ public partial class ItemNavigator
         if (_before != null) _before.Click -= Before;
         if (_after != null) _after.Click -= After;
         base.OnApplyTemplate();
-        _cue.Attach(GetTemplateChild("PART_BoundaryCue") as Border);
+        _cue.Attach(GetTemplateChild("PART_PreviousArrival") as Border, GetTemplateChild("PART_NextArrival") as Border);
         _styledLook = null;
         _before = GetTemplateChild("PART_Previous") as ButtonBase;
         _after = GetTemplateChild("PART_Next") as ButtonBase;

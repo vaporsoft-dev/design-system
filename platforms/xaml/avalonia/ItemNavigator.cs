@@ -60,7 +60,7 @@ public partial class ItemNavigator
         if (_before != null) _before.Click -= Before;
         if (_after != null) _after.Click -= After;
         base.OnApplyTemplate(e);
-        _cue.Attach(e.NameScope.Find<Border>("PART_BoundaryCue"));
+        _cue.Attach(e.NameScope.Find<Border>("PART_PreviousArrival"), e.NameScope.Find<Border>("PART_NextArrival"));
         _takeoverFocus = e.NameScope.Find<Border>("PART_TakeoverFocus");
         ShowTakeoverFocus(IsFocused && _input == NavigationMethod.Directional && !Classes.Contains(":focus-visible"));
         _styledLook = null;

@@ -1029,9 +1029,14 @@
       mark.setAttribute('aria-hidden', 'true');
       mark.dataset.index = to;
       mark.dataset.count = state.count;
-      el.appendChild(mark);
-      var fade = mark.animate([{opacity:0.8},{opacity:0}], {duration:420, easing:'ease-out'});
-      fade.finished.then(function () { mark.remove(); }, function () { mark.remove(); });
+      var arrow = el.querySelector(to === 0 ? '[data-item-step="-1"]' : '[data-item-step="1"]');
+      if (arrow) {
+        arrow.appendChild(mark);
+        // Animate only the paint, not the button's compositing layer or its label.
+        var color = 'color-mix(in srgb, currentColor 36%, transparent)';
+        var fade = mark.animate([{backgroundColor:'transparent', easing:'ease-in-out'},{backgroundColor:color, offset:100/480, easing:'ease-in-out'},{backgroundColor:'transparent'}], {duration:480});
+        fade.finished.then(function () { mark.remove(); }, function () { mark.remove(); });
+      }
     }
     tell(el, 'vs:itemnavigate', state);
   }

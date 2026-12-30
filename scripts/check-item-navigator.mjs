@@ -51,7 +51,9 @@ try {
   assert.equal((await state()).next, true);
   assert.equal(await evaluate("document.activeElement.id === 'nav' && !document.activeElement.matches(':focus-visible')"), true);
   assert.equal(await evaluate("!!document.querySelector('#nav .item-nav-boundary')"), true);
-  assert.equal(await evaluate("getComputedStyle(document.querySelector('#nav .item-nav-boundary')).width"), '2px');
+  assert.equal(await evaluate("getComputedStyle(document.querySelector('#nav .item-nav-boundary')).width"), '22px');
+  assert.equal(await evaluate("document.querySelector('#nav .item-nav-boundary').parentElement.dataset.itemStep"), '1');
+  assert.equal(await evaluate("document.querySelector('#nav .item-nav-boundary').getBoundingClientRect().left >= document.querySelector('#nav .item-nav-position').getBoundingClientRect().right"), true);
   await evaluate("Promise.allSettled(document.querySelector('#nav .item-nav-boundary').getAnimations().map(a => a.finished))");
   assert.equal(await evaluate("!!document.querySelector('#nav .item-nav-boundary')"), false);
   await click('#nav [data-item-step="1"]');
@@ -123,6 +125,39 @@ try {
           writeFileSync(join(shots, 'ItemNavigator-web-' + look + '-' + theme + '-' + (narrow ? 'narrow' : 'wide') + '.png'), Buffer.from(data, 'base64'));
         }
       }
+    }
+  }
+  // Compare the same selected endpoint at peak and at rest; only its arrow may change.
+  for (const look of ['inline', 'framed']) for (const theme of ['light', 'dark']) {
+    await waitForRender(`const markup = await (await fetch('/components/ItemNavigator/snippet.html')).text();
+      document.documentElement.dataset.theme = '${theme}'; surface.innerHTML = markup;
+      window.edgeNav = surface.querySelector('.item-nav'); edgeNav.id = 'edge';
+      edgeNav.classList.toggle('framed', ${look === 'framed'});`);
+    for (const step of [-1, 1]) {
+      await waitForRender("edgeNav.dataset.selectedIndex = '1'");
+      await click('#edge [data-item-step="' + step + '"]');
+      const result = await evaluate(`(() => {
+        const mark = edgeNav.querySelector('.item-nav-boundary'), button = mark.parentElement;
+        const anim = mark.getAnimations()[0]; anim.pause(); anim.currentTime = 100;
+        const m = mark.getBoundingClientRect(), b = button.getBoundingClientRect();
+        const p = edgeNav.querySelector('.item-nav-position').getBoundingClientRect(), n = edgeNav.getBoundingClientRect();
+        return {step: Number(button.dataset.itemStep), disabled:button.disabled, width:m.width, height:m.height,
+          inside:m.left >= b.left && m.top >= b.top && m.right <= b.right && m.bottom <= b.bottom,
+          apart:m.right < p.left || m.left > p.right,
+          clip:{x:n.left,y:n.top,width:n.width,height:n.height,scale:1}};
+      })()`);
+      // Let ordinary disabled/hover transitions settle too, so screenshots isolate this cue.
+      await evaluate("Promise.allSettled(edgeNav.getAnimations({subtree:true}).filter(a => a.playState !== 'paused' && a.effect.target !== edgeNav.querySelector('.item-nav-boundary')).map(a => a.finished))");
+      assert.equal(result.step, step);
+      assert.ok(result.disabled && result.inside && result.apart && result.width === 22 && result.height === 22);
+      for (const phase of ['peak','rest']) {
+        if (phase === 'rest') await waitForRender("edgeNav.querySelector('.item-nav-boundary').getAnimations()[0].finish()");
+        if (shots) {
+          const {result:{data}} = await call('Page.captureScreenshot', {format:'png',clip:result.clip});
+          writeFileSync(join(shots, 'ItemNavigator-web-arrival-' + [look,theme,step,phase].join('-') + '.png'), Buffer.from(data,'base64'));
+        }
+      }
+      assert.equal(await evaluate("!!edgeNav.querySelector('.item-nav-boundary')"), false);
     }
   }
   // A fixed total reserves enough mono glyphs and anchors the visible right edge when 9 turns to 10.

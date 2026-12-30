@@ -533,7 +533,8 @@ sealed partial class Parts(Stage stage)
             var before = Part<Button>(nav, "PART_Previous");
             var after = Part<Button>(nav, "PART_Next");
             var pos = Part<StackPanel>(nav, "PART_Position");
-            var cue = Part<Border>(nav, "PART_BoundaryCue");
+            var cue = Part<Border>(nav, "PART_PreviousArrival");
+            var nextCue = Part<Border>(nav, "PART_NextArrival");
             Same(0.0, cue.Opacity, "no arrival on template creation");
             Expect(!cue.IsHitTestVisible, "boundary cue must not intercept input");
             Same("9 of 12", AutomationProperties.GetName(pos), "navigator position");
@@ -571,7 +572,15 @@ sealed partial class Parts(Stage stage)
             {
                 Motion.IsReduced = false;
                 await stage.Key(nav, "Home");
-                Expect(cue.Opacity > 0 && cue.BorderThickness.Left == 2, "brief cue on entering first item");
+#if WINUI
+                await System.Threading.Tasks.Task.Delay(100);
+#else
+                System.Threading.Thread.Sleep(100);
+#endif
+                await stage.Settle();
+                var patch = At(cue, nav);
+                Expect(cue.Opacity > 0 && cue.Opacity <= .36 && nextCue.Opacity == 0, "tint only the reached arrow");
+                Expect(Holds(left, patch) && Math.Abs(patch.Width - 22) < .1 && Math.Abs(patch.Height - 22) < .1 && cue.BorderThickness.Left == 0, "tint stays inside its arrow without a stroke");
 #if WINUI
                 await System.Threading.Tasks.Task.Delay(575);
 #else
@@ -584,7 +593,7 @@ sealed partial class Parts(Stage stage)
                 Same(0.0, cue.Opacity, "blocked repeat does not replay arrival");
                 Motion.IsReduced = true;
                 await stage.Key(nav, "End");
-                Same(0.0, cue.Opacity, "reduced motion has no cue");
+                Same(0.0, nextCue.Opacity, "reduced motion has no cue");
             }
             finally { Motion.IsReduced = savedMotion; }
             nav.ItemCount = 1;

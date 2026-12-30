@@ -15,29 +15,36 @@ using System.Windows.Threading;
 
 namespace Vaporsoft;
 
-// Arrival is not keyboard focus. Fade only the rail on the side that was reached;
-// never change the focus adorner, button style, hit testing, or layout.
+// Each tint lives inside one arrow, behind its glyph. It never paints the count,
+// intercepts input, changes layout, or substitutes for the keyboard focus adorner.
 internal sealed class NavigatorBoundaryCue
 {
-    const double DurationMs = 420;
-    readonly DispatcherTimer _clock = new() { Interval = TimeSpan.FromMilliseconds(20) };
+    const double RiseMs = 100, DurationMs = 480, Peak = 0.36;
+    readonly DispatcherTimer _clock = new() { Interval = TimeSpan.FromMilliseconds(16) };
     readonly Stopwatch _elapsed = new();
-    Border? _mark;
+    Border? _previous, _next, _active;
 
     internal NavigatorBoundaryCue() => _clock.Tick += (_, _) =>
     {
-        double remaining = 1 - _elapsed.Elapsed.TotalMilliseconds / DurationMs;
-        if (remaining <= 0 || Motion.IsReduced || _mark == null) Clear();
-        else _mark.Opacity = 0.8 * remaining * remaining;
+        var ms = _elapsed.Elapsed.TotalMilliseconds;
+        if (ms >= DurationMs || Motion.IsReduced || _active == null) { Clear(); return; }
+        var t = ms < RiseMs ? ms / RiseMs : (DurationMs - ms) / (DurationMs - RiseMs);
+        _active.Opacity = Peak * t * t * (3 - 2 * t);
     };
 
-    internal void Attach(Border? mark) { Clear(); _mark = mark; }
+    internal void Attach(Border? previous, Border? next)
+    {
+        Clear();
+        _previous = previous;
+        _next = next;
+    }
 
     internal void Arrive(int count, int index)
     {
-        if (Motion.IsReduced || _mark == null || count < 2 || (index != 0 && index != count - 1)) return;
-        _mark.BorderThickness = index == 0 ? new Thickness(2, 0, 0, 0) : new Thickness(0, 0, 2, 0);
-        _mark.Opacity = 0.8;
+        Clear();
+        if (Motion.IsReduced || count < 2) return;
+        _active = index == 0 ? _previous : index == count - 1 ? _next : null;
+        if (_active == null) return;
         _elapsed.Restart();
         _clock.Start();
     }
@@ -46,6 +53,7 @@ internal sealed class NavigatorBoundaryCue
     {
         _clock.Stop();
         _elapsed.Reset();
-        if (_mark != null) _mark.Opacity = 0;
+        if (_active != null) _active.Opacity = 0;
+        _active = null;
     }
 }
