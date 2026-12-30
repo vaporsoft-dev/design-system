@@ -12,6 +12,7 @@ Parts for extensions of VS Code, in the npm package under `@vaporsoft-dev/design
 - **`marks.woff`** holds 検, 改, 未 and 無 as an icon font for the status bar, and `marks.json` their characters.
 - **Button:** `.btn.p.idle` is a main button with nothing to do, outlined and quiet.
 - **KanjiSet** has 改, 未 and 無.
+- **Kiwame**, the extension for VS Code, has its kanji 極 and its ProductMark. `kiwame.svg` and `kiwame.png` are its icons.
 
 What you have to change: nothing.
 

@@ -8,6 +8,8 @@ What an extension for VS Code needs beside the web files of this package. All of
 | `editor-badge.json` | The numbers and colours of the [EditorBadge](../../components/EditorBadge/README.md), for `createTextEditorDecorationType` |
 | `marks.woff` | 検, 改, 未 and 無 as an icon font of one colour, for the status bar and lists |
 | `marks.json` | The character of each mark in that font: `ken`, `kai`, `mi`, `mu` |
+| `kiwame.svg` | The icon of [Kiwame](../../components/ProductMark/README.md) for the bar at the side: 極 in one colour, 24 px. VS Code gives it the colour of the theme |
+| `kiwame.png` | Its mark at 256 px, for the list of extensions |
 
 ## A panel
 
@@ -27,8 +29,8 @@ In `package.json` of the extension, with the font copied into it:
 
 ```json
 "icons": {
-  "vaporsoft-ken": { "description": "Sealed", "default": { "fontPath": "media/marks.woff", "fontCharacter": "\\E001" } }
+  "kiwame-ken": { "description": "Sealed", "default": { "fontPath": "media/marks.woff", "fontCharacter": "\\E001" } }
 }
 ```
 
-`$(vaporsoft-ken)` then works wherever VS Code takes an icon. The font is made by `npm run vscode` from the outlines in `scripts/vscode/marks.json`. They are cut from Noto Sans JP, so the font is under the SIL Open Font License 1.1, like those in `fonts/`.
+`$(kiwame-ken)` then works wherever VS Code takes an icon. The font is made by `npm run vscode` from the outlines in `scripts/vscode/marks.json`. They are cut from Noto Sans JP, so the font is under the SIL Open Font License 1.1, like those in `fonts/`.
