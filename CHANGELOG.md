@@ -2,6 +2,19 @@
 
 Every package (npm `@vaporsoft-dev/design-system`, NuGet `Vaporsoft.DesignSystem.Wpf`, `Vaporsoft.DesignSystem.WinUI` and `Vaporsoft.DesignSystem.Avalonia`) shares one version, the one in `package.json`, tagged `v<version>` when released. Each change that raises the version adds its lines under that version's heading (see CONTRIBUTING.md, Versions).
 
+## 0.13.0-alpha
+
+Parts for extensions of VS Code, in the npm package under `@vaporsoft-dev/design-system/vscode/`.
+
+- **`vscode.css`** gives the names of this system the colours of the theme that is on, so a panel looks at home in every theme.
+- **StateMark:** 改 (revised), 未 (not yet) and 無 (none) for a state that still changes, in the place where a Seal will stand. `.seal.state`, and `.lift` for the mark that makes room for the next one.
+- **EditorBadge:** a word in a line of code, such as TODO, marked without moving a letter. Seven colours, four forms, square or soft corners, and `.mini` for a row in a list. `editor-badge.json` has the numbers for an editor that draws it itself.
+- **`marks.woff`** holds 検, 改, 未 and 無 as an icon font for the status bar, and `marks.json` their characters.
+- **Button:** `.btn.p.idle` is a main button with nothing to do, outlined and quiet.
+- **KanjiSet** has 改, 未 and 無.
+
+What you have to change: nothing.
+
 ## 0.12.2-alpha
 
 - **Install commands that work:** the guide names the version of its package in every one, for WinUI 3 and npm as well. The WinUI 3 command had none, and NuGet refuses that while there are only alphas. The READMEs say `--prerelease` for the same reason.
