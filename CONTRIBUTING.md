@@ -22,6 +22,7 @@ How to run it, check it and make a release is in `README.md`. What a component h
 ## Tags and releases
 
 - The owner decides when there is a release. Nobody tags or releases without their word.
+- Merging does not release. A pull request that raises the version says that a release has to follow, because until then nobody can install it. The guide on the website stays at the last released version meanwhile (`scripts/site-guide.mjs`).
 - A tag is `v` and the version: `v0.9.0-alpha`. There is one for each version, on a commit of `main` that has that version. There are no other tags, also not for documentation or milestones.
 - Each tag has one GitHub release with the tag as its title. It is a prerelease if the version has a label.
 - The release run makes the tag, publishes the packages and makes the release: see Releases in `README.md`. It checks the version before anything else, and stops if it is wrong. `version-tag.yml` checks a tag that someone pushes by hand.
