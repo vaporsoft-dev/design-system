@@ -9,6 +9,7 @@ Square buttons (2 px corners) with uppercase Space Grotesk labels and a 1 px hai
 | --- | --- | --- |
 | Primary | `.btn.p` | carmine fill: the one thing to do on this view |
 | Secondary | `.btn` | panel fill, strong hairline, ink on hover |
+| Primary, idle | `.btn.p.idle` | outlined and quiet, with `disabled`: a main button that has nothing to do and fills a narrow panel, where a faded red block would shout |
 | Ghost | `.btn.g` | text only: tertiary actions inside panels |
 | Ink | `.btn.ink` | ink fill: the main action on a carmine or photo ground |
 | Outline | `.btn.ol` | carmine hairline: a second brand action beside a primary |

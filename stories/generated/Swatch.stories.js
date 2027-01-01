@@ -8,10 +8,10 @@ import { viewer } from '../viewer.js';
 export default {
   title: "01 Foundations/Brand/Swatch",
   tags: ['!autodocs'],
-  parameters: { layout: 'fullscreen', vaporsoft: {"name":"Swatch","viewer":true,"section":"FD","kanji":"基","id":"VS-FD-05","subsection":"01.1"} },
+  parameters: { layout: 'fullscreen', vaporsoft: {"name":"Swatch","viewer":true,"section":"FD","kanji":"基","id":"VS-FD-06","subsection":"01.1"} },
 };
 
 export const Preview = {
   name: "Swatch",
-  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Swatch","subtitle":"Colour chip with name, token and value","id":"VS-FD-05"} }, context),
+  render: (args, context) => viewer({ html, code, snippet, notes, meta: {"title":"Swatch","subtitle":"Colour chip with name, token and value","id":"VS-FD-06"} }, context),
 };

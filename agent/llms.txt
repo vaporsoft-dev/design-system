@@ -1,4 +1,4 @@
-# Vaporsoft design system 0.12.2-alpha
+# Vaporsoft design system 0.13.0-alpha
 
 > Clean-room look for apps and sites: white or ink grounds, 1 px lines, square corners, mono labels and one carmine accent. Light and dark. Packages for Avalonia, WPF, WinUI 3 and the web.
 
@@ -7,7 +7,7 @@ This file is enough to choose a component. For its properties, allowed values an
 Where the files are:
 
 - npm: `node_modules/@vaporsoft-dev/design-system/agent/`
-- NuGet: `~/.nuget/packages/vaporsoft.designsystem.avalonia/0.12.2-alpha/agent/` (or `vaporsoft.designsystem.wpf`, `vaporsoft.designsystem.winui`)
+- NuGet: `~/.nuget/packages/vaporsoft.designsystem.avalonia/0.13.0-alpha/agent/` (or `vaporsoft.designsystem.wpf`, `vaporsoft.designsystem.winui`)
 - Web: https://www.vaporsoft.dev/design-system/agent/index.json
 
 ## Rules
@@ -27,7 +27,7 @@ Where the files are:
 Avalonia 12.2 or later in 12, .NET 10. Works with trimming and native AOT.
 
 ```sh
-dotnet add package Vaporsoft.DesignSystem.Avalonia --version 0.12.2-alpha
+dotnet add package Vaporsoft.DesignSystem.Avalonia --version 0.13.0-alpha
 ```
 
 `App.axaml` needs one line and nothing else, no FluentTheme:
@@ -235,7 +235,7 @@ Which control:
 .NET 10 on Windows. The controls are those of the Avalonia list above, with the same names and properties.
 
 ```sh
-dotnet add package Vaporsoft.DesignSystem.Wpf --version 0.12.2-alpha
+dotnet add package Vaporsoft.DesignSystem.Wpf --version 0.13.0-alpha
 ```
 
 ```xml
@@ -262,7 +262,7 @@ dotnet add package Vaporsoft.DesignSystem.Wpf --version 0.12.2-alpha
 Windows App SDK 1.4 or later, .NET 10. The controls are those of the Avalonia list above, with the same names and properties.
 
 ```sh
-dotnet add package Vaporsoft.DesignSystem.WinUI --version 0.12.2-alpha
+dotnet add package Vaporsoft.DesignSystem.WinUI --version 0.13.0-alpha
 ```
 
 - `App.xaml` needs `<vs:VaporsoftTheme/>` in `Application.Resources` and nothing else, no `XamlControlsResources`. In WinUI, `xmlns:vs="using:Vaporsoft"`.
@@ -280,7 +280,7 @@ dotnet add package Vaporsoft.DesignSystem.WinUI --version 0.12.2-alpha
 Plain HTML and CSS, no framework. Chrome and Edge 111, Safari 16.2, Firefox 121, or later.
 
 ```sh
-npm install @vaporsoft-dev/design-system@0.12.2-alpha
+npm install @vaporsoft-dev/design-system@0.13.0-alpha
 ```
 
 ```html
@@ -312,7 +312,8 @@ npm install @vaporsoft-dev/design-system@0.12.2-alpha
 
 - A page of an app is `app-page`; `app` puts a sidebar and a status bar around it. See AppPage and SettingsRow in the index, and `agent/recipes/web`.
 - Copy the `html` of a component from the index and change the text. Do not invent classes: the ones that exist are in `classes`, and `variants` shows how they combine.
-- Each component lists its stylesheets in `css`: load `core.min.css` first, then those. Or write the page and let the check print the lines: `npx vaporsoft-check page.html --css`. `css/vaporsoft.min.css` holds everything (391 KB, 71 KB compressed) if you do not want to choose.
+- Each component lists its stylesheets in `css`: load `core.min.css` first, then those. Or write the page and let the check print the lines: `npx vaporsoft-check page.html --css`. `css/vaporsoft.min.css` holds everything (392 KB, 71 KB compressed) if you do not want to choose.
+- A panel of a VS Code extension: load `vscode/vscode.css` after the styles, and it takes the colours of the theme that is on. The same folder has the four marks of a commit as an icon font and the numbers of the EditorBadge. Its README says how to use them.
 - `data-theme` is `light` or `dark`, on `<html>` or on any wrapper.
 - Colours, when you draw something yourself: `var(--ink)`. The names are the same as for XAML, in lower case with dashes: `--line-strong`. Words in code take `--code-string` and the like, a terminal `--term-red`, and a theme for another program `--theme-ground`: all of them are in the README of ThemePalette.
 - The script makes controls respond. It needs no setup, also for content added later. A `drop` gives its files with the event `vs:files`, and `vsFiles.open` asks for files your app lists; see the README of FileDrop and FilePicker. `vsDialog.open(dialog)` shows a `dlg` over the page and gives the `value` of the button that was pressed.
@@ -326,6 +327,7 @@ Which component:
 - Logo: the brand in a header, a footer, an about page or a README.
 - ProductMark: one product or section of the family.
 - Seal: a final state, once on a view: done, released, verified.
+- StateMark: the state of one thing on its way to a Seal, such as a commit that waits for its checks.
 - Motifs: quiet detail on specimen and landing pages: crop marks, rulers, leaders.
 - Swatch: showing a colour with its name and value.
 - KanjiSet: choosing the kanji of a section, a state or a product.
@@ -415,6 +417,7 @@ Which component:
 - LanguageChip: the programming language of a file or a repository.
 - PlatformBadge: the systems something runs on.
 - RepoBadge: the head of a README on GitHub.
+- EditorBadge: a word in a comment that somebody should find again.
 
 **Cards**
 - FeatureCard: three to six things a product does, in a grid.
@@ -498,7 +501,7 @@ File types are `file/pdf`, folders `folder/music`, places `place/trash`: folder/
 
 ## Check your work
 
-1. Run `npx vaporsoft-check <folder>` (without the npm package: `npx -p @vaporsoft-dev/design-system@0.12.2-alpha vaporsoft-check <folder>`). It reads `.html`, `.axaml`, `.xaml` and `.cs` files and names every unknown icon and class, missing stylesheet, and font, colour or corner that is set by hand.
+1. Run `npx vaporsoft-check <folder>` (without the npm package: `npx -p @vaporsoft-dev/design-system@0.13.0-alpha vaporsoft-check <folder>`). It reads `.html`, `.axaml`, `.xaml` and `.cs` files and names every unknown icon and class, missing stylesheet, and font, colour or corner that is set by hand.
 2. Build. The compiler checks the properties, allowed values and bindings of Avalonia and WPF.
 3. Look at the page in light and in dark, at the smallest size the window allows.
 4. An unknown icon is a crossed box. The log names it and the closest one: search for `Vaporsoft:` (on Avalonia with `LogToTrace()` in `Program.cs`).

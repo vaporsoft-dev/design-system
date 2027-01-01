@@ -200,3 +200,21 @@ dialog.dlg:modal{position:fixed;inset:0;margin:auto;width:calc(100% - 32px)}
 .lckd-m>.i{width:24px;height:24px;color:var(--carmine)}
 .lckd-m b{font:600 18px/1.3 var(--font-heading)}
 .lckd-m p{margin:0 0 8px;font-size:14px;color:var(--soft)}
+
+/* ---------- EditorBadge: marks a word in a line of code and moves no letter ---------- */
+/* platforms/vscode/editor-badge.json has the same numbers, for editors that draw it themselves. */
+:root,[data-theme=light]{--editor-badge-inside:12%;--editor-badge-ink:12%}
+[data-theme=dark]{--editor-badge-inside:14%;--editor-badge-ink:0%}
+.editor-badge{--b:var(--warn);margin:0 -3px;padding:0 2px;border:1px solid var(--b);border-radius:var(--radius-sm);background:color-mix(in srgb,var(--b) var(--editor-badge-inside),transparent);color:var(--t,color-mix(in srgb,var(--b),var(--code-ink) var(--editor-badge-ink)));font-style:normal;font-weight:600}
+.editor-badge.blue{--b:var(--info)}
+.editor-badge.green{--b:var(--ok)}
+.editor-badge.red{--b:var(--danger)}
+.editor-badge.carmine{--b:var(--carmine)}
+.editor-badge.gray{--b:var(--theme-mute)}
+.editor-badge.ink{--b:var(--code-ink)}
+.editor-badge.out{background:none}
+.editor-badge.sol{background:var(--b);color:var(--t,var(--theme-ground))}
+.editor-badge.txt{border-color:transparent;background:none}
+/* As small as an icon, with the first letter of the word: for a row in a list. */
+.editor-badge.mini{display:inline-block;flex:none;width:16px;height:16px;margin:0;padding:0;font:600 10px/14px var(--font-mono);text-align:center}
+.editor-badge.soft{border-radius:var(--radius-md)}

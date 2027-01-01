@@ -9,12 +9,13 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const THEMES = ['light', 'dark'];
+export const THEMES = ['light', 'dark'];
 // The names a theme for another program is made from: words in code, a terminal, a window.
 const TEXT = /^(code-(?!bg$|bar$)|term-(?!black$)|theme-mute$)/;
-const READABLE = 4.5;
+export const READABLE = 4.5;
 
-function contrast(a, b) {
+/** The contrast between two colours, from 1 to 21. */
+export function contrast(a, b) {
   const light = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
     .map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
     .reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i], 0);

@@ -1,0 +1,23 @@
+/* Vaporsoft design system in a panel of VS Code: what the panel draws takes the colours of the theme
+   that is on. Load it after tokens.css and the component styles. README.md says how to set the page up. */
+:root {
+  --bg: var(--vscode-sideBar-background);
+  --panel: var(--vscode-button-secondaryBackground);
+  --well: var(--vscode-input-background);
+  --ink: var(--vscode-foreground);
+  --soft: var(--vscode-descriptionForeground);
+  --mute: var(--vscode-input-placeholderForeground);
+  --line: var(--vscode-sideBar-border, var(--vscode-widget-border));
+  --line-strong: var(--vscode-input-border, var(--vscode-widget-border));
+  --carmine: var(--vscode-textLink-foreground);
+  --carmine-fill: var(--vscode-button-background);
+  --carmine-500: var(--vscode-button-hoverBackground);
+  --carmine-600: var(--vscode-button-hoverBackground);
+  --on-carmine: var(--vscode-button-foreground);
+  --focus: var(--vscode-focusBorder);
+}
+
+/* The Seal is carmine in every theme. This name is the carmine of tokens.css, which --carmine no longer is. */
+.seal:not(.state) {
+  color: var(--code-keyword);
+}

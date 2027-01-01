@@ -11,4 +11,5 @@ The tokens, styles and icons are plain files, so other tools can read them.
 | `icons/glyphs.svg` | Websites | Every glyph in one file, drawn by name. |
 | `icons/apps/ico`, `icons/apps/png` | Installers and desktop apps | App and tray icons. |
 | `platforms/xaml/` | WPF, WinUI 3 and Avalonia | The tokens, icons and controls in XAML. Each has a NuGet package. |
+| `platforms/vscode/` | Extensions for VS Code | The theme's colours under the names of this system, the numbers of the EditorBadge, and the four marks of a commit as an icon font. |
 | `agent/llms.txt`, `agent/index.json` | AI agents | A short guide, and every component and icon as data. |

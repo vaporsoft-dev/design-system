@@ -179,6 +179,11 @@
   "wpf": "components/Drawer/snippet.wpf.xaml",
   "avalonia": "components/Drawer/snippet.avalonia.axaml"
  },
+ "EditorBadge": {
+  "status": "converted",
+  "wpf": "components/EditorBadge/snippet.wpf.xaml",
+  "avalonia": "components/EditorBadge/snippet.avalonia.axaml"
+ },
  "EmptyState": {
   "status": "converted",
   "wpf": "components/EmptyState/snippet.wpf.xaml",
@@ -643,6 +648,11 @@
   "status": "converted",
   "wpf": "components/StatBlock/snippet.wpf.xaml",
   "avalonia": "components/StatBlock/snippet.avalonia.axaml"
+ },
+ "StateMark": {
+  "status": "converted",
+  "wpf": "components/StateMark/snippet.wpf.xaml",
+  "avalonia": "components/StateMark/snippet.avalonia.axaml"
  },
  "StatusBar": {
   "status": "converted",

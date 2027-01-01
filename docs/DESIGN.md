@@ -12,7 +12,7 @@ Start here, then read **Spec chips**, **Code windows**, **Layout** and **Using i
 2. **One accent.** `carmine` marks the single most important thing in view: the primary button, a link, the active tab, a keyword, the S in the wordmark. Never two carmine fills side by side.
 3. **Data is labelled.** A value never stands alone. It sits under a mono key in a spec chip (`LICENSE` `MIT`), so a glance reads like a lab sheet.
 4. **One screen, one idea.** Pages are stacks of full-viewport sections that snap. Each section has an id row, a kanji, a title and one block of content.
-5. **Kanji as wayfinding.** Each section and product owns its kanji from vaporsoft.dev, shown in carmine beside the title. Use only these for sections and products (the interface set is under The clean-room language): 仮想 Vaporsoft (virtuality), 織 the loom (products), 彰 Akira, 形 Kata, 銭 Sen, 寄 Donate, 印 Icons and product marks, 色 Palette, 問 Contact, 壁紙 Wallpapers, 帯 Headers, 札 Cards, 符 Favicons, 章 Section marks, 階 Ramp, 索 Files, 概要 About, 構成 Built with, 文書 Readme, 目次 Contents, 注記 Notes, 履歴 Activity, 版 Versions. Mark kanji that are read with `lang="ja"`, decorative ones with `aria-hidden="true"`.
+5. **Kanji as wayfinding.** Each section and product owns its kanji from vaporsoft.dev, shown in carmine beside the title. Use only these for sections and products (the interface set is under The clean-room language): 仮想 Vaporsoft (virtuality), 織 the loom (products), 彰 Akira, 形 Kata, 銭 Sen, 極 Kiwame, 寄 Donate, 印 Icons and product marks, 色 Palette, 問 Contact, 壁紙 Wallpapers, 帯 Headers, 札 Cards, 符 Favicons, 章 Section marks, 階 Ramp, 索 Files, 概要 About, 構成 Built with, 文書 Readme, 目次 Contents, 注記 Notes, 履歴 Activity, 版 Versions. Mark kanji that are read with `lang="ja"`, decorative ones with `aria-hidden="true"`.
 
 ## Content fundamentals
 
@@ -96,14 +96,14 @@ Icon and mark colours: light tiles are `brand-paper` #f2ede6 with `brand-ink` #0
 
 182 cards in 12 sections, in this order on the page. Each section opens with a section card (Foundations, Iconography and so on) that lists its subsections; those opening cards are headers, not components. Every card shows one theme and follows the page’s Light and Dark switch, and opens with its section, subsection, plate id and a one-line summary.
 
-- **01 Foundations** (基, `Foundations`): Brand: Logo, ProductMark, Seal, Motifs, Swatch; Colour: Palette, Contrast, ThemePalette; Type and kanji: TypeScale, KanjiSet; Space and form: Spacing, Grid, Divider, CornersDepth; Motion: Motion, MotionKit, MotionSets
+- **01 Foundations** (基, `Foundations`): Brand: Logo, ProductMark, Seal, StateMark, Motifs, Swatch; Colour: Palette, Contrast, ThemePalette; Type and kanji: TypeScale, KanjiSet; Space and form: Spacing, Grid, Divider, CornersDepth; Motion: Motion, MotionKit, MotionSets
 - **02 Icons and glyphs** (印, `Iconography`): Rules: IconRules, GlyphRules; Glyphs: GlyphsInterface, GlyphsNavigation, GlyphsEditing, GlyphsFiles, GlyphsCommunication, GlyphsMedia, GlyphsDevices, GlyphsCharts, GlyphsDevelopment, GlyphsStatus, GlyphsSecurity, GlyphsCommerce, GlyphsPeople, GlyphsTime, GlyphsLayout, GlyphsVaporsoft; File icons: FileIconsCode, FileIconsExecutables, FileIconsData, FileIconsDocuments, FileIconsImages, FileIconsMedia, FileIconsArchives, FileIconsSystem, FileIconsSecurity; Folders, places and apps: FolderIcons, PlaceIcons, AppIcons; Brand graphics: BrandBanners
 - **03 Actions** (動, `Actions`): Buttons: Button, ButtonKit, ButtonGallery, ButtonGroup, CopyButton; Links and keys: Link, Kbd, ThemeToggle; Buttons that ask first: HoldButton, ConfirmButton
 - **04 Controls** (器, `Controls`): Control kit: ControlKit, ControlSizes, ControlStates
 - **05 Forms** (書, `Forms`): Text entry: TextField, TextArea, SearchField, CodeInput, NumberStepper; Choices: Choice, Select, Slider, DatePicker, ColorPicker, TagInput; Form layout: FormSection, FileDrop; Ranges, sizes and colours: RangeSlider, SizeField; Search, keys and paths: Combobox, ShortcutRecorder, PathField, UnitField
 - **06 Navigation** (道, `Navigation`): Site: Header, Footer, TableOfContents; In page: Tabs, Accordion, Breadcrumb, Stepper; Paging and filters: Pager, Pagination, FilterBar
 - **07 Data** (数, `Data`): Tables and lists: Table, List, DetailList, TreeView, ViewTypes; Charts and figures: Chart, ChartKit, StatBlock, LanguageBar, SpecChip, FlowDiagram; Status and progress: StatusIndicator, Progress, Loader, LoaderKit, Skeleton, EmptyState; Activity and people: ActivityList, Timeline, Avatar, Tooltip, CompareSlider; Pictures and 3D: PixelCanvas, Gallery, ViewFrame; Order: Reorder
-- **08 Badges and tags** (標, `Badges`): Badges and tags: Badge, Tag, LanguageChip, PlatformBadge, RepoBadge
+- **08 Badges and tags** (標, `Badges`): Badges and tags: Badge, Tag, LanguageChip, PlatformBadge, RepoBadge, EditorBadge
 - **09 Cards** (札, `Cards`): Content cards: FeatureCard, MediaCard, AssetCard, ProfileCard, Callout, HoverCard; Product and release: ProductCard, ProductLoom, ReleaseCard, TierCard, DownloadRow; Choices, packages and offers: ChoiceCards, PackageCard, TipPanel, LockedContent
 - **10 Windows and surfaces** (窓, `Surfaces`): Windows and panes: AppWindow, WindowChrome, ChromeParts, Panel, SplitPane, Sidebar, Inspector, Scrollbar; Bars: Toolbar, StatusBar; Overlays: Dialog, FilePicker, Drawer, Popover, Menu, CommandPalette, ShortcutSheet; Messages: Banner, Notice, Toast, NotificationCentre, UpdatePrompt
 - **11 Code** (符, `Code`): Code blocks: CodeWindow, InlineCode, DiffView; Shell: Command, Terminal; Documents and data: ReadmeView, DataInspector, CompareView
@@ -282,4 +282,5 @@ The tokens, styles and icons are plain files, so other tools can read them.
 | `icons/glyphs.svg` | Websites | Every glyph in one file, drawn by name. |
 | `icons/apps/ico`, `icons/apps/png` | Installers and desktop apps | App and tray icons. |
 | `platforms/xaml/` | WPF, WinUI 3 and Avalonia | The tokens, icons and controls in XAML. Each has a NuGet package. |
+| `platforms/vscode/` | Extensions for VS Code | The theme's colours under the names of this system, the numbers of the EditorBadge, and the four marks of a commit as an icon font. |
 | `agent/llms.txt`, `agent/index.json` | AI agents | A short guide, and every component and icon as data. |

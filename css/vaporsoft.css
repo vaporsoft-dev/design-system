@@ -1015,6 +1015,8 @@ p.legend span{display:flex;align-items:center;gap:8px}
 .btn.ic{width:40px;padding:0}.btn.sm.ic{width:32px}.btn.lg.ic{width:48px}
 .btn svg,.btn .i{width:16px;height:16px}.btn.sm svg,.btn.sm .i{width:14px;height:14px}
 .btn:active,.btn.is-active{transform:translateY(1px)}
+/* A main button with nothing to do, where it fills a narrow panel: quiet, not a big faded block. */
+.btn.p.idle{opacity:1;color:var(--mute);background:none;border-color:var(--line);pointer-events:none}
 .btn.dis,.btn[disabled]{opacity:.4;pointer-events:none}
 .btn.p.is-active,.btn.p:active{filter:brightness(.88)}
 .iw{min-height:40px;transition:border-color var(--dur-quick) var(--ease-out),box-shadow var(--dur-quick) var(--ease-out)}
@@ -1070,6 +1072,13 @@ p.legend span{display:flex;align-items:center;gap:8px}
 .seal.v{font-size:calc(var(--s)*.34);line-height:1.04;text-align:center}
 .seal.ok{color:var(--ok)}.seal.ink{color:var(--ink)}
 .seal.stamp{animation:vs-stamp var(--dur-slow) var(--ease-out) both}
+/* A state that changes, 改 or 未 or 無: one line and no tint, so nobody takes it for a Seal. */
+.seal.state{border-width:1.5px;box-shadow:none;background:none;color:var(--theme-mute)}
+.seal.state.rev{color:var(--warn)}
+/* When a mark changes, the old one lifts off in its place and then the new one is stamped. */
+.seal.lift{position:absolute;animation:vs-lift var(--dur-quick) ease-in both}
+.seal.lift+.seal.stamp{animation-delay:var(--dur-quick)}
+@keyframes vs-lift{from{transform:rotate(-4deg)}to{opacity:0;transform:translateY(-8px) scale(1.04) rotate(-4deg)}}
 @keyframes vs-stamp{0%{opacity:0;transform:scale(1.7) rotate(-16deg)}55%{opacity:1;transform:scale(.92) rotate(-3deg)}100%{transform:scale(1) rotate(-4deg)}}
 
 /* ---------- Clean-room motifs ---------- */
@@ -1247,6 +1256,7 @@ p.legend span{display:flex;align-items:center;gap:8px}
 
 @media (prefers-reduced-motion:reduce){
   .lp-press,.lp-rise,.lp-scale,.lp-stamp,.lp-draw path,.lp-switch,.lp-switch::after,.lp-tab,.lp-focus,.lp-drawer,.loom-ld i,.scan::after,.caret,.dot.live,.seal.stamp,.spin{animation:none!important}
+  .seal.lift{display:none}
   *{transition-duration:0ms!important}
 }
 .ch.is-focus{outline:none}
@@ -2980,17 +2990,17 @@ p.legend span{display:flex;align-items:center;gap:8px}
 @font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url("../fonts/JetBrainsMono-Regular.woff2") format("woff2")}
 @font-face{font-family:"JetBrains Mono";font-weight:500;font-display:swap;src:url("../fonts/JetBrainsMono-Medium.woff2") format("woff2")}
 @font-face{font-family:"JetBrains Mono";font-weight:600;font-display:swap;src:url("../fonts/JetBrainsMono-SemiBold.woff2") format("woff2")}
-@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-1.woff2") format("woff2");unicode-range:U+A7-4F1A}
-@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-2.woff2") format("woff2");unicode-range:U+4F1D-548C}
-@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-3.woff2") format("woff2");unicode-range:U+54B2-5D0E}
-@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-4.woff2") format("woff2");unicode-range:U+5D16-63B2}
-@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-5.woff2") format("woff2");unicode-range:U+63B4-6B89}
-@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-6.woff2") format("woff2");unicode-range:U+6B8A-7554}
-@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-7.woff2") format("woff2");unicode-range:U+7559-7E26}
-@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-8.woff2") format("woff2");unicode-range:U+7E2B-88E1}
-@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-9.woff2") format("woff2");unicode-range:U+88F3-9244}
-@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-10.woff2") format("woff2");unicode-range:U+925B-FFE5}
-@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-0.woff2") format("woff2");unicode-range:U+4E88,U+4EEE,U+4F53,U+5177,U+51FA,U+52D5,U+5305,U+5370,U+554F,U+5668,U+578B,U+57FA,U+58C1,U+58CA,U+5B89,U+5B9F,U+5BC4,U+5C65,U+5E2F,U+5F62,U+5F69,U+5F70,U+60F3,U+614B,U+6210,U+6570,U+6587,U+65AD,U+65B0,U+660E,U+6620,U+6697,U+66F4,U+66F8,U+672D,U+6797,U+67A0,U+691C,U+6982,U+69CB,U+69D8,U+6A19,U+6A5F,U+6B21,U+6B74,U+6BBB,U+6CE8,U+6D88,U+6E08,U+70B9,U+7248,U+753B,U+76EE,U+7A3F,U+7A93,U+7AE0,U+7AEF,U+7B26,U+7CFB,U+7D19,U+7D20,U+7D22,U+7DB2,U+7E54,U+8272,U+8981,U+8A18,U+8A66,U+8AA4,U+8AAD,U+8D70,U+8FF7,U+9053,U+92AD,U+9375,U+968E,U+9759,U+9CE5}
+@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-1.woff2") format("woff2");unicode-range:U+A7-4F11}
+@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-2.woff2") format("woff2");unicode-range:U+4F1A-548C}
+@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-3.woff2") format("woff2");unicode-range:U+54B2-5D16}
+@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-4.woff2") format("woff2");unicode-range:U+5D29-63BB}
+@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-5.woff2") format("woff2");unicode-range:U+63C3-6BB4}
+@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-6.woff2") format("woff2");unicode-range:U+6BB5-7562}
+@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-7.woff2") format("woff2");unicode-range:U+7565-7E4B}
+@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-8.woff2") format("woff2");unicode-range:U+7E4D-8907}
+@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-9.woff2") format("woff2");unicode-range:U+8910-9280}
+@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-10.woff2") format("woff2");unicode-range:U+9283-FFE5}
+@font-face{font-family:"Noto Sans JP";font-weight:700;font-display:swap;src:url("../fonts/NotoSansJP-Bold-0.woff2") format("woff2");unicode-range:U+4E88,U+4EEE,U+4F53,U+51FA,U+52D5,U+5305,U+5370,U+53F0,U+5408,U+540D,U+554F,U+5668,U+578B,U+57FA,U+58C1,U+58CA,U+5B89,U+5B9F,U+5BA4,U+5BC4,U+5C0F,U+5C65,U+5DE1,U+5E2F,U+5E45,U+5F62,U+5F69,U+5F70,U+60F3,U+614B,U+6210,U+6539,U+6570,U+6587,U+65AD,U+65B0,U+660E,U+6620,U+6697,U+66F4,U+66F8,U+672A,U+672D,U+67A0,U+67B6,U+691C,U+6975,U+6982,U+69CB,U+69D8,U+6A19,U+6A5F,U+6B21,U+6B74,U+6BBB,U+6CC1,U+6CE8,U+6D88,U+6E08,U+70B9,U+7121,U+7248,U+753B,U+76E4,U+76EE,U+7A3F,U+7A93,U+7AE0,U+7AEF,U+7B26,U+7CFB,U+7D19,U+7D20,U+7D22,U+7DB2,U+7DDA,U+7E54,U+8272,U+8981,U+8A18,U+8A2D,U+8A66,U+8AA4,U+8AAD,U+8D70,U+8FF7,U+9053,U+90E8,U+92AD,U+9375,U+968E,U+9759}
 
 /* ===== 10-interaction.css ===== */
 /* ================================================================
@@ -4994,6 +5004,24 @@ dialog.dlg:modal{position:fixed;inset:0;margin:auto;width:calc(100% - 32px)}
 .lckd-m>.i{width:24px;height:24px;color:var(--carmine)}
 .lckd-m b{font:600 18px/1.3 var(--font-heading)}
 .lckd-m p{margin:0 0 8px;font-size:14px;color:var(--soft)}
+
+/* ---------- EditorBadge: marks a word in a line of code and moves no letter ---------- */
+/* platforms/vscode/editor-badge.json has the same numbers, for editors that draw it themselves. */
+:root,[data-theme=light]{--editor-badge-inside:12%;--editor-badge-ink:12%}
+[data-theme=dark]{--editor-badge-inside:14%;--editor-badge-ink:0%}
+.editor-badge{--b:var(--warn);margin:0 -3px;padding:0 2px;border:1px solid var(--b);border-radius:var(--radius-sm);background:color-mix(in srgb,var(--b) var(--editor-badge-inside),transparent);color:var(--t,color-mix(in srgb,var(--b),var(--code-ink) var(--editor-badge-ink)));font-style:normal;font-weight:600}
+.editor-badge.blue{--b:var(--info)}
+.editor-badge.green{--b:var(--ok)}
+.editor-badge.red{--b:var(--danger)}
+.editor-badge.carmine{--b:var(--carmine)}
+.editor-badge.gray{--b:var(--theme-mute)}
+.editor-badge.ink{--b:var(--code-ink)}
+.editor-badge.out{background:none}
+.editor-badge.sol{background:var(--b);color:var(--t,var(--theme-ground))}
+.editor-badge.txt{border-color:transparent;background:none}
+/* As small as an icon, with the first letter of the word: for a row in a list. */
+.editor-badge.mini{display:inline-block;flex:none;width:16px;height:16px;margin:0;padding:0;font:600 10px/14px var(--font-mono);text-align:center}
+.editor-badge.soft{border-radius:var(--radius-md)}
 
 /* ===== 97-open.css ===== */
 /* Parts that open over the page. js/vaporsoft.js places them: left and top are inline, --room is the height
